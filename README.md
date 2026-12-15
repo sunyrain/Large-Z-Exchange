@@ -2,9 +2,9 @@
 
 **Jiangjie Qiu · 邱江杰**<br>
 Department of Chemical Engineering, Tsinghua University<br>
-Chinese preprint · v7 · 15 December 2026
+English preprint · v7-en · 15 December 2026
 
-[Read the paper (PDF, 52 pages)](Large_Z_Exchange_v7.pdf) · [中文导读](README.zh-CN.md) · [Standalone TeX](Large_Z_Exchange_v7.tex) · [Citation](CITATION.cff) · [Download v7](https://github.com/sunyrain/Large-Z-Exchange/archive/refs/tags/v7.zip)
+[Read the English preprint (57 pages)](Large_Z_Exchange_v7_EN.pdf) · [English TeX](Large_Z_Exchange_v7_EN.tex) · [中文原稿](Large_Z_Exchange_v7.pdf) · [中文导读](README.zh-CN.md) · [Citation](CITATION.cff) · [Download v7-en](https://github.com/sunyrain/Large-Z-Exchange/archive/refs/tags/v7-en.zip)
 
 How large is the first correction to the local density approximation (LDA) for exchange in a neutral atom? This preprint proposes a coefficient of **$-17/(108\pi^2)$** for the $Z\ln Z$ term. Both exchange energies are evaluated at the **same** ground-state density.
 
@@ -25,7 +25,7 @@ The figure uses the **positive exchange magnitude**, $-E_x[n]-L[n]$, with $E_x^{
 
 - **Coulomb region, 21.** With the spatial allocation in B2–B3, the short-distance term supplies one seventh. The rest comes from integrating full zero-energy Kepler trajectories. In B3 the moving cutoff contributes $-1/48$ to the finite part $1/12-1/48=1/16$.
 - **Screening, −4.** The flux through punctured space enters with the opposite sign. The split depends on how the exchange integral is allocated in space. Only the sum enters (I).
-- **Reference values.** Page 52 derives 10 from the second-order gradient expansion on the neutral Thomas–Fermi (TF) profile. Page 1 gives 27 for the conjecture extrapolated from Bohr atoms by Argaman et al. [1]. The numbers in the figure are analytic coefficients, with no fit to atomic data.
+- **Reference values.** Page 57 derives 10 from the second-order gradient expansion on the neutral Thomas–Fermi (TF) profile. Page 1 gives 27 for the conjecture extrapolated from Bohr atoms by Argaman et al. [1]. The numbers in the figure are analytic coefficients, with no fit to atomic data.
 
 ## Reading the argument
 
@@ -37,10 +37,10 @@ $$
 
 | Term | What must be shown | Pages and source |
 | --- | --- | --- |
-| (B) Screened model | Compute the logarithmic coefficient for the negative spectral projector $Q$ of the neutral TF potential. Its rank may differ from $Z$. | 35–51 · [B1](source/local.md) · [B2](source/core.md) · [B3](source/kepler.md) |
-| (T) One-body replacement | Show that replacing $Q$ by the constrained minimizer’s one-body matrix $\gamma$ changes $\mathcal D$ by $o(Z\ln Z)$. | 4–20 · [E](source/energy.md) · [O](source/outer.md) · [Y](source/tail.md) · [W](source/quadratic.md) · [L](source/linear.md) |
-| (G) Ensemble correction | Bound $\mathcal C_A=-E_x[n]-X[\gamma]$ by controlling partially occupied shells and their local mass. | 3 and 21–34 · [S](source/search.md) · [R](source/radial.md) · [P](source/stress.md) · [J](source/angular.md) · [M](source/mass.md) · [G](source/merge.md) |
-| (I) Uniform limit | Apply all three estimates to an arbitrary sequence of admissible densities. | 1–2 and 52 · [Statement](source/opening.md) · [Conclusion and references](source/finish.md) |
+| (B) Screened model | Compute the logarithmic coefficient for the negative spectral projector $Q$ of the neutral TF potential. Its rank may differ from $Z$. | 38–56 · [B1](source/en/local.md) · [B2](source/en/core.md) · [B3](source/en/kepler.md) |
+| (T) One-body replacement | Show that replacing $Q$ by the constrained minimizer’s one-body matrix $\gamma$ changes $\mathcal D$ by $o(Z\ln Z)$. | 4–23 · [E](source/en/energy.md) · [O](source/en/outer.md) · [Y](source/en/tail.md) · [W](source/en/quadratic.md) · [L](source/en/linear.md) |
+| (G) Ensemble correction | Bound $\mathcal C_A=-E_x[n]-X[\gamma]$ by controlling partially occupied shells and their local mass. | 3 and 24–37 · [S](source/en/search.md) · [R](source/en/radial.md) · [P](source/en/stress.md) · [J](source/en/angular.md) · [M](source/en/mass.md) · [G](source/en/merge.md) |
+| (I) Uniform limit | Apply all three estimates to an arbitrary sequence of admissible densities. | 1–2 and 57 · [Statement](source/en/opening.md) · [Conclusion and references](source/en/finish.md) |
 
 For the coefficient alone, read B1, B2 §§1–5 and B3, then return to B2 §§6–7. For the replacements, start with the constrained search in S. The two routes share the local spectral estimates in E, the narrow-window estimate (V) in W and the short-time analysis in B1.
 
@@ -54,26 +54,26 @@ python -m pip install -r requirements.txt
 python reproduce.py --check
 ```
 
-[The algebra script](source/check.py) runs 15 groups of exact checks, including the Kepler integral, exponent margins, finite matrices and fixed-particle-number rounding. [The PDF script](source/verify.py) renders 52 pages and checks margins, metadata, principal equation tags and the 15 chapter links. The [manual workflow](.github/workflows/verify.yml) also regenerates the [two figures](docs/figures.py).
+[The algebra script](source/check.py) runs 15 groups of exact checks, including the Kepler integral, exponent margins, finite matrices and fixed-particle-number rounding. [The English PDF checks](source/en/verify.py) render all 57 pages and check margins, metadata, equation tags and the 15 chapter links. [Cross-edition checks](source/compare.py) match 332 displayed equations, 2,496 inline expressions, 113 equation tags and 16 distinct external link targets against the [52-page Chinese original](Large_Z_Exchange_v7.pdf). The comparison allows the translations of five text labels inside formulas. It checks notation and links only. The [manual workflow](.github/workflows/verify.yml) also regenerates the [two figures](docs/figures.py).
 
 **Scope.** The manuscript awaits independent review. These checks cover selected algebra and document consistency. The infinite-dimensional variational arguments and semiclassical remainder estimates still require mathematical review.
 
-### Rebuild from the 16 chapters
+### Rebuild the English preprint
 
-For the strict comparison, use Pandoc 3.1.11.1, XeLaTeX (tested with MiKTeX 25.12) and the Regular and Bold faces of Noto Serif CJK SC 2.003 and Noto Sans CJK SC 2.004. Install the families or set `LZ_FONT_DIR` to a directory with the four static OTF files named in [the preamble](source/preamble.txt). Set `USE_XELATEX=1` if Tectonic is also installed.
+Use Pandoc 3.1.11.1 and XeLaTeX with Latin Modern and TeX Gyre Heros (tested with MiKTeX 25.12). The default rebuild generates the English document from the [16 translated chapters](source/en/) and needs no Chinese fonts.
 
 ```sh
 python reproduce.py --rebuild
 ```
 
-The script works in a temporary directory. It compares TeX bytes, reports, bookmarks, link targets and each page rendered with PyMuPDF. Font and TeX versions can change the pixels. Tectonic is also supported by [the build script](source/build.py) and may fetch resources on its first run. Set `TECTONIC_OFFLINE=1` for a complete local cache.
+The script works in a temporary directory. It compares TeX bytes, reports, bookmarks, link targets and each page rendered with PyMuPDF. Font and TeX versions can change the pixels. To rebuild both editions, use `python reproduce.py --rebuild-all`. For the Chinese original install Noto Serif CJK SC 2.003 and Noto Sans CJK SC 2.004 or set `LZ_FONT_DIR` to a directory with the four static OTF files in [the Chinese preamble](source/preamble.txt). If Tectonic is installed, set `USE_XELATEX=1` for the tested Chinese build.
 
-For editing, run `python source/build.py` to write the new TeX and PDF in `source/`. Add `--tex-only` to stop after Pandoc. Alternatively, compile the self-contained root TeX twice with XeLaTeX. Edits to the root TeX do not propagate back into the chapters. See the [Chinese maintenance notes](README.zh-CN.md#更新发行包) for updating the archive and [manifest](SHA256SUMS.txt).
+For editing, run `python source/en/build.py` to write the new TeX and PDF in `source/en/`. Add `--tex-only` to stop after Pandoc. Alternatively, compile the self-contained root TeX twice with XeLaTeX. Edits to the root TeX do not propagate back into the chapters. See the [Chinese maintenance notes](README.zh-CN.md#更新发行包) for updating the archive and [manifest](SHA256SUMS.txt).
 
 ## Citation and reuse
 
-Jiangjie Qiu (2026). *中性大原子的球对称基态密度与交换修正*. Chinese preprint, [version 7](https://github.com/sunyrain/Large-Z-Exchange/tree/v7). [CITATION.cff](CITATION.cff) includes the English title.
+Jiangjie Qiu (2026). *Spherically symmetric ground-state densities and the exchange correction in large neutral atoms*. English preprint, [v7-en](https://github.com/sunyrain/Large-Z-Exchange/tree/v7-en). [CITATION.cff](CITATION.cff) identifies this edition. The original Chinese version is preserved at [v7](https://github.com/sunyrain/Large-Z-Exchange/tree/v7).
 
 © 2026 Jiangjie Qiu. The manuscript and original repository materials, including the scripts and figures, are licensed under [CC BY 4.0](LICENSE). Third-party works, fonts and software retain their own terms.
 
-OpenAI Codex assisted with the title-page layout, English title, repository documentation and figures, reproducibility scripts, verification runs and deposit metadata.
+OpenAI Codex translated the 16 chapters from Chinese into English and assisted with typesetting, documentation, figures, verification scripts and deposit metadata. The translation has not been independently reviewed. Please refer to the Chinese source when checking wording.

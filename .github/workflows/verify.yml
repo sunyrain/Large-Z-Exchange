@@ -1,4 +1,4 @@
-name: Verify v7
+name: Verify v7-en
 
 on: workflow_dispatch
 
@@ -21,7 +21,7 @@ jobs:
         run: python -S reproduce.py
       - name: Install the verification tools
         run: "python -m pip install --only-binary=:all: -r requirements.txt"
-      - name: Check algebra, PDF and figures
+      - name: Check algebra, both PDFs, notation and figures
         run: |
           python reproduce.py --check
           python docs/figures.py

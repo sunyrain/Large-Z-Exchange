@@ -1,9 +1,11 @@
 # 中性大原子的球对称基态密度与交换修正
 
 **邱江杰 · Jiangjie Qiu**　清华大学化学工程系<br>
-中文预印本 · v7 · 2026 年 12 月 15 日
+英文预印本 · v7-en · 2026 年 12 月 15 日
 
-[阅读全文（PDF，52 页）](Large_Z_Exchange_v7.pdf) · [English](README.md) · [独立 TeX](Large_Z_Exchange_v7.tex) · [引用信息](CITATION.cff) · [下载 v7](https://github.com/sunyrain/Large-Z-Exchange/archive/refs/tags/v7.zip)
+[英文预印本（57 页）](Large_Z_Exchange_v7_EN.pdf) · [英文 TeX](Large_Z_Exchange_v7_EN.tex) · [中文原稿（52 页）](Large_Z_Exchange_v7.pdf) · [中文 TeX](Large_Z_Exchange_v7.tex) · [English](README.md) · [引用信息](CITATION.cff) · [下载 v7-en](https://github.com/sunyrain/Large-Z-Exchange/archive/refs/tags/v7-en.zip)
+
+本版以英文全文为主，保留 [v7 中文原稿](https://github.com/sunyrain/Large-Z-Exchange/tree/v7) 供对照。下文的页码和章节链接均指中文稿，英文版有独立的页码索引和[分章源文件](source/en/)。
 
 在大原子中，精确系综交换能与局域密度近似相差多少？本文在**同一个球对称基态密度**上比较两项交换能，提出 $Z\ln Z$ 项的系数为 **$-17/(108\pi^2)$**。第 1 页的主命题为
 
@@ -59,13 +61,13 @@ python -m pip install -r requirements.txt
 python reproduce.py --check
 ```
 
-[符号检查](source/check.py)覆盖 15 组计算，包括代数恒等式、指数余量、有限维例子和定粒子数取整。[版面检查](source/verify.py)逐页渲染，核对元数据、页边距、主要公式标签和 15 个章节链接。[手动工作流](.github/workflows/verify.yml)另会[重绘两张系数图](docs/figures.py)并核对差异。
+[符号检查](source/check.py)覆盖 15 组计算，包括代数恒等式、指数余量、有限维例子和定粒子数取整。[版面检查](source/verify.py)逐页渲染，核对元数据、页边距、主要公式标签和 15 个章节链接。[两版对照程序](source/compare.py)逐段比对 2,496 处行内数学表达式和 332 个独立公式，核对 113 个式号和 16 个不同的外部链接目标，允许翻译公式内的五处文字标记。[手动工作流](.github/workflows/verify.yml)另会[重绘两张系数图](docs/figures.py)并核对差异。
 
 **校验范围。** 这份研究稿仍待独立同行审查。无限维变分和半经典余项尚未形式化验证。复编一致只说明源文件能重现发行稿。
 
 ### 从 16 个分章文件复编
 
-本次使用 Pandoc 3.1.11.1、XeLaTeX（MiKTeX 25.12）、Noto Serif CJK SC 2.003 与 Noto Sans CJK SC 2.004。可安装两种字体的常规和粗体，也可将环境变量 `LZ_FONT_DIR` 指向含四个静态 OTF 文件的目录，文件名见[导言](source/preamble.txt)。同时安装 Tectonic 时，可设置 `USE_XELATEX=1` 选择 XeLaTeX。
+默认的 `--rebuild` 从英文源文件复编主文，使用 Pandoc 3.1.11.1、XeLaTeX（MiKTeX 25.12）、Latin Modern 和 TeX Gyre Heros。`--rebuild-all` 还会复编中文稿，需另备 Noto Serif CJK SC 2.003 与 Noto Sans CJK SC 2.004。可安装两种字体的常规和粗体，也可将环境变量 `LZ_FONT_DIR` 指向含四个静态 OTF 文件的目录，文件名见[导言](source/preamble.txt)。同时安装 Tectonic 时，可设置 `USE_XELATEX=1` 选择 XeLaTeX。
 
 ```sh
 python reproduce.py --rebuild
@@ -75,14 +77,14 @@ python reproduce.py --rebuild
 
 ### 更新发行包
 
-1. 编辑 [source](source/) 下的 Markdown 文件，运行 `python source/build.py`。输出位于 `source/`。仅需生成 TeX 时添加 `--tex-only`。也可用 XeLaTeX 直接编译根目录的独立 TeX 两遍，对它的改动不会自动同步到 Markdown。
-2. 在 `source/` 内运行 `python check.py` 和 `python verify.py`。审核通过后将 PDF 和 TeX 放回根目录，将两份标准输出按 UTF-8、LF 保存至 `checks/check.log` 和 `checks/verify.log`。
-3. 在根目录运行 `python docs/figures.py` 和 `python package.py`，刷新校验清单并生成 `build/Large-Z-Exchange-v7.zip`。仅需更新清单时使用 `python package.py --manifest-only`。最后运行 `python reproduce.py --rebuild` 复核。
+1. 编辑英文稿时运行 `python source/en/build.py`，输出位于 `source/en/`。中文稿则在 [source](source/) 下编辑，运行 `python source/build.py`。仅需生成 TeX 时添加 `--tex-only`。也可用 XeLaTeX 直接编译根目录的独立 TeX 两遍，对它的改动不会自动同步到 Markdown。
+2. 在 `source/` 内运行 `python check.py` 和 `python verify.py`。在 `source/en/` 内运行 `python verify.py`。审核通过后将两版 PDF 和 TeX 放回根目录，运行 `python source/compare.py`。将四份标准输出按 UTF-8、LF 分别保存至 `checks/check.log`、`checks/verify.log`、`checks/verify-en.log`、`checks/compare.log`。
+3. 在根目录运行 `python docs/figures.py` 和 `python package.py`，刷新校验清单并生成 `build/Large-Z-Exchange-v7-en.zip`。仅需更新清单时使用 `python package.py --manifest-only`。最后运行 `python reproduce.py --rebuild-all` 复核。
 
 ## 引用与许可
 
-邱江杰（2026）。《中性大原子的球对称基态密度与交换修正》。中文预印本，[第 7 版](https://github.com/sunyrain/Large-Z-Exchange/tree/v7)。英文题名及机器可读的引用信息见 [CITATION.cff](CITATION.cff)。
+邱江杰（2026）。《中性大原子的球对称基态密度与交换修正》英文版，[v7-en](https://github.com/sunyrain/Large-Z-Exchange/tree/v7-en)。英文题名及机器可读的引用信息见 [CITATION.cff](CITATION.cff)。
 
 © 2026 邱江杰。主文与仓库原创内容（含脚本、图示）采用 [CC BY 4.0](LICENSE)。第三方文献、字体和软件保留各自许可。
 
-OpenAI Codex 协助整理首页署名、英文题名、双语导读和图示，完善复编脚本，运行校验并准备存档元数据。
+OpenAI Codex 将全部 16 个章节从中文译为英文，协助排版、编写导读、绘制图示、完善复编脚本、运行校验并准备存档元数据。译文尚未经过独立审校，核对措辞时请对照中文原稿。

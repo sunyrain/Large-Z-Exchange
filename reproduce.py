@@ -9,7 +9,8 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-STEM = "Large_Z_Exchange_v7"
+ZH = "Large_Z_Exchange_v7"
+EN = ZH + "_EN"
 ENV = dict(os.environ, PYTHONUTF8="1")
 
 
@@ -38,21 +39,21 @@ def run_script(script, cwd, *args):
     return result.stdout
 
 
-def check_report(name, work, scripts):
-    report = run_script(scripts / (name + ".py"), work)
+def check_report(name, work, scripts, script=None):
+    report = run_script(scripts / ((script or name) + ".py"), work)
     expected = (ROOT / "checks" / (name + ".log")).read_text(encoding="utf-8")
     if report != expected:
         raise SystemExit(f"Report differs from reference: {name}\n{report}")
     print(report, end="", flush=True)
 
 
-def compare_pdf(work):
+def compare_pdf(work, stem):
     import fitz
 
     def links(page):
         return [(a["kind"], a.get("page"), a.get("uri")) for a in page.get_links()]
 
-    filename = STEM + ".pdf"
+    filename = stem + ".pdf"
     with fitz.open(ROOT / filename) as ref, fitz.open(work / filename) as new:
         if len(ref) != len(new) or ref.get_toc() != new.get_toc():
             raise SystemExit("Page count or bookmarks differ.")
@@ -67,35 +68,43 @@ def compare_pdf(work):
         print(f"TeX, reports, bookmarks, link targets and all {len(ref)} rendered pages match.")
 
 
-def rebuild():
+def rebuild(stem):
     with TemporaryDirectory(prefix="exchange_v7_") as temp:
         work = Path(temp) / "source"
-        copytree(ROOT / "source", work, ignore=ignore_patterns(
-            "__pycache__", "*.pdf", "*.tex", "*.otf", "*.log", "*.aux", "*.out"))
-        if os.getenv("LZ_FONT_DIR"):
+        source = ROOT / "source"
+        if stem == EN:
+            source = source / "en"
+        copytree(source, work, ignore=ignore_patterns(
+            "en", "__pycache__", "*.pdf", "*.tex", "*.otf", "*.log", "*.aux", "*.out"))
+        if stem == ZH and os.getenv("LZ_FONT_DIR"):
             for family in ("Serif", "Sans"):
                 for weight in ("Regular", "Bold"):
                     name = f"Noto{family}CJKsc-{weight}.otf"
                     copy2(Path(os.environ["LZ_FONT_DIR"]) / name, work)
-        print("Building the manuscript in a temporary directory.", flush=True)
+        print(f"Building {stem} in a temporary directory.", flush=True)
         run_script("build.py", work)
-        if (work / (STEM + ".tex")).read_bytes() != (ROOT / (STEM + ".tex")).read_bytes():
+        if (work / (stem + ".tex")).read_bytes() != (ROOT / (stem + ".tex")).read_bytes():
             raise SystemExit("Generated TeX differs. Check the Pandoc version and line endings.")
-        check_report("verify", work, work)
-        compare_pdf(work)
+        check_report("verify-en" if stem == EN else "verify", work, work, "verify")
+        compare_pdf(work, stem)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--check", action="store_true", help="also check the algebra and published PDF")
-    modes.add_argument("--rebuild", action="store_true", help="also check, rebuild and compare the PDF")
+    modes.add_argument("--rebuild", action="store_true", help="check both editions and rebuild the English preprint")
+    modes.add_argument("--rebuild-all", action="store_true", help="check and rebuild both language editions")
     args = parser.parse_args()
     verify_hashes()
-    if args.check or args.rebuild:
+    if args.check or args.rebuild or args.rebuild_all:
         if not __debug__ or os.getenv("PYTHONOPTIMIZE") not in (None, "", "0"):
             raise SystemExit("Run without Python optimization to enable all assertions.")
         check_report("check", ROOT, ROOT / "source")
         check_report("verify", ROOT, ROOT / "source")
-    if args.rebuild:
-        rebuild()
+        check_report("verify-en", ROOT, ROOT / "source" / "en", "verify")
+        check_report("compare", ROOT, ROOT / "source")
+    if args.rebuild or args.rebuild_all:
+        rebuild(EN)
+    if args.rebuild_all:
+        rebuild(ZH)

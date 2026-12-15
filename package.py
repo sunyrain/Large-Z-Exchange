@@ -13,10 +13,13 @@ plan = ast.literal_eval(next(n.value for n in ast.parse((root/"source/build.py")
 files = ["README.md", "requirements.txt", "reproduce.py", "package.py",
          "README.zh-CN.md", "LICENSE", "CITATION.cff", ".gitattributes", ".gitignore",
          ".github/workflows/verify.yml", "docs/figures.py", "docs/coefficient.svg", "docs/coefficient-zh.svg",
-         "checks/check.log", "checks/verify.log",
+         "checks/check.log", "checks/verify.log", "checks/compare.log", "checks/verify-en.log",
+         "source/compare.py", "source/en/build.py", "source/en/preamble.txt", "source/en/verify.py",
          "source/build.py", "source/check.py", "source/verify.py", "source/preamble.txt"]
 for name, (_, contents) in plan.items():
     files.extend([name+".pdf", name+".tex"])
+    files.extend([name+"_EN.pdf", name+"_EN.tex"])
+    files.extend("source/en/"+s+".md" for _, parts in contents for s in parts.split())
     files.extend("source/"+s+".md" for _, parts in contents for s in parts.split())
 files.sort()
 manifest = "SHA256SUMS.txt"
@@ -24,7 +27,7 @@ manifest = "SHA256SUMS.txt"
 print("Updated", manifest, "for", len(files), "files")
 if args.manifest_only:
     raise SystemExit(0)
-out = root / "build" / "Large-Z-Exchange-v7.zip"
+out = root / "build" / "Large-Z-Exchange-v7-en.zip"
 out.parent.mkdir(exist_ok=True)
 with ZipFile(out, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
     for f in files+[manifest]:
