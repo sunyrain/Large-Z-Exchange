@@ -1,10 +1,10 @@
 # Reproducing the paper
 
-[Paper](../Large-Z-Exchange.pdf) · [Overview](../README.md) · [简体中文](../README.zh-CN.md) · [Citation](../CITATION.cff)
+[Paper](../Large-Z-Exchange.pdf) · [Overview](../README.md) · [Citation](../CITATION.cff)
 
-The scripts compare the mathematical notation in the English and Chinese manuscripts and check selected identities. Lean covers parts of constrained search, rounding, the Kepler integral and the conditional derivation of (I). Estimates (B), (T) and (G) are inputs to that last deduction.
+The scripts compare the mathematical notation in the chapters and the typeset manuscript and check selected identities. Lean covers parts of constrained search, rounding, the Kepler integral and the conditional derivation of (I). Estimates (B), (T) and (G) are inputs to that last deduction.
 
-[English chapters](../source/en/) · [Chinese chapters](../source/zh/) · [Cross-language comparison](../checks/compare.py)
+[Chapters](../source/en/) · [Notation and link checks](../checks/compare.py)
 
 ## Run the checks
 
@@ -21,10 +21,10 @@ For formal verification, install the toolchain and Mathlib cache described in th
 ### Additional check
 
 ```sh
-python checks/reproduce.py --rebuild-all
+python checks/reproduce.py --rebuild
 ```
 
-Rebuild both language editions from their chapters and compare each rendered page. Use Pandoc, XeLaTeX and the CJK fonts listed in the [build notes](../README.md#rebuild-the-english-preprint).
+Rebuild the preprint from its chapters and compare each rendered page. The [build notes](../README.md#rebuild-the-english-preprint) list the Pandoc, XeLaTeX and font requirements.
 
 ## Build and inspect
 
@@ -37,7 +37,7 @@ Run `python source/build.py` with XeLaTeX available. It builds [the manuscript](
 | [checks](../checks/) | Reproduction records and packaging tools |
 | [lean](../lean/) | Proofs, dependency pins and axiom audit |
 | [docs](./) | Reading material and [illustrations](figures/) |
-| [supplement](../supplement/) | Chinese manuscript and TeX source |
+| [supplement](../supplement/) | Guide to the proof and its formal scope |
 
 [SHA256SUMS.txt](../SHA256SUMS.txt) covers the public files except the manifest itself. Maintainers can refresh it with `python checks/package.py --manifest-only` after reviewing and staging the intended files. Run `python checks/package.py` to create a local repository ZIP from that inventory.
 

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="388" viewBox="0 0 1000 388" role="img" aria-labelledby="title desc">
 <title id="title">The exchange correction in magnitude</title><desc id="desc">The Coulomb terms give 3 + 18. Screening subtracts 4, leaving 17. The gradient benchmark is 10 and the extrapolated conjecture is 27.</desc>
 <rect width="1000" height="388" fill="#f8faf8"/>
-<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<g font-family="Arial, sans-serif">
 <text x="32" y="44" fill="#102f42" font-size="27" font-weight="700" text-anchor="start">The exchange correction in magnitude</text>
 <text x="966" y="44" fill="#465f6d" font-size="21" font-weight="400" text-anchor="end">Units of Z ln Z / (108π²)</text>
 <path d="M32 65 L966 65" stroke="#ccd8d8" stroke-width="1" stroke-dasharray="none"/>

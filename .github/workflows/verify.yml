@@ -21,7 +21,7 @@ jobs:
         run: python -S verify.py
       - name: Install the verification tools
         run: "python -m pip install --only-binary=:all: -r requirements.txt"
-      - name: Check algebra, both PDFs, notation and figures
+      - name: Check algebra, the PDF, notation and the figure
         run: |
           python verify.py --full
           python docs/figures.py
