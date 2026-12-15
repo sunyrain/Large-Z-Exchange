@@ -20,6 +20,8 @@ $$
 $$
 两个尺度之间有 $(2/3)\ln Z$ 的对数长度，给出 $3\mu/(4\pi^2)=10/(108\pi^2)$。这是以核尺度截断的 TF 参考系数。B3 的计算显示，库仑环有限项中只有 $1/7$ 来自短距离部分。其余部分要对完整的零能轨道积分。另有穿孔空间的屏蔽通量。仅凭核附近的局部梯度，无从读出这两项的和。
 
+**大语言模型（LLM）使用说明。** OpenAI Codex 将全部 16 章从中文译成英文，并协助排版、编写说明、绘图、编写核验脚本与 Lean 证明，以及整理存档元数据。英文译文尚未经过独立复核。
+
 ## 主要参考文献
 
 1. N. Argaman, J. Redd, A. C. Cancio, K. Burke. [Leading correction to the local density approximation for exchange in large-Z atoms](https://doi.org/10.1103/PhysRevLett.129.153001). Phys. Rev. Lett. **129**, 153001 (2022).

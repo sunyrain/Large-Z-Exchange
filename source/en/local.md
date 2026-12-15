@@ -1,6 +1,6 @@
 # B1. The logarithmic exchange term on fixed compact sets
 
-We use [standard local semiclassical functional calculus, finite-time propagation and stationary phase with parameters](https://math.berkeley.edu/~zworski/semiclassical.pdf). [Ivrii's local exchange estimates](https://arxiv.org/abs/0708.3934) give related Weyl approximations. We work on a fixed smooth compact region, taking $h\downarrow0$ only after fixing it. No uniformity is assumed as the region approaches the nucleus or infinity. The central issue is the cross term between the sharp and short-time smoothed projectors. Direct Cauchy–Schwarz loses a necessary power of $h$. Cancellation in spherical means avoids this loss.
+We use [standard local semiclassical functional calculus, finite-time propagation and stationary phase with parameters](https://math.berkeley.edu/~zworski/semiclassical.pdf). [Ivrii's local exchange estimates](https://arxiv.org/abs/0708.3934) give related Weyl bounds. We work on a fixed smooth compact region, taking $h\downarrow0$ only after fixing it. No uniformity is assumed as the region approaches the nucleus or infinity. The central issue is the cross term between the sharp and short-time smoothed projectors. Direct Cauchy–Schwarz loses a necessary power of $h$. Cancellation in spherical means avoids this loss.
 
 ## 1. Local statement
 
@@ -14,7 +14,7 @@ We impose the following local hypotheses.
 
 1. On a slightly larger compact neighborhood of $K$, almost every zero-energy trajectory starting above the neighborhood stays in the smooth region for each finite time interval, with respect to Liouville measure. Write $p=|\xi|^2/2+V$, let $Y$ denote position along the trajectory, let $K_+$ denote the neighborhood and put $d\Sigma=dx\,d\xi\,\delta(p)$. We require the union of initial conditions returning to their starting position during the interval to have measure zero, regardless of the final momentum. Equivalently,
 $$
-\forall\,0<a<b<\infty,\qquad
+\forall\,0<a<b<\infty,\quad
 \Sigma\bigl(\{(x,\xi)\in p^{-1}(0):x\in K_+,\;
 \exists\,t,\ a\le |t|\le b,\ Y(t;x,\xi)=x\}\bigr)=0.
 $$

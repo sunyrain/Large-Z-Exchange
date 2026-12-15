@@ -1,0 +1,17 @@
+Lean 4.24.0
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+Build passed for 12 modules with warnings treated as errors.
+Audited 212 declarations across 12 proof modules.
+Transitive axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Kepler.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Kepler.boundary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Kepler.sharp_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Kepler.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Kepler.averaged_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.scaled_smooth_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Search.right_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Rounding.fixed_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Rounding.fixed_number_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.Rounding.countable_pair_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LargeZExchange.uniform_exchange_of_B_T_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 77 public theorems and 5 private lemmas.

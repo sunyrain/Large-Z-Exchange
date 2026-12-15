@@ -6,7 +6,7 @@ import fitz
 if not __debug__:
     raise RuntimeError("Run without Python optimization.")
 
-stem = "Large_Z_Exchange_v7_EN"
+stem = "Large_Z_Exchange_EN"
 title = "Spherically symmetric ground-state densities and the exchange correction in large neutral atoms"
 log = Path(stem + ".log")
 if log.is_file():

@@ -1,4 +1,4 @@
-name: Verify v7-en
+name: Verify manuscript and calculations
 
 on: workflow_dispatch
 

@@ -8,7 +8,7 @@ $$
 Here $Q$ also includes both spins. We use $\tau=(2\Phi)^{3/2}/(3\pi^2)$ and $\int\tau=Z$. The conventions for $U,X$ are as above. For a positive contraction $P$ set
 $$
 S_P=Q(1-P)Q+(1-Q)P(1-Q)=(P-Q)^2+P(1-P),
-\qquad
+\quad
 \epsilon(P)=\operatorname{Tr}H(P-Q)=\operatorname{Tr}|H|S_P.
 $$
 The last identity follows by simultaneous spectral decomposition of $Q$ and $H$. If $\gamma$ is any one-body kinetic-energy minimizer of density $n$, then

@@ -21,13 +21,17 @@ for name, (_, contents) in plan.items():
     files.extend([name+"_EN.pdf", name+"_EN.tex"])
     files.extend("source/en/"+s+".md" for _, parts in contents for s in parts.split())
     files.extend("source/"+s+".md" for _, parts in contents for s in parts.split())
+lean = root / "lean"
+files.extend("lean/" + name for name in (".gitignore", "Audit.lean", "LargeZExchange.lean",
+             "README.md", "check.py", "checks.txt", "lake-manifest.json", "lakefile.toml", "lean-toolchain"))
+files.extend(path.relative_to(root).as_posix() for path in (lean / "LargeZExchange").glob("*.lean"))
 files.sort()
 manifest = "SHA256SUMS.txt"
 (root/manifest).write_text("".join(sha256((root/f).read_bytes()).hexdigest()+"  "+f+"\n" for f in files), encoding="utf-8", newline="\n")
 print("Updated", manifest, "for", len(files), "files")
 if args.manifest_only:
     raise SystemExit(0)
-out = root / "build" / "Large-Z-Exchange-v7-en.zip"
+out = root / "build" / "Large-Z-Exchange.zip"
 out.parent.mkdir(exist_ok=True)
 with ZipFile(out, "w", compression=ZIP_DEFLATED, compresslevel=9) as archive:
     for f in files+[manifest]:

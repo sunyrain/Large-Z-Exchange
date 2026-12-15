@@ -16,3 +16,4 @@ __pycache__/
 /source/*.pdf
 .DS_Store
 Thumbs.db
+/Zenodo/

@@ -1,11 +1,11 @@
 # 中性大原子的球对称基态密度与交换修正
 
 **邱江杰 · Jiangjie Qiu**　清华大学化学工程系<br>
-英文预印本 · v7-en · 2026 年 12 月 15 日
+英文预印本 · 2026 年 12 月 15 日
 
-[英文预印本（57 页）](Large_Z_Exchange_v7_EN.pdf) · [英文 TeX](Large_Z_Exchange_v7_EN.tex) · [中文原稿（52 页）](Large_Z_Exchange_v7.pdf) · [中文 TeX](Large_Z_Exchange_v7.tex) · [English](README.md) · [引用信息](CITATION.cff) · [下载 v7-en](https://github.com/sunyrain/Large-Z-Exchange/archive/refs/tags/v7-en.zip)
+[英文预印本（59 页）](Large_Z_Exchange_EN.pdf) · [英文 TeX](Large_Z_Exchange_EN.tex) · [中文原稿（55 页）](Large_Z_Exchange.pdf) · [中文 TeX](Large_Z_Exchange.tex) · [English](README.md) · [引用信息](CITATION.cff) · [Lean](lean/README.md)
 
-本版以英文全文为主，保留 [v7 中文原稿](https://github.com/sunyrain/Large-Z-Exchange/tree/v7) 供对照。下文的页码和章节链接均指中文稿，英文版有独立的页码索引和[分章源文件](source/en/)。
+以英文全文为主，保留[中文原稿](Large_Z_Exchange.pdf) 供对照。下文的页码和章节链接均指中文稿，英文版有独立的页码索引和[分章源文件](source/en/)。
 
 在大原子中，精确系综交换能与局域密度近似相差多少？本文在**同一个球对称基态密度**上比较两项交换能，提出 $Z\ln Z$ 项的系数为 **$-17/(108\pi^2)$**。第 1 页的主命题为
 
@@ -26,7 +26,7 @@ $$
 
 - **库仑内区贡献 21。** 按 B2、B3 的空间分配约定，短距离部分给出其中的七分之一，即 3。其余 18 来自完整的零能 Kepler 轨道。B3 计算有限部分时，移动上界贡献 $-1/48$，故 $1/12-1/48=1/16$。
 - **屏蔽通量贡献 −4。** 穿孔空间的通量抵消了部分内区贡献。分项大小依赖空间分配约定，只有总和进入式 (I)。
-- **两个参照值。** 第 52 页以中性 Thomas–Fermi（TF）轮廓上的二阶梯度展开得到 10。第 1 页列出的 Argaman 等人从 Bohr 原子外推的猜想对应 27。图中的数值均来自系数公式。
+- **两个参照值。** 第 55 页以中性 Thomas–Fermi（TF）轮廓上的二阶梯度展开得到 10。第 1 页列出的 Argaman 等人从 Bohr 原子外推的猜想对应 27。图中的数值均来自系数公式。
 
 ## 如何核对证明
 
@@ -42,14 +42,18 @@ $$
 | --- | --- | --- |
 | 约束搜索与取整 (S1)–(S3) | [S · 3](source/search.md) | 旋转不变性、紧性、固定粒子数 |
 | 带权能量与远尾 (E)、(O2)、(Y1) | [E · 4](source/energy.md)、[O · 8](source/outer.md)、[Y · 14](source/tail.md) | 中性 TF 方程、已知谱估计、条件变分 |
-| 一体矩阵替换 (T) | [W · 15](source/quadratic.md)、[L · 18](source/linear.md) | 能量界、局部谱窗、短时核 |
-| 部分占据壳的方差公式 | [R · 21](source/radial.md) | 密度的正性与光滑性、(S2)、(S3) |
-| 集体零模估计 (M1) | [P · 25](source/stress.md)、[J · 29](source/angular.md)、[M · 31](source/mass.md) | 定密度变分、(P2) 的密度比、(J1)、(V) |
-| 系综修正 (G) | [G · 33](source/merge.md) | 方差公式、(J2)、(M1)、外环与远尾界 |
-| 屏蔽投影的系数 (B) | [B1 · 35](source/local.md)、[B2 · 43](source/core.md)、[B3 · 50](source/kepler.md) | E 的局部引理、(V)、固定时间传播及 Kepler 轨道 |
-| 一致极限 (I) | [开篇 · 1](source/opening.md)、[结论与参考文献 · 52](source/finish.md) | (II) 与 (B)、(T)、(G) |
+| 一体矩阵替换 (T) | [W · 16](source/quadratic.md)、[L · 19](source/linear.md) | 能量界、局部谱窗、短时核 |
+| 部分占据壳的方差公式 | [R · 22](source/radial.md) | 密度的正性与光滑性、(S2)、(S3) |
+| 集体零模估计 (M1) | [P · 26](source/stress.md)、[J · 30](source/angular.md)、[M · 32](source/mass.md) | 定密度变分、(P2) 的密度比、(J1)、(V) |
+| 系综修正 (G) | [G · 34](source/merge.md) | 方差公式、(J2)、(M1)、外环与远尾界 |
+| 屏蔽投影的系数 (B) | [B1 · 36](source/local.md)、[B2 · 45](source/core.md)、[B3 · 53](source/kepler.md) | E 的局部引理、(V)、固定时间传播及 Kepler 轨道 |
+| 一致极限 (I) | [开篇 · 1](source/opening.md)、[结论与参考文献 · 55](source/finish.md) | (II) 与 (B)、(T)、(G) |
 
 只关心系数时，可先读 B1、B2 第 1 至 5 节和 B3，再回到 B2 第 6、7 节。B1 的短时估计与 E 的局部引理都不需要能量比较的结论。B2 第 2 至 5 节给出 B3 的传播输入，第 7 节才调用 B3 的积分值。
+
+## Lean 证明
+
+[Lean 工程](lean/README.md) 的 12 个模块检查了 77 条公开定理和 5 条私有引理，涵盖约束搜索与取整的部分步骤、含移动边界的 Kepler 计算，以及从 (B)、(T)、(G) 推出 (I) 的条件推导。这三个分析估计仍是形式证明的假设。详见[公理检查记录](lean/checks.txt)。安装指定工具链后，在仓库根目录执行 `python lean/check.py --fetch`。
 
 ## 检查与复编
 
@@ -79,12 +83,12 @@ python reproduce.py --rebuild
 
 1. 编辑英文稿时运行 `python source/en/build.py`，输出位于 `source/en/`。中文稿则在 [source](source/) 下编辑，运行 `python source/build.py`。仅需生成 TeX 时添加 `--tex-only`。也可用 XeLaTeX 直接编译根目录的独立 TeX 两遍，对它的改动不会自动同步到 Markdown。
 2. 在 `source/` 内运行 `python check.py` 和 `python verify.py`。在 `source/en/` 内运行 `python verify.py`。审核通过后将两版 PDF 和 TeX 放回根目录，运行 `python source/compare.py`。将四份标准输出按 UTF-8、LF 分别保存至 `checks/check.log`、`checks/verify.log`、`checks/verify-en.log`、`checks/compare.log`。
-3. 在根目录运行 `python docs/figures.py` 和 `python package.py`，刷新校验清单并生成 `build/Large-Z-Exchange-v7-en.zip`。仅需更新清单时使用 `python package.py --manifest-only`。最后运行 `python reproduce.py --rebuild-all` 复核。
+3. 在根目录运行 `python docs/figures.py` 和 `python package.py`，刷新校验清单并生成 `build/Large-Z-Exchange.zip`。仅需更新清单时使用 `python package.py --manifest-only`。最后运行 `python reproduce.py --rebuild-all` 复核。
 
 ## 引用与许可
 
-邱江杰（2026）。《中性大原子的球对称基态密度与交换修正》英文版，[v7-en](https://github.com/sunyrain/Large-Z-Exchange/tree/v7-en)。英文题名及机器可读的引用信息见 [CITATION.cff](CITATION.cff)。
+邱江杰（2026）。《中性大原子的球对称基态密度与交换修正》，英文预印本。英文题名及机器可读的引用信息见 [CITATION.cff](CITATION.cff)。
 
 © 2026 邱江杰。主文与仓库原创内容（含脚本、图示）采用 [CC BY 4.0](LICENSE)。第三方文献、字体和软件保留各自许可。
 
-OpenAI Codex 将全部 16 个章节从中文译为英文，协助排版、编写导读、绘制图示、完善复编脚本、运行校验并准备存档元数据。译文尚未经过独立审校，核对措辞时请对照中文原稿。
+**大语言模型（LLM）使用说明。** OpenAI Codex 将全部 16 个章节从中文译为英文，协助排版、编写导读、绘制图示、完善复编脚本、编写 Lean 证明、运行校验并准备存档元数据。译文尚未经过独立审校，核对措辞时请对照中文原稿。

@@ -41,13 +41,15 @@ for path in chapters:
     displays += en.count("$$") // 2
     inline += re.sub(r"\$\$.*?\$\$", "", en, flags=re.S).count("$") // 2
 
-names = ["Large_Z_Exchange_v7", "Large_Z_Exchange_v7_EN"]
+names = ["Large_Z_Exchange", "Large_Z_Exchange_EN"]
 zh, en = [(root / (n + ".tex")).read_text(encoding="utf-8") for n in names]
 tags = re.findall(r"\\tag\{([^}]+)\}", zh)
 assert tags == re.findall(r"\\tag\{([^}]+)\}", en)
 for tex in (zh, en):
     body = tex.split(r"\begin{document}", 1)[1]
-    assert body.count(r"\(") == inline and body.count(r"\[") == displays
+    # A line break with vertical spacing (\\[3pt]) is not a math delimiter.
+    assert body.count(r"\(") == inline == body.count(r"\)")
+    assert len(re.findall(r"(?<!\\)\\\[", body)) == displays == body.count(r"\]")
 links = []
 for name in names:
     with fitz.open(root / (name + ".pdf")) as pdf:

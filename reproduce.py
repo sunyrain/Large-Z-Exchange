@@ -1,4 +1,4 @@
-"""Check v7 in place. Rebuild only in a temporary directory."""
+"""Check the archive in place. Rebuild only in a temporary directory."""
 import argparse
 from hashlib import sha256
 import os
@@ -9,7 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent
-ZH = "Large_Z_Exchange_v7"
+ZH = "Large_Z_Exchange"
 EN = ZH + "_EN"
 ENV = dict(os.environ, PYTHONUTF8="1")
 
@@ -69,7 +69,7 @@ def compare_pdf(work, stem):
 
 
 def rebuild(stem):
-    with TemporaryDirectory(prefix="exchange_v7_") as temp:
+    with TemporaryDirectory(prefix="exchange_") as temp:
         work = Path(temp) / "source"
         source = ROOT / "source"
         if stem == EN:

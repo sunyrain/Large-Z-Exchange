@@ -14,7 +14,7 @@ $$
 
 1. 以下条件在 $K$ 的稍大紧邻域内成立。零能经典流从该邻域上方出发，除 Liouville 零测集外在任意有限时段上留在光滑部分。记 $p=|\xi|^2/2+V$，$Y$ 为轨道位置，$K_+$ 为该邻域，$d\Sigma=dx\,d\xi\,\delta(p)$。要求整个时间段内曾回到起点的初值合在一起仍为零测，不要求动量回到原值。等价地，
 $$
-\forall\,0<a<b<\infty,\qquad
+\forall\,0<a<b<\infty,\quad
 \Sigma\bigl(\{(x,\xi)\in p^{-1}(0):x\in K_+,\;
 \exists\,t,\ a\le |t|\le b,\ Y(t;x,\xi)=x\}\bigr)=0.
 $$

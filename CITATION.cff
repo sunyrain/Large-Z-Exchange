@@ -1,12 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite the preprint for the mathematical argument. For the scripts, also specify the version or commit."
+message: "Please cite the preprint for the mathematical argument. For the scripts, also specify the commit."
 type: software
 title: "Spherically symmetric ground-state densities and the exchange correction in large neutral atoms"
 authors:
   - family-names: Qiu
     given-names: Jiangjie
     affiliation: "Department of Chemical Engineering, Tsinghua University"
-version: "v7-en"
 date-released: "2026-12-15"
 repository-code: "https://github.com/sunyrain/Large-Z-Exchange"
 license: CC-BY-4.0
@@ -25,6 +24,5 @@ preferred-citation:
       given-names: Jiangjie
       affiliation: "Department of Chemical Engineering, Tsinghua University"
   year: 2026
-  version: "v7-en"
-  url: "https://github.com/sunyrain/Large-Z-Exchange/blob/v7-en/Large_Z_Exchange_v7_EN.pdf"
-  notes: "English edition of version 7, 15 December 2026. Chinese title: 中性大原子的球对称基态密度与交换修正。"
+  url: "https://github.com/sunyrain/Large-Z-Exchange/blob/main/Large_Z_Exchange_EN.pdf"
+  notes: "English preprint, 15 December 2026. Chinese title: 中性大原子的球对称基态密度与交换修正。"

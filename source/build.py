@@ -4,7 +4,7 @@ import re, os, sys, shutil
 os.chdir(Path(__file__).resolve().parent)
 tex_only = '--tex-only' in sys.argv
 plans={
- 'Large_Z_Exchange_v7':('中性大原子的球对称基态密度与交换修正',[
+ 'Large_Z_Exchange':('中性大原子的球对称基态密度与交换修正',[
  ('问题与主命题','opening'),('S　球对称密度的约束搜索','search'),('E　全局谱超额','energy'),('O　屏蔽区的带权比较','outer'),
  ('O、Y　同密度比较与远尾','tail'),('W　两个二次余项','quadratic'),('L　费米面的一阶抵消','linear'),
  ('R　定密度变分','radial'),('P　径向应力与势差','stress'),('J　共同径向势与交换积分','angular'),

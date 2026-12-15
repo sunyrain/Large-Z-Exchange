@@ -8,7 +8,7 @@ $$
 $Q$ 也计入两自旋。取 $\tau=(2\Phi)^{3/2}/(3\pi^2)$，$\int\tau=Z$。$U,X$ 沿用开头的约定。对正收缩 $P$ 置
 $$
 S_P=Q(1-P)Q+(1-Q)P(1-Q)=(P-Q)^2+P(1-P),
-\qquad
+\quad
 \epsilon(P)=\operatorname{Tr}H(P-Q)=\operatorname{Tr}|H|S_P.
 $$
 最后一个恒等式来自 $Q$ 与 $H$ 的共同谱分解。若 $\gamma$ 是密度 $n$ 的任意一体动能极小矩阵，则

@@ -5,7 +5,7 @@ import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-STEM = "Large_Z_Exchange_v7_EN"
+STEM = "Large_Z_Exchange_EN"
 CHAPTERS = [
     ("opening", "Problem and main theorem"),
     ("search", "S. Constrained search"),
@@ -27,7 +27,7 @@ CHAPTERS = [
 
 
 def navigation():
-    parts = [r"\subsection{Guide to the proof}", r"\begingroup\small\sffamily",
+    parts = [r"\subsection{Guide to the proof}", r"\begingroup\small",
              r"\newcommand{\navlink}[2]{\hyperref[chap:#1]{#2\hfill\pageref*{chap:#1}}}",
              r"\noindent\begin{minipage}[t]{0.47\linewidth}"]
     for i, (key, label) in enumerate(CHAPTERS[1:]):
@@ -44,7 +44,7 @@ def generate():
         source = (HERE / (key + ".md")).read_text(encoding="utf-8")
         source = (source.replace(r"\boldsymbol1", r"\mathbf{1}").replace(r"\boldsymbol 1", r"\mathbf{1}")
                   .replace(r"\mathscr", r"\mathcal").replace(r"\fint", r"\frac1{4\pi}\int"))
-        if key != "opening":
+        if key not in ("opening", "merge", "core"):
             tex += "\\clearpage\n"
         tex += r"\phantomsection\label{chap:" + key + "}\n"
         tex += r"\renewcommand{\parthead}{" + label + "}\n"

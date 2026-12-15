@@ -1,7 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,geometry,xcolor,fontspec,fancyhdr}
+\usepackage{titlesec}
 \usepackage[unicode=true,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=2]{hyperref}
-\geometry{left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=15pt}
+\geometry{margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt}
 \IfFileExists{NotoSerifCJKsc-Regular.otf}{%
   \setmainfont{NotoSerifCJKsc-Regular.otf}[BoldFont=NotoSerifCJKsc-Bold.otf]
   \setsansfont{NotoSansCJKsc-Regular.otf}[BoldFont=NotoSansCJKsc-Bold.otf]
@@ -27,55 +28,48 @@
 \XeTeXinterchartoks\han0={\hanzigap}
 \XeTeXinterchartoks\trailpun0={\hanzigap}
 \XeTeXinterchartokenstate=1
-\definecolor{teal}{HTML}{006E67}
-\definecolor{ink}{HTML}{122331}
+\definecolor{teal}{HTML}{164658}
+\definecolor{ink}{HTML}{000000}
 \definecolor{muted}{HTML}{4D606B}
-\hypersetup{pdftitle={中性大原子的球对称基态密度与交换修正},pdfauthor={邱江杰 (Jiangjie Qiu)},pdfsubject={Research manuscript, v7, 15 December 2026, CC BY 4.0}}
+\hypersetup{pdftitle={中性大原子的球对称基态密度与交换修正},pdfauthor={邱江杰 (Jiangjie Qiu)},pdfsubject={Research manuscript, 15 December 2026, CC BY 4.0}}
 \setcounter{secnumdepth}{0}
-\makeatletter
-\renewcommand\section{\@startsection{section}{1}{\z@}{-4pt}{12pt}{\sffamily\bfseries\color{ink}\LARGE}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-12pt}{5pt}{\sffamily\bfseries\color{teal}\large}}
-\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-9pt}{3pt}{\sffamily\bfseries\color{teal}\normalsize}}
-\makeatother
-\setlength{\parskip}{3pt plus 0.7pt minus 0.4pt}
-\setlength{\parindent}{0pt}
-\setlength{\emergencystretch}{2em}
-\linespread{1.212}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyhead[L]{\sffamily\small\textcolor{teal}{\textbf{LARGE-\(Z\) EXCHANGE}}\quad\textcolor{muted}{同密度渐近展开}}
-\fancyhead[R]{\sffamily\small\textcolor{muted}{\parthead}}
-\fancyfoot[L]{\sffamily\footnotesize\textcolor{muted}{2026.12.15 \quad 非相对论库仑体系 \quad / \quad Hartree 原子单位}}
-\fancyfoot[R]{\sffamily\small\textcolor{teal}{\thepage}}
-\pagestyle{fancy}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 中性大原子的球对称基态密度与交换修正}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.4pt plus .7pt}
+\setlength\emergencystretch{3em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\linespread{1.15}
 \newcommand{\parthead}{}
 \providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{2pt}}
 \raggedbottom\allowdisplaybreaks[1]
 \begin{document}
-\color{ink}
+\color{black}
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
 \phantomsection\label{chap:opening}
 \renewcommand{\parthead}{问题与主命题}
-\section{中性大原子的球对称基态密度与交换修正}
+\pdfbookmark[1]{中性大原子的球对称基态密度与交换修正}{title}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 中性大原子的球对称基态密度与交换修正\par}
+\vspace{7pt}
+{\large 邱江杰\par}
+{\small 清华大学化学工程系\par}
+{\small 2026 年 12 月 15 日\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
+\begingroup\small
 
-\begingroup
-\sffamily\small
+\noindent\textbf{摘要。}\enspace{}我们研究非相对论中性原子的精确系综交换能与局域密度近似在同一密度上的差。对所有球对称的基态系综密度，本文推导出一致的 \(Z\ln Z\) 渐近式。以 \(Z\ln Z/(108\pi^2)\) 为单位，正交换幅度的修正由库仑内区的 \(21\) 和屏蔽区的 \(-4\) 相加得到。证明的关键是控制两次替换。第一次从 Thomas--Fermi 势的谱投影转到同密度动能极小矩阵，第二次从一体交换转到系综约束搜索的右导数。
 
-Spherically symmetric ground-state densities and the exchange correction in large neutral atoms
-
-\par
-
-\textcolor{teal}{\textbf{邱江杰}\quad Jiangjie Qiu}\qquad 清华大学化学工程系\hfill v7\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}
-
-\par
-
-Department of Chemical Engineering, Tsinghua University
-
-\par
-\endgroup
-
-\textbf{摘要}　我们研究非相对论中性原子的精确系综交换能与局域密度近似在同一密度上的差。对所有球对称的基态系综密度，本文推导出一致的 \(Z\ln Z\) 渐近式。以 \(Z\ln Z/(108\pi^2)\) 为单位，正交换幅度的修正由库仑内区的 \(21\) 和屏蔽区的 \(-4\) 相加得到。证明的关键是控制两次替换。第一次从 Thomas--Fermi 势的谱投影转到同密度动能极小矩阵，第二次从一体交换转到系综约束搜索的右导数。
+\par\endgroup
 
 \subsection{原子与基态密度}
 
@@ -198,7 +192,7 @@ T=-\tfrac12\sum_i\Delta_i,\qquad W_{ee}=\sum_{i<j}|x_i-x_j|^{-1}.
 Q=\mathbf1_{H<0},\quad q=\rho_Q.
 \] \(Q\) 也计入两自旋。取 \(\tau=(2\Phi)^{3/2}/(3\pi^2)\)，\(\int\tau=Z\)。\(U,X\) 沿用开头的约定。对正收缩 \(P\) 置 \[
 S_P=Q(1-P)Q+(1-Q)P(1-Q)=(P-Q)^2+P(1-P),
-\qquad
+\quad
 \epsilon(P)=\operatorname{Tr}H(P-Q)=\operatorname{Tr}|H|S_P.
 \] 最后一个恒等式来自 \(Q\) 与 \(H\) 的共同谱分解。若 \(\gamma\) 是密度 \(n\) 的任意一体动能极小矩阵，则 \[
 0\le\epsilon(\gamma)\le\epsilon(G),\qquad
@@ -1343,7 +1337,7 @@ X_P(x)=\int \frac{|P(y,x)|^2}{|y-x|}\,dy,
 \def\labelenumi{\arabic{enumi}.}
 \item
   以下条件在 \(K\) 的稍大紧邻域内成立。零能经典流从该邻域上方出发，除 Liouville 零测集外在任意有限时段上留在光滑部分。记 \(p=|\xi|^2/2+V\)，\(Y\) 为轨道位置，\(K_+\) 为该邻域，\(d\Sigma=dx\,d\xi\,\delta(p)\)。要求整个时间段内曾回到起点的初值合在一起仍为零测，不要求动量回到原值。等价地， \[
-  \forall\,0<a<b<\infty,\qquad
+  \forall\,0<a<b<\infty,\quad
   \Sigma\bigl(\{(x,\xi)\in p^{-1}(0):x\in K_+,\;
   \exists\,t,\ a\le |t|\le b,\ Y(t;x,\xi)=x\}\bigr)=0.
   \]
@@ -2014,6 +2008,8 @@ F=\frac{9w((1+w^2)^2-4w^2z^2)}{32(1+3w^2)^2}.
  \sim \frac{9\mu Z}{8\pi^2}\frac{dr}{r},\qquad
  C_x=\tfrac34(3/\pi)^{1/3},\quad\mu=\frac{10}{81}.
 \] 两个尺度之间有 \((2/3)\ln Z\) 的对数长度，给出 \(3\mu/(4\pi^2)=10/(108\pi^2)\)。这是以核尺度截断的 TF 参考系数。B3 的计算显示，库仑环有限项中只有 \(1/7\) 来自短距离部分。其余部分要对完整的零能轨道积分。另有穿孔空间的屏蔽通量。仅凭核附近的局部梯度，无从读出这两项的和。
+
+\textbf{大语言模型（LLM）使用说明。} OpenAI Codex 将全部 16 章从中文译成英文，并协助排版、编写说明、绘图、编写核验脚本与 Lean 证明，以及整理存档元数据。英文译文尚未经过独立复核。
 
 \subsection{主要参考文献}
 

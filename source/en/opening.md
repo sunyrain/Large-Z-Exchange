@@ -1,12 +1,21 @@
-# Spherically symmetric ground-state densities and the exchange correction in large neutral atoms
+```{=latex}
+\pdfbookmark[1]{Spherically symmetric ground-state densities and the exchange correction in large neutral atoms}{title}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Spherically symmetric ground-state densities \\[3pt]and the exchange correction in large neutral atoms\par}
+\vspace{7pt}
+{\large Jiangjie Qiu\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 15 December 2026\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
+\begingroup\small
+```
 
-\begingroup
-\sffamily\small
-\textcolor{teal}{\textbf{Jiangjie Qiu}}\qquad Department of Chemical Engineering, Tsinghua University\par
-\textcolor{muted}{English preprint\quad v7-en\quad 15 December 2026}\hfill\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par
-\endgroup
+`\noindent\textbf{Abstract.}\enspace{}`{=latex}We compare exact ensemble exchange with the local density approximation at the same density in nonrelativistic neutral atoms. We derive a $Z\ln Z$ asymptotic formula uniform over all spherically symmetric ground-state ensemble densities. In units of $Z\ln Z/(108\pi^2)$, the correction to the positive exchange magnitude combines $21$ from the inner Coulomb region with $-4$ from the screened region. The proof controls two replacements. The first passes from the spectral projector of the Thomas–Fermi potential to a kinetic-energy minimizer at the prescribed density. The second passes from one-body exchange to the right derivative of the ensemble constrained search.
 
-**Abstract.** We compare exact ensemble exchange with the local density approximation at the same density in nonrelativistic neutral atoms. We derive a $Z\ln Z$ asymptotic formula uniform over all spherically symmetric ground-state ensemble densities. In units of $Z\ln Z/(108\pi^2)$, the correction to the positive exchange magnitude combines $21$ from the inner Coulomb region with $-4$ from the screened region. The proof controls two replacements. The first passes from the spectral projector of the Thomas–Fermi potential to a kinetic-energy minimizer at the prescribed density. The second passes from one-body exchange to the right derivative of the ensemble constrained search.
+```{=latex}
+\par\endgroup
+```
 
 ## The atom and its ground-state densities
 

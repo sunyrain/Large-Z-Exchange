@@ -3,7 +3,7 @@ from pathlib import Path
 import fitz, re
 if not __debug__:
     raise RuntimeError('Run the checks with assertions enabled.')
-for name in ['Large_Z_Exchange_v7']:
+for name in ['Large_Z_Exchange']:
  pdf=fitz.open(name+'.pdf')
  assert pdf.metadata['title']=='中性大原子的球对称基态密度与交换修正'
  assert pdf.metadata['author']=='邱江杰 (Jiangjie Qiu)'
@@ -29,6 +29,6 @@ for name in ['Large_Z_Exchange_v7']:
     tex=Path(name+'.tex').read_text(encoding='utf-8')
     for t in ['I','S1','S2','M2','II','T','G','B','J1','P8b','G1','M6','O13b','11a','9c','K3','S3','V']:
         assert tex.count(r'\tag{'+t+'}')==1,t
-    assert not re.search(r'\\textbackslash|\\\$\$|\\fint|\bF1\b|第 5.4 节|第五版|附录 D',tex)
+    assert not re.search(r'\\textbackslash|\\\$\$|\\fint|\bF1\b|第 5.4 节|第[一二三四五六七八九十0-9]+版|附录 D',tex)
     print('All 15 page-index links match chapter bookmarks. Checked principal equation tags.')
 print('All pages rendered. Checked margins, raw tex fragments, missing glyphs and page links.')

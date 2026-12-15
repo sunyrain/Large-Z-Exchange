@@ -1,13 +1,21 @@
-# 中性大原子的球对称基态密度与交换修正
+```{=latex}
+\pdfbookmark[1]{中性大原子的球对称基态密度与交换修正}{title}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries 中性大原子的球对称基态密度与交换修正\par}
+\vspace{7pt}
+{\large 邱江杰\par}
+{\small 清华大学化学工程系\par}
+{\small 2026 年 12 月 15 日\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
+\begingroup\small
+```
 
-\begingroup
-\sffamily\small
-Spherically symmetric ground-state densities and the exchange correction in large neutral atoms\par
-\textcolor{teal}{\textbf{邱江杰}\quad Jiangjie Qiu}\qquad 清华大学化学工程系\hfill v7\quad\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par
-Department of Chemical Engineering, Tsinghua University\par
-\endgroup
+`\noindent\textbf{摘要。}\enspace{}`{=latex}我们研究非相对论中性原子的精确系综交换能与局域密度近似在同一密度上的差。对所有球对称的基态系综密度，本文推导出一致的 $Z\ln Z$ 渐近式。以 $Z\ln Z/(108\pi^2)$ 为单位，正交换幅度的修正由库仑内区的 $21$ 和屏蔽区的 $-4$ 相加得到。证明的关键是控制两次替换。第一次从 Thomas–Fermi 势的谱投影转到同密度动能极小矩阵，第二次从一体交换转到系综约束搜索的右导数。
 
-**摘要**　我们研究非相对论中性原子的精确系综交换能与局域密度近似在同一密度上的差。对所有球对称的基态系综密度，本文推导出一致的 $Z\ln Z$ 渐近式。以 $Z\ln Z/(108\pi^2)$ 为单位，正交换幅度的修正由库仑内区的 $21$ 和屏蔽区的 $-4$ 相加得到。证明的关键是控制两次替换。第一次从 Thomas–Fermi 势的谱投影转到同密度动能极小矩阵，第二次从一体交换转到系综约束搜索的右导数。
+```{=latex}
+\par\endgroup
+```
 
 ## 原子与基态密度
 
