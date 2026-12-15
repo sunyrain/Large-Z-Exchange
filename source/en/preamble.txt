@@ -6,7 +6,7 @@
 \definecolor{teal}{HTML}{164658}
 \definecolor{ink}{HTML}{000000}
 \definecolor{muted}{HTML}{4D606B}
-\hypersetup{pdftitle={Spherically symmetric ground-state densities and the exchange correction in large neutral atoms},pdfauthor={Jiangjie Qiu},pdfsubject={English preprint, 15 December 2026, CC BY 4.0},pdflang={en}}
+\hypersetup{pdftitle={Spherically symmetric ground-state densities and the exchange correction in large neutral atoms},pdfauthor={Jiangjie Qiu},pdfsubject={Preprint, 15 December 2026, CC BY 4.0},pdflang={en}}
 \setcounter{secnumdepth}{0}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape Exchange correction in large neutral atoms}

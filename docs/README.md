@@ -24,7 +24,7 @@ For formal verification, install the toolchain and Mathlib cache described in th
 python checks/reproduce.py --rebuild
 ```
 
-Rebuild the preprint from its chapters and compare each rendered page. The [build notes](../README.md#rebuild-the-english-preprint) list the Pandoc, XeLaTeX and font requirements.
+Rebuild the preprint from its chapters and compare each rendered page. The [build notes](../README.md#rebuild-the-preprint) list the Pandoc, XeLaTeX and font requirements.
 
 ## Build and inspect
 

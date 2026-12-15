@@ -1,4 +1,4 @@
-"""Check the English document in the current directory, including its chapter index."""
+"""Check the document in the current directory, including its chapter index."""
 from pathlib import Path
 import re
 import sys

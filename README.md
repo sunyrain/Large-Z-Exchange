@@ -61,7 +61,7 @@ python verify.py --full
 
 **Scope.** The manuscript awaits independent review. These checks cover selected algebra and document consistency. The infinite-dimensional variational arguments and semiclassical remainder estimates still require mathematical review.
 
-### Rebuild the English preprint
+### Rebuild the preprint
 
 Use Pandoc 3.1.11.1 and XeLaTeX with Latin Modern (tested with MiKTeX 25.12). The rebuild generates the preprint from the [16 chapters](source/en/).
 
@@ -75,11 +75,11 @@ For editing, run `python source/en/build.py` to write the new TeX and PDF in `so
 
 ## Use of large language models (LLMs)
 
-OpenAI Codex translated the 16 chapters into English and assisted with typesetting, documentation, figures, verification scripts, the Lean proofs and deposit metadata. The translation has not been independently reviewed.
+OpenAI Codex assisted with manuscript preparation, typesetting, documentation, figures, verification scripts, Lean proofs and deposit metadata.
 
 ## Citation and license
 
-Jiangjie Qiu (2026). *Spherically symmetric ground-state densities and the exchange correction in large neutral atoms*. English preprint. See [CITATION.cff](CITATION.cff).
+Jiangjie Qiu (2026). *Spherically symmetric ground-state densities and the exchange correction in large neutral atoms*. Preprint. See [CITATION.cff](CITATION.cff).
 
 © 2026 Jiangjie Qiu. The manuscript and original repository materials, including the scripts and figures, are licensed under [CC BY 4.0](LICENSE). Third-party works, fonts and software retain their own terms.
 

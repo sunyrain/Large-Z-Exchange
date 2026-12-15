@@ -1,4 +1,4 @@
-"""Generate the standalone English preprint from its 16 chapters."""
+"""Generate the standalone preprint from its 16 chapters."""
 from pathlib import Path
 import argparse
 import re
