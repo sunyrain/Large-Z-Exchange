@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,geometry,xcolor,fontspec,fancyhdr}
 \usepackage{titlesec}
-\usepackage[unicode=true,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=2]{hyperref}
+\usepackage[unicode=true,colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksdepth=3]{hyperref}
 \geometry{margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt}
 \definecolor{teal}{HTML}{164658}
 \definecolor{ink}{HTML}{000000}

@@ -35,6 +35,20 @@ D\mathcal N_F(Y)=Y-F\,\frac{F\cdot Y}{m}.
 $$
 On the support of the increment, $a$ is bounded below by a positive constant. The algebra property of one-dimensional $H^1$ makes every such finite-parameter variation smooth in the kinetic norm, including the common rescaling of all remaining columns. The angular momentum term has the same control. Smoothness of the column operator in Hilbert–Schmidt norm gives trace-norm differentiability of the Gram matrices to every fixed order.
 
+To justify this for infinitely many columns fix $I\Subset(0,\infty)$ containing the supports of all increments $Y_j$ in its interior. For $Y(t)=\sum_j t_jY_j$ the common multiplier on $I$ is
+$$
+ b(t)=\left(1+\frac{2F\cdot Y(t)+|Y(t)|^2}{m}\right)^{-1/2}.
+$$
+The perturbation of one is small in the scalar Banach algebra $H^1(I)$ and vanishes near the endpoints. The power series converges there for small parameters, and extension of $b(t)-1$ by zero preserves $H^1$. Multiplication by a scalar $b$ is bounded on $H^1(I;\ell^2)$ with norm at most $C_I\|b\|_{H^1}$ by the product rule and one-dimensional embedding. It also commutes with the diagonal angular weight $\sqrt{L_\ell}/r$, so the weighted $L^2$ term requires only $\|b\|_\infty$. These estimates apply to every parameter derivative and do not involve the number of columns. Outside $I$ the variation leaves $F$ unchanged.
+
+In particular the column maps $T_\ell$ with columns $f_{\ell i}$ vary smoothly in the direct sum with squared norm $\sum_\ell d_\ell\|T_\ell\|_{\rm HS}^2$. The bound
+$$
+ \sum_\ell d_\ell\|T_\ell^* S_\ell\|_1
+ \le\left(\sum_\ell d_\ell\|T_\ell\|_{\rm HS}^2\right)^{1/2}
+     \left(\sum_\ell d_\ell\|S_\ell\|_{\rm HS}^2\right)^{1/2}
+$$
+gives the claimed differentiability of all Gram blocks together, including operator-norm control uniform in $\ell$. The lower bound on $m$ is needed only on $I$.
+
 Let $\mathcal L Y$ denote the first variation of the blocks $P_\ell G_\ell P_\ell$ under (4). Pair symmetric matrices by $\langle C,H\rangle_d=\sum_\ell d_\ell\operatorname{Tr}(C_\ell H_\ell)$. The following fact determines the availability of multipliers.
 
 **Range of the full-block variation.** If a fractional column exists, $\mathcal L$ is onto. If all columns are full, its range is the hyperplane $\operatorname{Tr}_d H=\sum_\ell d_\ell\operatorname{Tr}H_\ell=0$.

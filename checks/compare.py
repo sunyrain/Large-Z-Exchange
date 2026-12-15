@@ -36,6 +36,14 @@ def check():
     displays = inline = tags = 0
     for key, section in zip(keys, sections[2::2]):
         source = read(SOURCE / (key + ".md"))
+        # The builder appends one navigation heading to the opening chapter.
+        if key == "opening":
+            assert section.count(r"\subsection{Guide to the proof}") == 1
+        for depth, command in enumerate(("section", "subsection", "subsubsection"), 1):
+            headings = re.findall(r"^" + "#" * depth + r" +\S", source, re.M)
+            extra = int(key == "opening" and depth == 2)
+            assert len(headings) + extra == section.count("\\" + command + "{"), f"{key}: {command} headings"
+        assert r"\#\#\#" not in section, f"{key}: unparsed heading"
         equations = re.findall(r"\$\$(.*?)\$\$", source, re.S)
         expressions = re.findall(r"\$(.*?)\$", re.sub(r"\$\$.*?\$\$", "", source, flags=re.S), re.S)
         # A line break with extra space is not a display delimiter.

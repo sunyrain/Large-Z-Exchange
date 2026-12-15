@@ -139,7 +139,61 @@ $$
 (1-B)(Db)^w+(Db)^w(1-B)&=\sum_j C_j^*C_j+O(\lambda^2 M^C).
 \end{aligned}
 $$
-The kinetic part of the first formula is exact on the untruncated kernel. The potential difference expanded about the midpoint through second order leaves a cubic remainder, giving the stated precision after division by $\lambda$. The second formula follows by pairwise cancellation of the antisymmetric first-order Weyl products. All symbols are supported where $r\gtrsim M^{-2}$ and $r+|\xi|\lesssim M$ with each derivative bounded by a power of $M$. Thus the potential is smooth in the cutoff tube and outside it we integrate by parts in momentum any fixed number of times. Specifically, kernel derivatives in $\lambda\partial$ through any fixed order are bounded by $C_N\lambda^{-3}M^{C_N}(1+|x-y|/\lambda)^{-N}$ with cutoff derivatives costing fixed powers of $M$. The cubic remainder gains $|x-y|^3$ and Schur integration gives $O(\lambda^3 M^C)$. The usual second-order Weyl product remainder estimate needs only finitely many similar seminorms. Both endpoints of the truncated kernel avoid the singularity. Apply the commutator identity first on the operator domain and extend by continuity.
+Here and below $O(\lambda^2M^C)$ denotes an operator bound, before application to the initial Hilbert–Schmidt operator. We prove both estimates with a finite number of derivatives. This avoids a symbol expansion with an uncontrolled number of powers of $M$.
+
+**The symbol bounds.** In the joint energy and angular support, $r\ge cM^{-2}$, $r\le C M$ and $|\xi|\le CM$. Equation (2) gives $|\partial_x^jV_R|\le C_jM^{2+2j}$ there. In particular a first spatial derivative of the energy transition can cost $M^8$. The factors $l^{-2}$ and $r^{-1}$ in the symbol formulas are bounded by $CM^2$. Applying the product and chain rules a prescribed number of times therefore costs only a fixed polynomial. The same is true for the square roots in §3.2, since the flat transition factors are differentiated as smooth functions of one rescaled variable. The remaining square roots have arguments bounded away from zero on the supports in question. For each fixed $m$ we thus have, uniformly over the times, centers and signs,
+$$
+ \max_{d\in\{b,\partial_t b,Db,c_1^{\,\rm sq},\ldots,c_J^{\,\rm sq}\}}
+ \sum_{|\alpha|\le m}
+ \big(\|\partial^\alpha d\|_\infty+
+      \|\partial^\alpha d\|_1+\|\partial^\alpha d\|_2\big)
+ \le C_m M^{K_m}.
+$$
+Here $c_j^{\,\rm sq}$ denotes the $j$th square factor $c_j$ of §3.2, distinct from the speed constant. The phase-space volume is at most $CM^6$. The assertion also holds for the symbols $a,q$ in §3.1 and $a\nu_z$. For $q$, the quotient $(1-\theta(M^4p))/p$ equals $M^4$ times a smooth function of $M^4p$ with bounded derivatives.
+
+**Truncating the kernel.** Write $X=(x+y)/2$, $v=x-y$ and let
+$$
+ K_d(x,y)=(2\pi\lambda)^{-3}\int e^{iv\cdot\xi/\lambda}d(X,\xi)\,d\xi,
+ \qquad \widetilde K_d=\chi(M^6v)K_d .
+$$
+In this paragraph $\chi$ is real, even, supported in the unit ball and equal to one on the half ball. The quantizations in the energy identity have kernel $\widetilde K_d$. Momentum integration by parts gives, for fixed $m$ and $|\alpha|+|\beta|\le2$,
+$$
+ |(\lambda\partial_x)^\alpha(\lambda\partial_y)^\beta K_d|
+ \le C_m\lambda^{-3}M^{K'_m}(1+|v|/\lambda)^{-m}.
+$$
+Differentiating the exponential inserts a momentum, and differentiating the symbol is covered by the preceding bounds. Schur's test, with $v=\lambda u$, bounds a kernel of this form multiplied by $|v|^j$ by $C\lambda^jM^C$ for $m>3+j$. Squaring and integrating also gives $C\lambda^{j-3/2}M^C$ in Hilbert–Schmidt norm, using the midpoint support. Where the tube cutoff differs from one or has a nonzero derivative, insert $1\le (2M^6|v|)^j$. Consequently removal or insertion of this cutoff costs $O(\lambda^jM^{C_j})$ in operator norm for any *fixed* $j$, with the additional factor $\lambda^{-3/2}$ in Hilbert–Schmidt norm. This is a two-parameter estimate. We never require it to be small for arbitrary $M$ at fixed $\lambda$.
+
+**The differential commutator.** Before truncation, $\Delta_x-\Delta_y=2\nabla_X\cdot\nabla_v$, so the kinetic part of $i[H,B]/\lambda$ has symbol $\xi\cdot\partial_X b$. After truncation the additional kernel, apart from the sign $\varepsilon$, is
+$$
+ -i\lambda\,\nabla_v[\chi(M^6v)]\cdot\nabla_X K_b .
+$$
+Terms involving a second derivative of the cutoff cancel. The displayed term is bounded in operator norm by $C\lambda^2M^C$ by the preceding tail estimate with $j=2$ applied to $\lambda\nabla_X K_b$. Throughout the retained tube the segment from $y$ to $x$ stays at radius at least $cM^{-2}/2$ for large $M$. Hence
+$$
+ V_R(x)-V_R(y)=v\cdot\nabla V_R(X)+E(X,v),
+ \qquad |E(X,v)|\le C M^8|v|^3 .
+$$
+Momentum integration by parts converts the linear term into $-\nabla V_R\cdot\partial_\xi b$. Schur's estimate with $j=3$ and division by $\lambda$ bound the remainder by $C\lambda^2 M^C$. This proves the first identity. In this argument the potential is multiplied only by the retained kernel. Applying a tail estimate to an untruncated singular potential would require a different justification.
+
+**A finite product estimate.** To see the precise cancellation in the second identity, temporarily use untruncated Weyl operators $\operatorname{Op}(d)$. Absorb Fourier normalization into the coefficients $\widehat d(\alpha)$ in $d(X,\xi)=\int e^{i\alpha\cdot(X,\xi)}\widehat d(\alpha)\,d\alpha$. For $\alpha=(u,v)$ the corresponding operator is the unitary
+$$
+ W_\alpha f(x)=e^{iu\cdot(x+\lambda v/2)}f(x+\lambda v).
+$$
+Thus $W_\alpha W_{\alpha'}$ equals $W_{\alpha+\alpha'}$ times $\exp(i\lambda(v\cdot u'-u\cdot v')/2)$. Reversing the order conjugates this factor. The elementary inequality $|1-\cos t|\le t^2/2$ gives
+$$
+ \begin{aligned}
+ &\|\operatorname{Op}(d)\operatorname{Op}(e)+
+ \operatorname{Op}(e)\operatorname{Op}(d)-2\operatorname{Op}(de)\|\\
+ &\qquad\le C\lambda^2
+ \||\alpha|^2\widehat d\|_1\,
+ \||\alpha|^2\widehat e\|_1
+ \le C\lambda^2 M^C .
+ \end{aligned}
+$$
+For example applying $(1-\Delta_{X,\xi})^5$ before taking the Fourier transform suffices for each weighted $L^1$ bound in six variables. A constant symbol is handled exactly. Restore all tube cutoffs with $j=2$ and use the same estimate for each square. Real even truncation in the difference variable preserves self-adjointness for a real symbol. Now $2(1-b)Db=\sum c_j^2$ gives the second identity.
+
+For the initial Hilbert–Schmidt estimate below use $|e^{it}-1|\le |t|$ instead. The Fourier transform of the product error symbol is bounded by $C\lambda$ times the convolution of $|\alpha||\widehat d|$ and $|\alpha||\widehat e|$. Young's $L^1*L^2$ bound and Plancherel give $O(\lambda M^C)$ in symbol $L^2$. Weyl quantization multiplies this norm by $(2\pi\lambda)^{-3/2}$. Multiplication by $\nu_z$ on the right of $a^w$ obeys the same bound directly by replacing $\nu_z(y)$ by $\nu_z(X)$ in its kernel, at cost $CM^C|v|$. Thus the principal term for $(1-B(0))A_z$ is indeed zero, with a controlled remainder.
+
+For each fixed pair of parameters the truncated smooth kernels send $L^2$ into smooth functions compactly supported away from the origin. They and their adjoints therefore preserve the operator domain. The derivative calculation below is first made on that domain, where the displayed commutator is the actual commutator. Its bounded extension and unitarity let us integrate the inequality and pass by density to arbitrary initial data.
 
 For $u(t)=U(\varepsilon t)u_0$ this yields
 $$
@@ -169,7 +223,11 @@ Local norms use the larger ball in (5a). Indeed test the equation with the squar
 $$
 C(M^{-1/12}+M^{-2}+\lambda M^C).
 $$
-Only finite orders enter. Choose $\beta>0$ so that for $M\le\lambda^{-\beta}$ the last term is at most $M^{-1}$, giving (4).
+To make the order of choices explicit, the estimates above used at most the second product remainder, finitely many derivatives for the short-time estimate (5), and fixed kernel moments through order three. The number of initial pieces, their derivative bounds, the length of the integration interval and the localization in §3.4 contribute further fixed powers of $M$. Take $K$ larger than the exponents of all the resulting errors of the form $\lambda M^C$ after summation, also including the finite powers needed in §3.1. Fix
+$$
+ 0<\beta<\min\{1/10,1/(K+1)\}.
+$$
+Then $M\le\lambda^{-\beta}$ implies $\lambda M^K\le M^{-1}$, and the radius interval in (4) is nonempty. No estimate used in choosing $K$ depends on $\beta$. This proves (4).
 
 For each relative distance annulus choose
 $$
@@ -261,16 +319,47 @@ $$
 $$
 Indeed $\psi-A$ leaves only the polar caps on the energy surface, and $(1-\chi_0(H_R))b(H_R/\lambda)A$ is negligible to arbitrary order. After fixing $\epsilon,T$, use symbol cutoffs at scales independent of $\lambda$. Choose $g$ converging locally with the smooth potentials as $R$ tends to zero.
 
+**Localized traces at the threshold.** The order of localization matters for $R=0$. For the rest of this section keep the spatial support of $\psi$ inside $\{\phi=1\}$, enlarging the plateau initially if necessary. Use the Hilbert–Schmidt inner product of $B_R\psi$ and $cB_R\psi$ to define the trace in (11). The spectral theorem and the short-time majorant bound both norms by $C_\tau(1+\|c\|_\infty)\lambda^{-1}$. Their product is trace class by the ideal inequality, with no need for a trace of $B_R$ alone. The full negative projector also satisfies
+$$
+ \|P_R\psi\|_{\rm HS}^2=\int|\psi(x)|^2 P_R(x,x)\,dx\le C\lambda^{-3}.
+$$
+For the pure Coulomb operator this follows first for finite spectral sums from E and then by monotone convergence. The complementary local Hilbert–Schmidt tail tends to zero for each fixed $\lambda$. No uniform truncation in the principal quantum number is used. The improved norm $O_\delta(\lambda^{-1})$ in the far comparison follows only after discarding the short-time contribution on the support of $W_\delta$. In particular the uniform product approximation of the weight is applied to $B_R$ after that comparison.
+
+**One compact flow tube.** Fix $\epsilon,T_1$ and the initial annulus. For $R=0$ and $p=0$ the restriction $l\ge\epsilon$ gives $r\ge\epsilon^2/2$ and $|\xi|\le2/\epsilon$. Enlarge the resulting bounded flow region slightly without meeting the pole. The vector fields there converge with all fixed derivatives by (2). Integrating the difference of two flow equations and using Gronwall's inequality gives a bound $C_{\epsilon,T_1}$ times the sum of the initial displacement and the $C^1$ potential difference. A first-exit argument gives the same tube for the perturbed trajectories, including a small fixed thickening in energy. The variational equations give convergence of derivatives on still smaller compact sets. The strict separation on the compact time interval away from zero persists by the same argument.
+
+In detail choose $g_R$ as the product of an angular cutoff zero below $\epsilon$ and one above $2\epsilon$, a fixed smooth energy cutoff applied to $p_R=|\xi|^2/2+V_R$ in this thickening, and a position cutoff equal to one near the support of $\psi$. The energy cutoff is one near zero. The symbols $a_R=\psi g_R$ converge in every fixed symbol seminorm, even if $R$ tends to zero more slowly than $\lambda$. We always propagate with $p_R$ itself. Estimating the difference of the two quantum propagators by a norm bound proportional to $R/\lambda$ would lose this uniformity.
+
+To verify the cutoff replacement, write the error as
+$$
+ b(H_R/\lambda)\chi_0(H_R)(\psi-A)
+ +b(H_R/\lambda)(\chi_0(H_R)-1)A .
+$$
+The second multiplier is $O_{\tau,T,N}(\lambda^N)$ and $\|A\|_{\rm HS}=O(\lambda^{-3/2})$. For the square of the first norm majorize $|b|^2$ by the short-time majorant of B1. The leading coefficient after multiplication by $\lambda^2$ is bounded by a constant times the energy surface integral of $|\psi|^2(1-g_R)^2$. The two caps have area $O(\epsilon^2)$ uniformly since radius and speed are bounded below. The remainder tends to zero at fixed cutoffs. The trace change after this replacement is $O_\tau(\epsilon)+o_{\epsilon,T,\tau}(1)$ by the product inequality, with the weight norms understood.
+
 ### 5.2. Fixed-time transport using only the principal symbol
 
-If $D=d^w$ quantizes a real symbol supported in the good set, then on the required fixed time interval
+Use a symmetric spatial kernel cutoff so thin that the endpoints of every transported symbol remain in the smooth collar. Let $D_s$ quantize $d_s=d\circ\Phi_R^{-s}$ with this cutoff. The flow bounds above and $\partial_s d_s=-H_{p_R}d_s$ are uniform on the fixed interval. Define
 $$
-U(s)D=(d\circ\Phi_R^{-s})^w U(s)+O_{\rm HS}(\lambda^{1/2}).
-\tag{11a}
+ E_s=\partial_sD_s+(i/\lambda)[H_R,D_s].
 $$
-Indeed the transported symbol satisfies $\partial_s d_s+H_p d_s=0$. As in §3.3 expand the potential difference to second order at the kernel midpoint. The remainder multiplies the kernel by $O(|x-y|^3/\lambda)$. The kernel is bounded by $C_N\lambda^{-3}(1+|x-y|/\lambda)^{-N}$ with midpoint in a fixed compact set, so the remainder has Hilbert–Schmidt norm $O(\lambda^{2-3/2})$. Cutting off outside a fixed thin tube costs arbitrarily high order, and both variables avoid the singularity inside. Unitarity and Duhamel give (11a).
+In §3.3 take fixed support and tube widths depending on $\epsilon,T_1$. The leading terms cancel, and the remainder satisfies
+$$
+ \|E_s\|_{\rm HS}^2
+ \le C\lambda^{-6}\int_{\text{fixed compact}}dX
+ \int \frac{|v|^6}{\lambda^2}(1+|v|/\lambda)^{-12}\,dv
+ +O_N(\lambda^N)\le C'\lambda .
+$$
+Here $v$ denotes the endpoint difference, and the tube transition contributes the rapid error. All constants are independent of $R$ in the chosen range. This computation holds for the Friedrichs operator even when $R=0$, since the commutator differentiates a kernel avoiding the pole in both variables. On its domain,
+$$
+ U(-s)D_sU(s)-D=\int_0^s U(-v)E_v U(v)\,dv .
+$$
+The right side converges in Hilbert–Schmidt norm by unitarity and continuity of the kernels in that norm. The identity extends to $L^2$ by density. Hence, for signed times,
+$$
+ U(s)D=(d\circ\Phi_R^{-s})^w U(s)+O_{\rm HS}(\lambda^{1/2}).
+ \tag{11a}
+$$
 
-Use (11a) once on either side and one principal-symbol multiplication by $c$ in between to get
+Apply (11a) both to $a$ and to $d_t=a(c\circ Y_R(t))$, the latter with $t$ held fixed during transport. The two transported principal symbols differ by the factor $c(x)$ at the output. In the kernel the replacement $c(x)\mapsto c((x+y)/2)$ costs $C|x-y|$ and thus $O_{\rm HS}(\lambda^{-1/2})$. This proves
 $$
 cU(t)A=U(t)D_t+O_{\rm HS}(\lambda^{-1/2}),
 \qquad D_t=(c(Y_R(t;z,\xi))a(z,\xi))^w .
@@ -284,7 +373,19 @@ $$
 
 For $v_0\le |v|\le 2T_1$ partition the symbols of $A,D_t$ spatially into finitely many fixed pieces of diameter less than one tenth the separation. Choose the kernel tube even thinner. Disjoint input supports give zero Hilbert–Schmidt inner product since $U(v)$ acts only on the output. For overlapping inputs propagate the relevant piece of $D_t$ by (11a). Its principal output support is disjoint from that of the corresponding $A$ piece. Pairing the remainder and multiplying by $\lambda^2$ costs at most $C\lambda^2\lambda^{-3/2}\lambda^{1/2}=C\lambda$. This removes time differences away from zero.
 
-Use a smooth cutoff near $v=0$. As in B1, Eq. (2), apply stationary phase in $v$ and energy, evaluating the amplitude at $v=0$. The fixed smooth compact support of $A,D_t$ makes this uniform in $t$ and valid for complex time weights. Stationary phase gives $2\pi\lambda$, which multiplied by $\lambda^2(2\pi)^{-2}(2\pi\lambda)^{-3}$ yields $(2\pi)^{-4}$. The energy surface product is $a^2 c(Y_R(t))$ and the time weight is $|\widehat b(t)|^2$. Take $R,\lambda\to0$ first, then $\epsilon\downarrow0$, to obtain (11).
+**Near the time diagonal.** The Fourier integrals above are legitimate in the Hilbert–Schmidt class. Indeed $U(s)A$ is continuous in this norm by finite-rank approximation and $\widehat b$ is integrable with compact support. Before expanding the left factor, the integrated substitution on the right costs at most $C\lambda^2\lambda^{-1}\lambda^{-1/2}$. After that substitution the two Hilbert–Schmidt norms at fixed times are each $O(\lambda^{-3/2})$. This is sufficient for Fubini at fixed $\lambda$, but would lose the small error if used one step earlier.
+
+Choose the time-difference cutoff equal to one near zero with support in the local phase chart. The preceding separation argument is valid down to any smaller fixed positive time outside this plateau. For small $v$ the localized trace has phase $\Phi_R(v,x,\xi)-x\cdot\xi$ in the convention of B1 §4. The kernel of $U(v)D_t$ is obtained by transporting the initial symbol $d_t$ in that chart. Acting on the left with $A^*$ multiplies its leading amplitude by $\bar a(x,\partial_x\Phi_R)$. This follows by stationary phase in the intermediate position and momentum, with invertible mixed block at zero time. The extra amplitudes are $O(\lambda)$ in every fixed seminorm, uniformly on the fixed tubes. One may construct to any finite order before taking a trace, using the endpoint estimates of B1 §7 or pairing the residual with $A$ in Hilbert–Schmidt norm. The leading trace amplitude at $v=0$ is $\bar a d_t$ and the prefactor is $(2\pi\lambda)^{-3}$.
+
+Use the energy coordinate $E=p_R(x,\xi)$ and momentum direction $\omega$, for which $d\xi=\sqrt{2(E-V_R(x))}\,dE\,d\omega$. The speed stays bounded below. The trace phase is
+$$
+ -v E+v^2 G_R(v,x,E,\omega)
+$$
+with uniformly bounded smooth $G_R$ by Taylor's formula. Shrink the fixed time chart so $E'=E-v G_R$ has Jacobian bounded below by $1/2$ and equal to one at $v=0$. The phase is then exactly $-vE'$. For a compact smooth amplitude $F$ the two-variable integral equals $2\pi\lambda F(0,0)+O(\lambda^2)$, by Fourier inversion in $E'$ and Taylor expansion in $v$. The bound uses finitely many common seminorms. In particular the $O(\lambda)$ amplitude corrections gain the same time-diagonal factor. The main prefactor becomes
+$$
+ \lambda^2(2\pi)^{-2}(2\pi\lambda)^{-3}\,2\pi\lambda=(2\pi)^{-4}.
+$$
+At the critical set the integrand contains $|\widehat b(t)|^2 |a_R|^2 c(Y_R(t))$. In the $(x,\omega)$ coordinates just used, compactness and convergence of the flows give dominated convergence of this surface integral as $R\to0$. Thus at fixed $\epsilon,T,\tau$ the same leading term works on every joint sequence $R,\lambda\to0$ and on the axis $R=0$. Let $\epsilon\downarrow0$ using the cap estimate to obtain (11). Only after this limit is the large time cutoff removed.
 
 Equation (11) has the same limit for $R=0$. Subtract and let $T\to\infty$ to obtain (10). Combining (8)–(10), fix $\delta$, then take $R,\lambda\to0$ and finally $\delta\to0$. If $E$ denotes the difference in (1) after removing the two explicit terms, we have
 $$
@@ -296,6 +397,10 @@ This is (1), with explicit constant independent of $\delta$.
 ## 6. Localization across scales and extreme radii
 
 On a fixed rescaled annulus where $U$ and all derivatives are uniformly bounded, the local lemma in E applies to $-\eta^2\Delta/2+U$ with $0<\eta\le1$. Arbitrary-order decay of the deep negative spectrum uses only a slightly larger neighborhood, independently of total negative rank. Localize the other smooth compact energy cutoffs by the nested resolvent commutators of B1 §7. We now treat both ends of the sum.
+
+**What is uniform in the exterior dilation.** For a fixed closed annulus choose two successively larger ones, still avoiding zero. On the largest the rescaled potentials $U_R(z)=R^4V(Rz)$ and their derivatives of any prescribed finite orders are bounded independently of $R\ge R_0$, by the TF equation and tail. Multiply by a smooth cutoff supported there and equal to one on the middle annulus. This defines a globally smooth replacement with those same bounds. The original potential behaves as $-R^3/|z|$ close to the pole. There is no assumption that $R^3$ is bounded by a power of $\eta^{-1}$.
+
+In B1 §7.1 take $P_1$ with the original potential and $P_2$ with the replacement. The identity there uses $[\theta,P_2]$ only on the middle annulus, and the remaining singular resolvent occurs under the global $L^2$ bound $|\operatorname{Im}z|^{-1}$. For separated endpoints, one in the inner annulus and one outside the middle annulus, the one-sided derivative estimate of §7.2 gives the unrestricted output bound for a localized smooth energy cutoff. The low tail is handled using E on the same annuli. At short times the fixed smooth energy band stays in the middle annulus by the common speed bound. Thus the parametrix errors, the diagonal window estimate and the constant in the compact-region upper bound depend on neither $R$ nor a global spectral lower bound. In this last application no time interval growing with $R$ and no quantitative null-return hypothesis is needed. The same localization with parameter $\lambda$ works for $V_R$ down to $R=0$ on every fixed inner annulus.
 
 **Exterior.** For original radius $R\gg1$ use potential $U_R(z)=R^4 V(Rz)$ and parameter $\eta=hR$. The neutral TF tail $V(r)\sim-c_\infty r^{-4}$ and the equation show that $U_R$ is strictly negative with uniform bounds of all orders on fixed rescaled annuli. For small $\eta$ use only the compact-region $O$ version without a no-return assumption. On each annulus,
 $$

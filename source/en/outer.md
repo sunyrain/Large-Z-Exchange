@@ -44,6 +44,13 @@ $$
 $$
 These projectors are measurable in the parameter. The potential has relative bound zero, so the resolvent is norm-continuous on compact intervals of $\nu$. Approximate the negative half-line indicator pointwise by bounded continuous functions. Equation (O4) is a short-time local Weyl estimate on the diagonal. Scaling length by $R$ and energy by $\nu R^{-4}$ gives semiclassical parameter $R/\sqrt\nu$. The normalized potential on the unit annulus is uniformly smooth and negative, bounded away from zero. The pointwise remainder is $O(R^{-3}(R/\sqrt\nu)^{-2})$, using the local lemma in E for deep negative energies. The projector $Q_\nu$ has finite rank for each $\nu$ by $\int\Phi^{3/2}<\infty$ and the Cwikel–Lieb–Rozenblum bound. For $r\ge1$ and $\nu=1$ the same local lemma with $k=K_0/r$ and $K_0$ fixed sufficiently large gives $q\le C r^{-3}$.
 
+**Uniformity for unbounded coupling.** The dilation $x=Rz$ and division by $\nu R^{-4}$ give the operator $-\eta^2\Delta_z/2-R^4\Phi(Rz)$, $\eta=R/\sqrt\nu$. The normalized potential is independent of $\nu$. On the enlarged annulus one has $R/h$ bounded below by a fixed positive constant, so TF scaling, the tail equation and compactness on the intervening scales give uniform smooth bounds and a uniform lower speed at energy zero. Also $\eta\le 2R$, which is small throughout the stated range for large $Z$. Use one fixed smooth energy band and the local comparison of B1 §7 before smoothing the threshold. The smoothed diagonal per spin is
+$$
+ (2\pi\eta)^{-3}\frac{4\pi}{3}
+       (2R^4\Phi(Rz))^{3/2}+O(\eta^{-1})
+$$
+by B1 §4. Replacing it by the sharp diagonal costs $O(\eta^{-2})$ by the positive window majorant in B1 §2. Multiplication by $2R^{-3}$ restores both spins and the original volume element, giving $\nu^{3/2}\tau$ and an error $O(\nu R^{-5})$. No step sums a bound proportional to the total number of occupied states. The finite-rank observation above is pointwise in $\nu$ only.
+
 By the inner-annulus and nuclear-scale estimates in E and $q\le C r^{-3}$ for $r\ge1$,
 $$
 \int a r^2|q-\tau|^2\le C B,\qquad

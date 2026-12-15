@@ -150,9 +150,62 @@ Put $t=s\tau$ and $h=s/u$. The phase is $u\Psi$, where
 $$
 \Psi=\frac{\Phi(s\tau,\exp_x^g(s\omega),\xi)-x\cdot\xi}{s}.
 $$
-For bounded $\tau$, $\Psi$ extends to $s=0$ with value $\omega\cdot\xi/k(x)-\tau p(x,\xi)$. When $|\tau|$ is large and $|s\tau|$ stays within the short-time limit, $|\partial_\xi\Psi|\ge c|\tau|$ since $\partial_\xi\Phi=y-t\xi+O(t^2)$ and speed stays away from zero. Finitely many parameter derivatives cost only finite powers of $u$ and $1+|\tau|$. Repeated momentum integration by parts thus controls the entire tail. Near $\tau=0$ the phase is again nonstationary in momentum. For $1/\tau$ subtract the value at zero in the symmetric principal value. Momentum integration by parts also controls the required single $\tau$ derivative. The half-identity term and the local pseudodifferential kernel of the smooth low-energy cutoff decay rapidly in $u$. First cut off low energies smoothly far below the local potential. See B2 §6 for uniform error bounds for scaled families.
 
-On the remaining compact time range there are just two nondegenerate stationary points. At $s=0$ they are $(\tau,\xi)=(\pm k(x)^{-2},\pm k(x)\omega)$. The Hessian on the two tangential directions is $-\tau I_2$ and the time/radial momentum minor is $-k(x)^2$. For small $s$ the two branches are the short trajectory to $y$ and its negative-time partner. Their stationary values are exactly $\pm1$ since the reduced action at zero energy is $\pm s$. Four-variable stationary phase with parameters gives the following strengthening of (8), using a sufficiently high-order parametrix for any prescribed finite set of derivatives,
+### 4.1. Uniform choice of the phase and the cutoffs
+
+We spell out the parameter dependence. Work on two nested relatively compact sets around $K$. Assume on the larger set that $0<k_-\le k\le k_+$ and impose common bounds on the derivatives of $V$ of the orders used below. All constants in this argument use only these data, the separation of the sets and the fixed cutoffs. We allow differentiation in an auxiliary variable only if the corresponding derivatives of the potential are bounded as well. In particular, uniformity as a scaling radius tends to an endpoint does not require differentiability in that radius.
+
+Take the support of $\chi$ in a sufficiently small fixed neighborhood of zero. There the momentum lies in a common shell $c\le|\xi|\le C$. For the remaining smooth part of the step, insert a fixed lower energy cutoff by §7. Choose the maximal propagation time $t_*$ so short that the initial-position to final-position map at fixed initial momentum has derivative within $1/2$ of the identity. This follows by integrating the linearized Hamilton equations, uniformly on the enlarged shell. For the path $(q(v),\pi(v))$ with $\pi(0)=\xi$ and $q(t)=y$, take the phase
+$$
+ \Phi(t,y,\xi)=q(0)\cdot\xi+
+ \int_0^t\{\pi(v)\cdot\dot q(v)-p(q(v),\pi(v))\}\,dv .
+$$
+The endpoint equations give $\Phi_\xi=q(0)$, $\Phi_y=\pi(t)$ and $\Phi_t=-p(y,\pi(t))$. The same construction works at negative times. Choose $\widehat\rho$ supported in this interval, and then decrease $d_0$ so the travel times for the indicated endpoints lie strictly in its plateau. In these choices one may use finitely many orthonormal frame charts.
+
+The transport amplitudes have common derivative bounds. Indeed the leading equation is transport by $\Phi_y$ with scalar term $\Delta_y\Phi/2$, and each successive equation has a source $i\Delta_y b_{j-1}/2$ with initial data from the smooth spectral cutoff. Integrating on bounded characteristics and differentiating finitely often proves the assertion inductively. Auxiliary cutoffs may be placed outside the transported support. The phase and amplitude construction concerns the local approximation alone. For the error in the principal value integral subtract its value at time zero. One time derivative suffices and costs at most a fixed number of powers of $h^{-1}$ by the equation and the localized cutoff estimates of §7. Increase the construction order by this loss before taking the integral.
+
+### 4.2. Momentum integration and the principal value
+
+Write $Y(s)=\exp_x^g(s\omega)$ and use the smooth extension
+$$
+ \Psi=\frac{Y(s)-x}{s}\cdot\xi+
+ \tau\int_0^1\Phi_t(vs\tau,Y(s),\xi)\,dv .
+$$
+On $|s\tau|\le t_*$, every fixed derivative in $x,\omega,\xi,s$ is bounded by a polynomial in $1+|\tau|$. In particular there is no separate loss in $s^{-1}$. At large $|\tau|$,
+$$
+ \Psi_\xi=(Y(s)-x)/s-\tau\xi+O(t_*|\tau|).
+$$
+Shrink $t_*$ once, then fix $A$ large and $\alpha>0$ small. We have $|\Psi_\xi|\ge c|\tau|$ on $|\tau|\ge A$ and $|\Psi_\xi|\ge c$ on $|\tau|\le 2\alpha$. These choices also separate the two stationary times from both pieces. Use an even cutoff equal to one on $[-\alpha,\alpha]$ and supported in $[-2\alpha,2\alpha]$, and another equal to one on $|\tau|\ge 2A$ and zero on $|\tau|\le A$.
+
+For the tail the integration operator is
+$$
+ \mathcal D=\frac{\Psi_\xi\cdot\partial_\xi}{iu|\Psi_\xi|^2},
+ \qquad \mathcal D e^{iu\Psi}=e^{iu\Psi}.
+$$
+All momentum derivatives of its coefficients are $O((u|\tau|)^{-1})$ since positive momentum derivatives of $\Psi$ are $O(1+|\tau|)$. Differentiate the integral first, leaving the exponential as the last oscillatory factor. For any prescribed finite derivative list, after $m$ integrations by parts the absolute integrand including the time denominator is bounded by
+$$
+ C_m u^{D-m}(1+|\tau|)^{D-m-1}.
+$$
+Here $D$ is fixed before choosing $m$. In particular differentiating $\widehat\rho(s\tau)$ costs powers of $\tau$, absorbed by increasing $m$. Taking $m>D+N+2$ gives an integrable majorant and arbitrary decay. This argument permits passage to $s=0$ through the expanding time interval.
+
+On the small piece let $G(\tau)$ denote the momentum integral including the cutoff, without $1/\tau$. Its principal value is the ordinary integral of $(G(\tau)-G(0))/\tau$ over the symmetric interval. One extra time derivative under the integral costs at most one extra $u$ on bounded intervals. The same momentum argument gives $\sup|\partial_\tau G|=O_N(u^{-N})$ after the prescribed parameter derivatives. There is no estimate of the absolute integral of $1/|\tau|$ involved. At time zero the momentum gradient is $(Y(s)-x)/s$, uniformly separated from zero. This also treats the half-identity with its spectral cutoff and the smooth lower energy part, in left quantization with a compact momentum cutoff.
+
+### 4.3. The two critical points and differentiated remainders
+
+On the remaining compact set the equations $\Psi_\xi=0$ and $\Psi_\tau=0$ specify the prescribed initial position and energy zero. At $s=0$ they give $(\tau,\xi)=(\pm k^{-2},\pm k\omega)$. The two tangential eigenvalues are $-\tau$, and the time and radial momentum block has determinant $-k^2$. Thus the absolute determinant is $k^{-2}$ and the signatures are $-2$ and $2$, respectively. The implicit function theorem gives two disjoint neighborhoods with uniformly invertible Hessians. On the complement the gradient has a uniform positive lower bound by the formula at zero and uniform continuity. Integration by parts there in all four variables gives the rapid remainder, also after differentiation. At the critical points the endpoint term cancels $x\cdot\xi$ and the energy term vanishes. The action is the signed Jacobi length, exactly $\pm s$. This proves that the critical values of $\Psi$ remain $\pm1$ even when $x$ and the potential vary.
+
+For clarity, translate one critical point to zero in the four variables. Write the remaining phase as $\pm1+z^{\mathsf T}G(z)z/2$ using the integral Hessian. A smooth congruence to a fixed diagonal signature matrix $J_*$ exists locally. One can first diagonalize the central Hessian, then use symmetric elimination with nonzero pivots near that matrix and rescale the pivots. Applying this change to $z$ gives a local diffeomorphism by the inverse function theorem. Smaller charts and a partition of unity give common bounds for the changes and their inverses. In particular only a compact set of invertible matrices of fixed signature and bounded phase derivatives are used.
+
+After removing $e^{\pm iu}$ a typical term, with the Jacobian and the factor $1/(i\tau)$ included in $c$, is
+$$
+ \int e^{iu z^{\mathsf T}J_*z/2}c(z;s,x,\omega,u)\,dz
+ =\frac{(2\pi)^2 e^{i\pi\,\mathrm{sgn}(J_*)/4}}{u^2}
+ \int e^{-i\zeta^{\mathsf T}J_*\zeta/(2u)}
+       \widehat c(\zeta)\,\frac{d\zeta}{(2\pi)^4}.
+$$
+Here $\mathrm{sgn}$ means signature. The equality follows by Gaussian regularization and Fourier inversion. The amplitude is compactly supported and its $j$th $u$ derivative is $O(u^{-j})$ in any of the fixed seminorms, since $h=s/u$. Every differentiated Fourier integral is absolutely bounded by finitely many weighted $L^1$ norms of $\widehat c$ and its parameter derivatives. Each $u$ derivative of the right side gains at least $u^{-1}$. Replacing the last exponential by one gives an extra $O(u^{-1})$ error with the same symbol estimates by the integral remainder formula. The higher transport amplitudes carry that same gain. The principal amplitudes are real. Time reversal interchanges the momenta with their negatives and reverses time, leaving the absolute Hessian determinant and the leading transport factor unchanged. The opposite signatures cancel the sign change in $1/(i\tau)$. At $s=0$ each branch contributes $-k^3/(4\pi^2u^2)$ at leading order.
+
+Combining the pieces yields
 $$
 \begin{aligned}
 U&=e^{iu}a_+(x,\omega,s,u)+e^{-iu}a_-(x,\omega,s,u)+a_\infty,\\
@@ -163,9 +216,11 @@ U&=e^{iu}a_+(x,\omega,s,u)+e^{-iu}a_-(x,\omega,s,u)+a_\infty,\\
 \end{aligned}
 \tag{8a}
 $$
-Here $N$ is arbitrary in advance. After factoring out the two exponentials use parameter-dependent Morse coordinates near each critical point, reducing to a fixed nondegenerate quadratic phase. Each $u$ derivative of the exponential brings down a quadratic form, gaining $u^{-1}$. Derivatives acting on $h=s/u$ in the amplitude obey the same bound. Treat the nonstationary remainder by the preceding integrations by parts. This controls derivatives at fixed $u$ in $s$ and mixed derivatives in smooth parameters. For the original kernel, after any prescribed finite number of $x,y$ derivatives the error can be made $O(h^N)$, differentiating at fixed $h$. The real principal amplitude, stationary-phase signature and principal-value factor $1/(i\tau)$ give equal real leading amplitudes on the two branches.
+These bounds apply to the chosen smooth representative of the parametrix. Arbitrary orders refer to increasing its truncation order in advance. For the original kernel, any fixed number of endpoint derivatives at fixed $h$ is allowed in the absolute $O(h^N)$ error. No derivatives of a spectral projection in the scaling parameter are taken.
 
-By the phase at $s=0$ and Fourier inversion of the components, the leading kernel is the full frozen Fermi ball. For $0\le u\le1$ use $t=h\tau$, momentum integration by parts for large $|\tau|$ and only principal-value subtraction for small $|\tau|$. The angular oddness of both first corrections also follows from (9a) below. At fixed $u$,
+### 4.4. Matching at the origin
+
+At $s=0$ the phase is the frozen phase and the leading amplitude at time zero is $\chi(p)$. The just-proved tail bounds permit a smooth time cutoff tending to one in the inversion integral. In the energy variable the momentum shell has a smooth density, so the limit of the half term and the principal value is the step times $\chi(p)$. Adding the smooth part gives $(2\pi)^{-3}$ times the Fourier integral over $|\xi|<k$, exactly $U_0$. For $0\le u\le1$ put $t=h\tau$ and $y=\exp_x^g(hu\omega)$. The first phase quotient now has bounded derivatives in $h,u$ on bounded $\tau$ intervals. The tail estimate uses $|\partial_\xi((\Phi-x\cdot\xi)/h)|\ge c|\tau|$ for $|\tau|\ge A$ with $A$ independent of this $u$. On the bounded interval the principal value subtraction costs only a bounded time derivative. This proves uniform Taylor remainders through any fixed finite order there, including the third-order remainder used in §5. The angular oddness of both first corrections follows from (9a) below. At fixed $u$,
 $$
 \frac{\exp_x^g(hu\omega)-x}{h}
 =\frac{u\omega}{k(x)}+h u^2 C_x(\omega,\omega)+O_u(h^2)
@@ -404,6 +459,53 @@ $$
 $$
 or the corresponding inner turning-point integral. This is strictly monotone in $r$. For fixed winding and period counts a return requires a fixed angle and so occurs for a null set of starting radii. Take a countable union over the integers and apply Fubini in $l$. Only an almost-everywhere statement is needed, with no return rate.
 
-For localization take the usual Coulomb Friedrichs realization of $H_h$. On compact sets away from zero apply local smooth compact-energy calculus using a replacement potential and cutoff resolvent identities. For two operators agreeing in a slightly larger smooth neighborhood, iterate $[H_h,\chi_j](H_h-z)^{-1}$. Each layer gives $O(h|\operatorname{Im}z|^{-m})$ by local elliptic estimates, commuting only in fixed smooth bands. Integrate with an almost analytic extension of arbitrary order. For short times and finite-time propagation of good trajectories, surround the segment by compact phase-space cutoffs. The standard local parametrix stays in the smooth region. Its global $L^2$ residual under the original operator can be made of arbitrarily high order and controlled by unitarity and Duhamel's formula. Local elliptic regularity recovers the required finite-order kernel norms. We never propagate bad directions through the Coulomb point.
+### 7.1. Resolvent comparison with a remote singularity
 
-The local lemma of E localizes the deep negative spectrum. Moving the compact region toward the origin also requires radius-dependent return estimates, as in B2.
+We give the localization argument in a form that also applies to the varying annuli in B2. Let $P_j=-\eta^2\Delta/2+U_j$, $j=1,2$, be self-adjoint Schrödinger operators, $0<\eta\le1$, agreeing on a fixed open collar of a compact set. Here $P_j$ denotes an operator, not a projector. Assume common bounds for all required derivatives of the shared potential on this collar. The first realization may have a Coulomb singularity elsewhere. The second can be obtained by cutting off the smooth potential inside the collar and extending it smoothly. We use interior cutoffs with supports in the agreement region. Write $R_j=(P_j-z)^{-1}$, $|\operatorname{Re}z|\le C$ and $0<q=|\operatorname{Im}z|\le1$.
+
+For a smooth cutoff $\theta$ supported in the agreement region there is an exact identity
+$$
+ R_1\theta-\theta R_2
+ = R_1(\theta P_2-P_1\theta)R_2
+ = R_1[\theta,P_2]R_2,\qquad
+ [\theta,P_2]=\eta^2\nabla\theta\cdot\nabla+\tfrac12\eta^2\Delta\theta .
+$$
+Indeed $\theta R_2$ maps into the first operator domain by interior regularity and compact support. Multiplication on the two sides by the resolvent denominators proves the identity. In particular no term involving the potential difference outside the collar occurs.
+
+Use $H_\eta^k$ with derivatives $\eta\partial$. For $u=R_j g$, testing the equation with $\theta^2\bar u$ and taking real parts gives
+$$
+ \|\theta\eta\nabla u\|^2\le
+ C\big(\|g\|\|u\|+\|u\|^2\big),\qquad
+ \|[\theta,P_j]R_j\|\le C\eta/q .
+$$
+The only global bound is $\|R_j\|\le q^{-1}$. For two separated cutoffs $\alpha,\beta$ in the collar choose $\theta=1$ near $\alpha$ and zero near $\beta$. With the same operator on both sides the identity expresses $\alpha R_j\beta$ as $-\alpha R_j[\theta,P_j]R_j\beta$. Insert a new cutoff equal to one on the commutator support. Repeat between that support and $\alpha$, using successively thinner disjoint transition bands. For each fixed $m$ this yields
+$$
+ \|\alpha R_j\beta\|\le C_m\eta^m q^{-m-1}.
+$$
+The same iteration works with $\beta$ any bounded multiplier supported outside the outer band. For two interior cutoffs now take $\theta=1$ near both. In $\alpha(R_1-R_2)\beta=\alpha R_1[\theta,P_2]R_2\beta$ both interior supports are separated from the commutator. Thus the displayed off-diagonal bound holds for this localized difference as well.
+
+### 7.2. From operator bounds to kernels
+
+There is no singular source in the difference equation on the agreement set. For a homogeneous solution $(P_j-z)u=0$ and $\alpha'\equiv1$ on a slightly larger neighborhood of $\operatorname{supp}\alpha$,
+$$
+ \|\alpha u\|_{H_\eta^{k+2}}\le C_k\|\alpha' u\|_{L^2}.
+$$
+For $k=0$ use the preceding local gradient estimate with the source absent, the equation for $\Delta(\alpha u)$ and the Fourier bound for two derivatives. Commute scaled derivatives with the potential and shrink the neighborhood finitely many times to obtain the higher orders. This proves $L^2\to H_\eta^k$ estimates of the same arbitrary order for the resolvent difference. Taking adjoints at $\bar z$ first gives $H_\eta^{-k}\to L^2$ on a slightly larger output set. Applying the homogeneous estimate there once more gives, for any fixed $k,m$,
+$$
+ \|\alpha(R_1-R_2)\beta\|_{H_\eta^{-k}\to H_\eta^k}
+       \le C_{km}\eta^m q^{-m-1}.
+$$
+One can first do this on smooth inputs and use density. For separated supports the same proof applies to a single resolvent on the smooth endpoints. With just the input endpoint smooth one retains the $H_\eta^{-k}\to L^2$ bound by duality, even when the other endpoint ranges over the entire exterior.
+
+Integrate against an almost analytic extension of a fixed $C_c^\infty$ energy function with $\bar\partial$ bounded by $C q^{m+2}$. This gives the comparison with $O(\eta^m)$ in the indicated norms. It is essential here that the energy function is fixed on the rescaled energy axis. For $k>j+3/2$, Fourier transformation gives $\|\partial^\alpha\delta_x\|_{H_\eta^{-k}}\le C\eta^{-3/2-j}$ for $|\alpha|\le j$. Testing at both endpoints therefore costs at most $\eta^{-3-2j}$, absorbed by increasing $m$. Testing only at a compact input and integrating its squared output norm gives the corresponding Hilbert–Schmidt estimate with unrestricted output. These comparisons transfer the smooth functional calculus, including its local kernel expansions. The negative tail removed before this step is controlled by the dyadic estimate of E, which also allows finitely many extra powers of the energy.
+
+### 7.3. Propagation inside the smooth region
+
+Use the Coulomb Friedrichs realization. For a compact family of good rays and a fixed time interval choose a phase-space tube whose closure stays in the smooth region. Subdivide time into finitely many short pieces covered by generating functions as in §4. The initial data after the fixed energy cutoff agree with the local construction by §§7.1–7.2. Spatial cutoffs can change only outside the transported support, where integration by parts in the phase variables gives arbitrary powers. If $K(t)$ is the resulting kernel with compact input and $E(t)=(i\eta\partial_t-P_1)K(t)$, its support avoids the singularity and
+$$
+ \|K(t)-e^{-itP_1/\eta}K(0)\|_{\rm HS}
+ \le \eta^{-1}\left|\int_0^t\|E(s)\|_{\rm HS}\,ds\right|.
+$$
+This holds also after fixed input derivatives and application of any fixed power of $P_1$ to both sides, by constructing the residual to higher order. For a fixed spectral cutoff the initial comparison with powers on the output follows by applying the same smooth calculus to the cutoff times the corresponding energy polynomial. Local elliptic estimates and Sobolev embedding then give the claimed endpoint bounds. A time derivative uses the equation once. All losses are finite before the construction order is chosen. The only global evolution estimate is unitarity. Bad directions in §2 were bounded by positive spectral majorants and require no propagation through the nucleus.
+
+The constants just obtained depend on local smooth bounds, collar widths and the chosen time interval. No global lower spectral bound enters these constants. Moving the compact region toward the origin also requires radius-dependent return estimates, supplied in B2.

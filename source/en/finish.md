@@ -20,7 +20,7 @@ $$
 $$
 The logarithmic length between the two scales is $(2/3)\ln Z$, giving $3\mu/(4\pi^2)=10/(108\pi^2)$. This is the TF reference coefficient with a cutoff at the nuclear scale. In B3, only $1/7$ of the finite Coulomb-annulus contribution comes from short distances. The remainder requires integration over complete zero-energy trajectories. There is also the screening flux in punctured space. The local gradient near the nucleus alone cannot determine their sum.
 
-**Use of large language models (LLMs).** OpenAI Codex assisted with manuscript preparation, typesetting, documentation, figures, verification scripts, Lean proofs and deposit metadata.
+**Use of large language models (LLMs).** OpenAI Codex assisted with the analytic arguments in O, R, B1 and B2, manuscript preparation, typesetting, documentation, figures, verification scripts, Lean proofs and deposit metadata.
 
 ## Principal references
 
