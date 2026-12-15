@@ -1,0 +1,15 @@
+Kepler Jacobian, finite part and screened sum passed
+Short-time local integrands passed
+W: 3D radial bi-Laplacian passed
+E, O, Y: exponents, electrostatic and response margins passed
+O, W: local excess identities on finite test matrices passed
+P: normalized radial pressure and integrated potential passed
+G: coarse outer exponents and endpoint margins passed
+O: radial and angular margins, noise and tail exponents passed
+O: two-particle exterior powers, all Schur-complement matrix elements and order passed
+Escape function, narrow windows and unit conversion passed
+S3: all branches of six-orbital fixed-number rounding passed
+J: Legendre products, positivity and normalization for all degrees 0 through 4 passed
+M: exact density-ratio conjugation and scalar remainder passed
+B1: two differential identities and exponent for the TF profile passed
+E: high-low pair coefficient in the variance bound passed

@@ -1,0 +1,16 @@
+/.venv/
+/tmp/
+/build/
+__pycache__/
+*.py[cod]
+*.otf
+*.log
+!checks/*.log
+*.out
+*.aux
+*.synctex.gz
+*.xdv
+/source/*.tex
+/source/*.pdf
+.DS_Store
+Thumbs.db
