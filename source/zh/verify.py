@@ -1,18 +1,27 @@
 """QA of the compiled documents. No checks of mathematical validity."""
 from pathlib import Path
-import fitz, re
+import re
+import sys
+
+import fitz
+
+archive = "--archive" in sys.argv
+base = Path(__file__).resolve().parents[2] if archive else Path.cwd()
+
 if not __debug__:
     raise RuntimeError('Run the checks with assertions enabled.')
-for name in ['Large_Z_Exchange']:
- pdf=fitz.open(name+'.pdf')
+if archive:
+    base = base / "supplement"
+for name in ['Large-Z-Exchange-CN']:
+ pdf=fitz.open(base / (name+'.pdf'))
  assert pdf.metadata['title']=='中性大原子的球对称基态密度与交换修正'
  assert pdf.metadata['author']=='邱江杰 (Jiangjie Qiu)'
  assert 'CC BY 4.0' in pdf.metadata['subject']
  assert any(link.get('uri')=='https://creativecommons.org/licenses/by/4.0/' for link in pdf[0].get_links())
  links=sum(len(p.get_links()) for p in pdf)
  print(name,len(pdf),'pages',len(pdf.get_toc()),'bookmarks',links,'links')
- if Path(name+'.log').is_file():
-    log=Path(name+'.log').read_text(encoding='utf-8', errors='replace')
+ if (base / (name+'.log')).is_file():
+    log=(base / (name+'.log')).read_text(encoding='utf-8', errors='replace')
     assert not re.search(r'Overfull|Missing character|Undefined control sequence|Emergency stop|There were undefined references',log)
  for pg in pdf:
     raw=pg.get_text()
@@ -26,7 +35,7 @@ for name in ['Large_Z_Exchange']:
  if 'Exchange' in name:
     toc=[t[2] for t in pdf.get_toc() if t[0]==1][2:]
     assert len(toc)==15 and toc==[a['page']+1 for a in pdf[1].get_links()],toc
-    tex=Path(name+'.tex').read_text(encoding='utf-8')
+    tex=(base / (name+'.tex')).read_text(encoding='utf-8')
     for t in ['I','S1','S2','M2','II','T','G','B','J1','P8b','G1','M6','O13b','11a','9c','K3','S3','V']:
         assert tex.count(r'\tag{'+t+'}')==1,t
     assert not re.search(r'\\textbackslash|\\\$\$|\\fint|\bF1\b|第 5.4 节|第[一二三四五六七八九十0-9]+版|附录 D',tex)

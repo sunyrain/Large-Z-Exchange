@@ -5,7 +5,7 @@ import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-STEM = "Large_Z_Exchange_EN"
+STEM = "Large-Z-Exchange"
 CHAPTERS = [
     ("opening", "Problem and main theorem"),
     ("search", "S. Constrained search"),

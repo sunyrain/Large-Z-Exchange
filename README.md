@@ -1,10 +1,9 @@
 # Spherically symmetric ground-state densities and the exchange correction in large neutral atoms
 
-**Jiangjie Qiu · 邱江杰**<br>
-Department of Chemical Engineering, Tsinghua University<br>
-English preprint · 15 December 2026
+**Jiangjie Qiu**<br>
+Department of Chemical Engineering, Tsinghua University · 15 December 2026
 
-[Read the English preprint (59 pages)](Large_Z_Exchange_EN.pdf) · [English TeX](Large_Z_Exchange_EN.tex) · [中文原稿](Large_Z_Exchange.pdf) · [中文导读](README.zh-CN.md) · [Citation](CITATION.cff) · [Lean](lean/README.md)
+[Paper · 59 pages](Large-Z-Exchange.pdf) · [简体中文](README.zh-CN.md) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Chinese original](supplement/Large-Z-Exchange-CN.pdf)
 
 How large is the first correction to the local density approximation (LDA) for exchange in a neutral atom? This preprint proposes a coefficient of **$-17/(108\pi^2)$** for the $Z\ln Z$ term. Both exchange energies are evaluated at the **same** ground-state density.
 
@@ -19,7 +18,7 @@ At fixed $Z$ and $n$, the constrained search minimizes the expectation of $T+\la
 
 ## Where the 17 comes from
 
-![In units of Z ln Z divided by 108π², the Coulomb terms contribute 3 and 18. The screening flux subtracts 4. This gives 17, compared with 10 for the gradient term and 27 for the extrapolated conjecture.](docs/coefficient.svg)
+![In units of Z ln Z divided by 108π², the Coulomb terms contribute 3 and 18. The screening flux subtracts 4. This gives 17, compared with 10 for the gradient term and 27 for the extrapolated conjecture.](docs/figures/coefficient.svg)
 
 The figure uses the **positive exchange magnitude**, $-E_x[n]-L[n]$, with $E_x^{\mathrm{LDA}}[n]=-L[n]$. Reversing the sign gives the correction in the displayed limit.
 
@@ -53,31 +52,37 @@ The [Lean project](lean/README.md) checks 77 public theorems and 5 private lemma
 Use Python 3.12 in the project root. The first command needs only the standard library. The remaining commands install the [pinned Python dependencies](requirements.txt) and compare the actual reports with [the saved outputs](checks/).
 
 ```sh
-python -S reproduce.py
+python -S verify.py
 python -m pip install -r requirements.txt
-python reproduce.py --check
+python verify.py --full
 ```
 
-[The algebra script](source/check.py) runs 15 groups of exact checks, including the Kepler integral, exponent margins, finite matrices and fixed-particle-number rounding. [The English PDF checks](source/en/verify.py) render all 59 pages and check margins, metadata, equation tags and the 15 chapter links. [Cross-edition checks](source/compare.py) match 332 displayed equations, 2,496 inline expressions, 113 equation tags and 16 distinct external link targets against the [55-page Chinese original](Large_Z_Exchange.pdf). The comparison allows the translations of five text labels inside formulas. It checks notation and links only. The [manual workflow](.github/workflows/verify.yml) also regenerates the [two figures](docs/figures.py).
+[The algebra script](calculations/check.py) runs 15 groups of exact checks, including the Kepler integral, exponent margins, finite matrices and fixed-particle-number rounding. [The English PDF checks](source/en/verify.py) render all 59 pages and check margins, metadata, equation tags and the 15 chapter links. [Cross-edition checks](checks/compare.py) match 332 displayed equations, 2,496 inline expressions, 113 equation tags and 16 distinct external link targets against the [55-page Chinese original](supplement/Large-Z-Exchange-CN.pdf). The comparison allows the translations of five text labels inside formulas. It checks notation and links only. The [manual workflow](.github/workflows/verify.yml) also regenerates the [two figures](docs/figures.py).
 
 **Scope.** The manuscript awaits independent review. These checks cover selected algebra and document consistency. The infinite-dimensional variational arguments and semiclassical remainder estimates still require mathematical review.
 
 ### Rebuild the English preprint
 
-Use Pandoc 3.1.11.1 and XeLaTeX with Latin Modern and TeX Gyre Heros (tested with MiKTeX 25.12). The default rebuild generates the English document from the [16 translated chapters](source/en/) and needs no Chinese fonts.
+Use Pandoc 3.1.11.1 and XeLaTeX with Latin Modern (tested with MiKTeX 25.12). The default rebuild generates the English document from the [16 translated chapters](source/en/) and needs no Chinese fonts.
 
 ```sh
-python reproduce.py --rebuild
+python checks/reproduce.py --rebuild
 ```
 
-The script works in a temporary directory. It compares TeX bytes, reports, bookmarks, link targets and each page rendered with PyMuPDF. Font and TeX versions can change the pixels. To rebuild both editions, use `python reproduce.py --rebuild-all`. For the Chinese original install Noto Serif CJK SC 2.003 and Noto Sans CJK SC 2.004 or set `LZ_FONT_DIR` to a directory with the four static OTF files in [the Chinese preamble](source/preamble.txt). If Tectonic is installed, set `USE_XELATEX=1` for the tested Chinese build.
+The script works in a temporary directory. It compares TeX bytes, reports, bookmarks, link targets and each page rendered with PyMuPDF. Font and TeX versions can change the pixels. To rebuild both editions, use `python checks/reproduce.py --rebuild-all`. For the Chinese original install Noto Serif CJK SC 2.003 and Noto Sans CJK SC 2.004 or set `LZ_FONT_DIR` to a directory with the four static OTF files in [the Chinese preamble](source/zh/preamble.txt). If Tectonic is installed, set `USE_XELATEX=1` for the tested Chinese build.
 
-For editing, run `python source/en/build.py` to write the new TeX and PDF in `source/en/`. Add `--tex-only` to stop after Pandoc. Alternatively, compile the self-contained root TeX twice with XeLaTeX. Edits to the root TeX do not propagate back into the chapters. See the [Chinese maintenance notes](README.zh-CN.md#更新发行包) for updating the archive and [manifest](SHA256SUMS.txt).
+For editing, run `python source/en/build.py` to write the new TeX and PDF in `source/en/`. Add `--tex-only` to stop after Pandoc. Alternatively, compile the self-contained `source/main.tex` twice with XeLaTeX. Edits to `source/main.tex` do not propagate back into the chapters. See the [Chinese maintenance notes](README.zh-CN.md#更新发行包) for updating the archive and [manifest](SHA256SUMS.txt).
 
-## Citation and reuse
+## Use of large language models (LLMs)
 
-Jiangjie Qiu (2026). *Spherically symmetric ground-state densities and the exchange correction in large neutral atoms*. English preprint. See [CITATION.cff](CITATION.cff) and the [Chinese original](Large_Z_Exchange.pdf).
+OpenAI Codex translated the 16 chapters from Chinese into English and assisted with typesetting, documentation, figures, verification scripts, the Lean proofs and deposit metadata. The translation has not been independently reviewed. Please refer to the Chinese source when checking wording.
+
+## Citation and license
+
+Jiangjie Qiu (2026). *Spherically symmetric ground-state densities and the exchange correction in large neutral atoms*. English preprint. See [CITATION.cff](CITATION.cff) and the [Chinese original](supplement/Large-Z-Exchange-CN.pdf).
 
 © 2026 Jiangjie Qiu. The manuscript and original repository materials, including the scripts and figures, are licensed under [CC BY 4.0](LICENSE). Third-party works, fonts and software retain their own terms.
 
-**Use of large language models (LLMs).** OpenAI Codex translated the 16 chapters from Chinese into English and assisted with typesetting, documentation, figures, verification scripts, the Lean proofs and deposit metadata. The translation has not been independently reviewed. Please refer to the Chinese source when checking wording.
+## Other papers in this project
+
+[AB-Annihilation](https://github.com/sunyrain/AB-Annihilation) · [Forward-Dissipation](https://github.com/sunyrain/Forward-Dissipation) · [Planar-LJ-Crystallization](https://github.com/sunyrain/Planar-LJ-Crystallization)

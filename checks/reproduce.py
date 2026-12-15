@@ -8,9 +8,11 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-ROOT = Path(__file__).resolve().parent
-ZH = "Large_Z_Exchange"
-EN = ZH + "_EN"
+ROOT = Path(__file__).resolve().parent.parent
+EN = "Large-Z-Exchange"
+ZH = "Large-Z-Exchange-CN"
+PDF = {EN: ROOT / (EN + ".pdf"), ZH: ROOT / "supplement" / (ZH + ".pdf")}
+TEX = {EN: ROOT / "source/main.tex", ZH: ROOT / "supplement" / (ZH + ".tex")}
 ENV = dict(os.environ, PYTHONUTF8="1")
 
 
@@ -40,7 +42,8 @@ def run_script(script, cwd, *args):
 
 
 def check_report(name, work, scripts, script=None):
-    report = run_script(scripts / ((script or name) + ".py"), work)
+    args = ["--archive"] if work == ROOT and (script or name) == "verify" else []
+    report = run_script(scripts / ((script or name) + ".py"), work, *args)
     expected = (ROOT / "checks" / (name + ".log")).read_text(encoding="utf-8")
     if report != expected:
         raise SystemExit(f"Report differs from reference: {name}\n{report}")
@@ -54,7 +57,7 @@ def compare_pdf(work, stem):
         return [(a["kind"], a.get("page"), a.get("uri")) for a in page.get_links()]
 
     filename = stem + ".pdf"
-    with fitz.open(ROOT / filename) as ref, fitz.open(work / filename) as new:
+    with fitz.open(PDF[stem]) as ref, fitz.open(work / filename) as new:
         if len(ref) != len(new) or ref.get_toc() != new.get_toc():
             raise SystemExit("Page count or bookmarks differ.")
         changed = []
@@ -72,8 +75,7 @@ def rebuild(stem):
     with TemporaryDirectory(prefix="exchange_") as temp:
         work = Path(temp) / "source"
         source = ROOT / "source"
-        if stem == EN:
-            source = source / "en"
+        source = source / ("en" if stem == EN else "zh")
         copytree(source, work, ignore=ignore_patterns(
             "en", "__pycache__", "*.pdf", "*.tex", "*.otf", "*.log", "*.aux", "*.out"))
         if stem == ZH and os.getenv("LZ_FONT_DIR"):
@@ -83,7 +85,7 @@ def rebuild(stem):
                     copy2(Path(os.environ["LZ_FONT_DIR"]) / name, work)
         print(f"Building {stem} in a temporary directory.", flush=True)
         run_script("build.py", work)
-        if (work / (stem + ".tex")).read_bytes() != (ROOT / (stem + ".tex")).read_bytes():
+        if (work / (stem + ".tex")).read_bytes() != TEX[stem].read_bytes():
             raise SystemExit("Generated TeX differs. Check the Pandoc version and line endings.")
         check_report("verify-en" if stem == EN else "verify", work, work, "verify")
         compare_pdf(work, stem)
@@ -100,10 +102,10 @@ if __name__ == "__main__":
     if args.check or args.rebuild or args.rebuild_all:
         if not __debug__ or os.getenv("PYTHONOPTIMIZE") not in (None, "", "0"):
             raise SystemExit("Run without Python optimization to enable all assertions.")
-        check_report("check", ROOT, ROOT / "source")
-        check_report("verify", ROOT, ROOT / "source")
+        check_report("check", ROOT, ROOT / "calculations")
+        check_report("verify", ROOT, ROOT / "source/zh")
         check_report("verify-en", ROOT, ROOT / "source" / "en", "verify")
-        check_report("compare", ROOT, ROOT / "source")
+        check_report("compare", ROOT, ROOT / "checks")
     if args.rebuild or args.rebuild_all:
         rebuild(EN)
     if args.rebuild_all:

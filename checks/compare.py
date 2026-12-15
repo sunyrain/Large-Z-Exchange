@@ -8,8 +8,8 @@ if not __debug__:
     raise RuntimeError("Run without Python optimization.")
 
 root = Path(__file__).resolve().parent.parent
-source = root / "source"
-english = source / "en"
+source = root / "source/zh"
+english = root / "source/en"
 labels = {
     "屏蔽模型": "screened model",
     "一体矩阵替换": "one-body replacement",
@@ -41,8 +41,9 @@ for path in chapters:
     displays += en.count("$$") // 2
     inline += re.sub(r"\$\$.*?\$\$", "", en, flags=re.S).count("$") // 2
 
-names = ["Large_Z_Exchange", "Large_Z_Exchange_EN"]
-zh, en = [(root / (n + ".tex")).read_text(encoding="utf-8") for n in names]
+names = ["Large-Z-Exchange-CN", "Large-Z-Exchange"]
+zh = (root / "supplement" / (names[0] + ".tex")).read_text(encoding="utf-8")
+en = (root / "source/main.tex").read_text(encoding="utf-8")
 tags = re.findall(r"\\tag\{([^}]+)\}", zh)
 assert tags == re.findall(r"\\tag\{([^}]+)\}", en)
 for tex in (zh, en):
@@ -52,7 +53,7 @@ for tex in (zh, en):
     assert len(re.findall(r"(?<!\\)\\\[", body)) == displays == body.count(r"\]")
 links = []
 for name in names:
-    with fitz.open(root / (name + ".pdf")) as pdf:
+    with fitz.open((root / "supplement" if name == names[0] else root) / (name + ".pdf")) as pdf:
         links.append({a["uri"] for p in pdf for a in p.get_links() if "uri" in a})
 assert links[0] == links[1]
 print(f"Matched {len(chapters)} chapters, {displays} displays, {inline} inline expressions, "

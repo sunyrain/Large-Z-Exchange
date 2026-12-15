@@ -1,6 +1,6 @@
 # Large-Z exchange in Lean
 
-Selected proofs for [Spherically symmetric ground-state densities and the exchange correction in large neutral atoms](../Large_Z_Exchange_EN.pdf). The main theorem (I) remains conditional on the screened-projector estimate (B), the one-body replacement (T) and the ensemble correction (G).
+Selected proofs for [Spherically symmetric ground-state densities and the exchange correction in large neutral atoms](../Large-Z-Exchange.pdf). The main theorem (I) remains conditional on the screened-projector estimate (B), the one-body replacement (T) and the ensemble correction (G).
 
 ## Proof map
 

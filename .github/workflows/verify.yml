@@ -1,4 +1,4 @@
-name: Verify manuscript and calculations
+name: Verify paper and calculations
 
 on: workflow_dispatch
 
@@ -18,11 +18,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - name: Verify the released files
-        run: python -S reproduce.py
+        run: python -S verify.py
       - name: Install the verification tools
         run: "python -m pip install --only-binary=:all: -r requirements.txt"
       - name: Check algebra, both PDFs, notation and figures
         run: |
-          python reproduce.py --check
+          python verify.py --full
           python docs/figures.py
           git diff --exit-code

@@ -3,7 +3,7 @@ from fractions import Fraction as F
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-here = Path(__file__).resolve().parent
+here = Path(__file__).resolve().parent / "figures"
 inner = 108 * F(7, 12) / 3
 flux = 108 * F(1, 9) / 3
 short = inner * F(1, 48) / (F(1, 48) + F(1, 8))

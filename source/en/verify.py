@@ -1,21 +1,26 @@
 """Check the English document in the current directory, including its chapter index."""
 from pathlib import Path
 import re
+import sys
+
 import fitz
+
+archive = "--archive" in sys.argv
+base = Path(__file__).resolve().parents[2] if archive else Path.cwd()
 
 if not __debug__:
     raise RuntimeError("Run without Python optimization.")
 
-stem = "Large_Z_Exchange_EN"
+stem = "Large-Z-Exchange"
 title = "Spherically symmetric ground-state densities and the exchange correction in large neutral atoms"
-log = Path(stem + ".log")
+log = base / (stem + ".log")
 if log.is_file():
     problems = r"Overfull|Missing character|Undefined control sequence|Emergency stop|There were undefined references"
     assert not re.search(problems, log.read_text(encoding="utf-8", errors="replace"))
-tex = Path(stem + ".tex").read_text(encoding="utf-8")
+tex = (base / ("source/main.tex" if archive else stem + ".tex")).read_text(encoding="utf-8")
 assert not re.search(r"[\u3400-\u9fff]|\\textbackslash|\\\$\$|\\fint|\bF1\b", tex)
 assert tex.count(r"\tag{") == 113
-with fitz.open(stem + ".pdf") as pdf:
+with fitz.open(base / (stem + ".pdf")) as pdf:
     assert pdf.metadata["title"] == title
     assert pdf.metadata["author"] == "Jiangjie Qiu"
     assert "CC BY 4.0" in pdf.metadata["subject"]
