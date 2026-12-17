@@ -328,7 +328,16 @@ $$
 \frac{|g|^2}{12\pi^3 k^2}\int_0^\infty \zeta(u/L)
  \left[-u\cos(2u)+\sin(2u)+\frac{d}{du}\frac{\sin(2u)}{2u}\right]du .
 $$
-As $L\to\infty$ the three terms tend to $1/4,1/2,-1$ respectively. Integrate by parts repeatedly on the smooth cutoff for the first two, retaining the origin boundary value for the last. By the diagonal value in (9a), the corresponding second-order LDA coefficient is $2kP_{2,g}(0)/\pi=-|g|^2/(24\pi^3 k^2)$. Subtraction leaves
+The integral equals $-1/4+O_\zeta(1/L)$. To track the endpoint, take $\zeta$ nonincreasing and put $w=-\zeta'$ on $[1,2]$. Thus $\int_1^2 w=1$ and $w,w'$ vanish at both ends. A sharp upper cutoff at $U$ gives the primitive
+$$
+ A(U)=-\tfrac12 U\sin(2U)-\tfrac34\cos(2U)-\tfrac14+\operatorname{sinc}(2U).
+$$
+Here $\operatorname{sinc}(0)=1$ accounts for the lower endpoint of the differentiated term. Average $A(aL)$ against $w(a)\,da$. Two integrations by parts give the exact identity
+$$
+\int_1^2 w(a)A(aL)\,da+\frac14
+ =\frac1L\int_1^2\left(\frac{5w'(a)+aw''(a)}8+\frac{w(a)}{2a}\right)\sin(2aL)\,da .
+$$
+The $L^1$ norm of the expression in parentheses bounds the error constant. By the diagonal value in (9a), the corresponding second-order LDA coefficient is $2kP_{2,g}(0)/\pi=-|g|^2/(24\pi^3 k^2)$. Subtraction leaves
 $$
 \boxed{\displaystyle \frac{|g|^2}{48\pi^3 k^2}.}
 \tag{9b}
@@ -339,11 +348,18 @@ $$
 -2\int_0^\infty\zeta(u/L)\,u f_0(u)
 \left(\frac{u\sin u}{18}+\frac{\cos u}{12}\right)du .
 $$
-Expand the product for $u\ge1$. Only the following produces a logarithm,
+For $u\ge1$ the integrand without $\zeta$ is exactly
 $$
--\frac2u\left(\frac{\sin^2u}{18}-\frac{\cos^2u}{12}\right).
+\frac{d}{du}\left(\frac{\ln u}{36}-\frac{\cos(2u)}{36}
+             +\frac{5\sin(2u)}{72u}\right)-\frac{\sin(2u)}{72u^2}.
 $$
-Its constant Fourier component is $1/(36u)$. The rest consists of multiples of $\sin(2u)$, frequency-two oscillations divided by $u$ and absolutely integrable terms. Each has a finite limit with the smooth cutoff. The diagonal kernel gives the corresponding LDA coefficient $-1/12$, which leaves the logarithm unchanged.
+Let $J(U)$ be its integral from $1$ to $U\ge1$. The two oscillatory endpoint terms are bounded together by $7/72$ at each end. The final integral is bounded by $1/72$, so
+$$
+ |J(U)-(\ln U)/36|\le 5/24,\qquad
+ \left|\int_1^2w(a)J(aL)\,da-\frac{\ln L}{36}\right|
+ \le\frac5{24}+\frac{\ln 2}{36}\qquad(L\ge1).
+$$
+The smooth average of $\cos(2aL)$ tends to zero by one integration by parts. The other upper endpoint term is $O(1/L)$, and the remaining integral converges absolutely. The interval $0<u<1$ contributes a fixed constant for $L\ge1$. Subtracting the diagonal LDA coefficient $-1/12$ changes only the constant.
 
 Truncate short-time exchange by $\zeta(d/\delta)$ and subtract the complete smoothed LDA, writing the result as $D_S^{\rm near}$. Define $D_{\rm fr}^{\rm near}$ analogously. The calculation gives the uniform expression
 $$

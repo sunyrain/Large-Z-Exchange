@@ -19,7 +19,19 @@ def check_files():
             raise SystemExit(f"SHA-256 mismatch: {name}")
         seen.add(path)
     for name in ("Large-Z-Exchange.pdf", "source/main.tex", "README.md", "CITATION.cff",
-                 "lean/lean-toolchain", "lean/checks.txt", "verify.py"):
+                 "lean/lean-toolchain", "lean/checks.txt", "verify.py",
+                 "research/check_blocks.py",
+                 "research/Occupation-Blocks.pdf",
+                 "research/Occupation-Blocks.tex",
+                 "research/README.md",
+                 "experiments/requirements.txt",
+                 "experiments/README.md",
+                 "experiments/check_paper.py",
+                 "experiments/w4.json",
+                 "experiments/transfer.json",
+                 "experiments/hydrogen_bound.py",
+                 "lean/LargeZExchange/BlockVariance.lean",
+                 ):
         if ROOT / name not in seen:
             raise SystemExit(f"Missing manifest entry: {name}")
     print(f"Verified {len(seen)} files.", flush=True)
@@ -36,6 +48,9 @@ def main():
     python = [sys.executable, "-B"]
     if args.full:
         subprocess.run([*python, "checks/reproduce.py", "--check"], cwd=ROOT, check=True)
+        subprocess.run([*python, "experiments/check_paper.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "experiments/hydrogen_bound.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/check_blocks.py"], cwd=ROOT, check=True)
     if args.lean:
         subprocess.run([*python, "check.py"], cwd=ROOT / "lean", check=True)
 

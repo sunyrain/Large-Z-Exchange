@@ -6,12 +6,12 @@
 \vspace{7pt}
 {\large Jiangjie Qiu\par}
 {\small Department of Chemical Engineering, Tsinghua University\par}
-{\small 15 December 2026\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\small 17 December 2026\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
 \end{center}
 \begingroup\small
 ```
 
-`\noindent\textbf{Abstract.}\enspace{}`{=latex}We compare exact ensemble exchange with the local density approximation at the same density in nonrelativistic neutral atoms. We derive a $Z\ln Z$ asymptotic formula uniform over all spherically symmetric ground-state ensemble densities. In units of $Z\ln Z/(108\pi^2)$, the correction to the positive exchange magnitude combines $21$ from the inner Coulomb region with $-4$ from the screened region. The proof controls two replacements. The first passes from the spectral projector of the Thomas–Fermi potential to a kinetic-energy minimizer at the prescribed density. The second passes from one-body exchange to the right derivative of the ensemble constrained search.
+`\noindent\textbf{Abstract.}\enspace{}`{=latex}For a neutral nonrelativistic atom, how large is the error in local density exchange at a fixed ground-state density? We propose a leading correction $-17Z\ln Z/(108\pi^2)$, uniform over spherical ground-state ensemble densities. We define exchange by a right derivative at zero coupling. Our argument starts with the negative spectral projector of the neutral Thomas–Fermi potential. In units of $Z\ln Z/(108\pi^2)$, the inner Coulomb region contributes $21$ to the positive exchange magnitude and screening contributes $-4$. We then compare the projector with a kinetic-energy minimizer and control the ensemble correction. For bounded gradient approximations on the smooth density we derive a slope constraint, exhibit the role of the order-$Z$ term and test hydrogen-calibrated exchange models.
 
 ```{=latex}
 \par\endgroup
@@ -44,14 +44,14 @@ $$
 $$
 We first fix a spherical density and evaluate both exchange energies at that density. The search includes all $Z$-electron ensembles with this density. We take the right derivative at fixed $Z,n$ before letting $Z$ tend to infinity through the integers.
 
-**Main theorem.** Under these conventions,
+**Main theorem (proposed).** With the same $n$ in both terms,
 $$
  \boxed{\displaystyle
  \lim_{Z\to\infty}\ \sup_{n\in\mathcal N_Z}
  \left|\frac{E_x[n]-E_x^{\rm LDA}[n]}{Z\ln Z}+\frac{17}{108\pi^2}\right|=0 .}
  \tag{I}
 $$
-The conjecture in [Argaman et al., Eq. (19)](https://dft.uci.edu/pubs/ARCB22.pdf#page=5), extrapolated from Bohr atoms, corresponds to a positive magnitude of $27/(108\pi^2)$. Relative to the second-order gradient expansion on the neutral Thomas–Fermi (TF) profile, $10/(108\pi^2)$, the ratio is $17/10$ in (I) and $27/10$ in the conjecture.
+In these units the second-order gradient expansion on a smooth Thomas–Fermi (TF) profile gives $10$. The [Bohr-atom extrapolation of Argaman et al., Eq. (19)](https://dft.uci.edu/pubs/ARCB22.pdf#page=5) gives $27$. We discuss the different density and limit conventions below.
 
 # Three steps in the proof
 
@@ -84,4 +84,4 @@ $\mathcal D(\gamma)-\mathcal D(Q)=o(Z\ln Z)$, as stated in (T).
 
 **Ensemble correction (S, R, P, J, M, G).** S identifies the right derivative. R derives a common radial potential by variation at fixed density and confines the difference between exact and one-body exchange to partially occupied shells. P recovers potential differences from radial kinetic energy. J exploits the common potential across angular momenta. M bounds the total local mass of these orbitals, and G gives $\mathcal C_A=o(Z\ln Z)$. Finally substitute (B), (T) and (G) into (II).
 
-**Reading guide.** S through G show that both replacements preserve the leading term. For the coefficient, read B1, B2 §§1–5 and B3, then B2 §§6–7. Both arguments use the local spectral lemma in E, the narrow-window lemma (V) in W and the short-time estimate in B1. Purely numerical equation labels are local to each chapter.
+**Reading guide.** For the coefficient, read B1, B2 §§1–5, B3 and B2 §§6–7. The estimates share the local lemma in E and the narrow-window lemma (V) in W. Numeric labels are local to each chapter. Lean checks selected steps and the implication from (B), (T), (G) to (I).

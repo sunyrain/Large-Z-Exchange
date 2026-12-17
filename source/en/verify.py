@@ -19,7 +19,10 @@ if log.is_file():
     assert not re.search(problems, log.read_text(encoding="utf-8", errors="replace"))
 tex = (base / ("source/main.tex" if archive else stem + ".tex")).read_text(encoding="utf-8")
 assert not re.search(r"[\u3400-\u9fff]|\\textbackslash|\\\$\$|\\fint|\bF1\b", tex)
-assert tex.count(r"\tag{") == 113
+assert tex.count(r"\tag{") == 115
+for tag in ("I", "II", "B", "T", "G", "K1", "F", "A"):
+    assert r"\tag{" + tag + "}" in tex, tag
+assert not re.search(r"\b(?:version|revision)\s*\d|\bv\d+\.\d+", tex, re.I)
 with fitz.open(base / (stem + ".pdf")) as pdf:
     assert pdf.metadata["title"] == title
     assert pdf.metadata["author"] == "Jiangjie Qiu"

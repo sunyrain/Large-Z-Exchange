@@ -22,7 +22,7 @@ CHAPTERS = [
     ("local", "B1. The logarithmic term"),
     ("core", "B2. Inner Coulomb annuli"),
     ("kepler", "B3. Kepler trajectories"),
-    ("finish", "Conclusion and references"),
+    ("finish", "Conclusion and TF comparison"),
 ]
 
 
@@ -44,7 +44,7 @@ def generate():
         source = (HERE / (key + ".md")).read_text(encoding="utf-8")
         source = (source.replace(r"\boldsymbol1", r"\mathbf{1}").replace(r"\boldsymbol 1", r"\mathbf{1}")
                   .replace(r"\mathscr", r"\mathcal").replace(r"\fint", r"\frac1{4\pi}\int"))
-        if key not in ("opening", "merge", "core"):
+        if key not in ("opening", "merge", "core", "kepler"):
             tex += "\\clearpage\n"
         tex += r"\phantomsection\label{chap:" + key + "}\n"
         tex += r"\renewcommand{\parthead}{" + label + "}\n"

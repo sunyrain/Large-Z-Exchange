@@ -6,7 +6,7 @@
 \definecolor{teal}{HTML}{164658}
 \definecolor{ink}{HTML}{000000}
 \definecolor{muted}{HTML}{4D606B}
-\hypersetup{pdftitle={Spherically symmetric ground-state densities and the exchange correction in large neutral atoms},pdfauthor={Jiangjie Qiu},pdfsubject={Preprint, 15 December 2026, CC BY 4.0},pdflang={en}}
+\hypersetup{pdftitle={Spherically symmetric ground-state densities and the exchange correction in large neutral atoms},pdfauthor={Jiangjie Qiu},pdfsubject={Preprint, 17 December 2026, CC BY 4.0},pdflang={en}}
 \setcounter{secnumdepth}{0}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\itshape Exchange correction in large neutral atoms}
@@ -23,7 +23,7 @@
 \raggedbottom
 \newcommand{\parthead}{}
 \providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{2pt}}
-\raggedbottom\allowdisplaybreaks[2]
+\allowdisplaybreaks[2]
 \begin{document}
 \color{black}
 \setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
@@ -37,11 +37,11 @@
 \vspace{7pt}
 {\large Jiangjie Qiu\par}
 {\small Department of Chemical Engineering, Tsinghua University\par}
-{\small 15 December 2026\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+{\small 17 December 2026\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
 \end{center}
 \begingroup\small
 
-\noindent\textbf{Abstract.}\enspace{}We compare exact ensemble exchange with the local density approximation at the same density in nonrelativistic neutral atoms. We derive a \(Z\ln Z\) asymptotic formula uniform over all spherically symmetric ground-state ensemble densities. In units of \(Z\ln Z/(108\pi^2)\), the correction to the positive exchange magnitude combines \(21\) from the inner Coulomb region with \(-4\) from the screened region. The proof controls two replacements. The first passes from the spectral projector of the Thomas--Fermi potential to a kinetic-energy minimizer at the prescribed density. The second passes from one-body exchange to the right derivative of the ensemble constrained search.
+\noindent\textbf{Abstract.}\enspace{}For a neutral nonrelativistic atom, how large is the error in local density exchange at a fixed ground-state density? We propose a leading correction \(-17Z\ln Z/(108\pi^2)\), uniform over spherical ground-state ensemble densities. We define exchange by a right derivative at zero coupling. Our argument starts with the negative spectral projector of the neutral Thomas--Fermi potential. In units of \(Z\ln Z/(108\pi^2)\), the inner Coulomb region contributes \(21\) to the positive exchange magnitude and screening contributes \(-4\). We then compare the projector with a kinetic-energy minimizer and control the ensemble correction. For bounded gradient approximations on the smooth density we derive a slope constraint, exhibit the role of the order-\(Z\) term and test hydrogen-calibrated exchange models.
 
 \par\endgroup
 
@@ -66,12 +66,12 @@ For \(n\in\mathcal N_Z\) define \[
 \end{aligned}
 \] We first fix a spherical density and evaluate both exchange energies at that density. The search includes all \(Z\)-electron ensembles with this density. We take the right derivative at fixed \(Z,n\) before letting \(Z\) tend to infinity through the integers.
 
-\textbf{Main theorem.} Under these conventions, \[
+\textbf{Main theorem (proposed).} With the same \(n\) in both terms, \[
  \boxed{\displaystyle
  \lim_{Z\to\infty}\ \sup_{n\in\mathcal N_Z}
  \left|\frac{E_x[n]-E_x^{\rm LDA}[n]}{Z\ln Z}+\frac{17}{108\pi^2}\right|=0 .}
  \tag{I}
-\] The conjecture in \href{https://dft.uci.edu/pubs/ARCB22.pdf\#page=5}{Argaman et al., Eq. (19)}, extrapolated from Bohr atoms, corresponds to a positive magnitude of \(27/(108\pi^2)\). Relative to the second-order gradient expansion on the neutral Thomas--Fermi (TF) profile, \(10/(108\pi^2)\), the ratio is \(17/10\) in (I) and \(27/10\) in the conjecture.
+\] In these units the second-order gradient expansion on a smooth Thomas--Fermi (TF) profile gives \(10\). The \href{https://dft.uci.edu/pubs/ARCB22.pdf\#page=5}{Bohr-atom extrapolation of Argaman et al., Eq. (19)} gives \(27\). We discuss the different density and limit conventions below.
 
 \clearpage\section{Three steps in the proof}
 
@@ -97,7 +97,7 @@ Choose any \(n=n_Z\in\mathcal N_Z\). Let \(Q\) be the negative spectral projecto
 
 \textbf{Ensemble correction (S, R, P, J, M, G).} S identifies the right derivative. R derives a common radial potential by variation at fixed density and confines the difference between exact and one-body exchange to partially occupied shells. P recovers potential differences from radial kinetic energy. J exploits the common potential across angular momenta. M bounds the total local mass of these orbitals, and G gives \(\mathcal C_A=o(Z\ln Z)\). Finally substitute (B), (T) and (G) into (II).
 
-\textbf{Reading guide.} S through G show that both replacements preserve the leading term. For the coefficient, read B1, B2 §§1--5 and B3, then B2 §§6--7. Both arguments use the local spectral lemma in E, the narrow-window lemma (V) in W and the short-time estimate in B1. Purely numerical equation labels are local to each chapter.
+\textbf{Reading guide.} For the coefficient, read B1, B2 §§1--5, B3 and B2 §§6--7. The estimates share the local lemma in E and the narrow-window lemma (V) in W. Numeric labels are local to each chapter. Lean checks selected steps and the implication from (B), (T), (G) to (I).
 \subsection{Guide to the proof}
 \begingroup\small
 \newcommand{\navlink}[2]{\hyperref[chap:#1]{#2\hfill\pageref*{chap:#1}}}
@@ -118,7 +118,7 @@ Choose any \(n=n_Z\in\mathcal N_Z\). Let \(Q\) be the negative spectral projecto
 \navlink{local}{B1. The logarithmic term}\\
 \navlink{core}{B2. Inner Coulomb annuli}\\
 \navlink{kepler}{B3. Kepler trajectories}\\
-\navlink{finish}{Conclusion and references}
+\navlink{finish}{Conclusion and TF comparison}
 \end{minipage}
 \endgroup
 
@@ -1568,7 +1568,12 @@ Write \(k_E=\sqrt{2(E-V(x))}\). The first two derivatives of the frozen kernel \
 First consider the \(|g|^2\) term. Multiplying \(\overline{P_1^2}+2P_0 P_{2,g}\) by \(4\pi u\,du/k^2\) gives the second-order near-exchange coefficient \[
 \frac{|g|^2}{12\pi^3 k^2}\int_0^\infty \zeta(u/L)
  \left[-u\cos(2u)+\sin(2u)+\frac{d}{du}\frac{\sin(2u)}{2u}\right]du .
-\] As \(L\to\infty\) the three terms tend to \(1/4,1/2,-1\) respectively. Integrate by parts repeatedly on the smooth cutoff for the first two, retaining the origin boundary value for the last. By the diagonal value in (9a), the corresponding second-order LDA coefficient is \(2kP_{2,g}(0)/\pi=-|g|^2/(24\pi^3 k^2)\). Subtraction leaves \[
+\] The integral equals \(-1/4+O_\zeta(1/L)\). To track the endpoint, take \(\zeta\) nonincreasing and put \(w=-\zeta'\) on \([1,2]\). Thus \(\int_1^2 w=1\) and \(w,w'\) vanish at both ends. A sharp upper cutoff at \(U\) gives the primitive \[
+ A(U)=-\tfrac12 U\sin(2U)-\tfrac34\cos(2U)-\tfrac14+\operatorname{sinc}(2U).
+\] Here \(\operatorname{sinc}(0)=1\) accounts for the lower endpoint of the differentiated term. Average \(A(aL)\) against \(w(a)\,da\). Two integrations by parts give the exact identity \[
+\int_1^2 w(a)A(aL)\,da+\frac14
+ =\frac1L\int_1^2\left(\frac{5w'(a)+aw''(a)}8+\frac{w(a)}{2a}\right)\sin(2aL)\,da .
+\] The \(L^1\) norm of the expression in parentheses bounds the error constant. By the diagonal value in (9a), the corresponding second-order LDA coefficient is \(2kP_{2,g}(0)/\pi=-|g|^2/(24\pi^3 k^2)\). Subtraction leaves \[
 \boxed{\displaystyle \frac{|g|^2}{48\pi^3 k^2}.}
 \tag{9b}
 \]
@@ -1576,9 +1581,14 @@ First consider the \(|g|^2\) term. Multiplying \(\overline{P_1^2}+2P_0 P_{2,g}\)
 Next consider \(\Delta V\). After multiplication by \(\pi^3/\Delta V\) the exchange coefficient is \[
 -2\int_0^\infty\zeta(u/L)\,u f_0(u)
 \left(\frac{u\sin u}{18}+\frac{\cos u}{12}\right)du .
-\] Expand the product for \(u\ge1\). Only the following produces a logarithm, \[
--\frac2u\left(\frac{\sin^2u}{18}-\frac{\cos^2u}{12}\right).
-\] Its constant Fourier component is \(1/(36u)\). The rest consists of multiples of \(\sin(2u)\), frequency-two oscillations divided by \(u\) and absolutely integrable terms. Each has a finite limit with the smooth cutoff. The diagonal kernel gives the corresponding LDA coefficient \(-1/12\), which leaves the logarithm unchanged.
+\] For \(u\ge1\) the integrand without \(\zeta\) is exactly \[
+\frac{d}{du}\left(\frac{\ln u}{36}-\frac{\cos(2u)}{36}
+             +\frac{5\sin(2u)}{72u}\right)-\frac{\sin(2u)}{72u^2}.
+\] Let \(J(U)\) be its integral from \(1\) to \(U\ge1\). The two oscillatory endpoint terms are bounded together by \(7/72\) at each end. The final integral is bounded by \(1/72\), so \[
+ |J(U)-(\ln U)/36|\le 5/24,\qquad
+ \left|\int_1^2w(a)J(aL)\,da-\frac{\ln L}{36}\right|
+ \le\frac5{24}+\frac{\ln 2}{36}\qquad(L\ge1).
+\] The smooth average of \(\cos(2aL)\) tends to zero by one integration by parts. The other upper endpoint term is \(O(1/L)\), and the remaining integral converges absolutely. The interval \(0<u<1\) contributes a fixed constant for \(L\ge1\). Subtracting the diagonal LDA coefficient \(-1/12\) changes only the constant.
 
 Truncate short-time exchange by \(\zeta(d/\delta)\) and subtract the complete smoothed LDA, writing the result as \(D_S^{\rm near}\). Define \(D_{\rm fr}^{\rm near}\) analogously. The calculation gives the uniform expression \[
 \begin{aligned}
@@ -2058,7 +2068,6 @@ The right-hand tail for \(R_j\le\eta\) converges absolutely and is \(O(\eta^{3/2
 =\frac{17}{36\pi^2}.}
 \] With \(h=Z^{-1/3}\) the exchange energy scaling factor between physical and TF coordinates is \(Z^{1/3}\). Thus for this model the excess of positive exchange magnitude over LDA has coefficient \(17/(108\pi^2)\) at order \(Z\log Z\). We considered only the projector doubly occupying all negative energies below zero. Its particle number may differ from \(Z\). E treats the count discrepancy separately in the total energy upper bound, while (T) compares differences with each side's own same-density subtraction.
 
-\clearpage
 \phantomsection\label{chap:kepler}
 \renewcommand{\parthead}{B3. Kepler trajectories}
 \section{B3. The exact coefficient on a zero-energy Coulomb annulus}
@@ -2097,7 +2106,7 @@ Write \(D(t)=|Y(t)-x|\), where \(Y\) is the zero-energy trajectory with initial 
 \tag{K3}
 \] Indeed radial integration over the momentum energy shell gives \(k\), and the positive- and negative-time spherical averages agree. Choose the shorter plateau so all displacements in its support are below \(\delta\). As the longer plateau tends to infinity, wherever the far weight is nonzero we have \(|\widehat b(t)|^2\to 1/t^2\), dominated by \(C_\delta\mathbf1_{t\ge c\delta}/t^2\). The frozen term also follows by averaging the squared cosine in the leading term of \(f_0^2\).
 
-Use length unit \(r\) and time unit \(r/k\), temporarily writing \(D,t\) for dimensionless quantities. Let \(m=\omega\cdot e_r\). The zero-energy trajectory has the representation \[
+Measure length in units of \(r\) and time in units of \(r/k\). Let \(m=\omega\cdot e_r\). The zero-energy trajectory has the representation \[
 \begin{aligned}
 Y&=e_r+2u\omega+u^2(2m\omega-e_r),\\
 t&=2u(1+mu+u^2/3),&
@@ -2109,29 +2118,35 @@ I_e=\frac12\int_{-1}^1dm\int_{D>e}\frac{dt}{t^2 D}.
 
 \subsubsection{3.1. Flattening the angle-dependent boundary}
 
-Use \(w'=D/u^2\), dropping the prime for the next two paragraphs. Define \(z\) by \(4/u^2=1+w^2+2wz\). For fixed \(w\) the condition \(-1\le m\le1\) is equivalent to \(2/(1+w)\le u\le2/|1-w|\), hence to \(-1\le z\le1\). From \(m=u(w^2-1)/4-1/u\) we obtain at fixed \(u\) the derivative \(\partial m/\partial w=uw/2\) and at fixed \(w\) the derivative magnitude \(|\partial u/\partial z|=wu^3/4\). Substitution gives \[
+Set \(w=D/u^2\) and \(4/u^2=1+w^2+2wz\). Take \(-1<m<1\). Then \(t(u,m)\) increases from zero to infinity since \(t'=2((u+m)^2+1-m^2)>0\). At fixed \(u\), the positive root \(w=\sqrt{1+4m/u+4/u^2}\) is unique. At fixed \(w>0\), the inverse radius \(u=2/\sqrt{1+w^2+2wz}\) has positive denominator on \(-1<z<1\), and \[
+ 1-m^2=\tfrac14 u^2w^2(1-z^2).
+\] This describes both open ranges. The singular point \((w,z)=(1,-1)\) lies on the excluded boundary. All changes of order use Tonelli on the nonnegative cutoff integrand before the free subtraction.
+
+From \(m=u(w^2-1)/4-1/u\) we obtain at fixed \(u\) the derivative \(\partial m/\partial w=uw/2\) and at fixed \(w\) the derivative magnitude \(|\partial u/\partial z|=wu^3/4\). Substitution gives \[
 I_e=\int_{-1}^1\int_{w_-}^{w_+} F(w,z)\,dw\,dz,\qquad
 F=\frac{9w((1+w^2)^2-4w^2z^2)}{32(1+3w^2)^2}.
 \] Let \(W=4/e\) and let \(w_\pm\) be the ordered roots of \(w+1/w=W-2z\). Integrate first on \(0<w<W\). Since \(\int_{-1}^1 F(w,z)dz=w/16+w/(2(1+3w^2)^2)\), the rectangular integral is \[
 \frac{W^2}{32}+\frac1{12}\left(1-\frac1{1+3W^2}\right).
 \]
 
-At the lower endpoint \(w_-=O(W^{-1})\) the removed integral is \(O(W^{-2})\). At the upper endpoint uniformly \(w_+=W-2z-W^{-1}+O(W^{-2})\) and \(F=w/32+O(1/w)\). The displacement is bounded, so the upper correction is \[
-\int_{-1}^1\frac{w_+^2-W^2}{64}\,dz
-=\frac1{64}\int_{-1}^1(4z^2-2)\,dz+o(1)=-\frac1{48}+o(1).
-\] The linear term is odd in \(z\). The free term is \(W^2/32=1/(2e^2)\), so \[
-\lim_{e\downarrow0}\left(I_e-\frac1{2e^2}\right)=\frac1{12}-\frac1{48}=\frac1{16}.
-\] The smooth far cutoff averages sharp cutoffs \(e=a\delta/r\) with probability weight \(-\zeta'(a)\,da\) on \(1\le a\le2\). Thus the same constant applies in (K3) without an additional boundary term.
+For \(W\ge6\) the roots satisfy \(0<w_-\le2/W\), \(|w_+-W|\le3\) and \(w_+^2=(W-2z)^2-2-w_-^2\). On either displaced strip use \(|F-w/32|\le w/(1+3w^2)\). The error from this remainder is at most \(w_-^2\) at the lower end and \(3/W\) at the upper end. The correction from \(w/32\) integrates to \[
+ \int_{-1}^1\frac{w_+^2-W^2-w_-^2}{64}\,dz
+ =\int_{-1}^1\frac{4z^2-2-2w_-^2}{64}\,dz
+ =-\frac1{48}+O(W^{-2}),
+\] since the linear term is odd. Thus the moving boundary changes the rectangular constant from \(1/12\) to \(1/12-1/48=1/16\), with error at most \(12/W\). Subtract the free term \(\int_e^\infty dt/t^3=W^2/32\) and include the rational remainder from the rectangle to obtain \[
+ \left|I_e-\frac1{2e^2}-\frac1{16}\right|\le\frac{13e}{4}
+ \qquad(0<e\le 2/3).
+\] The smooth far cutoff averages sharp cutoffs \(e=a\delta/r\) with probability weight \(-\zeta'(a)\,da\) on \(1\le a\le2\). Its error is at most \(13\delta/(2r)\) for \(\delta/r\le1/3\), uniformly on a fixed starting annulus. Thus (K3) has the same finite part.
 
 \subsubsection{3.2. Restoring units}
 
-The far term equals \(k^2/(32\pi^3r^2)=|g|^2/(8\pi^3k^2)\). Add (K2) and substitute \(|g|=r^{-2}\) and \(k^2=2/r\) to obtain \[
+The far term equals \(k^2/(32\pi^3r^2)=|g|^2/(8\pi^3k^2)\). Adding (K2) gives the integrand in (K1), \[
 \frac{|g|^2}{\pi^3k^2}\left(\frac1{48}+\frac18\right)=\frac7{96\pi^3 r^3}.
-\] Integration against the initial weight gives (K1). The near and far parts use the same distance variable. Only the combined result enters the annular sum in B2.
+\]
 
 \clearpage
 \phantomsection\label{chap:finish}
-\renewcommand{\parthead}{Conclusion and references}
+\renewcommand{\parthead}{Conclusion and TF comparison}
 \section{Conclusion}
 
 Under the scaling of B2 §7, \(Z^{1/3}h^{-2}=Z\) and \(\ln(1/h)=(\ln Z)/3\). Thus (K1) and the flux in punctured space give (B). By (T), (G) and (II), \[
@@ -2144,13 +2159,169 @@ Under the scaling of B2 §7, \(Z^{1/3}h^{-2}=Z\) and \(\ln(1/h)=(\ln Z)/3\). Thu
 \end{aligned}
 \] The choice of \(n_Z\in\mathcal N_Z\) was arbitrary. The comparisons in E and O hold for every ground-state ensemble. The qualitative regularity at fixed \(Z\) in R serves only to derive exact variational identities. The asymptotic estimates in P through G obtain the necessary bounds afresh from the spectral excess. If (I) failed, one could choose densities along a subsequence with error bounded uniformly away from zero, using the density of the normalized ground-state projector for all other \(Z\). Applying the displayed limit to this sequence and using \(E_x^{\rm LDA}=-L\) gives a contradiction.
 
-\textbf{Comparison with the gradient expansion.} In \(Z^{-1}\ll r\ll Z^{-1/3}\) the TF profile satisfies \(k_F\sim\sqrt{2Z/r}\) and \(\tau=k_F^3/(3\pi^2)\). With the reduced gradient \(s=|\nabla\tau|/(2k_F\tau)\), the leading radial term in the positive magnitude of the second-order gradient correction is \[
- 4\pi r^2 C_x\mu\tau^{4/3}s^2\,dr
- \sim \frac{9\mu Z}{8\pi^2}\frac{dr}{r},\qquad
- C_x=\tfrac34(3/\pi)^{1/3},\quad\mu=\frac{10}{81}.
-\] The logarithmic length between the two scales is \((2/3)\ln Z\), giving \(3\mu/(4\pi^2)=10/(108\pi^2)\). This is the TF reference coefficient with a cutoff at the nuclear scale. In B3, only \(1/7\) of the finite Coulomb-annulus contribution comes from short distances. The remainder requires integration over complete zero-energy trajectories. There is also the screening flux in punctured space. The local gradient near the nucleus alone cannot determine their sum.
+\textbf{What determines the coefficient.} In the allocation by the first electron's position, only \(1/7\) of the Coulomb-annulus contribution comes from short distances. The rest uses complete zero-energy trajectories. The ordinary Laplacian on punctured space gives a further flux term. These three contributions to the positive magnitude are \(3\), \(18\) and \(-4\) in units of \(Z\ln Z/(108\pi^2)\). Shifting an exchange energy density by a divergence can redistribute the terms. Equation (I) concerns their sum.
 
-\textbf{Use of large language models (LLMs).} OpenAI Codex assisted with the analytic arguments in O, R, B1 and B2, manuscript preparation, typesetting, documentation, figures, verification scripts, Lean proofs and deposit metadata.
+\textbf{Comparison with earlier estimates.} The Bohr-atom extrapolation in {[}1{]} gives \(27\) in the same units. In {[}2{]} the authors calculate optimized-effective-potential exchange for finite atoms and analyze shell effects. Such calculations and fits address a different density prescription from the right derivative at a fixed interacting density used here. Even for the projector of (B), whose potential is known, a term proportional to \(Z\) can affect the estimated coefficient at all accessible charges. The next calculation quantifies this issue for a separate family of approximate exchange energies.
+
+\textbf{Analytic and formal scope.} The spectral estimates, the one-body replacement and the treatment of partially occupied shells are analytic arguments in this preprint. They await independent scrutiny. Lean checks constrained-search and rounding results, the near primitive, the trajectory equations, the change of variables in the positive-time integral, its finite part and the radial flux under endpoint hypotheses. The proof of the scalar limits allows arbitrary simultaneous cutoffs. This does not change the order of limits in the spectral argument, where \(\lambda\) goes to zero before \(\delta\).
+
+A useful way to isolate the remaining projector estimates is to set \(m=\lfloor 2\ln Z/(3\ln 2)\rfloor\). Divide each annular contribution by \(Z\ln Z\). Subtract \(7\ln 2/(24\pi^2\ln Z)\) and the corresponding fraction of the screening term. For fixed \(j\) the resulting error \(r_{Z,j}\) tends to zero. For any \(\epsilon>0\), the middle range \(k\le j<m-k\) satisfies \[
+ |r_{Z,j}|\le\epsilon/m+d_j,\qquad \sum_j d_j<\infty ,
+\] for a sufficiently large \(k\) and then large \(Z\), by B2 §7. The last \(k\) terms have vanishing sum by the ball estimate. Thus the middle range costs at most \(\epsilon+\sum_{j\ge k}d_j\). Lean checks this summation. It also treats the two orders of limits in L §4 and the summable majorants in G §§2--3, giving a second route to the uniform limit from local bounds. In both routes identifying the inputs with the physical operators remains an analytic obligation.
+
+\clearpage
+
+\subsection{A smooth-density reference for exchange functionals}
+
+Here we evaluate a family of generalized gradient approximations (GGAs) on the smooth neutral TF profile. This calculation is independent of (B), (T) and (G). In particular the density \(\tau\) in this section differs from the orbital density \(q\) in (II).
+
+Write \(x=Z^{1/3}r\), \(H(x)=\chi(x/a)\) in the notation of E and \(\epsilon=Z^{-2/3}\). Set \(k_F=Z^{2/3}\sqrt{2H(x)/x}\), \(\tau=k_F^3/(3\pi^2)\), \(p=|\nabla\tau|^2/(4k_F^2\tau^2)\) and \(C_x=\tfrac34(3/\pi)^{1/3}\). Consider \[
+\begin{aligned}
+ E_x^F[\tau]&=-C_x\int\tau^{4/3}F(p),&
+ F(p)&=1+\kappa\left(1-\frac{1}{1+t+bt^2}\right),\\
+ t&=\mu p/\kappa,&
+ f_b(t)&=\frac{1+bt}{1+t+bt^2},
+\end{aligned}
+\] where \(\mu,\kappa>0\) and \(b\ge0\). At the PBE slope, \(b=0\) gives PBE exchange {[}8{]} and \(b=1/4\) gives the PBE-\(\alpha\) form {[}11{]} at \(\alpha=2\). The extra curvature leaves \(F'(0)=\mu\) and \(1\le F(p)<1+\kappa\).
+
+\textbf{Proposition.} Put \(A=9/32\), \(B=A\mu/\kappa\), \(D=1-xH'/H\), \(W=HD^2\) and \(S=D^2/H\). Define two convergent constants \[
+ C_H=\int_0^\infty\!\big(W(x)-\mathbf1_{x<1}\big)\frac{dx}{x},\qquad
+ C_b=\int_0^\infty\!\big(f_b(t)-\mathbf1_{t<1}\big)\frac{dt}{t}.
+\] On the full TF density, without a short-distance cutoff, \[
+\begin{aligned}
+ Y_F(Z)&=\frac{108\pi^2}{Z}\left(E_x^{\rm LDA}[\tau]-E_x^F[\tau]\right)\\
+ &=81\mu\ln Z+\frac{243\mu}{2}\big(C_H+C_b-\ln B\big)
+       +O_{\mu,\kappa,b}(\epsilon|\ln\epsilon|).
+\end{aligned}
+\tag{F}
+\]
+
+\textbf{Proof.} Differentiating the density in scaled radius gives \(x\tau'/\tau=-3D/2\), hence \(p=A\epsilon S/x\). In the radial integral the power \(x^2\) from the volume cancels the two inverse powers in \(k_F^4\). Therefore \[
+ \begin{aligned}
+ Y_F&=\frac{432}{\epsilon}\int_0^\infty H(x)^2\big(F(p)-1\big)\,dx,\\
+ \frac{2Y_F}{243\mu}&=\int_0^\infty W(x) f_b(B\epsilon S(x)/x)\,\frac{dx}{x}.
+ \end{aligned}
+\] At zero, \(W=1+O(x)\) and \(S=1+O(x)\). At infinity, \(W=O(x^{-3})\) and \(WS=D^4\le256\) by E. In the last integral the tail estimate uses \(WS/x^2\), which is integrable there. Since \(|f_b(t)-1|\le C\min(t,1)\), replacing \(f_b\) by \(1\) in the part multiplied by \(W-\mathbf1_{x<1}\) costs \(O(\epsilon|\ln\epsilon|)\). Indeed on \((0,1)\) integrate \(C\min(\epsilon/x,1)\,dx\), and on \((1,\infty)\) integrate \(C\epsilon WS\,dx/x^2\).
+
+In the remaining integral on \((0,1)\) replace \(S\) by \(1\). The mean value theorem, \(S\) bounded above and away from zero there, and \(|tf_b'(t)|\le C\min(t,1)\) give the same error. Substituting \(t=B\epsilon/x\) now yields \[
+ \int_{B\epsilon}^\infty f_b(t)\,\frac{dt}{t}
+  =-\ln(B\epsilon)+C_b+O(\epsilon).
+\] This proves (F). For evaluation, \(C_0=0\) and for \(b>0\) partial fractions give \[
+ C_b=-\tfrac12\ln b+(b-\tfrac12)\int_0^\infty\frac{dt}{1+t+bt^2}.
+\]
+
+\clearpage
+
+\subsection{Which constraint fixes the slope?}
+
+\textbf{Beyond the rational family.} Suppose \(F(p)=1+p\,g(p)\), where \(g\) is continuous on \([0,\infty)\) and \(0\le g(p),p\,g(p)\le M\). Then \[
+ \lim_{Z\to\infty}Y_F(Z)/\ln Z=81g(0).
+\] Indeed, let \(\ell=(2/3)\ln Z\) and substitute \(x=\exp(-v\ell)\) in the radial integral. The exact quotient is \[
+ 81\int_{\mathbb R} W(x)\,g\big(A\exp((v-1)\ell)S(x)\big)\,dv .
+\] The integrand without the prefactor tends to \(g(0)\) for \(0<v<1\). For \(v<0\) it is bounded by \(CM\exp(v\ell)\) since \(xW\) is bounded. For \(v>1\), use \(W\le S\) and the bound on \(pg\) to get \((M/A)\exp((1-v)\ell)\). Both bounds vanish pointwise on their respective intervals and give an integrable majorant for \(\ell\ge1\). Dominated convergence proves the claim. Lean checks the substitution, integrability and limit under these explicit profile bounds.
+
+Consequently no change of higher powers of \(p\) in this class can keep the conventional gradient coefficient \(10/81\) {[}9{]} and produce \(17\) on the smooth TF reference. Matching \(17\) there requires \(\mu=17/81\). This argument concerns a specific density family. It establishes neither universality of this slope nor a conclusion for densities with shells.
+
+\textbf{A calibration independent of molecular data.} Set \(\kappa=0.804\). For the hydrogen density \(n_1=e^{-2r}/\pi\), spin scaling gives \(E_x^F[n_1,0]=E_x^F[2n_1]/2\). The exact value is \(-5/16\). Put \(u=e^{-4r/3}\), \(c=\mu/[\kappa(6\pi)^{2/3}]\) and \(L_1=(81/512)(48/\pi^2)^{1/3}\). Then \[
+ \frac{-E_x^F[n_1,0]}{L_1}
+ =1+\kappa\left(1-\int_0^1\!4u\ln^2u\,\frac{u^2}{u^2+cu+bc^2}\,du\right).
+\] The weight has mass one. For each \(p>0\), \(\partial_b F=\kappa t^2/(1+t+bt^2)^2>0\). Thus the magnitude increases strictly and continuously to \(L_1(1+\kappa)\) by dominated convergence. For \(\mu=17/81\) it is about \(0.304741\) at \(b=0\). The accompanying rational bounds place the unique match in \[
+ \boxed{1.0683924620<b<1.0683924621.}
+\] To check the signs, split at \(2^{-j}\) for \(1\le j\le6\). On each interval let \(d\) be the midpoint of the range of \(D_b=u^2+cu+bc^2\). Both trial parameters satisfy \(|1-D_b/d|\le3/5\). Expand the reciprocal geometrically through degree \(80\) and integrate each logarithmic moment. Since \(u^2/D_b\le1\), the integrated remainder is at most \((3/5)^{81}\). The code bounds \(\pi\), \(\ln 2\) and the cube roots outwards. Lean checks uniqueness for a positive-gradient probability law. The numerical bracket is checked separately.
+
+The hydrogen condition has precedents {[}10{]}. In particular it constrains one integral, leaving the potential and other one-electron densities free. For the normalized Gaussian \(e^{-r^2}/\pi^{3/2}\) the calibrated exchange error is \(+0.00947\) Hartree.
+
+\clearpage
+
+\subsection{Finite-charge diagnostics}
+
+\textbf{Two different densities.} The following numerical values use \(Z=32768\) and \(\kappa=0.804\). The third column gives the coefficient of \(\ln Z\) in (F). The fourth gives its constant term. Writing \(Y_F[\rho]\) for the same difference evaluated at \(\rho\), in the last two columns the numerator and LDA subtraction use the density indicated in the heading. \[
+\begin{array}{lrrrrr}
+ \text{Exchange factor}& b &81\mu &\text{Constant}&Y_F[\tau]/\ln Z &Y_F[q]/\ln Z\\
+ \hline
+ \text{PBEsol}&0&10.00&78.65&17.56&14.54\\
+ \text{PBE}&0&17.78&124.50&29.74&25.66\\
+ \text{LZ17}&0&17.00&120.18&28.54&24.55\\
+ \text{LZ17-H}&1.06839&17.00&136.41&30.12&24.99
+\end{array}
+\] Here LZ17 denotes the slope \(17/81\) and the suffix H denotes hydrogen calibration. We use the unrounded PBE slope \(\mu\simeq0.219515\) in the calculations. The numerical value \(C_H\simeq2.101350\) uses \(x=Z^{1/3}r\). The large difference between the third and fifth columns is consistent with (F). Even for a known asymptotic slope, division by \(\ln Z\) suppresses the constant only slowly.
+
+For the spectral projector \(Q\) the Fock quantity \(108\pi^2\mathcal D(Q)/(Z\ln Z)\) is about \(29.84\) at this charge. Only the last column uses the corresponding density \(q\). Comparing the Fock number to the smooth column mixes two densities. The calculations use a numerical solution of the neutral TF equation, negative radial levels in each angular momentum sector and direct multipole sums.
+
+\textbf{Radial allocation.} To test (B) directly, write \(Y_Q=108\pi^2\mathcal D(Q)/Z\). Use a smooth weight on the first position, equal to one for \(x\le0.05\) and zero for \(x\ge0.10\). Its numerical mass against \(-\Delta V/(4\pi)\) is \(m_c\simeq0.014917\). B2 predicts slopes \(21-4m_c\) in the core and \(-4(1-m_c)\) in the complement. The following fits of \(Y_Q\) against \(\ln Z\) include a free intercept. The last column is the root mean square residual for the total. \[
+\begin{array}{rrrrrrr}
+ Z_{\min} & Z_{\max}&N&\text{Core}&\text{Complement}&\text{Total}&\text{RMS}\\
+ \hline
+ 512&32768&13&20.672&0.433&21.105&1.659\\
+ 32768&262144&7&20.895&-3.148&17.747&0.967\\
+ 49152&262144&6&20.905&-2.615&18.290&0.915\\
+ 65536&262144&5&20.917&-2.351&18.566&0.979\\
+ 98304&262144&4&20.932&-2.708&18.224&1.080\\
+ \hline
+ \multicolumn{3}{r}{\text{Asymptotic target}}&20.940&-3.940&17.000&
+\end{array}
+\] The core is more stable than the complement. At \(Z=262144\) the rank of \(Q\) is \(262280\), and \(Y_Q/\ln Z\) is still \(27.74\). We followed the same occupied radial levels across three logarithmic meshes and extrapolated in the squared spacing for the seven high charges. Near threshold an unconstrained coarser mesh can add entire shells. To assess sensitivity to mesh and box, we repeated all seven calculations with a fourth grid. For \(s=\ln x\) the original steps are \(0.0025\), \(0.00125\), \(0.000625\) on \([-22,13]\). The additional step is \(0.0003125\) on \([-23,14]\). For three consecutive values \(a,b,c\) in order of decreasing step the extrapolate is \((a-20b+64c)/45\). Switching to the finest three values changes \(Y_Q\) by at most \(0.00056\). This is a consistency check, without a proved error bound. The fitted slopes move more with the fitting window. They cannot resolve \(17\) from the PBE slope, establish convergence or test (T) and (G).
+
+\clearpage
+
+\subsection{Local exchange and the choice of energy density}
+
+A GGA can give the desired total coefficient and a different distribution over radii. Consider a smooth radial weight \(0\le\varphi\le1\) equal to one up to \(a>0\) and zero beyond \(b>a\). Denote the weighted integral in (F) by \(Y_F[\varphi]\), with \(\varphi\) inserted into the integrand. Write \(V=-H/x\), \(J=x^2 V'=H-xH'\) and \(m_\varphi=\int_0^\infty \varphi(x)xH''(x)\,dx\). The TF equation gives \(J'=-xH''\), \(J(0)=1\) and \(J(\infty)=0\).
+
+\textbf{Proposition (radial allocation).} For the class above with \(g(0)=17/81\), define \[
+ \begin{aligned}
+ A_Z[\varphi]&=\frac{3}{2\pi}\int_{\mathbb R^3}\varphi\,
+   \nabla\!\cdot\!\big(\ln(1+1/p)\nabla V\big)\,d^3x\\
+ &=-6\int_a^b\varphi'(x)J(x)\ln(1+1/p(x))\,dx .
+ \end{aligned}
+\] Here gradients and the volume element use TF coordinates, and \(x\) in the radial functions denotes their radius. Then \(A_Z[1]=0\) at every charge and \[
+ \lim_{Z\to\infty}\frac{Y_F[\varphi]}{\ln Z}=17,\qquad
+ \lim_{Z\to\infty}\frac{Y_F[\varphi]+A_Z[\varphi]}{\ln Z}=21-4m_\varphi .
+ \tag{A}
+\]
+
+\textbf{Proof.} Multiplying \(W\) by \(\varphi\) preserves its value at zero and the bounds in the dominated convergence argument. This proves the first limit. The radial boundary term \(J\ln(1+1/p)\) vanishes at both ends since \(p\) diverges there. This proves the weak formula and the zero total. On \([a,b]\), \(U=x/(AS)\) is continuous and bounded away from zero, so \[
+ \ln(1+1/p)=\ell+\ln(U+\exp(-\ell))=\ell+O_{a,b}(1).
+\] Dividing by \(\ln Z\) leaves \(-4\int_a^b\varphi'J=4(1-m_\varphi)\) by integration by parts. This proves (A). The normalization of the divergence matches the Laplacian coefficient in B1. Its use here illustrates the freedom in an exchange energy density {[}12{]}.
+
+\textbf{A numerical check on orbital densities.} In the same seven-charge fit use the density \(q\) of the occupied projector and replace \(V\) in the weak expression by \(-(3\pi^2q)^{2/3}/(2Z^{4/3})\). Use \(p\) from this same density, with the continuous zero extension of \(\nabla V\ln(1+1/p)\) at stationary points of a positive density. The columns are fitted slopes. \[
+ \begin{array}{lrrr}
+ &\text{Core}&\text{Complement}&\text{Total}\\ \hline
+ \text{LZ17-H on }q&17.001&-0.223&16.778\\
+ \text{LZ17-H on }q\text{ with divergence}&20.937&-4.159&16.778\\
+ \text{Fock on }Q&20.895&-3.148&17.747
+ \end{array}
+\] The closer core slopes after redistribution leave the total error unchanged. This comparison does not extend (A) to densities with shells. It also explains why a fit to the core alone cannot select an exchange functional.
+
+\clearpage
+
+\subsection{From an atomic constraint to molecular tests}
+
+For a spin density, use the spin-scaling rule \(E_x[n_\uparrow,n_\downarrow]=\tfrac12\sum_\sigma E_x[2n_\sigma]\). We test LZ17-H against a control, PBE-H, with the PBE slope and the same hydrogen condition. For PBE-H the parameter is \(b\simeq0.82042557\). All parameters were chosen without fitting molecular data.
+
+\textbf{Kinetic interpolation.} To reduce the hydrogen correction where several orbitals contribute, write \(F_0\) and \(F_b\) for the factors with the same \(\mu\). For real orbitals in each doubled spin channel set \[
+ F_{\rm mix}=F_0+z(F_b-F_0),\qquad
+ z=\frac{|\nabla n|^2}{8n\,t_s},\qquad
+ t_s=\frac12\sum_i f_i|\nabla\psi_i|^2,\quad n=\sum_i f_i|\psi_i|^2 .
+\] Here \(f_i\ge0\) are occupations. By Cauchy--Schwarz, \(0\le z\le1\) wherever defined. Set \(z=0\) when the denominator vanishes. A single orbital gives \(z=1\) where the gradient is nonzero. Because \(F_0\le F_{\rm mix}\le F_b\), on the smooth reference any measurable weight in this range gives the same logarithmic slope by squeezing, even if it depends on \(Z\). This leaves the constant in (F) undetermined for the interpolation. We denote the kinetic candidate by LZ17-\(\tau\).
+
+\textbf{Exchange alone.} For eight neutral closed-shell atoms the mean absolute errors of PBE, LZ17-H and LZ17-\(\tau\) against Fock exchange on the same Hartree--Fock determinants were \(136.6\), \(62.8\) and \(88.3\) millihartree. For the first twelve molecules they were \(47.4\), \(95.5\) and \(74.6\). For the exchange contribution to atomization they were \(46.6\), \(35.8\) and \(34.6\). These comparisons used def2-QZVP. They illustrate cancellation in energy differences.
+
+\textbf{Self-consistent tests.} The table gives mean absolute errors in kcal/mol on four GMTKN55 sets {[}13{]}. The two atomization columns use def2-TZVP and def2-QZVP. Reaction energies, barriers and dissociation energies use def2-TZVPD. All exchange variants use PBE correlation, except that the final row uses the full r\(^2\)SCAN functional. A dash denotes an unperformed calculation. \[
+\begin{array}{lrrrrr}
+ &\multicolumn{2}{c}{\text{W4-11 }(140)}&\text{G2RC }(25)&\text{BH76 }(76)&\text{SIE4x4 }(16)\\
+ &\text{TZ}&\text{QZ}& & &\\ \hline
+ \text{PBE}&14.53&14.95&6.53&8.92&23.19\\
+ \text{LZ17}&15.45&15.90&6.82&9.06&23.23\\
+ \text{LZ17-H}&8.62&8.34&6.18&6.23&22.63\\
+ \text{PBE-H}&8.08&7.81&5.87&6.49&22.66\\
+ \text{LZ17-}\tau&9.77&9.48&7.13&5.61&22.24\\
+ \text{RPBE}&7.76&\text{--}&5.53&6.68&22.61\\
+ \text{r}^2\text{SCAN}&4.00&\text{--}&5.75&7.00&17.77
+\end{array}
+\] Changing the PBE slope alone increases all five errors. The hydrogen condition improves atomization for both slopes. The kinetic interpolation helps on barriers but worsens reaction energies. C\(_2\) uses a common symmetry occupation in W4-11. Excluding that entry (139 remaining) changes the QZ errors of PBE and LZ17-H to \(15.04\) and \(8.30\). These exploratory results test complete computational models. They do not measure the exact fixed-density derivative in (I).
+
+\clearpage
 
 \subsection{Principal references}
 
@@ -2170,6 +2341,24 @@ Under the scaling of B2 §7, \(Z^{1/3}h^{-2}=Z\) and \(\ln(1/h)=(\ln Z)/3\). Thu
   S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof, T. Ø. Sørensen. \href{https://arxiv.org/abs/math-ph/0211075}{Analyticity of the density of electronic wavefunctions}. arXiv:math-ph/0211075. \href{https://arxiv.org/abs/math-ph/0608022}{Positivity and lower bounds to the decay of the atomic one-electron density}. arXiv:math-ph/0608022.
 \item
   OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Uniform-excess-charge-for-Coulomb-molecules-and-the-outer-radius-of-neutral-atoms-September-24-2026}{Uniform excess charge for Coulomb molecules and the outer radius of neutral atoms}. Preprint (2026), §3.
+\item
+  J. P. Perdew, K. Burke, M. Ernzerhof. \href{https://doi.org/10.1103/PhysRevLett.77.3865}{Generalized gradient approximation made simple}. Phys. Rev.~Lett. \textbf{77}, 3865--3868 (1996).
+\item
+  J. P. Perdew, A. Ruzsinszky, G. I. Csonka, O. A. Vydrov, G. E. Scuseria, L. A. Constantin, X. Zhou, K. Burke. \href{https://doi.org/10.1103/PhysRevLett.100.136406}{Restoring the density-gradient expansion for exchange in solids and surfaces}. Phys. Rev.~Lett. \textbf{100}, 136406 (2008).
+\item
+  A. Vela, J. C. Pacheco-Kato, J. L. Gázquez, J. M. del Campo, S. B. Trickey. \href{https://doi.org/10.1063/1.3701132}{Improved constraint satisfaction in a simple generalized gradient approximation exchange functional}. J. Chem. Phys. \textbf{136}, 144115 (2012).
+\item
+  G. K. H. Madsen. \href{https://doi.org/10.1103/PhysRevB.75.195108}{Functional form of the generalized gradient approximation for exchange}. Phys. Rev.~B \textbf{75}, 195108 (2007).
+\item
+  J. Tao, V. N. Staroverov, G. E. Scuseria, J. P. Perdew. \href{https://doi.org/10.1103/PhysRevA.77.012509}{Exact-exchange energy density in the gauge of a semilocal density-functional approximation}. Phys. Rev.~A \textbf{77}, 012509 (2008).
+\item
+  L. Goerigk, A. Hansen, C. Bauer, S. Ehrlich, A. Najibi, S. Grimme. \href{https://doi.org/10.1039/C7CP04913G}{The GMTKN55 database for general main group thermochemistry, kinetics and noncovalent interactions}. Phys. Chem. Chem. Phys. \textbf{19}, 32184--32215 (2017).
 \end{enumerate}
+
+\subsection{Data, code and disclosure}
+
+The \href{https://github.com/sunyrain/Large-Z-Exchange}{project repository} contains the chapter sources, a formalization guide and reproducible calculations. The public \href{https://doi.org/10.5281/zenodo.25234849}{Zenodo record} identifies the first deposit. The manuscript and original project materials are available under CC BY 4.0. Third-party data retain their own attribution.
+
+\textbf{Use of large language models (LLMs).} OpenAI Codex assisted with the analytic arguments in O, R, B1, B2 and B3, the smooth-density analysis, exchange-functional design, numerical tests, Lean proofs, writing, typesetting, figures, documentation and deposit metadata. Independent review is pending.
 
 \end{document}

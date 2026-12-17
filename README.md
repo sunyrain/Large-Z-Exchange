@@ -1,9 +1,11 @@
 # Spherically symmetric ground-state densities and the exchange correction in large neutral atoms
 
 **Jiangjie Qiu**<br>
-Department of Chemical Engineering, Tsinghua University · 15 December 2026
+Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
-[Paper · 67 pages](Large-Z-Exchange.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Proof guide](supplement/README.md)
+[Paper · 72 pages](Large-Z-Exchange.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Proof guide](supplement/README.md) · [Zenodo series](https://doi.org/10.5281/zenodo.25234848)
+
+[Research note](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md)
 
 How large is the first correction to the local density approximation (LDA) for exchange in a neutral atom? This preprint proposes a coefficient of **$-17/(108\pi^2)$** for the $Z\ln Z$ term. Both exchange energies are evaluated at the **same** ground-state density.
 
@@ -24,7 +26,7 @@ The figure uses the **positive exchange magnitude**, $-E_x[n]-L[n]$, with $E_x^{
 
 - **Coulomb region, 21.** With the spatial allocation in B2–B3, the short-distance term supplies one seventh. The rest comes from integrating full zero-energy Kepler trajectories. In B3 the moving cutoff contributes $-1/48$ to the finite part $1/12-1/48=1/16$.
 - **Screening, −4.** The flux through punctured space enters with the opposite sign. The split depends on how the exchange integral is allocated in space. Only the sum enters (I).
-- **Reference values.** Page 67 derives 10 from the second-order gradient expansion on the neutral Thomas–Fermi (TF) profile. Page 1 gives 27 for the conjecture extrapolated from Bohr atoms by Argaman et al. [1]. The numbers in the figure are analytic coefficients, with no fit to atomic data.
+- **Reference values.** Pages 67–69 give 10 from the second-order gradient expansion on the neutral Thomas–Fermi (TF) profile. Page 1 gives 27 for the conjecture extrapolated from Bohr atoms by Argaman et al. [1]. The numbers in the figure are analytic coefficients, with no fit to atomic data.
 
 ## Reading the argument
 
@@ -39,13 +41,19 @@ $$
 | (B) Screened model | Compute the logarithmic coefficient for the negative spectral projector $Q$ of the neutral TF potential. Its rank may differ from $Z$. | 40–66 · [B1](source/en/local.md) · [B2](source/en/core.md) · [B3](source/en/kepler.md) |
 | (T) One-body replacement | Show that replacing $Q$ by the constrained minimizer’s one-body matrix $\gamma$ changes $\mathcal D$ by $o(Z\ln Z)$. | 4–24 · [E](source/en/energy.md) · [O](source/en/outer.md) · [Y](source/en/tail.md) · [W](source/en/quadratic.md) · [L](source/en/linear.md) |
 | (G) Ensemble correction | Bound $\mathcal C_A=-E_x[n]-X[\gamma]$ by controlling partially occupied shells and their local mass. | 3 and 25–39 · [S](source/en/search.md) · [R](source/en/radial.md) · [P](source/en/stress.md) · [J](source/en/angular.md) · [M](source/en/mass.md) · [G](source/en/merge.md) |
-| (I) Uniform limit | Apply all three estimates to an arbitrary sequence of admissible densities. | 1–2 and 67 · [Statement](source/en/opening.md) · [Conclusion and references](source/en/finish.md) |
+| (I) Uniform limit | Apply all three estimates to an arbitrary sequence of admissible densities. | 1–2 and 66 · [Statement](source/en/opening.md) · [Conclusion and extensions](source/en/finish.md) |
 
 For the coefficient alone, read B1, B2 §§1–5 and B3, then return to B2 §§6–7. For the replacements, start with the constrained search in S. The two routes share the local spectral estimates in E, the narrow-window estimate (V) in W and the short-time analysis in B1.
 
 ## Lean proofs
 
-The [Lean project](lean/README.md) checks 77 public theorems and 5 private lemmas in 12 modules. These cover parts of constrained search and rounding, the Kepler calculation with a moving boundary, and the deduction of (I) given (B), (T) and (G). Those analytic inputs remain hypotheses. See the [axiom audit](lean/checks.txt) and run `python lean/check.py --fetch` with the pinned toolchain.
+The [Lean project](lean/README.md) checks 403 public theorems and 6 private lemmas in 51 modules. These cover parts of constrained search and rounding, the Kepler calculation with a moving boundary, and the deduction of (I) given (B), (T) and (G). Those analytic inputs remain hypotheses. See the [axiom audit](lean/checks.txt) and run `python lean/check.py --fetch` with the pinned toolchain.
+
+## Occupation blocks in the ensemble correction
+
+The [occupation estimate](research/Occupation-Blocks.pdf) separates a finite-rank variance calculation from a sufficient small-tail condition. It does not extend the main theorem to general densities. Pages 67–71 of the manuscript discuss the smooth-density reference, kinetic interpolation and finite-system tests. The [molecular tables](experiments/W4.md) can be recomputed from the saved energies without a new self-consistent calculation.
+
+The [research note](research/README.md) is a separate draft for review. The full verification command below includes its finite checks.
 
 ## Reproduce the checks
 
@@ -57,7 +65,7 @@ python -m pip install -r requirements.txt
 python verify.py --full
 ```
 
-[The algebra script](calculations/check.py) runs 15 groups of exact checks, including the Kepler integral, exponent margins, finite matrices and fixed-particle-number rounding. [The PDF checks](source/en/verify.py) render all 67 pages and check margins, metadata, equation tags and the 15 chapter links. [The notation check](checks/compare.py) compares all 362 displayed equations, 2,799 inline expressions and 113 equation tags across the chapter files and LaTeX source. It also checks all 16 external link targets in the PDF against the LaTeX source. The [manual workflow](.github/workflows/verify.yml) also regenerates the [coefficient diagram](docs/figures.py).
+[The algebra script](calculations/check.py) runs 15 groups of exact checks, including the Kepler integral, exponent margins, finite matrices and fixed-particle-number rounding. [The PDF checks](source/en/verify.py) render all 72 pages and check margins, metadata, equation tags and the 15 chapter links. [The notation check](checks/compare.py) compares all 384 displayed equations, 3,024 inline expressions and 115 equation tags across the chapter files and LaTeX source. It also checks all 24 external link targets in the PDF against the LaTeX source. The [manual workflow](.github/workflows/verify.yml) also regenerates the [coefficient diagram](docs/figures.py).
 
 **Scope.** The manuscript awaits independent review. These checks cover selected algebra and document consistency. The infinite-dimensional variational arguments and semiclassical remainder estimates still require mathematical review.
 
@@ -75,9 +83,13 @@ For editing, run `python source/en/build.py` to write the new TeX and PDF in `so
 
 ## Use of large language models (LLMs)
 
-OpenAI Codex assisted with the analytic arguments in O, R, B1 and B2, manuscript preparation, typesetting, documentation, figures, verification scripts, Lean proofs and deposit metadata.
+OpenAI Codex also assisted with the 17 December research note, computational checks, Lean extensions and release documentation.
+
+OpenAI Codex assisted with the analytic arguments in O, R, B1, B2 and B3, the smooth reference and molecular tests, manuscript preparation, typesetting, documentation, figures, verification scripts, Lean proofs and deposit metadata.
 
 ## Citation and license
+
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25234848) · [BibTeX](docs/citation.bib). The concept DOI follows the preprint across versions. Use the version DOI for a particular deposit and the commit for the exact code and supplement.
 
 Jiangjie Qiu (2026). *Spherically symmetric ground-state densities and the exchange correction in large neutral atoms*. Preprint. See [CITATION.cff](CITATION.cff).
 

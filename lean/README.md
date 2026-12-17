@@ -2,6 +2,8 @@
 
 Selected proofs for [Spherically symmetric ground-state densities and the exchange correction in large neutral atoms](../Large-Z-Exchange.pdf). The main theorem (I) remains conditional on the screened-projector estimate (B), the one-body replacement (T) and the ensemble correction (G).
 
+The audit checks 403 public theorems and six private lemmas in 51 modules. [All imports](LargeZExchange.lean) and the [dependency report](checks.txt) include the analytic examples, reference functionals, screening and shell calculations. The table highlights a subset.
+
 ## Proof map
 
 | Manuscript | Lean source | Result |
@@ -13,6 +15,7 @@ Selected proofs for [Spherically symmetric ground-state densities and the exchan
 | S §3 | [Transfers](LargeZExchange/Transfers.lean) · [Rounding](LargeZExchange/Rounding.lean#L104) | Fixed-size random subsets with prescribed marginals and pairwise negative correlation for any finite family of orbitals |
 | S §3 | [Truncation](LargeZExchange/Truncation.lean#L76) · [Countable](LargeZExchange/Countable.lean#L94) | Countable extension and expected cost bound for nonnegative pair coefficients with zero diagonal |
 | (II) and conclusion | [Uniform](LargeZExchange/Uniform.lean#L56) | Estimates (B), (T) and (G) along arbitrary selections imply the supremum limit (I). No maximizing density is required. |
+| R §6 and [research note](../research/README.md) | [BlockVariance](LargeZExchange/BlockVariance.lean) | Occupation-pair cancellation, the variance estimate, tail charges and normalization. The operator construction and smallness of the integrated error are hypotheses. |
 
 ### Why the moving boundary matters
 

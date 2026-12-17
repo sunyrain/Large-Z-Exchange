@@ -40,7 +40,7 @@ $$
 $$
 Indeed radial integration over the momentum energy shell gives $k$, and the positive- and negative-time spherical averages agree. Choose the shorter plateau so all displacements in its support are below $\delta$. As the longer plateau tends to infinity, wherever the far weight is nonzero we have $|\widehat b(t)|^2\to 1/t^2$, dominated by $C_\delta\mathbf1_{t\ge c\delta}/t^2$. The frozen term also follows by averaging the squared cosine in the leading term of $f_0^2$.
 
-Use length unit $r$ and time unit $r/k$, temporarily writing $D,t$ for dimensionless quantities. Let $m=\omega\cdot e_r$. The zero-energy trajectory has the representation
+Measure length in units of $r$ and time in units of $r/k$. Let $m=\omega\cdot e_r$. The zero-energy trajectory has the representation
 $$
 \begin{aligned}
 Y&=e_r+2u\omega+u^2(2m\omega-e_r),\\
@@ -55,7 +55,13 @@ $$
 
 ### 3.1. Flattening the angle-dependent boundary
 
-Use $w'=D/u^2$, dropping the prime for the next two paragraphs. Define $z$ by $4/u^2=1+w^2+2wz$. For fixed $w$ the condition $-1\le m\le1$ is equivalent to $2/(1+w)\le u\le2/|1-w|$, hence to $-1\le z\le1$. From $m=u(w^2-1)/4-1/u$ we obtain at fixed $u$ the derivative $\partial m/\partial w=uw/2$ and at fixed $w$ the derivative magnitude $|\partial u/\partial z|=wu^3/4$. Substitution gives
+Set $w=D/u^2$ and $4/u^2=1+w^2+2wz$. Take $-1<m<1$. Then $t(u,m)$ increases from zero to infinity since $t'=2((u+m)^2+1-m^2)>0$. At fixed $u$, the positive root $w=\sqrt{1+4m/u+4/u^2}$ is unique. At fixed $w>0$, the inverse radius $u=2/\sqrt{1+w^2+2wz}$ has positive denominator on $-1<z<1$, and
+$$
+ 1-m^2=\tfrac14 u^2w^2(1-z^2).
+$$
+This describes both open ranges. The singular point $(w,z)=(1,-1)$ lies on the excluded boundary. All changes of order use Tonelli on the nonnegative cutoff integrand before the free subtraction.
+
+From $m=u(w^2-1)/4-1/u$ we obtain at fixed $u$ the derivative $\partial m/\partial w=uw/2$ and at fixed $w$ the derivative magnitude $|\partial u/\partial z|=wu^3/4$. Substitution gives
 $$
 I_e=\int_{-1}^1\int_{w_-}^{w_+} F(w,z)\,dw\,dz,\qquad
 F=\frac{9w((1+w^2)^2-4w^2z^2)}{32(1+3w^2)^2}.
@@ -65,21 +71,23 @@ $$
 \frac{W^2}{32}+\frac1{12}\left(1-\frac1{1+3W^2}\right).
 $$
 
-At the lower endpoint $w_-=O(W^{-1})$ the removed integral is $O(W^{-2})$. At the upper endpoint uniformly $w_+=W-2z-W^{-1}+O(W^{-2})$ and $F=w/32+O(1/w)$. The displacement is bounded, so the upper correction is
+For $W\ge6$ the roots satisfy $0<w_-\le2/W$, $|w_+-W|\le3$ and
+$w_+^2=(W-2z)^2-2-w_-^2$. On either displaced strip use $|F-w/32|\le w/(1+3w^2)$. The error from this remainder is at most $w_-^2$ at the lower end and $3/W$ at the upper end. The correction from $w/32$ integrates to
 $$
-\int_{-1}^1\frac{w_+^2-W^2}{64}\,dz
-=\frac1{64}\int_{-1}^1(4z^2-2)\,dz+o(1)=-\frac1{48}+o(1).
+ \int_{-1}^1\frac{w_+^2-W^2-w_-^2}{64}\,dz
+ =\int_{-1}^1\frac{4z^2-2-2w_-^2}{64}\,dz
+ =-\frac1{48}+O(W^{-2}),
 $$
-The linear term is odd in $z$. The free term is $W^2/32=1/(2e^2)$, so
+since the linear term is odd. Thus the moving boundary changes the rectangular constant from $1/12$ to $1/12-1/48=1/16$, with error at most $12/W$. Subtract the free term $\int_e^\infty dt/t^3=W^2/32$ and include the rational remainder from the rectangle to obtain
 $$
-\lim_{e\downarrow0}\left(I_e-\frac1{2e^2}\right)=\frac1{12}-\frac1{48}=\frac1{16}.
+ \left|I_e-\frac1{2e^2}-\frac1{16}\right|\le\frac{13e}{4}
+ \qquad(0<e\le 2/3).
 $$
-The smooth far cutoff averages sharp cutoffs $e=a\delta/r$ with probability weight $-\zeta'(a)\,da$ on $1\le a\le2$. Thus the same constant applies in (K3) without an additional boundary term.
+The smooth far cutoff averages sharp cutoffs $e=a\delta/r$ with probability weight $-\zeta'(a)\,da$ on $1\le a\le2$. Its error is at most $13\delta/(2r)$ for $\delta/r\le1/3$, uniformly on a fixed starting annulus. Thus (K3) has the same finite part.
 
 ### 3.2. Restoring units
 
-The far term equals $k^2/(32\pi^3r^2)=|g|^2/(8\pi^3k^2)$. Add (K2) and substitute $|g|=r^{-2}$ and $k^2=2/r$ to obtain
+The far term equals $k^2/(32\pi^3r^2)=|g|^2/(8\pi^3k^2)$. Adding (K2) gives the integrand in (K1),
 $$
 \frac{|g|^2}{\pi^3k^2}\left(\frac1{48}+\frac18\right)=\frac7{96\pi^3 r^3}.
 $$
-Integration against the initial weight gives (K1). The near and far parts use the same distance variable. Only the combined result enters the annular sum in B2.

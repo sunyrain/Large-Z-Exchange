@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy==1.13.1
+numba==0.61.2
+llvmlite==0.44.0
+threadpoolctl==3.8.0
+pyscf==2.15.1
+h5py==3.16.0
