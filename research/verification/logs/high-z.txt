@@ -1,0 +1,15 @@
+extended  7 charges
+  core     slope 20.894763393, rms 0.013384627, leave-one-out 20.886450185..20.904828235
+  outside  slope -3.148164795, rms 0.960634978, leave-one-out -3.344553391..-2.614988951
+  total    slope 17.746598598, rms 0.967422679, leave-one-out 17.550763174..18.289839284
+  maximum change of total Y after grid replacement 0.000556082071000219
+  fourth-grid fitted slope 17.746796569884292
+  Z=262144 original / refined C 27.738661229945333 27.73870579977012
+stratified  16 charges
+  core     slope 20.936255109, rms 0.015928893, leave-one-out 20.927055520..20.944193013
+  outside  slope -1.806497194, rms 0.871150678, leave-one-out -2.179070294..-1.587315524
+  total    slope 19.129757915, rms 0.862207576, leave-one-out 18.765122719..19.347220684
+PASS  23 extrapolations, 56 regional fits and 7 extra grids
+  independent screening BVP nodes 3554 max residual 9.970439028645814e-11
+  raw ranks 69 coarse ranks needing correction 14 stable fine shell vectors 23
+PASS  threshold counts by determinant sign changes

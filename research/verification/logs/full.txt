@@ -1,0 +1,55 @@
+Large-Z-Exchange — aba81e5
+Python 3.12.16
+python verify.py --full
+Fri Dec 18 10:44:29 UTC 2026
+Verified 208 files.
+Verified 208 SHA-256 checksums.
+Kepler Jacobian, finite part and screened sum passed
+Short-time local integrands passed
+W: 3D radial bi-Laplacian passed
+E, O, Y: exponents, electrostatic and response margins passed
+O, W: local excess identities on finite test matrices passed
+P: normalized radial pressure and integrated potential passed
+G: coarse outer exponents and endpoint margins passed
+O: radial and angular margins, noise and tail exponents passed
+O: two-particle exterior powers, all Schur-complement matrix elements and order passed
+Escape function, narrow windows and unit conversion passed
+S3: all branches of six-orbital fixed-number rounding passed
+J: Legendre products, positivity and normalization for all degrees 0 through 4 passed
+M: exact density-ratio conjugation and scalar remainder passed
+B1: two differential identities and exponent for the TF profile passed
+E: high-low pair coefficient in the variance bound passed
+Large-Z-Exchange 72 pages 104 bookmarks 63 links
+All 15 chapter links match the outline. Checked metadata, margins and rendered every page.
+Matched 16 chapters, 384 displays, 3024 inline expressions, 115 equation tags and 24 external destinations.
+HF  43 systems, 24 atomizations, 9 quoted errors
+w4  1368 SCF rows, 1260 predictions
+w4_controls  456 SCF rows, 420 predictions
+w4_qz  760 SCF rows, 700 predictions
+g2rc  376 SCF rows, 200 predictions
+bh76  632 SCF rows, 608 predictions
+sie4x4  184 SCF rows, 128 predictions
+\text{PBE}&14.53&14.95&6.53&8.92&23.19
+\text{LZ17}&15.45&15.90&6.82&9.06&23.23
+\text{LZ17-H}&8.62&8.34&6.18&6.23&22.63
+\text{PBE-H}&8.08&7.81&5.87&6.49&22.66
+\text{LZ17-}\tau&9.77&9.48&7.13&5.61&22.24
+\text{RPBE}&7.76&\text{--}&5.53&6.68&22.61
+\text{r}^2\text{SCAN}&4.00&\text{--}&5.75&7.00&17.77
+Matched all 33 self-consistent MAEs, 2 missing cells and both C2 exclusions.
+This calculation starts from saved energies. It does not solve the SCF equations.
+LZ17-H 17/81 1.0683924620 below -150689 -150688
+LZ17-H 17/81 1.0683924621 above 432269 432271
+PBE-H 2195149727645171/10000000000000000 0.8204255700 below -77743 -77742
+PBE-H 2195149727645171/10000000000000000 0.8204255701 above 578658 578659
+GE2-H 10/81 7.9424740035 below -111452 -111450
+GE2-H 10/81 7.9424740036 above 56071 56073
+PASS  135 exact fermionic examples, 84 with omega and x both positive
+Checked one-body traces, commutators, ordered pairs and local estimates.
+These examples do not establish asymptotic occupation-tail control.
+PASS  756 rational block cases with the quarter coefficient
+PASS  632 signed double flips over 14 normalized wedge states
+PASS  252 matched or independent cell pairs and 7 spin mixtures
+The analytic bounds and the atomic tail hypothesis require separate review.
+Fri Dec 18 10:45:48 UTC 2026
+Exit 0

@@ -1,4 +1,26 @@
-# Occupation tails and weak screening
+# Research notes
+
+[中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
+
+## A sharp small-tail scale under kinetic control
+
+[18 December 2026 draft](Occupation-Tails.pdf) · [TeX](Occupation-Tails.tex) · [Exact checks](check_tails.py) · [Lean](OccupationTails.lean)
+
+For a fixed occupation cutoff, let $G$ be the middle spectral projection, $d_*$ the number of high holes plus low particles, and $K=\operatorname{Tr}(-\Delta)\gamma$. With $I(G)$ defined without the exchange factor of one half, the new bound is
+
+$$
+\mathcal C(\gamma)\le I(G)/8+C_\tau Z^{1/6}K^{1/2}\min(d_*^{1/3},d_*^{1/2}).
+$$
+
+The argument allows infinite rank. A coherent two-cluster construction attains order $Z^{4/3}\sqrt{d_*}$ for $K=O(Z^{7/3})$, $G=0$ and small $d_*$. These examples minimize kinetic energy at their density. They need not minimize repulsion within that class. In fact choosing just any kinetic minimizer, even a projection, can leave a selection error at least $3Z^{5/3}/32$ along a sequence. A separate family with one particle per ball and spin averaging attains $I(G)/8$ at both stages of the constrained search.
+
+Both examples have open regions of zero density. They do not satisfy the atomic ground-state hypotheses. Under the specified W and L inputs the middle term is $o(Z\log Z)$ for fixed cutoff. The additional tail condition on the last page has not been established for the atomic problem.
+
+The exact checks use 756 block examples, 632 double flips with exterior signs, 252 pairs of cells and 7 spin mixtures. Eight Lean lemmas cover the noncommutative trace identity, the conditional quarter bound, a radial identity, the coherent gain estimates and the scalar implications of the two density examples.
+
+From the repository root run `python -B research/check_tails.py`. From `lean/` with the pinned Mathlib cache run `lake env lean -DwarningAsError=true ../research/OccupationTails.lean`. These lemmas have their own axiom reports and are counted separately from the archived Lean modules. OpenAI Codex assisted with this draft and its checks. Independent review is pending.
+
+## Occupation tails and weak screening
 
 [Three-page review draft](Occupation-Blocks.pdf) · [TeX](Occupation-Blocks.tex) · [Finite examples](check_blocks.py) · [Lean](../lean/LargeZExchange/BlockVariance.lean)
 

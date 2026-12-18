@@ -5,7 +5,7 @@ Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
 [Paper · 72 pages](Large-Z-Exchange.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Proof guide](supplement/README.md) · [Zenodo series](https://doi.org/10.5281/zenodo.25234848)
 
-[Research note](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md)
+[Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
 How large is the first correction to the local density approximation (LDA) for exchange in a neutral atom? This preprint proposes a coefficient of **$-17/(108\pi^2)$** for the $Z\ln Z$ term. Both exchange energies are evaluated at the **same** ground-state density.
 
@@ -53,7 +53,9 @@ The [Lean project](lean/README.md) checks 403 public theorems and 6 private lemm
 
 The [occupation estimate](research/Occupation-Blocks.pdf) separates a finite-rank variance calculation from a sufficient small-tail condition. It does not extend the main theorem to general densities. Pages 67–71 of the manuscript discuss the smooth-density reference, kinetic interpolation and finite-system tests. The [molecular tables](experiments/W4.md) can be recomputed from the saved energies without a new self-consistent calculation.
 
-The [research note](research/README.md) is a separate draft for review. The full verification command below includes its finite checks.
+The [infinite-rank estimate](research/Occupation-Tails.pdf) sharpens the small-tail power and includes coherent two-cluster examples. Examples at minimum kinetic energy show why the second minimization matters. A spin mixture attains the coefficient $1/8$ of the middle-block integral for general densities. The atomic tail hypothesis remains unproved.
+
+The [research notes](research/README.md) are separate drafts for review. Run `python verify.py --full` for the finite checks and `python verify.py --lean` for the Lean checks, including the supplementary lemmas.
 
 ## Reproduce the checks
 

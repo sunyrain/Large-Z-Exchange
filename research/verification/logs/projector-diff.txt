@@ -1,0 +1,46 @@
+meshes 112 rows
+  X                           max absolute difference 1.29512e-08
+  L                           max absolute difference 1.34169e-08
+  difference                  max absolute difference 2.03727e-09
+  coefficient                 max absolute difference 4.90012e-10
+  residual                    max absolute difference 1.65402e-09
+  top_level                   max absolute difference 3.82476e-16
+levels 969 rows
+  scaled_energy               max absolute difference 4.98714e-09
+large_meshes 24 rows
+  X                           max absolute difference 6.61239e-08
+  L                           max absolute difference 8.28877e-08
+  difference                  max absolute difference 1.67638e-08
+  coefficient                 max absolute difference 5.24487e-11
+  residual                    max absolute difference 1.11401e-13
+  top_level                   max absolute difference 0
+large_levels 3021 rows
+  scaled_energy               max absolute difference 1.83187e-15
+summary 22 rows
+  X_wide                      max absolute difference 4.56348e-08
+  L_wide                      max absolute difference 4.37722e-08
+  C_wide                      max absolute difference 3.89619e-10
+  C_extrapolated              max absolute difference 6.63306e-10
+  fine_mesh_change            max absolute difference 5.19869e-10
+  domain_change               max absolute difference 1.37696e-10
+  richardson_change           max absolute difference 7.07722e-10
+  refinement_ratio            max absolute difference 6.67281e-06
+  max_residual                max absolute difference 1.62683e-09
+windows 8 rows
+  slope                       max absolute difference 5.79011e-10
+  intercept                   max absolute difference 5.42644e-09
+  rms                         max absolute difference 2.38981e-10
+refinement 1 rows
+  X                           max absolute difference 4.09782e-08
+  L                           max absolute difference 3.81842e-08
+  difference                  max absolute difference 2.79397e-09
+  coefficient                 max absolute difference 8.73968e-12
+  residual                    max absolute difference 1.3389e-13
+  top_level                   max absolute difference 0
+  C_extra_extrapolated        max absolute difference 2.91358e-11
+  C_previous_extrapolated     max absolute difference 7.09015e-11
+  change                      max absolute difference 1.00037e-10
+  C_extra_extrapolated archive 29.840334919741668 rerun 29.840334919712532
+  C_previous_extrapolated archive 29.840199651764266 rerun 29.840199651835167
+  change archive 0.0001352679774022647 rerun 0.00013526787736495294
+PASS  All row keys, ranks, counts and discrete shell labels agree.

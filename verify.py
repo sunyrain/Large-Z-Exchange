@@ -23,6 +23,10 @@ def check_files():
                  "research/check_blocks.py",
                  "research/Occupation-Blocks.pdf",
                  "research/Occupation-Blocks.tex",
+                 "research/Occupation-Tails.pdf",
+                 "research/Occupation-Tails.tex",
+                 "research/check_tails.py",
+                 "research/OccupationTails.lean",
                  "research/README.md",
                  "experiments/requirements.txt",
                  "experiments/README.md",
@@ -51,8 +55,11 @@ def main():
         subprocess.run([*python, "experiments/check_paper.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "experiments/hydrogen_bound.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_blocks.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/check_tails.py"], cwd=ROOT, check=True)
     if args.lean:
         subprocess.run([*python, "check.py"], cwd=ROOT / "lean", check=True)
+        subprocess.run(["lake", "env", "lean", "-DwarningAsError=true",
+                        "../research/OccupationTails.lean"], cwd=ROOT / "lean", check=True)
 
 
 if __name__ == "__main__":

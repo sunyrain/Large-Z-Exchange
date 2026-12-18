@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Small occupation tails and coherent double excitations},pdfsubject={Research note for review, 18 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape The ensemble correction\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}18 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.10}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Small occupation tails and coherent double excitations}{title}
+\noindent{\color{navy}\LARGE\bfseries Small occupation tails\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries An infinite-rank estimate and matching examples near projections\par}
+\medskip
+
+\noindent The ball argument in \textit{Occupation blocks in the ensemble correction} has an infinite-rank version. Retaining a global mass cap improves the error for small occupation tails. Two clusters give a matching example, even at minimum kinetic energy. The last page gives a conditional application to the large-$Z$ manuscript.
+
+\head{Setting.} On $L^2(\R^3;\mathbb C^2)$ let $\gamma$ be a positive contraction of integer trace $Z\ge1$ and $K=\operatorname{Tr}(-\Delta)\gamma<\infty$. Write $n=\rho_\gamma$ for the spin-summed density and set
+\[
+ \mathcal C(\gamma)=U[n]-X[\gamma]-
+ \inf_{\Gamma\mapsto\gamma}\operatorname{Tr}W_{ee}\Gamma,\qquad
+ I(P)=\iint\frac{\|P(x,y)\|_{\rm HS}^2}{|x-y|}\dd x\dd y .
+\]
+Here $U$ and $X$ both include a factor $1/2$, so $2X[\gamma]=I(\gamma)$. The search is over $Z$-particle fermionic ensembles with the given one-body matrix. The fixed-number rounding of chapter S, \S3, gives $\mathcal C(\gamma)\ge0$. The upper bound below works for every admissible state before taking the infimum.
+
+\head{Estimate.} Fix $0<\tau<1/2$. Split the spectrum of $\gamma$ into $(1-\tau,1]$, $[\tau,1-\tau]$ and $[0,\tau)$, with projections $H,G,L$ respectively. Define
+\[
+ d=\rho_{H(1-\gamma)+L\gamma},\quad d_*=\int d,\qquad
+ f=\rho_{H+G}+d,\quad M_f=\int f .
+\]
+Only $H+G$ must have finite rank. With absolute constants in the first line,
+\begin{align}
+ \mathcal C(\gamma)
+ &\le \tfrac18 I(G)+C M_f^{1/6}\|f\|_{5/3}^{5/6}
+     \min(d_*^{1/3},d_*^{1/2}) \notag\\
+ &\le \tfrac18 I(G)+C_\tau Z^{1/6}K^{1/2}
+     \min(d_*^{1/3},d_*^{1/2}).
+\end{align}
+The second line follows from $f\le C_\tau n$ and kinetic Lieb--Thirring, $\int n^{5/3}\le C K$. For $K=O(Z^{7/3})$ and $G=0$, the power $Z^{4/3}\sqrt{d_*}$ for $d_*\le1$ is attained up to constants for arbitrarily small $d_*$ and large $Z$.
+
+\head{Local notation.} Purify the state, writing $\Psi$ for the resulting unit vector. For the projection $F=\mathbf1_{B(z,t)}$ acting on both spins set $N=\mathrm d\Gamma(F)$, the sum of $F$ over the particles. Define
+\[
+ m=\operatorname{Tr}F(H+G),\quad b=\int_{B(z,t)}d,\quad n_F=\operatorname{Tr}F\gamma\le m+b,\quad
+ D_F=\operatorname{Tr}F^2\gamma-\operatorname{Tr}(F\gamma F\gamma)-\Var N .
+\]
+Equivalently $D_F=n_F^2-\operatorname{Tr}(F\gamma F\gamma)-\langle N(N-1)\rangle$, so $D_F\le\min(n_F,n_F^2)$.
+
+\parttitle{local}{A quarter of the middle term}
+
+\noindent Take $T=GFH+LF(H+G)$ and $C=\mathrm d\Gamma(T)$. In a natural orbital basis denote the occupations by $p_i$, and use $i\to j$ for a transition strictly down the three blocks. The commutator identity for one-body sums gives
+\[
+ \omega=\langle[C^*,C]\rangle=\langle[N,C]\rangle
+       =\sum_{i\to j}(p_i-p_j)|F_{ji}|^2\in[0,m].
+\]
+Indeed $T$ retains exactly the indicated entries of $F$ and $\sum_j|F_{ji}|^2=F_{ii}$. For $x=\|C^*\Psi\|$ the centred commutator bound gives
+\[
+ \omega\le\sqrt{\Var N}\left(\sqrt{\omega+x^2}+x\right),\qquad
+ \Var N\ge\left(\sqrt{\omega+x^2}-x\right)^2\ge\omega-2\sqrt\omega\,x .
+\]
+For the last inequality one can use $\sqrt{\omega+x^2}\le\sqrt\omega+x$ after expansion. The zero case is immediate.
+
+\head{No cutoff on $L$.} Let $e_\alpha$ be an orthonormal basis of $\operatorname{ran}F$. With the usual fermionic operators, anticommutation gives
+\[
+ \mathrm d\Gamma(HFG)=-\sum_\alpha a(Ge_\alpha)a^*(He_\alpha),\qquad
+ \mathrm d\Gamma((H+G)FL)=\sum_\alpha a^*((H+G)e_\alpha)a(Le_\alpha).
+\]
+Finite partial sums converge in operator norm on the fixed number sector. Indeed the partial projections converge strongly to $F$ and the left factors $H,H+G$ have finite rank. Using $\|a(v)\|,\|a^*(v)\|\le\|v\|$ and Cauchy--Schwarz in the sums yields
+\[
+ x\le\sqrt{\operatorname{Tr}(FG)\,\operatorname{Tr}(FH(1-\gamma))}
+     +\sqrt{m\operatorname{Tr}(FL\gamma)}\le\sqrt{2mb}.
+\]
+
+\head{Pair accounting.} The free term in $D_F$ has coefficients $p_i(1-p_j)$ against $|F_{ji}|^2$. For $i\to j$, both orders less the commutator give $2p_j(1-p_i)$. Charge these to $2(1-p_i)$ for a start in $H$, and to $2p_j$ for $G\to L$. Inside $H$ charge the target hole and inside $L$ the source particle. For each charged index the partner sets are disjoint, so the total cost is at most $2b$. The series of nonnegative charges converge by the trace bounds. For $B=GFG$ and $\gamma_G=G\gamma$, cyclicity gives exactly
+\[
+ \operatorname{Tr}(B\gamma_G B(G-\gamma_G))
+ =\tfrac14\operatorname{Tr}B^2-
+ \|B^{1/2}(\gamma_G-G/2)B^{1/2}\|_{\rm HS}^2.
+\]
+Consequently $D_F\le \tfrac14\operatorname{Tr}B^2+2b+2\sqrt2\,m\sqrt b$. For $b\le1$ cap $2b$ by $n_F^2$ using page 1, then use $\min(2b,n_F^2)\le\sqrt{2b}\,n_F$. For $b>1$ use $D_F\le n_F$. This proves
+\begin{equation}
+ (D_F)_+\le\tfrac14\operatorname{Tr}B^2+3\sqrt2\,(m+b)\min(1,\sqrt b).
+\end{equation}
+
+\parttitle{integrate}{Integration and the small-tail scale}
+
+\noindent The full Coulomb ball weight is $\pi^{-1}t^{-5}\dd z\dd t$. Integrate (2) against half this weight. Indeed the overlap volume at separation $r<2t$ is $\pi(4t+r)(2t-r)^2/12$. Integrating it with the full weight gives $1/r$. The ordered expression on page 1 therefore gives $U[n]-X[\gamma]-\langle W_{ee}\rangle$ on the left before taking the positive part. Each of its three terms can be integrated separately by positivity. They are finite by finite kinetic energy, Hardy's inequality and $n\in L^1\cap L^{5/3}$. The first term on the right contributes $I(G)/8$.
+
+\head{Keep the total mass in the cap.} Write $m+b=\int_{B(z,t)} f(x)\dd x$ and integrate in $x$ last. For such $x$, $b\le\min(d_*,Ct^3\mathcal M d(x))$, where $\mathcal M$ is the centred ball maximal function. The available centres have volume $O(t^3)$. With $a=\min(1,\sqrt{d_*})$ and $u=C\mathcal M d(x)$ the remaining radial integral is
+\[
+ \int_0^\infty t^{-2}\min(a,t^{3/2}\sqrt u)\dd t
+     =3a^{1/3}u^{1/3}.
+\]
+For $a,u>0$ split at $t=(a^2/u)^{1/3}$. Zero values give zero. By the weak $(1,1)$ maximal inequality and H\"older, the $f$-mass of $\{\mathcal M d>s\}$ is bounded by $\min(M_f,C\|f\|_{5/3}(d_*/s)^{2/5})$. Integration against $s^{-2/3}\dd s/3$ up to and above the crossing gives
+\[
+ \int f(\mathcal M d)^{1/3}\le C M_f^{1/6}\|f\|_{5/3}^{5/6}d_*^{1/3}.
+\]
+This proves (1), including $d_*=0$. The gain for $d_*<1$ is the factor $a^{1/3}=d_*^{1/6}$.
+
+\head{Two clusters.} For each $Z\ge2$ put $R=Z^{-1/3}$. Inside a ball of radius $R$ place $Z$ disjoint translates $a_i$ of a real, normalized, smooth bump of support radius $cZ^{-2/3}$, for sufficiently small absolute $c$. A cubic grid of side count $\lceil Z^{1/3}\rceil$ inside the ball suffices. Translate the whole cluster by $10R$ in one direction to obtain $b_i$. Use the same spin throughout and put
+\[
+ u_i=(a_i+b_i)/\sqrt2,\qquad v_i=(a_i-b_i)/\sqrt2,\qquad
+ J_{ij}=\mathcal D(u_i^2,u_j^2),\quad A_{ij}=\mathcal D(u_iv_i,u_jv_j),
+\]
+where $\mathcal D$ denotes the full Coulomb bilinear form. Then $u_i^2=v_i^2$ and $J_{ii}\ge A_{ii}$. For $i\ne j$ the two same-cluster terms in $4A_{ij}$ have distances at most $2R$, and the two subtracted ones have distances at least $8R$. In particular $A_{ij}\ge3/(16R)$. Each orbital has kinetic energy $O(Z^{4/3})$.
+
+\parttitle{sharp}{A matching example at minimum kinetic energy}
+
+\noindent Denote by $\Phi_S$ the normalized wedge in cell order with $v_i$ for $i\in S$ and $u_i$ otherwise. For $B_Z=\binom Z2$ and $0<\eta\le 1/100$ use
+\[
+ \Psi=\sqrt{1-\eta}\,\Phi_\varnothing-\sqrt{\eta/B_Z}\sum_{|S|=2}\Phi_S .
+\]
+No two distinct wedges here are joined by a one-body transition. Thus $\gamma$ has occupations $1-q,q$ per cell, $q=2\eta/Z$, and $K=O(Z^{7/3})$. If $q<\tau$, then $G=0$, $d_*=4\eta$ and $\operatorname{Tr}\gamma(1-\gamma)=4\eta(1-q)$.
+
+\head{Coherent contribution.} The cell supports are mutually disjoint. On the subspace with one particle per cell, multiplication by the pair interaction compressed to cells $i,j$ has matrix $J_{ij}\mathbf1+A_{ij}X_iX_j$ plus terms linear in $X_i,X_j$, where $X_i$ interchanges $u_i,v_i$. This follows by compressing the local density to $u_i^2\mathbf1+u_iv_iX_i$. Cell order cancels the wedge signs. The linear terms have zero expectation by parity. The double flip has expectation
+\[
+ \langle X_iX_j\rangle
+ =-2\sqrt{\eta(1-\eta)/B_Z}+2(Z-2)\eta/B_Z
+ \le -\sqrt\eta/Z .
+\]
+The second term counts both directions of $\{i,k\}\leftrightarrow\{j,k\}$. For the inequality use $B_Z\le Z^2/2$ and $2(Z-2)/B_Z\le4/Z$. In $U-X$ each distinct cell pair contributes $J_{ij}$ and each cell adds $q(1-q)(J_{ii}-A_{ii})\ge0$. Hence
+\[
+ \mathcal C(\gamma)\ge-\sum_{i<j} A_{ij}\langle X_iX_j\rangle
+       \ge c Z^{4/3}\sqrt{d_*}.
+\]
+In particular $\eta=Z^{-2/3}(\ln Z)^2$ eventually fits the construction and gives order $Z\ln Z$. In fact the example also minimizes kinetic energy at its own density.
+
+
+\head{Equality in the density bound.} Choose each bump nonnegative and strictly positive in its open ball. The density $n=\sum_i(a_i^2+b_i^2)/2$ is independent of $\eta$. For every fixed-density ensemble write its one-body matrix in natural spin orbitals and let $F(x)$ be their vector of components multiplied by square roots of the occupations. Then
+\[
+ |F|^2=n,\qquad
+ \operatorname{Tr}(-\Delta)\gamma=\int|\nabla F|^2\ge\int|\nabla\sqrt n|^2.
+\]
+This is the norm inequality for a Hilbert-space valued Sobolev function. On any compact subset of a ball the difference of the two integrands equals $n|\nabla(F/\sqrt n)|^2$. For our $\gamma$ each component is a constant multiple of the bump on each ball, hence equality holds. Conversely any minimizer has this form there by connectedness. Outside the balls every occupied component vanishes. The same argument applies to any finite family of disjoint such bumps with positive density weights.
+
+This gives sharpness of the small-tail exponent even within the first minimization of (S2). A minimizer of the second step, repulsion, may select another one-body matrix. The distinction can affect the leading order, as the next page shows.
+
+\parttitle{choice}{Two minimizations at the same density}
+
+\noindent Write $W_*(n)$ for the least repulsion among all minimum-kinetic-energy ensembles of spin-summed density $n$. Compactness as in chapter S applies to our smooth compactly supported densities. Thus $-E_x[n]=U[n]-W_*(n)$ with the right derivative convention of the paper. For a kinetic minimizer $\gamma$ put $W_\gamma=\inf_{\Gamma\mapsto\gamma}\langle W_{ee}\rangle$. Then
+\begin{equation}
+ -E_x[n]-X[\gamma]=\mathcal C(\gamma)+\big(W_\gamma-W_*(n)\big).
+\end{equation}
+The last term vanishes for a one-body matrix selected at the second step. The first term is zero for \emph{every} projection, since occupations zero and one fix a single determinant.
+
+\head{A projection with a large selection error.} In the two-cluster example set $\eta=0$ to obtain the projection $\gamma_0$ onto all $u_i$. Take $Z=m^3$ for even $m\ge2$ and choose an $m\times m\times m$ grid of spacing $l=R/m=Z^{-2/3}$ centred in the first ball. Take support radius $l/20$. Translate the grid by $10R$ for the second ball. Both fit, since $\sqrt3(m-1)l/2+l/20<R$. Pair neighbouring grid points along the first coordinate to make a perfect matching $\mathcal P$.
+
+For each matched pair choose an independent fair sign and assign opposite signs to its two cells. In each cell occupy $a_i$ for sign $+1$ and $b_i$ for sign $-1$. Use the mixture of these determinants. It has exactly $Z$ particles, the same ensemble density $n$ and minimum kinetic energy by the equality argument. Its one-body matrix differs from $\gamma_0$.
+
+The two signs at distinct unmatched cells are independent, so their mean pair cost is $J_{ij}$. At a matched pair the cost is $J_{ij}-A_{ij}$, the average of the two opposite-cluster terms. Distinct-cell exchange vanishes by disjoint supports. The projection has pair cost $J_{ij}$ throughout. Distances within a cluster for a matched pair are at most $2l$ and across clusters at least $8R\ge8l$. Consequently
+\[
+ A_{ij}\ge\frac14\left(\frac{2}{2l}-\frac{2}{8l}\right)=\frac{3}{16l},
+ \qquad \{i,j\}\in\mathcal P .
+\]
+Since the mixture is admissible at the second step,
+\[
+ \boxed{\qquad
+  \mathcal C(\gamma_0)=0,\qquad
+  -E_x[n]-X[\gamma_0]\ge\sum_{\{i,j\}\in\mathcal P}A_{ij}
+                        \ge \tfrac{3}{32}Z^{5/3} .\qquad}
+\]
+This has the largest order under this kinetic bound. The ball estimate by $\min(n_F,n_F^2)$, integrated as in chapter Y, gives $-E_x[n]\le C\int n^{4/3}=O(Z^{5/3})$ for this family. The inequality uses the ordered pair count before subtracting exchange. Thus even $d_*=0$ and $G=0$ for one kinetic minimizer tell us nothing small about the selection term in (3).
+
+\parttitle{middle}{An exact middle-block example and the atomic question}
+
+\head{A minimizer with prescribed spin averaging.} Take instead $Z$ disjoint normalized bumps $a_i$ and the density $n=\sum_i a_i^2$, with one unit of mass per bump. A determinant with one particle in each bump attains minimum kinetic energy. By page 4, every kinetic minimizer is supported in the span of the two spins of these $Z$ bumps. Let $G$ project onto this $2Z$-dimensional space.
+
+Take a repulsion minimizer among kinetic minimizers. Average independently over constant phases and spin rotations on the individual balls. On this subspace the operation preserves kinetic energy, position probabilities after spin summation, and repulsion. Equivalently apply the corresponding position-dependent spin unitaries, chosen constant on each support. All orbitals vanish on the separating open sets. Averaging removes coherences between different balls and makes each two-spin block scalar, with trace one fixed by the density. Thus there is a minimizer with $\gamma=G/2$.
+
+\head{Sharpness of the coefficient.} All occupations on $G$ equal one half. The tail vanishes and
+\[
+ I(G)=2\sum_i \mathcal D(a_i^2,a_i^2),\qquad
+ X[\gamma]= I(G)/8 .
+\]
+Use the mixture assigning independent fair spins to the determinant with one particle per bump. Its one-body matrix is also $G/2$ and its repulsion equals $\sum_{i<j}\mathcal D(a_i^2,a_j^2)$. In $U[n]$ the same sum occurs together with $\tfrac12\sum_i\mathcal D(a_i^2,a_i^2)$. Hence this mixture realizes a deficit $I(G)/8$. By (1) this is optimal at fixed $\gamma$, and by the averaging argument it is optimal at the second step as well. In particular
+\[
+ \boxed{\quad -E_x[n]-X[G/2]=\mathcal C(G/2)= I(G)/8 .\quad}
+\]
+The two families have open regions of zero density. Neither is asserted to be a Coulomb atomic ground-state density. They separate the roles of kinetic minimization, choice of one-body matrix and control of fractional occupations.
+
+\head{Conditional use of chapters W and L.} Suppose the estimates (W1), (W2), (V), (W4), the fixed-annulus narrow-window bound and the endpoint mass and density bounds of L \S4 hold for $\gamma$ with $K=O(Z^{7/3})$. For fixed $\tau$ they imply $I(G)=o(Z\ln Z)$. Indeed the factorization in (W0) gives
+\[
+ (\chi G)(\chi G)^*=\chi G\chi\le
+ [\tau(1-\tau)]^{-1}\chi\gamma(1-\gamma)\chi
+ \le [\tau(1-\tau)]^{-1}S_\chi(\gamma).
+\]
+In the slicing proof of (W5) take $F=\chi G$. The lowest slice still uses $FF^*\le1$ and each higher squared bound changes by at most a fixed factor. The sum in L \S4 is unchanged. At both endpoints use $\rho_G\le n/\tau$, $G^2=G$ and the localized exchange estimate of Y. Thus $d_*=o(Z^{-2/3}(\ln Z)^2)$ suffices for $\mathcal C=o(Z\ln Z)$ without angular decomposition. For a successive minimizer of (S2) this is the ensemble correction. No such atomic tail bound is established here.
+\review
+\end{document}
