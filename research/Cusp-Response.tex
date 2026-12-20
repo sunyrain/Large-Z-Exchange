@@ -1,0 +1,546 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The Coulomb cusp and optimal quasi-free distance},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The Coulomb cusp and optimal quasi-free distance}{title}
+\noindent{\color{navy}\LARGE\bfseries The Coulomb cusp and optimal quasi-free distance\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A strictly positive second-order term in a small-ball ratio\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses \emph{Fock-Response} [F], \emph{Pair-Trace} [P] and the hydrogen estimates of \emph{Nuclear-State} [U]. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\epsZ}{\eta_Z}
+\newcommand{\br}[2]{|#1\rangle\langle #2|}
+\newcommand{\sq}[1]{\br{#1}{#1}}
+\newcommand{\sg}{\mathrm s}
+\newcommand{\tp}{\mathrm t}
+\newcommand{\red}{\mathcal R}
+\newcommand{\TV}{\mathsf T}
+\newcommand{\SV}{\mathsf S}
+\newcommand{\ellR}{\ell_R}
+
+\section{The ratio and the contact coefficient}\label{sec:main}
+Take the neutral atom of [F] with point nucleus, two spins and no external field. In nuclear coordinates $x=Zx_{\rm ph}$ its Hamiltonian in units of $Z^2$ Hartree is
+\[
+ \sum_{i=1}^Z H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1},\qquad
+ H=-\Delta/2-|x|^{-1},\quad \Pi=\one_{\{H<0\}},\quad J=1-\Pi.
+\]
+For any ground-state ensemble denote the restriction to the ball $D=B_R(0)$ by $\rho_Z$. Let $G$ be its measured one-body matrix on that ball. Use the full trace norm with maximum state distance two. Write $\rho(B)$ for the gauge-invariant quasi-free density matrix with covariance $B$. The two distances of interest are
+\[
+ m_Z(R)=\|\rho_Z-\rho(G)\|_1,\qquad
+ d_Z(R)=\inf_B\|\rho_Z-\rho(B)\|_1,
+\]
+where $B$ ranges over trace-class positive contractions. Put $V=4\pi R^3/3$. At each fixed radius let $m_R,d_R$ be the positive limits of $Zm_Z(R),Zd_Z(R)$ from [F].
+
+\head{Constants.}
+Use a single spin copy in the following formulas. Let
+\[
+ u_t^p=e^{tH}\Pi\delta_p,\qquad v_t^x=e^{-tH}J\delta_x,\qquad
+ w_0=\Pi(0,0)=\frac{\zeta(3)}{\pi},\qquad b=\frac{w_0^2}{2}.
+\]
+Writing $W(x,y)=|x-y|^{-1}$, set
+\begin{equation}
+ a=2\int_0^\infty
+ \ang{v_t^0\otimes v_t^0,W(u_t^0\otimes u_t^0)}\dd t>0 .
+ \label{eq:contact}
+\end{equation}
+This is minus the opposite-spin contact response of [P], Sections 7 and 10. It is the same $a$ as in [F], Section 11. The value of $w_0$ follows from the normalized hydrogen orbitals in [U], Section 3.
+
+\begin{theorem}[Proposed small-ball comparison]\label{thm:main}
+There is a coefficient $\kappa$ independent of $R,Z$ satisfying
+\begin{equation}
+ \kappa\ \ge\ \frac{w_0^4}{16a^2}\,\frac{4646}{40425}>0 .
+ \label{eq:kbound}
+\end{equation}
+As $R\downarrow0$, with $\ellR=\log(2/R)$,
+\begin{align}
+ \frac{m_R}{4V^2},\quad \frac{d_R}{2V^2}
+  &\ =\ a-\left(3a+\frac{36}{35}w_0^2\right)R
+                +O(R^2\ellR),\label{eq:first}\\
+ \frac{d_R}{m_R}
+  &=\frac12+\kappa R^2+O(R^3\ellR).\label{eq:ratio}
+\end{align}
+In \eqref{eq:first} both quantities have the indicated expansion. Uniformly over all neutral ground states, sufficiently small $R>0$ and sufficiently large $Z$, for any fixed $0<\eps<1/6$,
+\begin{equation}
+ \boxed{\quad \frac{d_Z(R)}{m_Z(R)}
+    =\frac12+\kappa R^2+
+                 O_\eps\!\left(R^3\ellR+ Z^{-1/6+\eps}\right).\quad}
+ \label{eq:joint}
+\end{equation}
+The expansions in \eqref{eq:first} hold also with $m_R,d_R$ replaced by $Zm_Z(R),Zd_Z(R)$, with the additional error $O_\eps(Z^{-1/6+\eps})$.
+\end{theorem}
+Consequently the limiting ratio is strictly above one half and strictly below one for every sufficiently small positive radius. The positive correction is resolved also for $R=Z^{-\gamma}$ with $0<\gamma<1/12$. In faster shrinking regimes the finite-charge error can mask the quadratic term. We give an exact formula for $\kappa$ in Section~\ref{sec:coefficient}. It involves two further real hydrogenic matrix elements.
+
+\head{Why the second order is accessible.}
+The first-order cusp shifts both distances by the same relative amount. In their ratio the unknown scalar second-order correction cancels. What remains depends on the compression away from the dominant constant pair and its coupling to that pair. A part of the relative distance $|x-y|$ survives the subtraction of both one-particle marginals. Its squared norm gives the lower bound \eqref{eq:kbound}.
+
+\section{Reduction to the response on two particles}\label{sec:reduce}
+From now on dilate $D$ to the unit ball $B_1$, with uniform probability measure $\lambda$. A spinor $f$ is sent to $\sqrt V f(Rx)$. Use $\KK=L^2(B_1,\lambda;\CC^2)$ and the induced unitary on Fock space. Write $C$ for the dilated compression of $\Pi$ and keep the notations $\rho_Z,G$ after dilation. The trace bounds of [F], Section 3, are
+\begin{equation}
+ \Tr C+\Tr G\le C_* V,\qquad
+ \|G-C\|_1\le C_\eps V Z^{-2/3+\eps}.
+ \label{eq:cov}
+\end{equation}
+All estimates below are for $0<R\le R_0$ with an absolute sufficiently small $R_0<1$. Constants may decrease the upper radius.
+
+\head{Two-particle normalization.}
+Let $\SV$ be the pair response of [F], after dilation and division by $V^2$. On two scalar position variables define $\TV$ by its integral kernel against $\lambda\otimes\lambda$,
+\begin{align}
+ \TV(X;P)&=\mathcal T(Rx,Ry;Rp,Rq),
+      \qquad X=(x,y),\quad P=(p,q),\nonumber\\
+ \mathcal T(x,y;p,q)&=\int_0^\infty
+  \ang{v_t^x\otimes v_t^y,W(u_t^p\otimes u_t^q)}\dd t .
+ \label{eq:kernel}
+\end{align}
+The tensor product is an ordinary tensor product here. Then $\SV=-(\TV+\TV^*)$ with identity on the spins and restriction to $\wedge^2\KK$. This follows by commutation with simultaneous interchange. It avoids a factor of two from ordered field kernels. The spatially symmetric block occurs once with the normalized spin singlet. The spatially antisymmetric block occurs three times with the triplet spins. Write
+\begin{equation}
+ s=\Tr\SV,\qquad A=-2\Tr_2\SV ,
+ \label{eq:A}
+\end{equation}
+with $\Tr_2$ the partial trace over the second spin-position factor after extending by zero on symmetric total states. Thus $\Tr A=-2s$. Below $\Tr X_+$ is the trace of the positive part and $\Tr X_-=\Tr(-X)_+$.
+
+\head{Reduction at the vacuum.}
+Let $\Lift_C$ and $\Jet_C$ be the signed pair insertion and the first covariance derivative from [F], Section 2. We use
+\[
+ X=\Lift_0[\SV]=(s,A,\SV,0,\ldots),\qquad
+ \Jet_0[K]=(-\Tr K,K,0,\ldots).
+\]
+Indeed the factorial moments of the first matrix vanish except in order two, where the moment is $\SV$. The inversion formula of [F] gives these blocks. By [F], Sections 2, 6 and 11, $\|\SV\|_1\le C_*$ and
+\begin{equation}
+ \|\Lift_C[\SV]-X\|_1\le C_*V,\qquad
+ \|\Jet_C[K]-\Jet_0[K]\|_1\le C_*V\|K\|_1 .
+ \label{eq:vac}
+\end{equation}
+For the first inequality the factorial moments of order $j\ge3$ contribute at most
+\[
+ \sum_{j\ge3}2^j\binom j2\|\SV\|_1(\Tr C)^{j-2}/(j-2)!
+      =O(\Tr C).
+\]
+
+Theorem 2 of [F] gives $d_R/V^2=\inf_K\|\Lift_C[\SV]-\Jet_C[K]\|_1$, with $K$ self-adjoint and trace class. Directions of bounded norm suffice uniformly by the derivative lower bound of [F], Section 10. At the vacuum,
+\[
+ \|X-\Jet_0[K]\|_1=|s+\Tr K|+\|A-K\|_1+\|\SV\|_1
+                \ge |s|+\|\SV\|_1
+\]
+by the trace identity, with equality for $K=A$. Consequently
+\begin{align}
+ \frac{m_R}{V^2}&=|s|+\|A\|_1+\|\SV\|_1+O(V),\nonumber\\
+ \frac{d_R}{V^2}&=|s|+\|\SV\|_1+O(V).\label{eq:cost}
+\end{align}
+Once $s<0$, these give the cancellation
+\begin{equation}
+ \frac{d_R-m_R/2}{V^2}=\Tr\SV_+-\Tr A_-+O(V).
+ \label{eq:difference}
+\end{equation}
+For finite $Z$ the direction $A$ may have a negative part on modes with very small occupation. Section~\ref{sec:feasible} treats this constraint separately.
+
+\section{Regular dependence on the two incoming positions}\label{sec:input}
+We record the input expansion in a norm that permits absolute summation of columns. On the scalar negative spectral space use
+\[
+ \|h\|_{\XX}=\sup_{t\ge0}(1+t)^{1/2}\|e^{tH}h\|_2,
+ \qquad \XX=\{h\in\Pi L^2:\|h\|_{\XX}<\infty\}.
+\]
+The negative spectral subspace has uniformly bounded $H^2$ graph estimate by Hardy. In particular $\|e^{tH}h\|_\infty\le C(1+t)^{-1/2}\|h\|_{\XX}$ and $\|Hh\|_{\XX}\le\|h\|_{\XX}/2$.
+
+\begin{lemma}\label{lem:orbital}
+In $\XX$ the column $u(p)=\Pi\delta_p$ has an expansion
+\begin{equation}
+ u(p)=\sum_{l,m,k} h_{lmk}\, |p|^{l+k}Y_{lm}(\widehat p)
+ \label{eq:hydrogen}
+\end{equation}
+with real orthonormal spherical harmonics. The sum of the products of coefficient norms and uniform norms of the scalar terms is finite on every fixed ball. In particular for $|p|\le1$,
+\begin{equation}
+ u(Rp)=(1-R|p|)u(0)+R\sum_{i=1}^3 p_i h_i
+                         +R^2 u_2(p)+\mathcal E_R(p).
+ \label{eq:incoming}
+\end{equation}
+Here $u_2$ is a finite sum at degree two. The corresponding sum of products for the tail $\mathcal E_R$ is $O(R^3)$. The three real vectors $h_i$ transform as a vector under orthogonal transformations of space.
+\end{lemma}
+\begin{proof}
+For the normalized radial eigenfunction in angular momentum $l$, write the reduced radial factor as
+\[
+ d_{ln} r^{l+1}\sum_{k\ge0}a_k(E_n)r^k,\quad
+ E_n=-1/(2n^2),\quad n\ge l+1,
+\]
+where $a_0=1$, $a_{-1}=0$ and
+$k(k+2l+1)a_k=-2a_{k-1}-2E_n a_{k-2}$.
+With $L=l+1$, induction gives
+\[
+ |a_k(E_n)|\le(3/L)^k/k!.
+\]
+Indeed the two induction terms relative to the new bound sum to at most
+$(2L/3+(k-1)/9)/(k+2l+1)\le1$.
+At $r=L/10$ the series thus has absolute value at least $1/2$. By [U], Section 3, and dyadic summation, the diagonal of $e^{2tH}\Pi$ is bounded by $C/(1+t)$ uniformly in position. The spherical harmonic addition formula at that radius gives
+\[
+ \sum_{n>l} e^{2tE_n}|d_{ln}|^2
+       \le C(10/L)^{2l}(1+t)^{-1}.
+\]
+Thus the vector with entries $d_{ln}a_k(E_n)$ in this orbital channel has $\XX$ norm at most $C(10/L)^l(3/L)^k/k!$. The multiplicity $2l+1$ and the bound $|Y_{lm}|\le C\sqrt{2l+1}$ are harmless even on any fixed larger ball. This proves \eqref{eq:hydrogen} and absolute summability. In the $l=0$ channel $a_1=-1$, while the leading $l=1$ terms are ordinary linear functions. Grouping degrees gives \eqref{eq:incoming}. Orthogonal covariance of the projection proves the transformation rule.
+\end{proof}
+
+\head{Output columns.}
+For $h,k\in\XX$ let
+\begin{equation}
+ \BB(h,k)(x,y)=\int_0^\infty
+  \ang{v_t^x\otimes v_t^y,W(e^{tH}h\otimes e^{tH}k)}\dd t.
+ \label{eq:column}
+\end{equation}
+The map is bilinear into bounded continuous functions with norm at most an absolute constant. For $t\ge1$ the integrand is bounded by
+$Ct^{-2}\|h\|_{\XX}\|k\|_{\XX}$ by the column bound on $v_t$ in [P], Section 8, and translated Hardy on the negative inputs. For $0<t\le1$ it is bounded by
+$Ct^{-1/2}\|h\|_{\XX}\|k\|_{\XX}$. To recall the estimate, write each $v_t$ as a full heat column plus an $L^2$ remainder of bounded norm. The heat column has bounded $L^1$ norm and $L^\infty$ norm $O(t^{-3/2})$ by [P]. Each product with a negative input has bounded $L^1$ norm after normalization. The part of the Coulomb kernel within unit distance is in $L^1\cap L^2$, enough unless both heat columns occur. In that case split distances at $\sqrt t$ to get
+$C(t^{-3/2}\int_0^{\sqrt t}r\dd r+t^{-1/2})$. Continuity follows by integration of the continuous positive-time columns.
+
+With $H_2=H_x+H_y$, we have in distributions
+\begin{equation}
+ H_2\BB(h,k)=(J\otimes J)W(h\otimes k)+
+                 \BB(Hh,k)+\BB(h,Hk).
+ \label{eq:pde}
+\end{equation}
+Indeed differentiate the positive-time integrand as a vector in the two output variables and pair with a smooth compactly supported test. The lower boundary is $(J\otimes J)W(h\otimes k)$ in $L^2$, by Hardy and continuity in the negative graph norm. The upper boundary vanishes by the large-time estimate. For the terms involving the test and $H_2$ applied to it, the uniform integrable bounds apply since both tests are integrable. This justifies the endpoint limits.
+
+The difference between the first term in \eqref{eq:pde} and $W(h\otimes k)$ is bounded in absolute value by $C\|h\|_{\XX}\|k\|_{\XX}$. For example a projection on $x$ alone gives the bound
+\[
+ \|\Pi\delta_x\|_2\,\||\cdot-y|^{-1}h\|_2\,|k(y)| .
+\]
+Use the corresponding bound for projection in $y$ and the $L^2$ product column for both projections.
+
+\section{A six-dimensional cusp estimate}\label{sec:cusp}
+Let $X=(x,y)\in\R^6$, $\rho=|X|$ and set
+\[
+ r(X)=|x|+|y|,\qquad d(X)=|x-y|,\qquad
+ N(X)=|x|^{-1}+|y|^{-1},\qquad K(X)=N(X)+d(X)^{-1}.
+\]
+Use $u=u(0)$ from Lemma~\ref{lem:orbital}, and put
+\[
+ w(X)=\BB(u,u)(X),\qquad w_i(X)=\BB(h_i,u)(X).
+\]
+Thus $w(0)=a/2$ and $w_i(0)=0$ by inversion symmetry.
+
+\begin{lemma}\label{lem:cusp}
+For real constants $A_0,B_0$ one has uniformly as $\rho\downarrow0$
+\begin{align}
+ w(X)&=\frac a2(1-r(X))-b\,d(X)+O(\rho^2\log(2/\rho)),\label{eq:cusp}\\
+ w_i(X)&=A_0 x_i+B_0 y_i+O(\rho^2\log(2/\rho)).
+ \label{eq:mixed}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a unit product of $\XX$ norms, $U=\BB(h,k)$ satisfies, by \eqref{eq:pde},
+\begin{equation}
+ -\tfrac12\Delta_6 U=N U+h(x)k(y)/d(X)+O(1).
+ \label{eq:source}
+\end{equation}
+We detail the regularity at the intersection of the three singular sets. For every centre $X_0$ and $0<s\le1$,
+\begin{equation}
+ \int_{|X-X_0|\le s}(1+K(X))\dd X\le C s^5 .
+ \label{eq:mass}
+\end{equation}
+For each pole use three orthogonal transverse coordinates, with a factor $\sqrt2$ for $x-y$. The other three coordinates cost $Cs^3$ and the integral of the pole in three dimensions costs $Cs^2$, uniformly under translation.
+
+\head{Two local estimates.}
+Cut off the source to a fixed ball about zero and use the fundamental solution, a constant times $|X|^{-4}$. The function minus this potential is harmonic in a smaller ball. For sources bounded by $C(1+K)$ the potential is uniformly bounded on that smaller ball by \eqref{eq:mass} and dyadic decomposition. Its increment from $0$ to $X$ is $O(\rho\log(2/\rho))$. Indeed for $|Y|\le2\rho$ both integrals cost $C\rho$ by \eqref{eq:mass}, centering also at $X$. On the other shells of radius $s$ the difference of the kernels is bounded by $C\rho s^{-5}$, giving $C\rho$ per shell. The harmonic part has bounded gradient by the interior harmonic estimate. We have proved this modulus, with constants uniform for the normalized columns.
+
+If a source instead satisfies
+\begin{equation}
+ |F(Y)|\le C\big(1+ |Y|\log(2/|Y|)^j K(Y)\big),
+ \qquad j=0,1,
+ \label{eq:better}
+\end{equation}
+near zero, the potential has an affine expansion at zero with error $O(\rho^2\log(2/\rho)^{j+1})$. To see this, its gradient integral at zero converges absolutely, as the source mass on a shell of radius $s$ is $O(s^6\log(2/s)^j)$. On $|Y|\le2\rho$, the two potentials and the subtracted linear term together cost $O(\rho^2\log(2/\rho)^j)$ by \eqref{eq:mass} and the gradient bound. At $|Y|>2\rho$ the Taylor remainder kernel is bounded by $C\rho^2 s^{-6}$ on a shell. Summation proves the assertion, including the smooth harmonic part.
+
+\head{Removing the cusps.}
+Every negative spinor $h\in\XX$ satisfies $h(x)=h(0)+O(|x|\|h\|_{\XX})$ near zero by applying \eqref{eq:incoming} to the evaluation vector. In \eqref{eq:source} for $w$ subtract the explicit function $\frac a2(1-r)-b d$. In distributions,
+\[
+ -\tfrac12\Delta_6(-r)=N,\qquad
+ -\tfrac12\Delta_6(-d)=2/d .
+\]
+There is no point mass, as the radial first derivatives are bounded in the three transverse variables. Since $2b=w_0^2=\Pi(0,0)^2$, the remaining source obeys \eqref{eq:better} with $j=1$ by the first modulus. For $w_i$ there is no constant cusp to subtract since $w_i(0)=0$ and $h_i(0)=0$. The same improved bound applies. Both functions now vary by $O(\rho)$ from zero, so the argument repeats with $j=0$. The affine linear part of the remainder for $w$ vanishes by joint inversion. The three functions $w_i$ transform together as a vector. Their derivative at the origin intertwines the two copies of the spatial orthogonal action with one copy, hence is $A_0 x+B_0 y$. This proves both expansions.
+\end{proof}
+
+\section{The two complementary blocks}\label{sec:blocks}
+On the unit ball let $1$ denote the normalized scalar constant, $p=\sq{1}$ its projection, $P=p\otimes I_2$ the projection on constant spinors, and $Q=P^{[2]}$. For pairs write $e=1\otimes1$. Thus $Q$ is $\sq e$ on the singlet block and zero on all triplets. For a scalar pair function $g$ let $\bar g$ denote its mean against $\lambda\otimes\lambda$ and write
+\[
+ g_0=g-\bar g,\qquad g_1(x)=\int g(x,y)\dd\lambda(y)-\bar g .
+\]
+We use this notation for the symmetric functions $r,d$ and
+\[
+ \phi=a r+b d,\qquad r_1(x)=|x|-3/4 .
+\]
+A spatial operator on the symmetric sector alone will be understood to be tensored with the spin singlet projection.
+
+\head{The angular operator.}
+Let $L$ denote the operator with scalar kernel
+\[
+ -2\big[A_0(x\cdot p'+y\cdot q')+
+            B_0(x\cdot q'+y\cdot p')\big]
+\]
+in outgoing labels $(x,y)$ and incoming labels $(p',q')$, with identity on spins and restriction to $\wedge^2\KK$. On the three spatial modes $x_i+y_i$ with singlet spin, and the three modes $x_i-y_i$ with each of three triplet spins, respectively, its eigenvalues are
+\begin{equation}
+ \lambda_{\sg}=-\tfrac25(A_0+B_0),\qquad
+ \lambda_{\tp}=-\tfrac25(A_0-B_0).
+ \label{eq:angular}
+\end{equation}
+Indeed $\int x_i x_j\dd\lambda=\delta_{ij}/5$. The operator vanishes on the remaining modes. Every indicated mode has exactly one particle in $P$.
+
+\begin{lemma}\label{lem:blocks}
+In trace norm on the two-particle space we have
+\begin{align}
+ \SV&=-aQ+R(\br\phi e+\br e\phi)+O_1(R^2\ellR),\label{eq:sfull}\\
+ Q^\perp\SV Q^\perp
+   &=R^2\left[-a\sq{r_0}-b(\br{r_0}{d_0}+\br{d_0}{r_0})+L\right]
+              +O_1(R^3\ellR).\label{eq:scomp}
+\end{align}
+Here and below $P^\perp=1-P$ for any projection. For $A$ as in \eqref{eq:A},
+\begin{align}
+ PAP&=aP+O_1(R),\label{eq:abase}\\
+ P^\perp A P&=-R\,\br{\phi_1}{1}\otimes I_2+O_1(R^2\ellR),\label{eq:across}\\
+ P^\perp A P^\perp
+   &=R^2\left[
+    \big(a\sq{r_1}+b(\br{r_1}{d_1}+\br{d_1}{r_1})\big)\otimes I_2
+                         -L_1\right]+O_1(R^3\ellR),\label{eq:acomp}\\
+ L_1&=P^\perp(2\Tr_2 L)P^\perp .\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Insert \eqref{eq:incoming} in the two incoming slots of \eqref{eq:kernel}. Every separated kernel $f(X)g(P')$ has trace norm $\|f\|_2\|g\|_2$. Hence the absolute summability of Lemma~\ref{lem:orbital} and the uniform bilinear bound on \eqref{eq:column} give trace norm $O(R^3)$ for all terms of total incoming degree at least three. Spin extension and antisymmetric compression cost a fixed factor. In the finitely many incoming terms of degree two we can replace the output columns evaluated at $RX$ by their values at zero, with trace error $O(R^3\ellR)$ by the first modulus in Lemma~\ref{lem:cusp}. These terms then vanish under compression with $Q^\perp$ on both sides, as the output is spatially constant.
+
+The remaining scalar kernel of $\TV$, up to those terms, is
+\begin{equation}
+ w(RX)\big(1-Rr(P')\big)
+   + R\sum_i\left[p'_i w_i(Rx,Ry)+q'_i w_i(Ry,Rx)\right] .
+ \label{eq:Texpand}
+\end{equation}
+Using \eqref{eq:cusp}--\eqref{eq:mixed} and taking the negative sum with the adjoint gives \eqref{eq:sfull}. For \eqref{eq:scomp} the term $w(RX)$ without incoming factor can be dropped exactly. In its product with $-Rr(P')$ the output error costs only $O_1(R^3\ellR)$. The mixed linear functions give precisely $L$ after adding the adjoint with negative sign. This proves \eqref{eq:scomp} without requiring a second-order expansion of the column $w$.
+
+For the partial trace of a spatial singlet kernel the spin factor in $2\Tr_2$ is $I_2$. Thus \eqref{eq:sfull} gives \eqref{eq:abase}--\eqref{eq:across}. Moreover $P^\perp$ on both one-body legs kills any partial trace where either two-particle leg is in $Q$. So one may use \eqref{eq:scomp} alone for \eqref{eq:acomp}. The partial trace of $\br{d_0}{r_0}$ has spatial kernel
+\[
+ \int d_0(x,z)\big(r_1(y)+r_1(z)\big)\dd\lambda(z)
+   = d_1(x) r_1(y)+\int d_0(x,z)r_1(z)\dd\lambda(z).
+\]
+The last term vanishes after the right projection. The same calculation for $\sq{r_0}$ gives $\sq{r_1}$ after projection. This proves \eqref{eq:acomp}.
+\end{proof}
+
+\section{Small eigenvalues and the ratio}\label{sec:coefficient}
+We use a trace estimate that allows an infinite-dimensional null space of the leading operator.
+
+\begin{lemma}\label{lem:schur}
+Suppose $Y$ is self-adjoint and trace class with the block form
+\[
+ Y=\begin{pmatrix}-D&U^*\\ U&B\end{pmatrix},\qquad
+ D\ge c I,\qquad E=B+UD^{-1}U^*
+\]
+on a finite-dimensional first space and an arbitrary second one. Then
+\[
+ (1+\|D^{-1}U^*\|^2)^{-1}\Tr E_+
+        \le \Tr Y_+\le\Tr E_+ .
+\]
+\end{lemma}
+\begin{proof}
+Completing the square yields $Y\le0\oplus E$, giving the upper bound by the variational representation of the positive trace. For the other direction put $J_0v=(D^{-1}U^*v,v)$. Then $J_0^*YJ_0=E$. For the positive spectral projection $P_+$ of $E$, the operator $J_0P_+J_0^*/(1+\|D^{-1}U^*\|^2)$ is a positive contraction. Test it against $Y$.
+\end{proof}
+
+\head{Application to the pair.}
+Take $Y=\SV$ with first projection $Q$. In the Schur expression of Lemma~\ref{lem:schur}, the correction from the off-diagonal blocks is $R^2 a^{-1}\sq{\phi_0}+O_1(R^3\ellR)$. Since $\phi_0=a r_0+b d_0$, it cancels the terms containing $r_0$ in \eqref{eq:scomp}. We get
+\begin{equation}
+ \Tr\SV_+
+   = R^2\left(\frac{b^2}a\|d_0\|_2^2+\Tr L_+\right)+O(R^3\ellR).
+ \label{eq:pairplus}
+\end{equation}
+Here the spatially invariant $d_0$ is orthogonal to all linear modes of $L$, and the positive trace changes by at most the trace norm of the error. The multiplicative discrepancy in the lemma is $1+O(R^2)$ on a trace of size $O(R^2)$.
+
+\head{Application to the covariance direction.}
+Write $D=PAP$ on its range and $U=P^\perp A P$. Now $D\ge(a/2)I$ there for sufficiently small $R$. Define
+\begin{equation}
+ A_{\rm c}=\begin{pmatrix}D&U^*\\ U&UD^{-1}U^*\end{pmatrix}\ge0,\qquad
+ B_2=-\frac{b^2}{a}\sq{d_1}\otimes I_2-L_1 .
+ \label{eq:ac}
+\end{equation}
+In $B_2$ extend the complement block by zero on $P$. Subtracting the last block of $A_{\rm c}$ in \eqref{eq:acomp} cancels both terms containing $r_1$, yielding
+\begin{equation}
+ A=A_{\rm c}+R^2 B_2+O_1(R^3\ellR).
+ \label{eq:asplit}
+\end{equation}
+The support of $L_1$ consists of linear spatial modes with spin, orthogonal to the radial $d_1$. Apply Lemma~\ref{lem:schur} to $-A$ and obtain
+\begin{equation}
+ \Tr A_-=
+   R^2\left(\frac{2 b^2}{a}\|d_1\|_2^2+\Tr (L_1)_+\right)
+                  +O(R^3\ellR).
+ \label{eq:aminus}
+\end{equation}
+
+\head{The two angular signs.}
+For each spatial direction let $\xi_i(x)=\sqrt5\, x_i$. The spatial pair modes are $(\xi_i\otimes1\pm1\otimes\xi_i)/\sqrt2$. Tracing the second coordinate and projecting off the constants leaves $\sq{\xi_i}/2$ in either case. The spin trace of the singlet projection is $I_2/2$ and that of the sum of the three triplet projections is $3I_2/2$. Including the factor two, $L_1$ therefore has eigenvalue $(\lambda_\sg+3\lambda_\tp)/2$ on all six spin-linear modes and vanishes elsewhere. Hence
+\begin{equation}
+ \Tr L_+-\Tr(L_1)_+
+  = 3\big[(\lambda_\sg)_+ +3(\lambda_\tp)_+
+                         -(\lambda_\sg+3\lambda_\tp)_+\big]\ge0 .
+ \label{eq:angularcost}
+\end{equation}
+The inequality requires no individual sign for the two angular coefficients.
+
+\head{The radial variance.}
+For $r=|x|\le1$, direct angular integration gives
+\[
+ \int |x-y|\dd\lambda(y)
+ =3\int_0^1 t^2\frac{(r+t)^3-|r-t|^3}{6rt}\dd t
+ =\frac34+\frac{r^2}2-\frac{r^4}{20},
+\]
+with continuous value at $r=0$. Integrating in $r$ yields $\bar d=36/35$. Since $\int d^2\dd(\lambda\otimes\lambda)=6/5$ we obtain
+\[
+ \|d_0\|_2^2=\frac{174}{1225},\qquad
+ \|d_1\|_2^2=\frac{548}{40425},\qquad
+ \|d_0\|_2^2-2\|d_1\|_2^2=\frac{4646}{40425}.
+\]
+The last expression is the squared norm of $d_0(x,y)-d_1(x)-d_1(y)$ by orthogonality.
+
+\head{Proof of the fixed-radius assertions in Theorem~\ref{thm:main}.}
+From \eqref{eq:sfull}, $s=-a+2R\bar\phi+O(R^2\ellR)<0$ for small radius, with $\bar\phi=3a/2+36b/35$. Equations \eqref{eq:pairplus} and \eqref{eq:aminus} show that the traces with opposite sign are $O(R^2)$. Substitution in \eqref{eq:cost} gives \eqref{eq:first}. In the difference \eqref{eq:difference} the scalar $s$ cancels exactly before using the estimates. Dividing by $m_R/V^2=4a+O(R)$ now proves \eqref{eq:ratio} with
+\begin{equation}
+ \kappa=\frac1{4a}\left\{
+      \frac{b^2}{a}\frac{4646}{40425}
+      +3\big[(\lambda_\sg)_+ +3(\lambda_\tp)_+
+                         -(\lambda_\sg+3\lambda_\tp)_+\big]\right\}.
+ \label{eq:finalk}
+\end{equation}
+This is strictly positive by \eqref{eq:angularcost}. \hfill$\square$
+
+\section{Feasible directions for the true covariance}\label{sec:feasible}
+Write
+\[
+ \tau=V^2/Z,\qquad \epsZ=Z^{-1/6+\eps},\qquad 0<\eps<1/6 .
+\]
+By [F], Theorem 1, and \eqref{eq:vac},
+\begin{equation}
+ \|\rho_Z-\rho(G)-\tau X\|_1\le C_\eps\tau(V+\epsZ).
+ \label{eq:true}
+\end{equation}
+For any self-adjoint $K$ of uniformly bounded trace norm with $0\le G+\tau K\le1$, the quasi-free Taylor bounds of [F], Section 2, imply
+\begin{equation}
+ \rho(G+\tau K)-\rho(G)=\tau\Jet_0[K]+O_1(\tau(V+\tau)).
+ \label{eq:taylor}
+\end{equation}
+For a lower bound on the infimum it suffices to consider competitors whose distance from $\rho_Z$ is $O(\tau)$, with a large fixed constant, by the choice $B=G$. Such competitors satisfy $\|B-G\|_1\le C_*\tau$ uniformly, by [F], Section 11. To recall the argument, closeness to $\rho(G)$ gives a fixed positive probability of a bounded count. Since the variance of a quasi-free count is at most its mean, $\Tr B$ is bounded. The uniform second moments then imply $\|B-G\|_1=o(1)$ by truncating the first moment. The derivative lower bound and the quadratic Taylor remainder from [F], Section 10, give $\|B-G\|_1\le C_*\tau+C_*\|B-G\|_1^2$, allowing absorption. Thus \eqref{eq:taylor} and the vacuum calculation yield
+\begin{equation}
+ \frac{m_Z(R)}\tau=\|X\|_1+O_\eps(V+\epsZ),\qquad
+ \frac{d_Z(R)}\tau\ge |s|+\|\SV\|_1-C_\eps(V+\epsZ).
+ \label{eq:lower}
+\end{equation}
+
+\head{The constraint for the upper bound.}
+The vacuum minimizer $K=A$ is bounded but may not be a feasible perturbation of $G$. We will instead construct a self-adjoint $K$ with
+\begin{equation}
+ 0\le G+\tau K\le1,\qquad
+ \|K-A\|_1\le C_\eps(R^3\ellR+\epsZ).
+ \label{eq:goal}
+\end{equation}
+By \eqref{eq:asplit}, it is enough to approximate the finite-dimensional correction $R^2 B_2$ while keeping $A_{\rm c}$ exactly. The only spatial directions needed in $B_2$ are $d_1(x)$ and $x_i$.
+
+\begin{lemma}\label{lem:fit}
+Let $f$ be any unit vector in the span of these four spatial functions with either spin. There is a vector $g\in\KK$ such that
+\[
+ \|g\|\le C R^{-11/2},\qquad \|C^{1/2}g-f\|\le C R .
+\]
+\end{lemma}
+\begin{proof}
+Let $U$ be restriction to $D$ followed by unitary dilation to $\KK$, applied on the global negative subspace. Then $UU^*=C$, so by polar decomposition $U=C^{1/2}V_0$ for a contraction $V_0$. We construct approximants from finitely many fixed hydrogen orbitals before applying $V_0$.
+
+For the radial part it suffices to approximate any fixed polynomial $c_0+c_2r^2+c_4r^4$ on $0\le r\le1$. Take three distinct $s$ orbitals, say $n=1,2,3$. Rescale each by a fixed constant to make the value at the origin one. Their coefficients in the \emph{unreduced} radial expansion at degree $0,1,2,3,4$ are, from the recurrence in Lemma~\ref{lem:orbital},
+\[
+ 1,\quad -1,\quad \frac{1-E}3,\quad
+     \frac{-1+4E}{18},\quad\frac{1-10E+6E^2}{180}.
+\]
+The three even coefficient polynomials have degrees $0,1,2$ and nonzero leading terms. Their evaluation matrix at the three energies is invertible. Combine the three orbitals to prescribe these coefficients as $c_0,c_2/R^2,c_4/R^4$. The combination uses coefficients $O(R^{-4})$. The linear coefficient is $-c_0$ and the cubic one is $O(R^{-2})$ by its affine dependence on $E$. At argument $Rr$ both unwanted terms are $O(R)$. All higher terms together cost $O(R^{-4}R^5)=O(R)$ by the fixed analytic series. A single $p$ orbital in each Cartesian direction, rescaled by $O(R^{-1})$, likewise approximates $x_i$ at argument $Rx$ within $O(R)$. The extra factor $V^{-1/2}$ for unitary dilation gives the claimed norm. The constants are uniform on the indicated finite-dimensional unit sphere.
+\end{proof}
+
+\head{Construction.}
+For $R\le Z^{-1/12}$ take $K=A_{\rm c}$. This is positive, of uniformly bounded trace norm, and $R^2\le Z^{-1/6}$. The upper contraction constraint follows from $\|G\|\le C_* V$ and small $\tau$.
+
+Otherwise write $B_2=\sum_j \theta_j\sq{f_j}$ on its fixed finite-dimensional support, where $f_j$ are unit vectors as in Lemma~\ref{lem:fit}. Apply the lemma and set $v_j=G^{1/2}g_j$. Then
+\begin{equation}
+ \|v_j-f_j\|\le C_\eps
+   \left(R+Z^{-1/3+\eps/2}R^{-4}\right).
+ \label{eq:vectors}
+\end{equation}
+Indeed $\|G^{1/2}-C^{1/2}\|\le C_*\|G-C\|^{1/2}$ and \eqref{eq:cov} applies. For the square-root estimate one may integrate $t^{-1/2}B(B+t)^{-1}/\pi$ over $t>0$ for each positive operator $B$ and bound the resolvent difference of the two fractions by $\min(2,\|G-C\|/t)$. To ensure a uniform bound on the approximants, project each $v_j$ radially onto the closed unit ball of $\KK$, giving $\widetilde v_j$. This cannot increase its distance to $f_j$, and
+\[
+  \sq{\widetilde v_j}\le \sq{v_j}\le \|g_j\|^2 G\le C R^{-11}G .
+\]
+Consequently the matrix
+\[
+ K=A_{\rm c}+R^2\sum_j\theta_j\sq{\widetilde v_j}
+\]
+is of bounded trace norm and
+\[
+ G+\tau K\ \ge\ (1-C_*\tau R^{-9})G
+       \ \ge\ (1-C_* Z^{-1}R^{-3})G\ \ge\ 0
+\]
+for $R>Z^{-1/12}$ and large $Z$. The upper bound by one again follows from smallness in operator norm. By \eqref{eq:asplit} and \eqref{eq:vectors},
+\[
+ \|K-A\|_1\le C_\eps(R^3\ellR+Z^{-1/3+\eps/2}R^{-2})
+       \le C'_\eps(R^3\ellR+\epsZ).
+\]
+This proves \eqref{eq:goal} in both regimes.
+
+\head{Conclusion of Theorem~\ref{thm:main}.}
+Using this competitor in \eqref{eq:taylor} and \eqref{eq:true} gives
+\[
+ d_Z(R)/\tau=|s|+\|\SV\|_1+O_\eps(R^3\ellR+\epsZ)
+\]
+by \eqref{eq:lower}. Together with the formula there for $m_Z(R)$, the same cancellation as in \eqref{eq:difference} gives \eqref{eq:joint} and the asserted versions of \eqref{eq:first}. The denominator $m_Z(R)/\tau$ is bounded below by a positive constant for small radius and large $Z$ by \eqref{eq:first}, \eqref{eq:cost} and \eqref{eq:lower}. \hfill$\square$
+
+\section{Scope and checks}
+The sign in \eqref{eq:kbound} is independent of the two angular signs. We do not evaluate $a,A_0,B_0$ numerically. The argument does not decide whether covariance matching is strictly suboptimal on every fixed ball of arbitrary radius. For a shrinking ball with $R^2$ smaller than the finite-charge remainder, \eqref{eq:joint} resolves the leading half ratio only.
+
+The exact tests in \texttt{check\_cusp.py} integrate the radial moments, verify the interpolation coefficients on twenty triples of distinct hydrogenic energies and form the two Schur complements on ten spin orbitals, hence forty-five pairs. The finite model retains a constant, a radial mode and three linear modes per spin. Its central pair also couples to a radial component orthogonal to sums of one-particle functions. Arbitrary second-order terms meeting the constant pair are included to test their cancellation.
+
+A separate numerical check diagonalizes both finite matrices at $R=10^{-12}$ for twelve angular parameter choices. It computes the ratio directly from the spectral trace norms, before taking any Schur complement. This tests the denominator $4a$ in \eqref{eq:finalk}. The finite spectra are model data and do not estimate the physical hydrogen coefficients.
+
+The file \texttt{CuspResponse.lean} covers finite algebra and inequalities. The six-dimensional regularity, operator limits, feasibility argument in infinite dimension and companion estimates remain subject to independent mathematical review.
+\end{document}

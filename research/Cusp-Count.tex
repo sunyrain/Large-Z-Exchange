@@ -1,0 +1,592 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The nuclear cusp in the occupation count},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The nuclear cusp in the occupation count}{title}
+\noindent{\color{navy}\LARGE\bfseries The nuclear cusp in the occupation count\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A finite-index contact estimate and an explicit counting error\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\scaleZ}{L_Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ddg}{\mathrm d\Gamma}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\newcommand{\sob}{\mathcal S}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\mom}{\mathsf q}
+\newcommand{\uu}{\mathsf u}
+
+
+\newcommand{\MM}{\mathsf M}
+\newcommand{\Km}{\mathsf K}
+\newcommand{\Pm}{\mathsf P}
+\newcommand{\topout}{\mathcal R}
+\newcommand{\Pdeep}{P_{\rm deep}}
+\newcommand{\rom}{\rho_{L,\sigma}}
+\newcommand{\law}{\mathcal N_{L,\sigma}}
+\newcommand{\smass}{S_{L,\sigma}}
+\newcommand{\oo}{\mathsf o}
+
+\section{Precision of the count}
+Use nuclear coordinates $x=Z x_{\rm ph}$ and units of $Z^2$ Hartree for a neutral point atom with two spins. Put
+\[
+ H=-\Delta/2-1/|x|,\qquad
+ \HN_Z=\sum_{i=1}^Z H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Let $G_d$ be the one-body density of any ground-state ensemble on $D=B_R(0)$, $0<R<\infty$ fixed, retaining both spins ($d=2$) or any one spin ($d=1$). Write $\Pi=\one_{\{H<0\}}$, $C_d=D\Pi D$ in these spins and $p(x)=\Pi(x,x)$ for one spin. Use $D$ also for restriction and extension by zero. Eigenvalues $\lambda_i$ and singular values $s_i$ are counted with multiplicity in decreasing order.
+
+We keep the implicit boundary of \emph{Implicit-Count} [I]. In detail, set
+\[
+  2w\log w=\log Z,\qquad w>1,\qquad L=\log w,\qquad
+          \sigma=w^{-1}\log(t/w^4).
+\]
+For $0<u<1$ let $u=\sin v(u)/v(u)$ with $0<v(u)<\pi$. Define
+\begin{equation}
+ B_R(a)=\log(R/2)+2+a\int_a^1\frac{\log(v(u)/2)}{u^2}\dd u ,
+ \qquad 0<a<1 ,
+ \label{eq:B}
+\end{equation}
+with continuous endpoint values. For $|\sigma|\le L/4$ use the unique root $\rho=\rom(a)$ in $[1/2,2]$ for large $L$ of
+\begin{equation}
+      2L(\rho-1)+2\rho\log\rho-\rho B_R(a)+\sigma=0 .
+ \label{eq:root}
+\end{equation}
+Write $\rho_L=\rho_{L,0}$. For $x\in D$, $\theta\in\mathbb S^2$ put
+\[
+   c=R^2-(x\cdot\theta)^2,\qquad
+   a=|x\times\theta|/\sqrt c,\qquad b_*=4\pi p(x)c^2,
+\]
+and use the integrals
+\begin{align}
+ \smass&=2\int_0^1 a\rom(a)^3\dd a ,\label{eq:S}\\
+ \law(t)&=\frac1{4\pi^3}\int_{D\times\mathbb S^2} c^{-3/2}
+     \max\{\rom(a)^3,(b_*/t)^{3/4}\}\dd x\dd\theta .
+ \label{eq:N}
+\end{align}
+The exponent below is chosen to balance an input subspace error. We do not claim optimality.
+
+\begin{theorem}[Proposed count with an explicit power]\label{thm:count}
+For fixed $t_0>0$ and uniformly for $t\ge t_0$ with $\sigma\le L/4$,
+\begin{align}
+ \frac6{d w^3}\#\{i:Zw^4\sqrt{\lambda_i(C_d)}>t\}
+       &=\smass+O_R(w^{-1}),\label{eq:ref}\\
+ \frac6{d w^3}\#\{i:Zw^4\sqrt{\lambda_i(G_d)}>t\}
+       &=\law(t)+O_{R,t_0}(w^{-3/17}).\label{eq:physical}
+\end{align}
+The second estimate is uniform over ensembles. For $t\ge w^4$ its error improves to $O_R(w^{-1})$.
+\end{theorem}
+
+\head{Inputs and method.}
+We use [I] and the accompanying \emph{Natural-Orbitals} [N], \emph{Contact-Weyl} [W], \emph{Transition-Weyl} [T] and \emph{Matched-Transition} [M]. We detail two changes to [I]. First, isolating the fixed nuclear singularity by a resolvent expansion gives a bound on the moving-contact error at every singular index. Second, the polynomial complement suppresses the small frequencies of the convolution. An integrated estimate on the remaining frequencies yields the required precision in the joint eigenvalue count.
+
+
+\section{Two estimates at a fixed singularity}\label{sec:fixed}
+All Sobolev spaces in this section may take values in an arbitrary Hilbert space $\KK$. The norm of $H^k$ counts derivatives in the three spatial variables only. On balls $U\Subset V$ centred at zero we have
+\begin{equation}
+ \left\|\frac{f(x)-f(0)}{|x|}\right\|_{H^1(U)}
+                        \le C_{U,V}\|f\|_{H^2(V)} .
+ \label{eq:point}
+\end{equation}
+To see this, first take a smooth compactly supported $f$ on the whole space. For each direction $\theta$, the one-dimensional Hardy inequality applied to $f(r\theta)-f(0)$ gives
+\[
+ \int_0^\infty |f(r\theta)-f(0)|^2\frac{\dd r}{r^2}
+            \le 4\int_0^\infty|\partial_r f(r\theta)|^2\dd r.
+\]
+The inequality follows by integration by parts and Cauchy--Schwarz, with the boundary terms vanishing at both ends. Integrate in $\theta$. The right side is bounded by $4\||x|^{-1}\nabla f\|_2^2\le16\|\nabla^2 f\|_2^2$ by three-dimensional Hardy. This controls both derivative terms of the quotient, and on a ball its undifferentiated term as well. A cutoff equal to one on $U$, approximation in $H^2$ and continuity of point evaluation give \eqref{eq:point}.
+
+Write $\phi(x)=e^{-|x|}$. If $Hf$ is locally in $H^1$ and $f$ is locally in $H^2$, then
+\begin{equation}
+ \|f-\phi f(0)\|_{H^3(U)}
+       \le C_{U,V}\big(\|f\|_{H^2(V)}+\|Hf\|_{H^1(V)}\big).
+ \label{eq:smooth}
+\end{equation}
+Indeed $\phi$ is locally in $H^2$, with $H\phi=-\phi/2$. Apply \eqref{eq:point} on an intermediate ball to the difference vanishing at zero. Its Laplacian is in $H^1$ there, so a further cutoff and Fourier transformation give \eqref{eq:smooth}. In particular this difference is Lipschitz, with bounded first derivatives by $H^3$ embedding. The same is true in the Lipschitz sense for $f$ itself. When $\KK=L^2_Y$, an $L^2_Y$ bound on a supremum in $x$ follows by applying the embedding for almost every $Y$ and integrating the square. We shall use this order of the norms.
+
+\begin{lemma}[A resolvent applied to one fixed source]\label{lem:res}
+Let $\LL\ge0$ be self-adjoint on $\KK$ and let $F\in L^2(\R^3)$, $g\in\KK$. If
+\begin{equation}
+      h=(1-\Delta/2+\LL)^{-1}(F\otimes g),
+ \label{eq:res}
+\end{equation}
+then $h$ is approximated in $L^2(\R^3;\KK)$ by a sum of $m^2$ simple tensors with error at most $2^{-m}\|F\|_2\|g\|$, for every integer $m\ge1$.
+\end{lemma}
+\begin{proof}
+In the joint Fourier and spectral representation use $a=|\xi|^2/2\ge0$ and $b\ge1$ for the spectral variable of $1+\LL$. Discard $b\ge2^m$. On $2^j\le b<2^{j+1}$, $0\le j<m$, put $d_j=3\cdot2^{j-1}$ and use
+\[
+ \frac1{a+b}=\sum_{n=0}^{m-1}\frac{(d_j-b)^n}{(a+d_j)^{n+1}}
+       +\frac1{a+b}\left(\frac{d_j-b}{a+d_j}\right)^m .
+\]
+Each term of the sum, including the interval indicator, separates the variables. The ratio has modulus at most $1/3$ on the interval. Thus the error over all $b$ is bounded pointwise by $2^{-m}$. The joint spectral theorem proves the assertion.
+\end{proof}
+
+For a column $h(x;Y)$ write $\AAA_h\bar f=\int\overline{f(x)}h(x;Y)\dd x$ with any distinguished spin sum included. Its Hilbert--Schmidt norm is the $L^2$ norm of the column. Thus Lemma~\ref{lem:res} gives $s_j(\AAA_h)\le C e^{-c\sqrt j}\|F\|_2\|g\|$, also after restriction in $x$ to a ball. A fixed number of spin components changes only the constants. No positive power of $\LL$ acting on $g$ is required.
+
+
+\section{The moving contact at finite index}\label{sec:contact}
+For a purification $\Psi$ put $u(x,\sigma)=a(x,\sigma)\Psi$, with $Y$ collecting the other positions $y_i$, spins and auxiliaries. Thus $\AAA_u$ is a contraction and $(\AAA_u D)^*\AAA_u D=\overline{G_d}$. Conjugation marks on real spatial operators are suppressed. Use the smooth real cutoff $\chi$ of [N], zero below one and one above two, and put
+\begin{equation}
+   v=\chi(H)u,\quad l=(1-\chi(H))u,\quad U=Z\AAA_{D v}.
+ \label{eq:columns}
+\end{equation}
+For a smooth compactly supported radial cutoff $\theta_0$ equal to one near zero set
+\begin{align}
+ k(x)&=|x|\theta_0(x)/2,\qquad
+ C_0(x;Y)=\sum_i k(x-y_i),\quad
+ P_0(x;Y)=\sum_i \theta_0(x-y_i)/|x-y_i|,\nonumber\\
+ f(x;Y)&=\sum_i k(x-y_i)l(y_i;Y),\qquad
+                         U_f=\AAA_{D f}.
+ \label{eq:frozen}
+\end{align}
+Here $l(y_i;Y)$ evaluates the distinguished position and retains its own spin.
+
+\begin{theorem}[Proposed finite-index estimate]\label{thm:freeze}
+For all $j\ge1$ and sufficiently large $Z$, uniformly over the ensembles,
+\begin{equation}
+          s_j(U-U_f)\le C_R\left(j^{-3/2}+Z^{-1/2}j^{-4/3}\right).
+ \label{eq:freeze}
+\end{equation}
+\end{theorem}
+
+\head{Inputs on balls including the nucleus.}
+Recall the equation of [W], Section 4,
+\begin{equation}
+ (H_x+\LL)u=-Z^{-1}F,\quad
+ F=\mathcal V u,\qquad
+ \mathcal V(x;Y)=\sum_i\left(|x-y_i|^{-1}-\av{y_i}^{-1}\right),
+ \label{eq:col}
+\end{equation}
+where $\av y=(1+|y|^2)^{1/2}$ and $\LL=\HN_{Z-1}-E+Z^{-1}\sum_i\av{y_i}^{-1}\ge0$ acts on the remaining variables, with $E$ the ground energy. Choose the compact count $A=1+\sum_i\eta(y_i)$ as in [W], with $\eta=1$ on a ball of radius $S_0$ covering all contributing labels on the chosen fixed enlargements of $D$. For each fixed integer $b\ge0$ we use
+\begin{equation}
+       \|Z v\|_{H^2_x}+\|A^{2b}v\|_{H^2_x}\le C_{R,b},\qquad
+                     \|A^b v\|_{H^2_x}\le C_{R,b}Z^{-1/2}
+ \label{eq:v}
+\end{equation}
+from [M], Section 2, on fixed balls, allowing constants to depend on the enlargements. These bounds use Cauchy--Schwarz on each derivative. In addition, $A^b l$, $A^b(1-\chi(H))F$ and the list
+\[
+              \big(A^b\one_{\{|y_i|\le S_0\}}\nabla_{y_i} l\big)_i
+\]
+have uniformly bounded local $H^2_x$ norms, as do the same columns after applying $H_x$ once. Indeed Section 4 of [W] gives weighted $L^2$ estimates for the underlying inputs and all fixed powers of $H_x$ times the compact energy filter. The local $H^2_x$ graph estimate there applies to each of those powers on successively smaller balls. Norms include $Y$ integration and the list uses a sum of squares. In particular \eqref{eq:smooth} gives
+\begin{equation}
+              l(x;Y)=\phi(x)l(0;Y)+l_*(x;Y),\qquad
+                        \|A^b l_*\|_{H^3_x}\le C_{R,b}.
+ \label{eq:split}
+\end{equation}
+Thus the $x$ supremum of $|l|+|\nabla_x l|$, with any fixed count weight, has bounded $L^2_Y$ norm. The first derivatives are interpreted almost everywhere.
+
+
+\head{The equation with the stationary singularity retained.}
+For $q=Zv-C_0l$, the product computation of [W], Section 5, gives on these balls
+\begin{equation}
+    (H_x+\LL)q=-P_0 v+J,\qquad
+             \|q\|_{H^2_x}+\|J\|_{H^1_x}\le C_R.
+ \label{eq:q}
+\end{equation}
+We verify why the estimate now includes zero. The localized kernels $k$ and $\nabla k$ are bounded, and $\nabla^2 k$ costs at most a simple pole, uniformly square integrable on bounded sets after translation. Each contributing sum uses at most $A$ labels. Thus $C_0 l$ has bounded $H^2_x$ norm by the preceding weighted estimates. Applying $H_x+\LL$ gives $-P_0l+E_0$ since
+\[
+       -(\Delta_x+\Delta_{y_i})k(x-y_i)/2
+           =-\theta_0(x-y_i)/|x-y_i|+\text{a smooth remainder}.
+\]
+In $E_0$, the term $C_0(H_x+\LL)l=-Z^{-1}C_0(1-\chi(H))F$ has bounded $H^1_x$ norm. The other nonsmooth terms use $\nabla k$ times $\nabla_x l$ or $\nabla_{y_i}l$. After a further $x$ derivative, the terms with $\nabla^2 k$ are bounded by the $L^2_Y$ estimates of the weighted $x$ suprema of these first derivatives, using \eqref{eq:split} for $\nabla_x l$ and the list for the others. Terms differentiated on $l$ use the local graph bounds. Consequently $E_0$ has bounded $H^1_x$ norm. The product identity is distributional, as follows by smoothing $k$ and passing with its locally square integrable second derivatives. As in [W] we may use the remaining variables' form identity at fixed $Z$.
+
+In \eqref{eq:q} we now have $J=-(\mathcal V-P_0)u+(1-\chi(H))F-E_0$. The first term has bounded local $H^1_x$ norm by [N], Section 3, since $\mathcal V-P_0$ and its first $x$ derivatives are bounded by $C_R(1+\sum_i\av{y_i}^{-2})$. This proves \eqref{eq:q}.
+
+Take a smooth compactly supported $\xi=1$ on a neighbourhood of $\overline D$. For a translation difference $\delta_h$ in $x$, \eqref{eq:v} implies
+\begin{equation}
+ \|\xi P_0v\|_2\le C_R Z^{-1/2},\qquad
+     \|\delta_h(\xi P_0v)\|_2\le C_R Z^{-1/2}|h|^{1/2}
+                                     \quad (|h|\le1).
+ \label{eq:pole}
+\end{equation}
+In fact each shifted cutoff pole has $L^2_x$ difference bounded by $C|h|^{1/2}$, by scaling near the pole and one derivative farther out. Multiply by the weighted supremum of $v$ and sum the labels. Where the difference hits $\xi v$, Hardy about $y_i$ gives the bound $C|h|$ times the local $H^2_x$ norm of $v$ at fixed $Y$, again with the compact count on summation.
+
+Commuting $\xi$ through \eqref{eq:q} and using \eqref{eq:point} gives
+\begin{equation}
+ (1-\Delta_x/2+\LL)(\xi q)
+      =(\xi/|x|)\otimes q(0)-\xi P_0 v+J_1,\qquad
+                                 \|J_1\|_{H^1_x}\le C_R .
+ \label{eq:rank}
+\end{equation}
+Indeed $J_1$ includes $\xi(q-q(0))/|x|$, the commutator and $\xi(J+q)$. This separates the fixed singularity without assuming $\LL q(0)$ exists. The inverse applies by positivity, or by transforming in $x$ and using spectral projections onto bounded intervals of $\LL$ followed by their strong limit.
+
+By Lemma~\ref{lem:res} the first source in \eqref{eq:rank}, after inversion and restriction, gives an exponentially decreasing bound in $\sqrt j$. The inverse applied to the other two sources is bounded in $H^2_x$ and has second derivative differences bounded in $L^2$ by $C_R(Z^{-1/2}|h|^{1/2}+|h|)$, by \eqref{eq:pole} and the Fourier multiplier bound $|\xi'|^2/(1+|\xi'|^2/2+\mu)\le2$ for $\mu\ge0$. A smooth compact cutoff equal to one near $D$ preserves these estimates. The finite Fourier estimate of [M], Section 2, now gives
+\begin{equation}
+          s_j(\AAA_{D q})\le C_R\left(Z^{-1/2}j^{-4/3}+j^{-3/2}\right).
+ \label{eq:partial}
+\end{equation}
+For clarity, removing fewer than $j/2$ low Fourier modes at radius proportional to $j^{1/3}$ leaves squared Hilbert--Schmidt error $O_R(Z^{-1}j^{-5/3}+j^{-2})$ by averaging the differences at length $O(j^{-1/3})$. Divide by a further $j/2$ indices, adjusting constants for small $j$. The exponential term can be added by the singular-value sum inequality.
+
+
+\head{Freezing without excluding the nucleus.}
+It remains to treat $C_0l-f$. Subtract the column $\phi(x)C_0(0;Y)l(0;Y)$, of bounded rank. We claim the remainder has bounded local $H^3_x$ norm. From \eqref{eq:split} its two contributions are
+\begin{align}
+ &\sum_i k(x-y_i)\big(l_*(x;Y)-l_*(y_i;Y)\big),\label{eq:star}\\
+ &\left[\sum_i k(x-y_i)\big(\phi(x)-\phi(y_i)\big)
+                           -C_0(0;Y)\phi(x)\right] l(0;Y).
+ \label{eq:radial}
+\end{align}
+In \eqref{eq:star} three derivatives of $k$ cost $C_R |x-y_i|^{-2}$ on its support. The other factor gains $|x-y_i|$ by its Lipschitz bound. Two derivatives of $k$ cost only a simple pole against a bounded first derivative of $l_*$. The remaining terms use the weighted $H^3_x$ bound directly. All these estimates are square integrable with the sum controlled by a compact count. For \eqref{eq:radial} the terms with at least one derivative on $k$ obey the same bounds since $\phi$ is Lipschitz and its second derivatives are locally square integrable. The only further singular term is
+\[
+                (C_0(x;Y)-C_0(0;Y))\nabla^3\phi(x)\,l(0;Y).
+\]
+Its norm is at most $C_R A |x|^{-1}|l(0;Y)|$ on the fixed ball by the Lipschitz bound on $k$. This is square integrable, as required.
+
+These computations give weak derivatives. One justification replaces each radius inside $k,\phi$ by $\sqrt{|x|^2+\eta^2}$, keeping the smooth cutoff of $k$ fixed, and uses the corresponding smoothed value at zero in the subtraction. Derivatives of orders one through three obey the same bounds with $|x|$ replaced by $|x|+\eta$ near the origin, uniformly for $0<\eta<1$. The preceding estimates are unchanged, and the columns converge locally in $L^2$. Weak compactness in $H^3_x$ proves the claim.
+
+A cutoff and the preceding Fourier argument for three derivatives now give $s_j(\AAA_{D(C_0l-f)})\le C_R j^{-3/2}$, allowing the bounded rank and bounded norm of the subtracted column. Together with \eqref{eq:partial} and $Zv-f=q+C_0l-f$, this proves Theorem~\ref{thm:freeze}. \hfill$\square$
+
+\section{Rank errors and the angular subspaces}\label{sec:rank}
+Set
+\[
+               \delta=3/17,\qquad J_w=\ceil{w^{3-\delta}},
+                      \qquad \epsilon_w=w^{-\delta}.
+\]
+An error with $s_{C J_w}\le C_R\epsilon_w$ for a fixed integer $C$ may be discarded in a count at the cost of $O_R(J_w)$ indices and an $O_R(\epsilon_w)$ threshold shift in either direction. This follows by finite-rank approximation and min--max. Such errors are stable under finitely many additions. On compact positive threshold intervals we may also compare Gram operators, shifting the squared thresholds by the same order. We keep large multipliers explicit.
+
+\head{The reference.}
+In a channel of angular momentum $\ell$ take the degrees
+\begin{equation}
+        N=\ell+2j,\quad j\ge0,\qquad N/w\le\rom(\ell/N),
+ \label{eq:degrees}
+\end{equation}
+including $N=0$. By [I], Section 3, the count for $\Pi D$ at $Z^{-1} e^{\sigma w} w^b$ with any bounded fixed $b$ differs from this selection by $O_R(w^2)$ indices including multiplicities, summed absolutely over the channels. On a mesh cell of size $O(1/w)$ along the curved boundary in $(\ell/w,N/w)$, the argument $\ell/N$ varies by $O(1/w)$. The modulus in [I], Section 3, gives
+\[
+ |\rom(a)-\rom(a')|\le C_R h(1+|\log h|)/L,\qquad
+                                  h=|a-a'|>0.
+\]
+Thus the root variation on a cell is $O_R(1/w)$. In the Riemann sum of [I] the boundary cells therefore have area $O_R(1/w)$, by writing $s=N/w$, $\ell/w=as$ and integrating $s$ over a strip about $\rom(a)$. The straight edges have the same bound. The normalized count is
+\[
+      6\int_0^1\int_0^{\rom(a)} a s^2\dd s\dd a+O_R(w^{-1})
+                           =\smass+O_R(w^{-1}).
+\]
+This proves \eqref{eq:ref}. For $t\ge w^4$ the large-threshold comparison in [I], Section 5, uses only $O_R(w^2)$ indices, with reference shifts by factors $1/2,2$ absorbed in this bound. Since $\law(t)=\smass$ there for large $w$, this also proves the large-threshold assertion of Theorem~\ref{thm:count}.
+
+
+\head{Comparing the contact maps first.}
+On the fixed torus of [W] let $K$ be convolution by $k$ from \eqref{eq:frozen}. Its multiplier is $-4\pi|\kappa|^{-4}+O_N(|\kappa|^{-N})$ at large lattice frequency $\kappa$ for every fixed $N$. Take $M_p$ to be multiplication by the Lipschitz extension used in [M], agreeing with $p$ on the support of $KD$. Put $\Km=w^4M_p KD$. By Theorem~\ref{thm:freeze},
+\begin{equation}
+  s_{J_w}(w^4(U-U_f))\le C_R(w^{-1/2+3\delta/2}+Z^{-1/2}w^{4\delta/3})
+                                     =O_R(\epsilon_w).
+ \label{eq:before}
+\end{equation}
+We use this comparison before taking a Gram operator. Let $\Pdeep$ project onto the retained global bound shells with principal numbers $n\le(\floor{w})^{40}$. Let $\topout$ be the orthogonal projection onto $\AAA_u\ran\Pdeep$. By the fixed-filter bounds of [I], Section 5,
+\begin{align}
+ s_{J_w}(w^4\topout U_f)
+            &\le C_R w^4 J_w^{-4/3-1/2}=O_R(\epsilon_w),\nonumber\\
+ s_{C J_w}(w^8 U_f^*U_f-\Km^*\Km)
+            &\le C_R w^{8\delta/3}(J_w^{-1/2}+Z^{-\gamma})
+                    =O_R(\epsilon_w)
+ \label{eq:gram}
+\end{align}
+for some $\gamma>0$ and integer $C$. In the second line the distinct-label kernel has bounded Hilbert--Schmidt norm in the middle of $K^*(\cdot)K$. The diagonal multiplier differs from $p^2$ by $O_R(Z^{-\gamma})$. Each outside factor contributes $O_R(w^4 J_w^{-4/3})$ by the singular-value product inequality.
+
+For compact positive $t$ intervals one may now count the stacked map
+\begin{equation}
+                     \binom{Z w^4\Pi D}{\Km}
+ \label{eq:stack}
+\end{equation}
+in place of $Z w^4\AAA_u D$ at the stated costs. We record the details of this use of [I], Sections 4--5. Split the positive-energy contribution at the two smooth filters with scales $(\floor w)^{-80}$ and one. The intermediate map is removable at rank $O_R(L^3)$ and error $O_R(w^{-26})$ after scaling. Replace the high map by $w^4(1-\topout)U_f$ using \eqref{eq:before} and \eqref{eq:gram}. The remaining low map differs on input $g$ from $Z w^4\AAA_u\Pdeep Dg$ by at most
+\[
+ C_R w^{-32}\|Zw^4\Pi Dg\|+C_R w^{-26}\|g\|.
+\]
+The norms of the deep map and $Zw^4\Pi D$ differ by the same bound by the deep-shell estimate and the small-window bound of [I]. The deep and retained high outputs are orthogonal. Thus these errors give a relative $O_R(w^{-32})$ and additive $O_R(w^{-26})$ change in the stacked norm. Finally use the Gram comparison \eqref{eq:gram}, noting that the Gram matrix of the deleted high output has singular values equal to squares of those in the first line. This establishes \eqref{eq:stack} at the required precision.
+
+\head{Approximating the occupied input.}
+Let $P_+\le P_-$ be the input projections of $\Pi D$ above $Z^{-1}w^{20}$ and $Z^{-1}w^{-20}$ respectively. Let $\Pm$ project onto the polynomials on $D$ selected by \eqref{eq:degrees} at $\sigma=0$. In reduced radial coordinates these are the powers $r^{\ell+1+2j}$ in each component. All three projections have rank
+\[
+                     d w^3 S_{L,0}/6+O_R(w^2)
+\]
+by the reference estimate. As in [I], delete the first row of \eqref{eq:stack} on $P_--P_+$ by rank and on $1-P_-$ by norm at cost $w^{-16}$. On $P_+$ the second row costs a relative $O_R(w^{-20})$ against the first, since $\|\Km\|=O_R(w^4)$. Removing it there and on $P_--P_+$ leaves the count of $P_+$ plus that of $\Km(1-P_-)$, at the permitted costs.
+
+
+The column selection of [I], Section 5, and the interlacing determinant comparison of [T], Section 5, imply
+\begin{equation}
+                      \|P_--\Pm\|_{\HS}^2=O_R(w^2).
+ \label{eq:HS}
+\end{equation}
+Indeed the selected hydrogen span $V_0$ has dimension $\rank P_-$ and satisfies $\|(1-V_0)P_+\|_{\HS}^2=O_R(w^{-76})$ in projection notation. The additional dimension in $P_-$ is $O_R(w^2)$. Thus $2\|(1-V_0)P_-\|_{\HS}^2=\|P_--V_0\|_{\HS}^2=O_R(w^2)$. The squared distance from $V_0$ to the matching monomial projection is $O_R(w^2)$ by [T]. Changing dimensions to \eqref{eq:degrees} costs $O_R(w^2)$ by the absolute channel error. This proves \eqref{eq:HS}. It follows directly that
+\begin{equation}
+ s_{2J_w}(\Km(P_--\Pm))\le C_R w^4 J_w^{-4/3}\,w J_w^{-1/2}
+             \le C_R w^{-1/2+11\delta/6}=C_R\epsilon_w .
+ \label{eq:balance}
+\end{equation}
+This is the origin of the exponent $3/17$. It remains to count $\Km(1-\Pm)$.
+
+\section{An integrated estimate on the polynomial complement}\label{sec:phase}
+Work with one scalar copy. Extend $1-\Pm$ on $D$ by zero to the torus, obtaining a projection $Q$. The symbols are
+\[
+   A(x,\xi)=\sqrt{R^2|\xi|^2-(x\cdot\xi)^2},\qquad
+    J(x,\xi)=|x\times\xi|,\qquad b(x,\xi)=4\pi p(x)|\xi|^{-4}.
+\]
+For $x\in D$, $\xi\ne0$, we have $J/A\le1$. We shall prove on compact positive $t$ intervals that
+\begin{equation}
+ w^{-3}\#\{i:s_i(\Km(1-\Pm))>t\}
+  =\frac1{(2\pi)^3}\int_D\!\int_{\R^3}
+    \one_{\{A>\rho_L(J/A),\ b>t\}}\dd\xi\dd x+O_R(\epsilon_w).
+ \label{eq:phase}
+\end{equation}
+The constants may depend on the interval.
+
+\head{Removing small frequencies in norm.}
+Choose $c_0>0$ sufficiently small depending only on $R$. Let $F$ have smooth real Fourier multiplier $f(\kappa/w)$ on the torus, where $f=0$ on $|\xi|\le c_0$, $f=-4\pi|\xi|^{-4}$ on $|\xi|\ge 2c_0$, with a smooth interpolation. Then
+\begin{equation}
+                 \|(w^4 K-F)Q\|\le C_{R,N} w^{-N}
+                       \quad\text{for each }N.
+ \label{eq:small}
+\end{equation}
+Indeed $\Pm$ contains all polynomials of total degree $\le\floor{w/2}$. For $|\kappa|\le2c_0w$ the real-line Taylor expansion in $\kappa\cdot x$ approximates the plane wave on $D$ by such a polynomial with uniform error at most
+\[
+       \frac{(2 c_0 R w)^{\floor{w/2}+1}}{(\floor{w/2}+1)!}
+                       \le C e^{-c w}
+\]
+when $4e c_0 R<1$. The projection $Q$ annihilates this polynomial on $D$. The squared row norms over $O_R(w^3)$ low frequencies remain exponentially small after an $O_R(w^4)$ multiplier. Above $2c_0 w$ use the rapid remainder for $K$. Choose $2c_0R<1/4$ also, so these low frequencies never satisfy $A>\rho_L(J/A)$. This proves \eqref{eq:small} without a low-frequency rank loss.
+
+Count instead the positive spectrum of
+\[
+                          T=M_p F Q F M_p
+\]
+above $t^2$. This operator is compact. The volume on the right of \eqref{eq:phase} is Lipschitz in $t$ on the interval by radial integration, so the shift in \eqref{eq:small} is harmless.
+
+
+\head{Packet estimates with the full frequency range.}
+Use the normalized waves $g_{x,\kappa}=e^{i\kappa\cdot y}g_h(y-x)$ of [I], Section 6. Here $g_h$ is obtained by rescaling a smooth unit vector supported in a unit ball to radius $h=w^{-1/2}$ and periodizing. The lattice of $\kappa$ is the Fourier lattice of the fixed torus of volume $V$. For $E_t=\one_{\{T>t^2\}}$ the trace identity is
+\begin{equation}
+ \Tr E_t=V^{-1}\int_{\TT^3}\sum_\kappa
+                \ang{g_{x,\kappa},E_tg_{x,\kappa}}\dd x
+ \label{eq:trace}
+\end{equation}
+by Parseval.
+
+In the rest of the proof set $\xi=\kappa/w$ and abbreviate $g=g_{x,\kappa}$. Since $|f(\xi)|\le C_R\av{\xi}^{-4}$ and $|\nabla f(\xi)|\le C_R\av{\xi}^{-5}$, for every lattice shift $\nu$,
+\begin{align}
+ \sum_\kappa |f((\kappa+\nu)/w)-f(\kappa/w)|^2
+       &\le C_R w^3 |\nu/w|^2,\nonumber\\
+ \sum_\kappa |f(\kappa/w)|^2&\le C_R w^3 .
+ \label{eq:lattice}
+\end{align}
+Indeed use the fundamental theorem of calculus along the shift and the squared derivative bound summed over any translate of the scaled lattice, by enclosing each point in its mesh cell. Expanding the envelope in orthonormal plane waves, \eqref{eq:lattice} gives uniformly in $x$
+\begin{equation}
+ w^{-3}\sum_\kappa\|(F-f(\xi))g\|^2
+        \le C_R w^{-2}\|\nabla g_h\|_2^2\le C_R w^{-1}.
+ \label{eq:F}
+\end{equation}
+For the first multiplier on the right of $T$ the crude bound $\|(M_p-p(x))g\|\le C_R h$ is insufficient for summing an infinite lattice. Instead Parseval applied to the modulated envelope gives exactly
+\begin{equation}
+ \sum_\kappa\|F(M_p-p(x))g\|^2
+       =\sum_\kappa |f(\kappa/w)|^2\,
+                         \|(p(\cdot)-p(x))g_h(\cdot-x)\|_2^2 .
+ \label{eq:envelope}
+\end{equation}
+Thus its normalized cost is $O_R(w^{-1})$ by Lipschitz continuity.
+
+\head{The two polynomial degrees.}
+For $x\in D$ at distance $>2h$ from the boundary the packets are compactly supported in $D$. Recall from [I] that the polynomial operators
+\[
+ \mathcal B=-\operatorname{div}((R^2I-yy^t)\nabla),\quad
+ \mathcal C=\sum_{i<j} X_{ij}^2,\qquad
+         X_{ij}=-i(y_i\partial_j-y_j\partial_i)
+\]
+have joint eigenvalues $N(N+3)$ and $\ell(\ell+1)$ in an orthonormal polynomial basis with angular momentum $\ell$ and total degree $N$. On compactly supported smooth functions they act by the indicated differential expressions. With $j_{ij}=x_i\xi_j-x_j\xi_i$, differentiation of the envelope and coefficients gives
+\begin{align}
+       \|(\mathcal B/w^2-A^2)g\|&\le C_R h\av{\xi}^{2},\nonumber\\
+       \sum_{i<j}\|(X_{ij}/w-j_{ij})g\|^2&\le C_R h^2\av{\xi}^{2}.
+ \label{eq:packet}
+\end{align}
+In fact each coefficient changes by $O_R(h)$ across the support, each envelope derivative divided by $w$ costs $O(h)$, and lower order coefficients in the first line have a factor $1/w$.
+
+The second estimate controls the square root of $\mathcal C$ without a loss at $J=0$. On each angular subspace the generators preserve the space and $\sum_{i<j}\|X_{ij}u\|^2=\ell(\ell+1)\|u\|^2$. Thus
+\[
+ \sum_{i<j}j_{ij}\ang{u,X_{ij}u}
+                    \le J\sqrt{\ell(\ell+1)}\|u\|^2 .
+\]
+Sum over the angular components of $g$ and expand the squares to obtain
+\begin{equation}
+ \|(\sqrt{\mathcal C}/w-J)g\|^2
+                \le\sum_{i<j}\|(X_{ij}/w-j_{ij})g\|^2.
+ \label{eq:sqrt}
+\end{equation}
+The expansion is legitimate by the smooth packet and the angular spectral decomposition, or first on finite angular sums and then in the graph norm.
+
+
+\head{The joint projection.}
+Use $\zeta=\epsilon_w$. Set $q_0=\one_{\{x\in D,\ A>\rho_L(J/A)\}}$, taking zero when $A=0$. Except for spatial centres within $2h$ of the boundary, and except in $D$ where
+\begin{equation}
+                          |A-\rho_L(J/A)|\le 3\zeta ,
+ \label{eq:joint}
+\end{equation}
+we claim
+\begin{equation}
+              \|(Q-q_0)g\|^2\le C_R w^{-1}\zeta^{-2}\av \xi^4 .
+ \label{eq:Q}
+\end{equation}
+Exterior packets give zero. In the interior with $A<1/4$, selection by $Q$ requires $N/w>1/2$ and the first line of \eqref{eq:packet} suffices. Otherwise, let $\eta>0$ be a sufficiently small constant depending only on $R$. At components with
+\[
+              |N/w-A|\le\eta\zeta,\qquad |\ell/w-J|\le\eta\zeta
+\]
+the ratio $\ell/N$ differs from $J/A$ by $O(\eta\zeta)$ since $J\le A$ and $A\ge1/4$. The root modulus in Section~\ref{sec:rank} bounds the resulting variation by $C_R\eta\zeta(1+|\log(\eta\zeta)|)/L$. For fixed small enough $\eta$ this is below $\zeta$ for large $w$. Therefore the selection agrees with $q_0$ there. On the remaining components use \eqref{eq:packet} and \eqref{eq:sqrt}. The difference between $\sqrt{N(N+3)}/w$ and $N/w$, and likewise for $\ell$, is $O(1/w)$. If $|N/w-A|>\eta\zeta$ the difference of the squared spectral parameter from $A^2$ is at least $c_\eta\zeta$ since $A\ge1/4$. The spectral theorem now proves \eqref{eq:Q}.
+
+\head{Integrating the errors.}
+At the centres satisfying \eqref{eq:Q}, put $\lambda=p(x)^2 f(\xi)^2 q_0$. We have
+\begin{equation}
+    w^{-3}\int\sum_{\kappa\ {\rm retained}}
+                 \|(T-\lambda)g\|^2\dd x
+                             \le C_R w^{-1}\zeta^{-2}.
+ \label{eq:integrate}
+\end{equation}
+To see this, replace $FM_p g$ by $f(\xi)p(x)g$ using \eqref{eq:F} and \eqref{eq:envelope}, all factors to the left being bounded. Replacing $Qg$ by $q_0g$ then costs the right side of \eqref{eq:Q} times $C_R|f(\xi)|^2$ in the squared estimate. Its normalized sum satisfies \eqref{eq:integrate} since $\av{\xi}^4|f(\xi)|^2\le C_R\av{\xi}^{-4}$. For the remaining $M_p Fg$, apply \eqref{eq:F} and then the pointwise Lipschitz estimate on $M_p$ with its scalar Fourier weight. This gives \eqref{eq:integrate}.
+
+Exclude also $|b-t|\le 3\zeta$ inside $D$. On the retained centres $|\lambda-t^2|\ge c\zeta$, since $f$ has the exact fourth-power formula wherever $q_0=1$ and $t$ lies in a fixed compact positive interval. The spectral theorem bounds the difference of the packet expectation of $E_t$ from $\one_{\{\lambda>t^2\}}$ by $\|(T-\lambda)g\|^2/(c\zeta)^2$. The normalized sum and integral therefore cost
+\[
+                     O_R(w^{-1}\zeta^{-4})=O_R(\epsilon_w) .
+\]
+
+
+For the spatial boundary strip use $E_t\le t^{-2}T$ and $Q\le1$. The squared norm of $FM_p g$, summed over the whole lattice and divided by $w^3$, is uniformly bounded by the same Parseval computation as in \eqref{eq:envelope}. The spatial strip therefore costs $O_R(h)$, including its phase integral since $b>t$ forces bounded frequencies. For \eqref{eq:joint} use polar frequency variables $\xi=|\xi|\theta$ and $A=\sqrt c|\xi|$. The ratio $J/A=a$ is independent of $|\xi|$. The joint strip costs $O_R(\zeta)$ since
+\begin{equation}
+         \int_{D\times\mathbb S^2}c^{-3/2}G(a)\dd x\dd\theta
+                    =8\pi^3\int_0^1 aG(a)\dd a
+ \label{eq:mean}
+\end{equation}
+by transverse sections as in [I]. The contact strip lies in a bounded annulus, since $p$ is bounded and bounded below on $\overline D$. It has volume $O_R(\zeta)$ by radial integration.
+
+The same estimates hold after filling lattice centres by their cells of scaled volume $(2\pi)^3/(Vw^3)$. The functions $A,J$ are uniformly Lipschitz in $\xi$. Near the joint strip $A\ge1/4$ eventually and the root modulus gives variation $O_R(1/w)$ within a cell. At the contact strip the frequency derivative of $b$ is bounded. Enlarging the widths by a fixed factor therefore covers all crossing cells, including those in the unbounded joint strip. This justifies both the exceptional-volume estimates for the lattice and the replacement of the phase sum by the integral. Inserting these bounds into \eqref{eq:trace} proves \eqref{eq:phase}.
+
+\section{Combining the estimates}
+On compact positive intervals use \eqref{eq:phase} for all $d$ copies in Section~\ref{sec:rank}, add the occupied input rank and divide by $d w^3/6$. Performing the radial frequency integration gives
+\[
+ S_{L,0}+\frac1{4\pi^3}\int_{D\times\mathbb S^2} c^{-3/2}
+         \left[(b_*/t)^{3/4}-\rho_L(a)^3\right]_+\dd x\dd\theta
+                      +O_R(w^{-3/17}).
+\]
+The main term is $\mathcal N_{L,0}(t)$ by \eqref{eq:mean}. It is uniformly Lipschitz in $t$ there, as needed for all threshold shifts above. Replacing $\rho_L$ by $\rom$ changes the count by $O_R(1/w)$ since the derivative of the root equation in $\rho$ is $2L+O_R(1)$ and $|\sigma|=O(L/w)$.
+
+For the remaining interval between a fixed $T_0>16\sup b_*$ and $w^4$, the maximum always selects $\rom^3$ and the normalized main term differs from $S_{L,0}$ by $O_R(1/w)$. Choose $T_0$ above $t_0$. Monotonicity and the estimates at $T_0$ and $w^4$ now give \eqref{eq:physical} throughout this interval. This completes Theorem~\ref{thm:count}. \hfill$\square$
+
+\section{Individual logarithms on the occupied side}
+The reference estimate in Section~\ref{sec:rank} needs only a positive degree scale tending to infinity. The charge enters there through $2w\log w=\log Z$. We may therefore use the degree scale $W=(6i/d)^{1/3}$ itself, without rounding the charge. For $l=\log W$ let $\beta_i$ solve
+\begin{equation}
+       S_{l,\beta_i}=1,\qquad |\beta_i|\le l/4 .
+ \label{eq:beta}
+\end{equation}
+For all large $i$ the solution exists and is unique. Indeed at the endpoints of this interval the roots approach $1\pm 1/8$ uniformly in $a$, taking the larger limit at $-l/4$. The derivative in $\sigma$ is
+\begin{equation}
+        \partial_\sigma S_{l,\sigma}
+          =-6\int_0^1
+       \frac{a\rho_{l,\sigma}(a)^2}
+          {2l+2\log\rho_{l,\sigma}(a)+2-B_R(a)}\dd a
+                         =-\Theta_R(1/l),
+ \label{eq:derivative}
+\end{equation}
+where the last quantity is negative with magnitude comparable to $1/l$.
+
+\begin{cor}[Logarithmic precision for an individual occupation]\label{cor:degree}
+As $i\to\infty$, set $D_i=-2W\log W+\beta_i W$. Then
+\begin{equation}
+         \log\sqrt{\lambda_i(C_d)}=D_i+O_R(\log W).
+ \label{eq:individual}
+\end{equation}
+If $i=i(Z)\to\infty$, $S_{L,0}-s_i\to0$ and $w(S_{L,0}-s_i)\to+\infty$ for $s_i=6i/(d w^3)$, then uniformly over the ensembles
+\begin{align}
+          \log\sqrt{\lambda_i(G_d)}&=D_i+O_R(\log w),\nonumber\\
+          \log\left(Zw^4\sqrt{\lambda_i(G_d)}\right)
+                        &\sim\tfrac23 wL(S_{L,0}-s_i).
+ \label{eq:left}
+\end{align}
+With $\langle f\rangle=2\int_0^1 af(a)\dd a$ and $H_R=\langle B_R\rangle$,
+\begin{equation}
+             \beta_i=H_R+
+                 \frac{\langle B_R^2\rangle-H_R^2}{\log W}
+                         +O_R((\log W)^{-2}).
+ \label{eq:variance}
+\end{equation}
+\end{cor}
+\begin{proof}
+By the angular comparison and the improved Riemann estimate of Section~\ref{sec:rank}, the reference count at the singular threshold $\exp(-2W\log W+\sigma W)$ equals $(d W^3/6)(S_{l,\sigma}+O_R(1/W))$ throughout $|\sigma|\le l/4$. These arguments are estimates on the degree mesh alone. Taking $\sigma=\beta_i\pm C_R l/W$ with sufficiently large $C_R$ brackets the index by \eqref{eq:derivative}, proving \eqref{eq:individual}.
+
+For the physical assertion let $S_{L,\sigma_i}=s_i$. Then $\sigma_i\sim(2/3)L(S_{L,0}-s_i)$ by \eqref{eq:derivative}, since $\sigma_i=o(L)$ and the roots tend to one. Now $w\sigma_i/L\to\infty$. At $\sigma_i\pm C_R L/w$ the thresholds $w^4e^{w\sigma}$ exceed $w^4$ and Theorem~\ref{thm:count} gives normalized count errors $O_R(1/w)$ for both laws. Both logarithms of square-root occupations are therefore $-\log Z+w\sigma_i+O_R(L)$. Since $W/w\to1$, the reference result gives the first line of \eqref{eq:left}, and the equivalence for $\sigma_i$ gives the second.
+
+Finally $\beta_i$ lies between the extreme values of $B_R$ by comparing the root to one. For bounded $\sigma$, substitution into \eqref{eq:root} gives
+\[
+ \rho_{l,\sigma}=1+\frac{B_R-\sigma}{2l}
+             +\frac{(B_R-2)(B_R-\sigma)}{4l^2}+O_R(l^{-3}).
+\]
+Cubing and averaging first gives $\beta_i=H_R+O_R(l^{-1})$. The next coefficient uses
+$\langle (B_R-2)(B_R-H_R)+(B_R-H_R)^2\rangle=2(\langle B_R^2\rangle-H_R^2)$. This proves \eqref{eq:variance}.
+\end{proof}
+
+\head{Scope and checks.}
+All constants may depend on the fixed radius. The finite-index estimate \eqref{eq:freeze} uses the true filtered contact $l(y_i;Y)$. Its replacement at the level of the Gram operator uses the separate contact convergence in [I]. The counting error gives no estimate at individual level spacings. The script \texttt{check\_cusp\_count.py} and the file \texttt{CuspCount.lean} check finite identities and exponent balances. The analytic inequalities and the companion inputs require independent review.
+\end{document}

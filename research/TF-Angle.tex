@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The apsidal angle of the neutral Thomas--Fermi atom},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The apsidal angle of the neutral Thomas--Fermi atom}{title}
+\noindent{\color{navy}\LARGE\bfseries The apsidal angle of the neutral\\[2pt] Thomas--Fermi atom\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A differential inequality for the two inverse branches\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. OpenAI Codex assisted with the derivation and checks.
+
+\begin{abstract}
+We give an analytic proof of the strict twist estimate of Fefferman and Seco. A polynomial crossing argument for the logarithmic slope of the neutral atom yields an increasing regularized inverse-branch sum. An Abel substitution then makes the sign of the derivative of the apsidal angle pointwise. We include the leading singular term at zero angular momentum, the derivative at the circular orbit and a uniform measure estimate for near resonances. The strict sign and the uniform bound require no numerical input.
+\end{abstract}
+
+\section{Action and normalization}
+
+Let $\chi$ be the positive neutral solution on $0<z<\infty$,
+\[
+ \chi''=\frac{\chi^{3/2}}{\sqrt z},\qquad
+ \chi(0)=1,\qquad \chi(+\infty)=0.
+\]
+We take this solution as given. Set $U=z\chi$, $U_*=\max U$ and $\ell_*=\sqrt{U_*}$. For $0<\ell<\ell_*$ put
+\begin{equation}\label{eq:action}
+ I(\ell)=\int_0^\infty
+ \left(\frac{\chi(z)}z-\frac{\ell^2}{z^2}\right)_+^{1/2}\dd z,
+ \qquad \Theta(\ell)=-I'(\ell),\qquad \Omega=2\Theta .
+\end{equation}
+Thus $\Theta$ is the angular advance from one turning point to the next. The full radial cycle advances by $\Omega$. The action has no factor $1/\pi$. In the unit-charge physical coordinates of \emph{Linear-Exchange}, $r=az$, $a=(3\pi/4)^{2/3}/2$, the radial function is $2aU$ and the angular momentum is $\sqrt{2a}\,\ell$. The action acquires the same factor $\sqrt{2a}$, leaving the angles unchanged.
+
+\begin{theorem}[Uniform twist and endpoint laws]\label{th:main}
+One can take $c=\pi/(180\ell_*)$ in the estimate
+\begin{equation}\label{eq:sign}
+ -I''(\ell)=\Theta'(\ell)\ge c\qquad(0<\ell<\ell_*).
+\end{equation}
+Write $p=-z\chi'/\chi$ and $F(p)=z\,\mathrm dp/\mathrm dz$. Set $F_1=F(1)$ and $\alpha=(\sqrt{73}-7)/2$. For a constant $c_0>0$ we have
+\begin{align}
+ \Theta(\ell)&=\tfrac32\pi+c_0\ell^\alpha+O(\ell),&
+ \Theta'(\ell)&=\alpha c_0\ell^{\alpha-1}+O(1)
+ \qquad(\ell\downarrow0).\label{eq:lower}
+\end{align}
+The angle extends analytically to the upper endpoint, with
+\begin{equation}\label{eq:upper}
+ \Theta(\ell_*)=\pi\sqrt{2/F_1}<2\pi,\qquad
+ \Theta'(\ell_*)>0 .
+\end{equation}
+\end{theorem}
+
+The estimate \eqref{eq:sign} is due to Fefferman and Seco \cite{FS}. Their proof includes computer-assisted bounds, as described in \cite{S}. Our aim is to isolate the mechanism in the differential equation. All sign decisions below reduce to elementary calculus and polynomial identities. The short optional numerical enclosure at the end only locates the final angle.
+
+\section{The orbit of the logarithmic slope}\label{sec:orbit}
+
+Use $\tau=\log z$ as time and $v=z^{3/2}\sqrt\chi$. Direct differentiation yields
+\begin{equation}\label{eq:flow}
+ \dot p=F=p+p^2-v,\qquad \dot v=\tfrac12(3-p)v,\qquad
+ \dot U=(1-p)U,\qquad U=v^2/z^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:orbit}
+The function $p$ increases from $0$ to $3$ with $F>0$, and $v$ increases from $0$ to $12$. The function $U$ has a unique nondegenerate maximum at $p=1$. For some $C>0$,
+\begin{equation}\label{eq:tail}
+ 3-p=C z^{-\alpha}+O(z^{-2\alpha}),\qquad
+ F=\alpha(3-p)+O((3-p)^2)
+ \qquad(z\to\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Convexity and decay imply $\chi'<0$. The equation has an integrable right side near zero, so $\chi'(0)$ exists and is strictly negative. Here $p\sim-\chi'(0)z$ and $v\sim z^{3/2}$, whence $F>0$ initially.
+
+At a first hitting of $p=3$ one would have $v\le12$. Equality gives an equilibrium, impossible by uniqueness. For $v<12$ the trajectory enters $p>3$ with $v$ decreasing and $\dot p>(p-3)(p+4)$, leading to finite-time blowup. This contradicts the positive global solution. Thus $p<3$ and $\dot v>0$. At every zero of $F$ one has $\dot F=-\dot v<0$. One such zero would therefore force $p$ to decrease thereafter, and $v$ to grow at least exponentially. By \eqref{eq:flow} this would make $p$ negative in finite time. Consequently $F>0$ everywhere. Now $v<p+p^2<12$, and the two increasing functions have limits. The system forces these limits to be $3,12$. The claims about $U$ follow directly from \eqref{eq:flow}.
+
+For the rate put $\delta=3-p$, $Y=(12-v)/\delta$, $Y_*=(7+\sqrt{73})/2$. Then
+\[
+ \dot Y=Y^2-7Y-6+\tfrac32\delta Y,\qquad F/\delta=Y-7+\delta.
+\]
+In particular $Y>7-\delta$. Hitting or exceeding $Y_*$ would force finite-time blowup by comparison with $\dot Y=Y^2-7Y-6$ after entering $Y>Y_*$. So $Y<Y_*$. In fact $Y\to Y_*$, since for any small $\varepsilon>0$ and all sufficiently large times the vector field is bounded above by a strictly negative constant on $[7-\delta,Y_*-\varepsilon]$. Entry into this interval would violate the lower bound.
+
+The difference $w=Y_*-Y$ satisfies
+\[
+ \dot w=(Y+Y_*-7)w-\tfrac32\delta Y.
+\]
+Integrate backwards from infinity. The coefficient of $w$ is bounded below by a positive constant at large times, $w$ is bounded, and $\delta$ decreases. Thus $w=O(\delta)$, and $\dot\delta/\delta=-\alpha+O(\delta)$. First this gives $\delta=O(e^{-\alpha\tau/2})$. The integrable error implies $\log\delta+\alpha\tau$ has a finite limit. Inserting $\delta=O(e^{-\alpha\tau})$ once more in the error gives \eqref{eq:tail}.
+\end{proof}
+
+\section{A sign test along one branch}\label{sec:K}
+
+Use $p\in(0,3)$ as independent variable. Primes on functions of $p$ now mean $\dd/\dd p$. The orbit and its reparametrization are real analytic at every interior point. Introduce
+\begin{equation}\label{eq:y}
+ y=\frac{F}{p(3-p)},\quad L=2p(3-p)y,\quad
+ T=(5+3p)y-(1+p)-2(3-2p)y^2 .
+\end{equation}
+Both $y$ and $L$ are positive. Since $v'=(3-p)v/(2F)$, we have
+\begin{equation}\label{eq:Fdelta}
+ F'=\frac{5+3p}{2}-\frac{p+1}{2y},\qquad Ly'=T .
+\end{equation}
+
+\begin{lemma}[Polynomial barrier]\label{lem:K}
+Put $q=p-1$. Throughout $0<p<3$ one has
+\begin{equation}\label{eq:J}
+ J=3F(F''+1)-2(F')^2-qF'+q^2>0 .
+\end{equation}
+Moreover $F_1>1/2$.
+\end{lemma}
+
+\begin{proof}
+Define the polynomial
+\[
+ K(p,y)=30p y^2-(28p+18)y+5(p+1)=A(y)p-18y+5,
+ \qquad A(y)=30y^2-28y+5.
+\]
+The link with \eqref{eq:J} is the factorization
+\begin{equation}\label{eq:JK}
+ 4y^2J=-\big[1+p-(3-p)y\big]K=-\frac vp K .
+\end{equation}
+Indeed, differentiate \eqref{eq:Fdelta} to get
+$F''=3/2-1/(2y)+(p+1)y'/(2y^2)$, insert $2Fy'=T$, and collect terms. It remains to prove $K<0$ along the orbit.
+
+At the right endpoint, $y\to y_3=\alpha/3$ by \eqref{eq:tail}. The positive root of $3y_3^2+7y_3-2=0$ satisfies $y_3>10/39$ by direct substitution in this increasing polynomial. Hence
+\[
+ K(3,y_3)=80-312y_3<0.
+\]
+The derivative at any zero of $K$ on the orbit is controlled by
+\begin{equation}\label{eq:resultant}
+ A(y)^2\big(LK_p+TK_y\big)=72y^3(510y^2-267y+35)>0
+ \qquad(K=0).
+\end{equation}
+To check the equality, write $LK_p+TK_y$ as a quadratic in $p$, multiply by $A^2$ and replace $Ap$ by $18y-5$. No division by $A$ is used. The final quadratic has discriminant $-111$. As $L>0$, every zero of $p\mapsto K(p,y(p))$ must have strictly positive derivative. Such a zero would give positive values immediately to its right, which cannot return to negative values before $p=3$. This proves $K<0$ and hence \eqref{eq:J}.
+
+Finally $K(1,1/4)=3/8$ and $K(1,y)$ is decreasing for $0\le y\le1/4$. Thus $y(1)>1/4$, giving $F_1=2y(1)>1/2$.
+\end{proof}
+
+\section{Comparing the two inverse branches}\label{sec:D}
+
+We need an inequality between two points on opposite sides of the maximum of $U$. The following construction yields a monotone function on the entire $p$ interval. Define
+\begin{equation}\label{eq:D}
+ R=\frac{U_*}{U},\qquad
+ D=\frac{2(R-1)F-q^2}{q^3},\qquad
+ B=3F-qF'-q^2 .
+\end{equation}
+Since $R'=Rq/F$, $R(1)=1$, we have $R-1=q^2/(2F_1)+O(q^3)$. The singularity of $D$ at $p=1$ is removable, with a real analytic extension.
+
+\begin{lemma}\label{lem:D}
+$D'(p)>0$ for every $0<p<3$, including $p=1$.
+\end{lemma}
+\begin{proof}
+Differentiate \eqref{eq:D} and then eliminate $R-1$ to get two useful forms,
+\begin{align}
+ q^4 D'&=3q^2-2B(R-1),\label{eq:D1}\\
+ FqD'&=F'+q-BD .\label{eq:D2}
+\end{align}
+The role of the polynomial barrier comes from the identity
+\begin{equation}\label{eq:BJ}
+ B(F''+1)-B'(F'+q)=J,\qquad B'=2F'-qF''-2q .
+\end{equation}
+At $p=1$ one has $D(1)=F'(1)/(3F_1)$ by \eqref{eq:D2}. Differentiating the same equation there yields
+\begin{equation}\label{eq:Dt}
+ 4F_1D'(1)=F''(1)+1-B'(1)D(1)
+ \quad\Longrightarrow\quad D'(1)=\frac{J(1)}{12F_1^2}>0.
+\end{equation}
+At any other point with $D'=0$ equation \eqref{eq:D1} forces $B>0$, since $R>1$. Differentiating \eqref{eq:D2} at that point and using $BD=F'+q$ gives
+\[
+ FqB D''=B(F''+1)-B'(F'+q)=J>0.
+\]
+To the right of $1$, every zero of $D'$ must cross upwards. To the left it must cross downwards. Both possibilities contradict positivity near $1$, by considering the closest such zero on the relevant side. This proves the assertion.
+\end{proof}
+
+For $0<u<U_*$ let $p_-(u)<1<p_+(u)$ be the two solutions of $U(p)=u$. Define
+\[
+ W(u)=\frac{1}{1-p_-}+\frac{1}{p_+-1},\qquad
+ A_0(u)=\sqrt{1-u/U_*}\,W(u).
+\]
+The factor in $A_0$ cancels the singularity at the maximum.
+\begin{prop}\label{prop:A}
+The function $A_0$ is strictly increasing, with $A_0'(u)>0$ for $0<u\le U_*$. It extends analytically through $U_*$ with
+\begin{equation}\label{eq:Apeak}
+ A_0(U_*)=\sqrt{2/F_1},\qquad
+ A_0'(U_*)=\frac{\sqrt{2F_1}}{U_*}D'(1).
+\end{equation}
+At the lower end, with $b=C/(4\cdot12^\alpha)>0$ from \eqref{eq:tail},
+\begin{equation}\label{eq:A0}
+ A_0(u)=\tfrac32+b u^{\alpha/2}+O(u^\alpha),\qquad
+ u A_0'(u)=\tfrac{\alpha b}2 u^{\alpha/2}+O(u^\alpha).
+\end{equation}
+\end{prop}
+\begin{proof}
+Use $\dd p/\dd u=-F/(qu)$ on either branch. Differentiating $A_0$ gives exactly
+\begin{equation}\label{eq:key}
+ 2U_* \sqrt{1-u/U_*}\,A_0'(u)=D(p_+(u))-D(p_-(u)) .
+\end{equation}
+The right side is positive by Lemma~\ref{lem:D}. For the endpoint at the maximum use the analytic coordinate
+$s=\operatorname{sgn}(q)\sqrt{1-U/U_*}$ with inverse $q(s)=\sqrt{2F_1}\,s+O(s^2)$. At $s=\sqrt{1-u/U_*}>0$ we have $A_0=s/q(s)-s/q(-s)$, an even analytic function of $s$. Evaluating the limit in \eqref{eq:key} proves \eqref{eq:Apeak}.
+
+As $u\downarrow0$ on the inner branch we have $p_-=O(u)$ and $F=O(u)$. On the outer branch $z=v/\sqrt u$ with $v=12+O(3-p_+)$, so
+\[
+ 3-p_+=C12^{-\alpha} u^{\alpha/2}+O(u^\alpha).
+\]
+Expand $1/(p_+-1)$ around $p_+=3$. For the derivative use the exact identity $u W'(u)=\sum_\pm F(p_\pm)/|p_\pm-1|^3$ and \eqref{eq:tail}. This proves both estimates in \eqref{eq:A0}, since the regularizing factor and its logarithmic derivative contribute errors of order $u$.
+\end{proof}
+
+\section{The Abel integral}
+
+We now prove Theorem~\ref{th:main}. In $\tau$ coordinates the integrand in \eqref{eq:action} is $(U-\ell^2)_+^{1/2}$. On both branches change variables to $u=U$. At each interior $\ell$ differentiation of the action gives
+\begin{equation}\label{eq:theta}
+ \Theta(\ell)=\int_{\ell^2}^{U_*}
+ \frac{\ell W(u)}{u\sqrt{u-\ell^2}}\dd u .
+\end{equation}
+For example, write the square root as the integral of its inverse square root divided by two and apply Tonelli. The resulting inner integral is continuous in the lower limit in the interior by the substitutions below.
+
+Set $u=\ell^2\sec^2\phi$, followed by
+$\sin\phi=\sqrt{1-\ell^2/U_*}\sin\theta$. The Jacobian in the first substitution leaves $2\dd\phi$. In the second, $\dd\phi/\dd\theta=\sqrt{1-u/U_*}$. Hence
+\begin{equation}\label{eq:abel}
+ \Theta(\ell)=2\int_0^{\pi/2} A_0(u_\ell(\theta))\dd\theta,\qquad
+ u_\ell(\theta)=\left(\frac{\cos^2\theta}{\ell^2}+
+                       \frac{\sin^2\theta}{U_*}\right)^{-1}.
+\end{equation}
+The angular parameter now appears only in the argument of the increasing function $A_0$. In particular,
+\begin{equation}\label{eq:udu}
+ \ell\partial_\ell u_\ell=\frac{2u_\ell^2\cos^2\theta}{\ell^2}
+ =2u_\ell\left(1-\frac{u_\ell\sin^2\theta}{U_*}\right).
+\end{equation}
+The derivative is positive except at $\theta=\pi/2$. On each compact positive $\ell$ interval up to $\ell_*$ the integrand is analytic in $\ell$ with a uniform local radius by compactness. Differentiation under the integral proves strict positivity and gives
+\[
+ \Theta(\ell_*)=\pi A_0(U_*),\qquad
+ \Theta'(\ell_*)=\pi\ell_* A_0'(U_*).
+\]
+Now apply \eqref{eq:Apeak} and $F_1>1/2$.
+
+For the lower endpoint let $x=\cos\theta$. On $x\le\ell$ the two integrands for $\Theta$ and $\ell\Theta'$ are bounded by \eqref{eq:A0} and \eqref{eq:udu}. The region contributes $O(\ell)$, including for the proposed leading terms $1$ and $(\ell/x)^\alpha$, since $\alpha<1$. For $x>\ell$ use
+\[
+ u_\ell=\frac{\ell^2}{x^2}\big(1+O(\ell^2/x^2)\big).
+\]
+Insert \eqref{eq:A0}, extending the error bounds over the compact remainder. In $A_0(u_\ell)$ and $\ell\partial_\ell A_0(u_\ell)$ the respective main terms are $3/2+b(\ell/x)^\alpha$ and $\alpha b(\ell/x)^\alpha$. Both errors are bounded by $C'(\ell/x)^{2\alpha}$ and therefore integrate to $O(\ell)$ since $2\alpha>1$. This proves \eqref{eq:lower} with
+\[
+ c_0=2b\int_0^{\pi/2}(\cos\theta)^{-\alpha}\dd\theta>0 .
+\]
+In particular $\Theta'(\ell)$ diverges to $+\infty$ at zero. Continuity and strict positivity on the remaining compact interval give \eqref{eq:sign} for some $c>0$. The following section verifies the stated choice.\hfill$\square$
+
+\section{An explicit lower bound}\label{sec:quant}
+
+We give a scale invariant version of the estimate, also without numerical ODE input.
+
+\begin{prop}\label{prop:explicit}
+Throughout the open interval and at the circular endpoint,
+\begin{equation}\label{eq:explicit}
+ \ell_*\Theta'(\ell)\ \ge\ \frac{67\pi}{11520}\ >\ \frac{\pi}{180}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+First strengthen Lemma~\ref{lem:K}. We have $1/4<y<1/3$ everywhere. Indeed $K(p,1/4)=(4-p)/8>0$ and $K_y<0$ for $y\le1/4$, proving the lower bound. For the upper bound $T(p,1/3)=4p/9>0$ and $y_3<1/3$, so we can apply the same crossing argument as before.
+
+We claim $K<-1/16$. At $p=3$ the limiting value is less than $-1/16$ since $y_3>9/35$. At a putative equality set $x=4y-1>0$. Substituting $Ap=18y-5-1/16$ as in \eqref{eq:resultant} yields
+\begin{align*}
+ \frac{4096}{9}A^2(LK_p+TK_y)
+ &=16470x^5+46134x^4+42801x^3\\
+ &\hspace{1.5em}+12743x^2-1795x+71 .
+\end{align*}
+The last three terms form a positive quadratic of discriminant $-396987$. This proves the claim by the derivative test.
+
+Next restrict to $|q|\le1/2$ and put $\lambda=B/F$. The following bounds hold separately on the two half intervals.
+\[
+\begin{array}{c|ccccc}
+  &F&v/p&B&\lambda&J/B^2\\ \hline
+ -1/2\le q\le0 &\ge5/16 &\ge2/3 &\le 2 & [2,4]&\ge3/128\\
+ 0\le q\le1/2 &\ge1/2 &\ge4/3 &\le9/4 &[3/2,3]&\ge1/27
+\end{array}
+\]
+Indeed $p(3-p)/4\le F\le p(3-p)/3$, $v/p\ge4p/3$ and $-q/2\le F'\le1$ by \eqref{eq:Fdelta}. On the left $-1/4\le B-3F\le1/4$ and $B\le p(3-p)-q-q^2=2-2q^2$. On the right $-3/4\le B-3F\le0$. These give the first four columns. The last uses $J\ge9v/(64p)$ from \eqref{eq:JK}.
+
+Write $P=(F'+q)/B$, so $P'=J/B^2$ by \eqref{eq:BJ}. For $\sigma=\pm1$ let $r=|q|$ and $V(r)=\sigma(P-D)(1+\sigma r)$. By \eqref{eq:D2},
+\[
+ V'(r)+\frac{\lambda(1+\sigma r)}{r}V(r)=P'(1+\sigma r),
+ \quad V(0)=0,\qquad D'(1+\sigma r)=\frac{\lambda(1+\sigma r)}r V(r).
+\]
+If $m\le\lambda\le M$ and $P'\ge d$, then $V(r)\ge dr/(1+M)$. In fact integrate the linear equation from zero. Its kernel for $0<s<r$ is
+$\exp(-\int_s^r\lambda(1+\sigma t)\dd t/t)\ge(s/r)^M$, and the starting term vanishes by continuity. Thus $D'\ge md/(1+M)$, giving $3/320$ on the left and $1/72$ on the right.
+
+Put $w=u/U_*$. On each branch $|q|\ge\tfrac12\sqrt{1-w}$. This is immediate for $|q|\ge1/2$, while for $|q|\le1/2$,
+\[
+ 1-w\le\log R=\int_1^p \frac{s-1}{F(s)}\dd s\le \frac85 q^2 .
+\]
+Integrate $D'$ over the parts of $[p_-,p_+]$ in $|q|\le1/2$, using positivity on the rest. Equation \eqref{eq:key} gives
+\[
+ U_* A_0'(u)\ge \frac14\left(\frac3{320}+\frac1{72}\right)=\frac{67}{11520}.
+\]
+Finally the mean of $u_\ell/U_*$ in \eqref{eq:abel} is exactly $\ell/\ell_*$. To see this, set $a_0=\ell/\ell_*$ and $x=\tan\theta$. Then
+\[
+ 2\int_0^{\pi/2}\frac{u_\ell(\theta)}{U_*}\dd\theta
+ =2\int_0^\infty\frac{a_0^2}{1+a_0^2 x^2}\dd x=\pi a_0.
+\]
+Differentiate and use $\partial_\ell u_\ell\ge0$ to obtain \eqref{eq:explicit}.
+\end{proof}
+
+\section{Consequences for the radial cycles}\label{sec:cycles}
+
+Let $\rho_*=\sqrt{2/F_1}$. Throughout this section $n\ge1$ and $j$ are integers, and endpoints are excluded from the orbit count.
+\begin{cor}\label{cor:cycles}
+The equation $n\Omega(\ell)=2\pi j$ has exactly one solution if
+$3/2<j/n<\rho_*$ and none otherwise. The solution is simple. In particular there is no such interior orbit for $n=1,2$.
+For either variable $\xi=\ell$ or $\xi=\ell^2$,
+\begin{equation}\label{eq:measure}
+ \sup_{n\ge1,\ b\in\R}
+ \big|\{\xi:\operatorname{dist}(n\Omega(\ell)-b,2\pi\Z)<e\}\big|
+ \le C_1 e,\qquad 0<e<1 .
+\end{equation}
+\end{cor}
+\begin{proof}
+The orbit count follows from the range and monotonicity. The inverse of $\Omega$ is Lipschitz by \eqref{eq:sign}. At most $O(n)$ intervals in angle of length $2e/n$ intersect the range of $\Omega$. The change from $\ell$ to $\ell^2$ has bounded Jacobian.
+\end{proof}
+
+This gives exponent one in the sublevel estimate of \emph{Linear-Exchange}, \S3. For $0<\gamma<1$, integrating the distribution function in \eqref{eq:measure} bounds the integrals of
+$|\sin((n\Omega-b)/2)|^{-\gamma}$ uniformly. The threshold is sharp whenever there is an interior root, by its simplicity. The lower endpoint has a different order. In particular the unshifted $n=2$ singularity at $\ell=0$ is locally integrable for $\gamma<1/\alpha$ in $\dd\ell$ and for $\gamma<2/\alpha$ in $\dd(\ell^2)$, with logarithmic divergence at equality.
+
+\head{Optional location of the upper endpoint.}
+For a numerical enclosure one may use the rational residual certificate for the neutral solution in the companion \emph{Momentum-Scott}. In that parametrization $t=(v/12)^{1/3}$ and $p=3t^2 u(1-t)$, where $u$ denotes the Majorana profile. At $p=1$ the two rational sign tests in \texttt{check\_tf\_certificate.py} bracket $t=t_*$ and $F_1=2-12t_*^3$. Squaring the proposed endpoints and comparing integers in \texttt{check\_tf\_angle.py} gives
+\[
+ 1.937678397227777003<\rho_*<1.937678397227777004.
+\]
+For instance the first return with three radial periods has $j=5$. The numerical enclosure uses the residual estimates of that companion. None of the preceding arguments uses it.
+
+\subsection{An endpoint term for integrable periodic observables}
+
+Here is a useful refinement of angle averaging. It allows a logarithmic or integrable power singularity, with no smoothness requirement on the angular observable. Write $\omega_*=\Omega(\ell_*)$. Let $g$ be $2\pi$-periodic and integrable over a period, $\bar g$ its mean, $G$ the periodic primitive of $g-\bar g$ normalized to have mean zero. For $f\in C^2[0,\ell_*]$ one has, uniformly in $b\in\R$,
+\begin{align}
+ &\int_0^{\ell_*} f(\ell)\big(g(n\Omega(\ell)+b)-\bar g\big)\dd(\ell^2)\notag\\
+ &\qquad=\frac{\ell_* f(\ell_*)}{n\Theta'(\ell_*)}\,
+ G(n\omega_*+b)
+ +O\left(n^{-2}\|f\|_{C^2}\|g-\bar g\|_{L^1(0,2\pi)}\right).
+ \label{eq:periodic}
+\end{align}
+Only the circular endpoint contributes at first order.
+
+To prove this, first note the derivative bounds
+$\Theta^{(j)}(\ell)=O(\ell^{\alpha-j})$ at zero for $1\le j\le3$.
+Indeed $F'$ is bounded and $FF''$ is bounded by \eqref{eq:Fdelta} and $1/4<y<1/3$. On the two branches at small $u$, the operator $u\partial_u=-(F/q)\partial_p$ applied one to three times to $1/|q|$ thus gives $O(F)$, hence $O(u^{\alpha/2})$. The same bound holds for the corresponding derivatives of $A_0$. The operator $\ell\partial_\ell$ inside \eqref{eq:abel} is $2(1-u_\ell\sin^2\theta/U_*)u_\ell\partial_{u_\ell}$. Its iterates cost $O(u_\ell^{\alpha/2})$ in the integrand by \eqref{eq:Apeak} and the bounds just obtained. Integrate using $u_\ell\le\ell^2/\cos^2\theta$.
+
+Now take $\omega=\Omega(\ell)$ and let
+$w(\omega)=2\ell f(\ell)/\Omega'(\ell)$. By \eqref{eq:lower} and the derivative bounds,
+\[
+ w^{(j)}(\omega)=O(\|f\|_{C^2}\ell^{2-(j+1)\alpha})
+ \qquad(0\le j\le2).
+\]
+Consequently $w,w'$ vanish at $3\pi$ and $w''$ is integrable there, since $\int_0^1\ell^{1-2\alpha}\dd\ell<\infty$. Integrate by parts twice in $\omega$, using $G$ and a periodic primitive of $G$, both bounded by a constant times $\|g-\bar g\|_1$. This gives \eqref{eq:periodic}, including absolute convergence by boundedness of $w$.
+
+For example $g(x)=\log|2\sin(x/2)|$ has $\bar g=0$ and $G(x)=-\sum_{k\ge1}\sin(kx)/k^2$. This follows by taking real parts of $\log(1-r e^{ix})$ and passing to the limit $r\uparrow1$ in $L^1$, using a constant plus the absolute logarithm of distance to $2\pi\Z$ for domination.
+
+\begin{thebibliography}{9}\small
+\bibitem{FS}
+C.~Fefferman and L.~Seco,
+\href{https://doi.org/10.4171/RMI/142}{Aperiodicity of the Hamiltonian flow in the Thomas-Fermi potential},
+\emph{Rev. Mat. Iberoam.} \textbf{9} (1993), 409--551.
+\bibitem{S}
+C.~L.~Fefferman and L.~A.~Seco,
+\href{https://seco.risklab.ca/wp-content/uploads/2023/01/Interval-arithmetic-in-quantum-mechanics.pdf}{Interval arithmetic in quantum mechanics}, Theorem~0.1 and discussion of the computer-assisted estimate.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,791 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Radial spectral estimates at an interface},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Radial spectral estimates at an interface}{title}
+\noindent{\color{navy}\LARGE\bfseries Radial spectral estimates at an interface\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A cancellation uniform through turning points and circular orbits\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ang}[1]{\langle #1\rangle}
+
+\section{What can be gained at one radius?}
+
+Fix compact intervals $I\Subset I_1\Subset(0,\infty)$ with nonempty
+interior. Let
+\[
+ P=-h^2\Delta/2+V(|x|),\qquad E_d=\one_{\{|P|\le d\}},
+       \qquad 0<h\le d\le1 .
+\]
+Assume the radial potential is real, bounded in $C^2(I_1)$,
+and $P$ is given a rotationally invariant self-adjoint realization
+with the usual local differential equation.
+The estimates will apply to all annulus dilations of the neutral
+Thomas--Fermi (TF) reference operator. An energy shift of bounded
+size is allowed. The spin factor, if present, is fixed.
+
+\begin{theorem}[A layer with vanishing integral]\label{thm:layer}
+Let $a$ be a real bounded measurable function on the radii with
+support in $I$, and assume $\int_I a(r)\dd r=0$. For any $r_0\in I$,
+\begin{equation}
+ \|E_d a(|x|)E_d\|_{\op}
+     \le C\frac d{h^2}\int_I |r-r_0|\,|a(r)|\dd r .
+ \label{eq:layer}
+\end{equation}
+For instance, the difference between $\one_{r<r_0}$ and its
+one-dimensional convolution with an even compactly supported smooth
+probability density at scale $h$ has compression norm $O(d)$
+when the layer is contained in $I$. The constant is uniform in
+$r_0$, angular momentum and the allowed potentials.
+\end{theorem}
+
+The condition is on the one-dimensional integral in $r$, because
+reduced radial functions already incorporate the spatial volume weight.
+The layer can have jumps. We prove the bound from an estimate on
+the derivative of the radial probability. No regularity of the test
+beyond its size, moment and mean is used.
+
+\begin{theorem}[Radial probabilities]\label{thm:derivative}
+For $u\in\ran E_d$ let $p_u(r)=r^2\int_{S^2}|u(r\omega)|^2\dd\omega$.
+Then
+\begin{equation}
+ \|\partial_r p_u\|_{L^\infty(I)}\le C d h^{-2}\|u\|_2^2.
+ \label{eq:derivative}
+\end{equation}
+The same bound holds for a reduced radial function of norm one
+in one angular channel whose residual under the radial Hamiltonian
+has $L^2$ norm at most $d$.
+\end{theorem}
+
+Subtract $p_u(r_0)$ in the quadratic form of the layer and use
+\eqref{eq:derivative} to obtain Theorem~\ref{thm:layer}.
+The proof below keeps the two factors $u$ and $\partial_r u$
+together. A pointwise estimate for just one factor can lose powers
+at tangencies.
+
+\section{A one-dimensional estimate}\label{sec:oned}
+
+Take the kinetic coefficient to be one in this section. Given
+$0<\epsilon\le\delta\le1$ on a fixed interval $J$, write
+\[
+ -\epsilon^2 u''+W u=g,\qquad
+ \|u\|_{L^2(J)}\le1,\qquad \|g\|_{L^2(J)}\le\delta .
+\]
+Assume $W$ is real with $\|W\|_{C^2(J)}\le C_0$.
+For an observation point $x$ in a fixed interior subinterval put
+\begin{equation}
+ v=v(x)=\max\{\sqrt{|W(x)|},\sqrt{\delta},
+                         (\epsilon |W'(x)|)^{1/3}\}.
+ \label{eq:v}
+\end{equation}
+
+\begin{lemma}\label{lem:point}
+One has
+\begin{equation}
+ |u(x)|^2\le C\,\frac{\delta}{\epsilon v},\qquad
+ |\epsilon u'(x)|^2\le C\,\frac{\delta v}{\epsilon}.
+ \label{eq:point}
+\end{equation}
+Only the given interior margin and $C_0$ enter the constant.
+\end{lemma}
+
+\subsection{Two elementary local tests}
+
+We use the scaled interval estimate with $t=c\epsilon/v$ on a
+neighbourhood $J_t$ of radius $t$ where $|W|\le C v^2$,
+\begin{equation}
+ |u(x)|^2+\frac{|\epsilon u'(x)|^2}{v^2}
+ \le C\frac v\epsilon
+     \left(\int_{J_t}|u|^2+v^{-4}\int_{J_t}|g|^2\right).
+ \label{eq:elementary}
+\end{equation}
+It follows by rescaling and the one-dimensional $H^2$ estimate
+$\|u\|_{C^1}\le C(\|u\|_2+\|u''\|_2)$ on a fixed interval.
+The interval exists since $\epsilon|W'(x)|\le v^3$ and
+$\epsilon^2\le v^4$. This proves \eqref{eq:point} whenever
+$v\lesssim\sqrt\delta$. It also proves that estimate if the mass on
+$J_t$ is $O(\delta/v^2)$.
+
+Suppose first that $|W'(x)|\le C_1 v$, where $C_1$ is a large fixed
+constant to be chosen. We can assume $v\gg\sqrt\delta$, with a
+sufficiently large implied ratio depending on $C_1$.
+Then $|W(x)|=v^2$. There is an interval of radius $c v$ on which
+$W$ has fixed sign and $|W|\asymp v^2$ by Taylor's estimate.
+In the positive case multiply by a squared cutoff times $\bar u$
+to obtain
+\[
+ v^2\int_{|y-x|\le c v/2}|u|^2
+     \lesssim\delta+\epsilon^2/v^2\lesssim\delta .
+\]
+Thus \eqref{eq:elementary} applies. In the negative case the same
+test gives $\int_{|y-x|\le c v/2}|\epsilon u'|^2\lesssim v^2$.
+The positive energy $A=|\epsilon u'|^2-W|u|^2$ on that interval
+has average $O(v)$ and
+\[
+ A'=-W'|u|^2-2\Re(\bar u' g),\qquad
+ \int |A'|\lesssim v+v\delta/\epsilon .
+\]
+As $\delta\ge\epsilon$, this gives $A(x)\lesssim v\delta/\epsilon$
+as required. No lower bound on curvature was imposed, so this case
+includes degenerate critical points.
+
+
+\subsection{Reduction to a monotone turn}
+
+It remains to treat $\alpha=|W'(x)|>C_1 v$. On an interval of
+radius $c\alpha$ the derivative has fixed sign and magnitude
+comparable to $\alpha$, where $c$ depends only on $C_0$ and the
+interior margin. Choose $C_1$ so large that $|W(x)|\le\alpha^2/C_1^2$
+places a unique zero $x_*$ well inside this interval.
+Use $y=\pm(r-x_*)/\alpha$ with sign chosen to make the potential
+decreasing, divide the equation by $\alpha^2$, and transform $u,g$
+unitarily before that division. Thus
+\[
+ \epsilon'=\epsilon/\alpha^2,\qquad
+ \delta'=\delta/\alpha^2,\qquad
+ U(y)=\alpha^{1/2}u(x_*\pm\alpha y),\qquad
+ W_{\rm new}(y)=\alpha^{-2}W(x_*\pm\alpha y).
+\]
+The transformed right side has norm at most $\delta'$.
+We have $0<\epsilon'\le\delta'\le C_1^{-2}$, and the new scale
+in \eqref{eq:v} at the observation point is $v/\alpha$.
+The two squared quantities on the left of \eqref{eq:point}
+are multiplied by $\alpha$ and $\alpha^{-1}$, respectively,
+exactly as on their right. We can therefore drop primes, work in a
+fixed neighbourhood of zero, and assume
+\begin{equation}
+ W(0)=0,\qquad -C\le W'\le-c<0,\qquad |W''|\le C .
+ \label{eq:turn}
+\end{equation}
+The observation point is in a fixed smaller neighbourhood.
+In this problem $v(y)\asymp\max(\sqrt{|y|},\sqrt\delta,\epsilon^{1/3})$.
+Set $s=\max(\delta,\epsilon^{2/3})$, which can be made as small
+as needed by the preceding choice of $C_1$.
+
+\subsection{The allowed side}
+
+Write $p(y)=\sqrt{-W(y)}$ for $y>0$. Fix $a>0$ with $[0,4a]$ in
+the chart of \eqref{eq:turn} and with the observation point in
+$[-a,a]$. First we show
+\begin{equation}
+ \int_s^{2a} \left(|u|^2+\epsilon^2 p^{-2}|u'|^2\right)\dd y
+      \le C .
+ \label{eq:weighted}
+\end{equation}
+Take a real cutoff $\zeta$ supported on $[s/2,3a]$, one on $[s,2a]$
+and satisfying $|\zeta'|\le C/y$. Test the equation with
+$(\zeta/p)^2\bar u$. Since $p\asymp\sqrt y$ and
+$|(\zeta/p)'|\lesssim y^{-3/2}$, the potential, source and cutoff
+terms in the kinetic identity are bounded by
+$C(1+\delta/s+\epsilon^2/s^3)\lesssim1$.
+Undoing the cutoff derivative gives \eqref{eq:weighted}.
+
+Use the independent variable $\tau$ defined by $\dd\tau=p\dd y$
+and $U=p^{1/2}u$. With dots denoting $\tau$ derivatives,
+\begin{equation}
+ -\epsilon^2\ddot U-U
+   =p^{-3/2}g+\epsilon^2 B U,\quad
+ B=\frac{3(p')^2}{4p^4}-\frac{p''}{2p^3},\qquad |B|\lesssim y^{-3}.
+ \label{eq:liouville}
+\end{equation}
+Indeed differentiating $u=p^{-1/2}U$ twice cancels the first
+derivative of $U$. Put $F=|U|^2+\epsilon^2|\dot U|^2$.
+On $[s,2a]$ one has
+\[
+ F\asymp p |u|^2+\epsilon^2 p^{-1}|u'|^2,
+\]
+because $\epsilon |p'|/p^2\lesssim\epsilon s^{-3/2}\lesssim1$.
+Consequently $\int_s^{2a} F\dd y/p\le C$ by \eqref{eq:weighted}.
+Use the measure $\dd y/p$ here, distinct from $\dd\tau$.
+
+For any $s\le y_0\le a$ choose $y_1\le2a$ with
+$\int_{y_0}^{y_1}\dd y/p=c_*\epsilon/\delta$ for a fixed small
+$c_*>0$. This exists since $\epsilon\le\delta$.
+At some point of this interval $F\lesssim\delta/\epsilon$.
+The oscillator equation \eqref{eq:liouville} gives
+\[
+ \left|\partial_\tau\sqrt F\right|
+    \le\epsilon |B|\sqrt F+\epsilon^{-1}p^{-3/2}|g|.
+\]
+This inequality follows also by differentiating $\sqrt{F+\nu}$
+and passing to $\nu\downarrow0$ after integration. On the chosen
+interval the two integrals needed in Gronwall's estimate satisfy
+\begin{align*}
+ \epsilon \int |B|\dd\tau
+    &\lesssim \epsilon\int_s^{2a} y^{-5/2}\dd y\lesssim1,\\
+ \epsilon^{-1}\int p^{-3/2}|g|\dd\tau
+    &=\epsilon^{-1}\int p^{-1/2}|g|\dd y
+      \le(\delta/\epsilon)(c_*\epsilon/\delta)^{1/2}.
+\end{align*}
+It follows that $F(y_0)\lesssim\delta/\epsilon$,
+which proves both estimates \eqref{eq:point} on the allowed side.
+The integrated source term is essential for a general spectral vector.
+
+\subsection{The centre and the forbidden side}
+
+For $|y|\le 2s$ and $s=\delta$ the elementary estimate already
+applies. If $s=\epsilon^{2/3}$ and $\delta\le s$, put
+$t=y/s$, $U(t)=u(st)$, and divide the equation by $s$.
+The kinetic coefficient is one and the potential $W(st)/s$ is
+bounded for $|t|\le2$. The initial values at $t=1$ satisfy
+\[
+ |U(1)|+|U'(1)|\lesssim
+     \sqrt{\frac{\delta}{\epsilon\sqrt s}}=\sqrt\delta/s
+\]
+by the allowed-side estimate and $\epsilon=s^{3/2}$.
+The new source has $L^1([-2,2])$ norm at most
+$C\delta/s^{3/2}\lesssim\sqrt\delta/s$.
+The integral equation for the two-component system gives the same
+bound for $|U|+|U'|$ throughout $[-2,2]$.
+This gives \eqref{eq:point} since $v\asymp\sqrt s$ there.
+
+In both cases
+\begin{equation}
+ \frac{\epsilon^2}{s^2}\int_{-s}^0|u|^2\dd y\lesssim\delta .
+ \label{eq:transition}
+\end{equation}
+For $s=\delta$ use the mass bound and $\epsilon^2\le\delta^3$.
+For $s=\epsilon^{2/3}$ use the last pointwise bound.
+Test with a squared cutoff, supported on the negative side,
+one on $[-2a,-s]$, with derivative $O(1/s)$ on $[-s,0]$
+and bounded at the other end. By positivity of $W$,
+\eqref{eq:transition} and the source bound this gives
+$\int_{-2a}^{-s}|y||u|^2\dd y\lesssim\delta$.
+For $-a\le y\le-2s$ we have $v\asymp\sqrt{|y|}$ and
+$\epsilon/v\lesssim |y|$. The mass required in
+\eqref{eq:elementary} is therefore at most $C\delta/v^2$ on a
+sufficiently short interval of that length. This proves
+Lemma~\ref{lem:point}. \hfill$\square$
+
+
+\section{Angular channels and two different windows}
+
+Use an orthonormal basis of spherical harmonics and the unitary
+reduction $u(r,\omega)\mapsto r u(r,\omega)$.
+For angular momentum $l=0,1,\ldots$ the radial operator is
+\begin{equation}
+ P_l=-\epsilon^2\partial_r^2+W_l,\qquad
+ \epsilon=h/\sqrt2,\qquad
+ W_l(r)=V(r)+\frac{L_l^2}{2r^2},\quad L_l=h\sqrt{l(l+1)} .
+ \label{eq:radial}
+\end{equation}
+Let $E_{l,d}=\one_{|P_l|\le d}$, and write $v_{l,d}$ for
+\eqref{eq:v} using $\epsilon,d,W_l$ in the three slots.
+For $L_l\le L_0$ with $L_0$ fixed, Lemma~\ref{lem:point} applies
+uniformly on $I$. In particular every unit vector in
+$\ran E_{l,d}$ has residual $\|P_lu\|_2\le d$, so
+\begin{equation}
+ \|\mathrm{ev}_r E_{l,d}\|\le C\sqrt{d/(h v_{l,d})},\qquad
+ \|\mathrm{ev}_r \partial_r E_{l,d}\|
+       \le C h^{-1}\sqrt{d v_{l,d}/h}.
+ \label{eq:rows}
+\end{equation}
+These are norms of maps to the scalars. The same bounds hold for
+each spectral subprojection by composition with that projection.
+There is no summation of a scalar estimate over eigenvectors.
+The residual argument covers continuous spectral intervals as well.
+
+For $L_l>L_0$ with $L_0$ sufficiently large, set $v_{l,d}=L_l$
+in \eqref{eq:rows} for every $d$. Then $cL_l^2\le W_l\le CL_l^2$
+on $I_1$. The cutoff identity gives a mass at most $C d/L_l^2$
+on an intermediate interval for every radial function as in
+Theorem~\ref{thm:derivative}, since $h^2\le d$. The scaled estimate
+\eqref{eq:elementary} on intervals of radius $c h/L_l$ yields
+\eqref{eq:rows} for each such function.
+
+Multiplication of the two bounds gives
+$|\partial_r|u|^2|\lesssim d h^{-2}$ in every angular channel
+for a normalized radial vector. A general vector in $\ran E_d$
+is an orthogonal sum of its channel components, each in the same
+spectral window of its radial operator. Its radial probability is
+the sum of the squared absolute values of the reduced functions.
+Apply the estimate to each normalized nonzero component before
+summing with weights the component norms squared.
+The differentiated series converges absolutely and uniformly,
+and the original sum converges in $L^1$. This proves
+Theorem~\ref{thm:derivative} and hence Theorem~\ref{thm:layer}.
+
+\head{Rapid decay at large angular momentum.}
+For spectral vectors one obtains an additional factor
+$C_j(h/L_l)^j$ in each bound of \eqref{eq:rows} when $L_l>L_0$,
+for any fixed $j$. In fact if $J\Subset J'\Subset I_1$
+and $M(J)=\|\one_J E_{l,d}\|$, the same cutoff identity yields
+\[
+ c L_l^2\|\zeta u\|_2^2
+    \le \|\zeta u\|_2\|\zeta P_l u\|_2
+                 +C_{J,J'} h^2 M(J')^2
+\]
+for a unit vector $u$ in the band and $\zeta=1$ on $J$ supported
+in $J'$. Here $\|\zeta P_l u\|_2\le d\|\zeta E_{l,d}\|$
+since $P_l$ preserves the window. Taking the supremum absorbs
+the first term because $d\le1$ and $L_0$ is large. Thus
+$M(J)\lesssim_{J,J'} (h/L_l) M(J')$. Iterate on nested intervals
+and use the same bound for $P_l u$ on the last one.
+The local estimate \eqref{eq:elementary} then gives the claimed
+decay, taking one extra iteration to pay for $L_l/\sqrt d$.
+This argument avoids taking powers of a second-order expression
+with only two coefficient derivatives.
+
+\begin{prop}[Two windows]\label{prop:windows}
+Let $h\le e\le d\le1$. For a layer $a$ as in
+Theorem~\ref{thm:layer}, set
+$J_a=h^{-2}\int_I|r-r_0|\,|a(r)|\dd r$. One has
+\begin{align}
+ \|E_d a E_e\|_{\op}
+   &\le C J_a\sqrt{de}\,(d/e)^{1/4},\label{eq:op}\\
+ \|E_d a E_e\|_{\mathfrak S_1}
+   &\le C J_a h^{-2}\sqrt{de},&
+ \|E_d a E_e\|_{\HS}
+   &\le C J_a h^{-1}\sqrt{de}.
+ \label{eq:trace}
+\end{align}
+Here $\mathfrak S_1$ denotes trace norm and $\HS$ Hilbert--Schmidt
+norm. Arbitrary orthogonal subprojections of the displayed windows
+can replace them, even if the subprojections do not preserve angular
+momentum.
+\end{prop}
+
+\begin{proof}
+In each radial channel let $b_j(r)=\mathrm{ev}_r E_{l,j}$ for
+$j=d,e$. A rank-one operator $b_d(r)^* b_e(r)$ represents the
+integrand in $E_{l,d}a E_{l,e}$ before multiplication by $a(r)$.
+Its derivative in trace norm costs at most
+\begin{equation}
+ C h^{-2}\sqrt{de}\, H_l(r),\qquad
+ H_l(r)=\sqrt{v_{l,d}(r)/v_{l,e}(r)}\le(d/e)^{1/4}
+ \label{eq:channel}
+\end{equation}
+by \eqref{eq:rows}, since $v_{l,e}\le v_{l,d}$.
+The bound holds also in Hilbert--Schmidt and operator norms.
+For $L_l>L_0$ multiply the bound by $\min(1,(h/L_l)^4)$ with a
+larger constant and include this factor in $H_l$ below.
+The derivatives exist as row-norm derivatives for each fixed channel
+and $h$, by the local $H^2$ estimates for all unit vectors in the
+window and one-dimensional Sobolev embedding.
+Subtract the rank-one value at $r_0$ and integrate the derivative
+along the segment from $r_0$ to $r$. This proves \eqref{eq:op}
+by taking the supremum over channels.
+
+For $p=1,2$ we claim
+\begin{equation}
+ \sup_{r\in I}\sum_{l\ge0}(2l+1)H_l(r)^p\le C h^{-2}.
+ \label{eq:angular}
+\end{equation}
+The high tail follows from rapid decay. For the other channels
+$H_l^p\le H_l^2\lesssim(\max(e,|W_l(r)|))^{-1/2}$.
+The number with multiplicities satisfying $|W_l(r)|\le t$
+is at most $C(h^{-2}t+h^{-1})$ for $t\ge e$.
+Indeed $h^2l(l+1)$ is then in an interval of length $O(t)$
+and the multiplicity $2l+1$ is at most the forward difference of
+$l(l+1)$. The final step costs $O(h^{-1})$ since $L_l\le L_0$.
+Since $e\ge h$, summing on dyadic levels from $e$ up to a fixed
+constant proves \eqref{eq:angular}. This count is at a common
+observation radius for all channels.
+
+Apply the direct-sum Schatten norm at each intermediate radius in
+the derivative integral, then the triangle inequality in both
+integrations. For $p=1,2$ the factor in addition to
+$J_a\sqrt{de}$ is bounded by $C h^{-2/p}$, proving \eqref{eq:trace}.
+Finally the ideal property permits compression by any subprojections.
+\end{proof}
+
+
+\section{Sharp steps between separated windows}
+
+For a multiplier reaching the origin assume the radial realization
+has the usual local form commutator with cutoffs that are constant
+near zero and vanish near infinity. This holds for the form realization
+of the TF Hamiltonian by the product rule on the form domain.
+Write $B_{r_0}=\one_{|x|<r_0}$.
+
+\begin{cor}[A sharp sphere]\label{cor:step}
+Let $F\le E_d$ and $G\le E_e$ be spectral projections of $P$ with
+$h\le e\le d\le1$. Suppose their spectral sets are ordered with
+gap $\rho>0$, so one lies below the other at distance at least $\rho$.
+Uniformly for $r_0\in I$,
+\begin{align}
+ \|F B_{r_0}G\|_{\op}
+     &\le C\frac{\sqrt{de}}\rho (d/e)^{1/4},\label{eq:stepop}\\
+ \|F B_{r_0}G\|_{\mathfrak S_1}
+     &\le C h^{-2}\frac{\sqrt{de}}\rho,&
+ \|F B_{r_0}G\|_{\HS}
+     &\le C h^{-1}\frac{\sqrt{de}}\rho .
+ \label{eq:stepnorm}
+\end{align}
+\end{cor}
+
+\begin{proof}
+Let $X=F B_{r_0} G$ and $P_F,P_G$ denote the bounded restrictions
+of $P$. The operator $C=P_F X-X P_G$ is the compression of the
+Wronskian form
+\[
+ \frac{h^2}{2}\sum_{l,m}
+  \left(\overline{u_{lm}(r_0)}v'_{lm}(r_0)
+           -\overline{u'_{lm}(r_0)}v_{lm}(r_0)\right).
+\]
+Here the inner product is conjugate-linear in its first slot and
+$u,v$ are in the ranges of $F,G$ respectively. For finite angular sums
+one can first smooth the step and use the form commutator, then pass
+to the limit by the local regularity in each channel. The displayed
+form extends to all channels by \eqref{eq:channel}--\eqref{eq:angular}.
+In particular $C$ satisfies the three claimed bounds without the factor
+$\rho^{-1}$. Assuming $P_F\ge(\nu+\rho)$ and $P_G\le\nu$, use
+\[
+ X=\int_0^\infty e^{-t(P_F-\nu)} C e^{t(P_G-\nu)}\dd t
+\]
+by differentiating the same expression with $X$ in place of $C$.
+All three norms gain at most $\int_0^\infty e^{-\rho t}\dd t$.
+For the other ordering pass to adjoints.
+\end{proof}
+
+In particular the Hilbert--Schmidt bound improves by $\sqrt{e/d}$
+over the equal-width estimate when the gap has size $d$.
+No regularization of the boundary occurs in the resulting inequality.
+
+\section{From an integrated narrow window to a pointwise one}
+
+Suppose $I\Subset I_0\Subset I_1$, and let $F$ be a spectral
+projection supported in $[-h,h]$. In this section allow an
+energy shift, included in $V$, subject to the same uniform $C^2$ bounds.
+Define
+\begin{equation}
+ M=h^2\Tr\one_{\{|x|\in I_0\}}F\one_{\{|x|\in I_0\}} .
+ \label{eq:M}
+\end{equation}
+
+\begin{prop}[Narrow trace at every radius]\label{prop:pointwise}
+For $h\le t\le t_0$ with $t_0>0$ a small fixed constant,
+\begin{equation}
+ h^2\sup_{|x|\in I}\rho_F(x)
+       \le C\big(\sqrt t+t^{-1/2}M+h\big).
+ \label{eq:pointwise}
+\end{equation}
+In particular an integrated gain $M=O(h^\sigma)$ with $0<\sigma<1$
+implies $\rho_F=O(h^{-2+\sigma/2})$ on the interior annulus.
+\end{prop}
+
+\begin{proof}
+Use $F_l$ for the radial subprojection. Its reduced diagonal equals
+$\|\mathrm{ev}_r F_l\|^2$, so the spatial diagonal at radius $r$ is
+\begin{equation}
+ \rho_F(r)=\frac{1}{4\pi r^2}\sum_{l\ge0}
+        (2l+1)\|\mathrm{ev}_r F_l\|^2
+ \label{eq:diag}
+\end{equation}
+per spin, by the addition formula. We sum scalar angular channels,
+so magnetic degeneracies enter exactly once.
+For $L_l>L_0$ use the rapid decay in \eqref{eq:rows}. These terms
+cost $O(h)$ in the normalized bound, or any higher fixed power.
+Among the remaining channels take first $|W_l(r)|\le t$.
+Then \eqref{eq:rows} at $d=h$ gives a cost per reduced row at most
+$C\max(h,|W_l(r)|)^{-1/2}$. Summation at this fixed $r$ as in
+\eqref{eq:angular}, stopping at $t$, gives the normalized bound
+$C\sqrt t$.
+
+
+For the other channels put
+$m_l=\Tr\one_{I_0}F_l\one_{I_0}$ in the reduced radial measure.
+Take a normalized $u\in\ran F_l$ and $g=P_l u$. Then
+\[
+ \|u\|_{L^2(I_0)}\le\sqrt{m_l},\qquad
+ \|g\|_{L^2(I_0)}\le h\sqrt{m_l}.
+\]
+The second bound follows from $g\in\ran F_l$ and its global norm
+bound. Consequently the entire local argument of
+Lemma~\ref{lem:point} applies to $u/\sqrt{m_l}$ on $I_0$ with
+$\delta=h$. The case $m_l=0$ gives zero rows. Thus
+\begin{equation}
+ \|\mathrm{ev}_r F_l\|^2\lesssim \frac{\min(1,m_l)}{v_{l,h}},
+ \qquad
+ \|\epsilon\,\mathrm{ev}_r\partial_r F_l\|^2
+       \lesssim v_{l,h}\min(1,m_l).
+ \label{eq:local-rows}
+\end{equation}
+On $|W_l(r)|>t$ the first expression is bounded by $C m_l/\sqrt t$.
+Summing by \eqref{eq:diag} and \eqref{eq:M} proves
+\eqref{eq:pointwise}. Choose $t=h^\sigma$ for the final assertion.
+\end{proof}
+
+\begin{cor}[A narrow-window trace norm]\label{cor:narrow}
+Uniformly for the layers of Proposition~\ref{prop:windows},
+\begin{equation}
+ \|F a F\|_{\mathfrak S_1}\le C J_a h^{-1} M,\qquad
+ h^3\sup_{r\in I}\left|\partial_r(r^2\rho_F(r))\right|\le C M .
+ \label{eq:narrow}
+\end{equation}
+\end{cor}
+
+\begin{proof}
+The two local row bounds \eqref{eq:local-rows} with $m_l$ alone
+hold at all $L_l$, including $L_l>L_0$ by the positive-channel
+cutoff proof of \eqref{eq:rows} applied on $I_0$.
+The norm of the derivative of the radial outer product is therefore
+at most $C h^{-1}m_l$ in trace norm. The same bound holds for
+the derivative of its trace. The first assertion follows by integrating
+the derivative against the layer as in \eqref{eq:channel}, then
+summing with $\sum_l(2l+1)m_l=h^{-2}M$ per spin.
+The second follows directly from \eqref{eq:diag}. In this calculation
+the factors $v_{l,h}^{1/2}$ and $v_{l,h}^{-1/2}$ cancel before the
+angular sum.
+\end{proof}
+
+In the neutral TF problem, the narrow-window bound from
+\textit{The ensemble correction without spherical averaging},
+Section~3, or the two-time argument in
+\textit{Absolute density errors and the nuclear attraction},
+Section~2, supplies $M=O(h^\sigma)$ on fixed annuli for a suitable
+window $|P|\le h^{1+\kappa}$, $\kappa>0$ small. In the latter
+argument the time separation gives a bound also after small shifts
+of the window. Neither application requires pointwise nonreturn
+at a specified radial starting point.
+
+
+\section{The part of the exchange trace near zero}\label{sec:reduction}
+
+Here we describe a consequence for a kinetic minimizer at the physical
+density. We state the trace argument separately, since the bounds
+also apply to other one-body matrices. Work on a fixed TF annulus in
+the normalization of the 17 December preprint. Thus $h=Z^{-1/3}$,
+$P=-h^2\Delta/2+V$ for the neutral TF potential in Hartree units,
+and $Q=\one_{P<0}$ includes both spins.
+Let $U=\gamma-Q$ for a positive contraction $\gamma$ of finite trace.
+Write
+\[
+ S=Q(1-\gamma)Q+(1-Q)\gamma(1-Q),\qquad
+ \Lambda=1+|\log h|.
+\]
+Assume the two input bounds
+\begin{equation}
+ \Tr |P| S\le C h^{-1+\beta},\qquad
+ h^2\Tr \chi E_{a_*}\chi\le C h^{\beta_0},\qquad
+ a_*=h^{1+\kappa},\qquad 0<\beta<1,\qquad\beta_0>0.
+ \label{eq:assumptions}
+\end{equation}
+Here $\chi$ equals one on all required fixed annuli. The two gains in \eqref{eq:assumptions} may differ.
+Choose $0<\kappa<\beta/8$. The first bound follows from E for the
+physical matrix and every one-body kinetic minimizer at that density.
+The second is the integrated narrow-window input discussed above,
+with $\beta_0$ allowed to depend on $\kappa$.
+No spherical symmetry of $\gamma$ is needed.
+
+Let $A_0$ be a fixed-cutoff linearized operator as in (L2) of the
+preprint. We use just (L4) in the following form, for
+$T=A_0,A_0^*$,
+\begin{equation}
+ T=B P+C_0,\qquad
+ \|T\|+\|B\|+h^{-1}\|C_0\|\lesssim\Lambda .
+ \label{eq:input}
+\end{equation}
+The kernels of $B,C_0$ have both endpoints on the fixed enlargement.
+In particular for $h\le p\le1$,
+\begin{equation}
+ \|T E_p\|\lesssim\Lambda p,\qquad
+ \|T E_p\|_{\HS}\lesssim\Lambda p h^{-3/2}\sqrt p .
+ \label{eq:TE}
+\end{equation}
+Indeed $\|\chi P E_p\|_{\HS}\le p\|\chi E_p\|_{\HS}$ and
+$\|\chi E_p\|_{\HS}\lesssim h^{-3/2}\sqrt p$ by the local Weyl
+estimate (W2). This input also gives the pointwise estimate
+$\rho_{E_p}\lesssim h^{-3}p$ on the enlarged annuli.
+
+We allow two choices of $A$.
+\begin{enumerate}
+\item $A=w A_0$ for real radial $w$ supported in $I$ and of
+supremum and one-dimensional total variation at most one each.
+This includes a localized sharp sphere with a fixed normalization.
+\item $A=a(|x|)$ with $\|a\|_\infty\le1$, $J_a\le1$ and
+$\int_I a(r)\dd r=0$ as above.
+\end{enumerate}
+Set $s=h^{1-\theta}$ with $0<\theta<\beta/8$ and $G=1-E_s$.
+
+\begin{theorem}[Removing the threshold strip]\label{thm:strip}
+Under the stated inputs, for some $\delta>0$,
+\begin{equation}
+ \big|\Tr A U-\Tr G A G U\big|\le C h^{-1+\delta}.
+ \label{eq:strip}
+\end{equation}
+Moreover in the second trace one may omit, with the same error after
+decreasing $\delta$, the pairs of dyadic bands of the same sign whose
+absolute energy sizes have ratio at most $h^{-3\beta}$. Here the
+bands beyond absolute energy one are counted as size one, one band
+for each sign. The decomposition is a sum of traces, with sharp
+spectral cutoffs.
+\end{theorem}
+
+\subsection{Bounds across different energy scales}
+
+Let $F_d\le E_d$ be a spectral projection in $d/2\le|P|\le d$,
+or allow any portion of $|P|>1/2$ with the convention $d=1$.
+For $h\le e\le d/8$, Corollary~\ref{cor:step} gives
+\begin{equation}
+ \|F_d w E_e\|_{\HS}\lesssim h^{-1}\sqrt{e/d},
+ \qquad \|F_d w E_e\|\lesssim(e/d)^{1/4}
+ \label{eq:BV}
+\end{equation}
+in bounded bands, by splitting the two signs and representing $w$
+as a signed integral of steps of bounded total weight.
+
+For the unbounded band first mollify a single radial step at scale
+$h$ with a fixed smooth compactly supported mollifier, obtaining
+$w_h$. The difference is bounded and supported on a layer of width
+$O(h)$. Its product with $E_e$ has operator norm $O(e^{1/4})$
+by \eqref{eq:rows}, since $v_{l,e}\ge\sqrt e$, and
+Hilbert--Schmidt norm $O(h^{-1}\sqrt e)$ by (W2).
+For the commutator $[P,w_h]E_e$ the same bounds hold.
+In reduced coordinates this follows from the product rule and the
+same estimates on the radial derivative $h\partial_r E_e$ on the
+layer. For its operator norm use \eqref{eq:rows}, including rapid
+decay for the large-$l$ tail. For the squared Hilbert--Schmidt norm,
+the bounded angular channels contribute at most
+$C h\cdot h^{-2}\cdot e/h=C h^{-2}e$, by summing the squared
+derivative rows with their multiplicities. The other channels again
+have rapid decay. The ordered spectral gap argument of
+Corollary~\ref{cor:step}, applied to this commutator, proves
+\eqref{eq:BV} for the unbounded band by first cutting off the high
+energy at a finite level. Finally integrate against the variation
+measure of $w$. The derivative estimates use only the fixed radial
+chart, since $w_h$ is constant away from the layer.
+
+For $h\le e\le d\le1$ we claim, with $T=A,A^*$,
+\begin{align}
+ \|F_d T E_e\|&\lesssim \Lambda d^{3/4}e^{1/4},\label{eq:op-band}\\
+ \|F_d T E_e\|_{\HS}
+   &\lesssim \Lambda\big(h^{-1}\sqrt{de}
+                            +h^{-3/2}e^{3/2}\big).
+ \label{eq:HS-band}
+\end{align}
+For $T=a$ these follow from Proposition~\ref{prop:windows}
+and, for unbounded $d=1$, from \eqref{eq:rows} and (W2):
+$\int |a|^2\dd r\lesssim h$ by splitting at $|r-r_0|=h$ and
+using $J_a\le1$ outside. For $T=wA_0$ use \eqref{eq:TE} directly.
+For $T=A_0^*w$ insert a partition of the spectral axis between
+the factors, first $|P|\le 8e$, then dyadic sizes $p\gtrsim e$
+up to one with the remaining unbounded band. When $e\ge1/16$
+use the full bound on $A_0$, and $\|w E_e\|_{\HS}\lesssim
+h^{-3/2}\sqrt e$. Otherwise the low piece costs $O(\Lambda e)$
+in operator norm and $O(\Lambda h^{-3/2} e^{3/2})$ in
+Hilbert--Schmidt norm. On each higher band one uses
+\[
+ \|F_d A_0^* F_p\|\lesssim\Lambda\min(d,p)
+\]
+by \eqref{eq:TE} in both orientations, with the convention at infinity.
+For the other factor use \eqref{eq:BV}, taking the first band above
+$8e$ with lower endpoint $8e$ or greater. The sums of
+$\min(d,p)(e/p)^{1/4}$ and $\min(d,p)(e/p)^{1/2}$ are at most
+$C d^{3/4}e^{1/4}$ and $C\sqrt{de}$ by geometric summation.
+This proves both claims.
+
+\subsection{Pairings with the one-body difference}
+
+For every band $F_d$ as above,
+\begin{equation}
+ \|U F_d\|_{\HS}\le C(h^{-1+\beta}/d)^{1/2},
+ \label{eq:cost}
+\end{equation}
+since $U^2\le S$. First consider both ends in $E_s$.
+If both are in $E_{a_*}$, the scalar layer costs
+$O(h^{-1+\beta_0})$ by Corollary~\ref{cor:narrow} and $\|U\|\le1$.
+For $A=w A_0$ use the localized endpoints in \eqref{eq:input}:
+$\|A_0 E_{a_*}\|_{\HS}\lesssim\Lambda h\|\chi E_{a_*}\|_{\HS}$.
+Pair with $\|w E_{a_*}\|_{\HS}$ using $\|U\|\le1$ to obtain the
+same bound times $\Lambda$.
+In the rest of $E_s$ at least one endpoint is beyond $a_*$, so its
+cost in \eqref{eq:cost} is at most $C(h^{-1+\beta}/a_*)^{1/2}$.
+The test costs at most $C\Lambda h^{-3/2}s^{3/2}$ in
+Hilbert--Schmidt norm, by \eqref{eq:TE} for the first test and
+\eqref{eq:trace} for the second. The product is
+$O(\Lambda h^{-1+(\beta-\kappa-3\theta)/2})$.
+
+For one endpoint beyond $s$, split it into the stated dyadic bands
+and use \eqref{eq:HS-band} with $e=s$. Multiplying by
+\eqref{eq:cost}, each pairing in either orientation costs
+\[
+ C\Lambda h^{-1}\big(h^{(\beta-\theta)/2}
+                              +h^{\beta/2-\theta}\big),
+\]
+since $d\ge s$. This proves \eqref{eq:strip} after summing
+$O(\Lambda)$ bands. For the additional claim take both bands
+outside $E_s$ with the same sign and sizes $e\le d$. The compression
+of $U$ to their union has a fixed sign and equals the compression of
+$S$ up to that sign. Thus
+$\|F_e U F_d\|_{\mathfrak S_1}\lesssim h^{-1+\beta}/\sqrt{de}$
+by Cauchy--Schwarz through $S^{1/2}$. With \eqref{eq:op-band} the
+cost is at most $C\Lambda h^{-1+\beta}(d/e)^{1/4}$, as
+$F_e\le E_e$ for the bounded lower band. For two unbounded bands
+use the global norm. At the stated ratio the gain is at least
+$h^{\beta/4}$ before logarithms. There are $O(\Lambda^2)$ pairs.
+\hfill$\square$
+
+
+\section{What is left at a sharp boundary}
+
+In the annular normalization the physical first-order term is multiplied
+by the local momentum scale $k\asymp Z^{2/3}$, hence by $O(h)$ after
+division by $Z$. Thus \eqref{eq:strip} is a power error at the target
+linear exchange scale. A radial weight with several jumps can be used
+with its total variation as the additional factor.
+The estimates for the scalar layer also apply to a difference of two
+one-body matrices by subtracting their estimates at the same $Q$.
+
+The argument leaves pairings whose two energies are both beyond
+$h^{1-\theta}$ and are of opposite signs, or of the same sign with
+a very large ratio. The spectral energy bound alone incurs a loss on
+such terms in the Hilbert--Schmidt estimate. The equality of prescribed
+densities has not been used to cancel them.
+This result does not by itself imply an unaveraged sharp boundary law
+for kinetic minimizers or a bound on the ordered pair covariance of a
+successive constrained minimum.
+
+\head{Inputs and checks.}
+The radial estimates through Section~5 do not require the atomic
+exchange expansion. The trace application uses E, (W2) and (L4)
+from the
+\href{https://github.com/sunyrain/Large-Z-Exchange/tree/74891cc}{17 December preprint}
+and the integrated trace of a narrow spectral window as stated above.
+The companion Python and Lean files check finite identities, spectral
+sums and exponents. They do not establish the analytic estimates.
+\end{document}

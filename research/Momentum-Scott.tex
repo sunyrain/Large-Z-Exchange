@@ -1,0 +1,1196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Momentum density on the two atomic scales},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Momentum density on the two atomic scales}{title}
+\noindent{\color{navy}\LARGE\bfseries Momentum density on the two atomic scales\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Third and fourth moments in a neutral ground state\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\ph}{\mathrm{ph}}
+\newcommand{\mr}{m_{\rm H}}
+\newcommand{\ma}{m_{\rm TF}}
+\newcommand{\mo}{m_0}
+\newcommand{\mi}{m_Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\Mell}{\mathfrak M}
+\newcommand{\dist}{\mathfrak d}
+\newcommand{\Kconst}{\mathcal K}
+\newcommand{\coul}{\mathcal D}
+\newcommand{\GA}{\Gamma}
+\newcommand{\qe}{\mathrm{e}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Li}{\mathcal L}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sp}{\mathfrak S}
+\newcommand{\HSn}[1]{\|#1\|_{\HS}}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\medskip
+\noindent Let $M_s$ denote the sum of the moments of order $s$ of the
+electron momentum magnitudes, with physical momenta in atomic units.
+For a neutral atom with nuclear charge $Z$, two spin states and a point
+nucleus, our proposed asymptotics are
+\begin{align*}
+ M_3&=Z^3\left(\frac{32}{9\pi}\log Z+B+O(Z^{-\nu})\right),\\
+ M_4&=Z^4\left(\frac{5\pi^2}{3}+O(Z^{-\nu})\right)
+\end{align*}
+for some $\nu>0$. The first formula involves both the Thomas--Fermi
+momentum density and the full hydrogen spectrum. We give an integral
+for $B$ and an absolute estimate of the error in a formula for the
+momentum density itself. For $3<s<5$ the comparison also holds for
+the full one-body matrix in a weighted trace norm.
+
+\head{Inputs and comparison with previous work.}
+For the Thomas--Fermi momentum limit against tests see
+\href{https://arxiv.org/abs/1108.1944}{von Conta and Siedentop}.
+For the spatial strong Scott problem see
+\href{https://arxiv.org/abs/cond-mat/9503165}{Iantchenko, Lieb and Siedentop}
+and the \href{https://doi.org/10.1007/s11005-023-01631-9}{Scott review}.
+We give the matching argument below. The spectral window and Hartree
+estimates we use are from the research draft \emph{Nuclear-State} [U],
+Sections 3--5. We also use the usual neutral TF equation and its two
+tails. We do not use the two-time lemma for exchange or the proposed
+linear exchange coefficient.
+
+\section{Units and main statements}
+
+Take the nonrelativistic Hamiltonian, no external field, and any
+ensemble supported on its ground eigenspace. In units of $Z^2$
+Hartree and coordinates $z=Z x_{\ph}$ let
+\[
+ p=-i\nabla_z,\quad T=p^2/2,\quad H=T-|z|^{-1},\quad
+ \Pi=\one_{H<0},\quad
+ \HH_Z=\sum_{i=1}^Z H_i+Z^{-1}\sum_{i<j}|z_i-z_j|^{-1}.
+\]
+All one-body operators include both spins. Write $G$ for the one-body
+matrix of the interacting state, $0\le G\le1$, $\Tr G=Z$.
+Its spin-summed density in momentum space is $\mi(p)$, using
+the unitary Fourier transform with phase $-ip\cdot z$. We use $p$
+also for the Fourier variable. In particular
+\[
+                         M_s=Z^s\int_{\R^3}|p|^s\mi(p)\dd p .
+\]
+Define
+\begin{equation}
+ h=Z^{-1/3},\quad x=h^2 z,\quad k=p/h,\quad
+ V(x)=-\chi(|x|/a)/|x|,\quad a=\tfrac12(3\pi/4)^{2/3} .
+ \label{eq:units}
+\end{equation}
+Here $\chi''(r)=\chi(r)^{3/2}r^{-1/2}$, $\chi(0)=1$, $\chi(\infty)=0$,
+with the positive neutral solution. In particular $-V\le |x|^{-1}$,
+$-V=|x|^{-1}+O(1)$ at zero and $-V\asymp |x|^{-4}$ at infinity.
+Our three comparison densities are
+\begin{align}
+ \ma(k)&=\frac2{(2\pi)^3}\int_{\R^3}\one_{\{|k|^2/2+V(x)<0\}}\dd x,\nonumber\\
+ \mr(p)&=\frac{16}{\pi^2}\sum_{n=1}^\infty
+                  \frac{n^5}{(1+n^2|p|^2)^4},\qquad
+ \mo(p)=\frac8{3\pi^2}|p|^{-6}.
+ \label{eq:densities}
+\end{align}
+The first has mass one. The second is the momentum density of
+$\Pi$, of infinite total mass. The third is the common part to
+subtract in matching the first two, once the first is rescaled.
+
+\begin{theorem}[Absolute matching]\label{thm:match}
+Uniformly over all ground-state ensembles, for some $\nu>0$,
+\begin{align}
+ \int_{\R^3}\left|h^6\mi(hk)-\ma(k)\right|\dd k
+    &\le C h^{3/35},\label{eq:tf}\\
+ \int_{\R^3}|p|^3
+  \left|\mi(p)-h^{-6}\ma(p/h)-\mr(p)+\mo(p)\right|\dd p
+    &\le C h^\nu .\label{eq:composite}
+\end{align}
+One may use $\nu=1/560$ in \eqref{eq:composite}.
+For every $3<s<5$ there is $\nu_s>0$ such that
+\begin{equation}
+ \left\||p|^{s/2}(G-\Pi)|p|^{s/2}\right\|_{\Sp_1}
+                                  \le C_s h^{\nu_s}.
+ \label{eq:matrix}
+\end{equation}
+The weighted positive operators are defined by their factorizations
+and have finite trace individually in \eqref{eq:matrix}.
+\end{theorem}
+
+\begin{theorem}[Moments]\label{thm:mom}
+Set
+\begin{align}
+ \Mell(s)&=\frac{16}{3\pi}\Gamma((s+3)/2)\Gamma((5-s)/2)\zeta(s-2),
+ \label{eq:mell}\\
+ B&=\frac{32}{3\pi}\left(\gamma_{\rm E}+\frac34\right)
+     +\frac{16}{3\pi}\left[\frac13-\log2+
+       \int_0^\infty\frac{\chi(r/a)^3-\one_{\{r<1\}}}{r}\dd r\right].
+ \label{eq:B}
+\end{align}
+Then for each fixed $s$ in the indicated ranges,
+\begin{align}
+ M_s/Z^{1+2s/3}&=\int |k|^s\ma(k)\dd k+O_s(h^{\nu_s})
+                              &&(0\le s<3),\label{eq:low}\\
+ M_3/Z^3&=\frac{32}{3\pi}\log(1/h)+B+O(h^{1/560}),\label{eq:three}\\
+ M_s/Z^s&=\Mell(s)+O_s(h^{\nu_s}) &&(3<s<5).\label{eq:upper}
+\end{align}
+Here $\gamma_{\rm E}$ is Euler's constant and $\nu_s>0$ may
+decrease from line to line. In the interval $3-1/560<s<3$
+there is also a term of order $Z^s$,
+\begin{equation}
+ M_s=Z^{1+2s/3}\int |k|^s\ma(k)\dd k+
+                 Z^s\left(\Mell(s)+O_s(h^{\nu_s})\right)
+ \label{eq:twoterm}
+\end{equation}
+with the continued zeta function. This small interval is a sufficient
+range obtained from the estimates, with no claim of sharpness.
+\end{theorem}
+
+The fourth moment gives $\Mell(4)=10\zeta(2)=5\pi^2/3$.
+The coefficient of $\log Z$ in $M_3/Z^3$ is one third of that
+of $\log(1/h)$. The assertions concern expectations in exact
+nonrelativistic states. They do not control a change in the ground
+state under a relativistic perturbation.
+
+\section{Control of the exterior in the nuclear coordinates}\label{sec:outer}
+
+For $P=G,\Pi$ write $\rho_P$ for its spin-summed spatial density
+and use a column factor $F$ with $P=FF^*$. Thus $\rho_P(z)=\|F(z)\|^2$,
+where the norm sums all column and spin labels. For the physical state
+take $F$ to be a purification with the first particle distinguished,
+multiplied by $\sqrt Z$, and for $\Pi$ take an orthonormal basis of
+negative states as columns. Norms of vector-valued functions below
+include all these labels. For the physical state the column equation is
+\begin{equation}
+ (T+D+W) F=vF,\qquad v=|z|^{-1},\qquad
+ W=Z^{-1}\sum_{j=2}^Z |z-z_j|^{-1}.
+ \label{eq:column}
+\end{equation}
+Here $D$ is the Hamiltonian of the remaining particles minus the
+neutral ground energy in the same units. It is nonnegative by the
+variational principle with one extra electron sent to infinity.
+It is independent of $z$. For $\Pi$ take $W=0$ and $D$ the positive
+diagonal matrix of binding energies. At fixed $Z$ the operator domain
+is $H^2$, by Hardy's inequality in the relative coordinates and
+interpolation. All initial identities for the infinite family of
+hydrogen columns can be applied to finite shell sums first.
+
+\head{Spectral input and the count.}
+Put
+\[
+ S=\Pi(1-G)\Pi+(1-\Pi)G(1-\Pi).
+\]
+Then $(G-\Pi)^2\le S$ and
+$G-\Pi=S+\Pi(G-\Pi)+(G-\Pi)\Pi$. With $D_R=\one_{|z|<R}$ and $R\ge1$,
+we use the following bound for any $a_0>0$ from [U], Sections 4--5,
+\begin{equation}
+ \Tr D_R S D_R\le C\left[
+  (1+h^4/a_0^2)(a_0 R^{5/2}+a_0^{3/2}R^3)+h/a_0\right].
+ \label{eq:spectral}
+\end{equation}
+In those sections the bounded perturbation has norm $O(h^2)$ and the
+excess energy above the shifted spectral minimum is $O(h)$.
+The spectral bound includes the continuum on the positive side of
+zero. For both $G$ and $\Pi$ we give a count estimate that
+does not require a pointwise asymptotic at large distances.
+
+\begin{lemma}\label{lem:count}
+For either $P$ there are uniform bounds
+\begin{equation}
+ \int_{|z|\le R}\rho_P(z)\dd z\le C R^{3/2}\quad(R\ge1),
+ \qquad \sup_z\rho_P(z)\le C .
+ \label{eq:count}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is an argument using only \eqref{eq:column} and the Pauli
+constraint. For a compactly supported real cutoff $f$, testing with
+$f^2 F$ gives
+\begin{equation}
+ \tfrac12\|\nabla(f F)\|_2^2
+   \le\int(v f^2+\tfrac12|\nabla f|^2)\rho_P .
+ \label{eq:grad}
+\end{equation}
+For the symbol $P=\Pi$ use any finite partial sum until the end.
+To bound the density on bounded sets independently of total mass,
+first take a cutoff equal to one on a ball of radius $R\ge1$ and
+zero outside $2R$, with derivative bounded by $C/R$. The
+kinetic inequality $\int \rho_{f P f}^{5/3}\le C\|\nabla(f F)\|_2^2$
+follows by the plane-wave split of [U], Section 5, as $0\le f P f\le1$.
+Young's inequality on $v f^2\rho_P$ gives an arbitrarily small multiple
+of $\int(f^2\rho_P)^{5/3}$ plus $C\int_{|z|<2R}v^{5/2}\le C\sqrt R$.
+With $N(R)=\int_{|z|<R}\rho_P$, H\"older now gives
+\[
+           R^{-2}N(R)^{5/3}
+                    \le C(\sqrt R+R^{-2}N(2R)).
+\]
+The supremum $U=\sup_{R\ge1}R^{-3/2}N(R)$ is finite for finite mass.
+Thus $U^{5/3}\le C(1+U)$ and $U\le C$. This proves the count also
+in the limit of increasing finite sums.
+
+In distributions $\Delta\rho_P\ge-4v\rho_P$ by \eqref{eq:column}.
+For $r=|z|\ge2$ the mean value estimate on a ball of radius
+$c\sqrt r$ gives $\rho_P(z)\le C r^{-3/2}N(2r)\le C$.
+For instance apply the subharmonic mean value inequality to
+$\rho_P(y)\exp(Ct/\sqrt r)$ in four variables $(y,t)$.
+On $r_0\le r\le2$ the same proof gives $C_{r_0}$.
+Inside $r_0<1/4$ the function
+$\max_{|y|=r_0}\rho_P(y)+2\max_{|y|\le r_0}\rho_P(y)(r_0-r)$
+dominates by the maximum principle, since its Laplacian is
+$-4\max_{|y|\le r_0}\rho_P(y)/r$. Absorb the last term.
+For a finite system boundedness and continuity needed in this argument
+follow initially with nonuniform constants from $H^2$ in the
+distinguished coordinate with values in the remaining Hilbert space.
+The density bounds pass to increasing sums.
+\end{proof}
+
+\head{Controlling the squared kinetic operator.}
+For any real smooth cutoff $f$ with bounded derivatives, putting
+$u=fF$ gives
+\begin{equation}
+ \|T u\|_2\le \|v u+[T,f]F\|_2.
+ \label{eq:reptest}
+\end{equation}
+Indeed test $(T+D+W)u$ against $Tu$ and take real parts. The $D$ term
+is nonnegative by the joint spectral theorem. The contribution from
+$W$ is nonnegative too. To see this, replace each inverse distance
+by $(|z-z_j|^2+\epsilon^2)^{-1/2}$. The resulting $W_\epsilon$
+has $\Delta_z W_\epsilon\le0$, and
+\[
+ \Re\langle Tu,W_\epsilon u\rangle
+ =\tfrac12\int W_\epsilon|\nabla u|^2
+       -\tfrac14\int(\Delta_z W_\epsilon)|u|^2\ge0 .
+\]
+Here the integrals include all remaining variables. Pass on the left
+by dominated convergence and Hardy at each pole. This sign uses the
+actual ground-state equation. Taking $f=1$ and summing on dyadic
+annuli by \eqref{eq:count} yields
+\begin{equation}
+                           \|T F\|_2^2\le\int v^2\rho_P\le C .
+ \label{eq:global}
+\end{equation}
+
+Let $\psi_R$ be one on $|z|\le R$, zero outside $2R$, between zero
+and one and with derivatives of order $j=1,2$ bounded by $C_j R^{-j}$.
+For $R\ge1$ we have
+\begin{equation}
+                   \|T(1-\psi_R) F\|_2^2\le C R^{-1/2}.
+ \label{eq:ext}
+\end{equation}
+The potential contribution in \eqref{eq:reptest} is bounded in square
+by $\sum_{j\ge0} C(2^j R)^{-1/2}$. On the transition annulus,
+\eqref{eq:grad} with a slightly larger annular cutoff gives
+$\int|\nabla F|^2\le C R^{1/2}$, hence the squared commutator
+costs at most $C(R^{-3/2}+R^{-5/2})$. All estimates are uniform in
+the hydrogen truncation. They also justify the indicated
+Hilbert--Schmidt factorizations for the full projector.
+
+\section{Comparison above a momentum threshold}
+
+Let $E_t=\one_{\{|p|>t\}}$ for $t>0$. We use two elementary estimates,
+valid with $P=G,\Pi$,
+\begin{align}
+ \Tr E_t P E_t &\le C t^{-3} \qquad(0<t\le1),\label{eq:weak3}\\
+ \|E_t(G-\Pi)E_t\|_{\Sp_1}
+                 &\le C t^{-3}(h/t)^{1/14}\qquad(h\le t\le1).
+ \label{eq:lowtrace}
+\end{align}
+First split $F$ with $\psi_R$ at $R=t^{-2}$. The inner part has
+squared norm at most $C R^{3/2}$ by \eqref{eq:count}. After $E_t$
+the exterior has squared norm at most $C t^{-4}R^{-1/2}$ by
+\eqref{eq:ext}. Both are $O(t^{-3})$, proving \eqref{eq:weak3}.
+
+For the comparison let $b=h/t\le1$, $L=b^{-2/7}$ and $R=L t^{-2}$.
+The exterior cost in squared norm after $E_t$ is now
+$C t^{-3} L^{-1/2}$. In particular
+$\|E_t\psi_R F\|_2\le C t^{-3/2}$ by \eqref{eq:weak3}.
+Here the norm is the Hilbert--Schmidt norm of the column operator.
+On replacing $P$ by $\psi_R P\psi_R$ between the projections $E_t$,
+the cost in trace norm is therefore at most $C t^{-3}L^{-1/4}$
+by the product inequality for Hilbert--Schmidt operators.
+
+In \eqref{eq:spectral} on the ball of radius $2R$ take
+$a_0=t^2 b^{6/7}$. Then $h^2\le a_0$, $a_0 R\le1$ and
+\[
+     t^3\Tr \psi_R S\psi_R
+     \le C\big(b^{6/7}L^{5/2}+t^2 b^{1/7}\big)
+     \le C b^{1/7}.
+\]
+Use the two identities for $S$ before \eqref{eq:spectral}. The pure
+$S$ term in the compressed difference has trace norm at most this
+trace before multiplication by $t^3$. The two cross terms together
+cost at most
+\[
+       2\|E_t\psi_R\Pi\|_{\HS}(\Tr\psi_R S\psi_R)^{1/2}
+                  \le C t^{-3} b^{1/14}.
+\]
+This proves \eqref{eq:lowtrace}. It will be important that this is a
+bound on the \emph{whole} subspace above $t$, including off-diagonal
+momenta. We next refine the comparison beyond $t=1$.
+
+\section{Large momenta and the Coulomb singularities}\label{sec:high}
+
+With $a,b$ denoting spin labels, define $J_t$ by the Fourier kernel
+\begin{equation}
+ J_t(p,a;q,b)=\frac{8\zeta(3)}{\pi^2}\delta_{ab}
+     \frac{\one_{\{|p|>t,\ |q|>t\}}}{|p|^4 |q|^4}.
+ \label{eq:J}
+\end{equation}
+It has rank two. We prove a comparison with relative control uniformly
+at arbitrarily high cutoffs.
+
+\begin{prop}\label{prop:high}
+For $t\ge1$,
+\begin{align}
+ t^5\|E_t G E_t-J_t\|_{\Sp_1}&\le C(t^{-1/2}+h^{1/28}),\label{eq:rank}\\
+ t^5\|E_t \Pi E_t-J_t\|_{\Sp_1}&\le C t^{-1/2},\label{eq:rankref}\\
+ t^5\|E_t(G-\Pi)E_t\|_{\Sp_1}&\le C h^{1/154}.
+ \label{eq:powerhigh}
+\end{align}
+In particular the fifth moment in an interacting ground state is
+infinite for every sufficiently large $Z$.
+\end{prop}
+
+\head{Traces at coincidence.}
+We give details since the interaction has $Z-1$ singularities in
+\eqref{eq:column}. A useful general bound for any positive contraction
+$A$ on one-particle spinors with finite mass and
+$d=\Tr T A T<\infty$ is
+\begin{equation}
+                        \sup_x\rho_A(x)\le C d^{3/4}.
+ \label{eq:eval}
+\end{equation}
+For each spin evaluate the columns of $A^{1/2}$ below frequency $s$
+at cost $C s^3$ in squared norm by the contraction. On the remaining
+frequencies use Fourier Cauchy--Schwarz with
+$\int_{|p|>s}|p|^{-4}\dd p=C/s$, at cost $C d/s$. Take $s=d^{1/4}$
+or pass to a limit. These computations use continuous evaluation
+of the $H^2$ columns.
+
+For the physical state denote its spin-summed ordered pair density by
+$n_2(z,y)$. Condition on the position $y$ of a labelled particle.
+The remaining particles have a mixed antisymmetric state of total
+probability one for $\rho_G(y)\dd y$-almost every $y$, including
+the spin of the fixed particle among the discarded labels.
+Let $A_y$ be its one-body matrix, a positive contraction. Then
+\begin{equation}
+ n_2(z,y)=\rho_G(y)\rho_{A_y}(z),\qquad
+ \int \rho_G(y) A_y\dd y=(Z-1)G.
+ \label{eq:pair}
+\end{equation}
+These identities follow by summing over the two labelled particles.
+The second also holds when tested with nonnegative quadratic forms
+by monotone approximation. In the first take the representative
+continuous in $z$ for almost every $y$. It agrees with evaluating
+$F(z)$ at $z=z_j$ for the other-particle coordinate $z_j=y$ in the
+squared norm. Indeed at fixed values of the remaining variables the
+column belongs to $H^2_z$ almost everywhere, and the bound on point
+evaluation by that norm allows integration of the trace. This
+description needs no joint regularity across all coincidences.
+
+By \eqref{eq:eval}, \eqref{eq:global} and H\"older,
+\[
+ \int\rho_G(y)\sup_z\rho_{A_y}(z)\dd y
+ \le C Z^{1/4}\left(\int\rho_G(y)\Tr T A_y T\dd y\right)^{3/4}
+ \le C Z .
+\]
+In particular on $|z|\le2$,
+\begin{equation}
+ \|\one_{\{|z|\le2\}} WF\|_2^2
+ \le \frac1Z\int_{\R^3}\int_{|z|\le2}
+                  \frac{n_2(z,y)}{|z-y|^2}\dd z\dd y\le C .
+ \label{eq:w}
+\end{equation}
+For the first step use $(\sum_{j\ne1}a_j)^2\le Z\sum_{j\ne1}a_j^2$.
+The estimate uses the bounded integral of the inverse square over a
+fixed ball uniformly in the pole.
+
+For the diagonal split at radius $2R$, $R\ge1$. Inside, use
+\eqref{eq:count} on the first H\"older factor, giving
+$C R^{3/8}Z^{3/4}$. Outside, use \eqref{eq:eval} on the contraction
+$(1-\psi_R) A_y (1-\psi_R)$, whose value there is unchanged.
+By \eqref{eq:pair} and \eqref{eq:ext} its integrated $d$ with
+weight $\rho_G(y)$ is at most $C Z R^{-1/2}$. Thus for $R=Z^{1/3}$
+\begin{equation}
+ \frac1Z\int n_2(y,y)\dd y
+       \le C(Z^{-1/4}R^{3/8}+R^{-3/8})\le C Z^{-1/8}.
+ \label{eq:pairdiag}
+\end{equation}
+
+\head{The Fourier source.}
+Use the homogeneous bound
+\begin{equation}
+ \left\|\nabla_z\left(\frac{f(z)-f(y)}{|z-y|}\right)\right\|_2
+                     \le C\|\Delta_z f\|_2,\qquad f\in H^2(\R^3).
+ \label{eq:pole}
+\end{equation}
+The term with $\nabla f$ uses the three-dimensional Hardy inequality.
+For the other term integrate on rays from $y$ and apply the
+one-dimensional Hardy inequality to $f(y+r\omega)-f(y)$,
+giving
+$\int|f-f(y)|^2|z-y|^{-4}\dd z\le
+ 4\int|\nabla f|^2|z-y|^{-2}\dd z$.
+One may start with smooth functions and pass by $H^2$ convergence.
+The bound holds for vector values and for variable poles fixed in
+the other coordinates.
+
+Using the Fourier transform $\sqrt{2/\pi}\,|p|^{-2}$ of $v$, away
+from zero write
+\begin{equation}
+ \widehat{(v-W)F}(p)=\frac{\sqrt{2/\pi}}{|p|^2}
+  \left(F(0)-\frac1Z\sum_{j=2}^Z e^{-ip\cdot z_j}F(z_j)\right)+U(p),
+ \qquad \int |p|^2\|U(p)\|^2\dd p\le C .
+ \label{eq:source}
+\end{equation}
+Here $F(z_j)$ means evaluation in the distinguished coordinate.
+The sum is absent for $\Pi$. For the remainder use \eqref{eq:pole}
+at each pole and the triangle inequality, then \eqref{eq:global}.
+The subtracted terms need only be transformed as distributions
+away from zero. Equivalently transform their square-integrable
+gradients first. For each $p$ the squared norm of the sum including
+$1/Z$ is at most
+$Z^{-1}\sum_{j=2}^Z\|F(z_j)\|^2=Z^{-1}\int n_2(y,y)\dd y$,
+bounded by \eqref{eq:pairdiag}.
+
+\head{Resolvent and the nuclear value.}
+By \eqref{eq:w}, \eqref{eq:column} and \eqref{eq:global},
+$\int_{|z|<2}\|D F(z)\|^2\dd z\le C$. For the reference this follows
+also from $D\le1/2$ and the local count.
+There is a common modulus
+\begin{equation}
+                      \|F(z)-F(y)\|\le C|z-y|^{1/2}
+ \label{eq:modulus}
+\end{equation}
+by Fourier Cauchy--Schwarz with the integral
+$\int |\exp(ip\cdot(z-y))-1|^2 |p|^{-4}\dd p=C|z-y|$ and
+\eqref{eq:global}. This argument for finite hydrogen truncations
+passes to the limit by summing squares.
+For $|p|\ge1$ and $Q_p=(1+2D/|p|^2)^{-1}$ it follows that
+\[
+                   \|(1-Q_p)F(0)\|\le C |p|^{-1/2}.
+\]
+Indeed replace $F(0)$ by its average on a ball of radius $1/|p|$ at
+that cost. The average has $D$ norm bounded by $C|p|^{3/2}$ by
+Cauchy--Schwarz, and $1-Q_p\le 2D/|p|^2$ by spectral calculus.
+
+Fourier transform \eqref{eq:column} and multiply the source by
+$2 Q_p/|p|^2$. For $\Pi$ the calculation can first be made on finite
+sets of columns. By \eqref{eq:source} and $\|Q_p\|\le1$ we get
+\begin{equation}
+ \left\|\one_{\{|p|>t\}}\left(\widehat F(p)
+       -\sqrt{8/\pi}\,|p|^{-4}F(0)\right)\right\|_2
+              \le C t^{-5/2}(t^{-1/2}+Z^{-1/16}),\qquad t\ge1 ,
+ \label{eq:profile}
+\end{equation}
+with the $Z$ term omitted for $\Pi$. In fact the term from $U$ costs
+at most $2 t^{-3}$ and the oscillating sum is controlled by
+\eqref{eq:pairdiag}. The sum respects the antisymmetry in the
+remaining particles, as needed for the action of $Q_p$.
+
+The spin matrix of $\Pi$ at $(0,0)$ is $\pi^{-1}\zeta(3)I_2$ by the
+hydrogen values in [U], Section 3. At the origin the spin matrix of
+$G$ differs by at most $C h^{1/28}$. To see this, take $R=1$ and
+$a_0=h^{1/2}$ in \eqref{eq:spectral} and apply the same trace
+inequality as for \eqref{eq:lowtrace}, now inside $D_1$. This gives
+$\|D_1(G-\Pi)D_1\|_{\Sp_1}\le C h^{1/4}$.
+The diagonal spin matrices have the same $L^1$ bound on their
+difference by trace duality with matrix multiplication operators.
+They have a common $1/2$-H\"older bound by \eqref{eq:modulus}
+and \eqref{eq:count}. Average on the ball of radius $h^{1/14}$
+to obtain the claimed point estimate.
+
+Taking the products of the factors in \eqref{eq:profile} proves
+\eqref{eq:rank}--\eqref{eq:rankref}, since
+$Z^{-1/16}=h^{3/16}$. For $1\le t\le h^{-1/77}$ use
+\eqref{eq:lowtrace} at one and then compress to $E_t$. This gives
+$t^5 h^{1/14}\le h^{1/154}$. For larger $t$ the two rank estimates
+give \eqref{eq:powerhigh}. In particular
+\[
+  t^5\Tr E_t G E_t
+       =\frac{64\zeta(3)}{5\pi}+O(t^{-1/2}+h^{1/28}).
+\]
+For $h$ sufficiently small the left side stays bounded away from
+zero at large $t$. Integrating the tail against $5t^4\dd t$ proves
+the divergence and completes Proposition~\ref{prop:high}. \hfill$\square$
+
+\head{Proof of the weighted trace comparison.}
+For $P=G,\Pi$ we now have
+\[
+ \Tr E_t P E_t\le C
+ \begin{cases}
+ t^{-3},&0<t\le1,\\
+ t^{-5},&t\ge1.
+ \end{cases}
+\]
+Thus for $3<s<5$ the column $|p|^{s/2}F$ is Hilbert--Schmidt.
+The squared norm contributed below $b<1$ is $O_s(b^{s-3})$
+and above $1/b$ it is $O_s(b^{5-s})$, by dyadic summation.
+These estimates apply first to finite subsets of the hydrogen
+columns, uniformly, and then to all columns. Compress each weighted
+matrix to $b<|p|\le1/b$ at total cost
+$O_s(b^{(s-3)/2}+b^{(5-s)/2})$ in trace norm. On the retained range
+bound the difference by $C b^{-s-3}(h/b)^{1/14}$ by
+\eqref{eq:lowtrace}. With $b=h^{1/256}$ all errors save powers,
+which proves \eqref{eq:matrix}.
+
+\section{Momentum on the Thomas--Fermi scale}\label{sec:tf}
+
+We give a quantitative argument for \eqref{eq:tf} at the level of
+trace ideals. In $x$ coordinates the momentum is $k=-ih\nabla_x$.
+For a one-body matrix $A$ write $\sigma_A=h^3\rho_A$ in these
+coordinates and put
+\[
+ \coul(\rho)=\tfrac12\iint \frac{\rho(x)\rho(y)}{|x-y|}\dd x\dd y ,
+ \qquad
+ \calA_h(A)=h^3\Tr(k^2/2-|x|^{-1})A+\coul(\sigma_A).
+\]
+This functional equals $h$ times the nuclear Hartree functional of
+[U], Section 5. Thus for all contractions $0\le A\le1$ of trace $Z$
+and finite kinetic energy,
+\begin{equation}
+                \calA_h(G)\le \calA_h(A)+C h^2 .
+ \label{eq:hartree}
+\end{equation}
+The constant is uniform. This comparison uses the ensemble upper
+bound and the indirect repulsion bound of that section.
+
+Use phase measure $\dd\omega=(2\pi)^{-3}\dd x\,\dd k$, and
+\[
+ f_0(x,k)=2\one_{\{|k|^2/2+V(x)<0\}},\qquad
+ \sigma_f(x)=\int f(x,k)\frac{\dd k}{(2\pi)^3}.
+\]
+Then $\sigma_{f_0}=(-2V)^{3/2}/(3\pi^2)$ has mass one,
+$V=-|x|^{-1}+\sigma_{f_0}*|\cdot|^{-1}$ by the TF equation.
+For $0\le f\le2$ of mass one with finite energy define
+\[
+ \mathcal F(f)=\int (|k|^2/2-|x|^{-1}) f\,\dd\omega+\coul(\sigma_f).
+\]
+Linearity and positivity of the Coulomb form give
+\begin{equation}
+ \mathcal F(f)-\mathcal F(f_0)
+   =\int \left||k|^2/2+V(x)\right|\,|f-f_0|\dd\omega+
+                       \coul(\sigma_f-\sigma_{f_0}) .
+ \label{eq:semipos}
+\end{equation}
+
+\head{Packets.}
+Fix a real radial smooth function $g$ supported on the unit ball of
+norm one in $L^2$. For $l=h^{4/5}$ use
+\[
+  g_{x,k}(y)=l^{-3/2}g((y-x)/l)\exp(ik\cdot y/h),\qquad
+  P_{x,k}=|g_{x,k}\rangle\langle g_{x,k}|\otimes I_2 .
+\]
+The resolution of the identity is
+$h^{-3}\int P_{x,k}\dd\omega=1$, by Plancherel. Form
+\[
+  f(x,k)=\Tr P_{x,k}G,\qquad
+  A_0=h^{-3}\int (f_0/2)P_{x,k}\dd\omega .
+\]
+Then $0\le f\le2$ has mass one and $0\le A_0\le1$ has trace $Z$.
+The spatial densities $\sigma_f,\sigma_{A_0}$ are respectively
+$\sigma_G,\sigma_{f_0}$ smoothed by the probability
+$\eta_l(y)=l^{-3}|g(y/l)|^2$. In either comparison the packet
+kinetic energy exceeds the original by
+$h^2\|\nabla g\|_2^2/(2l^2)$, by the product rule and Plancherel.
+Here the comparison for $G$ is from the matrix to $f$, and that for
+$f_0$ is from the classical law to $A_0$.
+
+Smoothing decreases the Coulomb form by convexity and translation
+invariance. By Newton's theorem the loss of nuclear attraction is at
+most $\int_{|x|<l}\sigma(x)|x|^{-1}\dd x$ with the original density.
+Both original densities have mass at most $C r^{3/2}$ on any ball
+of radius $r$ about zero. For $\sigma_G$ this follows from
+\eqref{eq:count}, using the bounded density for nuclear radii below one.
+For $\sigma_{f_0}$ it follows from $-V\le |x|^{-1}$.
+So the loss is at most $C\sqrt l$ by dyadic summation. In particular
+\[
+ \mathcal F(f)\le\calA_h(G)+C h^{2/5}
+       \le\calA_h(A_0)+C h^{2/5}\le\mathcal F(f_0)+C h^{2/5}.
+\]
+
+\head{A trace estimate.}
+For $0<d\le1$ the phase volume of
+$-d<|k|^2/2+V(x)<0$ is $O(d^{3/4})$.
+Inside $|x|<d^{-1/4}$ use the bound $C d\sqrt{-V(x)}$
+on the momentum volume and integrate the two TF tails.
+Outside use the bound $C(-V)^{3/2}$.
+From \eqref{eq:semipos}, separating the holes in the occupied
+region at this energy width $d=h^{8/35}$, we obtain
+\begin{equation}
+  h^3\Tr (1-G) A_0=h^3\Tr G(1-A_0)
+        \le C(d^{3/4}+h^{2/5}/d)\le C h^{6/35}.
+ \label{eq:hole}
+\end{equation}
+The traces here and below are paired form traces. For example the
+first equals the integral of $2-f$ on the occupied region after
+multiplication by $h^3$ as displayed on the left. The equality
+follows from the equal traces of $G,A_0$. Write
+$G-A_0=G(1-A_0)-(1-G)A_0$.
+Split each product at the square root of its trace-class factor.
+Using the Hilbert--Schmidt product bound and the contractions gives
+\begin{equation}
+                 h^3\|G-A_0\|_{\Sp_1}\le C h^{3/35}.
+ \label{eq:bulk}
+\end{equation}
+
+Taking diagonal traces after Fourier transformation costs at most
+this trace distance. The scaled momentum density of $G$ is
+$h^6\mi(hk)$, that of $A_0$ is $\ma$ convolved with the probability
+$(l/h)^3|\widehat g(l\,\cdot/h)|^2$. This smoothing has $L^1$ cost
+at most $C h/l$. Indeed translating a ball in momentum by $v_0$
+costs in volume at most its surface area times $|v_0|$.
+After integrating the radii $\sqrt{-2V(x)}$ of the occupied balls,
+the required integral is bounded by $C\int|V(x)|\dd x<\infty$
+by the two tails. The first absolute moment of the packet is
+$O(h/l)$. This proves \eqref{eq:tf}.
+
+\section{The hydrogen momentum density}\label{sec:hydrogen}
+
+For completeness we give the normalization of Fock's
+\href{https://www.physics.smu.edu/scalise/P5382fa15/fock.pdf}{stereographic construction}.
+Work with one spin on shell $n$ of energy $-1/(2n^2)$ and let
+$f(q)$ be the momentum wavefunction in the variable $q=np$,
+including the unitary factor $n^{-3/2}$. The equation becomes
+\[
+              (1+|q|^2)f(q)=\frac n{\pi^2}
+                            \int\frac{f(q')}{|q-q'|^2}\dd q' .
+\]
+Use $d(q)=2/(1+|q|^2)$ and $\omega(q)=(d(q)q,d(q)-1)\in S^3$.
+The surface measure is $\dd\sigma=d^3\dd q$ and
+$|\omega-\omega'|^2=d(q)d(q')|q-q'|^2$. Put $f(q)=d(q)^2 u(\omega)$.
+The equation becomes
+\[
+                    u(\omega)=\frac n{2\pi^2}
+                          \int_{S^3}\frac{u(\omega')}{|\omega-\omega'|^2}
+                                            \dd\sigma(\omega') .
+\]
+This equivalence holds on the energy form domain. Indeed
+$\int |u|^2\dd\sigma=\tfrac12\int(1+|q|^2)|f|^2\dd q$,
+and the spherical operator is bounded by the integrable absolute row
+bound. The Coulomb identity extends from smooth compact tests by Hardy
+and the same norm relation. Conversely an $L^2(S^3)$ solution gives
+a weak eigenvector of the hydrogen operator, hence an eigenvector.
+
+On this eigenspace the transform is unitary by the virial identity
+$\int|q|^2|f(q)|^2\dd q=\int|f(q)|^2\dd q$. For example differentiate
+the expectation in a normalized bound state under dilations and
+use the value of its energy. This applies to linear combinations
+in the same shell. The spherical subspace has dimension $n^2$ by
+the usual hydrogen multiplicities. It is invariant under rotations
+of $S^3$, so its diagonal density is constant almost everywhere
+and equals $n^2/(2\pi^2)$ by integration. The assertion follows
+also by averaging this density over all rotations. Multiplying by
+$d^4$, returning to $p$ and summing over spins gives the $n$th term
+of \eqref{eq:densities}.
+This proves the formula for $\mr$ without a choice of angular basis.
+
+The small-momentum and large-momentum bounds needed for matching are
+\begin{equation}
+ \mr(p)=\mo(p)+O(|p|^{-5})\quad(0<|p|\le1),\qquad
+ \ma(k)=\mo(k)+O(|k|^{-8})\quad(|k|\ge1).
+ \label{eq:common}
+\end{equation}
+For the first use $g(u)=u^5/(1+u^2)^4$, with integral $1/6$ and
+integrable derivative. The Riemann sum
+$|p|\sum_{n\ge1}g(n|p|)$ has error $O(|p|)$.
+For the second the occupied spatial ball at fixed momentum has
+radius $2/|k|^2+O(|k|^{-4})$ as $|k|\to\infty$ by the TF expansion
+at zero. Its monotonicity follows from that of $\chi$.
+The coefficients of the two inverse sixth powers are identical.
+
+\section{Matching and the moment at the transition}
+
+Define $R_h=\mi-h^{-6}\ma(\cdot/h)-\mr+\mo$ and choose
+$t=h^{39/40}$. On $|p|<t$ use \eqref{eq:tf} and \eqref{eq:common}.
+For $3-1/560<s\le3$,
+\begin{equation}
+              \int_{|p|<t}|p|^s |R_h(p)|\dd p
+          \le C_s\left(t^s h^{-3+3/35}+t^{s-2}\right).
+ \label{eq:smallmatch}
+\end{equation}
+For $|p|>t$ the total cost from the classical difference by
+\eqref{eq:common} is at most $C_s h^2 t^{s-5}$. The cost of
+$\mi-\mr$ on each dyadic annulus of lower radius $r\in[t,1]$
+is at most $C_s r^{s-3}(h/r)^{1/14}$ by \eqref{eq:lowtrace}.
+Indeed the absolute diagonal integral on a measurable set is bounded
+by the trace norm of the compression, by testing its sign. This works
+in momentum space as well as in position space. Truncate the last
+annulus at one. Summing, then using \eqref{eq:powerhigh} above one,
+gives
+\begin{equation}
+   \int_{|p|>t}|p|^s |R_h(p)|\dd p
+     \le C_s\left(h^2 t^{s-5}+ t^{s-3}(h/t)^{1/14}+h^{1/154}\right).
+ \label{eq:largematch}
+\end{equation}
+At $s=3$ the middle term is $h^{1/560}$. All terms save powers
+throughout the stated interval. This proves \eqref{eq:composite}
+and completes Theorem~\ref{thm:match}.
+
+\head{The other moments.}
+For $0\le s<3$ consider the scaled law $h^6\mi(hk)$ of total mass
+one. Its mass above $|k|=u$ for $u\ge1$ is at most $C u^{-3}$
+by \eqref{eq:weak3} and Proposition~\ref{prop:high}.
+The same holds for $\ma$ by \eqref{eq:common}. Truncate the moment
+at $u=h^{-1/70}$ and use \eqref{eq:tf} inside, to get
+$O_s(u^{s-3}+u^s h^{3/35})$ error. This gives \eqref{eq:low}.
+For $3<s<5$, take traces in \eqref{eq:matrix}. By positivity,
+\[
+ \int |p|^s\mr(p)\dd p=\frac{64}{\pi}\sum_{n=1}^\infty
+     n^{2-s}\int_0^\infty\frac{u^{s+2}}{(1+u^2)^4}\dd u=\Mell(s).
+\]
+The radial integral is $\Gamma((s+3)/2)\Gamma((5-s)/2)/12$, proving \eqref{eq:upper}.
+
+For $2<\Re s<5$, the continuation of this expression is given by
+\begin{equation}
+  \int_{|p|<1}|p|^s(\mr-\mo)\dd p+
+           \int_{|p|\ge1}|p|^s\mr\dd p+\frac{32}{3\pi(s-3)} .
+ \label{eq:meromorphic}
+\end{equation}
+Indeed the two integrals are holomorphic there by
+\eqref{eq:common} and the $|p|^{-8}$ bound at infinity.
+On $3<\Re s<5$ this is precisely the original integral.
+For $2<s<3$ the last term instead equals
+$-\int_{|p|\ge1}|p|^s\mo(p)\dd p$. Thus
+$\int|p|^s(\mr-\mo)\dd p=\Mell(s)$ there. Applying
+\eqref{eq:smallmatch}--\eqref{eq:largematch} gives \eqref{eq:twoterm}.
+
+\head{The constant at order three.}
+Taking the regular part of \eqref{eq:meromorphic} at $s=3$ gives
+\[
+ B_{\rm H}=\lim_{\epsilon\downarrow0}
+   \left(\int_{|p|>\epsilon}|p|^3\mr(p)\dd p
+                            -\frac{32}{3\pi}\log(1/\epsilon)\right)
+          =\frac{32}{3\pi}\left(\gamma_{\rm E}+\frac34\right).
+\]
+The logarithmic derivative of the two gamma factors at three is
+$\tfrac12(1+1/2)=3/4$ by their recurrence. Equivalently integrate
+$64g(u)/\pi$ against $\sum_{1\le n\le u/\epsilon}1/n$ and use the
+harmonic number asymptotic.
+
+For the other finite part integrate first in the occupied momentum ball,
+\[
+ \int_{|k|<A}|k|^3\ma(k)\dd k
+    =\frac2{3\pi}\int_0^\infty r^2
+                   \min\{A^6,8\chi(r/a)^3/r^3\}\dd r .
+\]
+Its splitting radius is $2A^{-2}+O(A^{-4})$. Replacing it by
+$2A^{-2}$ costs $O(A^{-2})$ for $A$ large. Hence
+\[
+ B_{\TF}=\lim_{A\to\infty}
+ \left(\int_{|k|<A}|k|^3\ma(k)\dd k-\frac{32}{3\pi}\log A\right)
+ =\frac{16}{3\pi}
+ \left(\frac13-\log2+\int_0^\infty\frac{\chi(r/a)^3-\one_{\{r<1\}}}r\dd r\right).
+\]
+In the matched integral take $\epsilon<|p|<L$ and subtract the
+overlap $(32/(3\pi))\log(L/\epsilon)$. At fixed $h$ send
+$\epsilon$ to zero and $L$ to infinity, using $A=L/h$ in the
+classical term. The result is
+$B_{\rm H}+B_{\TF}+(32/(3\pi))\log(1/h)$. Equation \eqref{eq:composite}
+proves \eqref{eq:three} and Theorem~\ref{thm:mom}. \hfill$\square$
+
+\section{The fifth moment with a subtracted tail}\label{sec:fifth}
+
+For a fixed atom the electron--electron cusp contributes to the
+coefficient of the high-momentum density as well. For background on
+the cusp calculation see
+\href{https://doi.org/10.1002/qua.26819}{the analysis of cusp effects
+in expectation values, Section 3.1}. Here we keep a power remainder
+uniform in $Z$, in absolute integral, without angular averaging.
+In the units of Section 1 put
+\begin{equation}
+ c_Z=\frac8\pi\left(\rho_G(0)+\frac{1}{4Z^2}\int n_2(y,y)\dd y\right),
+ \qquad c_{\rm H}=\frac{16\zeta(3)}{\pi^2}.
+ \label{eq:cusp}
+\end{equation}
+The contact in this formula is for ordered pairs. It uses the trace
+in \eqref{eq:pair}. Changing the pair normalization changes its factor.
+
+\begin{theorem}\label{thm:fifth}
+For $t\ge1$ the following estimates hold,
+\begin{equation}
+ |c_Z-c_{\rm H}|\le C h^{1/28},\qquad
+ \int_{|p|>t}\left|\mi(p)-c_Z |p|^{-8}\right|\dd p
+                              \le C t^{-5-1/320}.
+ \label{eq:cusperror}
+\end{equation}
+The finite part with a sharp momentum cutoff satisfies
+\begin{align}
+ B_{5,Z}&=\lim_{L\to\infty}
+       \left(\int_{|p|<L}|p|^5\mi(p)\dd p-4\pi c_Z\log L\right)
+                                                      \nonumber\\
+  &=-\frac{64}\pi\left(\zeta'(3)+\frac{11}{12}\zeta(3)\right)
+                                               +O(h^{1/155}).
+ \label{eq:B5}
+\end{align}
+The subtracted logarithm uses the actual $c_Z$ at fixed $Z$.
+\end{theorem}
+
+\begin{proof}
+The first assertion of \eqref{eq:cusperror} follows from
+\eqref{eq:pairdiag} and the estimate of the diagonal matrix
+at zero in Section~\ref{sec:high}. We now retain the oscillating terms
+in \eqref{eq:source} rather than absorbing them in a uniform error.
+For $j=2,\ldots,Z$ put $F_j=F(z_j)$, $U_j=\exp(-ip\cdot z_j)$ and
+$F_1=F(0)$. Their norms are bounded by a common constant. Indeed
+for $Z\ge2$ all the $\|F_j\|$ with $j\ge2$ agree and their squares
+sum to $\int n_2(y,y)\dd y\le C Z$.
+
+An individual $U_j F_j$ need not be antisymmetric in the remaining
+labels. For $|p|\ge2\sqrt Z$ extend the resolvent $Q_p$ to the full
+space of these variables with the same differential expression.
+There $D\ge-Z/2$ by dropping repulsions and using $H\ge-1/2$
+and the nonpositive neutral energy. Thus $\|Q_p\|\le2$ on the
+extended space, and it agrees with the previous inverse on the
+antisymmetric subspace. On $H^2$ the conjugation gives
+\begin{equation}
+ U_j^* Q_p U_j
+    =\left(2+2D/|p|^2-2p\cdot p_j/|p|^2\right)^{-1},
+                           \qquad p_j=-i\nabla_{z_j}.
+ \label{eq:shift}
+\end{equation}
+This explains the additional factor $1/2$ in the pair amplitude.
+
+\head{Bounds with polynomial dependence on charge.}
+Let $0<d\le1$ and replace each evaluation by averaging in a smooth
+unit-mass bump of radius $d$ about the specified point, writing
+$F_{j,d}$ for the result. Uniformly in the labels,
+\begin{equation}
+ \|F_{j,d}-F_j\|\le C d^{1/2},\qquad
+ \|F_{j,d}\|_{H^2}\le C Z d^{-7/2}.
+ \label{eq:mollified}
+\end{equation}
+For the first apply the proof of \eqref{eq:modulus} in the first
+coordinate for almost every choice of the others and integrate,
+using \eqref{eq:global}. For the second, the full $H^2$ norm of $F$
+is $O(Z)$, since $\|F\|_2=\sqrt Z$ and each single Laplacian has
+bounded norm by symmetry and \eqref{eq:global}. Differentiate
+the averaging formula in the remaining coordinates. A derivative
+of the bump of order $j'\le2$ has $L^2_z$ norm at most
+$C d^{-3/2-j'}$ and only acts in the three components of its
+center. Cauchy--Schwarz proves the bound, with a dimension independent
+choice of $H^2$ norm given by Fourier weight $1+|\xi|^2$.
+
+By Hardy in the individual variables and the triangle inequality,
+$\|D u\|\le C Z\|u\|_{H^2}$ on the extended space. This uses
+the factor $1/Z$ in the pair interaction, the number of pairs
+and $|\inf\operatorname{spec}\HH_Z|\le Z/2$ on the physical space.
+With $d=|p|^{-1/4}$, \eqref{eq:shift} and \eqref{eq:mollified}
+therefore give
+\[
+ \|Q_p U_j F_j-\tfrac12 U_j F_j\|
+       \le C(d^{1/2}+Z^2|p|^{-1}d^{-7/2})
+       \le C Z^2 |p|^{-1/8}.
+\]
+Here use the resolvent identity against the scalar inverse $1/2$
+on the averaged vector. The nuclear term was estimated separately
+in Section~\ref{sec:high}.
+
+For $i\ne j$ with $j\ge2$, take $U_1=1$. The same upper bound
+holds for $|\langle U_i F_i,U_j F_j\rangle|$. First average the
+two evaluations as in \eqref{eq:mollified} at cost $C d^{1/2}$.
+Integrate by parts in $z_j$ in direction $p/|p|$. The other phase
+is independent of that coordinate. The cost is bounded by
+$C Z |p|^{-1}d^{-7/2}$ using the uniformly bounded norms of both
+averages and the derivative bound. These integrations by parts hold
+for the integrable product with integrable first derivative.
+
+\head{Two ranges of charge.}
+It follows that, for $|p|\ge2\sqrt Z$,
+\[
+ \left|\frac8\pi\left\|Q_p
+       \left(F_1-\frac1Z\sum_{j=2}^Z U_j F_j\right)\right\|^2
+                          - c_Z\right|\le C Z^2 |p|^{-1/8}.
+\]
+For clarity the norm of the amplitude before and after the
+approximations is uniformly bounded, since the coefficients have
+bounded absolute sum. This permits a linear error on squaring.
+The diagonal terms of the square give precisely \eqref{eq:cusp}.
+Now \eqref{eq:source} gives the bound $C Z^2 t^{-5-1/8}$ on
+the integral in \eqref{eq:cusperror} for $t\ge2\sqrt Z$.
+The remainder from $U(p)$ there costs $C t^{-11/2}$ in the
+density integral by Cauchy--Schwarz against the leading term.
+
+For $Z\le t^{1/20}$ and $t$ large this proves more than required.
+For $Z>t^{1/20}$, use \eqref{eq:profile} directly with the
+\emph{actual} $F(0)$. The density cost divided by $t^{-5}$ is
+$O(t^{-1/2}+Z^{-1/16})$ from that formula and $O(Z^{-1-1/8})$
+for the term with the pair trace by \eqref{eq:pairdiag}.
+This proves \eqref{eq:cusperror}, increasing the constant for bounded
+$t$. The analogous hydrogen remainder is $O(t^{-7})$ directly by
+\eqref{eq:densities}.
+
+\head{Uniform subtraction.}
+It follows by summation that the limit defining $B_{5,Z}$ exists.
+Compare to its hydrogen version. Below $h$ the fifth moment costs
+$O(h^2)$ for each density by \eqref{eq:weak3}, and between $h$ and
+one take dyadic sums of $C r^2(h/r)^{1/14}$ by \eqref{eq:lowtrace}.
+On each dyadic annulus above one with lower radius $r$, the absolute
+difference of the two subtracted densities with weight $|p|^5$
+costs at most
+\[
+              C\min(h^{1/154}, r^{-1/320})
+\]
+by \eqref{eq:powerhigh} and \eqref{eq:cusperror}.
+The sum is $O(h^{1/154}(1+|\log h|))=O(h^{1/155})$.
+The hydrogen constant is the regular part of \eqref{eq:mell} at
+$s=5$, after removing $4\pi c_{\rm H}/(5-s)$. Indeed subtract
+$c_{\rm H}|p|^{-8}$ for $|p|>1$ before taking the limit.
+Expanding $\Gamma(4-u/2)\Gamma(u/2)$ at $u=5-s=0$ gives
+$6(2/u-11/6)+O(u)$ by the gamma recurrence. Multiplication by
+$16(\zeta(3)-u\zeta'(3)+O(u^2))/(3\pi)$ gives \eqref{eq:B5}.
+\end{proof}
+
+\section{Enclosing the Thomas--Fermi constants}\label{sec:tfnum}
+
+We give a reproducible rational estimate of the scalar $B$,
+independent of the proof of the atomic estimates. This also evaluates
+two quantities needed for \emph{Finite-Exchange}. With $\rho=\sigma_{f_0}$
+and $r=|x|$ in TF coordinates put
+\begin{align*}
+ I&=\int_0^\infty(\chi(r/a)^3-\one_{\{r<1\}})\frac{\dd r}r,
+ & S&=\int_{\R^3}\rho\log(3\pi^2\rho)\dd x,\\
+ C_{\rm loc}&=\frac{3-\gamma_{\rm E}-\log2-2S/3}{9\pi^2},
+ & U_*&=\max_{r>0} 2r\chi(r/a).
+\end{align*}
+The following bounds use \texttt{check\_tf\_certificate.py} with
+integer and rational arithmetic. Each row gives a lower endpoint
+with the same width $10^{-18}$.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+quantity & lower endpoint\\
+\midrule
+$I$ & $-1.922798845121582156$\\
+$S$ & $-2.112304419898218504$\\
+$\log U_*$ & $-0.149464546712071466$\\
+$B$ of \eqref{eq:B} & $0.631218923569452282$\\
+$C_{\rm loc}$ & $0.035325519236403062$\\
+$(\log U_*)/(12\pi^2)$ & $-0.001261993732119381$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Stable direction of the equation.}
+We use Majorana's transformation, as described by
+\href{https://arxiv.org/abs/physics/0111167}{Esposito} and
+\href{https://arxiv.org/abs/2105.02686}{Fern\'andez and Garcia}.
+We check a polynomial residual, with no need for a convergence
+assumption on the infinite power series or an input value of $\chi'(0)$.
+
+Put $y=1-t$, $0<t<1$, $c=144^{1/3}$, and seek $u$ satisfying
+\begin{equation}
+ D\,u_y=8(1-tu^2),\qquad D=1-t^2 u,\qquad u(0)=1 .
+ \label{eq:abel}
+\end{equation}
+The argument of $u$ is $y$. Write $E=D/y$, $A=1/E$ and $f=tu/E$,
+reusing $f$ locally. Define
+\[
+  L(y)=6\int_1^y f(v)\frac{\dd v}v,\qquad
+  \xi=c\, t^2 e^{-L/3},\qquad \chi(\xi)=e^L .
+\]
+For a positive solution with $D>0$ on $y>0$ and $f$ bounded away
+from zero near $y=0$, $\xi$ runs from zero to infinity as $t$
+increases. Indeed $\dd\log\xi/\dd t=2/(t D)$. The logarithmic slope
+$P=\dd L/\dd\log\xi=-3t^2 u$ satisfies
+\[
+        \frac{\dd P}{\dd\log\xi}=P-P^2+12t^3
+                              =P-P^2+\xi^{3/2}e^{L/2}
+\]
+by \eqref{eq:abel}. Thus this reconstructs the positive neutral
+solution of \eqref{eq:units}. Uniqueness follows also by applying
+the maximum principle to the difference at an interior extremum,
+using the two boundary values.
+
+\head{Residual checks.}
+Use a bar for the candidate polynomials in $y$. Let $\|\cdot\|_c$
+denote the sum of absolute coefficients and put $\epsilon=10^{-46}$.
+The script generates $\bar u$ of degree 640, starting with constant
+one and linear coefficient near $9-\sqrt{73}$. All coefficients
+on the grid of spacing $10^{-80}$ denote exact rationals. It forms
+$\bar D=1-t^2\bar u=y\bar E$ exactly and checks
+\begin{align*}
+ 1+0.4y&\le\bar u\le3,\quad 0.9\le\bar E\le3,\\
+ \|\bar D\bar u_y-8(1-t\bar u^2)\|_c&<\epsilon ,
+ \quad (\bar D\bar u_y-8(1-t\bar u^2))(0)=0.
+\end{align*}
+The bounds on $\bar u$ use its nonnegative coefficients, those on
+$\bar E$ its constant and the absolute tail. The residual therefore
+has magnitude at most $\epsilon y$. For $1\le v<t^{-2}$ the right
+side $8(1-tv^2)/(1-t^2 v)$ of the divided equation is nonincreasing
+in $v$, since $2v-t-t^2v^2\ge v-t\ge0$.
+Start the exact equation at $y=d>0$ with the polynomial's value.
+The absolute difference has upper derivative at most $2\epsilon$
+while in this range. Consequently
+\[
+                          |u(y)-\bar u(y)|\le2\epsilon y .
+\]
+This comparison keeps the solution in the required range, so it
+continues up to one. Let $d$ tend to zero. On any common interval,
+differences of exact solutions are nonincreasing in absolute value,
+giving a limit with the same bound. This proves the existence used
+above and $|E-\bar E|\le2\epsilon$.
+
+The polynomials $\bar A,\bar f$ each have coefficient norm below two
+and satisfy
+\[
+    \|\bar E\bar A-1\|_c,\quad
+    \|\bar E\bar f-t\bar u\|_c<\epsilon .
+\]
+Thus $|A-\bar A|,|f-\bar f|\le20\epsilon$. The script uses
+$\beta=\bar f(0)\in(0.6,0.7)$ and $H_0(1)=0$ with
+\[
+ \|H_0\|_c,\ \|H_0'\|_c<1,\qquad
+             \|y H_0'-\bar f+\beta\|_c<\epsilon.
+\]
+Here $H_0$ is a polynomial. Write $L_0=6(\beta\log y+H_0)$.
+Then $|L-L_0|\le10^{-42}|\log y|$. For $k=6,18$ a polynomial $P_k$
+of coefficient norm below 5000 satisfies
+\[
+ |P_k(1)-1|<\epsilon,\qquad
+                    \|P_k'-kH_0'P_k\|_c<\epsilon .
+\]
+The differential inequality from one to $y$ gives
+$|P_k-e^{kH_0}|\le 2\epsilon e^{18}$. In particular
+\begin{equation}
+  \left|e^{kL/6}-y^{k\beta}P_k\right|
+                \le10^{-32}y^3(1+|\log y|).
+ \label{eq:Pbound}
+\end{equation}
+Indeed $k\beta>3.6$ and the log error in either exponent is at most
+$3\cdot 10^{-42}|\log y|$.
+
+\head{The integral formulas.}
+In increasing $y$ use the positive probability densities
+\[
+                m=\frac{24t^2}{y} A e^L,\qquad
+                n=\frac{18}{y} f e^{3L}.
+\]
+The first is the TF mass by $\xi^{3/2}\chi(\xi)^{3/2}=12t^3e^L$.
+The second is the derivative of $\chi^3$ with respect to $y$.
+With $\ell=\log(ac)=(4\log 3+2\log\pi)/3-\log2$, we obtain
+\begin{align*}
+ S&=\int_0^1 m\left[\tfrac32(\log2-\ell)-3\log t+2L\right]\dd y,\\
+ I&=\int_0^1 n\left[\ell+2\log t-L/3\right]\dd y .
+\end{align*}
+For $I$ integrate by parts against $\log r$, so the jump at $r=1$
+costs zero. The two tails make the endpoint products vanish.
+Replace $A,f,L$ by $\bar A,\bar f,L_0$ and use the approximations
+in \eqref{eq:Pbound} for both exponentials. The errors in $m,n$
+are each at most $10^{-29}y^2(1+|\log y|)$ by the preceding bounds.
+The brackets cost at most $50(1+|\log y|+|\log t|)$, and their changes
+are at most $2\cdot10^{-42}|\log y|$. Using
+$\int_0^1\log^2 y\dd y=2$ and Cauchy--Schwarz gives an error less
+than $10^{-25}$ in each integral.
+
+The maximum for $U_*$ is at $t^2u=1/3$. Indeed $q=-P=3t^2u$
+increases from zero to three. In the variable $\log\xi$,
+$q'=q+q^2-12t^3$ is positive initially and any zero of this
+derivative has $q''<0$. A permanent decrease would contradict
+$q<3$ and its limit three. Rational sign tests using $\bar u$
+bracket the root within $10^{-31}$ in $[1/4,3/4]$, with sign margins
+above $10^{-36}$ for $3t^2\bar u-1$.
+At the midpoint use
+\[
+              \log U_*=\log2+\ell+2\log t+2L/3.
+\]
+On that bracket the derivative in $t$ has magnitude below 100
+from the bounds for $f$. The errors in $L_0$ and the location cost
+less than $10^{-28}$ in this logarithm.
+
+\head{Rational integration and rounding.}
+For $b=k\beta+j$, $j\ge0$, the three integrals of $y^{b-1}$ times
+$1,\log y,\log(1-y)$ are
+\[
+   \frac1b,\quad -\frac1{b^2},\quad -\frac{G(b)}b,\qquad
+   G(b)=\sum_{i\ge1}\left(\frac1i-\frac1{i+b}\right).
+\]
+The last identity follows by integrating the series of $-\log(1-y)$.
+Use $G(b+1)=G(b)+1/(b+1)$. For the two initial values, sum the
+first 255 terms. The rest is
+\[
+ \log((256+b)/256)+K(256)-K(256+b)
+\]
+up to error below $2\cdot10^{-54}$, with
+\[
+              K(v)=\frac1{2v}+\sum_{j=1}^{12}
+                      \frac{B_{2j}}{2j\,v^{2j}} .
+\]
+Here $B_{2j}$ are the Bernoulli numbers.
+For Euler's constant use $\sum_{i=1}^{255}1/i-8\log2+K(256)$.
+These are Euler--Maclaurin formulas. In each tail separately the
+integral of the absolute derivative of order 24 of $1/x$ times
+$|B_{24}|/24!$ is $|B_{24}|/(24v^{24})<10^{-54}$ for $v\ge256$.
+Use the standard periodic Bernoulli remainder, bounded by this
+quantity by the absolutely convergent Fourier series.
+
+For $\pi$ the code uses 100 terms at each argument in
+$16\arctan(1/5)-4\arctan(1/239)$. For logarithms it reduces to
+a ratio $R\in[1,2]$ and sums 128 terms of
+$2\operatorname{arctanh}((R-1)/(R+1))$. Alternating and geometric
+tails are smaller than $10^{-100}$ here.
+For clarity about the fixed grid, a scaled multiplication or division
+with flooring incurs absolute error at most $10^{-80}$ on exact
+inputs. The log recurrence multiplies by a power ratio at most
+$1/9$ and uses fewer than 500 operations per reduced log.
+Thus even allowing $10^6$ grid units per logarithm covers recurrence
+rounding and the reduction by powers of two. For each polynomial
+product after the exact residual tests there are fewer than 2500
+rounded output coefficients, each rounded once after exact integer
+convolution. The norms of $m,n$ after removing their powers of $y$
+and of their products with $H_0$ are checked below $2\cdot10^5$.
+All arguments $b$ exceed three. Recursion in $G$ adds fewer than
+2500 rounded increments. The only remaining variable denominators in
+the scalar constants involve $\pi>3$. Even charging $10^{-50}$ for
+each coefficient, log and initial value of $G$ and multiplying by
+$10^{12}$ for all sums, products and constant factors gives less
+than $10^{-35}$. For the root tests the Horner errors at the
+rational arguments are bounded by 1000 grid units by summation.
+These errors are smaller than the comparison errors already allowed.
+The script checks inclusion with a final allowance of $10^{-22}$
+on each reported scalar.
+
+\head{Scope of the checks.}
+The second script, \texttt{check\_momentum.py}, tests the hydrogen
+shell transformation, constants and exponents independently of this
+TF calculation. The Lean companion checks finite algebra and implications.
+The analytical claims about the atomic ground state, exterior estimates
+and weighted trace limits require independent review. The enclosure of
+$B$ is for the expression in \eqref{eq:B}, regardless of those claims.
+\end{document}

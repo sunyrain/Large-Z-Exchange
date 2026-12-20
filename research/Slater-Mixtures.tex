@@ -1,0 +1,358 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Mixtures of free fermion states},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Mixtures of free fermion states}{title}
+\noindent{\color{navy}\LARGE\bfseries Mixtures of free fermion states\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries The distance to the closed convex hull of Slater determinants\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses \emph{Measured-Modes} [D], \emph{Fock-Response} [F], \emph{Mode-Response} [M] and \emph{Spectral-Response} [S]. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\br}[2]{|#1\rangle\langle #2|}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Lag}{\mathsf L}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\diag}{\operatorname{diag}}
+
+\newcommand{\oo}{\mathrm o}
+\newcommand{\vz}{\rho_Z}
+\newcommand{\qp}{\mathcal Q}
+\newcommand{\Spin}{\mathcal U}
+\newcommand{\Ext}{\Gamma}
+\newcommand{\Proj}{\mathsf P}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tc}{\mathfrak S_1}
+\newcommand{\resid}{\mathfrak r}
+\newcommand{\la}{\lambda}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\spec}{\mathsf S}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\deltan}{\delta_n}
+
+\newcommand{\conv}{\overline{\operatorname{conv}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sl}{\mathcal S}
+\newcommand{\rankone}[1]{|#1\rangle\langle #1|}
+\newcommand{\muZ}{\nu_Z}
+\newcommand{\proj}[1]{\widehat{#1}}
+\newcommand{\er}{\mathscr E}
+\newcommand{\wgt}{\mathfrak w}
+\section{How much does mixing help?}\label{sec:main}
+Use the neutral point atom, nuclear scale $x=Zx_{\rm ph}$, and fixed ball $D=B_R(0)$, $0<R<\infty$, of [D]. Let $\vz$ be its local state for any ground-state ensemble. Let $G$ be the measured one-body matrix on $\KK=L^2(D;\CC^2)$. A free state here means a gauge-invariant quasi-free density matrix $\rho(B)$ on $\FF=\bigoplus_{j\ge0}\wedge^j\KK$, with trace-class $0\le B\le1$. There are no pairing terms. Count spin in all one-body dimensions. For $r\ge1$ let
+\[
+ \Sl_r=\left\{\sum_{i=1}^r p_i\rho(B_i):
+             p_i\ge0,\quad\sum_i p_i=1\right\},\qquad
+ \Sl_r(G)=\left\{\sigma\in\Sl_r:\ M_1(\sigma)=G\right\},
+\]
+where $M_1$ is the one-body matrix, so the latter constraint is $\sum_i p_i B_i=G$. Write $\Sl_\infty$ for the trace-norm closure of the union of all $\Sl_r$. For $\Sl_\infty(G)$ take the members of $\Sl_\infty$ with one-body matrix $G$. Use $\dist_p$ for distance in Schatten $p$-norm with full trace norm at $p=1$. Put
+\[
+ L_Z=\frac{\log Z}{\log\log Z},\qquad
+ \muZ(r)=\frac1Z\max\{r^{-5/6},L_Z^{-5/2}\}
+\]
+for large $Z$, with $\infty^{-5/6}=0$.
+
+\begin{theorem}[Proposed mixture estimates]\label{thm:main}
+For all sufficiently large $Z$, uniformly in the ensemble and $1\le r\le\infty$ with $r$ an integer or infinity,
+\begin{align}
+ \dist_p(\vz,\Sl_r)&\asymp_R \muZ(r) &&(1\le p\le2),                  \label{eq:main}\\
+ \dist_p(\vz,\Sl_r(G))&\asymp_R \muZ(r) &&(1\le p\le\infty).          \label{eq:fixed}
+\end{align}
+All upper bounds hold with at most $\min(r,C_R L_Z^3)$ components and with the prescribed covariance $G$.
+\end{theorem}
+
+In particular even the unrestricted closed convex hull leaves a positive error at every sufficiently large charge. Compared with the best single free state, taking mixtures reduces the leading order of the trace distance by a factor of order $L_Z^{5/2}$. A number of components of order $L_Z^3$ suffices for this improvement, and any approximation attaining that accuracy within a fixed factor needs at least this order of components. Here a mixed free state counts as one component.
+
+\head{Slater determinants.}
+In the notation above, $\Sl_\infty$ is also the closed convex hull of pure Slater determinant states, including vacuum, allowing arbitrary finite particle counts. Indeed diagonalizing a trace-class covariance gives independent Bernoulli occupations. Their sum is finite almost surely and the resulting occupation basis vectors are determinants. Truncating the probability sum and assigning the omitted mass to vacuum approximates the law in trace norm. Conversely a determinant is free, with a projection for covariance. This identification does not preserve the count of components. It is only used for the full convex hull.
+
+The convention on free states is the one used by Gottlieb and Mauser in their discussion of nonfreeness [1]. The convex test below is related to the use of decomposable wedges for two-fermion states in [2,3]. Here the particle number on the ball is random. The proof tests a finite set of configurations of the remaining particles, and its upper bound mixes nearby covariance matrices. All atomic estimates come from the companion notes. The following arguments are conditional on their validity.
+
+\section{A test against the entire convex hull}\label{sec:lower}
+Let $P_n$ project onto the $n$ most occupied modes of $G$. Fix $A$ sufficiently large as in [D], take $n=\lceil A L_Z^3\rceil$, and set
+\[
+                   \delta=Z^{-1}n^{-5/6}.
+\]
+We recall the two inputs from [D], Sections 2 and 3. There is a fixed finite-rank projection $P_*$ containing an orthonormal pair $f_1,f_2$, chosen independently of $Z$ and of the ensemble. For
+\[
+             Q=1-\operatorname{proj}(\ran P_n+\ran P_*),\qquad
+             \zeta=f_1\wedge f_2 ,
+\]
+one has
+\begin{equation}
+        \Tr(QG)\le C_R\delta^2,\qquad
+        \|\Theta(\vz)\|_2\ge c_R\delta.                               \label{eq:atom}
+\end{equation}
+The vector $\Theta(X)$ on $\wedge^2 Q\KK$ is defined with antilinear annihilation operators by
+\[
+ \ang{w,\Theta(X)}
+     =\Tr\big(X a^*(\zeta)\widehat P_* a(w)\big),\qquad
+ \widehat P_*=\bigoplus_{k\ge0}P_*^{[k]} .
+\]
+To obtain \eqref{eq:atom} use the true pair column from [D] with the rank-zero approximant in its lower bound and the fixed spectator cutoff there. The proof in [D] uses the uniform tail estimate and the singular values of the opposite-spin column from \emph{Natural-Orbitals} [N]. It does not use a limit at fixed orbital dimension.
+
+\head{A bound in Hilbert--Schmidt norm.}
+Complete $f_1,f_2$ to an orthonormal basis of $P_*$. For each subset $J$ of the remaining basis vectors write $\xi_J$ for its ordered wedge, including vacuum. Define the entries
+\[
+ \begin{aligned}
+ \ang{w,V_J(X)}
+       &=\ang{w\wedge\xi_J,X(\zeta\wedge\xi_J)},\\
+ \ang{u,D_{i,J}(X)v}
+       &=\ang{f_i\wedge u\wedge\xi_J,X(f_i\wedge v\wedge\xi_J)}
+                 \quad (u,v\in Q\KK,\ i=1,2).
+ \end{aligned}
+\]
+Both are obtained by isometries with fixed other particles. In particular their Hilbert--Schmidt norms, using the vector norm for $V_J$, are at most $\|X\|_{\HS}$. Also
+\begin{equation}
+       \Theta(X)=\sum_J V_J(X),\qquad
+       \sum_{J,i}\Tr D_{i,J}(\vz)\le \Tr(QG).
+                                                                    \label{eq:sum}
+\end{equation}
+The first equality expands the middle projection and terms containing $f_1$ or $f_2$ vanish. The second follows because the indicated spaces are mutually orthogonal and have exactly one particle in $Q$.
+
+\begin{lemma}\label{lem:slater}
+For every $\sigma\in\Sl_\infty$,
+\begin{equation}
+       \|V_J(\sigma)\|_2
+       \le \frac{\|D_{1,J}(\sigma)\|_{\HS}+\|D_{2,J}(\sigma)\|_{\HS}}
+                    {\sqrt2} .
+                                                                    \label{eq:slater}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By trace-norm approximation it suffices to consider a finite probability mixture of normalized Slater vectors $\psi_k$ with weights $p_k$. Work in a finite orthonormal family $(e_l)$ of $Q\KK$ first. Terms outside the particle count $2+|J|$ give zero. Write
+\[
+ \alpha_k=\ang{\zeta\wedge\xi_J,\psi_k},\quad
+ x_{kl}=\ang{f_1\wedge e_l\wedge\xi_J,\psi_k},\quad
+ y_{kl}=\ang{f_2\wedge e_l\wedge\xi_J,\psi_k},\quad
+ z_{klm}=\ang{e_l\wedge e_m\wedge\xi_J,\psi_k}.
+\]
+Contracting a determinant with the fixed coordinates $J$ gives a decomposable pair or zero. For each contraction choose an orthonormal basis of the occupied space with only its first vector possibly having a nonzero overlap with the coordinate being removed. After contraction continue with the remaining occupied space. Thus the two-by-two minors satisfy
+\[
+                     \alpha_k z_{klm}=x_{kl}y_{km}-x_{km}y_{kl}.
+\]
+This is the elementary Pl\"ucker relation, also obtained by expanding the four products. Let $\chi_k=\overline{\alpha_k}/\alpha_k$ when $\alpha_k\ne0$, and zero otherwise. With columns $x_k,y_k$ define $T=\sum_k p_k\chi_k x_k y_k^\tr$. Then the antisymmetric matrix representing the vector $V_J$ has entries $(T-T^\tr)_{lm}$, with each unordered pair counted once in the vector. The matrices $D_{1,J}$ and $D_{2,J}$ restricted to the chosen family are respectively $\sum_k p_k x_kx_k^*$ and $\sum_k p_k y_ky_k^*$. Cauchy--Schwarz yields
+\[
+ \begin{aligned}
+ \|T\|_{\HS}^2
+ &\le\sum_{h,k} p_h p_k |\ang{x_h,x_k}|\,|\ang{y_h,y_k}|\\
+ &\le\|D_{1,J}\|_{\HS}\|D_{2,J}\|_{\HS}.
+ \end{aligned}
+\]
+Hence $\|V_J\|_2\le\sqrt2\|T\|_{\HS}$ on this family, proving \eqref{eq:slater} there by the arithmetic mean bound. Let the family increase to a basis.
+\end{proof}
+
+\head{Proof of the lower bounds.}
+For any $\sigma\in\Sl_\infty$ use \eqref{eq:sum} and \eqref{eq:slater}. The number of sets $J$ is bounded independently of $Z$. Since $D_{i,J}(\vz)$ is positive, its Hilbert--Schmidt norm is at most its trace. Thus
+\[
+ c_R\delta\le\|\Theta(\vz)\|_2
+ \le C_R\|\vz-\sigma\|_{\HS}+C_R\Tr(QG).
+\]
+By \eqref{eq:atom} the last term is $O_R(\delta^2)$. This proves the $Z^{-1}L_Z^{-5/2}$ bound in \eqref{eq:main}. When $M_1(\sigma)=G$, use \eqref{eq:sum} directly for $\sigma$ to bound $\|\Theta(\sigma)\|_2$ by $\Tr(QG)$. Each $V_J$ is a projection of a single column, so $\|V_J(X)\|_2\le\|X\|_{\op}$. We obtain
+\[
+ c_R\delta\le C_R\|\vz-\sigma\|_{\op}+C_R\delta^2,
+\]
+as needed for \eqref{eq:fixed}. For finite $r$, Corollary 4 of [D] with no extra orbital matrix gives the lower bound $c_R Z^{-1}r^{-5/6}$ in operator norm for both classes. These bounds combine by monotonicity of the norms.
+
+\section{An approximation by products of two orbitals}\label{sec:pair}
+The upper bound has two requirements. We need a space on which both signs of a covariance perturbation are allowed. We must also limit the number of rank-one terms used to approximate the pair response.
+
+\head{Response notation.}
+Put $\Pi=\one_{\{-\Delta/2-|x|^{-1}<0\}}$, $C=D\Pi D$, where $D$ also denotes restriction and extension by zero. Let $S$ on $\wedge^2\KK$ be the pair response of [M]. Recall the insertion $\Lift_B[Y]$ from [F], Section 2. On the normalized exterior-power convention its factorial moments are
+\begin{equation}
+ M_j(\Lift_B[Y])=\binom j2\PP_j(Y\otimes B^{[j-2]})\PP_j
+                           \quad (j\ge2),
+                                                                    \label{eq:moments}
+\end{equation}
+with zero moments of orders zero and one, where $\PP_j$ denotes the antisymmetrizer. These moments determine the exponentially summable density blocks by factorial inversion. For positive contractions of bounded trace and trace-class $Y$, [F], Section 2, and [M], Section 2, give
+\begin{align}
+ \|\Lift_B[Y]\|_1&\le C_*\|Y\|_1,                                    \label{eq:lift}\\
+ \|\Lift_B[Y]-\Lift_{B'}[Y]\|_1&\le C_*\|B-B'\|_1\|Y\|_1 .\nonumber
+\end{align}
+Here $C_*$ depends only on the trace bound. We use the estimates of [F] in the form
+\begin{equation}
+ \|G-C\|_1\le C_R Z^{-1/2},\qquad
+ \|\vz-\rho(G)-Z^{-1}\Lift_C[S]\|_1\le C_R Z^{-1-1/12}.
+                                                                    \label{eq:fock}
+\end{equation}
+
+\head{Choosing a subspace.}
+Let $P=\one_{\{G\ge Z^{-1/3}\}}$. Then $P$ has finite rank. Also $1-G\ge c_R>0$ for large $Z$ by $\|C\|_{\op}<1$. The projection $P$ commutes with $G$, and
+\[
+ \|\Pi D(1-P)\|_{\op}^2
+       =\|(1-P)C(1-P)\|_{\op}\le Z^{-1/3}+\|C-G\|_{\op}.
+\]
+Proposition 6 of [S] thus gives
+\begin{equation}
+    \|S-P^{[2]} S P^{[2]}\|_1\le C_R L_Z^{-5/2}.                     \label{eq:pairtail}
+\end{equation}
+Indeed the criterion in that proposition holds with radial cutoff $\lfloor c_R L_Z\rfloor$ for sufficiently small $c_R>0$ since $L_Z\log L_Z\sim\log Z$.
+
+\begin{lemma}\label{lem:sparse}
+For every integer $m\ge1$ and every one-body projection $P$, there is a self-adjoint pair matrix
+\[
+             Y=\sum_{i=1}^k a_i\rankone{u_i\wedge v_i},
+\]
+where $a_i$ are real, and $u_i,v_i$ are orthonormal within each pair and belong to $P\KK$. It satisfies
+\begin{equation}
+ k\le16m,\qquad
+ \sum_i |a_i|\le C_R \sqrt m,\qquad
+ \|P^{[2]}SP^{[2]}-Y\|_1\le C_R m^{-5/6}.
+                                                                    \label{eq:sparse}
+\end{equation}
+The pairs need not be orthogonal to each other.
+\end{lemma}
+\begin{proof}
+First perform the approximation on the whole ball. The incoming expansion and output estimates of [M], Sections 3--4, give
+\begin{equation}
+       S=\sum_{j\ge1}\big(\br{h_j}{g_j}+\br{g_j}{h_j}\big),           \label{eq:columns}
+\end{equation}
+with unit simple wedges $g_j$ and pair vectors $h_j$. There are numbers $b_j>0$ with $\sum_j b_j^{6/11}<\infty$ such that for every integer $l\ge0$ one can approximate $h_j$ by a sum $h_{j,l}$ of at most $l$ simple wedges with
+\begin{equation}
+ \|h_j\|\le b_j,\qquad
+ \|h_j-h_{j,l}\|\le b_j(1+l)^{-5/6},\qquad
+ \|h_{j,l}\|\le b_j .
+                                                                    \label{eq:approx}
+\end{equation}
+
+For precision, the separated expansion of the scalar $T$ in [M], (3.5), has incoming factors $g_\alpha\otimes g_\beta$ and outgoing columns $\BB(u_\alpha,u_\beta)$. Attach two fixed spins in every possible way and apply the exterior projections on both sides. The incoming vector becomes a simple wedge up to normalization. Drop zero terms and transfer its norm and the sign of $-T$ to the outgoing vector. One may take $b_j$ to be a fixed multiple of
+\[
+       \|u_\alpha\|_{\XX}\|g_\alpha\|_{2}\,
+       \|u_\beta\|_{\XX}\|g_\beta\|_{2}
+\]
+in the norms of [M]. The expansion on a ball of twice the radius shows that these factors decay exponentially in the sum of the degrees, with only polynomially many indices per degree. For \eqref{eq:approx}, projection of the output onto the two-particle space of at most $l$ modes costs $O_R(l^{-5/6})$ times this product by the column estimate of [M], Section 4. It is a contraction. To see the bound on the number of wedges, in an orthonormal basis $e_a$ of those modes write a pair as $\sum_a e_a\wedge(\sum_{b>a}c_{ab}e_b)$. The sum of squared norms of these $l$ terms equals the squared norm of the pair. For small $l$, including zero, use the zero vector and increase the fixed multiple.
+
+Write $B_0=\sum_j b_j^{6/11}$ and take $l_j=\lfloor m b_j^{6/11}/B_0\rfloor$. We can assume $B_0>0$. Then $\sum_j l_j\le m$ and
+\begin{equation}
+       \sum_j b_j(1+l_j)^{-5/6}\le B_0^{11/6}m^{-5/6}.               \label{eq:budget}
+\end{equation}
+This follows termwise by replacing $1+l_j$ by $m b_j^{6/11}/B_0$. The trace cost of replacing each column in \eqref{eq:columns}, including its adjoint, is thus at most $2B_0^{11/6}m^{-5/6}$ in total. The sum of the norms of all individual wedge terms is at most $\sum_j\sqrt{l_j}\,b_j\le\sqrt m\,(\sum_j b_j^2)^{1/2}$.
+
+Now compress by $P^{[2]}$ on both sides. A simple wedge stays simple or vanishes. Normalize every surviving wedge by Gram--Schmidt, absorbing its norm into the coefficient. Compression cannot increase these norms or the trace error. The matrix is a sum of at most $m$ terms of the form
+\[
+    c\,\br{u\wedge v}{p\wedge q}+
+    \overline c\,\br{p\wedge q}{u\wedge v},
+\]
+with unit factors, and $\sum |c|\le C_R\sqrt m$. For $\Omega=\{1,-1,i,-i\}$ set $w_{zt}=(u+zp)\wedge(v+tq)$. The identity
+\begin{equation}
+       \br{u\wedge v}{p\wedge q}
+              =\frac1{16}\sum_{z,t\in\Omega}zt\,\rankone{w_{zt}}      \label{eq:polar}
+\end{equation}
+follows by expanding both factors and summing the two phases. Only the constant vector on the left of the rank-one matrix and the $zt$ vector on the right survive. Add the adjoint with the indicated coefficients to get real weights. Since $\|w_{zt}\|\le4$, a final normalization costs at most a constant factor in their sum of absolute values. This proves \eqref{eq:sparse}.
+\end{proof}
+
+\section{Making a positive mixture with the exact covariance}
+We will use the following identity without a Taylor error. If $u,v$ are orthonormal, $e=\pm1$ and $D_e=\rankone u+e\rankone v$, then for every $s$ for which both covariances are admissible,
+\begin{equation}
+ \tfrac12\big(\rho(G+s D_e)+\rho(G-s D_e)\big)
+       =\rho(G)+e s^2\Lift_G[\rankone{u\wedge v}].
+                                                                    \label{eq:pair}
+\end{equation}
+Indeed the factorial moment of order $j$ on each side is obtained by expanding the exterior power of $G\pm sD_e$. Odd orders in $s$ cancel. Terms with three or more insertions of $D_e$ vanish by antisymmetry since its rank is two. The coefficient of $s^2$ is exactly \eqref{eq:moments} with $Y=D_e^{[2]}=e\rankone{u\wedge v}$. This is valid even if $G$ and $D_e$ do not commute. Invert the moments by [F], Section 2.
+
+For $r\ge33$ set
+\[
+ m=\left\lfloor\min\left\{\frac{r-1}{32},L_Z^3\right\}\right\rfloor ,
+\]
+with the evident choice at infinity. Use Lemma~\ref{lem:sparse} for the spectral $P$ in \eqref{eq:pairtail} and this $m$. Omit zero coefficients. Take $e_i=\sgn a_i$, $D_i=\rankone{u_i}+e_i\rankone{v_i}$, and
+\[
+ s=\tfrac12 Z^{-1/3},\qquad
+ t_i=\frac{|a_i|}{Z s^2},\qquad
+ T_0=\sum_i t_i\le C_R Z^{-1/3}L_Z^{3/2}=o(1).
+\]
+The covariances $G\pm sD_i$ are positive contractions. On $P$ the lower margin is at least $Z^{-1/3}$ and the upper margin is bounded below by a positive constant. There is no perturbation or coupling to the complement. Hence for large $Z$ the following is a probability mixture,
+\begin{equation}
+  \sigma=(1-T_0)\rho(G)+
+      \sum_i\frac{t_i}{2}\big(\rho(G+sD_i)+\rho(G-sD_i)\big)
+       =\rho(G)+Z^{-1}\Lift_G[Y].                                   \label{eq:mixture}
+\end{equation}
+The equality uses \eqref{eq:pair}. The covariance is exactly $G$. The component count is at most $1+32m\le r$. Equations \eqref{eq:fock}, \eqref{eq:pairtail}, \eqref{eq:sparse} and \eqref{eq:lift} now give
+\begin{align*}
+ \|\vz-\sigma\|_1
+   &\le C_R Z^{-1}
+        \big(Z^{-1/12}+\|G-C\|_1\|S\|_1+\|S-Y\|_1\big)\\
+   &\le C_R Z^{-1}(L_Z^{-5/2}+m^{-5/6})
+    \le C'_R\muZ(r).
+\end{align*}
+For $1\le r<33$ use the state $\rho(G)$ and \eqref{eq:fock}. The constants are uniform. This proves both upper bounds and finishes Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Scope, checks and references}
+The proof uses a fixed nuclear radius. The lower bound concerns the closed hull of number-conserving free states. A general fermionic Gaussian law with pairing is outside this comparison. The order for $p>2$ without the covariance constraint is not determined here. The component count in Theorem~\ref{thm:main} prices individual mixed quasi-free laws, not their expansions into pure determinants.
+
+\head{Finite checks.}
+The script \texttt{check\_slater.py} verifies the spectator minor identity, the complex polarization and the mixed covariance construction in finite spaces. It includes noncommuting covariances and both signs of the rank-two perturbation. The supplement \texttt{SlaterMixtures.lean} checks selected identities and the allocation of the approximation budget. Neither file establishes infinite-dimensional regularity, the atomic spectral estimates or their uniformity in $Z$.
+
+\head{Background.}
+The distinction between a single free state and its convex hull matters for this comparison. The distance here uses the full trace norm. The work [1] treats relative entropy. The references on Slater rank and witnesses provide context for the algebra in Section~\ref{sec:lower}. Our bounds do not follow from a finite-dimensional rank classification.
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em]
+\item A.~D.~Gottlieb and N.~J.~Mauser, \emph{Nonfreeness and related functionals for measuring correlation in many-fermion states},
+\href{https://arxiv.org/abs/1510.04573}{arXiv:1510.04573}.
+\item J.~Schliemann, J.~I.~Cirac, M.~Ku\'s, M.~Lewenstein and D.~Loss,
+\emph{Quantum correlations in two-fermion systems},
+\href{https://doi.org/10.1103/PhysRevA.64.022303}{Phys.\ Rev.\ A 64, 022303 (2001)}.
+\item K.~Eckert, J.~Schliemann, D.~Bru{\ss} and M.~Lewenstein,
+\emph{Quantum correlations in systems of indistinguishable particles},
+\href{https://doi.org/10.1006/aphy.2002.6268}{Ann.\ Phys.\ 299, 88--127 (2002)}.
+\end{enumerate}
+\end{document}

@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A logarithmic lower bound on atomic correlation},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A logarithmic lower bound on atomic correlation}{title}
+\noindent{\color{navy}\LARGE\bfseries A logarithmic lower bound on atomic\\[3pt]correlation\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A variational calculation with pairs of particle--hole excitations\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The principal lower bound uses an elementary Hartree comparison and a trial state constructed below. The last fixed-density consequence uses a separate exchange estimate. OpenAI Codex assisted with the derivation and checks.
+
+\section{Energy gap and scales}\label{sec:main}
+
+Consider the nonrelativistic atom with a fixed point nucleus of charge $Z$, $Z$ electrons, two spins and no external field. In Hartree units let $E_Z$ be its ground energy and $E_{\rm HF}$ the infimum over all Slater determinants, with arbitrary orthonormal spin orbitals.
+
+\begin{theorem}[Proposed lower bound]\label{thm:lower}
+There are absolute constants $c>0$ and $Z_0<\infty$ such that
+\begin{equation}
+ E_{\rm HF}-E_Z\ge c Z\log Z\qquad(Z\ge Z_0).
+ \label{eq:main}
+\end{equation}
+\end{theorem}
+
+The proof uses just one superposition of double excitations above a near-minimizing determinant. It requires no uniqueness, symmetry or spectral gap for Hartree--Fock minimizers. The estimate is one-sided. The method does not give an asymptotically sharp numerical coefficient.
+
+\head{Units.}
+Put $L=Z^{1/3}$. In nuclear coordinates $x=Zx_{\rm ph}$ use energy $Z^2=L^6$. Thus
+\[
+ H=-\Delta/2-1/|x|,\qquad
+ \mathcal H=\sum_i H_i+L^{-3}\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Write $G$ for a rank-$Z$ determinant projection, $\Phi$ for its normalized determinant and $\mathcal E_\Phi=\langle\Phi,\mathcal H\Phi\rangle$. All matrix elements in the proof, including the off-diagonal ones, are in these scaled units. In a fixed annulus at radii comparable with $L^2$, the relevant wavelength is comparable with $L$.
+
+\head{Counting the excitations.}
+We shall use a geometric sequence of small dimensionless transfers $q$, from a fixed upper endpoint down to order $L^{-1/40}$. Let $K\asymp\log L$ be the number of scales. At a single scale the count and costs are as follows, up to absolute constants.
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity at transfer $q$ & Size \\
+\midrule
+Separated spatial centres at spacing $L/q$ & $L^3 q^3$\\
+Transitions for each spin at one centre & $q^{-2}$\\
+Pairs of opposite transfers at one centre & $q^{-4}$\\
+All double excitations at this scale & $L^3/q$\\
+Coulomb matrix element including $L^{-3}$ & $q/L^4$\\
+One-body energy cost per double excitation & $O(q/L^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each scale then gives a matrix element of order $L^{-1}$ and costs $O(L)$ in the quadratic term of the trial state. Taking a coefficient of order $L^{-2}$ gives an improvement of order $L^{-3}$ per scale before restoring units. The central issues are preserving this gain under projection onto the actual occupied and unoccupied spaces, and adding the energy costs over all scales without another logarithm.
+
+\section{A reference potential and four bounds}\label{sec:reference}
+
+For nonnegative densities put $v_n=n*|\cdot|^{-1}$, $D(n)=\half\int n v_n$. Use the same quadratic form for signed differences. For a matrix $F$ with $0\le F\le1$, $\Tr F\le Z$ and finite kinetic energy, write
+\[
+ T_F=\Tr(-\Delta/2)F,\quad n_F=\rho_F,\qquad
+ \mathcal A(F)=\Tr H F+Z^{-1}D(n_F).
+\]
+The Hartree minimum with this Pauli constraint is attained at a matrix $G_*$. Take it rotation invariant by averaging. Write $n_*=\rho_{G_*}$ and
+\begin{equation}
+ A=H+V,\qquad V=Z^{-1}v_{n_*}-\mu,\quad
+ Q=\one_{\{A<0\}},\quad J=1-Q .
+ \label{eq:A}
+\end{equation}
+The number $\mu\le0$ is chosen so that $Q\le G_*\le\one_{\{A\le0\}}$ and $\mu(\Tr G_*-Z)=0$.
+
+For clarity, the variational facts used below are given in detail in the companion draft \textit{The local quantum state at a large atomic nucleus}, \S5. We recall their proof and give the extra bounds needed here. For the positive-contraction kinetic inequality
+\[
+ \int n_F^{5/3}\le C T_F,
+\]
+split the columns of $\sqrt F$ at kinetic energy $s$. The pointwise squared norm in the low modes, summed in spin, is at most $Cs^{3/2}$ by the plane-wave projection. Integrating the high-mode lower bound $(\sqrt{n_F}-Cs^{3/4})_+^2$ in space and in $s$ proves the inequality. Consequently
+\[
+ \|v_{n_F}\|_\infty\le C T_F^{3/5}R^{1/5}+Z/R
+ \quad(R>0),\qquad
+ \Tr HF\ge\half T_F-C L
+\]
+by H\"older and the choice $R=L^2$ in the second estimate. These bounds give compactness for the minimum with variable trace. Indeed take a weak-* limit in trace class after conjugating by $(1-\Delta)^{1/2}$, use local compactness for bounded compactly supported multiplier tests on the densities, truncate the nuclear potential at both ends by the same bounds, and use lower semicontinuity of kinetic and direct energies. Linearizing at $G_*$ and filling the lowest negative levels of $H+Z^{-1}v_{n_*}$ gives the indicated $\mu$, choosing zero if there are fewer than $Z$ such levels. Below any fixed negative threshold there are only finitely many levels by comparison with $H$.
+
+Since $\mathcal A(G_*)\le0$, $T_{G_*}\le C L$. If $\mu<0$ then $-C L\le\Tr H G_*\le\mu Z$. Thus by Newton's formula
+\begin{equation}
+ 0\le V\le C L^{-2},\qquad -r^{-2}\le V'(r)\le0 .
+ \label{eq:V}
+\end{equation}
+
+\begin{lemma}\label{lem:ref}
+Take any determinant with $\mathcal E_\Phi\le Z^{-2}E_{\rm HF}+Z^{-2}$. Then
+\begin{align}
+ T_G&\le C L,\qquad \|v_{n_G}\|_\infty\le C L,\label{eq:kin}\\
+ \Tr |A|\big(Q(1-G)Q+JGJ\big)
+ &=\Tr |A|(G-Q)^2\le C/L,\label{eq:excess}\\
+ Z^{-1}\|v_{n_G}-v_{n_*}\|_\infty&\le C L^{-9/4},\label{eq:direct}\\
+ \|K_G\|&\le C,\qquad K_G(x,y)=G(x,y)/|x-y| .\label{eq:exchange}
+\end{align}
+Here $K_G$ acts on spinors. In addition, every unit vector of $\operatorname{ran}G$ has uniformly bounded $H^1$ norm in nuclear coordinates.
+\end{lemma}
+
+\begin{proof}
+We have $Z^{-2}E_{\rm HF}\le\mathcal A(G_*)$. In a finite spectral truncation round pairs of fractional occupations by mean-zero increments $(t,-t)$ to the allowed endpoints, and round a last fractional entry by its Bernoulli law. This preserves means, lowers the expectations of distinct pair products and respects the integer upper bound $Z$ on particle count. Each determinant pair energy is nonnegative and at most the direct integral. Missing particles can be added by distant diffuse orbitals at arbitrarily small energy cost after compact approximation. Take the spectral truncations to the limit. Thus $\mathcal E_\Phi\le Z^{-2}$ and \eqref{eq:kin} follows from repulsion positivity and the preceding kinetic and potential bounds.
+
+The direct energy less the actual repulsion of $\Phi$, before the factor $Z^{-1}$, is at most $C L^2$. To verify, write $N$ for a ball count with centre $z$, radius $t$ and mean $m$. Its ordered deficit $m^2-\EE N(N-1)$ is at most $\min(m^2,m)$. The energy difference is the integral of the deficit against $\dd z\dd t/(2\pi t^5)$, by the overlap volume of two balls. Below $t=L$ use $\int m^{5/3}\dd z\le C t^5 T_G$ by convolution, and above it use $\int m\dd z\le C t^3 Z$. This gives the claim.
+
+Now $0\le\mathcal A(G)-\mathcal A(G_*)\le C/L$ and
+\begin{equation}
+ \mathcal A(G)-\mathcal A(G_*)
+ =\Tr |A|(G-Q)^2+Z^{-1}D(n_G-n_*).
+ \label{eq:convex}
+\end{equation}
+Indeed the chemical term vanishes by complementarity. The two diagonal costs at $Q$ add to the stated square since $G$ is a projection. Both terms on the right are nonnegative, proving \eqref{eq:excess} and $D(n_G-n_*)\le C L^2$. For \eqref{eq:direct} split the potential at $R=L^{1/2}$. Pair the density difference with the kernel $\min(R^{-1},|x-y|^{-1})$ by Coulomb Cauchy--Schwarz. This kernel is the potential of the uniform unit mass on a sphere of radius $R$ with energy $1/(2R)$, so this part is bounded by $C L R^{-1/2}$. The remaining part costs $C L^{3/5} R^{1/5}$ by H\"older. Division by $L^3$ proves the bound.
+
+For any unit vector $u$ in the determinant, \eqref{eq:excess} gives $\langle u,A_+u\rangle\le C/L$ by summing over an occupied basis containing $u$. Thus $\|\nabla u\|\le C$ by Hardy and \eqref{eq:V}. In forms $G\le C(1-\Delta)^{-1}$ since $(1-\Delta)^{1/2}G$ is bounded. Using the Fourier representation of the Coulomb kernel,
+\[
+ 0\le K_G=C'\int e^{ipx} G e^{-ipx}\,\frac{\dd p}{|p|^2}
+ \le C\int e^{ipx}(1-\Delta)^{-1}e^{-ipx}\,\frac{\dd p}{|p|^2}.
+\]
+The last Fourier multiplier is bounded uniformly, since
+$\sup_\xi\int |p|^{-2}(1+|\xi-p|^2)^{-1}\dd p<\infty$.
+For example both radial decreasing factors have superlevel balls whose intersection is largest when concentric. The formula follows first in quadratic forms on smooth tests by the positive Coulomb Fourier formula applied to their scalar products with occupied orbitals. This proves \eqref{eq:exchange}.
+\end{proof}
+
+\section{Packets near two opposing caps}\label{sec:packets}
+
+Fix a small $s_0>0$ and take spatial centres $c$ in $s_0 L^2\le|c|\le2s_0 L^2$. By \eqref{eq:V}, for sufficiently small $s_0$ the local depths obey
+\[
+ \kappa_c=L^2(1/|c|-V(c))\in[\kappa_-,\kappa_+]
+\]
+with two fixed positive constants. Let $e$ be a fixed unit vector. Use positive transfers $q$ from a geometric sequence
+\begin{equation}
+ q=q_0 B^{-i}\ge L^{-1/40}\qquad (i=0,1,\ldots),
+ \label{eq:scales}
+\end{equation}
+taking $q_0$ sufficiently small and $B>1$ sufficiently large, both fixed. At each $q$ take a lattice of centres at spacing $L/q$ in the indicated annulus. Their number is comparable with $L^3 q^3$ uniformly, since $Lq\to\infty$.
+
+At a given centre use the microscopic coordinate $\xi=(x-c)/L$. For each spin take the same number of frequencies
+\[
+ m=m_q\asymp q^{-2}.
+\]
+Use $s=+1$ for spin up and $s=-1$ for spin down, with fixed spin basis vectors $\sigma_s$. For spin $s$, take the frequency $k$ near direction $s e$, just inside the sphere $|k|=\sqrt{2\kappa_c}$. The translated frequency $k+s q e$ will lie just outside. More precisely, we can choose fixed constants $d,D,\alpha>0$ so that
+\begin{align}
+ -Dq\le |k'|^2/2-\kappa_c&\le-dq,\notag\\
+ dq\le |k'+s q e|^2/2-\kappa_c&\le Dq
+       \qquad(|k'-k|\le 2\alpha q).
+ \label{eq:caps}
+\end{align}
+For example require $s e\cdot k/|k|\ge 9/10$ and
+$\sqrt{2\kappa_c}-|k|\in[q/4,q/3]$. Then \eqref{eq:caps} holds with uniform constants by the difference of squares, for small enough $\alpha,q_0$. This region has volume comparable to $q$. A maximal $4\alpha q$-separated subset has at least $c_1 q^{-2}$ elements by covering. Take the same integer $m_q$ at every centre for both signs by retaining a subset.
+
+Choose a Schwartz function $f$ of norm one whose Fourier transform has support in $|p|\le\alpha$. For each such label $i=(q,c,s,k)$ define the two normalized packets in nuclear space
+\begin{equation}
+ f_i(x)=(q/L)^{3/2} f(q\xi)e^{ik\cdot\xi}\sigma_s,
+ \qquad g_i(x)=e^{isq e\cdot\xi} f_i(x).
+ \label{eq:packets}
+\end{equation}
+Use the unitary identification between $x$ and $\xi$ whenever applying operators in one of these coordinates. Call $\mathcal I_q$ the set of packet labels at $q$. Let $\mathcal P_q$ consist of pairs $(i,j)$ at the same centre with $s_i=+1$, $s_j=-1$, making all $m_q^2$ choices at each centre. Then
+\begin{equation}
+ |\mathcal I_q|\asymp L^3 q,\qquad
+ |\mathcal P_q|\asymp L^3/q.
+ \label{eq:numbers}
+\end{equation}
+
+We use normalized exterior products, so $u\wedge v=(u\otimes v-v\otimes u)/\sqrt2$ has norm one for orthonormal vectors. With $W=|x-y|^{-1}$ every $(i,j)\in\mathcal P_q$ satisfies exactly
+\begin{align}
+ \langle g_i\wedge g_j,W f_i\wedge f_j\rangle
+ &=\frac qL\, b_f,\label{eq:coupling}\\
+ b_f&=\iint \frac{e^{-ie\cdot(z-w)}|f(z)|^2|f(w)|^2}{|z-w|}
+                                  \dd z\dd w>0 .\notag
+\end{align}
+The exchange term vanishes by opposite spins and the remaining phases depend only on the transfer. The constant is strictly positive by Coulomb positivity on the nonzero function $e^{ie\cdot z}|f(z)|^2$.
+
+\head{Bounded synthesis at a fixed scale.}
+Say that a finite family $(h_i)$ is Bessel with constant $C$ if
+$\|\sum_i b_i h_i\|^2\le C\sum_i|b_i|^2$, equivalently $\sum_i|h_i\rangle\langle h_i|\le C$. Each of $(f_i)_{i\in\mathcal I_q}$ and $(g_i)_{i\in\mathcal I_q}$ is Bessel with an absolute constant. Indeed inner products vanish when the corresponding Fourier supports are disjoint. For a given packet only boundedly many packets at each other centre have overlapping frequency support by separation. Each such inner product is bounded by $C_N(1+q|c-c'|/L)^{-N}$ by the spatial envelopes. The sum of absolute values of each Gram row is therefore bounded.
+
+\section{Spectral localization and projection onto the determinant}\label{sec:localize}
+
+In \eqref{eq:scales} take $B$ so large that the intervals $[dq/2,2Dq]$ are disjoint across $q$. Denote the spectral projections of $L^2 A$ onto these intervals and their negatives by $E_q^+,E_q^-$ respectively. Put
+\[
+ f_i^0=E_q^- f_i,\qquad g_i^0=E_q^+ g_i,\qquad
+ u_i=G f_i^0,\qquad v_i=(1-G)g_i^0 .
+\]
+Each of the four families is Bessel \emph{over all scales together}, since prior to application of $G$ or $1-G$ the different scales are in orthogonal spectral spaces. Norms of the vectors are at most one.
+
+\begin{lemma}\label{lem:band}
+For each label at scale $q$,
+\begin{equation}
+ \|f_i^0-f_i\|+\|g_i^0-g_i\|\le C L^{-1} q^{-2}.
+ \label{eq:band}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In coordinate $\xi$, $L^2 A$ becomes $P=-\Delta_\xi/2+U_c(\xi)$ with
+$U_c=L^2(-1/|c+L\xi|+V(c+L\xi))$. Put $P_0=-\Delta_\xi/2-\kappa_c$. On $|\xi|\le s_0 L/2$, \eqref{eq:V} gives $|U_c+\kappa_c|\le C|\xi|/L$. Globally the difference is bounded by $C+L/|\xi+c/L|$.
+
+Write $h$ for either packet in these coordinates. Its Fourier support lies in a fixed bounded set. By differentiating the free Fourier evolution and using its scale $q$,
+\[
+ \|(1+|\xi|)^N e^{itP_0} h\|_{H^1_\xi}
+             \le C_N(q^{-1}+|t|)^N\quad(N\ge1).
+\]
+Indeed each frequency derivative hitting the envelope costs $O(q^{-1})$ in norm and each hitting the phase costs at most $C_N(1+|t|)$ per derivative. Apply the local variation bound on $|\xi|\le s_0 L/2$, and outside use translated Hardy with a cutoff to $|\xi|\gtrsim L$. This yields
+\[
+ \|(P-P_0)e^{itP_0}h\|
+ \le C L^{-1}(q^{-1}+|t|)+ C_N L^{1-N}(q^{-1}+|t|)^N .
+\]
+The second bound includes the derivative on the cutoff, of order $1/L$.
+
+Choose a smooth profile $\theta$ supported on the corresponding signed interval with magnitude between $d/2$ and $2D$, equal to one on the signed interval of magnitudes $[d,D]$. By \eqref{eq:caps}, $\theta(P_0/q)h=h$. Fourier inversion and Duhamel from $0$ to $t/q$ give
+\[
+ \|\theta(P/q)h-h\|\le C L^{-1}q^{-2}
+              + C_N L^{1-N} q^{-N-1}.
+\]
+Here the integration against $|\widehat\theta(t)|$ absorbs every fixed polynomial in $|t|$. The free vectors are in the Coulomb operator domain so the Duhamel estimate applies. With $N=4$ and \eqref{eq:scales} this proves \eqref{eq:band}, since $\theta(P/q)$ has range in the chosen band.
+\end{proof}
+
+\begin{lemma}\label{lem:project}
+For all $q$ in \eqref{eq:scales}, uniformly over the determinant choices of Lemma~\ref{lem:ref},
+\begin{align}
+ \sum_{i\in\mathcal I_q}(\|u_i-f_i\|^2+\|v_i-g_i\|^2)
+ &\le C |\mathcal I_q| L^{-2}q^{-4},\label{eq:distance}\\
+ \sum_{i\in\mathcal I_q}(\|\nabla u_i\|^2+\|\nabla v_i\|^2)
+ &\le C |\mathcal I_q| L^{-1}q^{-2},\label{eq:gradient}\\
+ \sum_{i\in\mathcal I_q}\big(
+ \langle u_i,|A|u_i\rangle+\langle v_i,|A|v_i\rangle\big)
+ &\le C\big(|\mathcal I_q| q L^{-2}+ L^{-1}\big).\label{eq:modulus}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+On either band the magnitude of $A$ is at least $d q/(2L^2)$. The summed squared norms of $(G-Q) f_i^0$ and $(G-Q)g_i^0$ are at most $C L/q$, by the Bessel bound, \eqref{eq:excess} and this lower bound on the input spectral space. Here $G-Q$ is self-adjoint. Since $u_i-f_i^0=(G-Q) f_i^0$ and $v_i-g_i^0=-(G-Q) g_i^0$, combining with \eqref{eq:band} and \eqref{eq:numbers} proves \eqref{eq:distance}.
+
+The sums of squared gradients of $G f_i^0$ and $G g_i^0$ are bounded by $C T_G\le C L$ by Bessel. For $g_i^0$ itself the spectral bound $\|A g_i^0\|\le C q L^{-2}$ together with Hardy gives a uniform $H^2$ bound, also valid for the original packets by their Fourier supports. Interpolating with \eqref{eq:band} yields
+\[
+ \|\nabla(g_i^0-g_i)\|\le C L^{-1/2} q^{-1}.
+\]
+Since $\|\nabla g_i\|\le C/L$, \eqref{eq:gradient} follows. Finally, for the form of $|A|$ use the upper bound $2Dq/L^2$ on the bands. For the two difference terms with $G-Q$ the Bessel property gives at most $C\||A|^{1/2}(G-Q)\|_{\HS}^2\le C/L$ in total. This proves \eqref{eq:modulus}.
+\end{proof}
+
+\head{The summed Coulomb element.}
+Using \eqref{eq:distance}--\eqref{eq:gradient} we obtain
+\begin{equation}
+ \Re\sum_{(i,j)\in\mathcal P_q}
+ \langle v_i\wedge v_j,W u_i\wedge u_j\rangle
+ \ge \frac{b_f}{2}\,|\mathcal P_q|\, q/L .
+ \label{eq:preserved}
+\end{equation}
+Indeed, compare with \eqref{eq:coupling}. In each of the two exterior products take a difference in $L^2$, of size bounded by the sum of the two single-vector errors, using that all vectors have norm at most one. On the other product use
+$\|W(h\wedge k)\|\le C(\|\nabla h\|+\|\nabla k\|)$ for unit-bounded factors by translated Hardy. Apply Cauchy--Schwarz in $(i,j)$, noting that every single index occurs exactly $m_q$ times. The error after division by $|\mathcal P_q|$ is at most
+\[
+ C (L^{-1}q^{-2})(L^{-1/2}q^{-1})
+   = C L^{-3/2}q^{-3}=o(q/L)
+\]
+uniformly, since $L^{-1/2} q^{-4}\le L^{-2/5}$. No orthogonality of the projected vectors is needed.
+
+\section{The exact double-excitation form}\label{sec:double}
+
+Write $\mathfrak p=\operatorname{ran}(1-G)$ and $\mathfrak h=\overline{\operatorname{ran}G}$, the complex conjugate space of the occupied orbitals. Use $\overline u$ for the element of $\mathfrak h$ corresponding to $u\in\operatorname{ran}G$. Define
+\begin{align}
+ \Xi&=\sum_{q}\sum_{(i,j)\in\mathcal P_q}
+ (v_i\wedge v_j)\otimes(\overline u_i\wedge\overline u_j)
+       \ \in\ \bigwedge^2\mathfrak p\otimes\bigwedge^2\mathfrak h,
+ \label{eq:trial}\\
+ \Psi_2&=\sum_{q}\sum_{(i,j)\in\mathcal P_q}
+   a^*(v_i)a^*(v_j)a(u_j)a(u_i)\Phi .
+ \label{eq:state}
+\end{align}
+The correspondence preserves inner products, sends $\Xi$ to $\Psi_2$ and gives $\langle\Psi_2,\Phi\rangle=0$. This follows by expansion in orthonormal occupied and virtual bases. For basis double excitations the nonzero vectors are orthonormal up to the exterior ordering signs, and the chosen removal order fixes the sign. The one-body matrix element between the determinant and a double excitation is zero, and the two-body element is
+\begin{equation}
+ \Re\langle\Psi_2,\mathcal H\Phi\rangle
+ =L^{-3}\Re\sum_{q}\sum_{(i,j)\in\mathcal P_q}
+         \langle v_i\wedge v_j,W u_i\wedge u_j\rangle
+ \ge c K/L
+ \label{eq:off}
+\end{equation}
+by \eqref{eq:preserved} and \eqref{eq:numbers}. Matrix elements here can be taken in the form sense throughout.
+
+To bound the diagonal energy we give the corresponding normal ordering formula, including the particle--hole exchange term for which a count of repeated indices is important. Define the Fock operator as a form
+\[
+ F_G=H+L^{-3}(v_{n_G}-K_G).
+\]
+Write $R_p,R_h$ for the unnormalized one-particle and one-hole reduced matrices of $\Xi$, each of trace $2\|\Xi\|^2$. A bar on an operator acting on the hole space denotes complex conjugation after restriction to the occupied space. All the following one-body forms are compressed to their indicated spaces.
+
+\begin{lemma}\label{lem:form}
+The centered energy
+$\mathcal D=\langle\Psi_2,(\mathcal H-\mathcal E_\Phi)\Psi_2\rangle$
+is the sum of
+\begin{equation}
+ \Tr F_G R_p-\Tr\overline F_G R_h
+ \label{eq:one}
+\end{equation}
+and $L^{-3}$ times the expectation on $\Xi$ of the following pair forms.
+\begin{itemize}
+ \item On the two particle variables and on the two hole variables use $W$ with positive sign.
+ \item On each of the four particle--hole pairs use $-W$ and the additional positive form
+ \begin{equation}
+ \int\!\!\int\frac{\overline{b(x)}b(y)}{|x-y|}\dd x\dd y,\qquad
+ b(x)=\sum_\sigma T(x,\sigma\,;x,\sigma).
+ \label{eq:transition}
+ \end{equation}
+ Here $T$ is the particle--hole wave function with the other two variables retained as spectators. In that case the product of the two $b$'s denotes the inner product over those variables.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Work in finite-dimensional orbital spaces containing the occupied basis and every virtual vector occurring in \eqref{eq:state}. The physical form compressed to their exterior space has one-body matrix $H$ and interaction
+\[
+ \frac1{2L^3}\sum_{\alpha,\beta,\gamma,\delta}
+ w_{\alpha\beta\gamma\delta}\,
+ a_\alpha^*a_\beta^*a_\delta a_\gamma,\qquad
+ w_{\alpha\beta\gamma\delta}
+ =\langle e_\alpha\otimes e_\beta,W e_\gamma\otimes e_\delta\rangle.
+\]
+Use particle creators $a_a^*$ at empty labels and hole creators $d_i^*=a_i$ at occupied labels. Move the new annihilators to the right using the anticommutation relations. The fully contracted terms give $\mathcal E_\Phi$. A single contraction in the interaction gives the additional one-body matrix with entries
+\[
+ L^{-3}\sum_{i\ {\rm occupied}}
+      (w_{\alpha i\gamma i}-w_{\alpha i i\gamma}),
+\]
+namely the direct term less exchange. In the hole block the matrix occurs with a minus sign and transposed, since $a_i^*a_j=\delta_{ij}-d_j^*d_i$. All terms changing the particle or hole count have zero diagonal expectation here. The term creating two particles and two holes from $\Phi$ gives \eqref{eq:off} with the stated removal order.
+
+Among the uncontracted quartics preserving both counts, the two pure blocks give the two positive same-type interactions, transposed in the hole case. The mixed block on the basis $a\otimes\overline i$, $b\otimes\overline j$ has entries
+\[
+ -w_{a j b i}+w_{a j i b}.
+\]
+Indeed the direct ordering $a_a^*a_j^*a_i a_b$ leaves $-a_a^*d_i^*d_j a_b$ after the scalar contraction. Interchange of the two original inputs reverses the sign, and simultaneous interchange of both inputs and outputs supplies the factor two. The first matrix is $-W$ on the particle and conjugate hole variables. The second gives exactly \eqref{eq:transition}. The sum of these two-body forms is over all particle--hole pairs. This proves the formula. All finite-basis integrals are defined by $H^1$ and Hardy. The diagonal evaluation in \eqref{eq:transition} here is just a finite sum of products, not a trace operator on general $L^2$ functions.
+\end{proof}
+
+\section{Energy of the superposition}\label{sec:bounds}
+
+We claim the uniform estimates
+\begin{equation}
+ \|\Xi\|^2\le C L^3 q_{\min}^{-1},\qquad
+ \mathcal D\le C K L ,
+ \qquad q_{\min}=\min q\ge L^{-1/40}.
+ \label{eq:diagonal}
+\end{equation}
+Here and in the following $\sum_q q^{-\beta}\lesssim_\beta q_{\min}^{-\beta}$ for each fixed $\beta>0$ by the geometric progression in \eqref{eq:scales}.
+
+\head{Bessel estimates with spectators.}
+A tensor product of two Bessel families is Bessel, by tensoring their synthesis maps. This remains true after taking any subset of index pairs. Antisymmetrization into normalized exterior products costs at most a fixed factor. In particular both wedge families in \eqref{eq:trial} are Bessel over all pairs at all scales. If $(w_\alpha)$ is such a family and $b_\alpha$ are vectors in another Hilbert space, we have
+\[
+ \left\|\sum_\alpha b_\alpha\otimes w_\alpha\right\|^2
+       \le C\sum_\alpha\|b_\alpha\|^2
+\]
+by the same synthesis estimate. Applying this to \eqref{eq:trial} proves the first assertion of \eqref{eq:diagonal} by \eqref{eq:numbers}. More generally, for any nonnegative one-body form $T$,
+\begin{align}
+ \Tr T R_p&\le C\sum_q m_q\sum_{i\in\mathcal I_q}
+                                    \langle v_i,T v_i\rangle,\notag\\
+ \Tr\overline T R_h&\le C\sum_q m_q\sum_{i\in\mathcal I_q}
+                                    \langle u_i,T u_i\rangle .
+ \label{eq:spectator}
+\end{align}
+For the first line apply the square root of $T$ to a particle variable and use the hole wedges as the spectator family. For the second use the particle wedges instead. Expand the two terms of the remaining wedge and use unit upper bounds on all single-vector norms. This proves \eqref{eq:spectator}, with the multiplicity $m_q$ of each label. The argument applies first to bounded forms and then by truncation.
+
+\head{The one-body terms.}
+Write $F_G=A+\mu+L^{-3}(v_{n_G}-v_{n_*}-K_G)$. The scalar $\mu$ cancels from \eqref{eq:one} because the two traces agree. The last multiplier and exchange operator cost at most
+\[
+ C L^{-9/4}\|\Xi\|^2\le C L^{3/4} q_{\min}^{-1}
+\]
+by \eqref{eq:direct}--\eqref{eq:exchange}. For $A$ use absolute spectral values in both forms and \eqref{eq:spectator} at $T=|A|$, followed by \eqref{eq:modulus}. This costs
+\begin{equation}
+ C\sum_q q^{-2}\big(L^3 q\cdot q L^{-2}+L^{-1}\big)
+ \le C(K L+L^{-1}q_{\min}^{-2}).
+ \label{eq:energy-sum}
+\end{equation}
+Thus the whole one-body contribution is bounded above by $C K L$. The energy estimate in \eqref{eq:energy-sum} uses the Bessel property over \emph{all} scales. Applying Cauchy--Schwarz in $q$ here could lose the logarithm in the final bound.
+
+\head{Direct pair terms.}
+The particle--hole direct term has a favourable sign. The two positive direct terms are bounded by $C L^3 q_{\min}^{-1}$ before multiplication by $L^{-3}$. Indeed every $u_i,v_i$ has bounded $H^1$ norm by Lemmas~\ref{lem:ref} and~\ref{lem:project} and the individual band bounds in their proofs. Apply \eqref{eq:spectator} to $-\Delta$ to bound the squared norm of the gradients of $\Xi$ by $C\sum_q m_q|\mathcal I_q|\lesssim L^3 q_{\min}^{-1}$. Then use translated Hardy and Cauchy--Schwarz with $\|\Xi\|$.
+
+\head{Particle--hole exchange.}
+Define the scalar transition densities
+\[
+ b_{ij}(x)=\sum_\sigma v_i(x,\sigma)\overline{u_j(x,\sigma)} .
+\]
+They have uniformly bounded norm in the Hilbert space with squared norm given by the Coulomb pairing in \eqref{eq:transition}. Indeed their absolute Coulomb integrals are at most
+\[
+ \iint\frac{|v_i(x)|^2|u_j(y)|^2}{|x-y|}\dd x\dd y\le C .
+\]
+This follows by Cauchy--Schwarz in the two positions after spin summation, and then by Hardy. We use spinor Euclidean norms in this display.
+
+Expand both wedges in \eqref{eq:trial} to estimate \eqref{eq:transition} for the first particle and the first hole. Up to signs and the factor $1/2$, the four resulting vectors in the Coulomb space tensored with the two spectator spaces are sums of
+\begin{equation}
+ \begin{array}{cc}
+ b_{ii}\otimes v_j\otimes\overline u_j,&
+ b_{ij}\otimes v_j\otimes\overline u_i,\\
+ b_{ji}\otimes v_i\otimes\overline u_j,&
+ b_{jj}\otimes v_i\otimes\overline u_i ,
+ \end{array}
+ \label{eq:four}
+\end{equation}
+over all pairs. The middle two sums with distinct spectator labels have squared norm at most $C\sum_q|\mathcal P_q|$ by Bessel synthesis, since every ordered spectator pair occurs only once in each such sum. In the first sum group by $j$. Each coefficient is a sum of $m_q$ densities of Coulomb norm at most $C$. The family $(v_j\otimes\overline u_j)_j$ is still Bessel, so the squared norm is bounded by $C\sum_q|\mathcal I_q|m_q^2$. The last sum has the same bound by grouping by $i$. Consequently all four choices of the particle--hole pair in Lemma~\ref{lem:form} together cost at most
+\[
+ C L^{-3}\sum_q|\mathcal I_q|m_q^2\le C q_{\min}^{-3}
+\]
+after the interaction prefactor. This is smaller than order $L$. Combining the estimates proves \eqref{eq:diagonal}.
+
+\section{Energy gain and consequences}\label{sec:gain}
+
+Use the trial state $\Phi-t\Psi_2$ with $t=\varepsilon L^{-2}$ for a sufficiently small positive constant $\varepsilon$. By \eqref{eq:off} and \eqref{eq:diagonal}, its normalized energy minus $\mathcal E_\Phi$ is
+\[
+ \frac{-2t\Re\langle\Psi_2,\mathcal H\Phi\rangle+t^2\mathcal D}
+        {1+t^2\|\Xi\|^2}
+ \le -c'\,K L^{-3}.
+\]
+Indeed the numerator is at most $(-2c\varepsilon+C\varepsilon^2)K L^{-3}$ and the denominator is at most $1+C\varepsilon^2 L^{-1}q_{\min}^{-1}=1+o(1)$. The variational infimum in nuclear units is $Z^{-2}E_Z$ and $\mathcal E_\Phi\le Z^{-2}(E_{\rm HF}+1)$. Restoring the factor $L^6$ gives $E_{\rm HF}-E_Z\ge c' K L^3-1$. This proves Theorem~\ref{thm:lower}. \hfill$\square$
+
+\head{Physical interaction and fixed density.}
+Return to physical units. For the matrix $G_{\rm ph}$ of any ground-state ensemble, with density $n$ and repulsion expectation $W_{\rm ph}$, the estimate implies
+\[
+ U[n]-X[G_{\rm ph}]-W_{\rm ph}\ge c Z\log Z ,
+\]
+where $U$ is the direct energy and $X$ the positive Fock exchange magnitude. Indeed occupation rounding as in Section~\ref{sec:reference}, retaining the nonnegative direct-minus-exchange pair integrals, gives determinant infimum at most the Hartree--Fock expression at $G_{\rm ph}$. The kinetic and nuclear terms then cancel from the comparison.
+
+There is a further consequence with a separate input. At this same density minimize kinetic energy first and then repulsion among kinetic minimizers. Denote the minima by $T_s[n],W_*(n)$ and take any minimizing one-body matrix $\gamma$ for the first stage. If the ensemble correction satisfies
+\begin{equation}
+ U[n]-X[\gamma]-W_*(n)=o(Z\log Z),
+ \label{eq:input}
+\end{equation}
+then the fixed-density correlation functional satisfies
+\[
+ -E_c[n]=T_s[n]+W_*(n)-T_{\rm ph}-W_{\rm ph}\ge c'' Z\log Z .
+\]
+Indeed the Hartree--Fock expression at $\gamma$ is an upper bound on $E_{\rm HF}$ by the same rounding. Subtracting $E_Z$ gives $-E_c[n]$ plus the left side of \eqref{eq:input}. The spherical preprint treats \eqref{eq:input} in its setting, and \textit{The ensemble correction without spherical averaging} proposes it for general physical ensemble densities. The Hartree--Fock gap in \eqref{eq:main} and the physical interaction inequality above require neither input.
+
+\head{Scope and checks.}
+The argument supplies a positive lower constant with no optimization. A matching upper bound or asymptotic coefficient is not established here. In particular the chosen geometric transfers occupy only a restricted logarithmic range and use two small angular caps. The script \texttt{check\_lower.py} tests the finite double-excitation contraction, pair signs, the counting powers and the normalization of the gain. The supplement \texttt{CorrelationLower.lean} checks selected finite bounds. The operator estimates, placement of packets and simultaneous energy summation require independent mathematical review.
+
+\end{document}

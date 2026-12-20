@@ -2,6 +2,431 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## The local state beyond its one-body matrix
+
+[20 December 2026 draft](output/pdf/Fock-Response.pdf) · [TeX](Fock-Response.tex) · [中文审读路线](Fock-Review.zh-CN.md) · [Finite tests](check_fock.py) · [Lean](FockResponse.lean)
+
+For every exact neutral ground state the draft proposes a nonzero $Z^{-1}$ correction to the quasi-free state with the measured covariance. Its coefficient is determined by [the connected pair response](Trace-Review.zh-CN.md). The trace-norm remainder is $O_\varepsilon(V^2 Z^{-7/6+\varepsilon})$ uniformly on nuclear balls of bounded radius and volume $V$. All bounded local measurements and any fixed polynomial count weight are included. On shrinking balls, allowing the covariance to vary halves the leading error. The estimates on four holes and six fields and their continuum inputs await independent review.
+
+## Coulomb cusps and the optimal local approximation
+
+[20 December 2026 draft](output/pdf/Cusp-Response.pdf) · [TeX](Cusp-Response.tex) · [中文审读路线](Cusp-Review.zh-CN.md) · [Finite tests](check_cusp.py) · [Lean](CuspResponse.lean)
+
+Divide the distance to the best gauge-invariant quasi-free state by the distance to the state with the measured covariance. On a small nuclear ball the proposed expansion is $1/2+\kappa R^2+O_\epsilon(R^3\log(2/R)+Z^{-1/6+\epsilon})$, with $\kappa>0$. The residual variance of the two-particle distance after removing single-coordinate terms contributes $4646/40425$ times a positive coefficient. The argument builds admissible perturbations of the measured covariance even when its small eigenvalues cannot be inverted uniformly.
+
+## Finite orbital approximations on a nuclear ball
+
+[20 December 2026 draft](output/pdf/Mode-Response.pdf) · [TeX](Mode-Response.tex) · [中文审读路线](Mode-Review.zh-CN.md) · [Finite tests](check_mode.py) · [Lean](ModeResponse.lean)
+
+With at most $n$ one-particle spin orbitals, the best approximation error for the limiting signed local response has order $n^{-5/6}$ in every Schatten norm. The lower bound permits a free trace-class change in covariance at first order. The same order holds for the pair response. For the two scalar distances the loss from optimizing over $n$ modes is bounded below by $c_R n^{-5/3}$ and above by $C_R n^{-5/6}$. Their sharp loss rates remain open.
+
+## Hydrogen occupation spectra on a nuclear ball
+
+[20 December 2026 draft](output/pdf/Spectral-Response.pdf) · [TeX](Spectral-Response.tex) · [中文审读路线](Spectral-Review.zh-CN.md) · [Finite tests](check_spectral.py) · [Lean](SpectralResponse.lean)
+
+For $C$ the compression of the filled hydrogenic negative spectrum, counting spin, the draft gives $-\log\lambda_j(C)=\frac43(3j)^{1/3}\log j+O_R(j^{1/3})$. Its first $n$ eigenmodes achieve the optimal response approximation order. For the measured covariance the draft proves an initial polynomial lower bound. It also gives the fixed-radius optimal-distance estimate $-C_{R,\epsilon}Z^{-1/6+\epsilon}\le Z d_Z-d_R\le C_R(\log\log Z/\log Z)^{5/2}$.
+
+## The occupation tail of natural orbitals near a nucleus
+
+[20 December 2026 draft](output/pdf/Natural-Orbitals.pdf) · [TeX](Natural-Orbitals.tex) · [中文审读路线](Natural-Review.zh-CN.md) · [Finite tests](check_orbitals.py) · [Lean](NaturalOrbitals.lean)
+
+Let $L_Z=\log Z/\log\log Z$ and $J_Z=L_Z^3/24$, counting both spins. The draft proposes an all-index lower bound $c_R Z^{-2}j^{-8/3}$ for the measured occupations. The upper estimate has the same order beyond $(1+\eta)J_Z$ for any fixed $\eta>0$. Below $(1-\eta)J_Z$ the negative logarithms have the hydrogenic leading term. At a threshold $Z^{-\alpha}$ the leading count is $(\alpha L_Z/4)^3/3$ through $\alpha=2$. On the smaller occupation scale with $\alpha>2$ the count has order $Z^{3(\alpha-2)/8}$.
+
+## Finite measurements of the interacting atom
+
+[20 December 2026 draft](output/pdf/Measured-Modes.pdf) · [TeX](Measured-Modes.tex) · [中文审读路线](Measured-Review.zh-CN.md) · [Finite tests](check_measured.py) · [Lean](MeasuredModes.lean)
+
+At every sufficiently large charge and all $n\ge1$, the best approximation to the actual local state by a gauge-invariant quasi-free law plus an unrestricted matrix on $n$ orbitals has error of order $Z^{-1}n^{-5/6}$ in every Schatten norm. The loss in either scalar distance after choosing $n$ modes lies between $c_R Z^{-1}n^{-5/3}$ and $C_R Z^{-1}n^{-5/6}$. No additive finite-charge remainder is needed. One fixed finite set of spectator modes suffices for a lower bound on a density block.
+
+## Mixtures of free fermion states
+
+[20 December 2026 draft](output/pdf/Slater-Mixtures.pdf) · [TeX](Slater-Mixtures.tex) · [中文审读路线](Slater-Review.zh-CN.md) · [Finite tests](check_slater.py) · [Lean](SlaterMixtures.lean)
+
+The proposed trace-norm distance to a probability mixture of at most $r$ gauge-invariant quasi-free states has order $Z^{-1}\max\{r^{-5/6},(\log\log Z/\log Z)^{5/2}\}$. The same estimate holds for Hilbert–Schmidt distance. The optimal order for the trace-norm closed convex hull of Slater determinant states is reached with $O_R((\log Z/\log\log Z)^3)$ mixed components and the exact one-body matrix. Under that matrix constraint all Schatten norms obey the same bounds.
+
+## The coefficient of the occupation tail
+
+[20 December 2026 draft](output/pdf/Contact-Weyl.pdf) · [TeX](Contact-Weyl.tex) · [中文审读路线](Contact-Review.zh-CN.md) · [Finite tests](check_contact.py) · [Lean](ContactWeyl.lean)
+
+For one or both spins the proposal is $Z^2 j^{8/3}\lambda_j(G_d)=B_{Z,d}^{8/3}+o(1)$ when $\log Z=o(j^{1/3}\log(j+1))$. Here $B_{Z,d}=d(4\pi)^{3/4}(6\pi^2)^{-1}\int_{B_R} b_Z^{3/8}$, where $b_Z$ counts a single opposite-spin order of the true contact density. Section 8 compares the fixed-particle literature. Uniformity in the nuclear charge comes from a separate positive-energy estimate.
+
+## The occupation profile beyond the filled shells
+
+[20 December 2026 draft](output/pdf/Transition-Weyl.pdf) · [TeX](Transition-Weyl.tex) · [中文审读路线](Transition-Review.zh-CN.md) · [Finite tests](check_transition.py) · [Lean](TransitionWeyl.lean)
+
+Write $L_Z=\log Z/\log\log Z$, $m=\lfloor L_Z/2\rfloor$ and $J_{Z,d}=dL_Z^3/48$. For $j/J_{Z,d}\to s>1$ the proposed limit of $Z^2m^8\lambda_j(G_d)$ is $t_R(s)^2$. The inverse count in (1.2) removes the occupied polynomial region in phase space. Section 7 gives the discarded occupation and the corresponding entropy for the matched quasi-free state. Section 8 shows that $j/J_{Z,d}\to1$ does not select a unique leading value.
+
+## A cyclic trace formula for the nuclear distance
+
+[20 December 2026 draft](output/pdf/Cyclic-Distance.pdf) · [TeX](Cyclic-Distance.tex) · [中文审读路线](Cyclic-Review.zh-CN.md) · [Finite tests](check_cyclic.py) · [Lean](CyclicDistance.lean)
+
+The proposed exact error curve is a convergent series with an explicit tail bound. After subtracting the full harmonic integral, the next contribution is $C_2 s^{-3}\exp(-\kappa_2 s^2)(1+O(s^{-2}))$, with $C_2=2.5170433393\ldots$ and $\kappa_2=4-8/\pi-8/\pi^2$. Sections 8–10 treat unequal weights and the optimal miss probability for a prescribed false alarm rate. The atomic limit precedes the large-signal limit.
+
+## The next term in the nuclear occupation spectrum
+
+[20 December 2026 draft](output/pdf/Edge-Profile.pdf) · [TeX](Edge-Profile.tex) · [中文审读路线](Edge-Review.zh-CN.md) · [Finite tests](check_edge.py) · [Lean](EdgeProfile.lean)
+
+Put $W_i=(6i/d)^{1/3}$ and take the exact $w>1$ with $2w\log w=\log Z$. For the hydrogenic reference the proposal is $\log\sqrt{\lambda_i}=-2W_i\log W_i+H_R W_i+o(W_i)$, with $H_R=\log R+1.144829256850798\ldots$. For the atom in the layer $(W_i-w)\log w/w\to\beta$, the limit of $\log(Z\sqrt{\lambda_i(G_d)})/w$ is $[H_R-2\beta]_+$. Section 7 counts the occupations above $Z^{-2}$.
+
+## Matching the occupied shells to the contact spectrum
+
+[20 December 2026 draft](output/pdf/Matched-Transition.pdf) · [TeX](Matched-Transition.tex) · [中文审读路线](Matching-Review.zh-CN.md) · [Finite tests](check_matching.py) · [Lean](MatchedTransition.lean)
+
+The proposed count of $Zw^4\sqrt{\lambda_i(G_d)}>t$ has two terms, uniformly on compact positive threshold intervals. The second coefficient in (1.3) averages the hydrogen correction only on the part of the shell with contact amplitude at most $t$. For $(W_i-w)\log w/w\to\beta$ and $2\beta>H_R$, the amplitude approaches $4\pi R^4 p(0)$ with an explicit correction of order $(\log w)^{-1/4}$.
+
+## Changing the one-body matrix in a free mixture
+
+[20 December 2026 draft](output/pdf/Free-Mixtures.pdf) · [TeX](Free-Mixtures.tex) · [中文审读路线](Free-Review.zh-CN.md) · [Finite tests](check_free.py) · [Lean](FreeMixtures.lean)
+
+Write $L=\log Z/\log\log Z$. On every fixed nuclear ball the new argument proposes the order $Z^{-1}\max\{r^{-5/6},L^{-4+3/p}\}$ for distance to mixtures of at most $r$ gauge-invariant free states in Schatten norm $2\le p\le\infty$. In operator norm the floor $Z^{-1}L^{-4}$ requires order $L^{24/5}$ components. Improving on the exact-mean floor $Z^{-1}L^{-5/2}$ by an unbounded factor requires at least order $1/(ZL)$ change of the one-body matrix in trace norm. This order of change suffices.
+
+## An implicit count through the last occupied shells
+
+[20 December 2026 draft](output/pdf/Implicit-Count.pdf) · [TeX](Implicit-Count.tex) · [中文审读路线](Implicit-Review.zh-CN.md) · [Finite tests](check_implicit.py) · [Lean](ImplicitCount.lean)
+
+Choose $w>1$ by $2w\log w=\log Z$. The proposed count for $Zw^4\sqrt{\lambda_i(G_d)}>t$, normalized by $dw^3/6$ with $d$ spins retained, is an explicit phase integral up to $O_{R,t_0}(w^{-\delta})$ for some $\delta>0$. It applies when $t\ge t_0>0$ and $\log(t/w^4)\le w\log(w)/4$. An angular root determines the centre through all fixed powers of $1/\log w$. The two sides of the centre have different inversion laws. Individual level spacings are unresolved.
+
+## The nuclear cusp in the occupation count
+
+[20 December 2026 draft](output/pdf/Cusp-Count.pdf) · [TeX](Cusp-Count.tex) · [中文审读路线](CuspCount-Review.zh-CN.md) · [Finite tests](check_cusp_count.py) · [Lean](CuspCount.lean)
+
+Separating a fixed resolvent source at the nucleus gives the finite-index remainder $O_R(j^{-3/2}+Z^{-1/2}j^{-4/3})$. For $2w\log w=\log Z$ the resulting normalized counting error is $O_{R,t_0}(w^{-3/17})$ above a positive threshold. It improves to $O_R(w^{-1})$ for hydrogen or at large thresholds. An implicit root gives individual logarithms on the occupied side up to an additive logarithmic error.
+
+## A displaced maximum at the contact edge
+
+[20 December 2026 draft](output/pdf/Displaced-Edge.pdf) · [TeX](Displaced-Edge.tex) · [中文审读路线](Displaced-Review.zh-CN.md) · [Finite tests](check_displaced.py) · [Lean](DisplacedEdge.lean)
+
+The implicit angular boundary and hydrogen cusp compete on the scale $w^{-R}$. For normalized index offsets of order $w^{-q}$ with $0<q<3/17$ the proposed transition has three laws depending on $q$ relative to $4R$. Its maximum is in the phase-space count. The measured displacement requires a fixed radius $R<3/68$ under the present error estimate.
+
+## Absolute density errors and the nuclear attraction
+
+[20 December 2026 draft](output/pdf/Density-Discrepancy.pdf) · [TeX](Density-Discrepancy.tex) · [中文审读路线](Density-Review.zh-CN.md) · [Finite tests](check_density_discrepancy.py) · [Lean](DensityDiscrepancy.lean)
+
+A separated-time calculation with bounded weights proposes an absolute improvement for the density of the negative spectrum below $p=3/2$. The critical norm of the physical density difference has a nonzero hydrogenic limit. Its signed integral with weight $1/|z|$ in nuclear units is $-1$ for both spins. Moving probes give a uniform expansion of the electronic potential and a direct limit of the field. The proof depends on the two-time lemma of the linear exchange draft and the energy estimates identified in the guide.
+
+## Radial spectral estimates at an interface
+
+[20 December 2026 draft](output/pdf/Radial-Interface.pdf) · [TeX](Radial-Interface.tex) · [中文审读路线](Interface-Review.zh-CN.md) · [Finite tests](check_radial_interface.py) · [Lean](RadialInterface.lean)
+
+For $h\le d\le1$ the compression of a bounded radial layer of mean zero and first absolute moment $O(h^2)$ to $|P|\le d$ has operator norm $O(d)$. The proof keeps both radial evaluation rows through turning points. A second estimate recovers a pointwise power gain from an integrated narrow-window gain. For radial weights of bounded variation, Section 6 removes every term touching a threshold strip in the linear exchange response under E, W and L. Off-threshold transitions of opposite signs or with large energy ratios still require control.
+
+## A fixed-density obstruction at a sharp ball
+
+[20 December 2026 draft](output/pdf/Interface-Obstruction.pdf) · [TeX](Interface-Obstruction.tex) · [中文审读路线](Obstruction-Review.zh-CN.md) · [Finite tests](check_interface_obstruction.py) · [Lean](InterfaceObstruction.lean)
+
+Two mixtures of two Slater determinants share the reference density and the same kinetic energy. Each lies $\asymp h^{-3/4}$ above its kinetic minimum in TF units. Their one-body Fock and ordered-pair differences at a fixed sharp sphere both have size $\asymp h^{-39/128}$ after linear normalization. This rules out a comparison using only these density and energy conditions. The density is that of the screened projector, and the trial states have a positive kinetic excess.
+
+## Local stability at a radial interface
+
+[20 December 2026 draft](output/pdf/Interface-Stability.pdf) · [TeX](Interface-Stability.tex) · [中文审读路线](Stability-Review.zh-CN.md) · [Finite tests](check_interface_stability.py) · [Lean](InterfaceStability.lean)
+
+At the physical density, the local scalar equation for an averaged one-body kinetic minimum transfers to every original minimum. This gives a power gain for spectrally separated profiles whose spin-weighted products cancel pointwise. The difference of two minima at the same density admits single-pair tests. At wavelength resolution, division by the energy difference gives the corresponding matrix elements. The estimates exclude the preceding coherent signal for true minima and identify a remaining scalar potential average.
+
+## Response beyond the Fermi diameter
+
+[20 December 2026 draft](output/pdf/Interface-Transfer.pdf) · [TeX](Interface-Transfer.tex) · [中文审读路线](Transfer-Review.zh-CN.md) · [Finite tests](check_interface_transfer.py) · [Lean](InterfaceTransfer.lean)
+
+A smooth momentum transfer whose normal component has size strictly greater than the local Fermi diameter separates the occupied ball from its translate. The position-density constraint then identifies a scalar response of the kinetic minimum through a positive integral. The resulting estimate covers arbitrary smooth spin-matrix windows on that transfer region for both the physical and the minimizing one-body matrix. The local commutator estimate in Section 2 has no transfer restriction.
+
+## Momentum density on the two atomic scales
+
+[20 December 2026 draft](output/pdf/Momentum-Scott.pdf) · [TeX](Momentum-Scott.tex) · [中文审读路线](Momentum-Review.zh-CN.md) · [Finite tests](check_momentum.py) · [Lean](MomentumScott.lean)
+
+For the total momentum moments of a neutral ground state the proposed formulas are $M_3/Z^3=(32/(9\pi))\log Z+B+o(1)$ and $M_4/Z^4\to 5\pi^2/3$. The proof matches the TF and hydrogen momentum densities with an absolute weighted error. It also gives weighted trace-norm convergence at each order between three and five, and a finite part at five after removal of the actual cusp tail. A separate [integer calculation](check_tf_certificate.py) encloses the expression for $B$ between 0.631218923569452282 and 0.631218923569452283. The analytic proof uses Sections 3–5 of [Nuclear-State](Nuclear-State.tex).
+
+## The apsidal angle of the neutral Thomas–Fermi atom
+
+[20 December 2026 draft](output/pdf/TF-Angle.pdf) · [TeX](TF-Angle.tex) · [中文审读路线](Angle-Review.zh-CN.md) · [Finite tests](check_tf_angle.py) · [Lean](TFAngle.lean)
+
+An analytic argument for the Fefferman–Seco twist theorem gives $\ell_*\Theta'(\ell)\ge67\pi/11520$ with no numerical input. The two inverse branches of the radial profile obey a common differential inequality. We obtain both endpoint laws, a linear near-resonance estimate, and a circular-orbit term for averages of integrable periodic functions. The optional enclosure $1.937678397227777003<\Theta(\ell_*)/\pi<1.937678397227777004$ uses the separate neutral-profile certificate.
+
+## Pressure on separated spectral windows
+
+[20 December 2026 draft](output/pdf/Inside-Pressure.pdf) · [TeX](Inside-Pressure.tex) · [中文审读路线](Pressure-Review.zh-CN.md) · [Finite tests](check_inside_pressure.py) · [Lean](InsidePressure.lean)
+
+For a bounded radial layer with vanishing mean and absolute first moment $O(h^2)$, this draft pairs a divided commutator with the masked scalar pressure of a kinetic minimizer at a physical density. It allows separated windows at scales $h^{1-\kappa}\le d\le d_0$. The proof bounds the localized errors in the energy norm before evaluating the reference diagonal.
+
+## Intersecting Fermi spheres
+
+[20 December 2026 draft](output/pdf/Inside-Response.pdf) · [TeX](Inside-Response.tex) · [中文审读路线](Inside-Review.zh-CN.md) · [Finite tests](check_inside_response.py) · [Lean](InsideResponse.lean)
+
+The masked radial potential difference against a wavelength test is $O(h^{2+\delta})$ for any fixed smooth transfer amplitude supported in $0<|K|<2k_0$. The proof resolves the two energy windows through the intersection, computes a principal value and divides by the positive response. Combining with the exterior estimate removes the cancellation condition on fixed-gap packets away from zero and the diameter.
+
+## Transfer at the Fermi diameter
+
+[20 December 2026 draft](output/pdf/Critical-Transfer.pdf) · [TeX](Critical-Transfer.tex) · [中文审读路线](Critical-Review.zh-CN.md) · [Finite tests](check_critical_transfer.py) · [Lean](CriticalTransfer.lean)
+
+The estimate extends through $|K|=2k_0$ with centers varying in a fixed neighborhood. The proof treats the logarithmic singularity in the response and keeps the angular endpoint contribution. For a fixed spin pair and a carrier with envelope width $hA$, Theorem 4 bounds the packet trace by $O(h^{-1+\delta}(1+hL\sqrt A))$ under its spectral gap and scale hypotheses.
+
+## Spherical layers and local spectral windows
+
+[20 December 2026 draft](output/pdf/Geometry-Response.pdf) · [TeX](Geometry-Response.tex) · [中文审读路线](Geometry-Review.zh-CN.md) · [Finite tests](check_geometry_response.py) · [Lean](GeometryResponse.lean)
+
+The estimate compares a spherical multiplier with its tangent-plane version at the observation point, allowing a jump. With two spectral widths $h^{1-\kappa}\le e\le d$ the error including one scaled radial derivative is $O(h^{-2} e\min(\|F\|_\infty/d,\|F\|_1/h))$. The second estimate covers the large positive energy bands.
+
+## Pressure for spherical jumps
+
+[20 December 2026 draft](output/pdf/Jump-Pressure.pdf) · [TeX](Jump-Pressure.tex) · [中文审读路线](Jump-Review.zh-CN.md) · [Finite tests](check_jump_pressure.py) · [Lean](JumpPressure.lean)
+
+The two traces in Theorem 1 cover zero-mean layers with jumps and a sharp sphere paired with a spectral multiplier vanishing at the Fermi level. Smooth and sharp cutoffs near zero energy are removed in a prescribed order. The scalar response integral includes the full transfer axis.
+
+## An energy multiplier at a sharp sphere
+
+[20 December 2026 draft](output/pdf/Scalar-Interface.pdf) · [TeX](Scalar-Interface.tex) · [中文审读路线](Scalar-Review.zh-CN.md) · [Finite tests](check_scalar_interface.py) · [Lean](ScalarInterface.lean)
+
+For both matrices the real trace against the annular step times a fixed spectral multiplier is $O(h^{-1+\delta})$ under Theorem 1, including the Fock weight frozen at the sphere. Theorem 2 controls masked potential tests across zero and both diameters for smooth compact transfer profiles with just $\widehat g(0)=0$.
+
+## The finite exchange coefficient
+
+[20 December 2026 draft](output/pdf/Finite-Exchange.pdf) · [TeX](Finite-Exchange.tex) · [中文审读路线](Finite-Review.zh-CN.md) · [Finite tests](check_finite.py) · [Lean](FiniteExchange.lean)
+
+With the analytic reduction in Linear Exchange, the direct numerical estimate is $C_{\rm TF}\simeq0.12918$ Hartree in the term $-C_{\rm TF} Z$. The proof evaluates the change of Coulomb cutoff in closed form and gives a leading term for the integrated returns. [Recorded grids and replay](finite_part/README.md) cover the nuclear and classical contributions. The total has no certified error interval.
+
+## The local state at the critical nuclear radius
+
+[20 December 2026 draft](output/pdf/Nuclear-Crossover.pdf) · [TeX](Nuclear-Crossover.tex) · [中文审读路线](Crossover-Review.zh-CN.md) · [Matrix and radial tests](check_crossover.py) · [Lean](NuclearCrossover.lean)
+
+For fixed $A>0$ and nuclear radius $R=A Z^{1/3}$, set $s=c_{\rm TF} A^2/\sqrt6$. The draft proposes convergence of the full norm distance to a universal Gaussian testing curve $\mathcal D(s)$. Root fidelity tends to $e^{-s^2/2}$ and affinity tends to $e^{-(1-4/\pi^2)s^2}$. A harmonic integral gives the large-signal equivalent of $2-\mathcal D(s)$, including the prefactor. The right slope at zero gives a limit for the fixed-ball response divided by $R^2$. The derivation uses [the screening comparison](Threshold-Review.zh-CN.md). Its weighted spectral estimates and the proof for arbitrary tests need independent review.
+
+## Conditional Coulomb fields near an atomic nucleus
+
+[20 December 2026 draft](output/pdf/Conditional-Response.pdf) · [TeX](Conditional-Response.tex) · [中文审读路线](Conditional-Review.zh-CN.md) · [Exact checks](check_conditional.py) · [Lean](ConditionalResponse.lean)
+
+For each fixed number of observed electrons the draft proposes a first correction to the conditional Coulomb field, with an unrestricted additional electron. The interacting hole differs from its Fock expression by $O(Z^{-3/4}(1+\log Z)^4)$ on fixed nuclear balls. Hence the same three outward shifts and change in width as in [the first correction](Correction-Review.zh-CN.md) would apply. The finite checks cover 192 field commutations and 20 Lean declarations including an arbitrary-length word. The continuum estimates await independent review.
+
+## First correction to the local state near an atomic nucleus
+
+[20 December 2026 draft](output/pdf/Nuclear-Correction.pdf) · [TeX](Nuclear-Correction.tex) · [中文审读路线](Correction-Review.zh-CN.md) · [Fock algebra](check_correction.py) · [Interval tests](check_displacements.py) · [Lean](NuclearCorrection.lean)
+
+For every fixed nuclear ball and every neutral ground-state ensemble the proposed first change in the whole local Fock state is the derivative of the quasi-free law in the direction $-c_{\rm TF}K_R$, times $Z^{-2/3}$. The error in full trace norm is $O_R(Z^{-3/4}(1+\log Z)^{1/4})$. Here $K_R$ is the restricted hydrogenic spectral density at zero and $c_{\rm TF}$ is the Thomas–Fermi electron potential at zero in unit-mass coordinates. A separate pointwise argument gives
+
+$$
+ n_{\rm ph}(0)=\frac{2\zeta(3)}{\pi}Z^3-\frac{2c_{\rm TF}}{\pi}Z^{7/3}
+              +O(Z^{9/4}(1+\log Z)^{1/4}).
+$$
+
+On the nuclear interval from zero to four, all three zeros of the physical one-body Fock defect move outward from their limiting locations. The second moves faster than the third. Both negative masses decrease in magnitude. These displacements concern the one-body exchange assignment of [Shell-Exchange](Shell-Review.zh-CN.md). The connected part of an interacting pair is treated in [Conditional-Response](Conditional-Review.zh-CN.md). The paper's infinite-dimensional estimates and its companion inputs await independent review.
+
+## The ground-state observation threshold in neutral atoms
+
+[20 December 2026 draft](output/pdf/Nuclear-Threshold.pdf) · [TeX](Nuclear-Threshold.tex) · [中文审读路线](Threshold-Review.zh-CN.md) · [Exact checks](check_threshold.py) · [Lean](NuclearThreshold.lean)
+
+For every neutral ground-state ensemble the draft proposes that the local trace distance to filled hydrogenic shells tends to zero exactly when $R=o(Z^{1/3})$ in nuclear coordinates, and tends to two exactly when $R/Z^{1/3}\to\infty$. For $R=A Z^{1/3}$ it compares the interacting state with a constant energy shift of hydrogen. The upper and lower limits have order $A^2$ for small $A$. Their deficits from two lie between exponentials of negative multiples of $A^4$ for large $A$. The [crossover draft](Crossover-Review.zh-CN.md) takes up the limiting distance for each fixed $A$. The class with a fixed positive energy allowance has the smaller threshold in the [energy-allowance draft](Endpoint-Review.zh-CN.md).
+
+The finite checks compare Fock matrices with weighted determinants in 60 cases, including 45 noncommuting pairs, and test 40 rotations, 118 count laws and radial identities. The Lean supplement has 32 declarations. The spectral, variational and local-state estimates await independent review. OpenAI Codex assisted with the derivation and checks.
+
+## A logarithmic lower bound on atomic correlation
+
+[20 December 2026 draft](output/pdf/Correlation-Lower.pdf) · [TeX](Correlation-Lower.tex) · [中文审读路线](Lower-Review.zh-CN.md) · [Exact checks](check_lower.py) · [Lean](CorrelationLower.lean)
+
+The draft proposes $E_{\rm HF}-E_Z\ge c Z\log Z$ with some $c>0$. A trial state mixes a nearly minimizing determinant with opposite-spin double excitations at geometrically spaced momentum transfers. Spectral localization before projection onto occupied and virtual spaces controls the combined cost of all scales. The lower bound would also apply to $U[n]-X[G]-W_{\rm ph}$ for any physical ground-state ensemble. The further consequence for $-E_c[n]$ at fixed density uses the separate ensemble correction estimate. A matching upper bound and an asymptotic coefficient remain open here.
+
+Two complex orbital rotations test 162 centered block entries and 18 source terms. The Lean supplement checks 11 finite implications. The infinite-dimensional estimates and asymptotic conclusion await independent review. OpenAI Codex assisted with the derivation and checks.
+
+## Trace norm of the connected pair response
+
+[20 December 2026 draft](output/pdf/Pair-Trace.pdf) · [TeX](Pair-Trace.tex) · [中文审读路线](Trace-Review.zh-CN.md) · [Exact checks](check_pairtrace.py) · [Lean](PairTrace.lean)
+
+The draft upgrades the smooth four-point tests to trace norm and uniform convergence of the ordered kernel on fixed nuclear balls. Both errors after multiplication by $Z$ are $O_{R,\epsilon}(Z^{-1/6+\epsilon})$. A separate strict sign argument covers every nonzero real signed measure of compact support applied to the limiting opposite-spin covariance. This includes negative contact covariance and eventually negative covariance of weighted up and down counts at each fixed nonzero bounded real compactly supported weight.
+
+## Connected pairs near a large atomic nucleus
+
+[20 December 2026 draft](output/pdf/Connected-Pairs.pdf) · [TeX](Connected-Pairs.tex) · [中文审读路线](Connected-Review.zh-CN.md) · [Exact checks](check_connected.py) · [Lean](ConnectedPairs.lean)
+
+For fixed compactly supported smooth spinors the proposed limit of $Z$ times the connected two-particle matrix is a signed Coulomb transfer between occupied and unoccupied pairs. The disconnected term uses the actual one-body covariance. A nonzero local test on each ball yields a trace distance of at least $c_B/Z$ from every gauge-invariant quasi-free state there. The result is a tested operator limit.
+
+The checks include 1,600 brackets, 675 pair-response entries and 10 Lean declarations. The operator limits await independent review. OpenAI Codex assisted with the derivation and checks.
+
+## Holes in fixed hydrogen shells of large atoms
+
+[20 December 2026 draft](output/pdf/Deep-Holes.pdf) · [TeX](Deep-Holes.tex) · [中文审读路线](Deep-Review.zh-CN.md) · [Exact checks](check_deep.py) · [Lean](DeepHoles.lean)
+
+For any fixed finite set of occupied hydrogen eigenmodes, the proposed one- and two-hole blocks of the physical ground-state law are $Z^{-2}(A_1+o(1))$ and $Z^{-2}(A_2+o(1))$, with positive definite coefficient matrices on the respective spaces. The probability of more holes is $o(Z^{-2})$. The best trace distance to a gauge-invariant quasi-free state has leading coefficient $2\operatorname{Tr} A_2$ at order $Z^{-2}$. The coefficients are expressions in free excitation resolvents. This comparison concerns fixed global modes.
+
+The checks include 72 source amplitudes, 5,456 hole selectors, 2,376 Fourier singularity tests and 13 Lean declarations. The analytical limit and strict positivity await independent review. OpenAI Codex assisted with the derivation and checks.
+
+## The physical Coulomb hole at a large atomic nucleus
+
+[20 December 2026 draft](output/pdf/Physical-Hole.pdf) · [TeX](Physical-Hole.tex) · [中文审读路线](Hole-Review.zh-CN.md) · [Exact checks](check_hole.py) · [Lean](PhysicalHole.lean)
+
+For a physical ground-state ensemble, the draft keeps the first position in a fixed nuclear ball and integrates the second over the entire atom. In nuclear units, the positive Coulomb hole $\tfrac12\int(nn-n_2)/|x-y|\,dy$ and the fully occupied hydrogenic Fock density differ by $O(Z^{-1/504})$ in $C^1$ after multiplication by $e^{2|x|}$. This extends the three zero surfaces to the physical ordered-pair density after subtraction of LDA. It also gives a conditional Coulomb field limit at any fixed number of detections, and a nonzero local limit of $Z[H,G]$.
+
+The checks include 644 centered fields, complex off-diagonal examples, 36 commutator entries, 24 hydrogenic dipoles and 14 Lean declarations. The continuum argument awaits independent review. OpenAI Codex assisted with the derivation and checks.
+
+## The critical radius for energy allowances
+
+[20 December 2026 draft](output/pdf/Nuclear-Endpoint.pdf) · [TeX](Nuclear-Endpoint.tex) · [中文审读路线](Endpoint-Review.zh-CN.md) · [Exact checks](check_endpoint.py) · [Lean](NuclearEndpoint.lean)
+
+The proposed bound for the whole local state is $d_R\le C Z^{-1/6}R^{3/4}$ for $C_1(\log Z)^2\le R\le Z^{2/9}$. Thus under a total energy allowance $C_0 Z^{5/3}$ with $C_0>0$, uniform convergence would hold exactly for $R=o(Z^{2/9})$, using the one-hole obstruction in the growing-window draft. The sufficient condition also holds for the kinetic allowance at fixed physical density. A Wick expansion omits one soft index in each even degree. Two-sided radial interpolation controls the inverse fourth power of each compressed reference covariance.
+
+The checks include 65,536 Gram entries, 7,056 exterior minors and 12 Lean declarations. The all-orders and continuous spectral estimates await independent review. OpenAI Codex assisted with the derivation and checks.
+
+## Growing nuclear windows in neutral atoms
+
+[20 December 2026 draft](output/pdf/Nuclear-Windows.pdf) · [TeX](Nuclear-Windows.tex) · [中文审读路线](Windows-Review.zh-CN.md) · [Exact checks](check_windows.py) · [Lean](NuclearWindows.lean)
+
+In nuclear coordinates the proposed full local trace bound for interacting ground states improves to $C Z^{-1/3}R^{5/4}$. A scale-dependent count estimate and anticommutation on disjoint regions give norm bounds for adding and removing one orbital. Subtracting the mean field reduces the interaction error from $O(Z^{-2/3})$ to $O(Z^{-5/6})$ in nuclear energy units.
+
+With a physical energy allowance $C_0 Z^{5/3}$ the sufficient radius becomes $o(Z^{2/9}/(1+\log Z)^{2/3})$. Convergence uniformly over this class requires $R=o(Z^{2/9})$. A single orbital records a persistent deficit at that scale. The necessary condition leaves the density unconstrained. The draft also studies small Hartree–Fock excess and the state after several prescribed detections.
+
+The finite checks include 1,093 disjoint field pairs and 968 removal identities. The Lean supplement has 22 public declarations. The continuum estimates await independent review. OpenAI Codex assisted with the derivation and checks.
+
+## The local quantum state at a large atomic nucleus
+
+[20 December 2026 draft](output/pdf/Nuclear-State.pdf) · [TeX](Nuclear-State.tex) · [中文审读路线](Nuclear-Review.zh-CN.md) · [Exact checks](check_nuclear.py) · [Lean](NuclearState.lean)
+
+Let $\Pi$ fill the negative spectrum of $-\Delta/2-1/r$ for both spins. In nuclear coordinates $z=Zx$, let $B_R$ be the ball of radius $R$. The proposed trace-norm comparison is
+
+$$
+ \|\omega_\Psi^{B_R}-\omega_\Pi^{B_R}\|_1
+ \le C Z^{-1/12}R^{5/8}\qquad(R\ge1).
+$$
+
+The reference is the local quasi-free state with one-body matrix $\mathbf1_{B_R}\Pi\mathbf1_{B_R}$. The result would control every bounded local measurement for $R=o(Z^{2/15})$. It applies to states within $O(Z^{5/3})$ of the physical ground energy, and also to states within that kinetic allowance at the spin-summed density of a physical ground-state ensemble. The proof uses a local trace-distance inequality with a dimension-independent constant, an angular identity for hydrogenic windows across zero, and a Hartree minimization under the Pauli bound. The global exchange expansion is unnecessary.
+
+Exact ground states also have proposed limits for all fixed-order reduced kernels in $C^1$ after cusp correction, and for the quantum state of the other electrons after detection at prescribed positions and spins. A rare high-count configuration shows why the energy allowance alone cannot control even the second local count moment.
+
+The [finite checks](check_nuclear.py) include 32,768 exterior basis actions, 1,536 partial-trace entries, the radial factors and flux, 24 shell normalizations and 332 conditional minors. Twelve Lean declarations cover the sum over hole orders, flux derivative and selected algebraic steps. The analytic estimates await independent review. OpenAI Codex assisted with the derivation and checks.
+
+~~~sh
+python -B research/check_nuclear.py
+cd lean
+lake env lean --trust=0 -DwarningAsError=true ../research/NuclearState.lean
+~~~
+
+## Three exchange sign changes on the nuclear scale
+
+[20 December 2026 draft](output/pdf/Shell-Exchange.pdf) · [TeX](Shell-Exchange.tex) · [中文审读路线](Shell-Review.zh-CN.md) · [Rational certificate](check_shell.py) · [Lean](ShellExchange.lean)
+
+Allocate the positive Fock magnitude to the first position and subtract the same-density LDA. For the full hydrogenic projection this gives a radial function $d(r)$. The draft gives a rational interval calculation with exactly three simple zeros on $[0,4]$, at radii in $(17,18)/32$, $(81,85)/32$ and $(100,106)/32$. The signs are $-,+,-,+$. The cumulative volume integral has just one positive-radius zero there, in $(27,29)/32$.
+
+The calculation sums all shells through a two-variable expansion and bounds the remaining spatial integral and its derivative by projection mass. The proposed transfer to physical one-body matrices gives three $C^1$ zero surfaces in the physical ball of radius $4/Z$. The integral input is available from the local state argument above or the nonradial and linear drafts below. Under the additional outer expansion the screened projection has at least five sign changes in total.
+
+The [script](check_shell.py) checks the seven sign and slope intervals, the cumulative values and two negative masses by 582 dyadic blocks of maximum depth 12. Ten Lean declarations include the two moving-boundary tail inequalities. The analytic reduction and atomic transfer require independent review. OpenAI Codex assisted with the derivation and checks.
+
+~~~sh
+python -B research/check_shell.py
+cd lean
+lake env lean --trust=0 -DwarningAsError=true ../research/ShellExchange.lean
+~~~
+
+## Particle–hole estimates for the correlation energy
+
+[20 December 2026 draft](output/pdf/Correlation-Exchange.pdf) · [TeX](Correlation-Exchange.tex) · [中文审读路线](Correlation-Review.zh-CN.md) · [Exact checks](check_correlation.py) · [Lean](CorrelationExchange.lean)
+
+For a physical ensemble $\Psi$ with one-body matrix $G$, ordered-pair interaction $W_\Psi$ and spin-summed density $n$, put $C_\Psi=U[n]-X[G]-W_\Psi$. The proposed energy estimates are
+
+$$
+ \begin{aligned}
+ 0&\le E_{\rm HF}-E_Z\le C_\Psi\le C Z^{4/3-\delta},\\
+ 0&\le T_{\rm ph}-T_s[n]-E_c[n]=W_*(n)-W_\Psi\le C Z^{4/3-\delta}.
+ \end{aligned}
+$$
+
+Assign the integrand of $C_\Psi$ to its first spatial position. Its integral against relative Lipschitz tests has a proposed bound of order $Z^{4/3-\delta}$. For arbitrary bounded tests the order is $Z^{3/2-\delta}$. These spatial bounds are also proposed for every positive coupling at fixed physical density and for the successive minimum at zero. The argument chooses between estimating particles and holes at each pair of spectral bands, keeps a cancellation in the small-ball charge variance and uses separate first and second derivative scales in a commutator. It does not determine the leading correlation asymptotic.
+
+The [checks](check_correlation.py) include 18 noncommuting complex matrix and variance examples, six filled complementary copies and 24 moment identities. Twelve Lean declarations include selected variance and polarization estimates. The operator estimates and energy bound require independent review. OpenAI Codex assisted with the derivation and checks.
+
+~~~sh
+python -B research/check_correlation.py
+cd lean
+lake env lean --trust=0 -DwarningAsError=true ../research/CorrelationExchange.lean
+~~~
+
+## Physical Fock exchange without spatial averaging
+
+[20 December 2026 draft](output/pdf/Sharp-Exchange.pdf) · [TeX](Sharp-Exchange.tex) · [中文审读路线](Sharp-Review.zh-CN.md) · [Exact checks](check_sharp.py) · [Lean](SharpExchange.lean)
+
+Use the one-body matrix $G$ of any physical ground-state ensemble. The draft proposes, for its Fock density $F_Z^G$ in the convention below,
+
+$$
+ \|F_Z^G-f_h\|_1=O(h^\delta),\qquad h=Z^{-1/3}.
+$$
+
+The first argument controls individual sharp boundaries across a range of TF radii. The stronger global argument uses a bound for particle-number fluctuations at large scales, the first spatial moment of a spectrally divided test, and a short-distance comparison with the filled Slater state. It would transfer the positive and negative masses with their constants without spatial averaging. For $L=\log(1/h)$ every maximizer of the cumulative ball integral would lie at radius asymptotic to $a(21/8)^{2/3}L^{-2/3}$ in TF units. The proof uses stationarity under the interacting many-body Hamiltonian and does not extend this full result to zero-coupling constrained minima.
+
+The checks compare physical field commutators, particle and hole estimates, full Slater contractions, spectral division, reflection and the profile maximum. Eight Lean declarations have explicit axiom reports. The uniform estimates and their use in the proposed theorem require independent review. OpenAI Codex assisted with the derivation and checks.
+
+~~~sh
+python -B research/check_sharp.py
+cd lean
+lake env lean --trust=0 -DwarningAsError=true ../research/SharpExchange.lean
+~~~
+
+## Spatial exchange at fixed interacting density
+
+[20 December 2026 draft](output/pdf/Local-Exchange.pdf) · [TeX](Local-Exchange.tex) · [中文审读路线](Local-Review.zh-CN.md) · [Exact checks](check_local.py) · [Lean](LocalExchange.lean)
+
+This draft assumes the analytic inputs in the two companion drafts below. Use the spin-summed density of any neutral atomic ground-state ensemble. Attach each exchange contribution to its first position and subtract same-density LDA. In TF coordinates let $F_Z$ denote this density divided by $Z$ as a measure, and let $f_h$ denote the corresponding reference projection density. The physical input can be a one-body kinetic minimizer, the interacting one-body matrix, or the ordered pairs of any ensemble minimizing first kinetic energy and then repulsion at the specified density. The last choice uses the zero-coupling constrained search.
+
+For $\|w\|_\infty+\||x|\nabla w\|_\infty\le1$ the draft proposes
+
+$$
+\left|\int w(F_Z-f_h)\right|+
+\int_{|x|\le h^{2-1/1000}}|F_Z-f_h|
+=O(Z^{-\delta}),\qquad h=Z^{-1/3}.
+$$
+
+This gives a bound on sharp star-shaped or radial cutoffs averaged over logarithmic scale. Near the nucleus the absolute bound permits arbitrary bounded tests. After positive spatial averaging over relative distances $O(Z^{-\tau})$ for a suitable $\tau>0$, the full $L^1$ comparison is proposed with a power error. It would transfer the double logarithm in the absolute integral and both signed masses at this resolution. For the unsmoothed densities these formulas give lower bounds on the masses. For the two constrained choices the atomic question for individual sharp boundaries remains open. A four-site construction for general constrained densities rules out an inference from small quadratic error and the two successive minima alone.
+
+The [checks](check_local.py) cover 24 mixed ordered-pair calculations, five rare-occupation examples, 1,152 finite Fourier coefficients, 18 norm identities, four continuum formulas and the four-site example. The eleven Lean results include Hilbert-space estimates and scalar parts of the multiscale argument. The spectral and spatial estimates require independent mathematical review. OpenAI Codex assisted with the derivation and checks.
+
+~~~sh
+python -B research/check_local.py
+cd lean
+lake env lean --trust=0 -DwarningAsError=true ../research/LocalExchange.lean
+~~~
+
+## The linear term and the signed spatial distribution
+
+[20 December 2026 draft](output/pdf/Linear-Exchange.pdf) · [TeX](Linear-Exchange.tex) · [中文审读路线](Linear-Review.zh-CN.md) · [Finite checks](check_linear.py) · [Lean](LinearExchange.lean)
+
+The draft proposes an expansion through order $Z$ for the negative projector of the neutral Thomas–Fermi Hamiltonian. Write $h=Z^{-1/3}$, $L=\log(1/h)$ and $f_h=h^2\mathcal D_h^V$ for exchange magnitude minus same-density LDA, allocated to the first electron's position. The proposed integrals are
+
+$$
+\begin{aligned}
+\int f_h &=\frac{17}{36\pi^2}L+C_{\rm TF}+O(h^\nu),\\
+\int |f_h| &=\frac{25}{36\pi^2}L-\frac{7}{18\pi^2}\log L+C_{\rm abs}+O(L^{-\epsilon}).
+\end{aligned}
+$$
+
+The second formula uses a strong spatial expansion. The positive and negative parts each contain $-7\log L/(36\pi^2)$, which cancels in the signed integral. The radial density changes sign at least three times. One change occurs at radius asymptotic to $a(21/8)^{2/3}L^{-2/3}$ in TF units. The sign and distribution statements use this particular allocation of the reference projector's exchange. Only its integral enters the nonradial reduction. The separate spatial comparison above specifies which results would pass to the physical density.
+
+Sections 3–7 treat quantitative bounds for classical returns, propagation with a growing time cutoff and the moving boundary of a distance integral. Sections 8–10 match the nuclear and outer regions. Appendices A–C give a convergent finite-shell and one-period representation, an outward rational enclosure of the pure Coulomb density at zero and its radial slope, and the sign-change argument. There is no numerical enclosure of the total constant $C_{\rm TF}$.
+
+The checks include 8,256 rational shell pairings, six exact kernel identities and 318 high-precision orbital tests. Nineteen primary Lean results and one auxiliary lemma with axiom reports cover the two-parameter limit, moving endpoint, angular weights, signed masses, selection of zeros and related scalar steps. The uniform analytic estimates still require independent review. OpenAI Codex assisted with the derivation and checks.
+
+~~~sh
+python -B research/check_linear.py
+cd lean
+lake env lean --trust=0 -DwarningAsError=true ../research/LinearExchange.lean
+~~~
+
+## The ensemble correction without spherical averaging
+
+[20 December 2026 draft](output/pdf/Nonradial-Exchange.pdf) · [TeX](Nonradial-Exchange.tex) · [中文审读路线](Nonradial-Review.zh-CN.md) · [Exact checks](check_nonradial.py) · [Lean](NonradialExchange.lean)
+
+Let $n$ be any spin-summed density of a ground-state ensemble of the neutral atom. Let $\gamma$ be any one-body kinetic minimizer at that density, and let $W_*(n)$ minimize repulsion among the kinetic minimizers. Under the manuscript inputs listed in Section 1 the proposed estimates are
+
+$$
+\begin{aligned}
+0\le U[n]-W_*(n)-X[\gamma]&\le C Z^{1-\delta},\\
+(X[\gamma]-L[n])-(X[Q]-L[\rho_Q])&=O(Z^{1-\delta})
+\end{aligned}
+$$
+
+with $\delta>0$. The second estimate also applies to the physical one-body matrix. This would transfer the screened logarithmic coefficient to the full class of atomic ground-state ensemble densities. The companion draft above treats the linear term of the screened projection separately.
+
+Sections 2–3 derive a single-logarithm exchange estimate for positive contractions and a narrow-window bound by screening dilation. Sections 4–11 use conditional electronic screening, fixed-density variation, local regularity and angular projections of the reference operator. Sections 12–13 use the two-block occupation argument only near the nucleus. The proof needs the atomic hypotheses and makes no global small-occupation assumption.
+
+The checks cover 625 four-band tuples, 12 signed threshold trials, 27 two-block examples on an exterior space, eight local identities and the vertices of the scale inequalities. Fourteen primary Lean statements and seven auxiliary lemmas with axiom reports include the uniform summation for any finite number of bands. The numerical and formal checks leave the continuum estimates for mathematical review. OpenAI Codex assisted with the derivation and checks. The original paper and its theorem statement are unchanged.
+
+~~~sh
+python -B research/check_nonradial.py
+cd lean
+lake env lean -DwarningAsError=true ../research/NonradialExchange.lean
+~~~
+
 ## A sharp small-tail scale under kinetic control
 
 [18 December 2026 draft](Occupation-Tails.pdf) · [TeX](Occupation-Tails.tex) · [Exact checks](check_tails.py) · [Lean](OccupationTails.lean)

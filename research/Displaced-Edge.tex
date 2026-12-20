@@ -1,0 +1,679 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A displaced maximum at the contact edge},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A displaced maximum at the contact edge}{title}
+\noindent{\color{navy}\LARGE\bfseries A displaced maximum at the contact edge\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Power windows and the transition at a small fixed radius\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\scaleZ}{L_Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ddg}{\mathrm d\Gamma}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\newcommand{\sob}{\mathcal S}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\mom}{\mathsf q}
+\newcommand{\uu}{\mathsf u}
+
+
+\newcommand{\gmax}{M_L}
+\newcommand{\mstar}{D_L}
+\newcommand{\lstar}{\lambda_L}
+\newcommand{\hstar}{h_L}
+\newcommand{\tstar}{\tau_L}
+\newcommand{\law}{\mathcal N_L}
+\newcommand{\prof}{\mathfrak F}
+\newcommand{\cusp}{\varphi}
+\newcommand{\meas}{\mathcal E_L}
+\newcommand{\gstar}{g_L}
+
+\section{Which part of the ball controls the contact edge?}\label{sec:intro}
+Consider a neutral point atom with two spins in nuclear coordinates $x=Zx_{\rm ph}$. In units of $Z^2$ Hartree write
+\[
+ H=-\Delta/2-1/|x|,\qquad
+ \HN_Z=\sum_{i=1}^Z H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+For a fixed $0<R<\infty$ let $G_d$ be the measured one-body density of any ground-state ensemble restricted to $D=B_R(0)$, retaining both spins ($d=2$) or compressed to one spin ($d=1$). List eigenvalues in decreasing order with multiplicities. Put
+\begin{equation}
+ 2w\log w=\log Z,\quad w>1,\qquad L=\log w,\qquad
+          s_i=\frac{6i}{dw^3},\qquad A_i=Zw^4\sqrt{\lambda_i(G_d)}.
+ \label{eq:scale}
+\end{equation}
+The one-spin hydrogen diagonal $p(x)=\one_{\{H<0\}}(x,x)$ is radial. We also write $p(r)$ for its value at radius $r$.
+
+\head{The boundary of the occupied region.}
+We use \emph{Implicit-Count} [I] and \emph{Cusp-Count} [C]. For $0<a<1$ let $a=\sin v(a)/v(a)$ with $0<v(a)<\pi$. Use the continuous extensions in $a$ of
+\begin{align}
+ B_R(a)&=\log(R/2)+2+\log(v(a)/2)-a\log\tan(v(a)/2),\label{eq:B}\\
+ 0&=2L(\rho_L(a)-1)+2\rho_L(a)\log\rho_L(a)-\rho_L(a)B_R(a).
+ \label{eq:root}
+\end{align}
+Take the unique root in $[1/2,2]$ for large $L$. Formula \eqref{eq:B} is the angular coefficient of [I] in closed form, as shown below. The two central quantities are
+\begin{equation}
+       S_L=2\int_0^1 a\rho_L(a)^3\dd a,\qquad
+                     T_L=\frac{4\pi R^4p(0)}{\rho_L(0)^4}.
+ \label{eq:center}
+\end{equation}
+
+At logarithmic distances to the right of $S_L$, the contact term samples the cusp of $p$ at zero. At power distances the derivative of $B_R$ must also be retained. In particular the contact threshold at which the phase volume first exceeds $S_L$ is strictly larger than $T_L$ for all sufficiently large $L$. The excess is small, and only for sufficiently small fixed balls do the present error bounds resolve this change for the atom.
+
+\begin{theorem}[Proposed power windows]\label{thm:powers}
+Put $\delta=3/17$. Suppose $\Delta_i=s_i-S_L\sim\gamma w^{-q}$ with fixed $\gamma>0$ and $0<q<\delta$. The following equivalents are uniform over the ensembles.
+\begin{enumerate}[label=(\roman*)]
+\item For $q<4R$,
+\begin{align}
+ \log(A_i/T_L)&\sim-(\gamma/K_{R,q})^{1/4}w^{-q/4},\label{eq:outer}\\
+ K_{R,q}&=\frac1{4\pi R^3}
+    \int_0^1\left(2-\frac{q}{2R}\sqrt{1-\mu^2}\right)^{-3}\dd\mu .
+ \label{eq:K}
+\end{align}
+\item For $q=4R$,
+\begin{equation}
+       \log(A_i/T_L)\sim
+         -(6\sqrt3\,\gamma\sqrt R)^{1/4}
+                         w^{-R}\left(\frac{\log L}{L}\right)^{5/8}.
+ \label{eq:critical}
+\end{equation}
+\item For $q>4R$,
+\begin{equation}
+      \log(A_i/T_L)\sim\frac4\pi
+          \left(\frac{\pi R}4\right)^{R/2}\frac{w^{-R}}{L}.
+ \label{eq:inner}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+The last two alternatives require $R<3/68$ under the stated restriction on $q$. This is a sufficient range from the counting error. We give the full transition between \eqref{eq:critical} and \eqref{eq:inner}, including the next dependence on the index in \eqref{eq:inner}.
+
+
+\section{The maximum and its transition law}\label{sec:law}
+For $x\in D$, $\theta\in\mathbb S^2$ set
+\[
+   c=R^2-(x\cdot\theta)^2,\qquad
+   a=|x\times\theta|/\sqrt c,\qquad b=(x\cdot\theta)/R,\qquad
+   r=|x|=R\sqrt{a^2+(1-a^2)b^2}.
+\]
+Thus $0\le a<1$ and $-1<b<1$. Introduce
+\begin{align}
+ \gstar(a,b)&=\log\frac{p(r)}{p(0)}
+             +2\log(1-b^2)-4\log\frac{\rho_L(a)}{\rho_L(0)},\nonumber\\
+ \gmax&=\max_{0\le a\le1}\gstar(a,0).
+ \label{eq:g}
+\end{align}
+The value at $a=1$ uses continuity. The phase count in [I] at zero displacement is
+\begin{equation}
+ \law(t)=\frac1{4\pi^3}\int_{D\times\mathbb S^2} c^{-3/2}
+             \max\{\rho_L(a)^3,(4\pi p(r)c^2/t)^{3/4}\}\dd x\dd\theta .
+ \label{eq:N}
+\end{equation}
+We need the single input from [C], Theorem 1, on compact positive threshold intervals,
+\begin{equation}
+     \frac6{dw^3}\#\{i:A_i>t\}=\law(t)+O_R(w^{-\delta}),
+                         \qquad\delta=3/17.
+ \label{eq:measured}
+\end{equation}
+The parameter $\sigma=w^{-1}\log(t/w^4)$ in that theorem may be replaced by zero on such intervals since it changes the root by $O_R(w^{-1})$.
+
+Let $\meas(z)=\law(T_L e^z)-S_L$. The scales governing the maximum are
+\begin{align}
+   \tstar&=L+\log\rho_L(0)+1-B_R(0)/2,
+     &\hstar&=\frac2\pi\exp(-R\tstar),\nonumber\\
+   \lstar&=\frac{2\hstar}{\tstar},
+     &\mstar&=\frac{\hstar^4}{\sqrt R\,\tstar^{3/2}}.
+ \label{eq:local}
+\end{align}
+Write $\cusp(x)=x(1-\log x)$ for $x>0$ with $\cusp(0)=0$. Define
+\begin{equation}
+ \prof(z)=\frac{4\sqrt2}{\pi}\int_0^\infty x^{3/2}
+                            [\cusp(x)-z]_+^{3/2}\dd x .
+ \label{eq:F}
+\end{equation}
+This function is continuous and strictly decreasing from infinity to zero on $(-\infty,1]$. It vanishes on $[1,\infty)$.
+
+\begin{theorem}[Proposed phase profile]\label{thm:phase}
+For every fixed $R>0$ and large $L$, the maximum in \eqref{eq:g} occurs at a unique $a_L$ in $(0,1)$, with
+\begin{equation}
+                 a_L\sim\hstar,\qquad \gmax\sim\lstar .
+ \label{eq:max}
+\end{equation}
+The phase excess $\meas(z)$ is positive precisely for $z<\gmax$. Uniformly for $z$ in compact intervals,
+\begin{equation}
+                  \frac{\meas(\lstar z)}{\mstar}\longrightarrow\prof(z).
+ \label{eq:weak}
+\end{equation}
+The two tails of this limit admit the following simultaneous estimates,
+\begin{align}
+       \meas(\gmax-\lstar e)&\sim3\mstar e^2
+                                   &&(e>0,\ e\to0),\label{eq:near}\\
+       \meas(-\lstar Q)&\sim C_F\mstar Q^4(\log Q)^{-5/2}
+                     &&(Q\to\infty,\ \log Q=o(L)),\label{eq:far}\\
+       C_F&=3\sqrt2/32 .\nonumber
+\end{align}
+\end{theorem}
+For a fixed direction $\theta$ the maximizing points form a circle of radius $R a_L$ perpendicular to $\theta$. This is a statement about the effective phase integrand. It does not identify maxima of measured orbitals or of the electron density.
+
+\begin{cor}[Inversion across the moving maximum]\label{cor:uniform}
+Suppose $\Delta_i=s_i-S_L>0$, $\Delta_i\to0$, $w^\delta\Delta_i\to\infty$ and
+\begin{equation}
+               \liminf\frac{\log(1/\Delta_i)}{L}\ge4R .
+ \label{eq:assume}
+\end{equation}
+Then with the inverse of \eqref{eq:F} on $(-\infty,1)$,
+\begin{equation}
+ \boxed{\quad
+       \gmax-\log(A_i/T_L)
+        \sim\lstar\left(1-\prof^{-1}(\Delta_i/\mstar)\right).
+       \quad}
+ \label{eq:inverse}
+\end{equation}
+In particular if $\Delta_i/\mstar\to0$, the right side is asymptotic to
+$\lstar\sqrt{\Delta_i/(3\mstar)}$. If $\Delta_i/\mstar\to u\in(0,\infty)$ then
+$\log(A_i/T_L)/\lstar\to\prof^{-1}(u)$.
+\end{cor}
+The exact centre $\gmax$ matters in \eqref{eq:near} and \eqref{eq:inverse}. The error of its leading equivalent in \eqref{eq:max} need not be smaller than the remaining gap.
+
+
+\section{Two competing first derivatives}\label{sec:derivative}
+The hydrogen diagonal $p$ is positive and nonincreasing, by \emph{Transition-Weyl} [T] and its inputs. We use the expansion
+\begin{equation}
+               P(r)=\log(p(r)/p(0))=-2r+O(r^2)
+ \label{eq:cusp}
+\end{equation}
+with a real analytic remainder in the radial variable at zero. Indeed the reduced radial solution in \emph{Spectral-Response} [S], Section 2, divided by $r$, equals $r^\ell\sum_{j\ge0}a_j r^j$ at a bound energy, with $a_0=1$, $|a_j|\le3^j/j!$ and $a_1=-1$ when $\ell=0$. Its normalization is at most $2^{\ell+1}n^{-3/2}/(2\ell+1)!$ at principal number $n>\ell$. Hence the sum of squares of the real radial expressions times $(2\ell+1)/(4\pi)$ converges normally after analytic extension on every fixed complex disk. The terms with $\ell\ge1$ vanish to order at least two. This proves \eqref{eq:cusp} and justifies differentiation near zero.
+
+\head{An elementary angular primitive.}
+In [I] the angular expression after $\log(R/2)+2$ is
+\[
+              a\int_a^1\frac{\log(v(u)/2)}{u^2}\dd u .
+\]
+Integrate by parts up to $b'<1$. The remaining integral after the endpoint terms is
+$\int_{v(a)}^{v(b')}\dd v/\sin v$ since $u=\sin v/v$. At $b'\uparrow1$,
+\[
+     -\log(v(b')/2)/b'+\log\tan(v(b')/2)\longrightarrow0
+\]
+by $1-b'=O(v(b')^2)$. This proves \eqref{eq:B}. Differentiate it using $a=\sin v/v$ to obtain
+\begin{align}
+       B_R'(a)&=-\log\tan(v(a)/2),&
+       B_0:=B_R(0)&=2+\log(\pi R/4),\nonumber\\
+       B_R(a)-B_0&=a\left(\log(\pi a/2)-1\right)+O(a^2).
+ \label{eq:Bexp}
+\end{align}
+In fact $v(a)=\pi-\pi a+O(a^2)$ at zero by analytic inversion, so the error in $B_R'(a)-\log(\pi a/2)$ is analytic and vanishes there. The remainder in the second line may be differentiated twice. In particular $B_R'(a)$ diverges at zero even though $B_R$ is bounded.
+
+\head{Propagation through the implicit root.}
+Treat $u=\log\rho$ as a function of $B$ in \eqref{eq:root}. Then
+\[
+                  \frac{\dd u}{\dd B}=(2L+2u+2-B)^{-1}
+\]
+and its second and third derivatives are bounded by $C_R L^{-2}$ and $C_R L^{-3}$ over the full bounded range of $B_R$. At $B_0$ the first derivative is $1/(2\tstar)$. Since $\rho_L=1+O_R(L^{-1})$, the scales satisfy
+\begin{equation}
+    \tstar=L-\tfrac12\log(\pi R/4)+O_R(L^{-1}),\qquad
+    \hstar\sim\frac2\pi(\pi R/4)^{R/2}w^{-R}.
+ \label{eq:equiv}
+\end{equation}
+For the proof abbreviate $\tau=\tstar$, $h=\hstar$, $\lambda=\lstar$. For $a$ small write $f_L(a)=\gstar(a,0)$. Equations \eqref{eq:cusp} and \eqref{eq:Bexp} give
+\begin{align}
+ f_L(a)
+  &=-2Ra-\frac{2a}{\tau}\big(\log(\pi a/2)-1\big)+E_L(a)
+       =\lambda\,\cusp(a/h)+E_L(a),\label{eq:expansion}\\
+ |a^j E_L^{(j)}(a)|
+  &\le C_R a^2\left(1+\frac{(1+|\log a|)^2}{L^2}\right),
+                         \qquad j=0,1,2 .
+ \label{eq:error}
+\end{align}
+For the derivative estimates apply the chain rule to the Taylor remainder of $u(B)$ about $B_0$, using $B_R''(a)=1/a+O(1)$. The logarithmic factor arises from two powers of $B_R-B_0$ or their derivatives. In particular, for fixed $X>0$,
+\begin{equation}
+           f_L(hx)/\lambda\longrightarrow\cusp(x)
+ \label{eq:radialconv}
+\end{equation}
+uniformly for $0\le x\le X$, and in $C^2$ on compact subintervals of $(0,\infty)$. The uniform bound down to zero uses boundedness of $x^2\log^2 x$ there.
+
+
+\head{Localization in the radial variable.}
+For some $a_0>0$ small enough and all large $L$,
+\begin{equation}
+ f_L(a)\le
+ \begin{cases}
+   -c_R\lambda(a/h)\log(a/h),& e^2 h\le a\le a_0,\\
+   -c_R,&a_0\le a\le1 ,
+ \end{cases}
+ \label{eq:localization}
+\end{equation}
+where $e$ here is the base of the natural logarithm. In the second line use monotonicity of $p$, its strict decrease near zero and uniform convergence of the roots to one. For the first, the error in \eqref{eq:error} is $O_R(a^2)$ since $a\ge h$. If $a\le \sqrt h$, then $\tau a\to0$ uniformly and the error is absorbed by the main negative term. If $a\ge\sqrt h$, then $\log(a/h)\ge c_R \tau$ and one takes $a_0$ sufficiently small. This proves \eqref{eq:localization}. Also $f_L(a)\le C_R\lambda$ everywhere by \eqref{eq:radialconv}.
+
+\head{Localization in the axial variable.}
+By monotonicity of $p$ and the strict sign of the second term of \eqref{eq:g} for $b\ne0$, $\gstar(a,b)<f_L(a)$ there. For small $a,|b|$ we have
+\begin{equation}
+                f_L(a)-\gstar(a,b)
+                      \ge c_R\frac{b^2}{a+|b|}.
+ \label{eq:axial}
+\end{equation}
+At $a=b=0$ take the value zero. Indeed $-P'$ is bounded below near zero and
+\[
+            r/R-a=\frac{(1-a^2)b^2}{\sqrt{a^2+(1-a^2)b^2}+a}.
+\]
+For $|b|$ bounded away from zero, the logarithmic term $2\log(1-b^2)$ gives a uniform negative gap. Consequently if $\gstar(a,b)>-C\lambda$ for any fixed $C>0$ then
+\begin{equation}
+                  a=O_R(h),\qquad b=O_R(h/\sqrt\tau),
+ \label{eq:box}
+\end{equation}
+allowing dependence on $C$. Here \eqref{eq:localization} first bounds $a/h$, and \eqref{eq:axial} implies $|b|\le C_R(\sqrt{\lambda a}+\lambda)$.
+
+The function $\cusp$ has a unique maximum one at $x=1$ with $\cusp''(1)=-1$. Combining \eqref{eq:radialconv}, \eqref{eq:localization} and the strict decrease in the axial direction, every maximizer has $b=0$ and $a/h\to1$. The $C^2$ convergence there gives strict concavity on a fixed neighbourhood in the scaled radial variable. This proves uniqueness and \eqref{eq:max}.
+
+
+\section{Phase volume about the maximum}\label{sec:volume}
+Changing variables in \eqref{eq:N} gives the exact expression
+\begin{equation}
+  \meas(z)=\frac2\pi\int_0^1\int_{-1}^1
+         \frac{a\rho_L(a)^3}{\sqrt{1-b^2}}
+                 \left[\exp\left(\tfrac34(\gstar(a,b)-z)\right)-1\right]_+
+                             \dd b\dd a .
+ \label{eq:exact}
+\end{equation}
+Indeed at fixed $\theta$ use axial coordinate $R b$ and transverse polar radius $Ra\sqrt{1-b^2}$. Then $c^{-3/2}\dd x=a\dd a\dd b\dd\varphi/\sqrt{1-b^2}$ with transverse azimuth $\varphi$. Integrating the directions and the azimuth gives the factor $2/\pi$. Thus positivity holds exactly when $z<\gmax$ by continuity and the interior maximizing point. The excess is strictly decreasing there.
+
+\head{The limit at a bounded rescaled threshold.}
+In this section use $x,y$ as scalar variables, putting
+\begin{equation}
+      a=h x,\qquad b=h y/\sqrt{R\tau},\qquad
+      G_L(x,y)=\gstar(a,b)/\lambda .
+ \label{eq:rescale}
+\end{equation}
+Uniformly on compact subsets of $x>0$, $y\in\R$, there is convergence in $C^2$,
+\begin{equation}
+             G_L(x,y)\longrightarrow G(x,y)
+                              =\cusp(x)-y^2/(2x).
+ \label{eq:G}
+\end{equation}
+In fact the radial statement is \eqref{eq:radialconv}. The axial part of $P(r)-P(Ra)$, divided by $\lambda$, has leading term
+\[
+    -R\tau\left(\sqrt{x^2+(1-h^2x^2)y^2/(R\tau)}-x\right)
+                   \longrightarrow -y^2/(2x)
+\]
+by rationalizing the difference. The analytic quadratic remainder in $P$ gives $O_R(h\tau)$ after division by $\lambda$ on these compact sets, also for two derivatives. The logarithm in $b$ costs $O_R(h)$ there. This proves \eqref{eq:G}.
+
+For $z$ in a fixed compact interval the integrand of \eqref{eq:exact} at $\lambda z$ is supported in the bounded scaled box of \eqref{eq:box}. On this box $G_L$ is bounded above. The factor
+\[
+       \lambda^{-1}[\exp(3\lambda(G_L-z)/4)-1]_+
+\]
+is uniformly bounded and converges almost everywhere to $(3/4)[G-z]_+$. The factor $a\dd a\dd b$ contributes $h^3 x\dd x\dd y/\sqrt{R\tau}$ and $\rho_L(a)^3/\sqrt{1-b^2}\to1$ uniformly. Dominated convergence gives
+\begin{equation}
+        \frac{\meas(\lambda z)}{\mstar}
+                \longrightarrow\frac3\pi\int_0^\infty\int_\R
+                          x[G(x,y)-z]_+\dd y\dd x=\prof(z).
+ \label{eq:volume}
+\end{equation}
+For the last step use $\int_\R [u-y^2/(2x)]_+\dd y=(4\sqrt{2x}/3)[u]_+^{3/2}$. The same proof applies for any convergent sequence of $z$, giving compact uniformity. Formula \eqref{eq:F} now shows the stated monotonicity and continuity, including the endpoint one. The limit at negative infinity also follows by restricting to $1\le x\le2$.
+
+\head{Thresholds close to the true maximum.}
+Let $x_L=a_L/h$. If $e=e_L>0$ tends to zero, all points with $G_L(x,y)>\gmax/\lambda-e$ approach $(1,0)$ in scaled variables. Indeed the box is bounded, the radial upper bound in \eqref{eq:radialconv} forces $x\to1$ and then \eqref{eq:G} gives $y\to0$. Since $\nabla^2G(1,0)=-I$, Taylor's theorem at $(x_L,0)$ and \eqref{eq:G} show on the shrinking region that
+\[
+       \gmax/\lambda-G_L(x,y)
+                =\tfrac12\big((x-x_L)^2+y^2\big)(1+o(1)).
+\]
+The estimate also holds throughout any shrinking neighbourhood of this maximum. Therefore the support lies within distance $O(\sqrt e)$ of $(x_L,0)$. Set $x=x_L+\sqrt e\,X$ and $y=\sqrt e\,Y$ in \eqref{eq:exact}. The same bounded convergence argument with exponential increment of size $\lambda e$ gives
+\[
+      \frac{\meas(\gmax-\lambda e)}{\mstar e^2}
+          \longrightarrow \frac3\pi\int_{\R^2}
+                  [1-(X^2+Y^2)/2]_+\dd X\dd Y=3 .
+\]
+This proves \eqref{eq:near} with no lower bound on $e$ in the phase problem. The identical rescaling for $G$ gives $\prof(1-e)\sim3e^2$. Evaluating at the nuclear threshold instead gives
+\begin{equation}
+         \prof(0)=\frac{4\sqrt2}{\pi}\int_0^{\exp(1)}
+                   x^3(1-\log x)^{3/2}\dd x
+                     =\frac{3\sqrt2\,\exp(4)}{32\sqrt\pi}
+ \label{eq:zero}
+\end{equation}
+by $u=1-\log x$ and the gamma integral.
+
+
+\head{Thresholds below the nuclear value.}
+To pass to a diverging negative argument $-Q$, suppose $Q\to\infty$ and $\log Q=o(L)$. Define $X> \exp(1)$ by
+\begin{equation}
+                   X(\log X-1)=Q,\qquad X\sim Q/\log Q .
+ \label{eq:X}
+\end{equation}
+In particular $Q/(X\tau)\to0$ and $h Q^m\to0$ for every fixed $m>0$. By \eqref{eq:localization}, positive excess in \eqref{eq:exact} at $-\lambda Q$ requires $a=O_R(h X)$. The axial estimate \eqref{eq:axial}, since $f_L\le C_R\lambda$, gives
+\[
+       |b|\le C_R\left(\sqrt{\lambda Q a}+\lambda Q\right)
+                  \le C_R h\sqrt{XQ/\tau}.
+\]
+We may thus set
+\begin{equation}
+      a=h X u,\qquad b=h\sqrt{X Q/(R\tau)}\,v
+ \label{eq:largebox}
+\end{equation}
+with $u,v$ in a bounded box. For fixed $u>0$ and $v\in\R$,
+\begin{equation}
+         \frac{\gstar(a,b)}{\lambda Q}
+                          \longrightarrow -u-\frac{v^2}{2u}.
+ \label{eq:largeG}
+\end{equation}
+Indeed $\cusp(Xu)/Q=-u(1+\log u/(\log X-1))$ and \eqref{eq:error} costs $O_{R,u}(h\tau X^2/Q)=o(1)$ after division by $\lambda Q$. The leading axial term from \eqref{eq:cusp} equals
+\[
+     -\frac{R\tau X}{Q}
+        \left(\sqrt{u^2+(1-a^2)Q v^2/(R\tau X)}-u\right)
+                      \longrightarrow -v^2/(2u).
+\]
+Here the small parameter is $Q/(\tau X)$. The quadratic remainders and the logarithm in $b$ are $o(1)$ by \eqref{eq:largebox} and the decay of $h Q^m$.
+
+The exponential increment in \eqref{eq:exact} divided by $\lambda Q$ is uniformly bounded on its positive support. The new volume factor in $a\dd a\dd b$ relative to \eqref{eq:rescale} is $X^{5/2}Q^{1/2}$. Thus
+\begin{align}
+ \frac{\meas(-\lambda Q)}{\mstar X^{5/2}Q^{3/2}}
+       &\longrightarrow \frac3\pi\int_0^\infty\int_\R
+                  u\left[1-u-\frac{v^2}{2u}\right]_+\dd v\dd u \nonumber\\
+       &=\frac{4\sqrt2}{\pi}\int_0^1 u^{3/2}(1-u)^{3/2}\dd u
+         =\frac{3\sqrt2}{32}.
+ \label{eq:farproof}
+\end{align}
+This proves \eqref{eq:far} and Theorem~\ref{thm:phase}. The same constant gives
+\begin{equation}
+           \prof(-Q)\sim C_F Q^4(\log Q)^{-5/2}
+ \label{eq:Ffar}
+\end{equation}
+by $x=Xu$ in \eqref{eq:F}, with $0<u<1$ and bounded integrand after scaling. No uniformity in $Q$ of the compact limit \eqref{eq:weak} has been assumed.
+
+
+\section{Wider windows and the cusp coefficient}\label{sec:outer}
+The preceding scaled axial expansion uses $Q/(\tau X)\to0$. When $\log Q$ is comparable to $L$, the range in the angle can remain of order one. We prove directly that for $e=e_L>0$ with
+\begin{equation}
+     e\to0,\qquad \frac{\log(1/e)}{L}\longrightarrow q/4,\qquad
+                         0\le q<4R ,
+ \label{eq:e}
+\end{equation}
+one has, for fixed $u>0$,
+\begin{equation}
+                    \meas(-u e)\sim K_{R,q}\,u^4 e^4 .
+ \label{eq:outervolume}
+\end{equation}
+
+Use the original radial variable $r=|x|$ and $\mu=|x\cdot\theta|/r$. By monotonicity of $p$ and \eqref{eq:cusp}, positive excess requires $r$ smaller than any fixed positive radius for large $L$, since $\rho_L\to1$ uniformly. For small $r$,
+\begin{equation}
+   a=\frac rR\sqrt{1-\mu^2}\,(1+O_R(r^2)),\qquad
+                 b^2=(r\mu/R)^2 .
+ \label{eq:coords}
+\end{equation}
+The bound $a\le r/R$ holds exactly because $r\le R$. For $e\le r$ small, \eqref{eq:Bexp} and the root derivative give uniformly
+\begin{equation}
+ -4\log\frac{\rho_L(a)}{\rho_L(0)}
+     \le\frac{2r}{R\tau}\big(\log(1/r)+O_R(1)\big)+O_R(r^2).
+ \label{eq:outerbound}
+\end{equation}
+Indeed $a\log(1/a)$ is increasing for small positive $a$, and the squared Taylor error is bounded using $\log(1/e)=O_R(L)$ in this region. As $q/(2R)<2$, the bound \eqref{eq:outerbound} and the decrease in \eqref{eq:cusp} imply that positive excess is confined to $r\le C_{R,q,u}e$.
+
+Set $r=e x$ in this ball, returning to the scalar $x$. Equations \eqref{eq:Bexp}, \eqref{eq:cusp} and \eqref{eq:coords} yield uniformly in bounded $x$ and $0\le\mu\le1$
+\begin{equation}
+  \frac{\gstar(a,b)}e\longrightarrow
+          -x\,d_q(\mu),\qquad
+   d_q(\mu)=2-\frac q{2R}\sqrt{1-\mu^2}.
+ \label{eq:slope}
+\end{equation}
+For uniformity when $a/e\to0$, use that $(a/e)\log(a/e)$ is bounded on any compact interval of nonnegative arguments, with its value at zero set to zero. The term $2\log(1-b^2)/e$ is $O_R(e)$ here. The angular integration in \eqref{eq:N} gives $16\pi^2\dd\mu$ for the two directions, and $c^{-3/2}\rho_L(a)^3\to R^{-3}$ on the support. Consequently
+\[
+     \frac{\meas(-u e)}{e^4}\longrightarrow
+       \frac3{\pi R^3}\int_0^1\!\!\int_0^\infty
+                   x^2[u-xd_q(\mu)]_+\dd x\dd\mu
+           =K_{R,q}u^4 .
+\]
+This proves \eqref{eq:outervolume}. In particular $K_{R,0}=1/(32\pi R^3)$ is the coefficient from [I] at every fixed logarithmic width.
+
+
+\head{Why this coefficient is singular.}
+Putting $d_0=2-q/(2R)$ gives
+\begin{equation}
+      K_{R,q}\sim\frac{3}{64R^3}d_0^{-5/2}
+                       \qquad(q\uparrow4R).
+ \label{eq:sing}
+\end{equation}
+Indeed for $\mu=\sqrt{d_0}\,y$ the ratio $d_q(\mu)/d_0$ tends to $1+y^2$ and is bounded below by $1+c y^2$ as $q\uparrow4R$. Use dominated convergence after scaling and $\int_0^\infty(1+y^2)^{-3}\dd y=3\pi/16$. Thus the angular range contributing most of the volume shrinks towards $\mu=0$ as $q$ approaches $4R$. Equations \eqref{eq:largebox} and \eqref{eq:farproof} give the required replacement at the singular value itself.
+
+\section{Recovering the measured occupations}\label{sec:recover}
+The uniform error in \eqref{eq:measured} is $o(\Delta_i)$ whenever $w^\delta\Delta_i\to\infty$. All thresholds used below stay in a compact positive interval because $T_L\to4\pi R^4p(0)$ and their logarithmic offsets tend to zero. We use the following direct comparison, which allows ties. If the model excess at a test threshold is at least $(1+c)\Delta_i$ for some fixed $c>0$, then the normalized measured count eventually exceeds $s_i$, so $A_i$ is larger than that threshold. If the model excess is at most $(1-c)\Delta_i$, then $A_i$ is at most the threshold. Both assertions hold uniformly over the ensembles.
+
+\head{Inversion near the moving maximum.}
+Assume \eqref{eq:assume} and the other hypotheses of Corollary~\ref{cor:uniform}. Put $Y_i=\Delta_i/\mstar$. Since $\log D_L=-4RL+O_R(\log L)$, we have $\log^+Y_i=o(L)$. We verify \eqref{eq:inverse} along any subsequence for which $Y_i$ converges in the extended nonnegative line.
+
+If $Y_i\to u\in(0,\infty)$, test the logarithmic thresholds $\lambda z$ for $z$ on the two sides of $\prof^{-1}(u)$ in \eqref{eq:weak}. Strict decrease of $\prof$ before one proves convergence of $\log(A_i/T_L)/\lambda$ to this inverse. Since $\gmax/\lambda\to1$, this proves the equivalent in \eqref{eq:inverse}.
+
+If $Y_i\to0$, set $e_i=\sqrt{Y_i/3}$. For each fixed $0<c<1$ test $\gmax-\lambda(1\pm c)e_i$ in \eqref{eq:near}. The excess divided by $\Delta_i$ tends to $(1\pm c)^2$. Hence
+\[
+                \gmax-\log(A_i/T_L)\sim\lambda e_i .
+\]
+Here $1-\prof^{-1}(Y_i)\sim e_i$ since $\prof(1-e)\sim3e^2$.
+
+Finally suppose $Y_i\to\infty$. Set $Q_i=-\prof^{-1}(Y_i)$. By \eqref{eq:Ffar},
+\begin{equation}
+        Q_i\sim C_F^{-1/4}Y_i^{1/4}
+                    \left(\tfrac14\log Y_i\right)^{5/8}.
+ \label{eq:Q}
+\end{equation}
+The first logarithmic equivalent $\log Q_i\sim(\log Y_i)/4$ follows from the same formula and justifies the substitution. In particular $\log Q_i=o(L)$, so $\lambda Q_i\to0$. At the tests $-\lambda(1\pm c)Q_i$, \eqref{eq:far} and \eqref{eq:Ffar} imply that the excess divided by $\Delta_i$ tends to $(1\pm c)^4$. Therefore $\log(A_i/T_L)\sim-\lambda Q_i$. As $\gmax/\lambda\to1$ this proves \eqref{eq:inverse} also in this case. The three cases complete the subsequence argument and Corollary~\ref{cor:uniform}. \hfill$\square$
+
+\head{Power windows.}
+If $\Delta_i\sim\gamma w^{-q}$ and $q<4R$, apply \eqref{eq:outervolume} with $e=w^{-q/4}$ and choose $u$ on either side of $(\gamma/K_{R,q})^{1/4}$. This proves \eqref{eq:outer}. More generally for $\log(1/\Delta_i)/L\to q\in[0,4R)$ and $\Delta_i\to0$ with $w^\delta\Delta_i\to\infty$, the same argument with $e=\Delta_i^{1/4}$ gives $\log(A_i/T_L)\sim-(\Delta_i/K_{R,q})^{1/4}$.
+
+For $q=4R$ the ratio $Y_i$ is asymptotic to a positive constant times $L^{3/2}$ by \eqref{eq:equiv}. In particular $\log Y_i\sim(3/2)\log L$. Using \eqref{eq:Q} and cancelling the four powers of $h$ gives
+\[
+    (\lambda Q_i)^4\sim
+       \frac{16\gamma\sqrt R}{C_F}\,w^{-4R}
+                         \left(\frac{3\log L}{8L}\right)^{5/2}.
+\]
+Since $16(3/8)^{5/2}/C_F=6\sqrt3$, this proves \eqref{eq:critical}. If $q>4R$, then $Y_i\to0$, so the gap in \eqref{eq:inverse} is $o(\lambda)$. Equations \eqref{eq:max} and \eqref{eq:equiv} yield \eqref{eq:inner}. This completes Theorem~\ref{thm:powers}. \hfill$\square$
+
+
+\section{Locating the crossing of the nuclear threshold}\label{sec:cross}
+The leading profile in Theorem~\ref{thm:phase} does not determine the sign of $\log(A_i/T_L)$ when $\Delta_i/\mstar\to\prof(0)$. We give a more precise centre at this crossing. In particular this resolves fixed inverse logarithmic offsets inside the displaced scale whenever $4R<\delta$.
+
+\head{Retaining the axial square root.}
+For $\eta\ge0$ set
+\begin{equation}
+      \prof_\eta(z)=\frac6\pi\int_0^\infty
+        x\int_0^{[\cusp(x)-z]_+}\sqrt{2xt+\eta t^2}\dd t\dd x,
+                   \qquad \eta_L=\frac1{R\tau}.
+ \label{eq:Feta}
+\end{equation}
+Here $\prof_0=\prof$. We claim uniformly for $z$ in any fixed compact interval,
+\begin{equation}
+       \frac{\meas(\lambda z)}{\mstar}
+             =\rho_L(0)^3\prof_{\eta_L}(z)+O_R(h\tau).
+ \label{eq:strong}
+\end{equation}
+This approximation also holds for negative $z$ through the region $x\downarrow0$ where the limiting axial term in \eqref{eq:G} is singular.
+
+Indeed in the box of \eqref{eq:rescale} put
+\[
+                  d_\eta(x,y)=\frac{\sqrt{x^2+\eta y^2}-x}{\eta},
+                                  \qquad \eta>0.
+\]
+For bounded $x\ge0$ and $y$ we have
+\begin{equation}
+             G_L(x,y)=\cusp(x)-d_{\eta_L}(x,y)+O_R(h\tau).
+ \label{eq:Gstrong}
+\end{equation}
+The radial remainder has that bound by \eqref{eq:error}, including $x=0$ by continuity. In the axial part the error of using just the linear term of $P$ is $O_R(h^2/\lambda)$. Dropping $1-h^2 x^2$ in the axial square root costs at most $C_R h^2$ after division by $\eta_L$, by rationalization with denominator at least $x$ for $x>0$ and direct equality at $x=0$. The logarithm of $1-b^2$ costs $O_R(h)$. This proves \eqref{eq:Gstrong}.
+
+The exact positive support is in a fixed box by \eqref{eq:box}. The approximating positive support is also in a fixed box, since $\cusp(x)\ge z$ forces bounded $x$ and $d_\eta(x,y)<t$ for $t>0$ is equivalent to $y^2<2xt+\eta t^2$. The factor $\rho_L(a)^3/\sqrt{1-b^2}$ differs from $\rho_L(0)^3$ by $O_R(h)$ there using \eqref{eq:Bexp} and the root derivative. Use the Lipschitz positive part and linearize the exponential on its positive side in \eqref{eq:exact}. The resulting normalized error is $O_R(h\tau)$ by \eqref{eq:Gstrong}. The remaining integral over $y$ is evaluated by
+\[
+     \int_\R [u-d_\eta(x,y)]_+\dd y
+                 =2\int_0^{[u]_+}\sqrt{2xt+\eta t^2}\dd t .
+\]
+Together these estimates give \eqref{eq:strong}.
+
+\head{The crossing centre to all fixed logarithmic orders.}
+Define the explicit quantity
+\begin{equation}
+    Y_L^*=\rho_L(0)^3\,\frac{3\exp(4)}{2\pi}
+                  \int_0^\infty e^{-4s}\sqrt{2s+\eta_L s^2}\dd s .
+ \label{eq:Ystar}
+\end{equation}
+Indeed $Y_L^*=\rho_L(0)^3\prof_{\eta_L}(0)$. In \eqref{eq:Feta} take $t=xs$ at $z=0$ and integrate $x^3$ from zero to $\exp(1-s)$ before integrating in $s$. For each fixed integer $n\ge0$ this gives
+\begin{equation}
+   Y_L^*=\rho_L(0)^3\prof(0)
+          \left(\sum_{j=0}^n\binom{1/2}{j}
+                 \frac{(3/2)_j}{8^j}\eta_L^j+O_n(\eta_L^{n+1})\right),
+ \label{eq:series}
+\end{equation}
+where $(3/2)_j=(3/2)(5/2)\cdots(3/2+j-1)$ and the empty product is one. Use Taylor's formula for $(1+\eta_L s/2)^{1/2}$ with remainder bounded by $C_n(\eta_L s)^{n+1}$ for all $s\ge0$, and integrate the gamma moments. In particular,
+\begin{equation}
+    Y_L^*=\prof(0)\left(1+\frac{\gamma_0}{L}+O_R(L^{-2})\right),
+       \qquad \gamma_0=\frac32 B_0+\frac{3}{32R}.
+ \label{eq:gamma0}
+\end{equation}
+
+
+\begin{cor}[Measured crossing]\label{cor:cross}
+Suppose $4R<\delta$. Then the measured count at $T_L$ satisfies
+\begin{equation}
+  \frac6{dw^3}\#\{i:A_i>T_L\}
+     =S_L+D_L\left(Y_L^*+
+                O_R\left(h\tau+w^{-\delta}/D_L\right)\right).
+ \label{eq:crosscount}
+\end{equation}
+If $d_i=\Delta_i/D_L-Y_L^*\to0$ and
+$h\tau+w^{-\delta}/D_L=o(|d_i|)$, then
+\begin{equation}
+         \frac{\log(A_i/T_L)}{\lambda}
+              =-\frac{d_i}{|\prof'(0)|}+o(|d_i|),
+               \qquad |\prof'(0)|=\exp(3)\sqrt{2/(3\pi)}.
+ \label{eq:cross}
+\end{equation}
+In particular, if $\Delta_i/D_L=\prof(0)(1+\gamma/L+o(L^{-1}))$ with fixed $\gamma\ne\gamma_0$, then
+\begin{equation}
+      \frac{\log(A_i/T_L)}{\lambda}
+         \sim \frac{3\sqrt3\,\exp(1)}{32}\,
+                         \frac{\gamma_0-\gamma}{L}.
+ \label{eq:crosscorr}
+\end{equation}
+All three statements hold uniformly over the ground-state ensembles.
+\end{cor}
+\begin{proof}
+Use \eqref{eq:strong} at zero and \eqref{eq:measured} for \eqref{eq:crosscount}. Differentiating \eqref{eq:Feta} gives
+\[
+   \prof_\eta'(z)=-\frac6\pi\int_0^\infty
+              x\sqrt{2x[\cusp(x)-z]_++\eta[\cusp(x)-z]_+^2}\dd x.
+\]
+The integrands have uniformly bounded support and size near $(\eta,z)=(0,0)$ with $\eta\ge0$. The upper endpoint contributes zero when $\cusp(x)=z$. Hence the derivative is continuous there, with
+\[
+       \prof'(0)=-\frac{6\sqrt2}{\pi}
+          \int_0^{\exp(1)}x^2(1-\log x)^{1/2}\dd x
+                         =-\exp(3)\sqrt{2/(3\pi)}.
+\]
+For $|z|=O(|d_i|)$, \eqref{eq:measured} and \eqref{eq:strong} give a measured excess divided by $D_L$ of
+\[
+                       Y_L^*+\prof'(0)z+o(|d_i|).
+\]
+The two choices $z=-d_i/|\prof'(0)|\pm c|d_i|$ bracket the index for each fixed $c>0$. This proves \eqref{eq:cross}. Now $h\tau+w^{-\delta}/D_L$ decays faster than every fixed power of $L^{-1}$ since $4R<\delta$. Apply \eqref{eq:gamma0}, \eqref{eq:zero} and \eqref{eq:cross} to obtain \eqref{eq:crosscorr}.
+\end{proof}
+
+\head{Two explicit choices at the crossing.}
+There is a sign change even between two successive truncations of the centre in the measured range. Put $v=1/(16R)$ and $t_*=B_0+v$. Expansion of \eqref{eq:series} to the next term gives
+\begin{align}
+       \frac{Y_L^*}{\prof(0)}
+            &=1+\frac{\gamma_0}L+\frac{\gamma_1}{L^2}+O_R(L^{-3}),\nonumber\\
+       \gamma_0&=\tfrac32 t_*,\qquad
+       \gamma_1=\tfrac32\left(t_*^2-t_*-\tfrac94 v^2\right).
+ \label{eq:gamma1}
+\end{align}
+Indeed $\rho_L(0)^3=1+3B_0/(2L)+3(B_0^2-B_0)/(2L^2)+O_R(L^{-3})$ by \eqref{eq:root}. In the integral factor the first two corrections are $3\eta_L/32-15\eta_L^2/2048$. Use $\eta_L=(RL)^{-1}(1+(B_0/2-1)/L+O_R(L^{-2}))$ and multiply.
+
+For $R<3/68$ one has $0<t_*<v$. In fact $v>17/12$ and
+\[
+          t_*=2+\log(\pi/64)+v-\log v
+                 >41/12+\log(3\pi/272)>0.
+\]
+The first inequality uses strict increase of $v-\log v$ above one, and the second follows from $\pi>3$ and $\sum_{j=0}^9(41/12)^j/j!>272/9$. Also $B_0<0$ since $\pi<4$, $R<3/68$ and $\exp(2)<9$. Thus $\gamma_0>0$ and $\gamma_1<0$.
+
+Take $i_0$ and $i_1$ to be nearest integers to
+\[
+   \frac{dw^3}{6}\big(S_L+D_L\prof(0)\big),\qquad
+   \frac{dw^3}{6}\big(S_L+D_L\prof(0)(1+\gamma_0/L)\big),
+\]
+respectively. The rounding error divided by $D_L$ in normalized count is $O_R(w^{-3}/D_L)$, smaller than every fixed inverse logarithmic power in the specified range. Consequently \eqref{eq:cross} gives
+\begin{equation}
+       \log(A_{i_0}/T_L)\sim
+          \frac{3\sqrt3\,\exp(1)}{32}\frac{\lambda\gamma_0}{L},
+ \qquad
+       \log(A_{i_1}/T_L)\sim
+          \frac{3\sqrt3\,\exp(1)}{32}\frac{\lambda\gamma_1}{L^2}.
+ \label{eq:two}
+\end{equation}
+In particular $A_{i_0}>T_L>A_{i_1}$ eventually. The first-order centring alone does not determine the sign when the unspecified remainder is merely $o(1/L)$ on the scale $D_L$.
+
+\head{Scope and checks.}
+The phase formulas hold at every fixed radius. Conclusions for the measured spectrum use the error in \eqref{eq:measured}. A phase excess comparable to or smaller than this error may be obscured by the occupied contribution. No conclusion on individual spacings follows here. The script \texttt{check\_displaced.py} tests angular primitives, the scaled profile, the critical coefficient and the crossing. Selected algebraic identities are checked in \texttt{DisplacedEdge.lean}. These finite checks leave the asymptotic and spectral estimates for independent review.
+\end{document}

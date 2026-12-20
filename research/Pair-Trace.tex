@@ -1,0 +1,742 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Trace norm of the connected pair response},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Trace norm of the connected pair response}{title}
+\noindent{\color{navy}\LARGE\bfseries Trace norm of the connected pair response\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Uniform four-point asymptotics and opposite-spin covariance\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. We use \emph{Connected pairs near a large atomic nucleus} [C], \emph{The local quantum state at a large atomic nucleus} [U] and \emph{Growing nuclear windows in neutral atoms} [W]. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\qf}{\mathrm{qf}}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\HHp}{H_2}
+
+\section{The local pair operator}
+Take the point-nucleus, nonrelativistic neutral atom of charge $Z$, with two spin states, in units of $Z^2$ Hartree and coordinates $x=Zx_{\mathrm{ph}}$. On $\HH=L^2(\R^3;\mathbb C^2)$ and its antisymmetric powers write
+\[
+ H=-\Delta/2-|x|^{-1},\quad
+ \Pi=\one_{\{H<0\}},\quad J=1-\Pi,\qquad W(x,y)=|x-y|^{-1},
+\]
+\[
+ \HN_n=\sum_i H_i+Z^{-1}\WW_n,\qquad
+ \WW_n=\sum_{1\le i<j\le n} W(x_i,x_j).
+\]
+Let $\EEZ$ be a ground-state ensemble of $\HN_Z$, with purification $\Psi$, one-body covariance $G_Z$ and pair matrix $\Gamma_Z$. Use normalized wedges $f\wedge g=(f\otimes g-g\otimes f)/\sqrt2$, scalar products antilinear on the left and annihilation $a(f)$ antilinear in $f$. Thus
+\begin{align*}
+ \langle f,G_Z h\rangle&=\EEZ(a^*(h)a(f)),\\
+ \langle f\wedge g,\Gamma_Z(h\wedge k)\rangle
+ &=\EEZ(a^*(h)a^*(k)a(g)a(f)),\\
+ C_Z&=\Gamma_Z-G_Z^{\otimes2}|_{\wedge^2\HH}.
+\end{align*}
+Here $\Tr\Gamma_Z=\binom Z2$ and $C_Z$ subtracts the Wick determinant for the actual covariance, including its screening corrections. We abbreviate $L^{\otimes 2}|_{\wedge^2\HH}$ as $L^{[2]}$.
+
+
+\begin{theorem}\label{thm:main}
+Let $D=\one_{\{|x|<R\}}$ for any fixed $R>0$. Write
+\begin{equation}
+ U_t=e^{tH}\Pi D,\quad V_t=e^{-tH}J D,\qquad
+ T_D=\int_0^\infty (V_t^{[2]})^*\, W\, U_t^{[2]}\dd t .
+ \label{eq:TD}
+\end{equation}
+The integral converges absolutely in trace norm. For every $\eps>0$, uniformly over the neutral ground states,
+\begin{equation}
+ \left\|Z D^{[2]} C_Z D^{[2]} + T_D + T_D^*\right\|_1
+ \le C_{R,\eps}\, Z^{-1/6+\eps}.
+ \label{eq:limit}
+\end{equation}
+\end{theorem}
+The form in [C] thus represents a trace-class response on each fixed ball. Its nonvanishing there follows from [C]. Equation \eqref{eq:limit} allows any family of two-particle tests of norm at most one on the ball, including $Z$-dependent spin and position multipliers. In particular the diagonal converges in $L^1$ with volume and counting measure. Indeed restriction to multiplication tests contracts the trace norm into $L^1$, first on rank-one operators by Cauchy--Schwarz and then by summation. For the ordered-pair density the diagonal on the antisymmetric subspace, extended by zero to the symmetric subspace, must be doubled. The singular Coulomb multiplier is outside this duality argument. Sections~\ref{sec:point}--\ref{sec:sign} give an independent pointwise estimate with the same power, allowing the Coulomb weight, and prove strict negativity of a limiting opposite-spin quadratic form.
+
+\head{Difficulty.}
+Pointwise convergence of smooth four-point tests leaves two open summations. The hole input $U_0$ has very rapidly decreasing singular values. The particle input $V_0$ is noncompact. We sum the hole indices absolutely, keep the natural matrix orientation of the particle indices, and recover square summability for those indices on vectors with at least one excitation. In the commutator integral the initial-time endpoint requires local control of a two-variable Coulomb kernel.
+
+
+\section{Inputs and the local hole map}\label{sec:input}
+Put $w=Z^{-2/3}$, and write $b(u)=a(u)$ on $J\HH$ and $c(p)=a^*(p)$ on $\Pi\HH$. Use $\eta$ for either excitation annihilator. They all anticommute. Constants can depend on the ball. We record the inputs so that the uniformity needed below is explicit.
+
+\head{Ground-state controls.}
+By [W], Sections 2--4, with $E=\inf\sigma(\HN_Z)$,
+\begin{align}
+ \HN_{Z\pm1}-E&\ge-Cw,\qquad
+ \|[\WW,a^\#(u)]\Psi\|\le C Z^{1/3}\|u\|,\label{eq:raw}\\
+ \|[Z^{-1}\WW-\dG(v_Z),a^\#(u)]\Psi\|
+    &\le C Z^{-5/6}\|u\|,\label{eq:cen}\\
+ \|\eta(u)\Psi\|&\le C\min(1,w/s)\|u\|
+ \quad (u\text{ in the corresponding band }|H|\ge s).
+ \label{eq:gap}
+\end{align}
+Here $a^\#$ denotes creation or annihilation and the physical Hartree potential $v_Z=Z^{-1}\rho_{G_Z}*|\cdot|^{-1}$ satisfies
+\[
+ \|v_Z\|_\infty\le Cw,\qquad |v_Z(x)-v_Z(0)|\le C Z^{-1}\sqrt{|x|}.
+\]
+From [U], Sections 6--7, and [W], Section 2, we use uniform bounds on every fixed moment of the particle count in a fixed ball, and on the one- and two-particle densities throughout space.
+
+
+\head{Band controls.}
+For any fixed bounded set with indicator $D'$ write
+\begin{equation}
+ \|\one_{\{|H|\le s\}}D'\|_{\HS}\le C_{D'} A(s),\qquad
+ A(s)=
+ \begin{cases}
+ \sqrt{s},&0<s\le1,\\
+ s^{3/4},&s\ge1.
+ \end{cases}
+ \label{eq:spec}
+\end{equation}
+This is [U], Section 3, at low energy. For $s\ge1$ the range spinors satisfy
+$\|\Delta f\|\le C s\|f\|$ by Hardy's inequality and
+$\|f\|_\infty\le C\|\Delta f\|^{3/4}\|f\|^{1/4}$ by splitting the Fourier integral. This bounds the squared norm of point evaluation and hence the local trace. In particular $\|p\|_{H^2}\le C\|p\|$ for every $p\in\Pi\HH$. We will need the following strengthening of local trace class.
+
+\begin{lemma}\label{lem:hole}
+There is an orthonormal basis $(e_i)$ of $D\HH$ such that $d_i=\|\Pi e_i\|$ has
+\[
+ \sum_{i>M} d_i\le C_N(1+M)^{-N}\qquad (N>0).
+\]
+\end{lemma}
+\begin{proof}
+We prove superpolynomial decay of the singular values of $D\Pi$. For negative hydrogenic energy $E_n$ write the reduced normalized radial eigenfunctions in angular momentum $\ell$ as
+\[
+ u_{\ell n}(r)=d_{\ell n} r^{\ell+1}
+       \sum_{k\ge0} a_k(E_n) r^k,\qquad
+ a_0=1,\quad a_{-1}=0.
+\]
+
+The radial equation gives $k(k+2\ell+1)a_k=-2a_{k-1}-2E_n a_{k-2}$. Since $|E_n|\le1/2$, induction gives $|a_k|\le 3^k/k!$. At $r=1/10$ the series has modulus at least $1/2$, so the bounded diagonal of $\Pi$ there yields
+$\sum_n |d_{\ell n}|^2\le C\,10^{2\ell+2}$ by the addition formula.
+
+For $0\le\ell\le L$ keep only $0\le k\le L$. The resulting map, with the higher angular momenta set to zero, has rank at most $2(L+1)^3$. On these retained angular momenta the squared Hilbert--Schmidt error is bounded by
+\[
+ C_R\sum_{\ell=0}^L(2\ell+1)(10R)^{2\ell}
+      \left(\sum_{k>L}\frac{(3R)^k}{k!}\right)^2,
+\]
+which decreases faster than exponentially. For $\ell>L$ sufficiently large depending only on $R$, $F=|u_{\ell n}|^2$ satisfies $F''\ge\ell^2 F/r^2$ on $(0,2R]$. The one-dimensional maximum principle gives
+$F(r)\le (r/(2R))^\ell F(2R)$ there by comparison with the power on the right. Summing at $2R$ via the bounded diagonal proves an $O_R(2^{-L})$ bound for the discarded squared Hilbert--Schmidt norm. The approximation estimate implies the claimed decay in a singular basis, interleaving any null vectors at most one per positive singular value if the rank is infinite.
+\end{proof}
+
+
+For $t>0$ define
+\[
+ u(t)=\sum_i\|U_t e_i\|_{H^1},\qquad v(t)=\|V_t\|_{\HS}.
+\]
+Equations \eqref{eq:spec} and Lemma~\ref{lem:hole} give for $0<\eps<1/8$
+\begin{equation}
+ u(t)\le C_\eps(1+t)^{-1/2+\eps},\qquad
+ v(t)\le C\begin{cases}t^{-3/4},&t\le1,\\t^{-1/2},&t\ge1.\end{cases}
+ \label{eq:heat}
+\end{equation}
+Indeed sum the spectral bands dyadically with the exponential weight, using $\|U_t e_i\|_{H^1}\le C\min(d_i,(1+t)^{-1/2})$ and interpolation in the first estimate. By Hardy in the first coordinate
+$\|W(p\wedge q)\|\le C\|p\|_{H^1}\|q\|_{H^1}$. Thus the trace norm of the integrand in \eqref{eq:TD} is at most $C u(t)^2\min(1,v(t)^2)$ by summing column lengths. This proves its absolute integrability.
+
+\section{Summing excitation vectors}\label{sec:strings}
+Write $B_i(t)=b(V_t e_i)$ and $F_j(t)=c(U_t e_j)$. For $0\le p,q\le2$ use
+\begin{equation}
+ r_{pq}(t)=\sum_{\mathbf j}
+ \left(\sum_{\mathbf i}
+ \|B_{i_1}(t)\cdots B_{i_p}(t)F_{j_1}(t)\cdots F_{j_q}(t)\Psi\|^2\right)^{1/2}.
+ \label{eq:rpq}
+\end{equation}
+
+Denote by $\bar r_{pq}$ the same expression with square summation in \emph{all} indices. Within a product we may permute the factors up to sign. Bands on a single input will be taken before applying its field. Repeated indices are allowed.
+
+\begin{lemma}\label{lem:strings}
+Uniformly for $t\ge0$ and every fixed $\eps>0$,
+\begin{align}
+ r_{10}(t)+r_{01}(t)&\le C_\eps Z^\eps\sqrt w,
+ & r_{11}(t)+r_{02}(t)&\le C_\eps Z^\eps w .\label{eq:simple}
+\end{align}
+For $t>0$,
+\begin{equation}
+ r_{20}(t)\le C w\big(\log(2Z)+t^{-1/2}\big).
+ \label{eq:r20heat}
+\end{equation}
+At $t=0$ one has, again for every $\eps>0$,
+\begin{align}
+ r_{20}(0)&\le C_\eps w Z^\eps,
+ &r_{21}(0)+r_{12}(0)&\le C_\eps Z^{-5/6+\eps}.
+ \label{eq:rzero}
+\end{align}
+\end{lemma}
+
+\begin{proof}[Proof of \eqref{eq:simple} and \eqref{eq:r20heat}]
+One can replace $\bar r_{pq}$ by $r_{pq}$ at the cost of an arbitrarily small positive power of $Z$ and an additive $O_N(Z^{-N})$ error for every fixed $N$. Indeed truncate the $j$ indices at $Z^\eps$, applying Cauchy--Schwarz inside this range. A discarded factor can be moved to the left and bounded by $d_j$. All other hole factors can be dropped with their own $d_j$. For the particle factors, $\sum_i B_i^* B_i\le\dG(1)$ by contraction, giving a bound of $Z^{p/2}$ after square summation. Apply Lemma~\ref{lem:hole}.
+
+
+For the square sums partition the sign spectra by $|H|$ on dyadic bands $[s,2s)$, $s\in 2^\Z$. If the largest scale is $s$, move that input next to $\Psi$ and group the others into one lower spectral cutoff each. Ties are assigned to the earliest input so the other scales range independently over $<s$ or $\le s$. By \eqref{eq:gap} and \eqref{eq:spec}, for $k=p+q$ the bound per scale is
+\[
+ C e^{-ts}\min(1,w/s) A(s)^k .
+\]
+This uses the field norm on each outer input and the triangle inequality between scales. For $s\le1$ the sums cost $C\sqrt w$ for $k=1$ and $Cw\log(2Z)$ for $k=2$. For $s>1$ each hole factor among the remaining inputs costs $O(1)$ instead of $A(s)$, since negative energies have modulus at most $1/2$. Thus only $p=2$ needs the time cutoff to sum the high scales for $k\le2$. There $\sum_{s>1}w s^{1/2} e^{-ts}\le C w t^{-1/2}$. Finite-band estimates pass to the full fields by norm convergence on each spinor and Fatou.
+\end{proof}
+
+\section{The initial-time estimate}\label{sec:initial}
+The two large particle energies at $t=0$ need extra localization. Choose a smooth nonnegative dyadic partition with $m$ supported in $(1/2,2)$ and $\sum_{s\in2^\Z}m(x/s)=1$ for $x>0$. For $\sigma=+1$ on particles and $-1$ on holes use
+\[
+ Y_s=m(\sigma H/s)D,\qquad
+ \|Y_s\|_{\HS}+
+ \left\|\sum_{s'\le s}Y_{s'}\right\|_{\HS}\le C A(s).
+\]
+The estimate follows from \eqref{eq:spec} and holds with strict inequality in the sum as well.
+
+\begin{lemma}[Excitations away from zero]\label{lem:moment}
+For $s\ge C_0 w$ with an absolute constant $C_0$ large enough,
+\begin{equation}
+ \left(\sum_i\|\eta(Y_s e_i)\Psi\|^2\right)^{1/2}
+ \le \frac{C}{s}
+ \left[ Z^{-5/6}A(s)+Z^{-1}B(s)\right],\qquad
+ B(s)=\begin{cases}s^{-1/4},&s\le1,\\s^{3/4},&s\ge1.\end{cases}
+ \label{eq:good}
+\end{equation}
+\end{lemma}
+\begin{proof}
+First establish, for $\tau\ge0$,
+\begin{equation}
+ \|\sqrt{|x|}\,e^{-\tau|H|} Y_s\|_{\HS}
+ \le C e^{-c\tau s}B(s).
+ \label{eq:weight}
+\end{equation}
+With $u=\max(1,s)$ and $R_{2u}=(1+H/(2u))^{-1}$ write
+\[
+ e^{-\tau|H|}Y_s=M_s(H/s)R_{2u}^2D,\qquad
+ M_s(z)=e^{-\tau s|z|}m(\sigma z)(1+s z/(2u))^2 .
+\]
+All fixed-order derivatives in $z$ are bounded by $C_k e^{-c\tau s}$, with a common $c>0$. For a smooth truncated coordinate $X=x_j\chi(x/n)$, $n\ge1$, with $\chi$ compactly supported and equal to one near zero, $[H,X]R_{2u}$ has norm at most $C\sqrt u$ uniformly. Duhamel's identity for $e^{ivH/s}$ followed by Fourier integration gives
+\[
+ \|[X,M_s(H/s)]R_{2u}\|\le C e^{-c\tau s}\sqrt u/s .
+\]
+Indeed the first absolute Fourier moment of $M_s$ is controlled by the derivative bounds through order three. The resolvent identity also gives
+\[
+ \|[X,R_{2u}]\|\le C u^{-1/2},\qquad
+ \|[X,R_{2u}]D\|_{\HS}\le C u^{-1/2}\|R_{2u}D\|_{\HS}
+\]
+with the derivative on the left factor. By \eqref{eq:spec} and dyadic summation, $\|R_{2u}D\|_{\HS}\le C u^{3/4}$. Commuting $X$ through both resolvents and using boundedness of $X$ on the input ball thus gives
+\[
+ \||x| e^{-\tau|H|}Y_s\|_{\HS}
+ \le C e^{-c\tau s}u^{3/4}(1+\sqrt u/s)
+\]
+on letting $n\to\infty$ and summing over coordinates. Cauchy--Schwarz with the unweighted bound $C e^{-c\tau s}A(s)$ proves \eqref{eq:weight}.
+
+Now put $v_0=v_Z(0)$. For $f=Y_s e_i$, differentiate
+\[
+ e^{-\tau(\HN_{Z-\sigma}-E)}
+    \eta(e^{-\tau(|H|+\sigma v_0)}f)\Psi.
+\]
+The derivative is minus the outer semigroup applied to the commutator of
+$Z^{-1}\WW-\dG(v_0)$ with the indicated field on $\Psi$. This follows from the free commutator $-\eta(|H|\cdot)$ and from the scalar shift, as in [C], Section 2. Each band has finite spectral width so the fields preserve the required domains at fixed particle number. The vector vanishes at infinity by \eqref{eq:raw} and the choice of $C_0$.
+
+Split off $Z^{-1}\WW-\dG(v_Z)$ in the derivative. The square sum of norms, with square root, for this term is bounded by
+$C Z^{-5/6} A(s)e^{-c\tau s}$ by \eqref{eq:cen}. The remaining field with multiplier $v_Z-v_0$ is controlled by $C Z^{-1}$ times the right hand side of \eqref{eq:weight}. In both bounds reduce $c$ if necessary to absorb $e^{C\tau w}$. Integrating proves \eqref{eq:good}.
+\end{proof}
+
+\head{Discarding a high input.}
+Split $J D=M+K$ with $M=\sum_{s\le1}Y_s$, $K=\sum_{s>1}Y_s$ on the particle sign. By \eqref{eq:good}, for large $Z$,
+\[
+ X_i=b(K e_i)\Psi,\qquad
+ \left(\sum_i\|X_i\|^2\right)^{1/2}\le
+ C Z^{-5/6}\sum_{s>1}s^{-1/4}\le C' Z^{-5/6}.
+\]
+In a telescoping difference replacing all $J D$ by $M$ in the vectors of $\bar r_{pq}(0)$ there is one such input, at most one other particle input and at most two hole inputs. Move the holes to the left, dropping them with a fixed factor by Lemma~\ref{lem:hole}. For the other particle map $Y=J D$ or $M$, put $N=\dG(D)$. Since $(1-D)J D=-(1-D)\Pi D$ and $M$ is Hilbert--Schmidt, both exterior parts have bounded Hilbert--Schmidt norm. The two maps are contractions. Thus
+\[
+ \sum_j\|a(Y e_j)X_i\|^2\le
+ C\|X_i\|^2+2\|N^{1/2}X_i\|^2
+\]
+by splitting $Y$ inside and outside $D$.
+
+For every fixed integer $k\ge1$,
+\[
+ \sum_i\|(1+N)^k X_i\|^2\le C_k Z .
+\]
+Indeed split $K$ on $D$ and its complement. Inside, $(1+N)^k a(D K e_i)=a(D K e_i)N^k$ and outside the count commutes. On summing each part, the total particle number bound and [U]'s fixed moments apply. Interpolation with $k$ as large as needed therefore bounds each difference in square-summed vector norm by
+\begin{equation}
+ C_\eps Z^{-5/6+\eps}.
+ \label{eq:high}
+\end{equation}
+
+\head{Low inputs.}
+The remaining scales all satisfy $s\le1$. Assign ties and group lower scales as in Section~\ref{sec:strings}, with the smooth multipliers above. For two inputs \eqref{eq:gap} costs at most
+\[
+ C\sum_{s\le1}\min(1,w/s)s\le Cw\log(2Z).
+\]
+For three inputs the scales $s<C_0 w$ give $O(w^{3/2})$ by the field norms alone. On the others multiply \eqref{eq:good} by $C A(s)^2=Cs$ for the two remaining factors. The result is
+\[
+ C\sum_{C_0 w\le s\le1}
+       \left(Z^{-5/6}\sqrt s+Z^{-1}s^{-1/4}\right)
+ \le C'\left(Z^{-5/6}+Z^{-1}w^{-1/4}\right)=O(Z^{-5/6}).
+\]
+Combine with \eqref{eq:high}, then pass to the absolute hole sums with an arbitrarily small additional power loss. This proves \eqref{eq:rzero} and completes Lemma~\ref{lem:strings}.
+
+\section{Normal ordering in trace norm}\label{sec:normal}
+We work initially in finite subsets of the basis in Lemma~\ref{lem:hole}. Extend the usual sorted pairs $i_1<i_2$ to ordered indices whenever convenient for upper bounds. Restriction back to sorted indices is a compression. We suppress zero time in the fields.
+
+\head{Placement of indices.}
+Expand each physical annihilator as $B_i+F_i^*$ and each creator as $B_i^*+F_i$. The two physical annihilators carry row indices, the two physical creators column indices. In particular \emph{all} particle annihilators are on row indices and \emph{all} particle creators on column indices. Reorder by placing all excitation creators to the left. Terms produced by anticommutators with at most two remaining fields agree exactly between $\EEZ$ and the gauge-invariant quasi-free state with covariance $G_Z$. This holds entry by entry before any summation and uses no estimate on the contractions generated in reordering.
+
+Fix all hole indices. On a normally ordered term having both excitation creators and annihilators the expectation then has a Gram factorization, with the free particle indices on the appropriate sides. Specifically, the row vectors come from the string of annihilators applied to $\Psi$ and the column vectors from the adjoint of the string of creators applied to $\Psi$. The trace norm is at most the product of their square-summed lengths by Hilbert--Schmidt composition, allowing conjugation or transpose. Frozen row and column indices are reinserted by isometries. Summing them absolutely gives the product of the corresponding $r_{pq}(0)$, since each frozen index occurs on just one side of the Gram pairing.
+
+
+For the split into two fields on each side this costs $O_\eps(w^2 Z^{2\eps})$. For one against three it costs $O_\eps(\sqrt w\,Z^{-5/6+2\eps})$. Both are $O_\eps(Z^{-7/6+\eps})$ after using the estimates with smaller losses. Here no side can have more than two particle or two hole inputs of its own.
+
+\head{Wick contractions.}
+In the quasi-free expectation all contractions in the already normally ordered word are of the forms $B^* B$, $F^* F$, $B F$ or $B^* F^*$ up to signs and order, by physical charge conservation. Each connects a row to a column. For the first two the trace norm is bounded by $r_{10}(0)^2$ or $r_{01}(0)^2$. For the latter two, summing column or row lengths gives the bound $r_{11}(0)$ by Cauchy--Schwarz against $\Psi$. The two-field expectations here equal the physical ones. Hence each product of contractions is a permuted tensor product with trace norm $O_\eps(Z^{4\eps}w^2)=O_\eps(Z^{-7/6+\eps})$ for $\eps$ small.
+
+Only the pure word and its adjoint remain. For row indices $i_1,i_2$ and column indices $j_1,j_2$, put
+\[
+ \mathcal O(t)=F_{j_1}(t)F_{j_2}(t)B_{i_2}(t)B_{i_1}(t).
+\]
+We have proved
+\begin{equation}
+ D^{[2]} C_Z D^{[2]}=\mathcal M_Z+\mathcal M_Z^*+O_1(Z^{-7/6+\eps}),
+ \qquad (\mathcal M_Z)_{\mathbf i,\mathbf j}=\EEZ(\mathcal O(0)),
+ \label{eq:pure}
+\end{equation}
+where $O_1$ refers to trace norm. The bounds pass to the full basis by completion of the Gram products and absolute sums. Trace-class summability of the displayed pure word will also follow directly below.
+
+\section{The pure word}\label{sec:pure}
+For $t>0$ all four inputs are in the domain of $H$ and
+$\partial_t\mathcal O(t)=[\dG(H),\mathcal O(t)]$. Ground-state stationarity thus gives, entry by entry,
+\begin{equation}
+ Z(\mathcal M_Z)_{\mathbf i,\mathbf j}
+ =\int_0^\infty\EEZ([\WW,\mathcal O(t)])\dd t .
+ \label{eq:station}
+\end{equation}
+Initially integrate between positive finite endpoints. The fields are strongly continuous in their inputs in operator norm and $\mathcal O(t)\to0$ at infinity. We prove absolute trace-norm bounds at both endpoints. In fact for matrices $A$ below we estimate the stronger norm
+\[
+ |A|_{\rm col}=\sum_{\mathbf j}
+       \left(\sum_{\mathbf i}|A_{\mathbf i,\mathbf j}|^2\right)^{1/2},
+\]
+which bounds the trace norm by writing a sum of rank-one columns.
+
+\head{Brackets.}
+Write $p=U_t e_{j_1}$, $q=U_t e_{j_2}$, $f=V_t e_{i_1}$, $g=V_t e_{i_2}$, $C_1=a^*(p)$, $C_2=a^*(q)$, $B_1'=a(g)$, $B_2'=a(f)$. For pair annihilation $\pair(f\wedge g)=a(g)a(f)$, [C], Section 4, gives
+\begin{align}
+ [\WW,B_1'B_2']&=[\WW,B_1']B_2'-[\WW,B_2']B_1'
+                   -\pair(W(f\wedge g)),\label{eq:pair}\\
+ \{a^*(p),[\WW,a(f)]\}&=-\dG(m_{f,p}-K_{f,p}),\label{eq:one}
+\end{align}
+
+where $m_{f,p}=(f^*p)*|\cdot|^{-1}$ and $K_{f,p}(y,x)=p(y)f(x)^*/|x-y|$. The two-creator bracket is the adjoint counterpart of the last term of \eqref{eq:pair}. Crucially \emph{only the hole spinors need derivatives}. Indeed
+\[
+ \|m_{f,p}\|_\infty+\|K_{f,p}\|_{\HS}
+ \le C\|f\|\|p\|_{H^1}
+\]
+by Hardy in $p$. On $\Psi$ either \eqref{eq:one} or its adjoint has norm at most $C\sqrt Z\|f\|\|p\|_{H^1}$. For the exchange part this uses Hilbert--Schmidt summation against the annihilation column of squared length $Z$. For the direct term use $\sup_x\|\dG(|x-\cdot|^{-1})\Psi\|\le C Z^{1/3}$ from [C], Section 4, against $|f||p|$. Commuting \eqref{eq:one} once more through $C_2$ leaves one field of norm at most $C\|f\|\|p\|_{H^1}\|q\|_{H^1}$. The two-creator bracket and its adjoint on $\Psi$ cost at most $C\sqrt Z\|p\|_{H^1}\|q\|_{H^1}$ by the pair bound in [C] and Hardy.
+
+\head{Small terms.}
+Expand $[\WW,C_1 C_2]B_1'B_2'$ first. Put each single commutator on the left by anticommutation. This leaves either a raw commutator as in \eqref{eq:raw} with one additional field, or the two-creator bracket. The last two fields stay on the ket. Thus the column norm costs at most $C\sqrt Z\,u(t)^2 r_{20}(t)$.
+
+
+In the first two terms of \eqref{eq:pair}, move the single commutator left through $C_1,C_2$. With no bracket, drop one $C_i$ by its norm and keep a hole and a particle on the ket. With a single bracket use \eqref{eq:one} or its adjoint on $\Psi$ and keep the same two fields. Two commutations leave a bounded field and one particle on the ket. Thus all terms except the pair term, in column norm, cost at most
+\begin{equation}
+ C\sqrt Z\,\big(u(t)^2 r_{20}(t)+u(t)v(t)r_{11}(t)\big)
+      +C u(t)^2 v(t) r_{10}(t).
+ \label{eq:minor}
+\end{equation}
+For example the two particle indices in the single-bracket term are on separate sides of Cauchy--Schwarz. One gives the square sum $v(t)$ and the other goes into $r_{11}(t)$. Each hole index is summed absolutely.
+
+The integral of \eqref{eq:minor} is $O_\eps(Z^{-1/6+\eps})$, with arbitrarily small losses. On $(0,1)$ the only singularities are $t^{-1/2}$ and $t^{-3/4}$ by \eqref{eq:heat} and Lemma~\ref{lem:strings}. On $[1,1/w]$ the first two terms integrate to at most
+\[
+ C_\eps\sqrt Z\,w Z^\eps \log(2Z) w^{-2\eps}.
+\]
+Above $1/w$ use $r_{20}\le v^2$ and $r_{11}\le uv$, giving $C_\eps\sqrt Z\,w^{1-2\eps}$. The last term of \eqref{eq:minor} integrates over the whole line to at most $C_\eps Z^\eps\sqrt w$. Take $\eps$ small.
+
+
+\head{Quantitative comparison of the pair term.}
+For fixed $p,q\in\Pi\HH$ and a real even relative kernel $L$, set
+\begin{align*}
+ \mathcal K_Z^L(f,g)&=\EEZ\big(a^*(p)a^*(q)\pair(L(f\wedge g))\big),\\
+ \mathcal E_Z^L(f,g)&=\mathcal K_Z^L(f,g)-\langle f\wedge g,L(p\wedge q)\rangle .
+\end{align*}
+The second term is the expectation for the law of $\Pi$ by Wick contraction. These forms are antilinear in each slot and may be viewed as operators from a conjugate Hilbert space. Split the Coulomb kernel at a parameter $\Lambda\ge1$ by
+\[
+ W(r)=\frac2{\sqrt\pi}\left(\int_0^\Lambda+\int_\Lambda^\infty\right)
+              e^{-s^2|r|^2}\dd s
+       =L_< (r)+L_> (r),\qquad r=x-y .
+\]
+
+For the first part $\|\mathcal K_Z^{L_<}\|_{\rm op}\le C\Lambda\|p\|\|q\|$. More importantly,
+\begin{equation}
+ \|\mathcal E_Z^{L_<}\|_{\rm op}
+ \le C\Lambda\big(\|p\|\|c(q)\Psi\|+\|q\|\|c(p)\Psi\|\big).
+ \label{eq:long}
+\end{equation}
+Indeed $L_<$ is the Fourier transform of an even positive measure of mass $2\Lambda/\sqrt\pi$. Thus $L_<(f\wedge g)$ is a superposition of $f_\xi\wedge g_{-\xi}$, where $f_\xi(x)=e^{i\xi\cdot x} f(x)$. Move $a^*(p),a^*(q)$ to the right of the two annihilators by the CAR. The double contractions give the subtracted determinant exactly. All remaining terms have a $c(p)$ or $c(q)$ on $\Psi$. This proves \eqref{eq:long} without a rate for general local state convergence.
+
+Each spin component of the kernel for $\mathcal K_Z^{L_>}$ is bounded almost everywhere by
+\[
+ C\|p\|\|q\|L_>(x-y)\sqrt{n_Z^{(2)}(x,y)},
+\]
+where $n_Z^{(2)}$ is the spin-summed ordered pair density. This is the scalar product of the position annihilation column with $a(q)a(p)\Psi$, with the wedge normalization. The density is uniformly bounded. The same estimate holds for the reference law, whose pair density is bounded by the one-body Gram bound. Equivalently for that law use the pointwise bounds on $p,q$ from Section~\ref{sec:input}. Since $\|L_>\|_{L^1}\le C\Lambda^{-2}$ and $\|L_>\|_{L^2}\le C\Lambda^{-1/2}$ by scaling, Young's inequality and restriction to any fixed larger ball $D'$ give
+\begin{align}
+ \|\mathcal E_Z^{L_>}\|_{\rm op}&\le C\Lambda^{-2}\|p\|\|q\|,\label{eq:short}\\
+ \|D'\mathcal E_Z^{L_>}D'\|_{\HS}
+       &\le C_{D'}\Lambda^{-1/2}\|p\|\|q\|.\label{eq:shortloc}
+\end{align}
+For the full $W$ both bounds hold with $\Lambda=1$, by adding the operator bound and the local kernel bound for $L_<$ at that value. These estimates also hold for $\mathcal K_Z$ alone. In particular all forms extend from regular spinors to $L^2$.
+
+\head{Heat localization.}
+For $D'$ chosen concentric and strictly larger than $D$, we have
+\begin{equation}
+ \|(1-D')V_t\|_{\HS}\le C\qquad(0<t\le1).
+ \label{eq:heatloc}
+\end{equation}
+It suffices to use $e^{-tH} D$ in place of $V_t$ since the subtracted term has uniformly bounded Hilbert--Schmidt norm. Choose a smooth cutoff $\chi$ equal to one on $D$ and zero near the exterior. Then
+\[
+ (1-D')e^{-tH}D=-(1-D')\int_0^t
+       e^{-(t-s)H}[H,\chi]e^{-sH}D\dd s .
+\]
+By the form bound on the Coulomb term, $\|e^{-(t-s)H}[H,\chi]\|\le C(t-s)^{-1/2}$. By \eqref{eq:spec}, $\|e^{-sH}D\|_{\HS}\le C s^{-3/4}$, giving a first bound $C t^{-1/4}$ for the left hand side. It holds also with the exterior replaced by any smooth multiplier supported off the input ball at positive distance. Insert such a multiplier equal to one near the derivative support immediately to the right of $[H,\chi]$. This replaces $s^{-3/4}$ by $s^{-1/4}$ and gives a bound $C t^{1/4}$.
+
+Split $V_t=D'V_t+(1-D')V_t$ in the two inputs of $\mathcal E_Z^{L_>}$. Two interior inputs use \eqref{eq:shortloc} and the contraction property. If either is exterior, use \eqref{eq:short} and \eqref{eq:heatloc}. Thus for $0<t\le1$
+\[
+ \left(\sum_{i_1,i_2}
+   |\mathcal E_Z^{L_>}(V_t e_{i_1},V_t e_{i_2})|^2\right)^{1/2}
+ \le C\Lambda^{-1/2}\|p\|\|q\| .
+\]
+For the full form with $W$ we similarly get $C\|p\|\|q\|$. At all times an operator bound times $v(t)^2$ is also valid.
+
+\head{Time summation.}
+Denote by $e(t)$ the column norm of the matrix with entries $\mathcal E_Z^W(f,g)$ for $f,g,p,q$ as at the start of this section. Summing the hole indices, \eqref{eq:long} contributes at most $C\Lambda v(t)^2 u(t)r_{01}(t)$. Thus on $(0,1]$, by \eqref{eq:heat}, Lemma~\ref{lem:strings} and the preceding estimates,
+\begin{equation}
+ e(t)\le C_\eps\min\left\{1,\
+    Z^{-1/3+\eps}\Lambda\, t^{-3/2}
+       +\min(\Lambda^{-1/2},\Lambda^{-2}t^{-3/2})\right\}.
+ \label{eq:etime}
+\end{equation}
+Use the bound by a constant up to $t=Z^{-2/9}$. Between $Z^{-2/9}$ and $Z^{-1/9}$ take $\Lambda=Z^{2/9}t$ and the local short-range estimate, giving $C_\eps Z^{-1/6+\eps}t^{-1/2}$. Between $Z^{-1/9}$ and 1 use $\Lambda=Z^{1/9}$ and the operator bound, giving $C_\eps Z^{-2/9+\eps}t^{-3/2}$. The three integrals sum to at most $C_\eps Z^{-1/6+\eps}$. Above 1 keep $\Lambda=Z^{1/9}$. The bounds \eqref{eq:long} and \eqref{eq:short} give
+\[
+ e(t)\le C_\eps Z^{-2/9+\eps}
+       v(t)^2\big(u(t)+u(t)^2\big),
+\]
+integrable with the displayed power loss for $\eps$ small.
+
+The reference pair term by itself has integrable column norm by the argument after \eqref{eq:heat}. This finishes the justification of \eqref{eq:station} in trace norm, first on finite matrices and then by the absolute column estimates. The pair term in \eqref{eq:pair} has negative sign, so
+\[
+ \|Z\mathcal M_Z+T_D\|_1\le C_\eps Z^{-1/6+\eps}.
+\]
+Use \eqref{eq:pure} to conclude Theorem~\ref{thm:main}.
+
+\section{Pointwise pair response and the spin covariance}\label{sec:point}
+We now pass from trace norm to a different topology. For a spin-position label $X=(x,\sigma)$ write $\delta_X$ for point evaluation. Set
+\[
+ \mathcal C_Z(X,Y;P,Q)=
+ \langle \delta_X\wedge\delta_Y,C_Z(\delta_P\wedge\delta_Q)\rangle .
+\]
+This notation means the continuous ordered four-field kernel, whose existence follows from [U], Sections 6--7. It is twice the integral kernel of the antisymmetric operator extended by zero on the symmetric subspace. Write
+\[
+ u_t^X=e^{tH}\Pi\delta_X,\qquad v_t^X=e^{-tH}J\delta_X,
+ \qquad
+ \mathcal T(X,Y;P,Q)=
+ \int_0^\infty \langle v_t^X\wedge v_t^Y,W(u_t^P\wedge u_t^Q)\rangle\dd t.
+\]
+Let $\mathcal T^*(X,Y;P,Q)=\overline{\mathcal T(P,Q;X,Y)}$. The operator interpretation on the ball agrees with \eqref{eq:TD}.
+
+\begin{theorem}\label{thm:point}
+On every fixed closed nuclear ball, uniformly in the four points, the spins and the neutral ground state,
+\begin{equation}
+ \big| Z\mathcal C_Z(X,Y;P,Q)+\mathcal T(X,Y;P,Q)
+                      +\mathcal T^*(X,Y;P,Q)\big|
+ \le C_{R,\eps} Z^{-1/6+\eps}
+ \qquad(\eps>0).
+ \label{eq:point}
+\end{equation}
+The integral is absolutely convergent and continuous, including coincidences. In particular \eqref{eq:point} can be integrated on the ordered diagonal against bounded multipliers times $|x-y|^{-\beta}$ for every $\beta<3$.
+\end{theorem}
+
+
+For the next assertion use one spin copy of $H$ in the scalar functions
+\[
+ F_{x,t}(z)= (e^{-tH}J)(z,x)(e^{tH}\Pi)(z,x),\qquad
+ \mathfrak D(f,g)=\iint\frac{f(z)g(z')}{|z-z'|}\dd z\dd z' .
+\]
+Define $S_Z(x,y)=n_Z^{\uparrow\downarrow}(x,y)-n_Z^\uparrow(x)n_Z^\downarrow(y)$ from the ordered opposite-spin density and the spin-resolved one-particle densities. This is the covariance of the two species with no exchange term subtracted.
+
+\begin{theorem}\label{thm:spin}
+There is a continuous real symmetric kernel
+\begin{equation}
+ \mathcal S(x,y)=-2\int_0^\infty\mathfrak D(F_{x,t},F_{y,t})\dd t
+ \label{eq:spin}
+\end{equation}
+such that $\sup_{x,y\in D}|Z S_Z(x,y)-\mathcal S(x,y)|\le C_{R,\eps}Z^{-1/6+\eps}$. For every nonzero real finite signed Borel measure $\mu$ of compact support,
+\begin{equation}
+ \iint\mathcal S(x,y)\dd\mu(x)\dd\mu(y)<0 .
+ \label{eq:strict}
+\end{equation}
+In particular on each fixed ball there exist $c_R,\delta_R>0$ such that for all sufficiently large $Z$
+\[
+ S_Z(x,y)\le -c_R/Z\qquad (x,y\in D,\ |x-y|\le\delta_R).
+\]
+For every fixed nonzero bounded real weight $g$ of compact support the covariance of $\dG(g P_\uparrow)$ and $\dG(g P_\downarrow)$ is eventually strictly negative, with leading coefficient \eqref{eq:strict} for $\mu=g\dd x$. Here $P_\sigma$ is the spin projection and $g$ is understood modulo null sets.
+\end{theorem}
+
+
+\head{Two separate mechanisms.}
+Pointwise convergence does not follow from Theorem~\ref{thm:main}. In particular two positive high-energy inputs require a new estimate. We apply the interaction bound of [W] to a state after one removal, exploiting that a positive-energy removal is already small. The opposite-spin sign then follows from positivity of a Coulomb quadratic form and a separate argument for strictness. We do not infer a pointwise sign at arbitrary separation from negative definiteness.
+
+\section{Two removals at points}\label{sec:remove}
+Here and below constants can depend on the fixed observation ball. We need several estimates with no dependence on the location of an auxiliary point elsewhere in space.
+
+\head{Heat columns.}
+Section 3 of [U] gives the pointwise version of \eqref{eq:spec},
+\begin{equation}
+ \|\one_{\{|H|\le s\}}\delta_X\|\le C A(s),
+ \label{eq:col}
+\end{equation}
+uniformly in $X$. All bounded-band columns are continuous as $L^2$ vectors, by the uniform $H^2$ bound on each fixed band and Sobolev embedding. The same holds at positive time for the damped columns by dyadic approximation. For $0<t\le1$ let $h_t^X=e^{-tH}\delta_X$. Then
+\begin{equation}
+ \|h_t^X\|_\infty\le C t^{-3/2},\qquad \|h_t^X\|_1\le C .
+ \label{eq:heatone}
+\end{equation}
+The first follows by two half-times and \eqref{eq:col}. For the second replace $|x|^{-1}$ temporarily by $\min(n,|x|^{-1})$ and expand by Duhamel around the free heat semigroup. The kernels are positive on the given spin copy and dominate the free heat kernel.
+
+The supremum $M_n(t)$ of the kernel mass satisfies
+\[
+ M_n(t)\le1+C\int_0^t(t-s)^{-1/2}M_n(s)\dd s
+\]
+since the convolution of the free kernel with the Coulomb potential is bounded by $Ct^{-1/2}$ by scaling. Taking the supremum first on a short fixed interval, then iterating by the semigroup property, gives a uniform bound to time one. The difference from the free kernel has mass at most $C\sqrt t$. The forms converge to the hydrogen form, for example the discarded potential is bounded by $n^{-1}|x|^{-2}$ and Hardy applies. Thus the estimates pass by strong semigroup convergence, testing against compact functions and using kernel continuity for each fixed $t>0$. In particular $h_t^X$ tends to point evaluation against bounded continuous functions as $t\downarrow0$.
+
+\head{Pointwise excitations.}
+Use $B_t(X)=a(v_t^X)$ and $C_t(X)=a^*(u_t^X)$. At time zero use the annihilation column of [U] for the full distribution $a(X)\Psi$, subtracting $a(\Pi\delta_X)\Psi$ for $B_0(X)\Psi$. Products of two such distributions use the ordered annihilation column in [U]. These conventions agree with time limits by \eqref{eq:heatone} and the bounded continuous vector columns of [U]. Terms with a projected field are reordered first as needed. All the fields in a string of excitation annihilators anticommute.
+
+For smooth particle bands use the partition in Section~\ref{sec:initial}. Denote the low map on the full space by $M_0=\sum_{s\le1}m(H/s)$ and the high map by $K_0=J-M_0$. A particle field may also be restricted by either map. For a chosen map $L\in\{J,M_0,K_0\}$ write $f_t^X=e^{-tH}L\delta_X$. Uniformly in this choice, for $t>0$,
+
+\begin{equation}
+ \|a(f_t^X)\Psi\|+\|C_t(X)\Psi\|\le C\sqrt w,\qquad
+ \|f_t^X\|\le C\begin{cases}t^{-3/4},&t\le1,\\1,&t\ge1.\end{cases}
+ \label{eq:singlepoint}
+\end{equation}
+These follow from \eqref{eq:gap} and \eqref{eq:col} by the same dyadic sums as for \eqref{eq:simple}. For $K_0$ both bounds on the particle side gain an additional factor $C e^{-ct}$, since its support is above 1. Also for $t\le1$ each $f_t^X$ is the full heat column or zero, plus a spinor bounded in $L^2$ uniformly in $X,t$. Indeed only bounded bands are subtracted.
+
+\begin{lemma}[Counts after a removal]\label{lem:counts}
+Let $\xi=a(f_t^X)\Psi$ and $N_s$ count the particles in any cube or ball of scale $s$ in either case with arbitrary centre. For any $\eps>0$,
+\begin{equation}
+ \|N_s\xi\|\le C_\eps
+ \begin{cases}
+ s^{3/2}, & 0<s\le1,\\
+ Z^\eps\sqrt w\,\min(s^{3/2},Z), & s\ge1
+ \end{cases}
+ \label{eq:newcount}
+\end{equation}
+where at $s=1$ both bounds apply. For the high map $K_0$ the right sides can be multiplied by $C e^{-ct}$.
+\end{lemma}
+
+
+\begin{proof}
+We use uniform boundedness of the ordered densities through order three, and uniform Lipschitz continuity of the vector $a(z)\Psi$ in the position at each spin. Here are the translations involved in these inputs. In [W], Section 2, the translation argument applied to [U], Section 7, works for each fixed order $j$. The local $L^2$ bound on a product of unit balls follows by H\"older and fixed count moments independently of the centres. In the subsolution estimate the oscillation of $\sum_{i\le j}|x_i|$ on each such product is uniformly bounded. Subtract its value at the centre in the exponential factor. Thus the constants in the local supremum bound for $n_j$ are uniform. For $j=1$ the corrected equation of [U] then has the same uniform bounds on every translated unit ball. The cross term uses the uniform $n_2$ bound within unit distance and the exact marginal outside. The nuclear potential has bounded local $L^2$ norm uniformly under translation. Subtracting the centre value in the correction $e^{|x|}$ again bounds the factor and its first derivatives on each translated ball. The local gradient estimate in [U], Section 7, therefore gives the asserted uniform Lipschitz bound for the original vector column. Only the first-order Lipschitz bound is used here.
+
+For $s\le1$ one has $\|N_s a(z)\Psi\|^2\le C(s^3+s^6)$ by the second and third densities, since $N_s$ acts on the remaining particles. For a bounded $L^2$ mode $g$ one has $\|N_s a(g)\Psi\|\le 2\|g\|\|N_s\Psi\|$. Decompose $g$ inside and outside the count set. Inside, removal lowers the count by one on the nonzero count sectors and kills the zero sector. Outside the count commutes. By [W], $\|N_s\Psi\|\le Cs^{3/2}$. Use the heat decomposition after \eqref{eq:singlepoint} for small times and the $L^2$ bound thereafter.
+
+
+For $s\ge1$ put $A=Z^\eps s^{3/2}$ and $P=\one_{\{N_s>A\}}$. From [W], Section 2, $\|(1+N_s)\|_{L^k(\Psi)}\le C_k s^{3/2}$ for every fixed $k$. Hence $\|P\Psi\|\le C_{m,\eps}Z^{-m}$ for every fixed $m$. Since removal cannot increase the count, $P a(z)\Psi=P a(z)P\Psi$ in the distributional sense, and similarly for modes. On any unit ball $B$,
+\[
+ \int_B\|P a(z)\Psi\|^2\dd z
+ \le\langle\Psi,P N_B P\Psi\rangle
+ \le Z\|P\Psi\|^2 .
+\]
+The vectors $P a(z)\Psi$ have a common Lipschitz constant. Therefore their supremum norms are $O_{m,\eps}(Z^{-m})$ for every $m$, by integrating over a ball of radius proportional to their value at the centre, capped at one. The same rapid bound holds for $P\xi$ by the heat decomposition or by the $L^2$ mode estimate.
+
+Now use
+\[
+ \|N_s\xi\|\le\min(A,Z)\|\xi\|+ Z\|P\xi\|
+\]
+and \eqref{eq:singlepoint}. For $K_0$ the extra exponential follows at $t\ge1$ from the corresponding $L^2$ bound and \eqref{eq:singlepoint}. At smaller times it can be absorbed in a constant.
+\end{proof}
+
+\begin{lemma}[High pair at two points]\label{lem:two}
+For $L=J,M_0$ or $K_0$,
+\begin{equation}
+ \left\|a(L\delta_Y)a(K_0\delta_X)\Psi\right\|
+      \le C_\eps Z^{-1+\eps} .
+ \label{eq:highpoint}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:counts}, the odd-operator estimate of [W], Section 3, applied to $\xi=a(f_t^X)\Psi$ gives for arbitrary $g\in\HH$
+\begin{equation}
+ \|[\WW,a(g)]\xi\|\le C_\eps Z^\eps\|g\|.
+ \label{eq:conditional}
+\end{equation}
+For clarity, use the ball representation of the Coulomb kernel from [W]. On each dyadic radius band $[s,2s)$ the two local odd operators are the integrals of $N a(\chi g)$ and its adjoint, where $\chi$ indicates the ball and $N$ its count. On $\xi$ each integrand has norm at most $\|\chi g\|\|N\xi\|$. Split $g$ into spatial cubes of side $s$. For one cube the integration measure of the active balls is at most $C/s$. Group the cubes into a fixed number of separated colours. Within each colour the anticommutators between distinct odd operators and their adjoints vanish by disjoint supports.
+
+The sum of the squares of the two norms for that colour is thus bounded by the sum of the corresponding squared cube bounds. This gives a band estimate $C s^{-1}\sup_{\rm balls}\|N\xi\|\,\|g\|$. The sum below unit scale costs a constant and the sum above unit scale uses
+\[
+ \sqrt w\sum_{s\ge1}\min(\sqrt s,Z/s)\le C
+\]
+with dyadic $s$. This proves \eqref{eq:conditional}, with extra $C e^{-ct}$ for the high map. The identity with the commutator for regular modes follows by truncating the ball integrals as in [W]. The vectors here at $t>0$ are in the operator domains for each fixed $Z$.
+
+Now put $f=e^{-tH}K_0\delta_X$, $g=e^{-tH}L\delta_Y$. The remaining term in the pair commutator satisfies
+\begin{equation}
+ \|\pair(W(f\wedge g))\Psi\|
+       \le C e^{-ct}(1+t^{-1/2}) .
+ \label{eq:twocoulomb}
+\end{equation}
+Use the Gaussian split in Section~\ref{sec:pure} with $\Lambda=1$. The long-range part is a superposition of products of fields with modulated spinors. For $t\ge1$ this gives $C\|f\|\|g\|\le C e^{-ct}$. For $0<t\le1$, split both spinors into heat columns and bounded $L^2$ modes. Two $L^2$ modes use the CAR. Two heat columns use the bounded ordered two-particle density and the $L^1$ norms of the columns. With one heat column, put its annihilator on the right and use the bounded one-particle density. The bounds are uniform under the modulations.
+
+
+For the short part $L_>$ use the two-particle density and bound the vector norm by
+\[
+ C\iint L_>(z-z')|f(z)||g(z')|\dd z\dd z'.
+\]
+Two $L^2$ modes use $L_>\in L^1$, one $L^2$ mode and one heat column use $L_>\in L^2$ and \eqref{eq:heatone}. For two heat columns one can use the full Coulomb kernel, splitting distances at $\sqrt t$. The near piece costs $C t^{-3/2}\int_0^{\sqrt t}r\dd r$ and the far piece costs $C t^{-1/2}$. This proves \eqref{eq:twocoulomb}.
+
+Finally, since $\HN_{Z-2}-E\ge0$ by sending two electrons to infinity, the two-removal identity is
+\[
+ a(L\delta_Y)a(K_0\delta_X)\Psi
+  = Z^{-1}\int_0^\infty e^{-t(\HN_{Z-2}-E)}
+           [\WW,a(g)a(f)]\Psi\dd t .
+\]
+Indeed differentiate $e^{-t(\HN_{Z-2}-E)}a(g)a(f)\Psi$ on positive times and use the free commutator, which cancels the time derivative of the modes. The upper endpoint vanishes and the lower one uses the continuous ordered columns as above. In \eqref{eq:pair} both single commutators applied to the other field on $\Psi$ cost $C_\eps Z^\eps e^{-ct}(1+t^{-3/4})$ by \eqref{eq:conditional} and \eqref{eq:singlepoint}. Together with \eqref{eq:twocoulomb} this proves absolute convergence and \eqref{eq:highpoint}.
+\end{proof}
+
+
+\section{Uniform convergence of the kernel}\label{sec:uniform}
+\begin{proof}[Proof of Theorem~\ref{thm:point}]
+We detail the changes in the trace argument. In \eqref{eq:simple}, \eqref{eq:r20heat} and \eqref{eq:rzero} replace each mixed sum by the norm of the string at fixed point labels. The estimates then hold with the same powers. Indeed \eqref{eq:col} gives the estimates at positive times by the dyadic proof, and also the low-energy portion at zero. For the estimate on triples the single-input improvement \eqref{eq:good} holds with the same right side and $\eta(m(\sigma H/s)\delta_X)\Psi$ on the left. To see this in the proof of \eqref{eq:weight}, replace $D$ by $\delta_X$ and Hilbert--Schmidt norm by column norm. The only inputs there are
+\[
+ \|R_{2u}\delta_X\|\le C u^{3/4},\qquad
+ \|m(\sigma H/s)\delta_X\|\le C A(s),
+\]
+by \eqref{eq:col}, and boundedness of the coordinate on the input ball. One can first use unit-mass smooth approximations to $\delta_X$ supported in a slightly larger ball, then pass by continuity of the bounded-band columns. The low triples therefore have the bound from Section~\ref{sec:initial}. A high single input costs $C Z^{-5/6}$ by summing \eqref{eq:good} over $s>1$. A high input with another particle costs $C_\eps Z^{-1+\eps}$ by Lemma~\ref{lem:two}. Any holes are moved to the outside and bounded by \eqref{eq:col}. This proves the pointwise claims.
+
+
+At zero time the normal-ordering cancellation may first be made on the smooth approximations. All lower contractions cancel before passing to the point limit, so no multiplication of distributions is needed. The remaining ordered particles on each side occur only in strings of at most two and have the continuous vector representatives above. Hole inputs are continuous in $L^2$. Consequently all normally ordered terms pass to the point limit. By the estimates just proved the total error in retaining the pure word and its adjoint is $O_\eps(Z^{-7/6+\eps})$.
+
+For the pure word use \eqref{eq:station} with the point heat columns, integrating first on a compact subinterval of $(0,\infty)$. The estimates in \eqref{eq:minor} apply entrywise with
+\[
+ u(t)\ \text{replaced by } C(1+t)^{-1/2},\qquad
+ v(t)\ \text{replaced by } C A(1/t),
+\]
+and the point string bounds in place of $r_{pq}$. Thus the small terms integrate to $O_\eps(Z^{-1/6+\eps})$. For the remaining pair term use the Gaussian split with $\Lambda=Z^{1/6}$. Above unit time, \eqref{eq:long} and \eqref{eq:short} bound the difference from the reference by $C Z^{-1/6}(1+t)^{-3/2}$. For $0<t\le1$ there is a bound $C t^{-1/2}$ by the small-time proof of \eqref{eq:twocoulomb}, valid with both particle inputs from $J$. For the reference the same argument applies to the bounded ordered density of the law of $\Pi$, or by direct integration against the bounded $L^2$ and $L^\infty$ hole columns.
+
+To improve the small-time bound, keep track of the number of contractions in \eqref{eq:long}. A single contraction such as $\langle f_\xi,p\rangle$ is bounded uniformly in frequency and time by \eqref{eq:heatone}, the bounded $L^2$ remainder in the heat decomposition, and the bounded $L^\infty$ and $L^2$ norms of $p$. The remaining expectation costs $C t^{-3/4}\sqrt w$ by \eqref{eq:singlepoint}. With no contractions both hole fields reach the ket, so their cost is $Cw\log(2Z)$ by the two-input point estimate. Since the double contractions cancel, the full difference including \eqref{eq:short} is bounded by
+\[
+ C\left(\Lambda\sqrt w\,t^{-3/4}
+        +\big(\Lambda w\log(2Z)+\Lambda^{-2}\big)t^{-3/2}\right).
+\]
+Use the $C t^{-1/2}$ bound below $\Lambda^{-2}$ and the last bound up to time one. The total is at most
+\[
+ C\left(\Lambda^{-1}+\Lambda\sqrt w+\Lambda^2w\log(2Z)\right)
+ \le C' Z^{-1/6}.
+\]
+The reference integrand itself is $O(t^{-2})$ at infinity by \eqref{eq:col} and Hardy, and continuous at positive time in all point labels. The bounds prove absolute convergence and continuity of $\mathcal T$, with its operator meaning following by integration against compact tests. The endpoints in \eqref{eq:station} are justified by the same estimates and the continuous vector representatives. This proves \eqref{eq:point}.
+\end{proof}
+
+\head{Pair energy on a fixed ball.}
+For any bounded multiplier $g$ on the product ball with spin labels, the connected contribution to the physical pair energy localized by $g$ is
+\[
+ \frac{Z}{2}\int g(X,Y)\,|x-y|^{-1}
+          \mathcal C_Z(X,Y;X,Y)\dd X\dd Y .
+\]
+The factor $Z$ converts the Coulomb kernel back to Hartree and the half removes the ordered double count. Its limit is the same integral with the prefactor $Z/2$ replaced by $-1$ and the kernel by $\operatorname{Re}\mathcal T(X,Y;X,Y)$. The error is $O_{R,\eps}(\|g\|_\infty Z^{-1/6+\eps})$. The subtraction uses the exact covariance. This local statement does not identify the total correlation energy.
+
+
+\section{Strict negativity for opposite spins}\label{sec:sign}
+\begin{proof}[Proof of Theorem~\ref{thm:spin}]
+For fixed point labels,
+\begin{equation}
+ |G_Z(X,Y)-\Pi(X,Y)|\le C_R w\log(2Z).
+ \label{eq:onepoint}
+\end{equation}
+Indeed expand the two fields by the same excitation splitting. The hole contraction gives the reference kernel. Two equal-sign fields paired across the expectation use the one-field bounds twice. A particle and a hole on the same side use the two-input sum $Cw\log(2Z)$ from \eqref{eq:gap} and \eqref{eq:col}, with at most one positive high input. In particular the opposite-spin entry of $G_Z$ is of the displayed error size for arbitrary ground-state ensembles. The exact connected diagonal for $X=(x,\uparrow)$ and $Y=(y,\downarrow)$ is
+\[
+ \mathcal C_Z(X,Y;X,Y)= S_Z(x,y)+|G_Z(X,Y)|^2 .
+\]
+The squared term times $Z$ is $O_R(Z^{-1/3}\log^2(2Z))$. In the wedge defining $\mathcal T$, opposite spins give just the direct product of the two real spinless kernel factors. This proves the formula \eqref{eq:spin} and its convergence rate.
+
+For fixed $t>0$ the functions $F_{x,t}$ belong to $L^1\cap L^\infty$, with bounds uniform in $x$ at that time. For $\mu$ in the theorem write
+\[
+ F_{\mu,t}(z)=\int F_{x,t}(z)\dd\mu(x).
+\]
+The Coulomb form is positive definite on real $L^1\cap L^\infty$. Indeed the Gaussian representation of $|z-z'|^{-1}$ and the positive Gaussian Fourier transforms express the energy as a positive weighted integral of the squared Fourier modulus. Absolute integrability with the original kernel follows from boundedness near the diagonal and $L^1$ at large distances.
+
+Zero energy therefore implies that the function vanishes almost everywhere. The estimates on the reference pair integral in Section~\ref{sec:uniform} also hold with absolute values inside the spatial integral. For large times use Hardy on the hole factors and Cauchy--Schwarz on the two particle factors. At small times use the same heat-column splitting, bounding the far part of the kernel by a constant and each product $|u_t^X v_t^X|$ in $L^1$ by $C$ using \eqref{eq:heatone} and the bounded $L^2$ and $L^\infty$ hole norms. Fubini thus gives
+\[
+ \iint \mathcal S(x,y)\dd\mu(x)\dd\mu(y)
+       =-2\int_0^\infty\mathfrak D(F_{\mu,t},F_{\mu,t})\dd t\le0 .
+\]
+
+If equality holds, $F_{\mu,t}=0$ for a sequence $t\downarrow0$. Let $\pi(z,x)$ be the spinless kernel of $\Pi$ and $\rho(z)=\pi(z,z)$. We claim in the sense of distributions that
+\begin{equation}
+ F_{\mu,t}\longrightarrow \rho(z)\dd\mu(z)-
+             \left(\int |\pi(z,x)|^2\dd\mu(x)\right)\dd z .
+ \label{eq:generator}
+\end{equation}
+On the negative band, the kernels of $e^{\pm tH}\Pi$ converge uniformly to $\pi$ and their columns converge in $L^2$ uniformly in the input point, by bounded spectral support and \eqref{eq:col}. In the product for $F_{x,t}$ write the positive kernel as the full heat kernel minus $e^{-tH}\Pi$. The latter product converges in $L^1$ to $|\pi(\cdot,x)|^2$. The full heat term tested against a continuous compact function $\phi$ converges to $\phi(x)\rho(x)$ by \eqref{eq:heatone} and the approximate identity proved there. All bounds are uniform for integration against $|\mu|$, proving \eqref{eq:generator}.
+
+
+The right side must vanish. Since $\rho$ is continuous and strictly positive by the hydrogen ground orbital, $\mu$ has a continuous density $g$ of compact support. Multiply the resulting identity by $g$ and integrate, using $\int|\pi(z,x)|^2\dd x=\rho(z)$. This gives
+\[
+ 0=\frac12\iint |\pi(z,x)|^2\big(g(z)-g(x)\big)^2\dd z\dd x.
+\]
+Continuity and $\pi(x,x)>0$ imply that $g$ is locally constant everywhere, hence constant on $\R^3$. Its compact support forces $g=0$. This proves \eqref{eq:strict}.
+
+Taking $\mu$ to be point mass gives strict negativity on the diagonal. Compactness and continuity then give a uniform negative upper bound on a neighbourhood of the diagonal on any fixed ball. The bound for $S_Z$ follows by uniform convergence. For the two counts, the expectation of their product is the ordered opposite-spin density integrated against $g(x)g(y)$ because the same particle cannot contribute to both projections. Thus their covariance is the integral against $S_Z$, proving the last assertion.
+\end{proof}
+
+\section{Scope and local checks}\label{sec:scope}
+The results concern the neutral ground state on fixed nuclear balls. No rate on growing balls or full local-state expansion at order $Z^{-1}$ is asserted. Strict negativity in Theorem~\ref{thm:spin} applies to each fixed nonzero weight, without a uniform lower bound over varying weights.
+
+The companion \texttt{PairTrace.lean} checks selected scalar estimates and finite algebraic implications. The finite tests in \texttt{check\_pairtrace.py} examine the scale balances and the opposite-spin formula against independent finite ground-state perturbations. Neither verifies the operator or pointwise limit.
+\end{document}

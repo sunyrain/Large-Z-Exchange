@@ -1,0 +1,612 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The next term in the nuclear occupation spectrum},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The next term in the nuclear occupation spectrum}{title}
+\noindent{\color{navy}\LARGE\bfseries The next term in the nuclear occupation spectrum\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A resolved logarithmic layer at the end of the occupied shells\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\scaleZ}{L_Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ddg}{\mathrm d\Gamma}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\newcommand{\sob}{\mathcal S}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\mom}{\mathsf q}
+\newcommand{\uu}{\mathsf u}
+
+\newcommand{\srad}{s_{\ell,j+1}}
+\newcommand{\edge}{w_Z}
+\newcommand{\degree}{W_i}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\FFf}{\mathcal F}
+\newcommand{\dS}{\mathrm d}
+\newcommand{\ddp}{\mathrm{d}}
+\newcommand{\cstar}{\mathcal H_R}
+\newcommand{\cost}{\mathcal I}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\section{A second term and its physical cutoff}\label{sec:main}
+Use coordinates $x=Zx_{\rm ph}$ on the ball $D=B_R(0)$ with fixed $0<R<\infty$. Write $H=-\Delta/2-1/|x|$, and let $C_d=D\one_{\{H<0\}}D$ be the compression of the hydrogen bound-state projection to this ball with $d=1$ or $2$ spins. Restriction and extension by zero are both denoted by $D$. Let $G_d$ denote the measured one-body density matrix in these coordinates for any ground-state ensemble of the neutral, nonrelativistic, two-spin point atom
+\[
+          \HN_Z=\sum_{i=1}^Z H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}
+\]
+in units of $Z^2$ Hartree. Keep both spins or compress to any one spin as indicated by $d$. Arrange eigenvalues in decreasing order with multiplicities. Define
+\begin{align}
+ \degree&=(6i/d)^{1/3},\qquad
+             2\edge\log\edge=\log Z,\qquad\edge>1,\nonumber\\
+ \cstar&=\log(R/2)+\frac52+
+      \frac13\left(\log(\pi/2)+\int_0^\pi
+                            \frac{\cos(2v)-1}{v}\dd v\right).
+ \label{eq:constant}
+\end{align}
+All logarithms are natural.
+
+\begin{theorem}[Proposed second term]\label{thm:reference}
+For the hydrogen compression,
+\begin{equation}
+      \log\sqrt{\lambda_i(C_d)}
+         =-2\degree\log\degree+\cstar\degree+o(\degree)
+           \qquad (i\to\infty).
+ \label{eq:reference}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Proposed logarithmic transition]\label{thm:true}
+For the actual atom let $Z\to\infty$ and suppose
+\[
+                 \frac{\degree-\edge}{\edge/\log\edge}\longrightarrow\beta
+                       \in\R .
+\]
+Then uniformly over all ground-state ensembles,
+\begin{equation}
+  \frac{\log\big(Z\sqrt{\lambda_i(G_d)}\big)}{\edge}
+                   \longrightarrow [\cstar-2\beta]_+ .
+ \label{eq:true}
+\end{equation}
+If $\beta>\cstar/2$, then more precisely
+\begin{equation}
+     c_R\edge^{-4}\le Z\sqrt{\lambda_i(G_d)}
+        \le C_{R,\beta}\edge^{-4}(\log\edge)^{4/3}
+ \label{eq:supercritical}
+\end{equation}
+eventually along each such sequence.
+\end{theorem}
+
+The index scale $d\edge^3/6$ is asymptotic to $d(\log Z/\log\log Z)^3/48$. Replacing one by the other inside the finer centring condition of Theorem~\ref{thm:true} would change the answer. Theorem~\ref{thm:true} uses the first log-scale correction to the index and leaves room for a finer analysis at the scale of individual occupations.
+
+\head{Inputs and strategy.}
+We use the channel bounds in \emph{Spectral-Response} [S] and the interlacing determinant estimate of \emph{Transition-Weyl} [T]. These suffice for Theorem~\ref{thm:reference}, independently of physical many-body inputs. We reduce one channel to discrete orthogonal polynomials in the hydrogen energies. The spacing of the energy levels imposes an upper constraint on a limiting measure. We solve the resulting variational problem by integrating a family of arcsine probability measures. For Theorem~\ref{thm:true} we also use the deep-shell, intermediate-band and high-energy estimates in \emph{Natural-Orbitals} [N] and [T], Section 2, including the hydrogen window estimate from \emph{Nuclear-State} [U]. We record the precise count for the atom in Section~\ref{sec:atom}.
+
+\section{Channel singular values and discrete squared norms}\label{sec:radial}
+Fix angular momentum $\ell$ and one magnetic and spin component. Use reduced measure $\dd r$ and the radial equation
+\[
+ \left(-\tfrac12\partial_r^2+\frac{\ell(\ell+1)}{2r^2}-1/r\right)
+ u_\ell(r,E)=E u_\ell(r,E),\qquad
+                  \lim_{r\downarrow0} r^{-\ell-1}u_\ell(r,E)=1 .
+\]
+The restriction of the normalized global bound orbitals gives a column map from $\ell^2(\{n>\ell\})$ to $L^2(0,R)$ with columns
+\begin{equation}
+ d_{\ell n}u_\ell(\cdot,E_n),\qquad
+ E_n=-1/(2n^2),\qquad d_{\ell n}^2=
+        \left(\frac{2^{\ell+1}}{(2\ell+1)!}\right)^2 n^{-3}
+          \prod_{h=1}^{\ell}(1-h^2/n^2)
+ \label{eq:normal}
+\end{equation}
+by [S], Section 2. Its singular values $s_{\ell,k}$ have squares equal to the channel occupations. We index by $j=k-1\ge0$ and put $w=\ell+2j$. The uniform bounds in [S], Section 3, give
+\begin{equation}
+       \log\srad=-2w\log(w+2)+O_R(w+1) .
+ \label{eq:coarse}
+\end{equation}
+
+For $\ell\ge1$ introduce the finite positive measure and its monic squared norms
+\begin{align}
+ x_n&=(\ell/n)^2,\qquad
+ \mu_\ell=\sum_{n>\ell}\ell^2 n^{-3}
+                  \prod_{h=1}^\ell(1-h^2/n^2)\,\delta_{x_n},\nonumber\\
+ h_{\ell,j}&=\min_{\deg P=j,\ P\ {\rm monic}}\int_0^1 |P|^2\dd\mu_\ell.
+ \label{eq:discrete}
+\end{align}
+The minimum is positive since the support is infinite.
+
+\begin{lemma}[Channel factorization]\label{lem:factor}
+For $\ell\ge\ell_0(R)\ge1$,
+\begin{equation}
+ \log\srad=
+ \log\left(
+ \frac{\sqrt\pi R^{w+3/2}\sqrt{h_{\ell,j}}}
+ {2^w\sqrt{2w+3}\,\ell!\,\Gamma(w+3/2)\,\ell^{\,2j+1}}
+ \right)+ O_R\left(\frac{j+1}{\ell+1}+\log(w+2)\right).
+ \label{eq:factor}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $e_k$ be the elementary symmetric function of order $k$ of all channel occupations $\lambda_r=s_{\ell,r}^2$, with $e_0=1$. We have
+\begin{equation}
+            \frac{\lambda_k}{k}\le\frac{e_k}{e_{k-1}}
+                       \le\sum_{r\ge k}\lambda_r\le C_R(w+2)\lambda_k .
+ \label{eq:elementary}
+\end{equation}
+For the lower bound extend every $(k-1)$-set by an unused index among the first $k$, overcounting at most $k$ times. For the upper bound remove the largest index. To bound the tail use monotonicity for the first $O(w+1)$ indices. For $w'=\ell+2(r-1)\ge 2(w+2)$, the coarse bounds \eqref{eq:coarse} imply $\lambda_r/\lambda_k\le C_R e^{-c_R w'\log(w'+2)}$ with constants covering finitely many small cases.
+
+By the exterior-power Gram identity, $e_k$ is the sum over $n_1<\cdots<n_k$ of the squared volumes of the corresponding restricted columns. Indeed this is the squared Hilbert--Schmidt norm of the $k$-th exterior power of the column map. The squared volume equals the integral of the squared evaluation determinant divided by $k!$ over $(0,R)^k$. From [T], Section 5, for large enough $\ell$ this determinant in absolute value is, up to factors between $e^{-C_R k/(\ell+1)}$ and $e^{C_R k/(\ell+1)}$,
+\begin{equation}
+  \left(\prod_{p=1}^k d_{\ell n_p}\right)
+  \left(\prod_{p<q}2|E_{n_p}-E_{n_q}|\right)
+  \left(\prod_{j'=0}^{k-1} a_{\ell,j'}\right)
+  \left|\det[r_i^{\ell+1+2(j'-1)}]_{i,j'=1}^k\right|,
+ \label{eq:det}
+\end{equation}
+where $a_{\ell,j'}=\prod_{h=1}^{j'}(2h(2\ell+2h+1))^{-1}$. This estimate compares the entire determinant to the monomial determinant by a positive recursion in two sets of interlacing radii. It does not follow from relative estimates on individual columns.
+
+Write $I_{\ell,j}$ for the squared distance of $r^{\ell+1+2j}$ from the preceding monomials in $L^2(0,R)$. The spatial squared volume is $\prod_{j'<k} I_{\ell,j'}$. The energy volume is given by
+\begin{equation}
+ D_{\ell,k}=\sum_{n_1<\cdots<n_k}
+       \prod_{p=1}^k\mu_\ell(\{x_{n_p}\})
+       \prod_{p<q}|x_{n_p}-x_{n_q}|^2
+          =\prod_{j'=0}^{k-1}h_{\ell,j'} .
+ \label{eq:D}
+\end{equation}
+All node indices here exceed $\ell$. The identity follows by the same Gram determinant formula applied to monomials on this discrete measure, then subtracting lower degrees in ascending order. Set $D_{\ell,0}=1$. Since $2|E_n-E_{n'}|=\ell^{-2}|x_n-x_{n'}|$, we obtain, for $c_\ell=2^{\ell+1}/(2\ell+1)!$,
+\begin{equation}
+   e_k=\exp(O_R(k/(\ell+1)))\,
+         (c_\ell^2\ell^{-2})^k\,\ell^{-2k(k-1)}
+           D_{\ell,k}\prod_{j'=0}^{k-1}a_{\ell,j'}^2 I_{\ell,j'} .
+ \label{eq:ek}
+\end{equation}
+
+The spatial Gram matrix has entries $R^{2\ell+3+2i+2j}/(2\ell+3+2i+2j)$. Taking the ratio of consecutive determinants gives
+\begin{equation}
+ \sqrt{I_{\ell,j}}=\frac{R^{w+3/2}}{\sqrt{2w+3}}
+     \prod_{i=0}^{j-1}\frac{j-i}{j+i+\ell+3/2}
+     =\frac{R^{w+3/2} j!\,\Gamma(\ell+j+3/2)}
+             {\sqrt{2w+3}\,\Gamma(w+3/2)} .
+ \label{eq:radialnorm}
+\end{equation}
+Here one can verify the Cauchy determinant formula for $1/(x_i+y_j)$ by clearing all denominators. The numerator is alternating in each list, with total degree that of the two Vandermondes. Their constant multiplier is one by taking the residue at the last $x_i=-y_i$ and inducting. From the products, using the half-integer factorial identity,
+\[
+      c_\ell a_{\ell,j}
+          =\frac{\sqrt\pi}{2^w\ell!\,j!\,\Gamma(\ell+j+3/2)} .
+\]
+Thus the factors involving $j!$ and $\Gamma(\ell+j+3/2)$ cancel in \eqref{eq:radialnorm}. Taking the ratio of \eqref{eq:ek} at $k=j+1$ and $k-1$ gives \eqref{eq:factor} by \eqref{eq:elementary}.
+\end{proof}
+
+\section{The limiting problem with a density constraint}\label{sec:limit}
+Put
+\begin{equation}
+ V(x)=\int_0^1\log(1-xt^2)\dd t,\quad 0\le x\le1,\qquad
+                     \dd\sigma(x)=\frac{\dd x}{2x^{3/2}},\quad 0<x\le1 .
+ \label{eq:V}
+\end{equation}
+The function $V$ is continuous including at one by domination with the integrable logarithm at $t=1$. For $\tau>0$ set
+\begin{equation}
+ F(\tau)=
+ \sup_{\substack{\nu([0,1])=\tau\\0\le\nu\le\sigma}}
+ \cost(\nu),\qquad
+ \cost(\nu)=\iint\log|x-y|\dd\nu(x)\dd\nu(y)+\int V(x)\dd\nu(x).
+ \label{eq:var}
+\end{equation}
+We take $\sigma(\{0\})=0$. A measure with an atom has energy $-\infty$. A bounded density supported on a compact interval inside $(0,1)$ gives a finite trial energy at every prescribed mass, choosing the interval sufficiently close to zero and respecting the constraint.
+
+\begin{lemma}[Discrete limit]\label{lem:disc}
+If $\ell\to\infty$ and $k/\ell\to\tau\in(0,\infty)$, then
+\begin{equation}
+             \ell^{-2}\log D_{\ell,k}\longrightarrow F(\tau).
+ \label{eq:disc}
+\end{equation}
+At each differentiability point of $F$, for $j/\ell\to\tau$ one has
+\begin{equation}
+                 \ell^{-1}\log h_{\ell,j}\longrightarrow F'(\tau).
+ \label{eq:slope}
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each node $x=x_n$ the logarithm of the product in \eqref{eq:discrete} is $\ell V(x)+O(\log(\ell+1))$ uniformly. This follows by the monotone Riemann sum, since the terminal logarithm $\log(1-x_n)$ is bounded below by $-C\log(\ell+1)$. The base weights $\ell^2 n^{-3}$ have bounded total sum. Therefore the upper limit in \eqref{eq:disc} is at most the upper limit of the largest configuration energy
+\begin{equation}
+ \frac1{\ell^2}\sum_{p\ne q}\log|x_{n_p}-x_{n_q}|
+                     +\frac1\ell\sum_p V(x_{n_p}).
+ \label{eq:config}
+\end{equation}
+Indeed the factor from the total base weights is at most a constant to power $k$, and the product approximation costs $O(k\log(\ell+1))$ in the logarithm. One may use configurations within $o(1)$ of the supremum.
+
+The empirical measures $\nu_\ell=\ell^{-1}\sum_p\delta_{x_{n_p}}$ have weakly convergent subsequences on $[0,1]$. On $(0,1]$ any limit is bounded by $\sigma$, since before selection the node counting measure divided by $\ell$ is the image of the mesh $n/\ell>1$ under $z\mapsto z^{-2}$, converging against continuous tests supported away from zero. For fixed $B>0$ replace the logarithm by $\max(\log|x-y|,-B)$. This bounds \eqref{eq:config} above by the truncated continuous energy plus $Bk/\ell^2$ for the diagonal. Passing to the limit and then $B\to\infty$ bounds the upper limit by the energy of the weak limit. If it has an atom at zero this bound is $-\infty$. Otherwise the limit is admissible, establishing the upper bound.
+
+\head{Approximating admissible measures.}
+For the reverse bound take any admissible measure of finite energy and use $z=x^{-1/2}$. In this variable the constraint is Lebesgue density at most one on $[1,\infty)$. Restrict to $z\le L$, retaining mass $\tau_L$. Multiply by $\tau/\tau_L$ and dilate $z$ by $\rho_L>\tau/\tau_L$ with $\rho_L\to1$. The resulting measures in $z$ have the correct mass, compact support inside $(1,\infty)$ and density bounded by some $q_L<1$. Their energies tend to the original one. Indeed truncation converges by integrability, dilation subtracts the constant $2\log\rho_L$ from the logarithmic kernel, and $V$ is uniformly continuous.
+
+Fix such a compactly supported trial measure in $z$, of density at most $q<1$. Select its quantiles at masses $(p-1/2)\tau/k$, $1\le p\le k$, and round each to the nearest $n_p/\ell$. Consecutive quantiles are at least $\tau/(kq)>1/\ell$ apart for large $\ell$, so the rounded nodes are distinct. The empirical measures with mass $1/\ell$ per node converge weakly after the map $z\mapsto z^{-2}$ to the trial measure in $x$. This follows by Riemann sums for the bounded monotone quantile function and the vanishing mesh. There is a fixed $c>0$ with $|x_{n_p}-x_{n_q}|\ge c|p-q|/\ell$ on this compact interval. Consequently, for pairs at distance less than $\eta$, the absolute contribution to the off-diagonal logarithmic sum divided by $\ell^2$ is at most
+\[
+       \frac{2k}{\ell^2}\sum_{1\le h\le\eta\ell/c}
+                \log\frac{\ell}{ch}\le C\eta(1+|\log\eta|)
+\]
+for small $\eta$, by integral comparison. This justifies removing the logarithmic truncation in the weak limit. The base weights are bounded below by a fixed constant times $1/\ell$ on the chosen interval. Keeping this one configuration in \eqref{eq:D} therefore gives the claimed lower bound after approximating the original measure.
+
+\head{From determinants to one degree.}
+We have $h_{\ell,j+1}\le h_{\ell,j}$ by multiplying the minimizing polynomial by $x$. Hence the affine interpolation of $\ell^{-2}\log D_{\ell,k}$ at $k/\ell$ is concave, with consecutive slopes $\ell^{-1}\log h_{\ell,k}$. At $j/\ell\to\tau$ these slopes are bounded above and below by the corresponding secants over fixed small intervals to the left and right, with endpoints taken on the mesh. Use \eqref{eq:disc} and let the interval lengths decrease to zero. This proves \eqref{eq:slope}.
+\end{proof}
+
+\section{An explicit family of constrained maximizers}\label{sec:arcsine}
+For $s>0$ define $\theta(s)\in(0,\pi)$ and $b(s)$ by
+\begin{equation}
+                2s+1=\frac{\theta(s)}{\sin\theta(s)},\qquad
+                         b(s)=\sin^2\theta(s).
+ \label{eq:b}
+\end{equation}
+The ratio is strictly increasing since the numerator $\sin v-v\cos v$ in its derivative has derivative $v\sin v$. For $0<b\le1$ let
+\[
+           \dd\omega_b(x)=\frac{\one_{\{0<x<b\}}\dd x}
+                                          {\pi\sqrt{x(b-x)}}
+\]
+be the arcsine probability measure on $[0,b]$.
+
+\begin{prop}[Solution of the variational problem]\label{prop:max}
+For all $\tau>0$ a maximizing measure in \eqref{eq:var} is
+\begin{equation}
+                 \nu_\tau=\int_0^\tau\omega_{b(s)}\dd s .
+ \label{eq:nu}
+\end{equation}
+The value function is differentiable, with
+\begin{equation}
+             F'(\tau)=2\int_0^\tau\log(b(s)/4)\dd s .
+ \label{eq:F}
+\end{equation}
+\end{prop}
+\begin{proof}
+For $0<x<1$ write
+\begin{equation}
+   s_-(x)=\frac12\left(\frac{\arcsin\sqrt x}{\sqrt x}-1\right),\qquad
+   s_+(x)=\frac12\left(\frac{\pi-\arcsin\sqrt x}{\sqrt x}-1\right).
+ \label{eq:inverse}
+\end{equation}
+Then $b(s)>x$ exactly when $s_-(x)<s<s_+(x)$.
+
+\head{Capacity of the nodes.}
+The full integral of the densities over $0<s<\infty$ is precisely $\sigma$ in \eqref{eq:V}. To see this change variables to $y=b(s)$ on the two branches. The resulting density at $x$ is
+\begin{equation}
+ \frac1{\pi\sqrt x}\int_x^1
+  \left(\frac1{2y\sqrt{1-y}}+\frac{\arccos\sqrt y}{2y^{3/2}}\right)
+                                           \frac{\dd y}{\sqrt{y-x}},
+ \label{eq:cap}
+\end{equation}
+since the parentheses equal $s_-'(y)-s_+'(y)$. The first summand integrates, with the prefactor, to $1/(2x)$. Indeed
+\[
+ \int_x^1\frac{\dd y}{y\sqrt{(1-y)(y-x)}}=\frac{\pi}{\sqrt x}
+\]
+by $y=x+(1-x)\sin^2 v$ followed by the tangent substitution. For the second summand integrate by parts using
+\[
+   \frac{\dd}{\dd y}\sqrt{(y-x)/y}=\frac{x}{2y^{3/2}\sqrt{y-x}} .
+\]
+Both endpoint terms vanish and the result with the prefactor is
+\[
+       \frac1{2\pi x^{3/2}}\int_x^1
+                     \frac{\sqrt{y-x}}{y\sqrt{1-y}}\dd y
+            =\frac{1-\sqrt x}{2x^{3/2}} .
+\]
+The sum equals $1/(2x^{3/2})$. Thus \eqref{eq:nu} is admissible, with density zero for $\tau\le s_-(x)$ and equal to the upper constraint for $\tau\ge s_+(x)$.
+
+\head{Potential of one arcsine measure.}
+Let $\Omega_b(x)=\int\log|x-y|\dd\omega_b(y)$. This function is continuous on $[0,1]$, and
+\begin{equation}
+ \Omega_b(x)=\log(b/4)\quad(0\le x\le b),\qquad
+ \Omega_b'(x)=\frac1{\sqrt{x(x-b)}}\quad(x>b).
+ \label{eq:omega}
+\end{equation}
+Indeed substitute $y=b(1+\cos v)/2$, $0<v<\pi$, which gives $\dd v/\pi$ up to orientation. For $x=b(1+\cos u)/2$ the logarithm becomes $\log b$ plus $\log|\sin((v-u)/2)|+\log|\sin((v+u)/2)|$. Their combined mean is $-2\log 2$ by reflection, periodicity and the double-angle formula for the integral of $\log\sin$ on $(0,\pi)$. For $x>b$ differentiate and use the tangent half-angle substitution. Continuity from above at $b$ follows by monotone convergence of the logarithms. In particular $\log(b/4)\le\Omega_b\le0$, and $\log b(s)$ is integrable on every bounded $s$ interval, since $b(s)\sim12s$ near zero by \eqref{eq:b}. The potential of $\nu_\tau$ is continuous and bounded, giving finite energy.
+
+\head{The variational inequalities.}
+Define
+\[
+            U_\tau(x)=2\int_0^\tau\Omega_{b(s)}(x)\dd s+V(x).
+\]
+It is absolutely continuous on $[0,1]$. For the first term use \eqref{eq:omega} and integrate its nonnegative derivative by Tonelli. For $V$ the same argument applies to $-V$. For almost every $0<x<1$,
+\[
+ U_\tau'(x)=2\int_{\{s<\tau:\ b(s)<x\}}
+                 \frac{\dd s}{\sqrt{x(x-b(s))}}
+                    -\int_0^1\frac{t^2}{1-xt^2}\dd t ,
+\]
+where $s>0$ throughout. The contribution of just the lower branch up to $s_-(x)$ cancels the last integral exactly. In fact
+\[
+ s_-(y)=\frac12\int_0^1\big((1-yt^2)^{-1/2}-1\big)\dd t,\qquad
+ \int_0^x\frac{(1-yt^2)^{-3/2}}{\sqrt{x-y}}\dd y
+                          =\frac{2\sqrt x}{1-xt^2}.
+\]
+The first identity is elementary integration. For the second set $z=\sqrt{x-y}$ and integrate the derivative of $z/\sqrt{1-xt^2+t^2z^2}$. Consequently
+\[
+       \frac2{\sqrt x}\int_0^x\frac{s_-'(y)}{\sqrt{x-y}}\dd y
+                      =\int_0^1\frac{t^2}{1-xt^2}\dd t .
+\]
+Thus $U_\tau$ is constant on $[0,b(\tau)]$. Beyond $b(\tau)$, if $\theta(\tau)<\pi/2$ its derivative is negative and the density is zero. If $\theta(\tau)>\pi/2$ its derivative is positive and the density is saturated. At equality $b(\tau)=1$ and there is no remaining interval. For every competitor $\nu$ of the same mass, we deduce
+\begin{equation}
+        \int U_\tau\dd(\nu-\nu_\tau)
+       =\int (U_\tau-U_\tau(0))\dd(\nu-\nu_\tau)\le0 .
+ \label{eq:firstvariation}
+\end{equation}
+
+\head{Sign of the quadratic term.}
+For a finite-energy competitor put $\eta=\nu-\nu_\tau$. The logarithm is integrable against $|\eta|\otimes|\eta|$ by finite energy and the bounded potential of $\nu_\tau$. The identity
+\[
+      -\log r=\int_0^\infty(e^{-tr}-e^{-t})\,\frac{\dd t}t
+              \quad(0<r\le1)
+\]
+follows by integrating $e^{-tv}$ first over $r<v<1$ and then in $t$. The integrand is nonnegative, so the identity can be integrated also against the signed product by absolute integrability. The constant term drops out since $\eta$ has mass zero. For each $t>0$ the kernel
+\[
+       e^{-t|x-y|}=\int_{-\infty}^{\min(x,y)}
+                       2t e^{-t(x-z)}e^{-t(y-z)}\dd z
+\]
+has nonnegative quadratic form by the displayed square factorization. Therefore $\iint\log|x-y|\dd\eta(x)\dd\eta(y)\le0$. Together with \eqref{eq:firstvariation} this gives $\cost(\nu)\le\cost(\nu_\tau)$.
+
+\head{The derivative in the mass.}
+For $h$ of either sign sufficiently small,
+\[
+ F(\tau+h)-F(\tau)=\int_\tau^{\tau+h}\int U_\tau(x)\dd\omega_{b(s)}(x)\dd s
+                       +O_\tau(h^2).
+\]
+The quadratic term has this bound because $b(s)$ stays away from zero near each fixed $\tau>0$ and the logarithmic potentials in \eqref{eq:omega} are then uniformly bounded. Continuity of $U_\tau$ and weak continuity of the arcsine measures justify taking the derivative. The average of $U_\tau$ against $\omega_{b(\tau)}$ equals $U_\tau(0)$, which is \eqref{eq:F} since $V(0)=0$. This proves the proposition.
+\end{proof}
+
+\section{From channels to the sorted spectrum}\label{sec:sort}
+Consider sequences $w=\ell+2j\to\infty$ with $\ell/w\to\alpha\in(0,1)$. Put $\tau_\alpha=(1-\alpha)/(2\alpha)$ and
+\begin{equation}
+ B_R(\alpha)=\log(R/2)+1+\alpha-\log\alpha+
+                                    \tfrac12\alpha F'(\tau_\alpha).
+ \label{eq:B}
+\end{equation}
+Then
+\begin{equation}
+            \frac{\log\srad+2w\log w}{w}\longrightarrow B_R(\alpha).
+ \label{eq:channel}
+\end{equation}
+Indeed in \eqref{eq:factor} the factorial and gamma terms give
+\[
+ -\log(\ell!)-\log\Gamma(w+3/2)-(2j+1)\log\ell
+       =-w\log\ell-w\log w+\ell+w+O(\log(w+2))
+\]
+by Stirling's estimate. Now use \eqref{eq:slope} and Proposition~\ref{prop:max}. In particular $B_R$ is continuous on $(0,1)$ and bounded there by \eqref{eq:coarse}, as every such ratio occurs as a limit.
+
+\begin{lemma}[Angular mean]\label{lem:mean}
+One has
+\begin{equation}
+                      2\int_0^1 \alpha B_R(\alpha)\dd\alpha=\cstar .
+ \label{eq:mean}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The elementary terms of \eqref{eq:B} integrate to $\log(R/2)+13/6$. For the last term use \eqref{eq:F}. Exchanging the integrals, then setting $u=(1+2s)^{-1}$, gives
+\begin{align*}
+ \int_0^1\alpha^2 F'(\tau_\alpha)\dd\alpha
+  &=\frac23\int_0^\infty \frac{\log(b(s)/4)}{(1+2s)^3}\dd s\\
+  &=\frac13\int_0^1 u\log(\sin^2 v(u)/4)\dd u,
+           \qquad u=\frac{\sin v(u)}{v(u)},\quad 0<v(u)<\pi .
+\end{align*}
+The integral is absolutely convergent by \eqref{eq:b} at both ends. To evaluate it use $\log\sin v(u)=\log u+\log v(u)$ and $\int_0^1 u\log u\dd u=-1/4$. Integration by parts gives
+\[
+ 2\int_0^1 u\log v(u)\dd u
+    =\lim_{\eps\downarrow0}
+       \left[\left(\frac{\sin\eps}{\eps}\right)^2\log\eps+
+                           \int_\eps^\pi\frac{\sin^2 v}{v^3}\dd v\right]
+    =\frac32+\log\pi+\int_0^\pi\frac{\cos(2v)-1}{v}\dd v.
+\]
+Indeed the integral from $\eps$ equals
+$\sin^2\eps/(2\eps^2)+\sin(2\eps)/(2\eps)+\int_\eps^\pi\cos(2v)\dd v/v$ by two integrations by parts. Substitution yields \eqref{eq:constant}.
+\end{proof}
+
+For a positive trace-class matrix $A$ write
+\[
+             N(A;t)=\#\{i:\sqrt{\lambda_i(A)}>t\}.
+\]
+For real $u\to\infty$ and any bounded real $q$ we claim
+\begin{equation}
+ N(C_d;e^{-2u\log u+qu})
+    =\frac{d u^3}6+\frac{d u^3}{4\log u}(\cstar-q)
+                        +o_R(u^3/\log u),
+ \label{eq:count}
+\end{equation}
+uniformly on compact sets of $q$. To prove it we may take any sequence $q\to q_0$. As a baseline count all indices with $w=\ell+2j\le u$. Including spin and magnetic multiplicities this gives $d\binom{\floor u+3}3=d u^3/6+O(u^2)$ by polynomial counting. By \eqref{eq:coarse}, only the shell
+\[
+                      |w-u|\le C_R u/\log u
+\]
+can change the baseline count, with a constant allowed to depend also on the compact set. This follows by comparison with the increasing envelopes $2w\log(w+2)\pm C_R(w+1)$ for large $w$. Let $r_\ell$ be the signed count change at fixed $\ell$ before multiplicity, so $|r_\ell|\le C_R u/\log u$.
+
+For $\ell/u\to\alpha\in(0,1)$, all indices in this shell have $\ell/w\to\alpha$. The error in \eqref{eq:channel} therefore tends to zero uniformly over these indices, since a failing sequence would still have this limiting ratio. The difference of the log singular value and log threshold, divided by $u$, is
+\[
+      -2\frac{(w-u)\log u}u+B_R(\alpha)-q_0+o(1) .
+\]
+Counting $w$ with spacing two at fixed $\ell$ yields
+\begin{equation}
+               \frac{\log u}{u}r_\ell
+                    \longrightarrow \frac{B_R(\alpha)-q_0}{4}.
+ \label{eq:perchannel}
+\end{equation}
+Indeed moving the threshold by $o(1)$ in this expression changes at most $o(u/\log u)+O(1)$ indices. For $\ell/u\to\alpha>1$ the change is eventually zero. Sum \eqref{eq:perchannel} with multiplicities $d(2\ell+1)$ by viewing the normalized summands as step functions on cells $[\ell/u,(\ell+1)/u)$. They are bounded and supported in $[0,2]$ for large $u$. Bounded convergence and \eqref{eq:mean} now prove \eqref{eq:count}.
+
+\head{Proof of Theorem~\ref{thm:reference}.}
+Take $u=\degree$ in \eqref{eq:count}. The baseline equals $i$. The two choices $q=\cstar\pm\eps$ put the count strictly on opposite sides of $i$ for large $i$. Taking logarithms of the resulting brackets and then $\eps\downarrow0$ proves \eqref{eq:reference}. \hfill$\square$
+
+\section{The measured count in the narrow layer}\label{sec:atom}
+Write $\Pi=\one_{\{H<0\}}$ in the retained spins. Recall $\edge$ from \eqref{eq:constant}. We use the scale
+\[
+               \Delta_Z=\frac{\edge^3}{\log\edge}.
+\]
+This differs from the leading count scale by one logarithm.
+
+\begin{prop}[Physical count above the narrow layer of small occupations]\label{prop:count}
+For any positive $a_Z$ with
+\begin{equation}
+        |\log a_Z|=O(\edge),\qquad a_Z^{-3/4}=o(\Delta_Z),
+ \label{eq:window}
+\end{equation}
+one has uniformly over the ground-state ensembles
+\begin{equation}
+ N(G_d;a_Z/Z)=\frac{d\edge^3}6+
+       \frac{d\Delta_Z}4\left(\cstar-\frac{\log a_Z}{\edge}\right)
+                             +o(\Delta_Z).
+ \label{eq:physical}
+\end{equation}
+\end{prop}
+\begin{proof}
+For a purification $\Psi$ of the physical ensemble write $\AAA\overline f=a(f)\Psi$, with the usual annihilation operator. It is a contraction on the conjugate one-particle space and $(\AAA D)^*\AAA D=\overline{G_d}$. We suppress conjugation marks on the real spatial operators. Take the smooth cutoff $\chi$ of [N], zero below one and one above two. Put
+\[
+    m=\floor{\frac{\log Z}{2\log\log Z}}\sim\edge,\quad
+    M=\ceil{e^{A m}},\quad \delta=M^{-2}
+\]
+for the sufficiently large fixed $A$ of [T], Section 2. Let $P$ project onto the bound shells $n\le M$. Set
+\[
+       L=\AAA(1-\chi(H/\delta))D,\quad
+       B=\AAA(\chi(H/\delta)-\chi(H))D,\quad
+       U=\AAA\chi(H)D .
+\]
+Then $\AAA D=L+B+U$. We detail the precision of each comparison required for the smaller count scale.
+
+\head{Low energies.}
+The small-window estimate in [T], Section 2, before multiplication by the annihilation map, gives
+\begin{equation}
+ \|\one_{\{|H|\le2\delta\}}D f\|
+          \le o(1)\|P D f\|+\eta_Z\|f\|,\qquad
+              \eta_Z=\exp(-4m\log m+O_R(m)).
+ \label{eq:small}
+\end{equation}
+In particular $\eta_Z=o(Z^{-1}\edge^{-N})$ for every fixed $N$. Both $\Pi-P$ and $1-\chi(H/\delta)-P$ are supported on this window and have norm at most one. On $\ran P$ the map $\AAA$ satisfies $\|\AAA g\|\ge(1-o(1))\|g\|$ as shown in [T] using [N], Section 9. Here $M=Z^{o(1)}$, so the polynomial shell factors in the hole estimate are harmless. By contraction and \eqref{eq:small} we obtain
+\begin{equation}
+          \abs{\|Lf\|-\|\Pi Df\|}
+              \le o(1)\|\Pi D f\|+2\eta_Z\|f\|.
+ \label{eq:low}
+\end{equation}
+This uses the two errors in comparing to $\|PD f\|$ and the inequality $\|PD f\|\le\|\Pi D f\|$. The singular values of $\Pi D$ are exactly the square roots of the eigenvalues of $C_d$.
+
+\head{Positive energies.}
+The intermediate estimate in [T], Section 2, from [N], Section 10, approximates $B$ by rank $O_R(k^3)$ at operator cost
+\[
+              C_R Z^{-1} M^{2r+2} e^{-c_R k\log k}
+\]
+for a fixed $r$. With $k=\ceil{C_A m/\log m}$ for large $C_A$ this costs rank $o(\Delta_Z)$ and error at most $Z^{-1}e^{-m}$. For the high energies [N], Section 7, gives
+\begin{equation}
+                         s_j(U)\le C_R Z^{-1} j^{-4/3}.
+ \label{eq:high}
+\end{equation}
+Thus $U$ can be removed at rank $O_R(1+a_Z^{-3/4})$ with operator error at most $a_Z/(4Z)$. Under \eqref{eq:window} the rank is $o(\Delta_Z)$ while both $\eta_Z$ and $Z^{-1}e^{-m}$ are $o(a_Z/Z)$.
+
+\head{Comparing counts.}
+By min--max, a rank-$r'$ perturbation changes the count at a fixed positive singular threshold by at most $r'$, and a norm perturbation shifts the threshold by at most its norm. Combining these comparisons with \eqref{eq:low} yields
+\[
+ N(C_d;2a_Z/Z)-o(\Delta_Z)\le N(G_d;a_Z/Z)
+                  \le N(C_d;a_Z/(2Z))+o(\Delta_Z).
+\]
+Now use \eqref{eq:count} with $u=\edge$ and $q=(\log a_Z\pm\log2)/\edge$. Both choices are bounded and give \eqref{eq:physical}.
+\end{proof}
+
+\head{Proof of Theorem~\ref{thm:true}.}
+The hypothesis on $i$ gives
+\begin{equation}
+               i=\frac{d\edge^3}{6}+\frac{d\Delta_Z}4(2\beta+o(1)).
+ \label{eq:iin}
+\end{equation}
+If $\cstar-2\beta>0$, take $a_Z=e^{q\edge}$ in \eqref{eq:physical} for positive $q$ just below and just above $\cstar-2\beta$. The two counts bracket $i$ and imply \eqref{eq:true}. If $\cstar-2\beta\le0$, every positive $q$ gives a count smaller than $i$ eventually. For the lower bound use [N], Theorem 1, which gives $Z\sqrt{\lambda_i(G_d)}\ge c_R i^{-4/3}$ at every index for large $Z$, including either spin choice. This proves the remaining limit.
+
+For the sharper upper bound in \eqref{eq:supercritical} suppose $2\beta>\cstar$ and take $a_Z=K\Delta_Z^{-4/3}$ with a fixed large $K$. The proof of Proposition~\ref{prop:count} still applies with the explicit rank cost $C_R K^{-3/4}\Delta_Z+O_R(1)$ in \eqref{eq:high}, leaving every other error $o(\Delta_Z)$. Since $\log a_Z=o(\edge)$, it gives
+\[
+ N(G_d;a_Z/Z)\le \frac{d\edge^3}6+
+       \left(\frac d4\cstar+C_R K^{-3/4}+o(1)\right)\Delta_Z .
+\]
+Choose $K$ so that $C_R K^{-3/4}<d(2\beta-\cstar)/4$. The upper count is then below $i$ by \eqref{eq:iin}. The same all-index lower bound proves \eqref{eq:supercritical}. \hfill$\square$
+
+\newpage
+\section{A count at the inverse-charge threshold}\label{sec:end}
+At $a_Z=1$, Proposition~\ref{prop:count} gives
+\begin{equation}
+    \#\{i:\lambda_i(G_d)>Z^{-2}\}
+       =\frac{d\edge^3}6+\frac d4\cstar\frac{\edge^3}{\log\edge}
+                          +o(\edge^3/\log\edge) .
+ \label{eq:threshold}
+\end{equation}
+The sign of the correction depends on $R$. Since $\cstar=\log R+\mathcal H_1$, it changes at $R=\exp(-\mathcal H_1)$. For orientation,
+\[
+            1.1448292568507<\mathcal H_1<1.1448292568509 .
+\]
+The small difference from $\log\pi$ matters for the sign close to this radius. One can certify the interval without numerical quadrature by expanding the integral in \eqref{eq:constant} as
+\[
+              \sum_{k\ge1}\frac{(-1)^k(2\pi)^{2k}}{2k(2k)!}.
+\]
+Its terms decrease in magnitude from $k=3$ onward by the ratio test on consecutive terms. The script below brackets this sum by consecutive partial sums, using rational enclosures of $\pi$ from the arctangent series for $16\arctan(1/5)-4\arctan(1/239)$ and of logarithms from the series for $2\operatorname{artanh}((x-1)/(x+1))$.
+
+\head{Scope.}
+The result resolves the logarithm of the measured occupations on the scale $\edge$ in the layer \eqref{eq:iin}. The full fixed-ratio coefficient in [T] concerns a larger index separation. At $2\beta>\cstar$, the upper and lower bounds of \eqref{eq:supercritical} still differ by a logarithmic factor. A sharp coefficient in that shrinking region and individual levels at $2\beta=\cstar$ are left open here. All radius statements use a fixed ball.
+
+\head{Checks.}
+The script \texttt{check\_edge.py} tests the channel factors, the density and variational identities, and the numerical enclosure of the universal constant. The file \texttt{EdgeProfile.lean} checks selected algebraic steps. Neither check formalizes the asymptotic analysis or the input results.
+\end{document}

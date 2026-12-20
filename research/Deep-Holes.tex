@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Holes in fixed hydrogen shells of large atoms},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Holes in fixed hydrogen shells of large atoms}{title}
+\noindent{\color{navy}\LARGE\bfseries Holes in fixed hydrogen shells of large atoms\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Joint vacancy probabilities and the best quasi-free approximation\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. We use count, density and local convergence estimates from \textit{The local quantum state at a large atomic nucleus} [U] and \textit{Growing nuclear windows in neutral atoms} [W]. The key new object here is a vector obtained by adding one electron to a deep orbital. No global expansion of an exchange energy is used. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\PP}{\mathfrak p}
+\newcommand{\HHh}{\mathfrak h}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathscr L}
+\newcommand{\WW}{\mathbb H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\spt}{\mathrm{sp}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\QF}{\mathrm{qf}}
+\newcommand{\SW}{\mathscr S}
+\newcommand{\Trh}{\operatorname{Tr}}
+\newcommand{\ph}{\mathrm{ph}}
+
+\section{A finite set of occupied orbitals}\label{sec:main}
+
+Consider a neutral nonrelativistic atom with a fixed point nucleus of charge $Z$, two spin states and no external field. Use nuclear coordinates $x=Zx_{\rm ph}$ and energy units $Z^2$ Hartree. On spinors in $\HH=L^2(\R^3;\mathbb C^2)$ let
+\[
+ H=-\Delta/2-|x|^{-1},\qquad
+ \Pi=\one_{\{H<0\}},\quad J=1-\Pi .
+\]
+Use $\Psi_Z$ for a normalized neutral ground-state vector or a purification of any ground-state ensemble, and $G_Z$ for its one-body density matrix. Take any fixed finite-dimensional subspace $F\subset\Pi\HH$ spanned by orthonormal hydrogen eigenvectors $f_1,\ldots,f_m$, with energies $E_i<0$. Neither complete shells nor real orbitals are required.
+
+The reduced state on these modes, expressed in the hole basis, is $\rho_Z^F$. Its vacuum is the fully occupied determinant on $F$. The hole operators are
+\[
+ d^*(\overline f)=a(f),\qquad d(\overline f)=a^*(f),\qquad f\in F ,
+\]
+where $a(f)$ is antilinear and $a^*(f)$ linear. The state is block diagonal by hole number, with blocks $\rho_{Z,k}^F$ on $\bigwedge^k\overline F$. Use the norm $\|\cdot\|_1$ for trace norm, with no factor $1/2$. All limits below are uniform in the choice of physical ground-state ensemble.
+
+\begin{theorem}[Proposed fixed-mode law]\label{thm:law}
+There are explicit positive definite matrices $A_1,A_2$ on $\overline F,\bigwedge^2\overline F$ respectively, given in Section~\ref{sec:coeff}, such that
+\begin{align}
+ Z^2\rho_{Z,1}^F&\longrightarrow A_1,&
+ Z^2\rho_{Z,2}^F&\longrightarrow A_2,&
+ Z^2\sum_{k\ge3}\Tr\rho_{Z,k}^F&\longrightarrow0 .
+ \label{eq:blocks}
+\end{align}
+Matrix limits hold in trace norm. Put $a_j=\Tr A_j$, taking $a_2=0$ for $m=1$. Then
+\begin{align}
+ \lim_{Z\to\infty} Z^2\|\rho_Z^F-|\vac\rangle\langle\vac|\|_1
+ &=2(a_1+a_2),\label{eq:vactrace}\\
+ \lim_{Z\to\infty} Z^2\inf_{\sigma\ {\rm gauge\text{-}invariant\ quasi\text{-}free}}
+                  \|\rho_Z^F-\sigma\|_1
+ &=2a_2 .
+ \label{eq:best}
+\end{align}
+In particular for $m\ge2$ two or more specified modes admit a nonzero leading discrepancy from every gauge-invariant quasi-free approximation.
+\end{theorem}
+
+The comparison class in \eqref{eq:best} permits an arbitrary one-body covariance and arbitrary unitary changes of the $m$ modes. In an eigenbasis of that covariance its occupations are independent. We impose no approximation of the exterior state. The assertion concerns fixed negative-energy orbitals, whose tails extend past every fixed ball. It is distinct from a trace estimate on a spatial ball.
+
+\begin{theorem}[Proposed one-body law]\label{thm:one}
+For $f\in F$ there are linear maps $Y_1:F\to J\HH$ and $Y_3:F\to \bigwedge^2(J\HH)\otimes\overline{\Pi\HH}$, independent of $Z$ and also given below, with
+\begin{align}
+ Z(1-G_Z)f&\longrightarrow Y_1(f)\quad\text{in global }L^2,\label{eq:strong}\\
+ Z^2\langle f,(1-G_Z)f\rangle
+  &\longrightarrow \|Y_1(f)\|^2+\|Y_3(f)\|^2,\label{eq:occupation}\\
+ Z^2\langle f,G_Z(1-G_Z)f\rangle
+  &\longrightarrow \|Y_3(f)\|^2>0\qquad(f\ne0).
+ \label{eq:intrinsic}
+\end{align}
+\end{theorem}
+
+The last limit separates the contribution to the occupation loss from a change of one-body subspace. It is zero for every determinant before rescaling. In particular allowing a small rotation of the hydrogen orbitals cannot remove it at this order.
+
+\head{Entropy.}
+Let $\sigma_Z^F$ be the gauge-invariant quasi-free law with the same one-body matrix as $\rho_Z^F$, and $S(\rho)=-\Tr\rho\log\rho$ with the natural logarithm. Section~\ref{sec:final} also gives
+\begin{align}
+ \lim_{Z\to\infty}\frac{Z^2 S(\rho_Z^F)}{2\log Z}&=a_1+a_2,
+ &
+ \lim_{Z\to\infty}\frac{Z^2(S(\sigma_Z^F)-S(\rho_Z^F))}{2\log Z}&=a_2 .
+ \label{eq:entropy}
+\end{align}
+
+\section{The limiting vectors}\label{sec:coeff}
+
+Put $\PP=J\HH$, $\HHh=\overline{\Pi\HH}$. On the excitation Fock space $\FF(\PP\oplus\HHh)$ write $b,c$ respectively for particle and hole annihilation, with all generators satisfying the canonical anticommutation relations (CAR). The physical fields in this representation are
+\[
+ A^*(g)=b^*(Jg)+c(\overline{\Pi g}),\qquad
+ A(g)=b(Jg)+c^*(\overline{\Pi g}).
+\]
+The vacuum $\Omega$ has physical one-body matrix $\Pi$. Its expectation is the gauge-invariant quasi-free law of this projection. Order particles before holes and use normalized exterior powers. The nonnegative free excitation energy is
+\begin{equation}
+ \WW=\dG(H|_{\PP}\oplus(-\overline{H|_{\Pi\HH}})).
+ \label{eq:exc}
+\end{equation}
+We use the charge given by particle number minus hole number. A physical creator raises it by one.
+
+\head{The source.}
+Let $n_\Pi$ include both spin states. For an orthonormal basis $(e_k)$ of negative-energy eigenvectors containing the $f_i$, define
+\begin{align}
+ h(y)&=(1+|y|^2)^{-1/2},\qquad
+ D(x,y)=|x-y|^{-1}-h(y),\nonumber\\
+ V(x)&=\int D(x,y)n_\Pi(y)\dd y,\qquad
+ (Kf)(x)=\int\frac{\Pi(x,y)f(y)}{|x-y|}\dd y,\label{eq:mean}\\
+ S_1(f)&=J(Vf-Kf),\nonumber\\
+ S_3(f)&=\sum_k (J\otimes J)\frac{f\wedge e_k}{|x-y|}
+                                      \otimes\overline{e_k} .
+ \label{eq:source}
+\end{align}
+Here and throughout, applying a projection to a fraction means projecting the entire quotient. For example $f\wedge g=(f\otimes g-g\otimes f)/\sqrt2$. The position kernel of $\Pi$ in \eqref{eq:mean} is a matrix on the two spins. Subtraction of $h$ only fixes the additive constant in $V$, since $Jf=0$. Absolute convergence and the Hilbert-space sum in \eqref{eq:source} are proved in Section~\ref{sec:source}.
+
+For each eigenvector $f_i$ set
+\begin{equation}
+ Y(f_i)=Y_1(f_i)+Y_3(f_i)
+ =(\WW-E_i)^{-1}(S_1(f_i)+S_3(f_i)).
+ \label{eq:res}
+\end{equation}
+Here the subscripts count total excitations. Extend linearly in $f$ across the distinct eigenspaces. These resolvents are bounded since $E_i<0$. Rotating the basis in a degenerate eigenspace leaves the map unchanged.
+
+\head{Matrices in the hole basis.}
+Let $P_{\varnothing}$ project onto no holes in $\overline F$ in the excitation representation, placing no constraints on the other modes. Write $H_2=H_x+H_y$ on the two-particle space. Use
+\begin{align}
+ U_i&=P_{\varnothing}Y(f_i),\nonumber\\
+ U_{ij}&=c(\overline{f_j})Y(f_i)
+  =(H_2-E_i-E_j)^{-1}\big|_{\wedge^2\PP}
+           (J\otimes J)\frac{f_i\wedge f_j}{|x-y|}
+          \qquad (i<j).
+ \label{eq:pairs}
+\end{align}
+In the second formula a hole annihilator passes two particle creators and contracts exactly the $e_k=f_j$ term. This also gives $U_{ji}=-U_{ij}$ without any reality assumption. For ordered subsets $I,J'$ of size one or two, using increasing order and the corresponding $U$'s, set
+\begin{equation}
+ (A_{|I|})_{I,J'}=\langle U_{J'},U_I\rangle .
+ \label{eq:gram}
+\end{equation}
+The scalar product is antilinear on the left. The transposed order is the density matrix convention, as can also be seen by tracing out the remaining modes. We prove strict definiteness in Section~\ref{sec:strict}.
+
+\section{An addition equation with the distant field subtracted}\label{sec:equation}
+
+At each $Z$ keep the coupling $1/Z$ fixed on all sectors and put
+\[
+ \HN_n=\sum_{i=1}^n H_i+Z^{-1}W_n,\qquad
+ W_n=\sum_{i<j\le n}|x_i-x_j|^{-1},\qquad
+ \mathcal V_n=\sum_{i=1}^n h(x_i),\qquad E=\inf\sigma(\HN_Z).
+\]
+The fields $\HN,W,\mathcal V$ without a subscript act on the sector in question. We use the self-adjoint Coulomb operators on the usual $H^2$ domains at each finite particle number. This follows from Hardy and relative boundedness with arbitrarily small relative bound for each fixed number. All operators act trivially on the purifying factor.
+
+Define the operator on the $(Z+1)$-particle sector
+\[
+ L_Z=\HN_{Z+1}-E-Z^{-1}\mathcal V_{Z+1}.
+\]
+For every sufficiently large $Z$ and fixed negative eigenvalue $E_i$,
+\begin{equation}
+ L_Z\ge-C Z^{-2/3},\qquad
+ \|(L_Z-E_i)^{-1}\|\le 2/|E_i|.
+ \label{eq:coercive}
+\end{equation}
+In fact removal of a uniformly chosen particle from a normalized $(Z+1)$-electron state gives $E\le Z\langle\HN_{Z+1}\rangle/(Z+1)$ by positivity of the repulsion. The kinetic estimate of [U], Section 5, gives $E\ge-C Z^{1/3}$ and $\HN_{Z+1}\ge T/2-CZ^{1/3}$ with $T$ the total kinetic energy there. Also $\mathcal V_{Z+1}\le T/2+C Z^{1/3}$ in quadratic forms. To recall both bounds, the Pauli inequality controls $\int n^{5/3}$ by $C\langle T\rangle$, so splitting the attraction at $Z^{2/3}$ bounds its expectation by $C\langle T\rangle^{3/5}Z^{2/15}+(Z+1)Z^{-2/3}$. Use Young's inequality and $0\le h(x)\le1/|x|$. Consequently $\mathcal V_{Z+1}\le\HN_{Z+1}+C Z^{1/3}$, which proves \eqref{eq:coercive} together with the removal inequality and $E\le0$.
+
+For a spinor $f$ write
+\begin{equation}
+ R_Z(f)=
+ \int f(x,\sigma)\,a^*(x,\sigma)
+         \sum_{k=1}^Z D(x,x_k)\Psi_Z\,\dd x
+ -a^*(h f)\Psi_Z .
+ \label{eq:raw}
+\end{equation}
+We sum over repeated spin labels. The creation integral means antisymmetrization after multiplication, with the usual $\sqrt{Z+1}$ factor for projection of the tensor product. More explicitly, its value at $z_1,\ldots,z_{Z+1}$ with $z_i=(x_i,\sigma_i)$ is
+\[
+ \frac1{\sqrt{Z+1}}\sum_{\ell=1}^{Z+1}(-1)^{\ell-1}
+ f(z_\ell)\sum_{k\ne\ell}D(x_\ell,x_k)
+                    \Psi_Z(z_1,\ldots,\widehat z_\ell,\ldots,z_{Z+1}).
+\]
+For $f=f_i$ we have the exact equation
+\begin{equation}
+ (L_Z-E_i)\,Z a^*(f_i)\Psi_Z=R_Z(f_i) .
+ \label{eq:pull}
+\end{equation}
+Indeed the kinetic and nuclear part of the new particle gives $a^*(H f_i)$, while commuting $W$ with creation inserts the sum of its interactions with the old particles. Subtracting $\mathcal V_{Z+1}$ on the output subtracts both the old particles' field and the new particle's own $h$. This gives exactly the last term of \eqref{eq:raw}. The subtraction takes place before any expectation. It removes the divergent distant contribution without an estimate on the rate of screening or on the scalar potential at the nucleus.
+
+\head{Inputs for the vector limit.}
+Use the following estimates for physical ground states in nuclear coordinates.
+\begin{enumerate}[label=(\alph*)]
+\item For every cube of side $S\ge1$, uniformly in its position, the count $N$ satisfies $\|N\|_{L^p(\Psi_Z)}\le C_p\min(S^{3/2},Z)$ for each fixed $p\ge1$. The spin-summed ordered densities $n_j$ are bounded on all of $(\R^3)^j$ for each fixed $j$.
+\item For the hydrogen projection $n_\Pi$ is bounded and its mass in each such cube is at most $C S^{3/2}$.
+\item On every fixed ball the state converges to the law of $\Pi$ in trace norm, and the local particle count has bounded moments of every fixed order, including for the limit.
+\end{enumerate}
+The count statement and the density argument for $j=1,2$ are in [W], Section 2. To apply the same argument to a fixed larger $j$, bound the local $L^2$ norm squared of the ordered column by $\EE\prod_{i\le j}N_{C_i}$ on a product of unit cubes, uniformly bounded by H\"older and the first estimate. The norm $u=\sqrt{n_j}$ obeys $\Delta u\ge-2\sum_i|x_i|^{-1}u$ by dropping nonnegative repulsions and using the lower bound $E$ on the spectator Hamiltonian. As in [U], Section 7, multiply by $\exp(\sum_i(|x_i|-|y_i|)+\sqrt j\,t)$ about a centre $(y_i)$, using one extra variable $t$. This gives a divergence-form subsolution with weight $\exp(-2\sum_i(|x_i|-|y_i|))$, uniformly elliptic on unit balls independently of the centres. The local $L^2$ to supremum estimate there proves the assertion. For (b) use [W], Section 4, and the bounded-band evaluation of [U], Section 3. Statement (c) is [U], Sections 1 and 6.
+
+The same local convergence implies convergence of expectations of every fixed polynomial in bounded CAR fields, with $a^\#(g)$ on the physical side replaced by $A^\#(g)$ on the limit side. Approximate arbitrary $g\in\HH$ by compactly supported spinors in $L^2$, using the operator bound $\|a^\#(g)\|\le\|g\|$. In particular $G_Z\to\Pi$ strongly on fixed spinors. This follows on $\Pi\HH$ from $(1-G_Z)^2\le1-G_Z$, on $J\HH$ from $G_Z^2\le G_Z$, and on their sum by the triangle inequality.
+
+\section{Convergence of the source}\label{sec:source}
+
+For vectors in the varying physical spaces, write $\xi_Z\rightsquigarrow\xi$ when for every $\epsilon>0$ a fixed CAR polynomial $B$ satisfies
+\begin{equation}
+ \limsup_{Z\to\infty}\|\xi_Z-B(a)\Psi_Z\|<\epsilon,
+ \qquad \|\xi-B(A)\Omega\|<\epsilon .
+ \label{eq:meaning}
+\end{equation}
+We use polynomials of the indicated charge when that is fixed. By the preceding convergence of expectations this notion preserves inner products between convergent vectors, finite linear combinations and application of any other fixed bounded field polynomial. Approximations with compact smooth spinors suffice by norm continuity. A successive uniform limit of approximations in \eqref{eq:meaning} again implies \eqref{eq:meaning}, by the triangle inequality.
+
+The fixed eigenvectors used below are bounded and exponentially decreasing up to polynomial factors, with real analytic components away from the nucleus. For a self-contained justification, in angular channel $\ell$ the factorization of [U], Section 3, gives $H_\ell\ge-1/(2(\ell+1)^2)$. Thus only finitely many angular momenta can contribute at a fixed negative eigenvalue. Raising by $\partial_r-(\ell+1)/r+1/(\ell+1)$ while retaining the eigenvalue must eventually give zero, so the last radial function is proportional to $r^{\ell+1}e^{-r/(\ell+1)}$ in its final channel. Applying the adjoint factors back gives the stated properties, since each nonzero raising step is inverted by the adjoint divided by the positive squared factor at that energy. Negative energies are discrete below each strictly negative level by local compactness, truncating $1/r$ at the origin by Hardy and at infinity by its decay. This also supplies arbitrarily many radial states in either spin by the usual shells, or by lowering a last radial function to $\ell=0$.
+
+\begin{lemma}\label{lem:source}
+For each fixed $f\in F$,
+\begin{equation}
+ R_Z(f)\rightsquigarrow S_1(f)+S_3(f).
+ \label{eq:source-limit}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first control the creation integral in \eqref{eq:raw}. In this proof write $w_f(x)=|f(x)|$ for the Euclidean spin norm, and $N_f=\sum_k w_f(x_k)$. Its second moment is uniformly bounded by (a) and $w_f\in L^1\cap L^\infty$. For a scalar multiplier $M_x$ depending symmetrically on the old particles, the coordinate formula and weighted Cauchy--Schwarz in the sum over the new label give
+\begin{equation}
+ \left\|\int f(x,\sigma)a^*(x,\sigma) M_x\Psi_Z\,\dd x\right\|^2
+ \le C\int w_f(x)\,\EE\left[(w_f(x)+N_f)|M_x|^2\right]\dd x .
+ \label{eq:creation}
+\end{equation}
+Indeed apply $\|\sum_\ell f(z_\ell)\eta_\ell\|^2
+ \le(\sum_\ell w_f(x_\ell))\sum_\ell w_f(x_\ell)\|\eta_\ell\|^2$ at each configuration, then integrate. The $Z+1$ equal terms cancel the denominator. The same inequality with the original envelope holds on restricting the new variable to any set.
+
+\head{Uniform tails.}
+For $M_x=\sum_k d_x(x_k)$ and $d_x\in L^1\cap L^2$,
+\begin{equation}
+ \EE[(w_f(x)+N_f)|M_x|^2]\le
+ C_f\big(\|d_x\|_1^2+\|d_x\|_2^2\big).
+ \label{eq:compact}
+\end{equation}
+Here the norms of $d_x$ are function norms. Expand into coincident and distinct labels. With no $N_f$, use $n_1,n_2$ on the two types. With $N_f$ use $\|w_f\|_\infty$ for an already present index, or $\|w_f\|_1$ and $n_2,n_3$ for a distinct index. These densities are bounded by (a). Apply this first to $D(x,y)$ restricted to $|y|\le2(1+|x|)$. The result is at most $C_f(1+|x|)^6$, by integrability of both $|x-y|^{-1}$ and $|x-y|^{-2}$ near the pole.
+
+For $S\ge2(1+|x|)$ and $S<|y|\le2S$ we have
+\[
+ |D(x,y)|\le C(1+|x|) S^{-2}.
+\]
+The square root of the left side of \eqref{eq:compact} on this annulus is at most $C_f(1+|x|) S^{-1/2}$ by H\"older with the fourth count moment. This is summable over dyadic $S$. These facts and \eqref{eq:creation} give a uniform norm bound and permit truncation first in $x$, then in $y$, at arbitrarily small norm cost. On fixed compact sets one can also remove $|x-y|<\eta$ at cost $O(\sqrt\eta)$ in norm by \eqref{eq:compact}. Use continuous cutoffs for all three operations. The remaining kernel can be approximated uniformly by finite sums of products of continuous compact functions of $x$ and $y$, for instance by a partition in $x$. Equations \eqref{eq:creation}--\eqref{eq:compact} control these errors as well.
+
+\head{Compact products.}
+It remains to pass to the limit on vectors $a^*(g)\dG(w)\Psi_Z$ for compactly supported bounded spinors $g$ and real continuous compact multipliers $w$. On a ball containing these supports approximate $w$ by $P_n w P_n$, with $P_n$ increasing finite-rank projections strongly converging to the local identity. Their second quantizations converge strongly on each local number sector, and have norms bounded there by $\|w\|_\infty$ times the sector number. Thus the error on $\Psi_Z$ tends to zero in the order $\lim_{n\to\infty}\limsup_{Z\to\infty}$. To see this, discard high local counts using the fourth moments in (c), use trace convergence on the remaining sectors for each fixed $n$ and then apply strong convergence in the normal local reference law. The same argument controls the limit on $\Omega$. Each finite-rank expression is a bounded polynomial, so this proves convergence in the sense \eqref{eq:meaning} for the compact products. Finite-rank tests may be chosen smooth or approximated by such tests.
+
+In the limit representation, expanding the compact product on the vacuum gives
+\begin{align}
+ A^*(g)\dG_{\Pi}(w)\Omega
+ &= Jg\int w n_\Pi-Jw\Pi g\notag\\
+ &\quad +\sum_k (Jg\wedge J w e_k)\otimes\overline{e_k}.
+ \label{eq:compact-vector}
+\end{align}
+Here $\dG_\Pi(w)\Omega$ means the limit of the finite-rank sums of $A^* A$ just described. For a rank-one term the product on $\Omega$ has a scalar and a particle--hole pair. The hole annihilator in $A^*(g)$ anticommutes past one particle creator and contracts the hole, giving the minus sign. For clarity in passing from finite ranks, $\one_{\supp w}\Pi$ and the compression of $\Pi$ to the containing ball on the left are Hilbert--Schmidt by (b). Consequently the local finite-rank approximations converge in the trace pairing with $\Pi$ and in the Hilbert--Schmidt norm after right multiplication by $\Pi$. These control the scalar and pair respectively.
+
+\head{Removing the cutoffs in the formula.}
+Apply \eqref{eq:compact-vector} to the finite sums approximating $f(x)D(x,y)$. In the scalar term of the field, the inner potential converges absolutely for every $x$, is bounded by a fixed polynomial in $|x|$ uniformly under the cutoffs, and is multiplied by $f$. This follows from (b) by the same near and far split. The contraction term is
+\[
+ -J\int D(x,\cdot)\Pi(\cdot,x) f(x)\dd x
+   =-J Kf+J h\Pi f.
+\]
+It converges in $L^2$ by the uniformly bounded column norms
+$\||x-\cdot|^{-1}\Pi(\cdot,x)\|_2+\|\Pi(\cdot,x)\|_2\le C$.
+For distances below one use the bounded diagonal and the Gram bound, and outside use the projection identity. The last term here cancels $-J h f$ from \eqref{eq:raw}.
+
+In the three-excitation term first use unsymmetrized products and the bound
+\begin{equation}
+ \sum_k\iint |f(x)|^2 |e_k(y)|^2
+                (|x-y|^{-2}+h(y)^2)\dd x\dd y\le C\|f\|^2 .
+ \label{eq:sum}
+\end{equation}
+Indeed summing over $k$ gives $n_\Pi(y)$. The integral against the squared inverse distance is uniformly bounded in $x$ by (b), using bounded density below one and the dyadic series of $S^{-1/2}$ for larger radii about $x$. The same bound holds for $h^2$. This proves convergence in Hilbert norm by dominated convergence, also after projecting onto $\PP$ and antisymmetrizing. In the resulting expression $h(y)$ gives zero because the other factor $Jf$ vanishes. The Coulomb part commutes with the two-variable interchange, so the result is precisely $S_3(f)$ in \eqref{eq:source}. These operations justify the successive approximations, proving \eqref{eq:source-limit}.
+\end{proof}
+
+\section{Applying the shifted resolvent}\label{sec:resolvent}
+
+\begin{lemma}\label{lem:graph}
+Let $B$ be any fixed polynomial of charge one in compactly supported smooth spinors. Then
+\begin{equation}
+ L_Z B(a)\Psi_Z\rightsquigarrow\WW B(A)\Omega .
+ \label{eq:graph}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each monomial has charge one. It preserves the required operator domain between the finite sectors, by integration against the test spinors for annihilation and tensoring with them for creation. Commuting $\HN$ through $B(a)$ gives the free commutator plus $Z^{-1}[W,B(a)]$. The free commutator replaces in turn a test spinor $g$ by $Hg$ at a creation and by $-Hg$ at an annihilation. This is again a polynomial in $L^2$ spinors. On the excitation side the same rules hold for $\WW$ and $A^\#$ since $\Pi$ reduces $H$ and holes carry the opposite energy. Thus the free part converges as stated since $\WW\Omega=0$.
+
+For the errors take a fixed ball $B_R$ containing the spinor supports, with $R\ge1$. All interactions of pairs outside it commute with the polynomial, since they are even and use only exterior modes. For the remaining pairs with both positions in $B_{2R}$ their unscaled sum has uniformly bounded norm on both $\Psi_Z$ and $B(a)\Psi_Z$. Indeed the squared norm is bounded by integrals using ordered densities of orders two through four on this fixed ball. Products of two inverse distances are bounded by the sum of their squares and these are locally integrable, also when a label is shared. The required densities of $B(a)\Psi_Z$ are bounded there. To see this, apply the ordered annihilation string at the specified points and commute through $B(a)$. Each contraction is evaluation of a bounded test spinor, and the remaining columns have bounded norms by (a). This calculation holds for almost every configuration by the coordinate action of the fields, or by smearing first. It uses only finitely many terms for a fixed polynomial.
+
+The rest of the pair sum in question is bounded by
+\[
+ 2N_{B_R}\sum_{|x_i|>2R}|x_i|^{-1}.
+\]
+The sum on the right has $L^4(\Psi_Z)$ norm at most
+$C\sum_{S\ge 2R} S^{-1}\min(S^{3/2},Z)\le C Z^{1/3}$, over dyadic $S$ by (a). It commutes with $B(a)$, and $N_{B_R} B(a)=B(a)(N_{B_R}+1)$. Thus H\"older and the count bound give $O_B(Z^{1/3})$ for the norm of these pair interactions on both vectors. The norm of $\mathcal V_{Z+1} B(a)\Psi_Z$ obeys the same bound by the identical split and $h\le1$. All three errors vanish after multiplication by $1/Z$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:vector}
+For every $f\in F$,
+\begin{equation}
+ Z a^*(f)\Psi_Z\rightsquigarrow Y(f).
+ \label{eq:vector}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The vectors $B(A)\Omega$ of Lemma~\ref{lem:graph} form a graph core for $\WW$ on charge one. Indeed one can first truncate the number of excitations and then the one-excitation energies to bounded intervals, strongly in the graph norm by spectral calculus. On each such bounded tensor band finite sums of simple tensors are dense, also in graph norm since the energy there is bounded. Project onto the required exterior subspaces. The factors can be approximated in the one-body graph norm by $Jg$ or $\overline{\Pi g}$ with $g$ smooth and compactly supported, since $H$ has these spinors as a core and the projections reduce $H$. The resulting wedge vectors are obtained by vacuum normal ordering of products of $A^\#$, subtracting the lower-degree contractions. For instance $A^*(g)\Omega$ gives $Jg$, while $A(g)\Omega$ gives $\overline{\Pi g}$. Each subtraction preserves charge. Thus these polynomials suffice.
+
+Fix $f_i$. Given $\epsilon>0$, take $B$ in that core with
+$\|B(A)\Omega-Y(f_i)\|+\|(\WW-E_i)(B(A)\Omega-Y(f_i))\|<\epsilon$.
+By Lemmas~\ref{lem:source} and~\ref{lem:graph}, the norm of
+\[
+ R_Z(f_i)-(L_Z-E_i)B(a)\Psi_Z
+\]
+has limit less than $\epsilon$, by \eqref{eq:res}. Apply the inverse bound \eqref{eq:coercive} and \eqref{eq:pull}. This proves \eqref{eq:meaning} for the desired vectors. Finite linearity finishes the proof.
+\end{proof}
+
+\head{One-body norm convergence.}
+We prove Theorem~\ref{thm:one} apart from strict positivity. Equation \eqref{eq:occupation} follows by taking squared norms in \eqref{eq:vector}. For \eqref{eq:strong} we need uniformity over all unit $g\in\HH$ in
+\begin{equation}
+ \langle g,Z(1-G_Z) f\rangle=
+ \langle a^*(g)\Psi_Z,Z a^*(f)\Psi_Z\rangle .
+ \label{eq:uniform}
+\end{equation}
+Approximate $Y(f)$ by $Y_1(f)$ plus a finite sum of products
+$b^*(p_1)b^*(p_2)c^*(\overline u)\Omega$ with $p_1,p_2\in\PP$ and $u\in\Pi\HH$. Each is exactly $A^*(p_1)A^*(p_2)A(u)\Omega$ and $Y_1(f)=A^*(Y_1(f))\Omega$. By \eqref{eq:vector}, the norm error in replacing the physical second vector in \eqref{eq:uniform} by the corresponding polynomial tends to the norm error of this approximation. The first vector has norm at most one. The one-particle contribution tends uniformly to $\langle g,Y_1(f)\rangle$ since $G_Z Y_1(f)\to0$.
+
+For each remaining product, anticommute $a(g)$ past $a^*(p_1)$. In the contraction the remaining first creator acts on the bra as $a(p_2)$, while in the other term the bra has $a(p_1)$. Both norms $\|a(p_j)\Psi_Z\|$ tend to zero by strong convergence of $G_Z$ on fixed vectors. The other field norms are uniformly bounded for $\|g\|\le1$. This proves \eqref{eq:strong}, including the global tail in $g$. Subtracting its squared norm from \eqref{eq:occupation} proves the limit in \eqref{eq:intrinsic}.
+
+\head{Recovering the hole blocks.}
+Use the projection onto full occupancy of the chosen modes, denoted by $P_{{\rm full},Z}=\prod_{i=1}^m a^*(f_i)a(f_i)$. Its limit in the representation of Section~\ref{sec:coeff} is $P_{\varnothing}$. For a nonempty ordered set $I=(i_1,\ldots,i_k)$ use
+\[
+ W_Z(I)=P_{{\rm full},Z}\,a^*(f_{i_k})\cdots a^*(f_{i_1})\Psi_Z.
+\]
+In the hole convention,
+$(\rho_{Z,k}^F)_{I,J'}=\langle W_Z(J'),W_Z(I)\rangle$.
+Indeed the local operator on the vector annihilates exactly those holes in reverse string order and then projects onto the hole vacuum. With the local modes first this selects exactly the corresponding coefficient.
+
+Apply \eqref{eq:vector} to the rightmost creator. All other factors are fixed bounded polynomials. Thus $Z W_Z(I)\rightsquigarrow U_I$ for $|I|\le2$ by \eqref{eq:pairs}. For $|I|\ge3$ the limit vanishes because $Y$ contains at most one hole. Taking inner products proves \eqref{eq:blocks}, up to strict definiteness of the two limiting matrices.
+
+\section{Strict positivity}\label{sec:strict}
+
+A double excitation has a Coulomb singularity in its source. We first explain why the projection onto unoccupied orbitals preserves its local singular part. For the pair block we must also rule out cancellations between different energy denominators.
+
+\head{Removing the occupied pieces.}
+Write $L=H_2$, $Q_2=J\otimes J$ and let $W$ in this section denote multiplication by $1/|x-y|$ in two variables. If $g$ is a finite linear combination of tensor products of negative-energy eigenvectors, then $Wg\in L^2$ and
+\begin{equation}
+ (1-Q_2) Wg\quad\text{is smooth for } x\ne0,\ y\ne0 ,
+ \label{eq:smooth}
+\end{equation}
+including $x=y$ away from the origin. In fact the hydrogen projection maps into the domains of all powers of $H$, since its spectrum is in $[-1/2,0]$. Interior elliptic estimates away from the nucleus give bounded evaluation of all derivatives on compact subsets, with continuous evaluation vectors in $L^2$ by the next derivative estimate. Hence the two-sided kernel of $\Pi$ is smooth there by taking inner products of the evaluation vectors. This proves the assertion for $\Pi\otimes\Pi$ on every $L^2$ input.
+
+For $\Pi\otimes 1$ and input $W(f\otimes u)$ the expression is, in spin components, a sum of terms
+\[
+ u(y)\int\frac{\Pi(x,z)f(z)}{|z-y|}\dd z .
+\]
+Use a smooth compact cutoff equal to one near the chosen $y\ne0$ and supported away from zero. Inside it, derivatives in $y$ may be moved onto the smooth factor in $z$ by translation of the locally integrable kernel. Outside, every derivative on the kernel is bounded for $y$ in a small neighbourhood. The $L^2$ bounds for the differentiated rows and the factor $f$ justify differentiation by pairing in $L^2$. The proof for $1\otimes\Pi$ interchanges variables. Inclusion and exclusion proves \eqref{eq:smooth}.
+
+\begin{prop}\label{prop:single}
+The map $f\mapsto P_{\varnothing}Y_3(f)$ is injective on $F$. In particular $A_1$ is positive definite and the last inequality in \eqref{eq:intrinsic} holds.
+\end{prop}
+\begin{proof}
+Take a nonzero $f=\sum_i t_i f_i$. At least one spin component is nonzero at some point away from the nucleus. Choose a negative-energy vector $u$ of the opposite pure spin in a shell outside all shells occurring in $F$. It can be taken nonzero on an open subset where the chosen component of $f$ is also nonzero, by analyticity. Include $u$ in the negative basis, with energy $E_u$.
+
+If the map vanishes, its coefficient with hole $\overline u$ vanishes, that is,
+\[
+ \sum_i t_i (L-E_i-E_u)^{-1}\big|_{\wedge^2\PP}\,
+                           Q_2 W (f_i\wedge u)=0 .
+\]
+Apply $L$ to this equality. Each individual resolvent output is in the operator domain, so it follows that $Q_2 W(f\wedge u)$ is itself in the domain of $L$, as a finite combination of the outputs. In particular it has one local square-integrable derivative and multiplication by $1/|x-y|$ is locally square integrable by Hardy in the relative coordinate. But by \eqref{eq:smooth}, in the indicated opposite spin component this vector equals a smooth nonzero numerator divided by $|x-y|$ plus a smooth function on an open piece of the diagonal. A further inverse distance gives a nonintegrable square there. This contradiction proves the proposition.
+\end{proof}
+
+\head{All two-hole combinations.}
+We prove injectivity even for superpositions of same-spin pairs whose numerator may vanish to high order at coincidence. In the argument, differential operators on locally integrable functions may act in distributions. The singular terms supported on the diagonal must be retained.
+
+\begin{lemma}\label{lem:jet}
+Let $P_m(r)$ be a nonzero complex homogeneous polynomial of degree $m$ in three variables. Write $D_r=-\Delta_r$. For any integer $n\ge1$ the homogeneous distribution
+\begin{equation}
+ \mathfrak T_{n,m}P_m=
+ \sum_{q=0}^{n-1}D_r^{n-1-q}
+           \left(|r|^{-1}D_r^q P_m\right)
+ \label{eq:jet}
+\end{equation}
+is not a polynomial.
+\end{lemma}
+
+\begin{proof}
+Decompose $P_m$ into $|r|^{2j}Y_\ell(r)$ with $Y_\ell$ harmonic and homogeneous of degree $\ell=m-2j$. To recall the decomposition, applying $\Delta$ to $|r|^{2j}Y_\ell$ for $j>0$ gives $2j(2j+2\ell+1)|r|^{2j-2}Y_\ell$. Induction on the degree applied to $\Delta P_m$ therefore gives all the terms with $j>0$, with a harmonic remainder. Different $\ell$ are orthogonal on the unit sphere by the spherical Laplacian.
+
+Take Fourier transforms with phase $-i r\cdot\xi$ and restrict to $\xi\ne0$. A polynomial would have zero transform there. For each nonzero component and $0\le q\le\min(j,n-1)$, the inner $D_r^q$ gives $(-1)^q$ times a positive multiple of $|r|^{2(j-q)}Y_\ell$. Multiplication by $1/|r|$ then gives transform proportional to
+\begin{equation}
+ (-1)^q(-\Delta_\xi)^{j-q}
+          Y_\ell(i\partial_\xi)\frac{4\pi}{|\xi|^2}.
+ \label{eq:fourier}
+\end{equation}
+This uses the distributional identity $-\Delta_r(1/|r|)=4\pi\delta_0$. Since
+\[
+ Y_\ell(\partial_\xi)|\xi|^{-2}
+     =(-2)^\ell\ell!\,|\xi|^{-2-2\ell}Y_\ell(\xi),
+\]
+the angular factor supplies the phase $(-i)^\ell$ times a positive constant. The last derivative identity follows by contracting the symmetric traceless coefficient tensor with the derivative of the radial power. All terms with an index pair contracted against a Kronecker delta vanish.
+
+For $\alpha=-2-2\ell-2k$ with $k\ge0$, the coefficient
+$\alpha(\alpha+2\ell+1)$ in $\Delta_\xi(|\xi|^\alpha Y_\ell)$ is positive. Thus the factor $(-\Delta_\xi)^{j-q}$ in \eqref{eq:fourier} supplies sign $(-1)^{j-q}$ times a positive constant. Finally the outer operator in \eqref{eq:jet} multiplies by $|\xi|^{2(n-1-q)}$. Each nonzero term at this $\ell$ is consequently a positive multiple of exactly the same expression
+\[
+ (-i)^\ell(-1)^j |\xi|^{2(n-1)-2-2\ell-2j}Y_\ell(\xi).
+\]
+The term $q=0$ is present, higher $q>j$ vanish, and different angular momenta cannot cancel. This proves the lemma.
+\end{proof}
+
+\begin{prop}\label{prop:pair}
+The vectors $U_{ij}$ for $i<j$ are linearly independent. Thus $A_2$ is positive definite on the two-hole space.
+\end{prop}
+\begin{proof}
+Suppose $\sum_{i<j} t_{ij} U_{ij}=0$ with a nonzero coefficient vector. Put
+\[
+ g=\sum_{i<j} t_{ij} f_i\wedge f_j,\qquad
+ g=\sum_{\lambda\in\Lambda} g_\lambda,\qquad Lg_\lambda=\lambda g_\lambda ,
+\]
+where $\Lambda$ consists of the finitely many distinct pair energies used. All are strictly negative and $g\ne0$. Let $p(x)=\prod_{\lambda\in\Lambda}(x-\lambda)=\sum_{d=0}^n p_d x^d$. Apply $p(L)$ to the vanishing combination, in distributions on $\{x\ne0,\ y\ne0\}$. Since $(L-\lambda)$ on the corresponding resolvent gives $Q_2 Wg_\lambda$, we obtain
+\begin{equation}
+ \sum_{d=1}^n p_d\sum_{q=0}^{d-1}L^{d-1-q} Q_2 W L^q g=0 .
+ \label{eq:quotient}
+\end{equation}
+Here we used $(p(x)-p(\lambda))/(x-\lambda)=\sum_{d\ge1}p_d\sum_{q<d}x^{d-1-q}\lambda^q$. Higher powers of $L$ act locally on the output of the projection. No high graph regularity for the source is assumed. By \eqref{eq:smooth}, replacing $Q_2$ by the identity in the left side must therefore give a smooth function.
+
+Use coordinates $a=(x+y)/2$, $r=x-y$. On any small patch with $a$ away from zero and $|r|$ small,
+\[
+ L=-\Delta_r-\tfrac14\Delta_a-|a+r/2|^{-1}-|a-r/2|^{-1}.
+\]
+Choose a nonzero spin component of $g$. It is analytic for $x,y\ne0$. It cannot vanish to all orders in $r$ on an open piece of $r=0$, since then it would vanish on a neighbourhood and by analytic continuation everywhere on this connected domain. On a patch write its first nontrivial transverse term as $P_m(a,r)$, homogeneous of degree $m$ in $r$, with coefficient functions not all identically zero. All lower-order coefficients vanish identically on the patch.
+
+Let $\mathcal D$ denote that component of the left side of \eqref{eq:quotient} with the projection removed. In local distributions after rescaling the relative coordinate,
+\begin{equation}
+ \epsilon^{-(m-1-2(n-1))}\mathcal D(a,\epsilon r)
+ \ \longrightarrow\ \mathfrak T_{n,m}P_m(a,\cdot)(r) .
+ \label{eq:blowup}
+\end{equation}
+Indeed $\epsilon^{-m}g(a,\epsilon r)$ in this component converges smoothly to $P_m$ on compact subsets. Each scaled $\epsilon^2 L$ becomes $-\Delta_r$ plus $\epsilon^2$ times a tangential operator with bounded smooth coefficients and all their derivatives on compact subsets. The middle multiplication, after its scaling, is by $1/|r|$ on smooth inputs and converges in local $L^1$. Operators after this multiplication act by duality, so the limit retains any diagonal distributions. Only $d=n$ survives, with $p_n=1$. This proves \eqref{eq:blowup}.
+
+A smooth $\mathcal D$ admitting such a finite limit has a polynomial limit in $r$, by Taylor expansion. For a negative scaling degree $m-1-2(n-1)$ the limit must be zero. For a nonnegative degree all lower Taylor coefficients must vanish and the limit is homogeneous of that degree. This contradicts Lemma~\ref{lem:jet}, applied after taking a test function of $a$ with a nonzero integrated coefficient polynomial. Thus no such linear combination exists.
+\end{proof}
+
+\section{Local tests, product approximation and entropy}\label{sec:final}
+
+By \eqref{eq:blocks} and number conservation, the full density matrix in the hole basis satisfies in trace norm
+\begin{equation}
+ \rho_Z^F=|\vac\rangle\langle\vac|
+ +Z^{-2}\left(-(a_1+a_2)|\vac\rangle\langle\vac|\ \oplus\
+                    A_1\ \oplus\ A_2\ \oplus\ 0\right)
+ +o(Z^{-2}).
+ \label{eq:full}
+\end{equation}
+This proves \eqref{eq:vactrace}. In particular one can test the coefficient by asking whether at least one of the specified modes is empty. For two distinct specified orbitals the probability of finding both empty satisfies
+\begin{equation}
+ \Pr(f_i,f_j\ {\rm both\ empty})
+   =Z^{-2}\|U_{ij}\|^2+o(Z^{-2}).
+ \label{eq:joint}
+\end{equation}
+Each separate emptiness probability is of order $Z^{-2}$. Thus their product is of order $Z^{-4}$, even though the joint probability has the same leading power as either individual one. The pair coefficient is positive also for any orthonormal pair of linear combinations in $F$, by Proposition~\ref{prop:pair}. For such a pair one uses the combination of the $U_{ij}$ with the corresponding exterior coefficients.
+
+\head{Best quasi-free approximation.}
+For a gauge-invariant quasi-free state on these modes, write $B$ for its hole covariance. If $\|B\|=O(Z^{-2})$, then its one-hole block is $B+O(Z^{-4})$ in trace norm, its probability of two or more holes is $O(Z^{-4})$, and its vacuum weight is $1-\Tr B+O(Z^{-4})$. These statements follow from independent Bernoulli occupations after diagonalization, with $m$ fixed. In particular take $B=Z^{-2}A_1$ for large enough $Z$. Comparison with \eqref{eq:full} gives an upper bound $(2a_2+o(1))Z^{-2}$ on the infimum in \eqref{eq:best}.
+
+For a minimizing sequence within $o(Z^{-2})$ of that infimum, the probability of any hole is $O(Z^{-2})$ by the upper bound and \eqref{eq:full}. The largest eigenvalue of its covariance cannot exceed this probability. Thus the probability of two or more holes is $O(Z^{-4})$ there. The actual probability is $(a_2+o(1))Z^{-2}$. The trace norm is at least twice this absolute difference of event probabilities, since the two states have the same trace. This proves \eqref{eq:best} and completes Theorem~\ref{thm:law}. \hfill$\square$
+
+\head{Entropy.}
+For any finite-dimensional state block diagonal between a fixed vacuum and its complement, with outside mass $p$, its entropy is the binary entropy of $p$ plus $p$ times the entropy of the normalized outside block. The second term is $O_m(p)$. Apply this with $p=(a_1+a_2+o(1))Z^{-2}$ by \eqref{eq:full}. In the quasi-free law $\sigma_Z^F$ of matching covariance, the expected hole count is $(a_1+2a_2+o(1))Z^{-2}$, the same as in the true state. Its nonvacuum mass equals this up to $O_m(Z^{-4})$ by independence. Expanding the two binary entropies proves \eqref{eq:entropy}. In particular the difference has a strictly positive coefficient for $m\ge2$.
+
+\head{Limits of these conclusions.}
+The constants in these formulas are resolvent expressions for the unperturbed hydrogen problem. The argument supplies strict positivity, without a numerical evaluation or a power bound on the little-oh remainders. It requires a fixed finite set of orbitals separated from zero. It does not imply an occupation law uniform in a principal quantum number growing with $Z$. The rank of a physical ground-state ensemble, and its angular or spin symmetries, are unrestricted.
+
+\head{Checks.}
+The accompanying \texttt{check\_deep.py} tests finite addition equations, source contractions, one- and two-hole orientations, the homogeneous singularity calculation and the leading quasi-free distance. The supplement \texttt{DeepHoles.lean} checks selected algebraic statements. These finite checks leave the analytical limits, local regularity and uniform estimates for independent mathematical review.
+
+\end{document}

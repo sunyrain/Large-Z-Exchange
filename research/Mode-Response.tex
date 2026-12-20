@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Finite orbital approximations on a nuclear ball},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Finite orbital approximations on a nuclear ball}{title}
+\noindent{\color{navy}\LARGE\bfseries Finite orbital approximations on a nuclear ball\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Sharp trace norm order and loss in the optimal quasi-free distance\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses \emph{Fock-Response} [F], \emph{Cusp-Response} [C] and \emph{Pair-Trace} [P]. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\br}[2]{|#1\rangle\langle #2|}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Lag}{\mathsf L}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\diag}{\operatorname{diag}}
+
+\section{Which information is lost on finitely many orbitals?}\label{sec:main}
+Fix a ball $D=B_R(0)$ in nuclear coordinates $x=Zx_{\rm ph}$, with $0<R<\infty$. Constants throughout may depend on $R$. Write
+\[
+ \HH=L^2(\R^3;\CC^2),\qquad
+ \KK=L^2(D;\CC^2),\qquad \FF=\bigoplus_{j\ge0}\wedge^j\KK .
+\]
+With the same letter $D$ denoting restriction or extension by zero, set
+\[
+ H=-\tfrac12\Delta-|x|^{-1},\quad \Pi=\one_{\{H<0\}},\quad
+ J=1-\Pi,\quad C=D\Pi D,\quad W(x,y)=|x-y|^{-1}.
+\]
+In particular $C$ is trace class, injective and $\|C\|_{\op}<1$ by [F], Section 3. Superscripts $[j]$ denote normalized exterior powers. The pair and full Fock responses of [P] and [F] are
+\begin{align}
+ T&=\int_0^\infty (V_t^{[2]})^* W U_t^{[2]}\dd t,\qquad
+  U_t=e^{tH}\Pi D,\qquad V_t=e^{-tH}J D,\nonumber\\
+ S&=-T-T^*,\qquad \Lambda=\Lift_C[S].\label{eq:responses}
+\end{align}
+The linear insertion $\Lift_C$ and the first covariance derivative $\Jet_C$ are recalled in Section~\ref{sec:lift}. Both responses in \eqref{eq:responses} are self-adjoint and trace class.
+
+\head{Allowed approximations.}
+For a finite-rank orthogonal projection $P$ on $\KK$ use the notation
+\[
+ \widehat P=\bigoplus_{j\ge0} P^{[j]},\qquad
+ C_P=PCP,\qquad S_P=P^{[2]}SP^{[2]} .
+\]
+A matrix supported on $\widehat P$ acts on the Fock space of the selected modes and is extended by zero as a matrix on $\FF$. For $p=1$ or $\infty$ write $\|\cdot\|_p$ for trace norm or operator norm, respectively. Consider
+\begin{align}
+ e^{(2)}_{n,p}&=\inf_{P,Y}\|S-Y\|_p,
+              && Y=P^{[2]}YP^{[2]},\nonumber\\
+ e^{(\FF)}_{n,p}&=\inf_{P,K,X}\|\Lambda-\Jet_C[K]-X\|_p,
+              && X=\widehat P X\widehat P ,\label{eq:errors}
+\end{align}
+where $\rank P\le n$ and $K$ is any self-adjoint trace-class matrix on $\KK$. The second problem allows a change in the entire covariance at no cost, without a rank or size restriction on $K$.
+
+\begin{theorem}[Proposed orbital approximation order]\label{thm:main}
+For $p=1,\infty$ and integers $n\ge1$,
+\[
+ \boxed{\qquad e^{(2)}_{n,p}\asymp_R n^{-5/6},\qquad
+             e^{(\FF)}_{n,p}\asymp_R n^{-5/6}.\qquad}
+\]
+The upper bounds hold simultaneously for explicit spaces with $Y=S_P$, $K=0$ and $X=\Lift_{C_P}[S_P]$. The Fock upper bound holds in every fixed polynomially weighted sector trace norm. The same orders thus hold for every intermediate Schatten norm and with $K$ fixed to zero.
+\end{theorem}
+The rank in this theorem counts \emph{one-particle} orbitals. The ordinary operator $T$ on pairs admits approximations of superpolynomial accuracy in its operator rank, as follows from Section~\ref{sec:inputs}. Their output vectors can require many one-particle orbitals.
+
+\head{Loss in the distance constants.}
+Let $\Res_P$ be restriction of the state or signed matrix to the modes in $P$, with the other modes traced out. We identify the result with its extension by vacuum on the discarded modes. For the limiting constants of [F] and their finite-mode versions put
+\begin{align*}
+ m_R&=\|\Lambda\|_1,&
+ m(P)&=\|\Res_P\Lambda\|_1,\\
+ d_R&=\inf_{K=K^*}\|\Lambda-\Jet_C[K]\|_1,&
+ d(P)&=\inf_{K_P=K_P^*}\|\Res_P\Lambda-\Jet_{C_P}[K_P]\|_1.
+\end{align*}
+Here $K_P$ acts only on $P\KK$. The unrestricted infimum is over trace-class directions. The two constants $m_R$ and $d_R$ give the leading distances from the true local state to its covariance-matched and best gauge-invariant quasi-free approximations.
+
+\begin{theorem}[Proposed finite-mode loss]\label{thm:loss}
+For either $(a_R,a(P))=(m_R,m(P))$ or $(d_R,d(P))$, positive constants depending only on the ball give
+\begin{equation}
+ c_R n^{-5/3}\le a_R-\sup_{\rank P\le n}a(P)
+                    \le C_R n^{-5/6},\qquad n\ge1 .
+ \label{eq:loss}
+\end{equation}
+The upper bound is achieved as an estimate using the explicit spaces of Theorem~\ref{thm:main}.
+\end{theorem}
+In particular, no fixed finite number of modes recovers either full constant, even after optimizing their choice. The two exponents in \eqref{eq:loss} differ. The exact order of the scalar loss remains open here.
+
+\head{Proof strategy.}
+A singularity along $x=y$ limits regularity of the response in the two outgoing positions. A Fourier truncation realizes the resulting endpoint order. To prove a lower bound we test a single outgoing column on many disjoint balls. Their Coulomb interactions become a multiple of the identity by the mean-value property. Covariance derivatives carry only a bounded number of separated terms on that test column. Finally we use sectors with at least two particles outside the selected modes to quantify the loss under partial trace.
+
+\section{Factorial moments and restriction}\label{sec:lift}
+Let $\PP_j$ be antisymmetrization on $\KK^{\otimes j}$. Extend exterior operators by zero on the orthogonal complements in tensor powers. For a number-preserving signed matrix $X=\bigoplus X_j$ define
+\[
+ M_j(X)=\sum_{k\ge j}\binom kj\Tr_{k-j} X_k,\qquad
+ \wt Xb=\sum_{k\ge0}(1+k)^b\|X_k\|_1 .
+\]
+The partial trace acts on the last $k-j$ tensor factors. For positive trace-class contractions $A$ and trace-class matrices $K,Q$ on the one- and two-particle spaces the formulas of [F], Section 2, read
+\begin{align}
+ M_j(\Jet_A[K])&=j\PP_j(K\otimes A^{[j-1]})\PP_j,\nonumber\\
+ M_j(\Lift_A[Q])&=\binom j2\PP_j(Q\otimes A^{[j-2]})\PP_j .\label{eq:moments}
+\end{align}
+Terms with a negative exterior degree vanish. In each case the density blocks are reconstructed by
+\begin{equation}
+ X_k=\sum_{j\ge k}(-1)^{j-k}\binom jk\Tr_{j-k}M_j(X).
+ \label{eq:inverse}
+\end{equation}
+The sums converge absolutely with every fixed exponential number weight. For example $\|A^{[j]}\|_1\le(\Tr A)^j/j!$.
+
+\head{Estimates used below.}
+For $\Tr A,\Tr A'\le M$ and $b\ge0$,
+\begin{align}
+ \wt{\Lift_A[Q]}b+\wt{\Jet_A[K]}b
+  &\le C_{M,b}(\|Q\|_1+\|K\|_1),\qquad
+      \|\Jet_A[K]\|_1\ge c_M\|K\|_1,\label{eq:bounds}\\
+ \wt{\Lift_A[Q]-\Lift_{A'}[Q]}b+
+ \wt{\Jet_A[K]-\Jet_{A'}[K]}b
+  &\le C_{M,b}\|A-A'\|_1(\|Q\|_1+\|K\|_1).\label{eq:continuous}
+\end{align}
+The first line follows from [F], Sections 2 and 10. For the second line differentiate each exterior power along the segment from $A$ to $A'$. At degree $l\ge1$ the derivative costs at most $l\|A-A'\|_1M^{l-1}/(l-1)!$ by antisymmetrization of the remaining $l-1$ factors. This is summable through \eqref{eq:inverse} even with an exponential weight.
+
+Restriction amounts to ordinary partial trace in $\FF(P\KK)\otimes\FF((1-P)\KK)$ after ordering the retained modes first. It contracts trace norm and compresses each factorial moment to $P^{[j]}$. Thus
+\begin{equation}
+ \Res_P\Lambda=\Lift_{C_P}[S_P],\qquad
+ \Res_P\Jet_C[K]=\Jet_{C_P}[PKP].
+ \label{eq:restrict}
+\end{equation}
+These matrices are supported on $\widehat P$ by \eqref{eq:inverse}. Both $d(P)$ and $m(P)$ are nondecreasing under inclusion of mode spaces.
+
+\section{The incoming and outgoing coordinate estimates}\label{sec:inputs}
+We first work without spin, on the ordinary tensor product. The scalar kernel commutes with interchange of the two coordinates, so the final restriction to the fermionic space costs only a fixed spin factor in all upper bounds.
+
+\head{Hydrogenic input expansion.}
+Use the space of negative modes
+\[
+ \XX=\left\{u\in\Pi L^2(\R^3):
+  \|u\|_{\XX}=\sup_{t\ge0}(1+t)^{1/2}\|e^{tH}u\|_2<\infty\right\}.
+\]
+By [C], Section 3, there is an expansion
+\begin{equation}
+ \Pi\delta_x=\sum_{\alpha=(l,m,k)}u_\alpha g_\alpha(x),\qquad
+ g_\alpha(x)=|x|^{l+k} Y_{lm}(\widehat x),
+ \qquad |\alpha|=l+k,
+ \label{eq:input}
+\end{equation}
+where $l,k\ge0$ and $-l\le m\le l$. We use real spherical harmonics and real columns. On every ball of radius $R'>0$ and for every $s>0$,
+\begin{equation}
+ \sum_\alpha (1+|\alpha|)^s
+   \|u_\alpha\|_{\XX}\|g_\alpha\|_{L^\infty(B_{R'})}<\infty .
+ \label{eq:inputbound}
+\end{equation}
+Indeed the absolutely summable expansion on the ball of radius $2R'$ gains $2^{-|\alpha|}$ on the smaller ball. The span of the first degrees $|\alpha|\le m_*$ has dimension $O((1+m_*)^3)$, counting both spins. Let $P_{\rm in}$ project onto this span on $D$.
+
+For scalar negative modes write
+\begin{equation}
+ \BB(u,v)(x,y)=\int_0^\infty
+  \ang{e^{-tH}J\delta_x\otimes e^{-tH}J\delta_y,
+   W(e^{tH}u\otimes e^{tH}v)}\dd t .
+ \label{eq:B}
+\end{equation}
+By [C], Section 3, this bilinear map has bounded continuous values with sup norm at most $C_*\|u\|_{\XX}\|v\|_{\XX}$, and
+\begin{equation}
+ (H_x+H_y)\BB(u,v)
+    =(J\otimes J)W(u\otimes v)+\BB(Hu,v)+\BB(u,Hv)
+ \label{eq:pde}
+\end{equation}
+in distributions. In particular the ordinary scalar version of $T$ has the absolutely trace-convergent expansion on $D^2$
+\begin{equation}
+ T_{\rm sc}=\sum_{\alpha,\beta}
+   \br{\BB(u_\alpha,u_\beta)}{g_\alpha\otimes g_\beta}.
+ \label{eq:T}
+\end{equation}
+Here and below the output columns are restricted to the indicated box. This follows by inserting \eqref{eq:input} in the integrated kernel of [C], with separable trace norm the product of the two vector norms.
+
+\begin{lemma}\label{lem:in}
+For any $P\ge P_{\rm in}$ and any $s>0$ one has
+\begin{equation}
+ \|C-C_P\|_1+\|T-TP^{[2]}\|_1\le C_{s,R}(1+m_*)^{-s}.
+ \label{eq:inerror}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The map $\Pi D$ has the expansion $\sum_\alpha\br{u_\alpha}{g_\alpha}$ on each spin by \eqref{eq:input}. After right multiplication by $1-P$ only the higher degrees remain, with trace norm bounded as in \eqref{eq:inerror} by \eqref{eq:inputbound}. Apply the identity $C=(\Pi D)^*\Pi D$. For $T$, terms in \eqref{eq:T} with both degrees at most $m_*$ vanish after right multiplication by $1-P^{[2]}$ on the exterior space. The remaining orders have the same summable bound.
+\end{proof}
+
+\head{Output regularity at the endpoint.}
+We use $\delta_z f(\cdot)=f(\cdot+z)-f(\cdot)$ on $\R^6$. The norm of a list of derivatives is the Euclidean sum in $L^2$.
+
+\begin{lemma}\label{lem:regularity}
+For a fixed $\chi\in C_c^\infty(\R^6)$, put $w=\chi\BB(u,v)$. If $\|u\|_{\XX},\|v\|_{\XX}\le1$, then
+\begin{equation}
+ \|w\|_{H^2(\R^6)}\le C_\chi,\qquad
+ \|\delta_z\nabla^2 w\|_2\le C_\chi |z|^{1/2}\qquad (|z|\le1).
+ \label{eq:regularity}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $U=\BB(u,v)$ and $N=|x|^{-1}+|y|^{-1}$. In \eqref{eq:pde}, $W(u\otimes v)$ is bounded in $L^2$ by Hardy in the translated $x$ variable. The negative subspace has a uniform $H^2$ estimate, and $H$ acts boundedly on $\XX$. Thus $NU$ is locally bounded in $L^2$ and the other source terms are locally bounded as well in that space. Interior regularity for the Laplacian gives a uniform $H^2$ bound for $U$ on compact sets, proving the first claim. The same applies to the two $\BB$ terms on the right.
+
+\head{Projected terms.}
+In $(J\otimes J)W(u\otimes v)$ all terms other than $W(u\otimes v)$ itself are uniformly bounded in $H^1$. For projection in both coordinates use the negative-band $H^2$ bound. For projection in $x$ alone the $x$ derivative is controlled the same way. To differentiate in $y$ write $F=W(u\otimes v)$. The sum of corresponding $x$ and $y$ derivatives of $F$ lies in $L^2$ by Hardy on the differentiated products, since this derivative kills $W$. The map $\Pi_x\partial_{x_i}$ is bounded on $L^2$ by duality with $\partial_{x_i}\Pi_x$. Thus
+\[
+ \partial_{y_i}\Pi_x F
+  =\Pi_x(\partial_{x_i}+\partial_{y_i})F-\Pi_x\partial_{x_i}F
+\]
+is bounded in $L^2$. This identity follows by distributional testing, or by a simultaneous convolution of $F$ in all variables followed by passage to the limit. Interchange the two factors for the other projection.
+
+\head{Unprojected poles.}
+It remains to control compactly localized multiples $a f$ of a pole $a$ from $N$ or $W$, where $f$ has uniform $H^2$ and sup bounds and compact support. This follows for $NU$ from the first step and for $W(u\otimes v)$ from the negative-band estimates on $u,v$. In each case $a$ is a fixed multiple of $|\xi|^{-1}$ in three orthogonal transverse coordinates. Then
+\[
+ \|a(\cdot+z)\,\delta_z f\|_2
+ \le C\|\nabla\delta_z f\|_2\le C|z|
+\]
+by translated Hardy. Also
+\[
+ \|(\delta_z a) f\|_2\le C |z|^{1/2}.
+\]
+Indeed the integral of $\big||\xi+h|^{-1}-|\xi|^{-1}\big|^2$ over $\R^3$ is a constant times $|h|$ by scaling. The constant is finite by local integrability at both poles and quadratic pointwise decay of the difference at infinity. The other three coordinates lie in a bounded set.
+
+These estimates apply to $\Delta w$. The cutoff terms involving derivatives of $\chi$ have an $H^1$ bound and hence an $O(|z|)$ translation bound. Finally Plancherel gives $\|\delta_z\nabla^2 w\|_2=\|\delta_z\Delta w\|_2$, proving the lemma.
+\end{proof}
+
+\section{Explicit spaces and both upper bounds}\label{sec:upper}
+Choose a cube $I=(-L,L)^3$ containing $\overline D$ in its interior and a smooth cutoff $\chi$ supported inside $I^2$, equal to one near $\overline D^2$. Use for each spin the span in $L^2(D)$ of the restrictions of
+\[
+ e_k(x)=\exp(\pi i k\cdot x/L),\qquad k\in\Z^3,\quad |k|_\infty\le m .
+\]
+Add the spaces of Lemma~\ref{lem:in} with $m_*=m$ and denote the projection onto this combined space by $P_m$. Its rank is bounded by $C_0(1+m)^3$.
+
+\head{The Fourier estimate.}
+Periodize $w$ of Lemma~\ref{lem:regularity} on $I^2$. For small translations the same estimate holds on the torus since the cutoff is supported strictly inside. With normalized Fourier coefficients in the orthonormal basis, averaging the squared translation estimate on $[-L/m,L/m]^6$ gives
+\[
+ \sum_{|k|_\infty>m}|k|^4|\widehat w(k)|^2\le C_R/m,\qquad k\in\Z^6.
+\]
+Indeed the averaged multiplier for the squared translation difference is
+$2(1-\prod_{j=1}^6\operatorname{sinc}(\pi k_j/m))$, where $\operatorname{sinc}(t)=\sin(t)/t$ by continuity at zero. If $|k|_\infty>m$, one factor has absolute value at most $1/\pi$. This yields the bound for large $m$ and enlargement of the constant covers $m\ge1$. The discarded Fourier series therefore has $L^2$ norm at most $C_R m^{-5/2}$. Its retained part restricts to the tensor product of the chosen spaces. Orthogonal projection there is at least as accurate in $L^2(D^2)$. This proves a uniform column approximation at order $m^{-5/2}$.
+
+By \eqref{eq:T}, \eqref{eq:inputbound} and bilinearity the same order holds in trace norm after summing the columns and restricting to the exterior space,
+\[
+ \|(1-P_m^{[2]})T\|_1\le C_R m^{-5/2}.
+\]
+Combining with Lemma~\ref{lem:in} and taking adjoints gives
+\begin{equation}
+ \|S-S_{P_m}\|_1\le C_R m^{-5/2},\qquad
+ \wt{\Lambda-\Res_{P_m}\Lambda}b\le C_{R,b}m^{-5/2}.
+ \label{eq:upper}
+\end{equation}
+The second estimate uses \eqref{eq:bounds}--\eqref{eq:restrict}. Choose $m$ of order $n^{1/3}$ with $\rank P_m\le n$, and use the zero approximant for the finitely many smaller $n$. This proves the upper bounds in Theorem~\ref{thm:main}.
+
+\head{Consequence for finite optimization.}
+The first scalar upper bound follows directly from \eqref{eq:upper}. For the second, take a minimizing direction $K_m$ for $d(P_m)$, extended by zero. The lower bound for the derivative in \eqref{eq:bounds} and the zero competitor imply a uniform estimate
+\[
+ \|K_m\|_1\le 2c_M^{-1}\|\Lambda\|_1,\qquad M=\Tr C.
+\]
+The finite-dimensional minimum exists by the same lower bound and continuity. Thus
+\[
+ d_R\le\|\Lambda-\Jet_C[K_m]\|_1
+ \le d(P_m)+\|\Lambda-\Res_{P_m}\Lambda\|_1+
+       C_M\|C-C_{P_m}\|_1\|K_m\|_1 .
+\]
+This proves the other upper bound in \eqref{eq:loss}.
+
+\section{One output column requires many separated terms}\label{sec:lower}
+Let $f$ be the scalar normalized constant on $D$ and let $f_\uparrow,f_\downarrow$ carry its two spins. Use
+\[
+ \zeta=f_\uparrow\wedge f_\downarrow,\qquad
+ (\mathcal U\psi)(x,y)=\sqrt2\,\psi(x,\uparrow;y,\downarrow).
+\]
+The second map contracts $\wedge^2\KK$ to $L^2(D^2)$ since the reversed spin sector has equal mass. In particular $\mathcal U\zeta=f\otimes f$. We say a scalar kernel has rank at most $N$ if it is a sum of at most $N$ separated products of $L^2$ functions of $x$ and $y$. This is the ordinary Hilbert--Schmidt operator rank with either complex conjugation convention for the second factor.
+
+\begin{lemma}\label{lem:kernel}
+For $\Phi=\mathcal U S\zeta$,
+\begin{equation}
+ \inf_{\rank F\le N}\|\Phi-F\|_{L^2(D^2)}
+     \ge c_R(1+N)^{-5/6},\qquad N\ge0 .
+ \label{eq:kernel}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $g=\Pi D f$ on the scalar global space. This is real, belongs to $\XX$ by \eqref{eq:inputbound}, and is smooth away from the origin by local elliptic regularity, since every power of $H$ is bounded on the negative band. By injectivity of $C$, $\langle f,Cf\rangle=\|g\|_2^2>0$ in one spin, so $g$ cannot vanish everywhere in $D$. Choose an open cube $\Omega$ with closure in $D\setminus\{0\}$ on which $|g|\ge c>0$, also on the closure.
+
+\head{The leading pole.}
+In the opposite-spin output,
+\[
+ \mathcal U T\zeta=\BB(g,g),\qquad
+ \mathcal U T^*\zeta=T_{\rm sc}^*(f\otimes f).
+\]
+The second expression is smooth on $\overline\Omega^2$. To see this from \eqref{eq:input}, the map $x\mapsto\Pi\delta_x$ is smooth as an $\XX$-valued map on that cube. Indeed angular differentiation of order $j$ costs at most $C_j(1+l)^{j+2}$ on $Y_{lm}$ by the spherical Laplacian equation and Sobolev embedding on the sphere. Radial differentiation of fixed order costs a polynomial in $|\alpha|$ there, with a fixed lower bound on $|x|$. Hence \eqref{eq:inputbound} on a larger ball permits differentiation to every fixed order in the adjoint expansion \eqref{eq:T}. It follows from \eqref{eq:pde}, the projected-term estimate of Lemma~\ref{lem:regularity}, and interior $H^2$ of all three output columns in that equation that
+\begin{equation}
+ -\tfrac12(\Delta_x+\Delta_y)\Phi
+       =-\frac{g(x)g(y)}{|x-y|}+F_0(x,y),
+ \qquad F_0\in H^1(\Omega^2).
+ \label{eq:patch}
+\end{equation}
+Here $N=|x|^{-1}+|y|^{-1}$ from the earlier equation is smooth and bounded with all derivatives on the chosen patch.
+
+\head{An array of disjoint tests.}
+Take a real radial $\varphi\in C_c^\infty(B_1)$ with mean zero and $\|\varphi\|_2=1$. Its Coulomb energy
+\[
+ c_\varphi=\int\!\!\int \frac{\varphi(x)\varphi(y)}{|x-y|}\dd x\dd y
+\]
+is positive. Indeed its Newton potential vanishes outside the ball by the mean-value property and radial cancellation. Integrating by parts gives the squared gradient norm of that potential divided by $4\pi$, strictly positive by Poisson's equation.
+
+For every large integer $k$, fit $M=k^3$ disjoint balls inside $\Omega$ with common radius $h=c_\Omega/k$ and centres $x_i$ on a cubic grid. Write
+\[
+ \varphi_i(x)=h^{-3/2}\varphi((x-x_i)/h),\qquad b_i(x)=\varphi_i(x)/g(x).
+\]
+Extend by zero. These are smooth compactly supported tests and
+$\|b_i\|_2+h^2\|\Delta b_i\|_2\le C_\Omega$ uniformly. Form an $M$-by-$M$ matrix from a kernel $F$ by
+\begin{equation}
+ (\mathcal A_h F)_{ij}
+ =-\tfrac12 h^2\int F(x,y)
+ \left[(\Delta b_i)(x)b_j(y)+b_i(x)(\Delta b_j)(y)\right]\dd x\dd y .
+ \label{eq:test}
+\end{equation}
+Disjoint supports and the norm bounds imply
+\[
+ \|\mathcal A_h F\|_{\HS}\le C_\Omega\|F\|_2,\qquad
+ \rank(\mathcal A_h F)\le 2\rank F .
+\]
+For the first estimate apply Bessel's inequality separately to each orthogonal product family. For the second, each separated kernel contributes two outer products.
+
+By \eqref{eq:patch} and the vanishing exterior potential, the pole gives precisely $-c_\varphi h^4 I_M$. The other contribution is $h^2$ times the matrix of $F_0/(g\otimes g)$ against the orthonormal family $\varphi_i\otimes\varphi_j$. Its Hilbert--Schmidt norm is at most $C_\Omega h^3$. Indeed first subtract the $x$ average on each $i$-th ball for every fixed $y$. The subtraction does not change the integrals. The $L^2$ norm of the new function on the union of the balls in $x$, times $\Omega$ in $y$, is bounded by $C h\|F_0/(g\otimes g)\|_{H^1(\Omega^2)}$ by Poincar\'e and disjointness. Apply Bessel's inequality. Thus
+\begin{equation}
+ \|\mathcal A_h\Phi+c_\varphi h^4 I_M\|_{\HS}\le C_\Omega h^3 .
+ \label{eq:array}
+\end{equation}
+
+Choose $k\asymp(1+N)^{1/3}$ so $M\ge4N$ and $h$ is sufficiently small. For rank at most $N$ of $F$, the kernel of $\mathcal A_h F$ has dimension at least $M-2N$. Testing an orthonormal basis of it yields
+\[
+ C_\Omega\|\Phi-F\|_2
+ \ge c_\varphi h^4\sqrt{M-2N}-C_\Omega h^3
+ \ge c'_R h^{5/2}.
+\]
+This proves \eqref{eq:kernel}.
+\end{proof}
+
+If $Y=P^{[2]}YP^{[2]}$ with $\rank P\le n$, then $\mathcal U Y\zeta$ has rank at most $n$, by expanding its first factor in a basis of $P\KK$ and taking the indicated spin. Lemma~\ref{lem:kernel} proves the operator norm lower bound in the pair part of Theorem~\ref{thm:main}.
+
+\section{The two-particle density block after a covariance change}\label{sec:density}
+For an arbitrary trace-class matrix on Fock space, the second factorial moment need not be bounded in trace norm by the matrix itself. We use only the density block with exactly two particles. This also permits a lower bound in operator norm.
+
+Put
+\[
+ L=(1-C)^{-1},\qquad O=CL=L-1,\qquad q=\det(1-C)>0 .
+\]
+Here $1-C$ is boundedly invertible, and $q>0$ follows by summing the logarithms of its eigenvalues using $\Tr C<\infty$. For $a,b\in\KK$ write
+\[
+ \mathcal W_{a,b}=\{Oa\wedge u+Ob\wedge v:u,v\in\KK\}.
+\]
+This is a closed subspace. Its orthogonal complement consists of pairs with both legs orthogonal to $\operatorname{span}\{Oa,Ob\}$.
+
+\begin{lemma}\label{lem:density}
+For any trace-class $Q$ on $\wedge^2\KK$, $K$ on $\KK$ and any $a,b$,
+\begin{equation}
+ \big(\Lift_C[Q]-\Jet_C[K]\big)_2(a\wedge b)
+       -q L^{[2]}Q L^{[2]}(a\wedge b)\ \in\ \mathcal W_{a,b}.
+ \label{eq:density}
+\end{equation}
+The subscript on the left denotes the density block.
+\end{lemma}
+\begin{proof}
+Begin on a finite span of eigenvectors of $C$. In finite dimension, the density block of the quasi-free law for a strict positive contraction $A$ is
+\begin{equation}
+ \rho(A)_2=\det(1-A)\big((1-A)^{-1}-1\big)^{[2]} .
+ \label{eq:janossy}
+\end{equation}
+This follows by diagonalization and multiplying the two occupation probabilities by all remaining vacancy probabilities. Both \eqref{eq:inverse} with $M_j=A^{[j]}$ and the right side of \eqref{eq:janossy} have complex analytic extensions near $C$. The identity holds under differentiation in arbitrary complex matrix directions, by complex multilinearity from Hermitian directions. The finite restriction of $C$ has eigenvalues strictly between zero and one.
+
+Take $D_1=\br{u}{x}$ and $D_2=\br{v}{y}$. In the mixed derivative of $A^{[j]}$ these two insertions in different slots give
+\[
+ j(j-1)\PP_j(D_1\otimes D_2\otimes C^{[j-2]})\PP_j
+  =\binom j2\PP_j(Q\otimes C^{[j-2]})\PP_j,\qquad
+ Q=\br{u\wedge v}{x\wedge y}.
+\]
+Indeed $2\PP_2(D_1\otimes D_2)\PP_2=Q$ with normalized wedges. By \eqref{eq:inverse} the mixed derivative of the density is therefore $\Lift_C[Q]$.
+
+In \eqref{eq:janossy}, the derivative of $(1-A)^{-1}-1$ in direction $D_i$ at $C$ is $LD_iL$. When the two derivatives hit different factors in the exterior square, their contribution is $q L^{[2]}Q L^{[2]}$. Every other term leaves at least one undifferentiated $O$ on the two input vectors. Applied to $a\wedge b$ it belongs to $\mathcal W_{a,b}$. The entire first derivative in any direction $K$ belongs there as well. Linear combinations of the rank-one $Q$ span the finite pair matrices, proving the assertion.
+
+For passage to the full space, compress $C,K,Q$ to increasing finite eigenvector spans and their exterior squares. All three matrices converge in trace norm. The densities on the left converge in trace norm by \eqref{eq:bounds}--\eqref{eq:continuous}, their finite support being understood as above. The inverses on the full space converge in operator norm and the determinants converge by their products. For $a,b$ in a fixed finite eigenvector span, $\mathcal W_{a,b}$ can be kept fixed, so closedness proves the formula. For general $a,b$, take their spectral truncations. If $a,b$ are dependent, the left side vanishes. Otherwise $Oa,Ob$ are linearly independent by injectivity, so the projections onto the spans of their truncations converge in operator norm by the two-by-two Gram formula. The same holds for the projections onto the corresponding pair subspaces, proving \eqref{eq:density}.
+\end{proof}
+
+\head{Recovering a column up to finite rank.}
+Take $a=(1-C)f_\uparrow$ and $b=(1-C)f_\downarrow$. On Fock matrices define the column map
+\[
+ \mathcal D X=\mathcal U(1-C)^{[2]} X_2(a\wedge b).
+\]
+Then $\|\mathcal D X\|_2\le\|X\|_{\op}$. Every vector from $\mathcal W_{a,b}$ gives scalar rank at most four after applying $\mathcal U(1-C)^{[2]}$, since each wedge gives at most two separated functions. Lemma~\ref{lem:density} gives
+\begin{equation}
+ \mathcal D(\Lambda-\Jet_C[K])=q\Phi+F_K,\qquad
+ \rank F_K\le4
+ \label{eq:rank}
+\end{equation}
+for all $K$. The size of $F_K$ is irrelevant. If $X=\widehat P X\widehat P$, the image of $X_2$ after multiplication by $(1-C)^{[2]}$ is supported on $\wedge^2((1-C)P\KK)$. Therefore $\mathcal D X$ has rank at most $\rank P$. Equations \eqref{eq:kernel} and \eqref{eq:rank} give
+\[
+ \|\Lambda-\Jet_C[K]-X\|_{\op}
+       \ge c_R q (1+\rank P+4)^{-5/6}.
+\]
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{A quantitative loss under restriction}\label{sec:loss}
+Fix any $\rank P\le n$. Enlarge the selected modes by adding the incoming span from Lemma~\ref{lem:in} with $m_*=\lfloor n^{1/3}\rfloor$, and denote the resulting one-particle projection by $P'$. Its rank is at most $C_* n$. Use the Fock projections
+\[
+ E=\one_{\{\text{at least two particles in }(1-P')\KK\}},
+ \qquad F=1-E .
+\]
+These are defined by the orthogonal decomposition according to the number of particles outside $P'$. Write $X=\Lambda-\Jet_C[K]$ for a self-adjoint direction of norm $\|K\|_1\le M$, where $M$ is fixed.
+
+\begin{lemma}\label{lem:outside}
+Uniformly in these $P,K$, for every $s>0$,
+\begin{equation}
+ \|E X E\|_1\le C_{s,R,M} n^{-s},\qquad
+ \|E X\|_{\op}\ge c_R n^{-5/6}.
+ \label{eq:outside}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first assertion set
+\[
+ C_0=P'CP',\qquad S_0=-T(P')^{[2]}-(P')^{[2]}T^* .
+\]
+By Lemma~\ref{lem:in} both differ from $C,S$, respectively, by $O_{s,R}(n^{-s})$ in trace norm, using an arbitrarily high input order. Thus the same is true of $X$ and $X_0=\Lift_{C_0}[S_0]-\Jet_{C_0}[K]$ by \eqref{eq:bounds}--\eqref{eq:continuous}, allowing dependence on $M$.
+
+In each moment in \eqref{eq:moments}, a first insertion at $C_0$ has at most one outside leg on each side. The contribution of $T(P')^{[2]}$ has all its input legs inside, and that of $(P')^{[2]}T^*$ has all its output legs inside. Antisymmetrization preserves the total count outside. Taking partial traces in \eqref{eq:inverse} cannot increase the count on either side, as is seen by using a basis adapted to $P'$. Hence $E X_0 E=0$.
+
+For the second assertion, in the sector with exactly two particles the range of $F$ has at least one leg in $P'\KK$. Every such pair vector lies in the sum of the two tensor subspaces $P'\KK\otimes\KK$ and $\KK\otimes P'\KK$. The scalar kernel $\mathcal D(FX)$ therefore has rank at most $2\rank P'$ after the one-body factors and spin restriction. By \eqref{eq:rank}, $\mathcal D(E X)$ differs from $q\Phi$ by a kernel of rank at most $4+2\rank P'$. Apply Lemma~\ref{lem:kernel}.
+\end{proof}
+
+\head{Trace deficit.}
+Use the blocks $A=F X F$, $B=E X F$, $D_0=E X E$. In the partial trace over the unselected modes for $P'$ the off-diagonal blocks vanish, since they connect different outside counts. Thus
+\begin{equation}
+ \|\Res_{P'} X\|_1\le\|A\|_1+\|D_0\|_1 .
+ \label{eq:drop}
+\end{equation}
+On the other hand, put $Y=(A^2+B^*B)^{1/2}$. We have $\|X\|_1\ge\|XF\|_1=\Tr Y$ and $Y\ge |A|$ by square-root monotonicity. One can see the latter from the integral of $t^{-1/2}U(U+t)^{-1}/\pi$ for the positive square root of $U$, using the inverse order for positive resolvents. By cyclicity,
+\[
+ \|B\|_{\HS}^2=\Tr\big((Y-|A|)(Y+|A|)\big)
+ \le 2\|X\|_{\op}\big(\Tr Y-\|A\|_1\big) .
+\]
+This identity does not require the factors to commute. By \eqref{eq:bounds}, $\|X\|_{\op}$ is bounded uniformly, and by Lemma~\ref{lem:outside},
+\[
+ \|B\|_{\HS}\ge\|E X\|_{\op}-\|D_0\|_1\ge c'_R n^{-5/6}
+\]
+for sufficiently large $n$ depending on $R,M$. Combining these estimates with \eqref{eq:drop} and absorbing the negligible term $\|D_0\|_1$ gives
+\begin{equation}
+ \|X\|_1-\|\Res_{P'}X\|_1\ge c_{R,M} n^{-5/3}.
+ \label{eq:deficit}
+\end{equation}
+
+\head{Proof of Theorem~\ref{thm:loss}.}
+For $K=0$ we obtain $m_R-m(P)\ge m_R-m(P')\ge c_R n^{-5/3}$. For $d_R$ take a minimizing direction from [F], Section 10, or use a minimizing sequence of uniformly bounded norm by \eqref{eq:bounds}. In each case
+\[
+ d(P)\le d(P')\le\|\Res_{P'} X\|_1\le\|X\|_1-c_{R,M}n^{-5/3}
+\]
+by \eqref{eq:restrict} and \eqref{eq:deficit}. Taking the limit gives the desired inequality uniformly in $P$. For the finitely many smaller $n$ use monotonicity of the supremum and the already positive gap at the threshold, decreasing the constant. Together with Section~\ref{sec:upper}, this proves Theorem~\ref{thm:loss}. \hfill$\square$
+
+\section{Uniform consequences at finite charge}\label{sec:true}
+Use the physical neutral ground-state ensemble of [F] on the fixed nuclear ball. Let $\rho_Z$ be its local Fock state and $G$ its exact measured covariance. For $p=1,\infty$ replace $\Lambda$ by
+\[
+ L_Z=Z(\rho_Z-\rho(G))
+\]
+in \eqref{eq:errors} for the full Fock problem, leaving the freely allowed derivative at $C$. Write $e^{(Z)}_{n,p}$ for the resulting infimum. Let $m_Z,d_Z$ be the actual matched and optimal quasi-free trace distances on this ball, and $m_Z(P),d_Z(P)$ the corresponding distances for the restriction of the true state to the selected modes.
+
+\begin{cor}\label{cor:physical}
+For every $0<\eps<1/6$ and all sufficiently large $Z$, uniformly over ground states and $n\ge1$,
+\begin{align}
+ c_R n^{-5/6}-C_{R,\eps} Z^{-1/6+\eps}
+ &\le e^{(Z)}_{n,p}
+ \le C_R n^{-5/6}+C_{R,\eps} Z^{-1/6+\eps} ,\label{eq:trueerror}\\
+ Z\left(a_Z-\sup_{\rank P\le n}a_Z(P)\right)
+ &\ge c_R n^{-5/3}-C_{R,\eps} Z^{-1/6+\eps},
+ \qquad a=m,d .\label{eq:trueloss}
+\end{align}
+The first estimate holds also without the freely allowed derivative, and the upper bound there can be attained as an estimate with the same explicit spaces.
+\end{cor}
+\begin{proof}
+By [F], Theorem 1, $\|L_Z-\Lambda\|_1=O_{R,\eps}(Z^{-1/6+\eps})$. This proves \eqref{eq:trueerror} by the triangle inequality for distances to a fixed set. For the matched case of \eqref{eq:trueloss} apply the same estimate before and after restriction, using \eqref{eq:loss}.
+
+For the optimal case take a true minimizing covariance $B$ on the whole ball, available for large $Z$ by [F], Section 10. The same section gives $\|K\|_1\le C_R$ for $K=Z(B-G)$. The Taylor formula in [F], together with \eqref{eq:continuous} and $\|G-C\|_1=O_{R,\eps}(Z^{-2/3+\eps})$, gives
+\[
+ \|Z(\rho_Z-\rho(B))-(\Lambda-\Jet_C[K])\|_1
+       \le C_{R,\eps} Z^{-1/6+\eps}.
+\]
+Use \eqref{eq:deficit} for this bounded direction, still denoting the enlarged space by $P'$. The compression $P'BP'$ is automatically feasible on the enlarged space. Thus
+\[
+ Z d_Z(P)\le Z d_Z(P')\le Z\|\Res_{P'}(\rho_Z-\rho(B))\|_1
+ \le Z d_Z-c_R n^{-5/3}+C_{R,\eps} Z^{-1/6+\eps}
+\]
+for large $n$. Monotonicity covers smaller $n$ with a smaller constant as before.
+\end{proof}
+Consequently the two-sided order in \eqref{eq:trueerror} is resolved when $n\le Z^\beta$ for any fixed $\beta<1/5$. Both true scalar losses in \eqref{eq:trueloss} are strictly positive at the displayed power for $n\le Z^\beta$ with $\beta<1/10$, on taking $\eps$ sufficiently small. The upper bound on the matched scalar loss also follows from Theorem~\ref{thm:loss} with the additional finite-charge error in \eqref{eq:trueloss}. The next section treats the additional feasibility issue for the optimal distance.
+
+\section{Extending finite optimizers at finite charge}\label{sec:extension}
+We give an upper bound that allows the selected modes to depend on $G$. Even if the finite optimizer has a small trace-class displacement, extending that displacement by zero can violate positivity because $G$ may have off-diagonal blocks across the chosen subspace.
+
+\begin{prop}\label{prop:finite}
+For $0<\eps<1/6$ and large $Z$, uniformly over ground states and $n\ge1$,
+\begin{equation}
+ Z\left(d_Z-\sup_{\rank P\le n}d_Z(P)\right)
+ \le C_{R,\eps}\left[
+    \left(\frac{\log(2Zn)}n\right)^{5/11}+ Z^{-1/6+\eps}\right].
+ \label{eq:finite}
+\end{equation}
+\end{prop}
+\begin{proof}
+Start from a space $P_*$ of rank at most $k\ge1$ provided by Section~\ref{sec:upper}. The zero space is allowed for small $k$. For any enlargement $P\ge P_*$,
+\begin{equation}
+ \|\Lambda-\Res_P\Lambda\|_1
+   \le C_R k^{-5/6},\qquad \|C-C_P\|_1\le C_{s,R} k^{-s}
+ \label{eq:extend}
+\end{equation}
+for every $s>0$. In the first bound use $\Res_P\Res_{P_*}=\Res_{P_*}$ with vacuum extension and contractivity. The second follows from Lemma~\ref{lem:in}.
+
+\head{Spectral slices.}
+Fix $0<\delta\le1$ and $\sigma=\delta/(Zk)$. Split the spectrum of $G$ into $[0,\sigma]$ and consecutive intervals above it with endpoint ratios $1+\delta$, stopping at one. Let $P$ project onto the orthogonal sum of the images of $P_*\KK$ under the spectral projections of these intervals. Then
+\begin{equation}
+ P\ge P_*,\qquad \rank P\le C k\delta^{-1}\log(2Zk/\delta).
+ \label{eq:slicesize}
+\end{equation}
+Write $P_0$ for its part in the lowest interval, $P_+=P-P_0$, $G_P=PGP$ and $G_0=P_0 G P_0$. We have $Z\Tr G_0\le Zk\sigma=\delta$. Define a map from the whole space to $P\KK$ by
+\[
+ U=P+(P_+ G P_+)^{-1}P_+ G(1-P),
+\]
+using the inverse only on $P_+\KK$, with a zero correction for $P_+=0$. On each higher interval $(t,(1+\delta)t]$, the inverse has norm at most $1/t$, and the off-diagonal block has norm at most $\delta t$ by subtracting $t$ times the identity. The intervals form an orthogonal sum, hence
+\begin{equation}
+ \|U-P\|_{\op}\le\delta,\qquad
+ G\ge U^*(G_P-G_0)U .
+ \label{eq:schurextend}
+\end{equation}
+For the last assertion use positivity of the Schur complement of $P_+ G P_+$ in $G$. Equivalently, the right side is $GP_+(P_+GP_+)^{-1}P_+G$, whose quadratic form is the squared norm of the projection of $G^{1/2}v$ onto $G^{1/2}P_+\KK$ for an input $v$.
+
+\head{Lifting the displacement.}
+Take a minimizing covariance $B_P$ for $d_Z(P)$ in the finite space and write $K_P=Z(B_P-G_P)$. Its trace norm is bounded by a constant independent of $P$ and $Z$. Indeed the matched competitor and restriction give $\|\rho(B_P)-\rho(G_P)\|_1\le 2m_Z=O_R(Z^{-1})$. The argument in [F], Section 10, is uniform for these compressions. To recall it, bounded $\Tr G_P$ gives a probability at least $3/4$ of a bounded count. Closeness gives a probability at least $1/2$ for $\rho(B_P)$. Its count variance is at most its mean, so $\Tr B_P$ is bounded. Truncating the first moment using these uniform second moments gives $\|B_P-G_P\|_1=o(1)$. The lower derivative bound in \eqref{eq:bounds} absorbs the quadratic Taylor remainder, giving the claimed $O_R(Z^{-1})$ displacement.
+
+Extend the covariance by setting
+\[
+ B=G+Z^{-1}K,\qquad K=U^*(K_P+ZG_0)U .
+\]
+Then \eqref{eq:schurextend} gives $B\ge U^* B_P U\ge0$, and
+\[
+ \|K-K_P\|_1
+ \le(2\delta+\delta^2)\|K_P\|_1+(1+\delta)^2 Z\Tr G_0
+ \le C_R\delta .
+\]
+Here $K_P$ in the comparison is extended by zero. Since $\|G-C\|_{\op}=o(1)$ and $\|C\|_{\op}<1$, also $B\le1$ for large $Z$ independently of the selected space. We do not require $B$ to restrict exactly to $B_P$ on the lowest slice.
+
+\head{Comparison.}
+As in Corollary~\ref{cor:physical}, Taylor expansion is uniform for the bounded directions $K,K_P$, both globally and after restriction. In particular
+\begin{align*}
+ Z d_Z &\le \|\Lambda-\Jet_C[K]\|_1+O_{R,\eps}(Z^{-1/6+\eps}),\\
+ Z d_Z(P)&=\|\Res_P\Lambda-\Jet_{C_P}[K_P]\|_1+O_{R,\eps}(Z^{-1/6+\eps}).
+\end{align*}
+Use \eqref{eq:bounds}, \eqref{eq:continuous}, \eqref{eq:extend} and the displacement estimate. We get
+\[
+ Z(d_Z-d_Z(P))\le C_{R,\eps}\big(k^{-5/6}+\delta+Z^{-1/6+\eps}\big).
+\]
+Choose $\delta=k^{-5/6}$. If $n/\log(2Zn)$ is sufficiently large, take
+$k=\lfloor c(n/\log(2Zn))^{6/11}\rfloor$ with a small absolute $c>0$. Then \eqref{eq:slicesize} is at most $n$ since $k\delta^{-1}=k^{11/6}$. In the remaining range use $Z d_Z\le Zm_Z\le C_R$. This proves \eqref{eq:finite}.
+\end{proof}
+
+\clearpage
+\section{Scope and checks}
+The fixed-ball constants need not remain uniform as the radius shrinks or grows. The sharp rate in Theorem~\ref{thm:main} concerns approximation of the signed responses themselves. Theorem~\ref{thm:loss} and Proposition~\ref{prop:finite} give distinct bounds for scalar distances. The latter uses covariance-dependent subspaces and does not provide a rate for $Z d_Z-d_R$.
+
+\head{A concrete radial test.}
+The cancellations in Lemma~\ref{lem:kernel} can also be checked on a finitely smooth example. Take the potential $p(r)=(1-r^2)^4$ for $r\le1$, extended by zero, and the radial charge $f=-r^{-2}(r^2 p')'$ there. In the radial normalization omitting the common surface factor, exact integration gives
+\[
+ \int_0^1 f(r) r^2\dd r=0,\qquad
+ \int_0^1 p(r)f(r)r^2\dd r
+   =\int_0^1 |p'(r)|^2 r^2\dd r=\frac{65536}{255255}.
+\]
+The proof itself allows any smooth compactly supported radial test of mean zero and unit norm.
+
+\head{Density and restriction checks.}
+The file \texttt{check\_mode.py} constructs the occupation matrices from complementary minors and spectator sums. It verifies first and mixed derivatives by finite differences in rank-one directions, exact because every minor is separately affine in each such direction. In five orbitals it tests forty two-particle columns after removing the two fixed one-body factors in Lemma~\ref{lem:density}. Another example checks all the outside diagonal blocks of Lemma~\ref{lem:outside} at a covariance supported on three modes. It computes the resulting partial trace and compares the loss in trace norm with the squared off-diagonal estimate.
+
+\head{Covariance extension checks.}
+In a six-orbital example with three spectral slices, all three singular finite competitors tested in \texttt{check\_mode.py} violate positivity under extension of their displacement by zero. All three extensions constructed using \eqref{eq:schurextend} are positive contractions by exact matrix checks. This illustrates why the finite-charge comparison in Section~\ref{sec:extension} requires care at the lower spectral edge.
+
+\head{Limitations.}
+The file \texttt{ModeResponse.lean} checks finite algebra, selected inequalities and the exponents. Infinite-dimensional estimates and the companion manuscripts remain subject to independent mathematical review.
+\end{document}

@@ -1,0 +1,716 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The finite exchange coefficient},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The finite exchange coefficient}{title}
+\noindent{\color{navy}\LARGE\bfseries The finite exchange coefficient\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A nuclear integral, a cutoff correction and the tails of returning orbits\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\CT}{C_{\rm TF}}
+\newcommand{\cloc}{C_{\rm loc}}
+\newcommand{\cb}{C_{\rm cut}}
+\newcommand{\CC}{V_{\rm C}}
+\newcommand{\fp}{\operatorname{FP}}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\capr}{\mathcal R}
+\newcommand{\sect}{\mathcal D}
+\newcommand{\midq}{Q}
+\newcommand{\scale}{\mathfrak a}
+
+\noindent In the exchange expansion for large neutral atoms, the proposed term after
+$-17 Z\log Z/(108\pi^2)$ is $-\CT Z$. We evaluate the defining integrals of the coefficient in \emph{Linear-Exchange} [L]. The estimate in Hartree units is
+\[
+                         \boxed{\ \CT\simeq 0.12918\ } .
+\]
+It comes from a Coulomb calculation and a zero-energy classical flow. Finite-atom data enter only in a separate comparison. The displayed value is an estimate from floating-point quadrature. We have no certified enclosure for it.
+
+\head{What the calculation requires.}
+We use the annular estimates, trajectory truncation and reduction to a coefficient in [L], the hydrogen shell formula of \emph{Shell-Exchange} [S] and the pure Coulomb value in B3 of the 17 December preprint. Transfer to interacting atomic densities additionally requires the proposed ensemble and one-body estimates in \emph{Nonradial-Exchange}. We make no claim here that a numerical experiment establishes these analytic inputs.
+
+\head{Two issues with the classical integral.}
+The spatial and angular momentum cutoffs have different logarithmic coefficients. Simply matching their numerical lower limits changes the answer. We calculate the finite correction explicitly. For the infinitely many returns we also obtain a leading term for each winding after integration over the energy shell. The proof permits interior critical points of the apsidal angle.
+
+\section{Notation and the three terms}
+In the unit-charge Thomas--Fermi (TF) variables put
+\[
+ \begin{gathered}
+ V(r)=-\chi(r/a)/r,\qquad a=\tfrac12(3\pi/4)^{2/3},\qquad
+ \chi''(z)=\chi(z)^{3/2}/\sqrt z,\quad
+ \chi(0)=1,\quad \chi(\infty)=0,\\
+ \CC(r)=-1/r,\quad k(r)=\sqrt{-2V(r)},\qquad
+ \rho=k^3/(3\pi^2),\qquad U(r)=r^2 k^2,\quad U_*=\max U.
+ \end{gathered}
+\]
+For the Coulomb projector $P=\one_{\{-\Delta/2+\CC<0\}}$ use one spin. Define
+\begin{align}
+ D(B)&=\int_{|x|<B}\left(\int_{\R^3}\frac{|P(x,y)|^2}{|y-x|}\dd y
+       -\frac34(3/\pi)^{1/3}(2P(x,x))^{4/3}\right)\dd x,\label{eq:ball}\\
+ N_0&=\lim_{B\to\infty}\left(D(B)-\frac7{24\pi^2}\log B\right),\nonumber\\
+ \cloc&=\frac{3-\gamma_{\rm E}-\log 2-\frac23\int\rho\log(3\pi^2\rho)}{9\pi^2}.
+ \label{eq:local}
+\end{align}
+Here $\gamma_{\rm E}$ is Euler's constant. The uniform estimate for bounded weights on Coulomb annuli in [L] gives the limit for balls. Indeed the renormalized increments on $[B,B']$, $B\le B'\le2B$, are $O(B^{-\nu})$ for some $\nu>0$ by rescaling, and a dyadic sum converges. Replacing the smooth cutoff of [L] by the unit ball subtracts exactly the same integral of $7/(96\pi^3r^3)$ in its two occurrences. The second expression in \eqref{eq:local} is the integrated local term of [L] since $\Delta V=-4\pi\rho$ away from zero and $\int\rho=1$.
+
+For a trajectory at energy zero let $m$ be the signed radial fraction of its initial speed. Write $Y(t)$ for its position and $D_t=|Y(t)-Y(0)|$. Use the same definitions for the Coulomb trajectory with its own speed. At the initial point set
+\[
+ H_\parallel=m^2 V''+(1-m^2)V'/r,\quad
+ a_1=-mV'/(2k),\qquad
+ B_2=\frac{(3m^2-1)(V')^2}{8k^2}+\frac{H_\parallel}{6}.
+\]
+The reciprocal chord has expansion $(k|t|)^{-1}(1-a_1t+B_2t^2+O(|t|^3))$. Put
+\begin{equation}
+ I_V(r,m)=\lim_{\delta\downarrow0}\left[
+ \int_{|t|>\delta}\frac{\dd t}{t^2D_t}
+              -\frac1{k\delta^2}+\frac{2B_2}k\log\delta\right].
+ \label{eq:fp}
+\end{equation}
+We integrate over both directions of time, so $I_V$ is even in $m$. We omit null sets, including radial collisions and exact returns. The symmetric subtraction agrees with [L], Eq.~(1.2), by integrating its free term and the two short-time counterterms.
+
+Use $\eta=l^2$ for squared angular momentum. At each $0<\eta<U_*$ let $X(s)=r(s)e^{i\theta(s)}$ be the orbit from the inner turn, with radial period $T$ and angular advance $\Omega$. Define
+\[
+                   G(\eta)=\int_0^T I_V(r(s),\dot r(s)/k(r(s)))\dd s .
+\]
+For $V_{\rm C}$ define $F(m)$ by \eqref{eq:fp} using units of length $r$ and time $r/k_{\rm C}$. In these units $k_{\rm C}=1$ at the initial point. Put
+\begin{align}
+ A(m)&=2(1-m^2),\qquad b(m)=\tfrac5{96}(1-3m^2),\nonumber\\
+ \cb&=\frac2{\pi^2}\int_0^1
+ \left[F\log A-\tfrac32 b(\log A)^2-b\log2\log A\right]\dd m.
+ \label{eq:cut}
+\end{align}
+
+\begin{theorem}[A change of cutoff]\label{th:finite}
+With the inputs specified above, the coefficient of [L] is
+\begin{equation}
+ \CT=N_0+\cloc-\cb+\frac{\log U_*}{12\pi^2}
+       +\frac1{4\pi^2}\lim_{\epsilon\downarrow0}
+         \int_\epsilon^{U_*}\left[G(\eta)-\frac1{3\eta}\right]\dd\eta .
+ \label{eq:total}
+\end{equation}
+The lower-cutoff error is $O(\epsilon^\nu)$ for some $\nu>0$, without an effective constant here.
+\end{theorem}
+
+\section{Directional comparison at the Coulomb boundary}
+\head{Angular units.}
+With compact radial cutoffs understood, angular integration and reversal of time give the integral of the trajectory term in [L] as
+\[
+ \int_{\R^3}\mathcal T_V(x)\dd x
+      =\frac1{\pi^2}\int_0^\infty\int_0^1 r^2 k I_V(r,m)\dd m\,\dd r .
+\]
+Put $\tau=r/k$, $b_V=\tau^2 B_2$ and let $F_V$ be the finite part in units of length $r$ and time $\tau$. Changing the lower limit from $\delta$ to $\delta/\tau$ gives
+\begin{equation}
+ P_V:=r^2 k I_V=k^2(F_V+2 b_V\log\tau).
+ \label{eq:dim}
+\end{equation}
+Write $P_{\rm C}$ for the Coulomb version, where $b_V=b$, $\tau=r^{3/2}/\sqrt2$. By [L] and B3, and by integration of the derivative of $m-m^3$ against $\log A$,
+\begin{equation}
+     \int_0^1 F\dd m=\frac7{48},\qquad
+     \int_0^1 b\dd m=0,\qquad
+     \int_0^1 b\log A\dd m=\frac5{144}.
+ \label{eq:avg}
+\end{equation}
+
+\head{The parabola.}
+The signed parameter of B3 gives $t=2u(1+mu+u^2/3)$ and $D_t=2|u|\sqrt{1+mu+u^2/4}$. The integral in \eqref{eq:fp} has density $h_m(u)/(4|u|^3)$ in this parameter, where
+\[
+ h_m(u)=\frac{1+2mu+u^2}{(1+mu+u^2/3)^2\sqrt{1+mu+u^2/4}} .
+\]
+Thus
+\begin{align}
+ F(m)&=\int_0^\infty
+   \left[\frac{h_m(u)+h_m(-u)}{4u^3}
+    -\one_{\{u<1\}}\left(\frac1{2u^3}+\frac{2b}u\right)\right]\dd u
+      \nonumber\\
+   &\hspace{25mm} -\frac14-\frac{m^2}2+\frac16+2b\log2 .
+ \label{eq:barker}
+\end{align}
+Indeed at the parameter cutoff $|u|>e$ the two absolute time cutoffs are $t_\pm=2e(1\pm me+e^2/3)$. The divergent primitive contributes
+\[
+ \tfrac12(t_+^{-2}+t_-^{-2})-a_1(t_+^{-1}-t_-^{-1})
+         -b\log(t_+t_-)
+  =\frac1{4e^2}+\frac{m^2}2-\frac16-2b\log(2e)+o(1)
+\]
+since $a_1=-m/4$ here. Integrating the displayed subtraction in \eqref{eq:barker} proves the formula. The even sum at zero has the indicated cancellation uniformly in $m$. At the other possible singularity,
+$1-mu+u^2/4=(1-u/2)^2+(1-m)u$ and $1-mu+u^2/3\ge1/4$ for $u\ge0$. In particular $|F(m)|\le C(1+|\log(1-m)|)$.
+
+\head{Comparison before angular integration.}
+On dyadic annuli the following bounds hold for some $\nu>0$,
+\begin{align}
+ \int_R^{2R}\!\!\int_0^1 |P_V-P_{\rm C}|\dd m\,\dd r
+                 &\le C R^\nu &&(R\le1),\label{eq:inner}\\
+ \int_R^{2R}\!\!\int_0^1 |P_V|\dd m\,\dd r
+                 &\le C R^{-2}(1+\log R) &&(R\ge1).
+ \label{eq:outer}
+\end{align}
+We explain the directional estimates from [L]. Scale by $R$ in length and $R/\sqrt{\mu_R}$ in time for $\mu_R=\min(R^{-1},R^{-4})$. On the scaled annulus the speeds have two-sided constant bounds and any fixed number of potential derivatives is uniformly bounded. The Jacobian and \eqref{eq:fp} give an overall factor $R\mu_R$, including a separate term proportional to $\log(R/\sqrt{\mu_R})$ times the scaled $B_2$. For $R\le1$ the change of this coefficient from Coulomb is $O(R)$ uniformly. This part of \eqref{eq:inner} costs $O(R(1+|\log R|))$.
+
+Split the scaled integral at fixed small $t_*>0$. The finite part on $|t|\le t_*$ is uniformly bounded by Taylor expansion of the chord ratio. Its change from Coulomb for $R\le1$ is uniformly $O(R)$ by the same expansion with parameter dependence and the local $C^j$ comparison of [L]. The remaining trajectory integral is nonnegative. Its integrated size is bounded by the angularly integrated profile estimate of [L] plus a constant for the local terms, hence by $C(1+\log(2+R))$ in scaled variables. This proves \eqref{eq:outer}.
+
+For small $R$ let $M=R^{-\theta}$ with $\theta>0$ sufficiently small. On both distant trajectory integrals insert the smooth cutoff of [L] at separation $\Delta=M^{-\gamma}$ with the exponent $0<\gamma<1$ of its profile estimate. The omitted terms are nonnegative in each direction. Thus the estimate in [L], \emph{Control of the profiles}, for the omitted part, $O(M^{-\kappa}+\Delta)$ on the scaled annulus, applies to their $L^1$ norms before taking a difference. After the cutoff, removing $|t|>M$ costs $O(1/(\Delta M))$ and removing the angular caps $\sqrt{1-m^2}<M^{-1}$ costs $O(\Delta^{-1}M^{-2})$. For remaining directions the Coulomb-end comparison in [L] gives displacement difference $O(R M^C)$ up to time $M$, for $R\le M^{-A_0}$ with fixed large $A_0$. Multiply by the $O(\Delta^{-2})$ Lipschitz bound and integrate $t^{-2}$ from $t_*$. The speed change costs at most $O(R/\Delta)$. Taking $\theta$ small proves \eqref{eq:inner}.
+
+\head{Changing the cutoff.}
+The coefficient after $N_0+\cloc$ is
+\begin{equation}
+ \frac1{\pi^2}\int_0^\infty\!\!\int_0^1
+             (P_V-\one_{\{r<1\}}P_{\rm C})\dd m\,\dd r
+ \label{eq:paired}
+\end{equation}
+by \eqref{eq:dim}--\eqref{eq:avg}. We insert $U(r)(1-m^2)>\epsilon$ on the TF term and $r A(m)>\epsilon$ on the Coulomb term.
+
+First use the TF condition on both. Below $r=\epsilon^a$ or above $\epsilon^{-a}$ for any small fixed exponent $a>0$, the cost is a power by \eqref{eq:inner}--\eqref{eq:outer}. On the retained annuli the removed angular fraction is $O(\epsilon^{1-2a})$ by the two TF tails. For $P_{\rm C}$ use \eqref{eq:barker}. For the scaled TF term split at $t_*$ as above. The short interval has at most a logarithmic scaling cost. On the long interval take $M=\epsilon^{-b_0}$ for small fixed $b_0>0$ and then $a>0$ sufficiently small that $R\le M^{c_2}$ as required by [L]. The omitted nonnegative term costs a power of $M^{-1}$ and the retained one at most $C\Delta^{-1}$ per direction. Choose $b_0$ so that $\gamma b_0<1/2$ and $a<1/8$. Summation over the logarithmically many annuli preserves a power.
+
+On $0<r<1$ the two conditions can differ only for
+\[
+           rA(m)\asymp\epsilon,\qquad |rA(m)-\epsilon|\le C r\epsilon
+\]
+by the near-nuclear TF expansion and positivity. On $r\ge\sqrt\epsilon$ use the cap estimate $C\epsilon/r$ and the logarithmic bound on $F$. For $r<\sqrt\epsilon$ fix $m$ and bound the length in $\dd r/r$ by $C\sqrt\epsilon$ from the display. All logarithms on the crossing set are $O(1+|\log\epsilon|)$. This justifies a power error.
+
+The TF term with this cutoff is $(4\pi^2)^{-1}\int_\epsilon^{U_*}G(\eta)\dd\eta$ by [L], since $|\dd m|=\dd\eta/(2U m)$ for $m>0$ and both branches give equal integrals. On the Coulomb term put $L_m=\log(A/\epsilon)$. Integrating \eqref{eq:dim} with respect to $r$ first gives
+\[
+ \frac2{\pi^2}\int_{A>\epsilon}
+          \left(F L_m-\tfrac32 b L_m^2-b\log2\,L_m\right)\dd m
+      =\frac{\log(1/\epsilon)}{12\pi^2}+\cb+O(\epsilon^{1/2}).
+\]
+Extend the integral to the whole unit interval using the logarithmic bound on $F$ and apply \eqref{eq:avg}. The linear coefficient inside the integral is $7/48-3(5/144)=1/24$. Subtracting proves Theorem~\ref{th:finite}. \hfill$\square$
+
+\section{Midpoints and a regular subtraction}\label{sec:mid}
+Let $x_\pm=\log r_\pm$ where $r_\pm$ are the two turning radii at $\eta$. Use $x$ here for log radius and write
+\[
+ d=(x_+-x_-)/2,\qquad x(u)=\tfrac12(x_++x_-)-d\cos u,\qquad
+ r(u)=\exp x(u).
+\]
+Radial phase $u$ increases by $2\pi$ per radial period. Extend the cumulative time $s(u)$ and angle $\theta(u)$ to the whole real line from $s(0)=\theta(0)=0$, with derivatives
+\[
+ h=s'= r^2 v,\qquad j=\theta'=\sqrt\eta\,v,\qquad
+ v=\frac{d|\sin u|}{\sqrt{U(r(u))-\eta}} .
+\]
+The removable values at the turns are evaluated by limits. These derivatives are smooth, even and periodic. Write $T=s(2\pi)$ and $\Omega=\theta(2\pi)$.
+
+At $u_\pm=c\pm w/2$ define $h_\pm=h(u_\pm)$ and use the same convention for other functions. Put
+\[
+ \Delta s=s_+-s_-,\quad \Delta\theta=\theta_+-\theta_-,\quad
+ D(\alpha)=\sqrt{(r_+-r_-)^2+4r_+r_-\sin^2((\Delta\theta+\alpha)/2)} .
+\]
+In this formula the subscripts on $r$ denote the two phase evaluations. For integer $n$ put
+\begin{equation}
+ P_n(c,w)=\frac{h_-h_+}{(nT+\Delta s)^2D(n\Omega)}.
+ \label{eq:Pn}
+\end{equation}
+Use $0\le c<2\pi$, $-\pi\le w\le\pi$. At $n\ne0$ put $G_n=\int P_n\dd c\,\dd w$. At $n=0$ define
+\[
+ \begin{gathered}
+ f(w)=w^3\int_0^{2\pi} P_0(c,w)\dd c\quad(w>0),\qquad
+ a_0=\int_0^{2\pi}\frac{\dd c}{kh},\qquad
+ a_2=\int_0^{2\pi}\frac{hH_\parallel}{24k}\dd c ,\\
+ L_h=(\log h)',\qquad L_k=(\log k)' .
+ \end{gathered}
+\]
+All quantities in the single integrals are evaluated at phase $c$.
+
+\begin{prop}[The middle interval]\label{prop:mid}
+For almost every $\eta$, $G=G_0+2\sum_{n\ge1}G_n$ where
+\begin{align}
+ G_0={}&\int_0^{\pi^2}\frac{f(\sqrt z)-a_0-a_2 z}{z^2}\dd z
+        -\frac{a_0}{\pi^2}+2a_2\log\pi \nonumber\\
+ &+\int_0^{2\pi}\left[
+     \frac{(L_k-L_h)L_h}{12 k h}+
+           \frac{h H_\parallel}{12 k}\log h\right]\dd c .
+ \label{eq:central}
+\end{align}
+The integrand at $z=0$ has a finite limit. The last integral accounts for the time cutoff in \eqref{eq:fp}.
+\end{prop}
+
+\begin{proof}
+Tile the second time axis by pairs of phases whose difference is $w+2\pi n$. At fixed $w$, replacing the starting phase by $c$ merely translates its integration interval on the circle. The Jacobian is $h_-h_+$. Reversing $w$ and $n$ simultaneously proves $G_n=G_{-n}$. The noncentral intervals are away from zero elapsed time for fixed $\eta$. The local integrability statements in [L] and positivity of the distant integrals justify the changes first with cutoffs and then for almost every $\eta$.
+
+For the central interval first use the physical midpoint $s_*=(s_++s_-)/2$ and elapsed time $v_*=\Delta s$. At the midpoint the symmetric chord ratio equals
+\[
+ \frac{|X(s_*+v_*/2)-X(s_*-v_*/2)|}{k(s_*)|v_*|}
+    =1-\frac{H_\parallel(s_*)}{24}v_*^2+O_\eta(v_*^4).
+\]
+Indeed the third derivative of the trajectory is minus the Hessian of $V$ times its velocity. This expansion is uniform on each fixed orbit. The logarithmic coefficient agrees with \eqref{eq:fp} after integration since
+\[
+ \frac{B_2}k-\frac{H_\parallel}{24k}
+   =\frac18\frac{\dd^2}{\dd s^2}(1/k).
+\]
+To check the identity, use $\dot k=-m V'$ and the radial equation
+$\ddot r=k^2(1-m^2)/r-V'$.
+
+Now cut at $|w|=e$ and write $s_*=s(u)$ there. Solving for the phase midpoint first gives
+\[
+ c=u-\frac{h'(u)}{8h(u)}e^2+O_\eta(e^4),\qquad
+ |v_*|=h e\left(1+\left(\frac{h''}{24h}-\frac{(h')^2}{8h^2}\right)e^2
+                   +O_\eta(e^4)\right).
+\]
+As $w$ increases this lower boundary is single-valued near zero since $h>0$. The divergent primitive for the two signs in midpoint time is
+$1/(k v_*^2)-(H_\parallel/(12k))\log |v_*|$. Substitution and $\dd s_*=h\dd u$ give the divergent terms $a_0/e^2-2a_2\log e$. Passing from the regularized $w$ integral to the physical finite part therefore adds
+\[
+ \int_0^{2\pi}\left[\frac{1}{kh}
+       \left(\frac{h''}{12h}-\frac{(h')^2}{4h^2}\right)
+       +\frac{h H_\parallel}{12k}\log h\right]\dd u.
+\]
+Integrate the first term by parts using periodicity to obtain \eqref{eq:central}. The even smooth extension of $f$ at zero follows by factoring out the first powers of the signed time and chord. The two divergent coefficients just computed force $f(w)=a_0+a_2w^2+O_\eta(w^4)$. Subtract them, integrate the primitives up to $\pi$ and use $z=w^2$.
+\end{proof}
+
+For quadrature, reflection reduces the $c$ interval to $[0,\pi]$. The log-radius difference is exactly $2d\sin c\sin(w/2)$. Close returns occur at the endpoints in $c$ or at $w=0$. For $0<w<\pi$ the angle difference at the endpoints is respectively $2\theta(w/2)$ and $\Omega-2\theta(\pi-w/2)$. Each is increasing. Their inverse values at $2\pi k-n\Omega$ locate possible corners for the $w$ quadrature. A resonance $n\Omega=2\pi k$ also requires splitting in $\eta$.
+
+\section{The tail of the winding sum}\label{sec:tail}
+Define a normalized angular average
+\begin{align}
+ H_\eta(\alpha)&=\int_0^{2\pi}\int_{-\pi}^{\pi}
+       \frac{h_-h_+}{T^2D(\alpha)}\dd w\,\dd c,\nonumber\\
+ \scale&=\frac1{2\pi^2}\int_0^{U_*}
+              \frac1{2\pi}\int_0^{2\pi}H_\eta(\alpha)\dd\alpha\,\dd\eta .
+ \label{eq:scale}
+\end{align}
+We use brackets for the distance $[\alpha]=\operatorname{dist}(\alpha,2\pi\Z)$ in this section. All big-O constants below may depend on the unit TF solution.
+
+\begin{theorem}[Integrated returns]\label{th:tail}
+The positive coefficients $R_n=(2\pi^2)^{-1}\int_0^{U_*}G_n(\eta)\dd\eta$ are finite for every $n\ge1$. For some $\nu>0$,
+\begin{equation}
+ R_n=\scale n^{-2}+O(n^{-2-\nu}),\qquad
+ \sum_{n>N}R_n=\scale\sum_{n>N}n^{-2}+O(N^{-1-\nu}).
+ \label{eq:tail}
+\end{equation}
+Both $\nu$ and the error constant are qualitative.
+\end{theorem}
+
+\head{Uniform orbit bounds.}
+Let $r_{\rm out}=\exp(x_+)$ denote the outer turn. As $\eta\downarrow0$ the TF tails give
+$\exp(x_-)\asymp\eta$, $r_{\rm out}\asymp\eta^{-1/2}$, $d\asymp|\log\eta|$. One has
+\begin{equation}
+  T\gtrsim r_{\rm out}^2/\sqrt\eta,\quad
+  \frac{c_0}{\sqrt U}\le v\le
+       \frac{C\sqrt{1+d}}{\sqrt\eta},\qquad
+  \sup_u\frac{h^2}{T^2 r}\lesssim \frac{1+d}{r_{\rm out}} .
+ \label{eq:orb}
+\end{equation}
+Here $U$ is evaluated along the orbit. For small $\eta$ write $b=\min(x-x_-,x_+-x)$. The logarithmic derivative of $U$ is bounded throughout and bounded away from zero in the two tails. Thus $U-\eta\asymp U\min(1,b)$ by integration on a unit interval near each turn and monotonicity on either side of the maximum. Since $d^2\sin^2u=(x-x_-)(x_+-x)$, this gives the lower bound on $v$. For $b\ge1$ the upper bound follows as well from $U\gtrsim\eta b$, by exponential growth away from the turns in each tail and a positive lower bound on the intervening compact set. Integrate $r^2\dd x/\sqrt{U-\eta}$ on a fixed log interval next to $x_+$ for the bound on $T$. Near $U_*$ one has $d\asymp (U_*-\eta)^{1/2}$ and $U-\eta\asymp(x-x_-)(x_+-x)$ by the nondegenerate maximum. All three estimates extend by compactness.
+
+The angle $\Omega=2\Theta$ is bounded. We use the following properties proved in [L], Section 3. The angle is analytic away from zero through $U_*$, its derivative in $\eta$ has only finitely many zeros of finite order there, and this derivative is bounded below by a positive constant for small $\eta$. Consequently the pushforward of $\dd\eta$ by $\Omega$ has a density in $L^{1+\delta}$ for some $\delta>0$ on a bounded interval. Indeed near a critical point of order $j$ of the derivative, each inverse-branch derivative costs at most a constant times the distance to the critical value raised to $-j/(j+1)$. In particular for every $p<\infty$,
+\begin{equation}
+ \sup_{n\ge1}\int_0^{U_*} (1+|\log[n\Omega]|)^p\dd\eta<\infty,\quad
+ \sup_{n\ge1}|\{\eta:[n\Omega]<b\}|\le C b^{\delta/(1+\delta)}.
+ \label{eq:log}
+\end{equation}
+For the first, apply H\"older and integrate a power of the periodic logarithm on the bounded image interval. For the second, the preimage in the angle variable occupies length $O(b)$ uniformly in $n$.
+
+\head{One angular singularity.}
+For $[\alpha]>0$,
+\begin{equation}
+ H_\eta(\alpha)\le
+ C\big(1+(U_*-\eta)^{-1/4}\big)(1+|\log[\alpha]|).
+ \label{eq:anglebound}
+\end{equation}
+To see this, set $J=\min j$, $J'=\max j$, so $J\gtrsim\sqrt\eta$ and $J'\lesssim\sqrt{1+d}$. Dividing the chord by $\sqrt{r_-r_+}$, the two coordinates entering its Euclidean norm have absolute values
+\[
+ 2|\sinh(d\sin c\sin(w/2))|,\qquad
+            2|\sin((\alpha+\Delta\theta)/2)|.
+\]
+These dominate constant multiples of $d|\sin c|\,|w|$ and $[\alpha+\Delta\theta]$ respectively. Use the geometric mean. At fixed $c$, the function $\Delta\theta$ of $w$ has derivative between $J$ and $J'$ and bounded range. For the bounded number of relevant integers $k$ we need to integrate
+\[
+       |w|^{-1/2}|\alpha+\Delta\theta-2\pi k|^{-1/2}
+\]
+over $[-\pi,\pi]$, taking $\alpha$ modulo $2\pi$. Put $w_0$ at the zero of the second factor's argument or the nearer endpoint if that zero lies outside the range. Then the second denominator before the square root is at least $J|w-w_0|$ and $|w_0|\gtrsim[\alpha]/(1+J')$. Splitting at $|w|=2|w_0|$ bounds the integral by
+\[
+              C J^{-1/2}(1+\log(1+J')+|\log[\alpha]|).
+\]
+Now integrate $|\sin c|^{-1/2}$. Combining with \eqref{eq:orb} gives \eqref{eq:anglebound} since the small-$\eta$ prefactor is bounded by $\eta^{1/4}$ times powers of $1+|\log\eta|$.
+
+\head{Averaging with a power error.}
+We claim
+\begin{equation}
+  \int_0^{U_*} H_\eta(n\Omega)\dd\eta
+     =\int_0^{U_*}\avg_\alpha H_\eta(\alpha)\dd\eta+O(n^{-\nu}).
+ \label{eq:average}
+\end{equation}
+Here $\avg$ denotes uniform angular average. We supply details since rational advances are dense. Fix small $b>0$. Remove $b$-neighbourhoods of the endpoints and of all critical points of $\Omega$, and apply a periodic smooth cutoff vanishing for $[\alpha]<b$ and equal to one for $[\alpha]>2b$, with derivatives of order $k$ bounded by $C_k b^{-k}$. For either integral in \eqref{eq:average} the cost is $O(b^\gamma)$ for some $\gamma>0$. Indeed \eqref{eq:log} and \eqref{eq:anglebound} give uniform $L^{3/2}$ control by H\"older, and the removed set has measure bounded by a power of $b$.
+
+On the retained set replace $D^{-1}$ by $(D^2+\lambda^2)^{-1/2}$. The cost is $O(\lambda^{1/2} b^{-C})$ uniformly. The pointwise difference is bounded by $C\lambda^{1/2}D^{-3/2}$. Repeat the proof of \eqref{eq:anglebound} with powers $3/4$ on $|\sin c|$, $|w|$ and $|w-w_0|$. Each single singularity is integrable and $|w_0|$ is bounded below by a power of $b$. The remaining prefactors are polynomial in $1/b$. Choose $\lambda=b^A$ with fixed $A$ sufficiently large.
+
+The regularized function on each remaining interval has first derivatives in $\eta,\alpha$ bounded by $C b^{-C}$, where the exponent can now depend on $A$. The same holds for $\Omega''$ and $1/\Omega'$. To justify these bounds, inverse differentiation at the simple turns uses $|\partial_x U|\gtrsim b^C$ there by the two tails and the quadratic maximum. The divided difference
+\[
+              \frac{U(\exp x)-\eta}{(x-x_-)(x_+-x)}
+\]
+extends through both turns. It is the negative second divided difference of $U(\exp x)$ at the three log radii. Its derivatives of any fixed order have polynomial bounds by the simplex integral of the second derivative and its derivatives. Its value is bounded below by a power of $b$ by \eqref{eq:orb}. This controls $v$ and the differentiated phase integrals. The finite orders of vanishing of $\Omega'$ and its lower bound near zero give the stated reciprocal bound.
+
+Subtract the angular mean of the regularized function. It has a periodic primitive in $\alpha$, say $B(\eta,\alpha)$, bounded along with its first $\eta$ derivative by $C b^{-C}$. Along $\alpha=n\Omega(\eta)$ use
+\[
+ \partial_\alpha B(\eta,n\Omega)
+  =\frac1{n\Omega'}\left(\frac{\dd}{\dd\eta}B(\eta,n\Omega)
+                          -\partial_\eta B(\eta,n\Omega)\right).
+\]
+Integration by parts on the finitely many intervals costs $C n^{-1} b^{-C}$. Choosing $b$ a sufficiently small inverse power of $n$ proves \eqref{eq:average}.
+
+For $n\ge2$, $|\Delta s|\le T$ gives
+\[
+             |n^2 G_n-H_\eta(n\Omega)|\le C n^{-1} H_\eta(n\Omega) .
+\]
+This proves the two asymptotic assertions by \eqref{eq:log}, \eqref{eq:anglebound} and \eqref{eq:average}, decreasing $\nu$ if necessary.
+
+\head{The adjacent interval.}
+For $n=1$ we need a separate integrability argument since $\Delta s$ can be close to $-T$. In fact all noncentral pairs have elapsed time at least $c_0 r/k$ at their starting point. By \eqref{eq:orb}, $h\gtrsim r/k$. Until the radius leaves the interval $[r/2,2r]$ this lower bound remains comparable. Exiting takes at least $c_0 r/k$ by the speed bound on this interval. Otherwise a phase difference of at least $\pi$ takes at least that amount of time. Thus on the outer annuli the claimed integrability follows from the distant positive part used in \eqref{eq:outer}.
+
+On $R\le r\le2R$ with $R$ small discard first $\eta<R^{1+\sigma}$, with $\sigma>0$ small. In scaled variables the elapsed time is bounded below as just shown. The discarded angular fraction is $O(R^\sigma)$, so its contribution is a power of $R$ by the cutoff argument for \eqref{eq:inner} with $\theta$ sufficiently small. For the remaining directions
+\[
+ x-x_-\le \sigma|\log R|+O(1),\qquad
+ d\ge \tfrac34|\log R|-O(1)
+\]
+since $\eta\le C R$. Taking $\sigma$ small puts the starting phase within $\pi/4$ of the inner turn. Every noncentral pair passes a phase at distance $\pi/2$ from the inner turn. There the radius is comparable to $\eta^{1/4}\gtrsim R^{(1+\sigma)/4}$. Since the speed is at most $\sqrt{2/r}$, the elapsed time is at least a constant times $R^{3(1+\sigma)/8}$. In units of $R^{3/2}$ this exceeds $M=R^{-\theta}$ for small $\theta$. The distant cutoff estimate used in \eqref{eq:inner} gives a power of $R$ again. Dyadic summation proves integrability and Theorem~\ref{th:tail}. \hfill$\square$
+
+\head{Computing $\scale$.}
+For a uniform shift, the phase difference disappears in the angle average. The two radial phases are then independent with laws $h(u)\dd u/T$ on $[0,2\pi]$. At radii $r,r'$ the averaged inverse distance is
+\[
+ \frac2{\pi(r+r')}\,\mathbf K\!\left(1-\frac{(r-r')^2}{(r+r')^2}\right),
+ \qquad
+ \mathbf K(m)=\int_0^{\pi/2}\frac{\dd t}{\sqrt{1-m\sin^2t}} .
+\]
+This is the parameter convention for the complete elliptic integral and follows by a half-angle substitution. By reflection and exchange of the phases it suffices to integrate over $0<u'<u<\pi$ with factor eight. We use this formula for the leading tail independent of the finite returns.
+
+\section{The nuclear integral on a growing square}
+For $S=2B$, define $q(R)=\pi P(x,x)$ at $|x|=R/2$ and use the focal variables of [S],
+\[
+ u=|x|+|y|-|x-y|,\quad v=|x|+|y|+|x-y|,\quad
+ K(u,v)=\pi P(x,y),\qquad q(R)=K(R,R).
+\]
+Write $M=\min(v,S)$, $d_0=M-u$ and
+\[
+ W_S=d_0\left(uv+d_0\left(\frac{v-u}2-\frac{d_0}3\right)\right).
+\]
+In the following integrals the range is $0\le u\le S$, $u\le v\le V_0$, with $S<V_0$. Put
+\[
+ J_{V_0}=\frac12\iint W_S K^2\dd v\,\dd u,\qquad
+ Q_{V_0}=\frac12\iint W_S\frac{v-u}2 K^2\dd v\,\dd u .
+\]
+Then
+\begin{align}
+ D(B)&=J_\infty-\frac12\int_0^S R^2
+              \left(\frac{81q(R)^4}{4\pi^2}\right)^{1/3}\dd R,\label{eq:D}\\
+ Q_\infty&=\frac12\int_0^S R^2 q(R)\dd R,\qquad
+ 0\le J_\infty-J_{V_0}\le\frac{2(Q_\infty-Q_{V_0})}{V_0-S} .
+ \label{eq:Q}
+\end{align}
+Indeed in the rectangular formulas for exchange and mass in [S], integrate in $R$ first. The common factor $\int_u^M R(u+v-R)\dd R$ equals $W_S$. On the missing set $v-u\ge V_0-S$, giving the inequality by positivity. The mass formula uses the projector identity $P^2=P$. Thus one can monitor the missing outer variable alongside the exchange. The inequality is exact for exact integrals. In our numerical tables the right side is itself computed by quadrature.
+
+\head{Two columns per shell.}
+With $\ell_{n,j}(u)=\exp(-u/(2n))L_j(u/n)$, using ordinary Laguerre polynomials, put
+\[
+  A_n=n(\ell_{n,n-1}-\ell_{n,n}),\qquad
+  B_n=(\ell_{n,n-1}+\ell_{n,n})/2 .
+\]
+The three-term recurrence, its telescoping sum and the differentiated Laguerre formula give
+\begin{align}
+ A_n'&=B_n,\qquad A_n''=(1/(4n^2)-1/u)A_n,\quad
+                      A_n(0)=0,\quad B_n(0)=1,\nonumber\\
+ K(u,v)&=\sum_{n\ge1} n^{-3}\frac{A_n(u)B_n(v)-B_n(u)A_n(v)}{u-v},
+ \label{eq:CD}\\
+ q(u)&=\sum_{n\ge1}n^{-3}
+       \left[B_n(u)^2+\left(\frac1u-\frac1{4n^2}\right)A_n(u)^2\right].
+ \label{eq:diag}
+\end{align}
+For example, for a fixed $n$ write $p_j=\ell_{n,j}$,
+$d_j=j(p_{j-1}-p_j)$, $d_0=0$. The recurrence is
+$d_{j+1}=d_j+(u/n)p_j$, $p_{j+1}=p_j-d_{j+1}/(j+1)$. Hence the increment of $d_j(u)p_j(v)-p_j(u)d_j(v)$ is $(u-v)p_j(u)p_j(v)/n$. Summing gives \eqref{eq:CD} by [S]. The derivative equations follow from $A_n=(u/n)\sum_{j<n}p_j$ and differentiation, and give \eqref{eq:diag} on the diagonal.
+
+\head{An analytic approximation for high shells.}
+For $X=\sqrt{V_0}\ge1$ take $N\ge X$. Keep $n\le N$ directly. The tail uses the positive measure
+\[
+              \mu_N=N^2\sum_{n>N} n^{-3}\delta_{(N/n)^2}.
+\]
+Its mass is at most $1/2$. We approximate it by a finite signed measure of bounded total variation on the same nodes, matching shifted Chebyshev moments. The following estimate explains why the required number of moments can be much smaller than a direct principal-number cutoff.
+
+\begin{prop}\label{prop:compression}
+Suppose $\|\nu_N\|_{\rm TV}\le2$ on $[0,1]$ and
+$|\int T_j(2z-1)\dd(\mu_N-\nu_N)(z)|\le e$ for $0\le j<m$, with $T_j$ the Chebyshev polynomial. Replace the tail of \eqref{eq:CD} or \eqref{eq:diag} by $N^{-2}$ times the integral of its unweighted summand against $\nu_N$, using $1/n^2=z/N^2$. Then the error uniformly for $0\le u,v\le X^2$ is at most
+\[
+ \frac{C(1+X)}{N^2}
+       \left[3^{-m}\exp\left(\frac{2X^3}{9N^2}\right)+m e\right].
+\]
+\end{prop}
+\begin{proof}
+For complex $z$, use the regular solution of the displayed initial value problem for $A_n$. Write $A(u)=\sum_{j\ge0}a_j u^j$. Then $a_0=0,a_1=1$ and $j(j+1)a_{j+1}=-a_j+z a_{j-1}/(4N^2)$ for $j\ge1$. The series is entire in $u,z$ by majorization on bounded $z$ sets, for instance by $C^{j}/j!$ for $C$ large enough depending on that set. This proves a uniform bound through two derivatives for $u\le1$, $|z|\le4/3$.
+
+For $x=\sqrt u\ge1$ write $A(x^2)=\sqrt{x}\,g(x)$. Then
+\[
+ g''+(4-x^2 z/N^2-3/(4x^2))g=0 .
+\]
+For $D=(|g|^2+|g'|^2/4)^{1/2}$ differentiation gives
+$(\log D)'\le x^2 |z|/(4N^2)+3/(16 x^2)$. Thus $D\le C\exp(X^3/(9N^2))$ on the stated disk. On $0\le z\le1$ there is a better bound $D\le C$ since the coefficient of $g$ in the equation lies in $[2,4]$ and has bounded total variation on $[1,X]$. Differentiate the energy $|g'|^2+(4-x^2 z/N^2-3/(4x^2))|g|^2$ to see this. The bounds transfer to $A,A',A''$ with an extra factor $C\sqrt{1+X}$. Use the fundamental theorem of calculus on the numerator for $|u-v|<1$. The unweighted summand is therefore bounded by $C(1+X)\exp(2X^3/(9N^2))$ on the disk, and by $C(1+X)$ on the real interval.
+
+In the substitution $z=(2+t+t^{-1})/4$, $|t|=3$ lies inside $|z|\le4/3$. The Cauchy bound on Laurent coefficients gives the stated geometric error for truncating the Chebyshev series at $m-1$. For its first $m$ coefficients use the real interval bound on the unit circle. Integrating both errors proves the proposition.
+\end{proof}
+
+The script uses $2m$ rounded Chebyshev nodes in principal number, discards repetitions and solves a rectangular least-squares problem. Each candidate is an integer shell. It monitors the variation and the residual using high-precision moment targets. The unshifted moment of degree $j$ is $N^{2+2j}\sum_{n>N} n^{-3-2j}$. The Euler--Maclaurin expansion is evaluated after scaling by the power of $N$. We also rescale the Laguerre recurrence by powers of two on the large-argument part of the grid. Proposition~\ref{prop:compression} addresses the analytic approximation. It does not bound accumulated roundoff.
+
+\section{Exact value of the Coulomb cutoff correction}\label{sec:exact}
+Write $l=\log 2$ in this section, $L(m)=\log(2(1-m^2))$ and
+$\operatorname{Cl}_2(v)=\sum_{j\ge1}\sin(jv)/j^2$.
+
+\begin{theorem}\label{th:cut}
+The term in \eqref{eq:cut} is
+\begin{equation}
+ \cb=\frac{1}{\pi^2}\left(\frac{11}{24}\log2+\frac{17}{216}
+               -\frac{\log3}{18}-\frac{20}{27\sqrt3}\operatorname{Cl}_2(\pi/3)\right).
+ \label{eq:closed}
+\end{equation}
+In particular $-0.0099998689531550 <\cb<-0.0099998689531549$.
+\end{theorem}
+\begin{proof}
+The elementary moments needed below are
+\begin{align*}
+ \int_{-1}^1 L\dd m&=6l-4,&\quad
+ \int_{-1}^1 m^2 L\dd m&=2l-16/9,\\
+ \int_0^1 bL\dd m&=5/144,&
+ \int_0^1 b L^2\dd m&=5l/24-5/27 .
+\end{align*}
+For the first row integrate $\log(1-m)+\log(1+m)$ against the two powers. For the second use the primitive $5(m-m^3)/96$ of $b$.
+
+\head{One complete parabola.}
+Compute $M=8\int_0^1 F L\,\dd m$ on the zero-energy Coulomb orbit of unit angular momentum,
+\[
+ Y(x)=((1-x^2)/2,x),\quad r=(1+x^2)/2,\quad
+ s(x)=(x+x^3/3)/2,\quad k=2/\sqrt{1+x^2}.
+\]
+Here $s$ is physical time, $m_x=x/\sqrt{1+x^2}$ and $\tau_x=r/k$. Since $k\dd s/r^2=4\dd m_x$, the defining finite part for $F$ gives
+\[
+ M=\fp_{\eps\downarrow0}
+ \iint_{|s(y)-s(x)|>\eps\tau_x}
+    \frac{L(m_x)\dd s(x)\dd s(y)}{(s(y)-s(x))^2 |Y(y)-Y(x)|}.
+\]
+Throughout this argument $\fp$ extracts the constant term, discarding negative powers and logarithmic divergence in the indicated variable. The cutoff here is in units of the time at the \emph{initial} point. Its divergent terms contain no constants in $\eps$. The short-time remainder in these units is uniform in $m_x$ by the local expansion in \eqref{eq:barker}, while the far part is bounded by an integrable logarithm even after multiplication by $L$.
+
+Put $z=(x+y)/2$, $S=\sqrt{1+z^2}$, $q=(y-x)/(2S)$ and $m=z/S$. Then
+\[
+ s(y)-s(x)=q S^3(1+q^2/3),\qquad |Y(y)-Y(x)|=2|q|S^2.
+\]
+By simultaneous reflection we double the half with $q>0$. After substitution the integrand in $\dd m\,\dd q$ and its cutoff are
+\begin{align*}
+ &\frac{P(m,q)}{2q^3},\qquad
+ P=\frac{(1+q^2)^2-4m^2q^2}{(1+q^2/3)^2}
+             \big[L(m)-\log(1+q^2-2mq)\big],\\
+ &\frac{q(1+q^2/3)}{(1+q^2-2mq)^{3/2}}>e,\qquad e=\eps/4.
+\end{align*}
+The numerator of the prefactor in $P$ has a factor $1+q^2-2mq$, so the log at $(1,1)$ is harmless. Outside a fixed small neighbourhood of $q=0$ the cutoff ratio has a uniform positive lower bound. Near zero it increases and the lower boundary satisfies
+\[
+ q_e^{-1}=e^{-1}+3m+(-3m^2/2-7/6)e+O(e^2).
+\]
+Write $P=L+2mq+P_2 q^2+O((1+|L|)q^3)$, where
+$P_2=(4/3-4m^2)L+2m^2-1$. Thus $\int_{-1}^1 P_2\dd m=10/9$. Define
+\[
+ J=\fp_{a\downarrow0}\int_a^\infty\int_{-1}^1 \frac{P(m,q)}{2q^3}\dd m\,\dd q .
+\]
+The three lower primitive terms are $L/(4q_e^2)+m/q_e-(P_2/2)\log q_e$. Their constant in $\eps$ gives
+\begin{equation}
+ M=J+\int_{-1}^1\!\left[(3m^2/2-7/12)L+3m^2+P_2 l\right]\dd m
+         =J+5/3+11l/18 .
+ \label{eq:adjust}
+\end{equation}
+
+\head{Evaluation of $J$.}
+With $a=1+q^2$, the only nonelementary-looking term in the $m$ integral is
+\[
+ \int_{-1}^1(a^2-4m^2q^2)\log(a-2mq)\dd m
+   =\frac1{2q}\left[(a v^2-v^3/3)\log v-a v^2/2+v^3/9
+                                        \right]_{(1-q)^2}^{(1+q)^2}.
+\]
+Expanding and using the first row of moments gives the integrand of $J$ as
+\[
+ A+C+E'\log|1-q^2|
+       +\left(T'-\frac{16}{9(q^2+3)}\right)
+                     \log\left|\frac{1+q}{1-q}\right|,
+\]
+where
+\begin{align*}
+ A&=\frac{(1+q^2)^2(6l-4)-4q^2(2l-16/9)}{2q^3(1+q^2/3)^2},\\
+ C&=-\frac{4q}{9(q^2+3)}+\frac{4q}{(q^2+3)^2}+\frac4{9q}+\frac2{3q^3},\\
+ E&=\frac4{q^2+3}+\frac1{2q^2},\qquad
+ T=\frac{4q}{9(q^2+3)}+\frac7{9q}+\frac1{9q^3}.
+\end{align*}
+Integrate the two derivative terms by parts, excising a symmetric neighbourhood of $q=1$. The log boundary terms cancel there in the limit and the boundary at infinity vanishes. At zero the constant contribution is $1/2-44/27=-61/54$. The remaining rational terms are
+\begin{align*}
+ A+C+\frac{2T-2qE}{q^2-1}
+  =\frac{4q}{9(q^2+3)}
+    +\frac{4q(18l-11)}{3(q^2+3)^2}-\frac q{q^2-1}
+      +\frac5{9q}+\frac{27l-14}{9q^3}.
+\end{align*}
+Their finite-part integral with principal value at one is $4l-22/9-(2/9)\log3$, by elementary primitives. For the last integral set $q=\sqrt3\tan t$ to obtain
+\begin{align*}
+ \int_0^\infty \log\left|\frac{1+q}{1-q}\right|\frac{\dd q}{q^2+3}
+ &=\frac1{\sqrt3}\int_0^{\pi/2}\log\left|
+             \frac{\sin(\pi/6+t)}{\sin(\pi/6-t)}\right|\dd t\\
+ &=\frac5{3\sqrt3}\operatorname{Cl}_2(\pi/3).
+\end{align*}
+We used $\operatorname{Cl}_2(v)=-\int_0^v \log|2\sin(t/2)|\dd t$ and $\operatorname{Cl}_2(2\pi/3)=\tfrac23\operatorname{Cl}_2(\pi/3)$. For the first identity expand $-\log|1-r\exp(it)|$ and integrate for $r<1$, then let $r\uparrow1$ by logarithmic domination. For the second, split the series for the sum of the values at $\pi/3$ and $4\pi/3$ into even and odd parts. Thus
+\[
+ J=-\frac{61}{54}+4l-\frac{22}{9}-\frac29\log3
+           -\frac{80}{27\sqrt3}\operatorname{Cl}_2(\pi/3).
+\]
+Use $\pi^2\cb=M/4-3\int_0^1 b L^2\dd m-2l\int_0^1 bL\dd m$ and \eqref{eq:adjust} to conclude.
+
+\head{Rational bounds.}
+With $H_j=\sum_{k=1}^j 1/k$,
+\[
+ \frac{2}{\sqrt3}\operatorname{Cl}_2(\pi/3)
+  =\int_0^1\frac{-\log x}{1-x+x^2}\dd x
+  =\sum_{j\ge0}\frac{j!^2}{(2j+1)!}(H_{2j+1}-H_j).
+\]
+The first equality follows by summing the sines against $x^{n-1}$ and integrating term by term, using $\sum n^{-2}<\infty$. Expand in $x(1-x)\le1/4$ for the second and differentiate the beta integral. The tail after $m$ terms is bounded by $(4/3)4^{-m}$. For $\log 2,\log3$ expand $2\operatorname{arctanh}x$ at $x=1/3,1/2$ with a geometric tail bound. For $\pi$ use $16\arctan(1/5)-4\arctan(1/239)$ by the tangent addition formula, bounding the two alternating tails by the next terms. Taking 96 terms of each series proves the stated interval by rational arithmetic, as implemented in the accompanying check.
+\end{proof}
+
+\section{Numerical evaluation}
+
+We now explain the floating-point estimate. The script \texttt{finite\_part/reproduce.py} records the complete grids. All contributions below are in Hartree units with the sign of $\CT$ in \eqref{eq:total}. In particular the energy term itself has the opposite sign.
+
+\subsection{Radial grids and the outer mass}
+
+Set $x=\sqrt u$, $y=\sqrt v$ in \eqref{eq:D}. Use panels of width four with 21 Gauss--Legendre nodes per panel in each square-root variable. On distinct panels use the tensor rule. On a diagonal panel integrate the interpolant in the first variable up to the second node. In fact for the Legendre nodes $z_i$ and ordinary weights $w_j$ on $[-1,1]$, the partial weights are
+\[
+ w_j\left(\frac{1+z_i}2+\frac12\sum_{\ell=1}^{20}
+      \big(P_{\ell+1}(z_i)-P_{\ell-1}(z_i)\big)P_\ell(z_j)\right).
+\]
+This follows by integrating the Legendre expansion of the cardinal functions. The zero at $u=v$ of the factor $W_S$ means that the diagonal values of the divided difference are needed only in the separate one-dimensional integrals. The recurrence uses rescaling on the large-argument part of the grid. The far forbidden tail $u/n>32n+200$ of a single shell is dropped numerically.
+
+For a boundary $x=\sqrt{2B}$ put
+\[
+ F_X(B)=J_{X^2}-\mathrm{LDA}(B)-\frac7{24\pi^2}\log B,\qquad
+ E_X(B)=\frac{2(Q_\infty-Q_{X^2})}{X^2-2B}.
+\]
+Here $\mathrm{LDA}(B)$ means the positive second term subtracted in \eqref{eq:D}. At fixed $B$ only, the exact values bracket the infinite-outer-variable expression between $F_X$ and $F_X+E_X$. To show stability under changes of the \emph{other} cutoff we average at $x\in4\mathbb N$ using weights proportional to $(1-((x-1.5b)/(0.5b))^2)_+^4$. The two columns for each $X$ in the table are the weighted means. They display the changes in the calculation beyond the precision quoted for the final estimate.
+\begin{center}
+\small
+\begin{tabular}{r r r r r}
+\toprule
+&\multicolumn{2}{c}{$X=3072,\ N=5120$}
+ &\multicolumn{2}{c}{$X=4096,\ N=7168$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$b$& $F_X$ & $E_X$ & $F_X$ & $E_X$\\
+\midrule
+64  & 0.004379726 & $8.00\,10^{-9}$ & 0.004379729 & $1.90\,10^{-9}$\\
+96  & 0.004378293 & $6.08\,10^{-8}$ & 0.004378321 & $1.44\,10^{-8}$\\
+128 & 0.004377685 & $2.57\,10^{-7}$ & 0.004377802 & $6.08\,10^{-8}$\\
+160 & 0.004377142 & $7.85\,10^{-7}$ & 0.004377500 & $1.86\,10^{-7}$\\
+192 & 0.004376321 & $1.96\,10^{-6}$ & 0.004377211 & $4.63\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two smaller grids are $(X,N)=(512,1024),(1536,3072)$. In increasing order of $X$ the moment counts in Proposition~\ref{prop:compression} are $76,134,296,348$. For the reference total use the midpoint $F_X+E_X/2$ averaged at $X=4096$, $b=160$, giving $0.00437759$ to the precision shown. The midpoint is a numerical convention. Neither the remaining $B\to\infty$ error nor the floating-point error in the mass subtraction has been enclosed.
+
+\subsection{Classical part}
+
+With $x=\log r$, $y=\log\chi(r/a)$, $c=8\sqrt2/(3\pi)$ the numerical boundary problem is
+\[
+ y''=y'-(y')^2+c\exp((3x+y)/2),\qquad
+ y(x_-)-y'(x_-)+\tfrac23 c\,e^{3x_-/2}=0,\qquad y'(x_+)=-3 .
+\]
+Here $x_\pm$ refer only to the endpoints of the numerical domain. The standard and extended choices are $[-26,22]$ and $[-34,28]$ with solver tolerances $5\,10^{-11}$ and $3\,10^{-11}$. The extended solution gives $U_*\simeq0.861168969$ and $\int\rho\log(3\pi^2\rho)\simeq-2.112304420$. The latter also enters the separate calculation in \emph{Momentum-Scott}.
+
+Use $x=\log(U_*/\eta)$ as outer integration coordinate. Near a turning point compute the smooth quotient $(U-\eta)/(d^2\sin^2 u)$ by the local expansion of $\log U$ before taking a square root. For the central integral use \eqref{eq:central} and for the first winding use both signs of $w$, the endpoint splits of Section~\ref{sec:mid} and clustered nodes. When $\Delta s$ is close to $T$, compute $T-\Delta s$ as the sum of the two short complementary times. The central grids stop at $x=22$ or $28$, the first winding at $24$ or $30$. As a separate test replace the phase $u$ by a smooth monotone change with two different parameters, keeping the physical time and orbit fixed. The largest spread of $\eta G_0$ at eight test orbits was below $3.3\,10^{-10}$.
+
+\begin{center}
+\small
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+\multicolumn{3}{c}{Middle term including $-1/(3\eta)$}&
+\multicolumn{3}{c}{First return $R_1$}\\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}
+Outer & Phase & Contribution & Outer & Half phase & Contribution\\
+\midrule
+9 & 72 & $-0.0008009182$ & 9 & 28 & 0.0756606194\\
+14 & 96 & $-0.0008012366$ &12 & 36 & 0.0756601581\\
+17 & 144 & $-0.0008013108$ &16 & 48 & 0.0756601469\\
+20 & 188 & $-0.0008013334$ &18 & 56 & 0.0756601662\\
+20 & 232 & $-0.0008013358$ &20 & 68 & 0.0756601475\\
+   &     &                 &24 & 88 & 0.0756601462\\
+\bottomrule
+\end{tabular}
+\end{center}
+The phase column at left is the order in $w^2$. The midpoint order increases in the tail. The half phase column at right is the order on each subdivided $w$ interval, with twice that order for $c$. Interpolation grids and subdivisions also change between rows. The last two rows of each computation use the extended potential.
+
+For $n\ge2$ split at the numerically located resonances $n\Omega=2\pi j$. The grids use different terminal windings and angular resolutions. Evaluate \eqref{eq:scale} independently using the elliptic integral in Section~\ref{sec:tail}, obtaining $\scale\simeq0.0096199663$. Use only the leading term in \eqref{eq:tail} after the last computed winding $N$.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Grid & $N$ & Upper $x$ & $\sum_{n=2}^N R_n$ & With $\scale\sum_{n>N}n^{-2}$\\
+\midrule
+split & 32 & 14 & 0.0055870901 & 0.0058830657\\
+long & 100 & 14 & 0.0057870707 & 0.0058827910\\
+fine & 52 & 14 & 0.0056993659 & 0.0058825978\\
+extended & 160 & 18 & 0.0058227155 & 0.0058826528\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Assembly and independent checks}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Contribution in \eqref{eq:total} & Reference value\\
+\midrule
+Nuclear $N_0$ & $+0.00437759$\\
+Local $\cloc$ & $+0.03532552$\\
+Change of cutoff $-\cb$ & $+0.00999987$\\
+Upper endpoint $\log U_* /(12\pi^2)$ & $-0.00126199$\\
+Central finite part & $-0.00080134$\\
+First return & $+0.07566015$\\
+Higher returns with leading tail & $+0.00588265$\\
+\midrule
+Sum before rounding individual terms & $0.12918245$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last line provides digits for checking the arithmetic. The estimate we report is $\CT\simeq0.12918$. Only the cutoff contribution in this table is enclosed here by a separate rigorous interval. The main uncertainties in the last digits are the nuclear cutoff and the replacement of the return tail. No effective bound for the exact coefficient follows from the spread of grids.
+
+\head{Finite charges.}
+For an external diagnostic within this repository, take the column \texttt{total} of the two earlier projector tables in \texttt{experiments/}, and compute
+\[
+             \frac{\texttt{total}-17\log Z}{108\pi^2}.
+\]
+For the seven \texttt{extended\_exchange} rows the range is $0.12390$ to $0.12698$. For the sixteen \texttt{stratified\_exchange} rows it is $0.12214$ to $0.12772$. Both lie below the direct estimate. We used neither a regression nor an assumption that the finite-charge values are monotone in the derivation above. The tables concern a reference projection.
+
+\head{Reproduction.}
+The core check \texttt{check\_finite.py} recomputes the rational enclosure, polynomial and shell identities and the sums of the stored tables. \texttt{FiniteExchange.lean} verifies selected finite algebraic implications. For a floating-point replay, install the separate requirements in \texttt{finite\_part/} and run \texttt{python reproduce.py --full} from that directory. Its short mode exercises smaller grids. The three CSVs contain 485 nuclear rows, 157 orbital panel contributions and 340 return terms. The checks do not establish the analytic inputs from the companion manuscripts or a rigorous bound on the numerical remainder.
+
+\end{document}

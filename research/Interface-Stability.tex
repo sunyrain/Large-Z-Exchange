@@ -1,0 +1,707 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Local stability at a radial interface},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Local stability at a radial interface}{title}
+\noindent{\color{navy}\LARGE\bfseries Local stability at a radial interface\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Equal momentum transfer in a constrained kinetic minimum\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\smallerr}{O(h^\infty)}
+\newcommand{\pair}[2]{\langle #1,#2\rangle_{\HS}}
+
+\section{A constraint on the off-diagonal response}
+
+Use Thomas--Fermi (TF) coordinates, Hartree units and both spins. Write
+\[
+ h=Z^{-1/3},\qquad P=-h^2\Delta/2+V,\qquad Q=\one_{P<0},
+ \qquad \HH=L^2(\R^3;\mathbb C^2)
+\]
+with $V$ the neutral unit-charge TF potential. Let $\gamma$ be
+\emph{any} one-body kinetic minimum at the spin-summed density of
+an interacting neutral atomic ground-state ensemble, in the class
+$0\le\gamma\le1$. No choice in a degenerate ground space is imposed.
+We study a linear observable that detects a class of coherent
+particle--hole rotations near a fixed radius $r_0>0$.
+
+Let $L\ge1$ with $hL\lesssim1$, and let the angular operator
+$\Phi$ act on the degree-$l$ spherical harmonics by $\phi(l/L)$,
+where $\phi$ is real, Lipschitz and supported in $[0,1]$ on the
+nonnegative half-line. Given a radial profile $u$ and a unit spinor
+$e$, define the finite-rank map
+\[
+ X(u,e)f(r\omega)=r^{-1}u(r)e(\Phi f)(\omega),
+ \qquad f\in L^2(S^2).
+\]
+Use a fixed number of pairs $A_j=X(u_j,e_j)$, $B_j=X(v_j,d_j)$.
+All radial profiles are smooth and supported in a fixed compact
+interval $I\Subset(0,\infty)$ containing $r_0$ in its interior.
+For a width $w=hA$ with $A\ge1$ and $w=o(1)$ assume
+\begin{equation}
+ |(h\partial_r)^k u_j|+|(h\partial_r)^k v_j|
+ \lesssim w^{-1/2}(1+|r-r_0|/w)^{-2},\qquad 0\le k\le2 .
+ \label{eq:shape}
+\end{equation}
+Assume fixed spectral separation at the two ends. For some $\nu>0$,
+\begin{equation}
+ \|(1+|P|)\one_{P\ge-\nu} A_j\|_{\HS}
+ +\|(1+|P|)\one_{P\le\nu} B_j\|_{\HS}=\smallerr .
+ \label{eq:gap}
+\end{equation}
+Here $\smallerr$ denotes a bound by every fixed positive power of
+$h$. With bounded complex numbers $c_j$ require the exact identity
+\begin{equation}
+ \sum_j c_j \langle e_j,d_j\rangle\,\overline{u_j(r)}v_j(r)=0
+ \quad\text{for each } r .
+ \label{eq:aligned}
+\end{equation}
+Inner products are conjugate-linear in the first entry. In particular
+\[
+ \sum_j c_j A_j^* M B_j=0
+ \quad\text{for every bounded scalar multiplier }M(x).
+\]
+This is an operator identity on the angular input space. No radial
+symmetry of $M$ is needed.
+
+\begin{theorem}\label{thm:main}
+Under the companion inputs specified below, some $\delta>0$ gives
+\begin{align}
+ \J(\gamma)&=\sum_j c_j\big\{\pair{\gamma A_j}{P B_j}
+                         -\pair{P A_j}{\gamma B_j}\big\},\notag\\
+ |\J(\gamma)|&\ \lesssim\ h^{-1+\delta}(1+hL\sqrt A).
+ \label{eq:main}
+\end{align}
+The constants are uniform in the minimizer and the allowed profiles
+with the indicated bounds. In particular one gets $O(h^{-1+\delta})$
+when $hL\sqrt A\lesssim1$.
+\end{theorem}
+
+For equal spinors within each pair, a common envelope, and carriers
+$p_j,s_j=p_j+K$ in units of $1/h$, condition \eqref{eq:aligned}
+amounts to $\sum c_j=0$ when the common product is nonzero.
+For orthogonal spinors within one pair it is automatic.
+The commutator in \eqref{eq:main} retains the full action of $P$,
+including the derivatives of the envelope. The conclusion concerns
+a separated part of the response. There is no assertion here about
+the complete sharp-ball exchange error.
+
+
+\section{The scalar equation for the original minimum}
+
+The inputs are the energy estimate and the local spectral estimates
+of E, and the variation, regularity and pressure arguments of
+N, \S\S4--8. The latter are applied to a symmetrized minimum.
+Those arguments use only kinetic minimality at the prescribed density
+and the physical estimates on that density. In particular no secondary
+minimization of the pair interaction is required here.
+
+Average $\gamma$ over constant spin rotations, conjugation and
+independent signs on the components of the open positive-density
+set away from the origin, as in N, \S5. Call the result $\bar\gamma$.
+The same construction may start from any convex combination of a
+fixed finite list of minima at that density with positive weights.
+The sign argument in N shows that the kinetic energy is preserved,
+including for infinitely many components. The averaged operator is
+real, scalar in spin and block diagonal by components.
+
+Write $m=h^3\rho_\gamma=h^3\rho_{\bar\gamma}$, $q=h^3\rho_Q$ for
+spin-summed densities in the scaled coordinates. On each component
+the occupied spatial orbitals $f_i$ of $\bar\gamma$ satisfy
+\begin{equation}
+ (-h^2\Delta/2+\mathcal V)f_i=-D_i f_i/2,\qquad
+ \mathcal V=U_m+\frac{h^2\Delta\sqrt m}{2\sqrt m}.
+ \label{eq:orbital}
+\end{equation}
+Here $U_m$ is the scalar in N, \S5, and $D_i$ vanishes on all
+fractional columns. We use this weak equation on the good open sets
+of N, where $m$ is bounded below and $U_m$ bounded. For fixed $h$
+one has $m\in H^2_{\rm loc}$, hence $\mathcal V\in L^2_{\rm loc}$
+there. Let $H=-h^2\Delta/2+\mathcal V$ on compactly supported smooth
+spinor tests in these open sets.
+
+\begin{lemma}\label{lem:lift}
+The scalar potential obtained from the average works for each
+original minimum in the list. For two such tests $a,b$ one has
+\begin{equation}
+ \langle \gamma a,Hb\rangle-\langle Ha,\gamma b\rangle=0 .
+ \label{eq:comm}
+\end{equation}
+\end{lemma}
+\begin{proof}
+A vector in $\ker\bar\gamma$ belongs to $\ker\gamma$. Indeed its
+nonnegative quadratic form in the transformed copies of each
+original minimum has zero integral. The form is continuous in all
+symmetries, including the product topology of the signs, by square
+summability of the component restrictions of the vector. Every open
+neighbourhood of the identity has positive probability. Evaluating
+at the identity and using positivity proves the assertion. The same
+argument for $1-\gamma$ gives the corresponding inclusion at full
+occupation.
+
+Let $F=\one_{\{1\}}(\bar\gamma)$ and $D=\one_{(0,1)}(\bar\gamma)$.
+Thus $\gamma=F+D\gamma D$. By \eqref{eq:orbital}, $DHa=DHb=0$
+since every fractional orbital has zero multiplier. A compact test
+support can be covered by finitely many component neighbourhoods,
+so the weak identities apply by a partition of unity.
+On the finite full block the real diagonal eigenvalues $-D_i/2$
+cancel term by term in \eqref{eq:comm}. No extension of $H$ across
+density zeros is used.
+\end{proof}
+
+\head{Quantitative input on a fixed annulus.}
+Put $U=\gamma-Q$ and $S=Q(1-\gamma)Q+(1-Q)\gamma(1-Q)$.
+Choose $\sigma>0$ small enough that for each required minimum
+\begin{equation}
+ U^2\le S,\qquad h\Tr |P|S+\alpha+\epsilon\lesssim h^{4\sigma}.
+ \label{eq:cost}
+\end{equation}
+The inequality follows from $\gamma^2\le\gamma$. The trace estimate
+is E in TF units, and $\alpha,\epsilon$ are the two budgets of
+N, \S7, at $B=1$, with a fixed sufficiently large enlargement
+containing $I$. The same bounds apply to the averaged minimum.
+All traces with positive weights are form traces.
+
+On the annulus over $I$ take a real smooth mask $0\le\xi\le1$,
+supported away from the marked cells and equal to one off their fixed
+$h$-enlargement. Its support lies where the pressure cutoff of N
+equals one. The marked-cell count in N gives
+\begin{equation}
+ |\supp(1-\xi)|\lesssim h^{2+4\sigma},\qquad
+ |(h\nabla)^k\xi|\lesssim1\quad (k\le2)
+ \label{eq:mask}
+\end{equation}
+on this annulus. One can smooth the complement of a slightly larger
+union at scale $h$. In a neighbourhood of the masked test supports
+$c\le m,q\le C$, $|h\nabla\log q|\le C$.
+
+For $Q$ the reference identity from N gives
+$V=U_q+h^2\Delta\sqrt q/(2\sqrt q)$. Set
+$a=h\nabla\log\sqrt{m/q}$. On the good region,
+\begin{align}
+ \mathcal V-V
+ &= c_0+R+T+\tfrac h2\dv a
+             +\tfrac12(h\nabla\log q)\cdot a+\tfrac12|a|^2,
+ \label{eq:delta}\\
+ \|a\|_2+\|R\|_2&\lesssim h^{1+2\sigma},
+ \qquad \|\nabla T\|_2\lesssim h^{2\sigma}.
+ \label{eq:bounds}
+\end{align}
+The first line follows by differentiating $\sqrt m=\sqrt q\sqrt{m/q}$,
+using $U_m-U_q=c_0+R+T$ on this region. The estimates on $a$ and
+$R=R_0+R_1$ are the splitting and pressure bounds of N, \S8.
+Crucially $T$ is defined on the entire annulus. For its last bound
+use the construction in N, not just the size of the kernels. The
+nonsmooth part is a sum of first derivatives of the Newton potential
+applied to sources of total $L^2$ norm $O(\sqrt\epsilon)$.
+Their further derivatives are bounded on $L^2$ by the Fourier
+multiplier formula. The smooth part has gradient $O(h\epsilon)$.
+All constants in the scalar potential can be ignored in
+\eqref{eq:comm}.
+
+
+\section{Control of the two ends}
+
+For a column operator $X$ write $|X(x)|_2$ for the Euclidean norm
+of its row, summing over columns and physical spin. Throughout this
+section $X$ is any one of $A_j,B_j$. Put
+\[
+ b=L/\sqrt w,\qquad t=h^{-1/2+2\sigma},\qquad
+ X^\circ=\xi X,\qquad Z_X=(1-\xi)X .
+\]
+The angular addition formula and its gradient version give
+\begin{align}
+ \|X\|_{\op}+\|PX\|_{\op}&\lesssim1,\notag\\
+ |X(x)|_2+|h\nabla X(x)|_2+|(PX)(x)|_2&\lesssim b,\notag\\
+ \|Z_X\|_{\HS}+\|PZ_X\|_{\HS}&\lesssim b h^{1+2\sigma}\lesssim t.
+ \label{eq:rows}
+\end{align}
+Indeed on the degree-$l$ harmonics the sums of squares for values
+and angular gradients are $(2l+1)/(4\pi)$ and $l(l+1)$ times this
+quantity. For $PX$ the angular term carries $h^2l(l+1)$, uniformly
+bounded here. Use \eqref{eq:shape} in the reduced radial norm
+for the operator bounds and \eqref{eq:mask} also for derivatives
+in the last line. The row bounds hold for $X^\circ$ as well.
+
+The spectral gap and \eqref{eq:cost} imply
+\begin{equation}
+ \|U X\|_{\HS}+\|U P X\|_{\HS}\lesssim t,\qquad
+ \||P|^{1/2}U\|_{\HS}\lesssim t .
+ \label{eq:cost-hs}
+\end{equation}
+For the first two terms project the input to $|P|\ge\nu$ and
+use $\|U\one_{|P|\ge\nu}\|_{\HS}^2\le\nu^{-1}\Tr|P|S$.
+The remaining input is negligible by \eqref{eq:gap}.
+For the last term use $U^2\le S$ and positive spectral truncations.
+
+Since $[Q,P]=0$, replacing $A_j,B_j$ by $A_j^\circ,B_j^\circ$
+in the commutator costs $O(t^2)$. Indeed expand in the two
+$Z$ terms with $U$ in place of $\gamma$. If only one end has
+a $Z$, put $U$ on the unchanged end and use \eqref{eq:cost-hs}.
+If both ends have $Z$ use $\|U\|_{\op}\le1$ and \eqref{eq:rows}.
+
+Set
+\[
+ F_j=\gamma A_j^\circ-A_j^\circ,\qquad
+ G_j=\gamma B_j^\circ .
+\]
+For either residual $Y=F_j,G_j$ we claim
+\begin{align}
+ \|Y\|_{\HS}+\|h\nabla Y\|_{\HS(I)}&\lesssim t,\notag\\
+ |Y(x)|_2&\lesssim h^{-3/2}\quad\text{on the masked supports}.
+ \label{eq:res}
+\end{align}
+In the first line the derivative is restricted to the annulus over
+$I$. Write $F_j=UA_j^\circ+(Q-1)A_j^\circ$ and
+$G_j=UB_j^\circ+QB_j^\circ$. The $U$ terms have norm $O(t)$
+both in $L^2$ and after $|P|^{1/2}$, by \eqref{eq:cost-hs} and
+\eqref{eq:rows}. For the other terms use \eqref{eq:gap} and the
+graph norm estimate on $Z_X$. On a fixed annulus
+\[
+ \|h\nabla f\|_{L^2(I)}\lesssim\|(1+|P|)^{1/2}f\|_2 .
+\]
+For instance, on a larger smooth cutoff the local $H_h^2$ bound by
+$\|f\|_2+\|Pf\|_2$ follows by the local kinetic identity and the
+Laplacian estimate. Interpolate with the $L^2$ bound as in N,
+\S10, and sum over columns. Finally
+$|(\gamma X^\circ)(x)|_2^2\le C\rho_{\gamma^2}(x)
+\le C\rho_\gamma(x)$ by the operator bound, and $m$ is bounded
+on the masked supports. This proves \eqref{eq:res}.
+
+\section{A slowly varying scalar on the angular input}
+
+The term $T$ in \eqref{eq:delta} calls for a separate argument.
+Its gradient can be small without $T$ having the $L^2$ norm
+of $R$.
+
+\begin{lemma}\label{lem:angular}
+For multiplication by $f\in H^1(S^2)$,
+\begin{equation}
+ \|[\Phi,f]\|_{\HS}\lesssim\|\nabla_{S^2} f\|_2
+ \label{eq:angular}
+\end{equation}
+with constant independent of $L$.
+\end{lemma}
+\begin{proof}
+For the zonal kernel $K$ of $\Phi$ one has
+\[
+ \iint|\omega-\omega'|^2 |K(\omega,\omega')|^2\dd\omega\dd\omega'
+   =\sum_{i=1}^3\|[\omega_i,\Phi]\|_{\HS}^2\lesssim 1 .
+\]
+Multiplication by a coordinate takes degree $l$ to degrees
+$l\pm1$. Adjacent values of $\phi(l/L)$ differ by $O(L^{-1})$
+and the contributing harmonics have total dimension $O(L^2)$.
+For two fixed points at angle $\alpha$, average their squared
+difference in $f$ over simultaneous uniform rotations. Integration
+of the gradient on a shortest arc followed by Cauchy--Schwarz
+bounds the average by $\alpha^2\|\nabla_{S^2}f\|_2^2/(4\pi)$,
+since each point of the arc is uniformly distributed. The angle
+is at most $\pi/2$ times the chord. Apply this to the squared
+commutator kernel using rotation invariance of $|K|^2$.
+Smooth approximation gives the result in $H^1$.
+\end{proof}
+
+
+Let $C$ denote multiplication on $S^2$ by the radial average
+\[
+ f(\omega)=\frac1{2w}\int_{r_0-w}^{r_0+w} T(r\omega)\dd r .
+\]
+Thus $\|\nabla_{S^2} f\|_2\lesssim w^{-1/2}\|\nabla T\|_2$.
+We claim
+\begin{equation}
+ \|T X^\circ-X^\circ C\|_{\HS}
+ \lesssim (L\sqrt w+w^{-1/2})h^{2\sigma}
+ =t\,(hL\sqrt A+A^{-1/2})
+ \quad\text{up to a constant}.
+ \label{eq:slow}
+\end{equation}
+First replace $T$ on the left of $X^\circ$ by the radial extension
+of $f$. For almost every direction the squared pointwise difference
+is bounded by
+\[
+ (|r-r_0|+w)\int_I|\partial_r T(s\omega)|^2\dd s .
+\]
+Integration with the squared envelope from \eqref{eq:shape} costs
+$O(w)$. The angular row contributes $O(L^2)$ to the squared norm.
+For the remaining term commute $f$ through the scalar mask and
+the radial factor, then apply Lemma~\ref{lem:angular}. This gives
+\eqref{eq:slow} with the same $C$ for all profiles and spinors.
+
+\section{Proof of the response bound}
+
+Use Lemma~\ref{lem:lift} on all columns of the masked tests.
+The masked commutator in Theorem~\ref{thm:main} equals the negative
+of the corresponding commutator with $\mathcal V-V$.
+The constant $c_0$ cancels separately. For the other terms write
+$\gamma A_j^\circ=A_j^\circ+F_j$, $\gamma B_j^\circ=G_j$.
+The term without a residual cancels in the sum by
+\eqref{eq:aligned}, since the same mask is used on both ends.
+This also holds for weak scalar derivatives by smooth testing.
+
+For $R$ and $(h\nabla\log q)\cdot a$ the residual products are
+bounded by $C h^{1+2\sigma} b t$ using the rows of the masked
+tests and the $L^2$ norms in \eqref{eq:res}. For $h\dv a$ integrate
+by parts and put the scaled derivative on either factor. The same
+bound follows. This integration is legitimate at fixed $h$ because
+$a$ is locally $H^1$ on the good sets and the test times the residual
+is compactly supported there in $H^1$. For $|a|^2$ the bound is
+$C h^{2+4\sigma} b h^{-3/2}$ by the second line of \eqref{eq:res}.
+Both estimates are $O(t^2)$ as $b\lesssim h^{-3/2}$.
+
+For the remaining scalar $T$ first replace every occurrence of
+$T X^\circ$ by $T X^\circ-X^\circ C$ in the commutator. Indeed
+\[
+ \pair{\gamma A_j^\circ}{B_j^\circ C}
+       -\pair{A_j^\circ C}{\gamma B_j^\circ}=0
+\]
+by cyclicity for bounded real $C$. Truncating $f$ gives the
+same identity for the stated $C$, since the finite harmonic
+rows give Hilbert--Schmidt convergence for $L^2$ convergence
+of the multiplier at fixed $h$. Now the term without a residual
+is zero because
+\[
+ \sum_j c_j (A_j^\circ)^*T B_j^\circ=0,\qquad
+ \sum_j c_j (A_j^\circ)^* B_j^\circ=0 .
+\]
+The other terms cost $O(t^2(1+hL\sqrt A))$ by \eqref{eq:slow}
+and \eqref{eq:res}. Adding the mask error proves \eqref{eq:main}
+with $\delta=4\sigma$. \hfill$\square$
+
+\begin{cor}\label{cor:two}
+For two one-body kinetic minima $\gamma_1,\gamma_2$ at the
+\emph{same} physical density the bound \eqref{eq:main} holds for
+$\J(\gamma_1-\gamma_2)$ even without \eqref{eq:aligned}. In
+particular it holds for a single pair of arbitrary profiles and
+spinors subject to the shape and gap assumptions.
+\end{cor}
+\begin{proof}
+Start with their equal mixture in Lemma~\ref{lem:lift}. The scalar
+field and the mask are then common to both equations. Every term
+without a residual is identical in the two expansions and cancels
+upon subtraction. All other bounds hold separately.
+\end{proof}
+
+
+\section{Removing the commutator at wavelength resolution}
+
+The following form tests the actual matrix elements. Let $J_-,J_+$
+be fixed compact momentum intervals. In the reduced radial channel
+write
+\[
+ W_l(r)=V(r)+\frac{h^2l(l+1)}{2r^2},\quad
+ P_l=-h^2\partial_r^2/2+W_l,\quad E_l(p)=p^2/2+W_l(r_0).
+\]
+Assume $E_l(p)\le-2\nu$ on $J_-$ and $E_l(q)\ge2\nu$ on $J_+$
+for all $l\le L$. Take a real $\chi\in C^\infty_c(I^\circ)$ equal
+to one near $r_0$. For $a\in C^\infty_c(J_-^\circ)$ define
+\[
+ u_h[a](r)=h^{-1/2}\chi(r)\check a((r-r_0)/h),\qquad
+ \check a(t)=(2\pi)^{-1/2}\int e^{ipt}a(p)\dd p
+\]
+and use the same convention on $J_+$. The maps
+$X_a=X(u_h[a],e)$, $X_b=X(u_h[b],d)$ use fixed spinors within
+each test.
+
+\begin{lemma}\label{lem:band}
+These maps satisfy \eqref{eq:shape} with $A=1$ and
+\eqref{eq:gap}. Each bound to a fixed order uses only finitely
+many seminorms of the profiles on the fixed momentum intervals.
+\end{lemma}
+\begin{proof}
+Decay in \eqref{eq:shape} follows by integration by parts. For
+clarity we justify the spectral assertion without a sharp functional
+calculus expansion. Denote the map $a\mapsto u_h[a]$ by $T_h$.
+Taylor expansion on $I$ gives, for each $N$,
+\begin{equation}
+ P_l T_h a=T_h\Big(E_l a+
+        \sum_{n=1}^{N-1}h^n D_{l,n}a\Big)+O_{L^2}(h^N),\qquad
+ D_{l,n}=\frac{W_l^{(n)}(r_0)}{n!}(i\partial_p)^n .
+ \label{eq:taylor}
+\end{equation}
+The derivatives of $W_l$ are uniformly bounded there. Terms
+differentiating $\chi$ are negligible to all orders by rapid decay,
+and the Taylor remainder uses the $L^2$ norm of $t^N\check a(t)$.
+
+Choose a smooth compactly supported spectral cutoff $\psi$ equal
+to one near all the indicated $E_l(p)$ on the chosen side and
+supported in the corresponding open half-line beyond $\pm\nu$.
+Construct $a_0(s)=e^{isE_l}a$ and, for $1\le j<N$,
+\[
+ \partial_s a_j=iE_l a_j+
+          i\sum_{n=1}^j D_{l,n} a_{j-n},\qquad a_j(0)=0 .
+\]
+Each $a_j(s)$ is the same exponential times a polynomial in $s$
+with smooth coefficients supported in the original interval.
+For $j>0$ the constant term vanishes. By \eqref{eq:taylor},
+$T_h\sum_{j<N}h^j a_j(s)$ solves the evolution with generator
+$iP_l$ up to an $L^2$ error bounded by $C_N h^N(1+|s|)^{C_N}$.
+Unitarity and time integration give the same type of bound on
+its difference from $e^{isP_l}T_h a$ for both signs of $s$.
+Integrate against the rapidly decreasing Fourier weight for $\psi$.
+All positive powers of $s$ give derivatives of $\psi$ which vanish
+on the energy support. Hence $(1-\psi(P_l))T_h a=O_{L^2}(h^N)$.
+Apply the same result to the profiles on the right of
+\eqref{eq:taylor} for the graph norm. Summation over $O(L^2)$
+channels costs only a fixed power. All bounds use finite seminorms
+at each prescribed order.
+\end{proof}
+
+For a smooth kernel $B(p,q)$ compactly supported in
+$J_-^\circ\times J_+^\circ$, define $\mathcal M_\gamma(B)$ by
+linear extension from
+\[
+ B(p,q)=\overline{a(p)}b(q),\qquad
+ \mathcal M_\gamma(B)=\Tr_{S^2} X_a^*\gamma X_b .
+\]
+Indeed extend the kernel by zero on a larger rectangle, expand in
+a Fourier series and multiply by one-variable smooth cutoffs
+equal to one on the projected support and supported inside the
+intervals. The resulting product profiles have seminorms growing
+at most polynomially in their frequency indices and the coefficients
+decrease faster than every power. Equivalently one pairs $B$
+directly with the continuous function obtained by inserting the
+two cutoff plane waves in the displayed trace at fixed $h$.
+A finite sum of kernels can use different intervals and spinors,
+with the same $\chi,\Phi,r_0$ throughout.
+
+
+\begin{theorem}\label{thm:wavelength}
+Put $\Delta(p,q)=(q^2-p^2)/2$. With the above conventions,
+\begin{align}
+ |\mathcal M_{\gamma_1-\gamma_2}(B)|
+    &\lesssim_B h^{-1+\delta},\label{eq:unweighted}\\
+ \left|\sum_j\mathcal M_\gamma(B_j)\right|
+    &\lesssim_B h^{-1+\delta}\quad\text{if}\quad
+ \sum_j\langle e_j,d_j\rangle
+       \int_{\R}\frac{B_j(p,p+K)}{\Delta(p,p+K)}\dd p=0
+       \quad(K\in\R).
+ \label{eq:marginal}
+\end{align}
+The first estimate is for any two kinetic minima at the same
+physical density. In the second, quotients are extended by zero
+off their supports. The exponent may be decreased.
+\end{theorem}
+\begin{proof}
+Expand $B/\Delta$ into products as above. In \eqref{eq:marginal}
+the sum of the corresponding radial products, including the spin
+factors, is exactly zero. Indeed it is
+$\chi(r)^2/(2\pi h)$ times the integral in $K$ of the stated
+marginal times $e^{iK(r-r_0)/h}$. Thus the proof of
+Theorem~\ref{thm:main} applies to the whole series, cancelling
+the leading terms after summation. The estimates for all remaining
+terms need only finitely many seminorms by Lemma~\ref{lem:band}.
+Absolute convergence at fixed $h$ justifies every cancellation.
+For \eqref{eq:unweighted} use Corollary~\ref{cor:two} termwise.
+
+It remains to calculate the commutator. Use $U=\gamma-Q$ in it.
+In each diagonal angular channel replace $P_l T_h a$ by
+$T_h(E_l a)$, and likewise for $b$. By \eqref{eq:taylor} the
+errors have Hilbert--Schmidt norm $O(hL)$. Their partners
+$U X_a,U X_b$ have norm $O(t)$ by \eqref{eq:cost-hs}.
+Hence the total error is $O_B(hLt)$. The potential and centrifugal
+terms $W_l(r_0)$ cancel for each channel, even if the minimum mixes
+angular momenta. The resulting kernel is exactly
+$\Delta(B/\Delta)=B$, and $\mathcal M_Q(B)=\smallerr$ by
+Lemma~\ref{lem:band}. Now $hLt\lesssim h^{-1/2+2\sigma}$, proving
+both assertions after reducing $\sigma$ if needed.
+\end{proof}
+
+
+\section{A common scalar response across angular tests}
+
+There is also a useful description of what remains when
+\eqref{eq:aligned} fails. Define, in the fixed annulus,
+\[
+ \Lambda_h(r)=\frac1{4\pi}
+     \int_{S^2}\xi(r\omega)^2(\mathcal V-V)(r\omega)\dd\omega .
+\]
+The product is defined by zero elsewhere. The same $\Lambda_h$
+works for all finitely many minima used in Lemma~\ref{lem:lift}.
+
+\begin{prop}\label{prop:scalar}
+With $M_\phi=\sum_l(2l+1)\phi(l/L)^2$, for one pair with no
+alignment assumption,
+\begin{equation}
+ \pair{\gamma A}{PB}-\pair{PA}{\gamma B}
+ =-M_\phi\langle e,d\rangle\int\overline u v\,\Lambda_h\dd r
+       +O\big(t^2(1+hL\sqrt A_{\rm w})\big),
+ \label{eq:scalar}
+\end{equation}
+where $A_{\rm w}=w/h$ denotes the dimensionless width, to distinguish
+it from the first map $A=X(u,e)$.
+\end{prop}
+\begin{proof}
+Retain the leading multiplier in the proof of
+Theorem~\ref{thm:main}. The addition formula gives exactly the
+displayed integral with the negative sign. We verify that neither
+the subtraction of the constant nor the angular insertion in
+\eqref{eq:slow} changes this leading term beyond the stated error.
+
+For the angular multiplier $C$ from Section~4, use
+$T=\widetilde W-c_0-R$ on the entire annulus as constructed in N.
+The truncated pressure $\widetilde W$ and $c_0$ are bounded there.
+Taking the radial averages gives $C=C_1+C_2$ with
+$\|C_1\|_\infty\lesssim1$, $\|C_2\|_{L^2(S^2)}\lesssim
+w^{-1/2}h^{1+2\sigma}$. Consequently
+\[
+ \|(1-\xi) X C\|_{\HS}
+ \lesssim\|Z_X\|_{\HS}+L\|C_2\|_{L^2(S^2)}\lesssim t .
+\]
+For the second term use the angular addition formula and the radial
+$L^2$ bound. The same reasoning applies to $c_0$ in place of $C$.
+For either multiplier $C'$ one has
+$\Tr A^*B C'=\smallerr$ by \eqref{eq:gap}, since
+$A^*B$ has trace norm $\smallerr$ by splitting at $Q$ and
+the compression of $C'$ to degrees at most $L$ has polynomial norm.
+In the masked trace the omitted factor $1-\xi^2$ costs $O(t^2)$
+by Cauchy--Schwarz, since $(1-\xi^2)^{1/2}$ is supported on the
+same exceptional set and satisfies the same undifferentiated
+estimates as $1-\xi$. This proves \eqref{eq:scalar}.
+\end{proof}
+
+Thus arbitrary angular cutoffs can be compared after weighting
+their leading terms by $M_\phi$. For the wavelength tests in
+Section~6, the same division by $\Delta$ gives the explicit formula
+\[
+ \mathcal M_\gamma(B)=-\frac{M_\phi\langle e,d\rangle}{2\pi h}
+ \int\chi^2\Lambda_h(r)
+ \int e^{iK(r-r_0)/h}
+       \left(\int\frac{B(p,p+K)}{\Delta(p,p+K)}\dd p\right)
+ \dd K\dd r+O_B(h^{-1+\delta}).
+\]
+The scalar field here is recovered from the variational equations.
+No estimate on all its oscillatory averages at the target precision
+is implicit in this representation.
+
+
+\section{Test on the coherent rotations}
+
+We apply Theorem~\ref{thm:main} to the test functions used in
+\emph{A fixed-density obstruction at a sharp ball}. This comparison
+evaluates the same observable on two auxiliary trial states.
+Their prescribed density is the screened density $\rho_Q$.
+The physical-density theorem above does not use their admissibility
+at a physical density.
+
+Choose $k=\sqrt{-2V(r_0)}=1/2$ and
+\[
+ p_1=k/4,\quad p_2=3k/4,\quad s_i=p_i+k,\qquad
+ c_1=1,\quad c_2=-1,\qquad L=\tfrac12 h^{-15/16}.
+\]
+Take a nonzero $\phi$ as above. Use $e_i=d_i$ the two standard
+spinors and $A\asymp h^{-1/128}$ with $4kA$ an odd multiple of
+$\pi$. For $z=(r-r_0)/h$ let
+\[
+ u_i=(hA)^{-1/2}\psi(z/A)e^{ip_i z},\qquad
+ v_i=i_{\rm c}(hA)^{-1/2}\psi(z/A)e^{is_i z},
+ \qquad i_{\rm c}=\sqrt{-1},
+\]
+where $\psi(y)=\psi_0(y)+\psi_0(y-4)$, $\psi_0$ real and smooth
+supported in $(-1,1)$, $\|\psi_0\|_2^2=1/2$. Each pair is exactly
+orthonormal by the opposite phases on the two copies.
+The common product gives \eqref{eq:aligned}, while
+$hL\sqrt A\asymp h^{15/256}$. To check \eqref{eq:gap}, conjugate
+$P_l-E_l(p)$ by the carrier in $y=z/A$. The resulting operator
+\[
+ -\partial_y^2/(2A^2)-i_{\rm c}p\partial_y/A
+       +W_l(r_0+hAy)-W_l(r_0)
+\]
+has coefficients of size $O(A^{-1})$ with all fixed derivatives
+on the support. Its $n$th power applied to $\psi$ is $O_n(A^{-n})$
+in norm. All four carrier energies stay a fixed distance on the
+required sides of zero. The spectral theorem with one extra power
+proves the graph norm bound after summing over channels.
+
+Define $M_\phi=\sum_l(2l+1)\phi(l/L)^2\asymp L^2$. The two trial
+matrices of the companion construction have
+$\Gamma_\pm=(1-\eta)P^\pm+\eta R_0$, $\eta=h^{100}$, with a common
+correction $R_0$. In every tested channel $P^\pm$ rotates the
+occupied $u_i$ into $\cos\theta\,u_i\pm c_i\sin\theta\,v_i$,
+where $\theta=h^{9/16}$, from an initial projection $Q^0$ with
+$\|Q^0-Q\|_1=\smallerr$ in trace norm. The packet $v_i$ is
+initially empty. All tested channels satisfy
+$h\sqrt{l(l+1)}\le h^{1/16}$ for small $h$.
+
+For the cross operator $v_i u_i^*+u_i v_i^*$ its contribution
+to the commutator on $u_i,v_i$ equals
+\[
+ \langle v_i,P_l v_i\rangle-\langle u_i,P_l u_i\rangle
+       =(s_i^2-p_i^2)/2 .
+\]
+The common real envelope cancels the rest of the kinetic energy
+and the entire multiplication term. The diagonal changes cost at
+most $C M_\phi\theta^2$ by bounded packet graph norms. The initial
+projection costs $\smallerr$ by commutation of $Q$ with $P$,
+and the common correction costs $O(\eta M_\phi)$ individually.
+Consequently
+\begin{equation}
+ \J(\Gamma_\pm)=
+ \pm (1-\eta)\sin\theta\cos\theta\,M_\phi\,2k^2
+          +O(M_\phi(\theta^2+\eta))+\smallerr .
+ \label{eq:witness}
+\end{equation}
+The difference is exactly twice the displayed positive main
+term. In particular each absolute value has order
+$h^{9/16-15/8}=h^{-21/16}$, exceeding the necessary bound
+$O(h^{-1+\delta})$ for every physical-density kinetic minimum.
+
+This excludes that coherent commutator signal, including for
+minima without spin or spatial averaging. It does not exclude
+a different combination of rotations that cancels in these tests.
+For the two auxiliary trials, equality of the kinetic energies
+holds between the trials. Their kinetic excess over $Q$ is strictly
+positive, of order $h^{-3/4}$ in TF units, as proved in the
+companion construction.
+
+\head{References and scope.}
+E is \emph{Global spectral excess of a neutral atom} in the main
+preprint. N is the companion \texttt{Nonradial-Exchange.tex}.
+The rotations and density repair are from
+\texttt{Interface-Obstruction.tex}. The finite checks concern
+algebra, angular weights, spectral phases and powers. The
+infinite-dimensional estimates use the stated analytic inputs.
+Neither a bound through a closing spectral gap nor a treatment of
+the full ordered pair observable is supplied by these tests.
+\end{document}

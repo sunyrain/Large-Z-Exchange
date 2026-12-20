@@ -1,0 +1,603 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Hydrogen occupation spectra on a nuclear ball},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Hydrogen occupation spectra on a nuclear ball}{title}
+\noindent{\color{navy}\LARGE\bfseries Hydrogen occupation spectra on a nuclear ball\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Angular asymptotics and convergence to the optimal quasi-free distance\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts identified below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\br}[2]{|#1\rangle\langle #2|}
+\newcommand{\scaleZ}{L_Z}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+
+\section{Reference and physical occupations}\label{sec:results}
+Use nuclear coordinates $x=Zx_{\rm ph}$ and fix $D=B_R(0)$, $0<R<\infty$. Denote by $D$ also the restriction or extension by zero. On $\HH=L^2(\R^3;\CC^2)$ and $\KK=L^2(D;\CC^2)$ put
+\[
+ H=-\tfrac12\Delta-|x|^{-1},\qquad
+ \Pi=\one_{\{H<0\}},\qquad \Gamma=\Pi D,\qquad C=\Gamma^*\Gamma .
+\]
+All negative hydrogen shells are included, and $H$ acts identically on the two spins. Eigenvalues of a positive compact matrix are numbered in decreasing order, starting at one and counting multiplicities. Write $\lambda_{\ell,k}$ for the $k$-th eigenvalue of $C$ on a \emph{single} spherical harmonic with angular momentum $\ell$ and a single spin. The full list $\lambda_j(C)$ combines both spins and all magnetic multiplicities.
+
+\begin{theorem}[Proposed spectrum of the compressed hydrogen projection]\label{thm:hydrogen}
+Uniformly for $\ell\ge0$ and $k\ge1$, with $w=\ell+2(k-1)$,
+\begin{equation}
+ -\log\lambda_{\ell,k}=4w\log(w+2)+O_R(w+1).
+ \label{eq:channel}
+\end{equation}
+In particular,
+\begin{equation}
+ \boxed{\qquad -\log\lambda_j(C)=\tfrac43(3j)^{1/3}\log j+
+                      O_R(j^{1/3}).\qquad}
+ \label{eq:sorted}
+\end{equation}
+\end{theorem}
+We use the radial hydrogen decomposition and first-order factors in \emph{Nuclear-State} [U], Section 3, and the regular solution in \emph{Fock-Response} [F], Section 3. The proof of Theorem~\ref{thm:hydrogen} is independent of the many-body response estimates.
+
+\head{Measured occupations.}
+Let $\rho_Z$ be the local Fock state of any ground-state ensemble of the neutral atom with $Z$ electrons, a point nucleus and no external field. The scaled Hamiltonian is $\sum_i H_i+ Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}$. Write $G$ for its one-body matrix on $\KK$, and $G_{\sigma\sigma}$ for the compression to either spin in any fixed orthonormal spin basis. Put $\scaleZ=\log Z/\log\log Z$ for sufficiently large $Z$.
+
+\begin{theorem}[Proposed spectral ranges of the true covariance]\label{thm:true}
+For fixed $0<\alpha<2/3$,
+\begin{equation}
+ \rank\one_{\{G\ge Z^{-\alpha}\}}
+ =\frac13\left(\frac\alpha4\scaleZ\right)^3(1+o(1)).
+ \label{eq:count}
+\end{equation}
+For fixed $0<\beta<1/5$ and all sufficiently large $Z$,
+\begin{equation}
+ \lambda_j(G)\ge\lambda_j(G_{\sigma\sigma})
+       \ge c_R Z^{-2}j^{-8/3},
+       \qquad 1\le j\le Z^\beta .
+ \label{eq:lower}
+\end{equation}
+These estimates are uniform over the ground-state ensembles.
+\end{theorem}
+For example, at $j=\floor{Z^\beta}$ with $0<\beta<1/5$, the reference eigenvalue decays faster than every inverse power of $Z$, while the measured eigenvalue has a polynomial lower bound. We give no matching upper bound in this range. The estimate \eqref{eq:lower} uses the opposite-spin column of the pair response in \emph{Pair-Trace} [P] and \emph{Mode-Response} [M].
+
+\head{Optimal distance.}
+Let $\rho(B)$ be the gauge-invariant quasi-free state with one-body matrix $B$ and let $d_Z=\inf_B\|\rho_Z-\rho(B)\|_1$ over trace-class positive contractions. Use the full trace norm. By [F] the limit $d_R=\lim_{Z\to\infty} Z d_Z$ exists at every fixed $R$ and is strictly positive. In the next theorem the subscripts $Z$ and $R$ refer respectively to the finite-charge distance and the limiting coefficient.
+
+\begin{theorem}[Proposed fixed-radius rate]\label{thm:quant}
+For each $0<\eps<1/6$, uniformly over the neutral ground states and all sufficiently large $Z$,
+\begin{equation}
+ -C_{R,\eps}Z^{-1/6+\eps}
+ \le Z d_Z-d_R\le C_R\left(\frac{\log\log Z}{\log Z}\right)^{5/2}.
+ \label{eq:quant}
+\end{equation}
+The upper estimate holds with an explicit choice of the admissible direction space, namely the modes of $G$ with eigenvalues at least $Z^{-1/3}$.
+\end{theorem}
+This last estimate uses the full expansion in [F], the hydrogenic output equation of \emph{Cusp-Response} [C] and the translated derivative bounds in [M]. In Section~\ref{sec:natural} we also obtain optimal orbital approximation order for the leading eigenmodes of $C$.
+
+\section{Radial solutions and their normalization}\label{sec:radial}
+Use radial measure $\dd r$ after multiplication by $r$. In channel $\ell$, the radial operator and its regular solution are
+\begin{align}
+ H_\ell&=-\tfrac12\partial_r^2+\frac{\ell(\ell+1)}{2r^2}-\frac1r,\qquad
+ H_\ell u_\ell(\cdot,z)=z u_\ell(\cdot,z),\nonumber\\
+ u_\ell(r,z)&=r^{\ell+1}\sum_{j\ge0} a_j(z)r^j,\quad
+ a_{-1}=0,\quad a_0=1,\nonumber\\
+ j(j+2\ell+1)a_j(z)&=-2a_{j-1}(z)-2z a_{j-2}(z).
+ \label{eq:regular}
+\end{align}
+The bound energies are $E_n=-1/(2n^2)$, $n>\ell$. Choose positive leading coefficients $d_{\ell n}$ so that $d_{\ell n}u_\ell(r,E_n)$ are the normalized reduced bound states. The nonzero eigenvalues of the compression in this channel are the squares of the singular values of
+\begin{equation}
+ A_\ell:\ell^2(\{n>\ell\})\longrightarrow L^2(0,R),\qquad
+       c\longmapsto \sum_{n>\ell} c_n d_{\ell n}u_\ell(\cdot,E_n).
+ \label{eq:A}
+\end{equation}
+Indeed $A_\ell A_\ell^*$ is precisely that radial compression, by the spectral resolution.
+
+\head{Two useful majorants.}
+For $L\ge1$, induction in \eqref{eq:regular} gives
+\begin{equation}
+ |a_j(z)|\le (6L)^j/j!\quad (|z|\le4L^2),\qquad
+ |a_j(E_n)|\le 3^j/j!.
+ \label{eq:maj}
+\end{equation}
+For the first bound, after division by the desired majorant the two terms cost at most $(2/(6L)+8(j-1)/36)/(j+2\ell+1)$. For the second replace $6L$ by $3$ and $8L^2$ by $1$. This proves entire dependence on $z$ for each bounded radius and convergence in $L^2(0,R)$ locally uniformly in $z$. In particular for $\ell\le c L$,
+\begin{equation}
+ \sup_{|z|\le4L^2}\|u_\ell(\cdot,z)\|_{L^2(0,R)}
+ \le \exp(C_{R,c}L)
+ \label{eq:cauchy}
+\end{equation}
+by summing the exponential series.
+
+\head{Normalization by angular descent.}
+By [U], Section 3, $d_{0n}=2 n^{-3/2}$. For $\ell\ge1$ the factor
+$-\partial_r-\ell/r+1/\ell$ maps the normalized reduced eigenfunction at angular momentum $\ell$ to a solution at $\ell-1$ of norm $\sqrt{\ell^{-2}-n^{-2}}$. Its leading coefficient is $-(2\ell+1)d_{\ell n}$, so
+\[
+ \frac{d_{\ell n}}{d_{\ell-1,n}}
+  =\frac{\sqrt{\ell^{-2}-n^{-2}}}{2\ell+1},\qquad
+ d_{\ell n}=\frac{2^{\ell+1} n^{-3/2}}{(2\ell+1)!}
+        \prod_{i=1}^\ell (1-i^2/n^2)^{1/2}.
+\]
+The product lies between $(\ell!/(\ell+1)^\ell)^{1/2}$ and one. Throughout the proof of \eqref{eq:channel} set $N=\ell+k$. Then uniformly for all $n>\ell$,
+\begin{equation}
+ e^{-cN}n^{-3/2}N^{-2\ell}
+ \le d_{\ell n}\le e^{cN} n^{-3/2} N^{-2\ell}
+ \label{eq:normal}
+\end{equation}
+with an absolute $c$. This follows from $(s/e)^s\le s!\le s^s$ and $\ell\log(N/\ell)\le N$ for $\ell>0$, with the case $\ell=0$ direct.
+
+\section{Matching singular value bounds in a channel}\label{sec:channels}
+We show for $N=\ell+k$, $w=\ell+2(k-1)$,
+\begin{equation}
+ e^{-C_R N}N^{-2w}\le s_k(A_\ell)
+                     \le e^{C_R N}N^{-2w},
+ \label{eq:singular}
+\end{equation}
+where $s_k$ denotes the decreasing singular values. All estimates are uniform in both indices.
+
+\head{Upper estimate by energy interpolation.}
+Put $p=k-1$. Take the vector polynomial in $z$ interpolating $u_\ell(\cdot,z)$ at the energies $E_{\ell+1},\ldots,E_{\ell+p}$. For $p=0$ take the zero polynomial. Denote it by $I(z)$ and write $\omega(z)=\prod_{i=1}^{p}(z-E_{\ell+i})$. For $n>\ell+p$, the interpolation remainder is
+\begin{equation}
+ u_\ell(\cdot,E_n)-I(E_n)=
+ \frac{1}{2\pi i}\int_{|\xi|=4N^2}
+  \frac{u_\ell(\cdot,\xi)}{\xi-E_n}\,
+  \frac{\omega(E_n)}{\omega(\xi)}\dd\xi .
+ \label{eq:interpolate}
+\end{equation}
+This follows from the residues at the target and the nodes, or by applying the scalar formula against $L^2$ tests. On the circle $|\omega(\xi)|\ge (3N^2)^p$. Since $|E_n-E_{\ell+i}|\le 1/(2(\ell+i)^2)$,
+\[
+ |\omega(E_n)|\le (p!)^{-2}\le e^{cN}N^{-2p}.
+\]
+Here the last estimate uses $p\log(N/p)\le N$ for $p>0$. Equations \eqref{eq:cauchy} and \eqref{eq:interpolate} therefore bound the remainder norm by $e^{C_R N}N^{-4p}$. The interpolants all lie in a common space of dimension at most $p$. Use them in \eqref{eq:A} and bound the discarded operator norm by its Hilbert--Schmidt norm. The factor \eqref{eq:normal} and summability of $n^{-3}$ prove the upper estimate in \eqref{eq:singular}.
+
+\head{Moment recovery on the first $k$ shells.}
+Use a unit vector $c$ supported on $n=\ell+i$, $1\le i\le k$. Let $z_i=E_{\ell+i}$, $b_i=c_{\ell+i}d_{\ell,\ell+i}$ and
+\[
+ \mu_j=\sum_{i=1}^k b_i z_i^j,\qquad 0\le j\le p.
+\]
+Some $|b_i|\ge e^{-c_*N}N^{-2\ell}$ by \eqref{eq:normal} and $\max|c_n|\ge k^{-1/2}$. The energy separation satisfies
+\[
+ |z_i-z_h|\ge |i-h|/N^3
+\]
+by integrating the derivative of $-1/(2t^2)$. Hence the denominator of the $i$-th Lagrange polynomial is bounded below by
+\[
+ \prod_{h\ne i}|z_i-z_h|
+  \ge N^{-3p}(i-1)!(k-i)!
+  \ge N^{-3p}p!\,2^{-p}\ge e^{-c_*N}N^{-2p}.
+\]
+Its numerator has sum of absolute coefficients at most $(3/2)^p$. Applying its coefficients to the $\mu_j$ recovers $b_i$, giving
+\begin{equation}
+ \max_{0\le j\le p}|\mu_j|\ge e^{-c_* N}N^{-2\ell-2p}.
+ \label{eq:mom}
+\end{equation}
+
+\head{From moments to Taylor coefficients.}
+Write $F=A_\ell c=r^{\ell+1}\sum_{j\ge0} f_j r^j$. The leading coefficient of $H_\ell^i F$ is $\mu_i$, by the eigenvalue equations. To extract it from $F$, let $f_j^{(i)}$ denote the coefficient of $r^{\ell+1+j}$ after $i$ applications. In this finite span every iterate is regular at zero, and
+\begin{equation}
+ f_j^{(i+1)}
+   =-f_{j+1}^{(i)}-\tfrac12(j+2)(j+2\ell+3) f_{j+2}^{(i)} .
+ \label{eq:extract}
+\end{equation}
+Through step $p$, only coefficients with $j+2i\le 2p$ are needed. Each step there has row sum at most $c_* N^2$. By \eqref{eq:mom} at least one of the first $2p+1$ coefficients satisfies
+\begin{equation}
+ \max_{0\le j\le2p}|f_j|\ge e^{-c_*N}N^{-2\ell-4p}.
+ \label{eq:taylor}
+\end{equation}
+
+\head{Recovering the norm on a real interval.}
+For every polynomial $P(r)=\sum_{i=0}^D P_i r^i$ one has
+\begin{equation}
+ \max_i |P_i|\le e^{C_R(D+1)}\|P\|_{L^2(0,R)} .
+ \label{eq:poly}
+\end{equation}
+For instance expand in shifted Legendre polynomials on $[0,R]$. At degree $j$ the unnormalized shifted polynomial has coefficients
+$(-1)^{j-i}\binom ji\binom{j+i}i R^{-i}$ for $i\le j$ by Rodrigues' formula, and norm $\sqrt{R/(2j+1)}$. Each normalized coefficient is bounded by an exponential in $j+1$. The orthogonal expansion gives \eqref{eq:poly}.
+
+Apply \eqref{eq:poly} to $P=r^{\ell+1}\sum_{j=0}^{8N} f_j r^j$. By \eqref{eq:taylor},
+$\|P\|_2\ge e^{-C_RN}N^{-2\ell-4p}$. By \eqref{eq:maj}, \eqref{eq:normal} and the exponential series remainder,
+\[
+ \|F-P\|_{L^2(0,R)}
+   \le e^{C_R N}N^{-2\ell}\frac{(3R)^{8N+1}}{(8N+1)!}
+   \le e^{C'_R N}N^{-2\ell-8N}.
+\]
+This is less than half the preceding lower bound for all sufficiently large $N$. For the finitely many remaining pairs the map on the first $k$ shells is injective by \eqref{eq:mom} and analyticity, so the constant may be enlarged. The min--max characterization on the $k$-dimensional subspace proves the other half of \eqref{eq:singular}. Squaring and using $N\le w+1\le 2N$ proves \eqref{eq:channel}.
+
+\section{Sorting the channels and locating the threshold}\label{sec:sort}
+For each nonnegative integer $w$, the allowed angular momenta are $w,w-2,\ldots$ down to zero or one. Their total multiplicity, including both spins, is
+\[
+ \sum_{i=0}^{\floor{w/2}} 2(2(w-2i)+1)=(w+1)(w+2).
+\]
+Consequently the count up through $w=m$ is $2\binom{m+3}3$. To sort \eqref{eq:channel} one need not assume that consecutive groups are separated. For large $m$ both envelopes $4m\log(m+2)\pm C_R(m+1)$ are increasing. The first $2\binom{m+3}3$ entries counted by the degree index all have negative logarithms bounded above by the upper envelope at $m$. Entries with degree at least $m$ are bounded below by the lower envelope there. Finitely many early entries do not affect these statements at large $m$. For
+\[
+ 2\binom{m+2}3< j\le2\binom{m+3}3
+\]
+this traps $-\log\lambda_j(C)$ between those envelopes. Since $m=(3j)^{1/3}+O(1)$ we obtain \eqref{eq:sorted}, proving Theorem~\ref{thm:hydrogen}.
+
+Inverting the increasing envelopes also yields, as $t\to\infty$,
+\begin{equation}
+ \rank\one_{\{C\ge e^{-t}\}}
+   =\frac13\left(\frac{t}{4\log t}\right)^3(1+o(1)).
+ \label{eq:countC}
+\end{equation}
+Indeed degrees below $(1-\eta)t/(4\log t)$ are all counted, and none above $(1+\eta)t/(4\log t)$, for any fixed $\eta\in(0,1)$ and large $t$. By [F], Section 3,
+\begin{equation}
+ \|G-C\|_{\op}\le\|G-C\|_1\le C_{R,\eps} Z^{-2/3+\eps}.
+ \label{eq:cov}
+\end{equation}
+For $0<\alpha<2/3$ choose $\eps<2/3-\alpha$. The error in each decreasing eigenvalue is then $o(Z^{-\alpha})$ by min--max. Sandwiching the measured count between the reference counts at $2Z^{-\alpha}$ and $Z^{-\alpha}/2$ gives \eqref{eq:count}.
+
+\head{A consequence for approximation numbers.}
+In particular for some $c_R>0$,
+\begin{equation}
+ \sum_{j>n}\sqrt{\lambda_j(C)}
+ \le C_R\exp(-c_R n^{1/3}\log(n+1)).
+ \label{eq:tail}
+\end{equation}
+This follows from \eqref{eq:sorted} by splitting the exponential bound on each term into a summable part and a decreasing factor. Thus $\Gamma$ is trace class as an operator between Hilbert spaces.
+
+\section{A polynomial lower bound on the measured spectral tail}\label{sec:lower}
+We now use the interaction. With $J=1-\Pi$, $W(x,y)=|x-y|^{-1}$ and normalized exterior powers $[j]$, the two-particle response of [P] is
+\begin{equation}
+ T=\int_0^\infty ((e^{-tH}J D)^{[2]})^* W
+                    (e^{tH}\Pi D)^{[2]}\dd t,\qquad
+ S=-T-T^* .
+ \label{eq:pair}
+\end{equation}
+Let $f$ be the normalized scalar constant on $D$ and set $\zeta=f_\uparrow\wedge f_\downarrow$. Use the contraction
+\[
+ (\mathcal U\psi)(x,y)=\sqrt2\,\psi(x,\uparrow;y,\downarrow),
+ \qquad \Phi=\mathcal U S\zeta .
+\]
+Identify scalar kernels with Hilbert--Schmidt maps from the conjugate of $L^2(D)$ to $L^2(D)$. Thus their matrix coefficients against $u,v$ are integrals against $\overline{u(x)v(y)}$.
+
+\begin{lemma}\label{lem:column}
+The singular values of this fixed scalar response column satisfy
+\[
+ c_R j^{-4/3}\le s_j(\Phi)\le C_R j^{-4/3},\qquad j\ge1.
+\]
+\end{lemma}
+\begin{proof}
+By [M], Lemma 5 and Section 4, the rank-$n$ error in the Hilbert--Schmidt norm is bounded above and below by positive multiples of $n^{-5/6}$. For the upper estimate here apply the pair approximation to $\zeta$ and take its opposite-spin component. The resulting scalar rank is at most the one-body mode count. Hence by singular value truncation
+\[
+ c_R n^{-5/3}\le\sum_{j>n}s_j(\Phi)^2\le C_R n^{-5/3},\qquad n\ge1 .
+\]
+Monotonicity bounds $n s_{2n}(\Phi)^2$ by this upper estimate. Conversely fix an integer $L>1$ so large that $C_R L^{-5/3}\le c_R/2$. Summing only between $n+1$ and $Ln$ gives $(L-1)n s_{n+1}(\Phi)^2\ge (c_R/2)n^{-5/3}$. These two estimates yield the assertion, with finite initial indices absorbed.
+\end{proof}
+
+\head{The true column and the occupation bound.}
+Write $M_2(\rho_Z)$ for the unordered second factorial moment in the normalized exterior convention of [F]. With scalar products antilinear on the left, $\ang{u_\uparrow\wedge v_\downarrow,M_2(\rho_Z)\zeta}$ is the inner product
+\[
+ \ang{a(f_\downarrow)a(f_\uparrow)\Psi,\,
+           a(v_\downarrow)a(u_\uparrow)\Psi}
+\]
+for any purification $\Psi$ of the physical ensemble. Define $\Phi_Z=\mathcal U M_2(\rho_Z)\zeta$. For unit $v$, Cauchy--Schwarz and the field norm give an absolute bound by $\|a(u_\uparrow)\Psi\|=\ang{u,G_{\uparrow\uparrow}u}^{1/2}$. Interchanging the roles of $u,v$ is allowed by anticommutation. Thus
+\begin{equation}
+ \Phi_Z\Phi_Z^*\le G_{\uparrow\uparrow},\qquad
+ \Phi_Z^*\Phi_Z\le\overline{G_{\downarrow\downarrow}}
+ \label{eq:car}
+\end{equation}
+as positive forms on the indicated ordinary and conjugate Hilbert spaces.
+
+By [P] or the polynomially weighted version of [F], Theorem 1,
+\begin{equation}
+ \Phi_Z=B_Z+Z^{-1}\Phi+E_Z,\qquad
+ \rank B_Z\le2,\qquad
+ \|E_Z\|_{\HS}\le C_{R,\eps}Z^{-7/6+\eps}.
+ \label{eq:truecolumn}
+\end{equation}
+Indeed $B_Z=\mathcal U G^{[2]}\zeta$ comes from a single wedge. The approximation error for the moment is bounded in trace norm before applying it to $\zeta$. For any two compact operators $A,B$, $s_{i+j-1}(A+B)\le s_i(A)+s_j(B)$ by approximating the summands with ranks $i-1$ and $j-1$. Use this twice to get
+\[
+ s_j(\Phi_Z)\ge Z^{-1}s_{2j+1}(\Phi)-s_j(E_Z)
+  \ge c_R Z^{-1}j^{-4/3}-C_{R,\eps}Z^{-7/6+\eps}j^{-1/2}.
+\]
+The error divided by the leading lower bound is $O_{R,\eps}(Z^{-1/6+\eps}j^{5/6})$. Choose $\eps<(1-5\beta)/6$. For $j\le Z^\beta$ and large $Z$ the leading lower bound survives with a fixed positive factor. Squaring, applying \eqref{eq:car} and using min--max for spin compression prove \eqref{eq:lower}. The reference pair operator is spin independent before antisymmetrization, and the trace error in \eqref{eq:truecolumn} is uniform, so the argument works for every spin basis. This completes Theorem~\ref{thm:true}.
+
+\head{A tail in every system of orbitals.}
+For example, for any rank-$n$ projection $P$ on $\KK$ and $2n\le Z^\beta$ we have
+\begin{equation}
+ \Tr((1-P)G)\ge\sum_{j=n+1}^{2n}\lambda_j(G)
+                      \ge c'_R Z^{-2}n^{-5/3}.
+ \label{eq:tracetail}
+\end{equation}
+The first inequality follows by expanding the trace of $PG$ in an eigenbasis and bounding it by the sum of the first $n$ eigenvalues. This conclusion is unaffected by spin mixing in the selected modes.
+
+\section{Approximating local positive-energy modes by bound states}\label{sec:interior}
+To estimate the optimal distance we need a quantitative form of the local completeness argument of [F], Section 3. We work on a slightly larger ball $D'=B_{R'}(0)$, $R'>R$, with Dirichlet boundary condition. Write $H'$ for this realization of $H$. The larger ball permits smooth cutoffs without changing the columns on $D$.
+
+\begin{lemma}\label{lem:dirichlet}
+Choose a basis of normalized Dirichlet hydrogen eigenfunctions in definite spin and angular channels. For $m\ge2$, the modes with eigenvalues $\lambda\le m^2$ number at most $C_R m^3$, and their angular momenta satisfy $\ell\le C_R m$ for a fixed choice of $R'$. For each such mode $\psi$ there exists $h\in\Pi\HH$ with
+\begin{equation}
+ \|h\|_2\le\exp(C_R m\log m),\qquad
+ \|D\psi-\Gamma^* h\|_{\KK}\le C_R e^{-m}.
+ \label{eq:fit}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By extension by zero, $H'\ge-1/2$. Hardy and interpolation yield $H'\ge-\Delta_{D'}/4-C_*$ in forms with Dirichlet Laplacian. The eigenvalue count follows by comparing to the Dirichlet Laplacian on an enclosing cube and counting lattice points. The angular kinetic term is at least $\ell(\ell+1)/(R')^2$ for $-\Delta_{D'}$, proving the angular bound.
+
+\head{Controlling the regular normalization.}
+As recalled in [F], Section 3, the reduced eigenfunction is proportional to $u_\ell(r,\lambda)$. The form domain excludes the second local solution at zero. We claim
+\begin{equation}
+ \|u_\ell(\cdot,\lambda)\|_{L^2(0,R')}^{-1}\le e^{C_R m}.
+ \label{eq:normalize-fit}
+\end{equation}
+Write $y(r)=u_\ell(r,\lambda)/r^{\ell+1}$, $a=\ell+1$, so
+\[
+ \mathcal A y=y''+\frac{2a}r y'+2(\lambda+1/r)y=0,\qquad y(0)=1.
+\]
+Let $v(r)=e^{-2mr}$. On $0<r\le r_*=\eta a/m$, with $\eta>0$ sufficiently small depending only on the larger ball,
+\[
+ (\mathcal A v)/v=4m^2+2\lambda-(4am-2)/r\le0,\qquad r_*\le R'.
+\]
+As long as $y>0$, the derivative of $r^{2a}(y'v-yv')$ equals $-r^{2a} y\mathcal A v\ge0$. This weighted expression vanishes at the origin by \eqref{eq:regular}. Therefore $y/v$ is nondecreasing, which keeps $y$ positive and proves $y\ge v$ throughout the interval. Integrating over $[r_*/2,r_*]$ gives
+\[
+ \|u_\ell(\cdot,\lambda)\|_{L^2(0,R')}
+       \ge (r_*/2)^{a+1/2}e^{-2mr_*}\ge e^{-C_R m},
+\]
+where the last step uses $1\le a\le C_R m$ and $a\log(m/a)\le C_*m$.
+
+\head{Extrapolation from negative energies.}
+Take $p=\lceil A_R m\rceil$ and interpolate the regular solution at the first $p$ energies $E_{\ell+i}$. Use \eqref{eq:interpolate} with target $\lambda$ and circle $|\xi|=4m^2$. The target lies in $[-1/2,m^2]$ and the nodes lie in $[-1/2,0)$. Thus
+\[
+ \left|\frac{\lambda-E_{\ell+i}}{\xi-E_{\ell+i}}\right|
+       \le\frac{m^2+1/2}{4m^2-1/2}\le\tfrac12 .
+\]
+If the target equals a node the interpolation error vanishes. Otherwise the remainder norm in $L^2(0,R')$ is at most $e^{C_R m}2^{-p}$ by \eqref{eq:cauchy}. The constant in this bound is independent of $A_R$. Including \eqref{eq:normalize-fit}, we can choose $A_R$ fixed and sufficiently large to obtain error $C_R e^{-m}$ on the normalized reduced eigenfunction.
+
+Each Lagrange coefficient at $\lambda$ has absolute value at most $\exp(C_R m\log m)$, since each numerator is at most $m^2+1$ and distinct nodes are separated by at least $(\ell+p)^{-3}\ge c_R m^{-3}$. The inverse normalization of each bound state also costs at most $\exp(C_R m\log m)$ by \eqref{eq:normal} with $N=\ell+p$. Thus the combination of global normalized bound states needed for this approximation has the asserted norm. Restoring the harmonic and spin and then restricting to $D$ gives \eqref{eq:fit}.
+\end{proof}
+
+\section{What a small discarded occupation implies for the response}\label{sec:tail-response}
+Denote by $\Lambda=\Lift_C[S]$ the signed Fock response of [F]. We use the compression notation and bounds of [M], Section 2. In particular for an orthogonal projection $P$ on $\KK$,
+\begin{equation}
+ C_P=PCP,\quad S_P=P^{[2]}SP^{[2]},\quad
+ \Res_P\Lambda=\Lift_{C_P}[S_P].
+ \label{eq:restrict}
+\end{equation}
+Here $\Res_P$ traces out the other modes and extends by vacuum. It contracts trace norm. Let $Q=1-P$.
+
+\begin{prop}\label{prop:approx}
+There is an $A_R>0$ such that whenever $m\ge2$ and
+\begin{equation}
+ \|\Gamma Q\|_{\op}\le\exp(-A_R m\log m),
+ \label{eq:criterion}
+\end{equation}
+we have
+\begin{equation}
+ \|C-C_P\|_1+\|S-S_P\|_1+\|\Lambda-\Res_P\Lambda\|_1
+         \le C_R m^{-5/2}.
+ \label{eq:approx}
+\end{equation}
+The Fock estimate holds also with any fixed polynomial sector weight, allowing its constant to depend on the weight.
+\end{prop}
+\begin{proof}
+From \eqref{eq:tail} and $C=\Gamma^*\Gamma$ one has
+$\|C-C_P\|_1\le 2\|\Gamma\|_1\|\Gamma Q\|_{\op}$. For the pair estimate consider the two sides of $T$ separately.
+
+\head{Uniform output columns.}
+Suppress spin temporarily. For negative modes write
+\[
+ \|u\|_{\XX}=\sup_{t\ge0}(1+t)^{1/2}\|e^{tH}u\|_2,\qquad
+ \|u\|_{\YY}=\sup_{t\ge0}(1+t)^{1/4}\|e^{tH}u\|_2 .
+\]
+We use their respective spaces of finite norm. The expansion from [C] and [M], Section 3 in both manuscripts, is
+\begin{align}
+ \Gamma&=\sum_i\br{u_i}{g_i},&
+ \sum_i\|u_i\|_{\XX}\|g_i\|_{L^2(D)}&<\infty,\nonumber\\
+ T_{\rm sc}&=\sum_{i,j}\br{\BB(u_i,u_j)}{g_i\otimes g_j},&
+ \BB(u,v)&=\int_0^\infty
+  (e^{-tH}J)^{\otimes2} W(e^{tH}u\otimes e^{tH}v)\dd t .
+ \label{eq:nuclear}
+\end{align}
+Here $T_{\rm sc}$ acts on scalar tensors, the outputs are locally restricted, and the integrated columns are interpreted by the pointwise formula of [C]. The spin version acts diagonally on ordered spin pairs and is restricted to the exterior square. In the first sum retaining only hydrogenic degrees at most $m$ gives rank $O_R(m^3)$ and a remainder with sum of products $O_{R,s}(m^{-s})$ for every $s>0$ by [M], equation (3.2).
+
+Take $u,v$ of $\XX$ norm at most one. Choose $\chi\in C_c^\infty((D')^2)$ equal to one near $\overline D^2$, and put $w=\chi\BB(u,v)$. By [M], Lemma 4, $w$ is uniformly bounded in $H^2$ and the translation differences of its second derivatives in $L^2$ are at most $C_R |z|^{1/2}$ for $|z|\le1$. The same translation estimate holds for
+\[
+ F=(H'_x+H'_y+2)w
+\]
+after zero extension. Indeed the potential multiples $w/|x|,w/|y|$ satisfy exactly the translated pole estimate in that proof, using that $w$ is bounded and compactly supported. These functions and $F$ have uniform $L^2$ bounds.
+
+Let $P'_m$ denote the Dirichlet projection of Lemma~\ref{lem:dirichlet}, in a single spin, and $E_m=1-P'_m\otimes P'_m$ on $(D')^2$. Mollify $F$ with a smooth unit-integral kernel supported in the ball of radius $1/m$, writing the result as $F_m$. For large $m$ the mollification is still supported inside $(D')^2$ and
+\[
+ \|F-F_m\|_2\le C_R m^{-1/2},\qquad
+ \|\nabla F_m\|_2\le C_R m^{1/2}.
+\]
+For the gradient use the mean zero of the differentiated kernel and the same translation bound. On the range of $E_m$ the operator $H'_x+H'_y+2$ is at least $m^2$, and it is positive everywhere. Its quadratic form on $F_m$ is at most $C_R m$ by the gradient estimate and the negative potentials. Hence $\|E_m F_m\|_2\le C_R m^{-1/2}$ and so $\|E_m F\|_2\le C_R m^{-1/2}$. Since $w$ belongs to the operator domain by compact support, $H^2$ and Hardy, inversion on this range yields
+\begin{equation}
+ \|E_m w\|_2\le C_R m^{-5/2}.
+ \label{eq:dir-tail}
+\end{equation}
+
+\head{Restriction after approximation.}
+For each low Dirichlet mode $\psi$ with either spin, Lemma~\ref{lem:dirichlet} and \eqref{eq:criterion} give
+\begin{equation}
+ \|Q D\psi\|_2\le C_R e^{-m}+\|\Gamma Q\|_{\op}e^{C_R m\log m}
+       \le C'_R e^{-m}
+ \label{eq:onemode}
+\end{equation}
+if $A_R$ is sufficiently large. Expand $(1-E_m)w$ in the orthonormal Dirichlet product basis \emph{before} restriction. The sum of the absolute coefficients is at most $C_R m^3$ by Cauchy--Schwarz and the mode count in Lemma~\ref{lem:dirichlet}. Each product, with its spins restored and restricted, has error at most $C_R e^{-m}$ under $P\otimes P$ by \eqref{eq:onemode}. This does not assume orthogonality of the restricted modes. Combining with \eqref{eq:dir-tail} and summing the separated trace norms in \eqref{eq:nuclear} gives
+\begin{equation}
+ \|(1-P^{[2]})T\|_1\le C_R m^{-5/2}.
+ \label{eq:out}
+\end{equation}
+Spin mixing by $P$ causes no change because \eqref{eq:onemode} holds on every input spin and $P\otimes P$ commutes with antisymmetrization.
+
+
+\head{Incoming columns.}
+We detail how the small norm in \eqref{eq:criterion} controls the incoming side despite the time weights in $\XX$. The bilinear map $\BB$ is bounded from $\YY\times\YY$ to $L^2(D^2)$. For $0<t\le1$ the proof of [C], Section 3, gives the integrable sup bound $C t^{-1/2}\|u\|_{\YY}\|v\|_{\YY}$, since only uniform negative-band norms are needed then. For $t\ge1$ each outgoing column of $e^{-tH}J$ has $L^2$ norm $O(t^{-1/2})$ by [P]. Each negative input costs $O(t^{-1/4})$ in the $H^2$ norm by the negative-band estimate. Hardy applied to one input at the translated pole thus gives the integrable bound $C t^{-3/2}\|u\|_{\YY}\|v\|_{\YY}$.
+
+By interpolation of the defining suprema,
+\[
+ \|\Gamma Q\|_{\KK\to\YY}\le
+ \|\Gamma Q\|_{\op}^{1/2}\|\Gamma Q\|_{\KK\to\XX}^{1/2}
+ \le C_R e^{-(A_R/2)m\log m}.
+\]
+For two spins take the finite direct sums of the scalar spaces. Let $\Gamma_m$ be the truncation described after \eqref{eq:nuclear}. Then $\Gamma_m Q$ has rank at most $C_R m^3$ and operator norm into $\YY$ at most $C_{R,s}m^{-s}$ for every $s>0$, by the tail bound on $\Gamma-\Gamma_m$. A finite-rank map from a Hilbert space to a normed space has a sum of rank-one terms with sum of norm products at most its rank times its operator norm. Use an orthonormal basis of the orthogonal complement of its kernel. Adding the tail times $Q$, and using a higher power $s$ in the finite-rank estimate, gives an expansion of $\Gamma Q$ with sum of $\YY$ and input norm products at most $C_{R,s}m^{-s}$ for every $s>0$.
+
+In the bilinear formula for $T-TP^{[2]}$, the corresponding incoming tensor difference is
+\[
+ \Gamma\otimes\Gamma-\Gamma P\otimes\Gamma P
+       =\Gamma Q\otimes\Gamma+\Gamma P\otimes\Gamma Q.
+\]
+Insert the preceding rank-one expansions and sum using the $\YY$ bound for $\BB$. This proves $\|T-TP^{[2]}\|_1\le C_{R,s}m^{-s}$. Together with \eqref{eq:out} and adjoints this proves the pair assertion in \eqref{eq:approx}. The Fock assertion now follows from \eqref{eq:restrict} and the weighted continuity bounds in [M], Section 2.
+\end{proof}
+
+\section{Natural orbitals and the optimal distance}\label{sec:natural}
+Let $P_n$ be the projection onto the first $n$ eigenmodes of $C$, with arbitrary choices at ties. We have
+\[
+ \|\Gamma(1-P_n)\|_{\op}=\sqrt{\lambda_{n+1}(C)}
+      \le C_R\exp(-c_R n^{1/3}\log(n+1)).
+\]
+Taking $m=\floor{c n^{1/3}}$ with a sufficiently small fixed $c>0$ in Proposition~\ref{prop:approx}, and using [M], Theorem 1 for the lower bounds, gives
+\begin{equation}
+ \|S-S_{P_n}\|_p\asymp_R n^{-5/6},\qquad
+ \|\Lambda-\Res_{P_n}\Lambda\|_p\asymp_R n^{-5/6},
+ \qquad 1\le p\le\infty .
+ \label{eq:natural}
+\end{equation}
+Here the endpoints are trace norm and operator norm. Thus the most occupied reference modes achieve the optimal order even though the occupations themselves have the much faster decay \eqref{eq:sorted}.
+
+\head{The finite tangent problem.}
+For a mode projection $P$, use the first quasi-free derivative $\Jet_C$ of [F], and put
+\[
+ d(P)=\inf_{K_P=K_P^*}\|\Res_P\Lambda-\Jet_{C_P}[K_P]\|_1,\qquad
+ d_R=\inf_{K=K^*}\|\Lambda-\Jet_C[K]\|_1.
+\]
+The second formula is [F], Theorem 2. The infima are over trace-class directions on the selected and full spaces. Restriction compresses the derivative direction and contracts trace norm, so $d(P)\le d_R$. A minimizing direction on a finite space exists with
+\begin{equation}
+ \|K_P\|_1\le C_R .
+ \label{eq:dirbound}
+\end{equation}
+Indeed the zero direction is available and [F], Section 10, gives a uniform lower bound $\|\Jet_A[K]\|_1\ge c_M\|K\|_1$ on $\Tr A\le M$. For $P=P_n$ the same argument as [M], Section 4, now gives
+\[
+ 0\le d_R-d(P_n)
+ \le \|\Lambda-\Res_{P_n}\Lambda\|_1+C_R\|C-C_{P_n}\|_1
+ \le C'_R n^{-5/6}.
+\]
+
+\head{A feasible physical space.}
+For the measured covariance let
+\[
+ P=\one_{\{G\ge Z^{-1/3}\}},\qquad Q=1-P .
+\]
+Its rank is asymptotic to $\frac13(\scaleZ/12)^3$ by \eqref{eq:count}. Moreover
+\[
+ \|\Gamma Q\|_{\op}^2=\|Q C Q\|_{\op}
+ \le Z^{-1/3}+\|C-G\|_{\op}\le C_R Z^{-1/3}.
+\]
+In the last inequality take a fixed $\eps<1/3$ in \eqref{eq:cov}. Thus \eqref{eq:criterion} holds for $m=\floor{c_R \scaleZ}$ with $c_R$ sufficiently small, since $\scaleZ\log\scaleZ\sim\log Z$. Proposition~\ref{prop:approx} implies
+\begin{equation}
+ \|\Lambda-\Res_P\Lambda\|_1+\|C-C_P\|_1\le C_R \scaleZ^{-5/2}.
+ \label{eq:measured}
+\end{equation}
+The leading restriction error for $\Lambda$ in \eqref{eq:measured} is of exact order $\scaleZ^{-5/2}$ by the rank count and [M], Theorem 1.
+
+\head{Proof of Theorem~\ref{thm:quant}.}
+Choose a minimizer $K_P$ from \eqref{eq:dirbound}, extend it by zero, and set $B=G+Z^{-1}K_P$. This is a trace-class positive contraction for all sufficiently large $Z$. Indeed $P$ commutes with $G$ and $G\ge Z^{-1/3}P$ there. The other edge follows from $\|G-C\|_{\op}=o(1)$ and $\|C\|_{\op}<1$ by [F]. By the Taylor bound and Theorem 1 of [F], for any bounded trace-norm direction $K$ for which $G+Z^{-1}K$ is feasible,
+\begin{equation}
+ \left\|Z\big(\rho_Z-\rho(G+Z^{-1}K)\big)-
+             (\Lambda-\Jet_C[K])\right\|_1
+     \le C_{R,\eps} Z^{-1/6+\eps}.
+ \label{eq:tangent}
+\end{equation}
+Here and below the constant allows dependence on the uniform direction bound. This uses \eqref{eq:cov} and continuity of the derivative, with quadratic Taylor error $O_R(Z^{-1})$ after multiplication by $Z$.
+
+Applying \eqref{eq:tangent} to $K_P$ gives
+\begin{align*}
+ Z d_Z
+ &\le d(P)+\|\Lambda-\Res_P\Lambda\|_1+
+      C_R\|C-C_P\|_1\|K_P\|_1+C_{R,\eps}Z^{-1/6+\eps}\\
+ &\le d_R+C'_R\scaleZ^{-5/2}
+\end{align*}
+by \eqref{eq:measured} and a fixed choice, for instance $\eps=1/12$. Conversely, any competitive covariance with distance at most $\|\rho_Z-\rho(G)\|_1+ Z^{-2}$ is $G+Z^{-1}K$ with $\|K\|_1\le C_R$ by [F], Section 10. Thus \eqref{eq:tangent} gives the lower bound in \eqref{eq:quant} by taking the infimum. This proves Theorem~\ref{thm:quant}. \hfill$\square$
+
+\head{The true distance on the same spectral modes.}
+Write $d_Z(P)$ for the optimal distance of the restriction of $\rho_Z$ to $P$. The same bounded-displacement argument applies uniformly there, since $\Tr G$ stays bounded and the matched distance only decreases under restriction, as detailed in [M], Section 9. Restricting \eqref{eq:tangent} gives
+\[
+ Z d_Z(P)=d(P)+O_{R,\eps}(Z^{-1/6+\eps})
+\]
+for this particular $P$. For the upper bound use $K_P$ as before. For the lower bound a competitive restricted displacement extends by zero to a feasible full displacement for large $Z$, by the same spectral bounds, and is uniformly bounded after scaling by $Z$. In particular the restricted optimal value also approximates $d_R$ to order $O_R(\scaleZ^{-5/2})$. No claim of a matching lower bound for $|Z d_Z-d_R|$ is made.
+
+\clearpage
+\section{Scope and checks}
+All constants allow dependence on the fixed nuclear radius. The spectral leading coefficient in \eqref{eq:sorted} is independent of that radius. The angular argument concerns the hydrogen compression. Only the measured estimates explicitly transferred by \eqref{eq:cov}, the pair response or the Fock expansion apply to the physical atom.
+
+\head{Finite radial matrices.}
+The script \texttt{check\_spectral.py} derives the polynomial after factoring out $r^{\ell+1}e^{-r/n}$ from the regular bound state. It integrates its squared norm exactly on the half-line and compares the Taylor expansion through degree eighteen with \eqref{eq:regular} for the fifty-five pairs $0\le\ell<n\le10$. It checks the extraction \eqref{eq:extract} and the Lagrange recovery on thirty-two finite moment systems. Magnetic and spin counts are checked through degree one hundred.
+
+For comparison, restrict the first $k$ normalized bound states of one channel to $R=1$ and compute their $k$-by-$k$ Gram matrix. Denote its smallest eigenvalue by $b_{\ell,k}$. This yields a lower bound for $\lambda_{\ell,k}$ by min--max, since all higher shells have been omitted. The integral of each polynomial times an exponential on $[0,1]$ is evaluated by a recursion from integration by parts. Repeating at 275 and 340 decimal digits gives agreement of the negative logarithms within $10^{-45}$ in these examples.
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+$\ell$ & $k$ & $-\log b_{\ell,k}$ & $(-\log b_{\ell,k})/(4w\log(w+2))$\\
+\midrule
+0 & 4  & 39.53919  & 0.79226\\
+0 & 8  & 123.79449 & 0.79731\\
+0 & 12 & 225.35478 & 0.80579\\
+4 & 5  & 113.54687 & 0.89637\\
+6 & 7  & 192.98533 & 0.89472\\
+12& 1  & 115.24454 & 0.90977\\
+20& 1  & 222.73529 & 0.90073\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite-shell examples test normalization and numerical stability. They cannot determine a limiting constant for the full compression.
+
+\head{Field and algebra checks.}
+The same script constructs annihilation matrices for two, three and four fermions in six spin orbitals. Nine complex mixed states give exact checks of both inequalities in \eqref{eq:car}. The file \texttt{SpectralResponse.lean} verifies selected algebraic identities, inequalities and counting steps. Neither supplement establishes the infinite-dimensional estimates or replaces independent review of the companion manuscripts.
+\end{document}

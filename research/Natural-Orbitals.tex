@@ -1,0 +1,762 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The occupation tail of natural orbitals near a nucleus},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The occupation tail of natural orbitals near a nucleus}{title}
+\noindent{\color{navy}\LARGE\bfseries The occupation tail of natural orbitals near a nucleus\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Uniform bounds from the first mode to the high-index Coulomb tail\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\scaleZ}{L_Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ddg}{\mathrm d\Gamma}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\section{A uniform law for the measured occupation tail}\label{sec:main}
+Consider the nonrelativistic neutral atom of charge $Z$ with two spin states and a point nucleus. Use coordinates $x=Zx_{\rm ph}$ and energy units $Z^2$ Hartree. Write
+\[
+ H=-\Delta/2-|x|^{-1},\qquad W(x,y)=|x-y|^{-1},\qquad
+ \HN_n=\sum_{i=1}^n H_i+Z^{-1}\sum_{1\le i<j\le n}W(x_i,x_j),
+\]
+where the same nuclear scaling is used on all particle sectors. Let $\Psi$ purify any ground-state ensemble of $\HN_Z$, with energy $E$. Fix a ball $D=B_R(0)$ with $0<R<\infty$. Let $G$ denote the measured one-body matrix restricted to the ball, and $G_{\sigma\sigma}$ its compression to one spin in any orthonormal spin basis. Eigenvalues are numbered from one in decreasing order with multiplicity. Set
+\[
+ \scaleZ=\frac{\log Z}{\log\log Z},\qquad
+ N_Z(\alpha)=\#\{j:\lambda_j(G)\ge Z^{-\alpha}\}
+\]
+for sufficiently large $Z$.
+
+\begin{theorem}[Proposed two-sided bounds]\label{thm:tail}
+For all sufficiently large $Z$, uniformly in the ground state, in the spin choice and in every integer $j\ge1$,
+\begin{align}
+ c_R Z^{-2}j^{-8/3}&\le\lambda_j(G_{\sigma\sigma})\le\lambda_j(G)
+ \nonumber\\
+ &\le C_R\left(e^{-c_R j^{1/3}\log(1+j)}+Z^{-2}j^{-8/3}\right).
+ \label{eq:all}
+\end{align}
+In particular, with a sufficiently large constant $A_R$,
+\begin{equation}
+ \boxed{\quad
+ \lambda_j(G_{\sigma\sigma})\asymp_R \lambda_j(G)\asymp_R Z^{-2}j^{-8/3},
+ \qquad j\ge A_R \scaleZ^3 .
+ \quad}
+ \label{eq:tail}
+\end{equation}
+\end{theorem}
+These are bounds with constants. We do not identify a limiting multiple of $Z^{-2}j^{-8/3}$. The lower bound extends the range $j\le Z^\beta$, $\beta<1/5$, of \emph{Spectral-Response} [S] by using the exact stationary equations on the interaction term.
+
+\begin{theorem}[Proposed threshold counts]\label{thm:counts}
+At every fixed $\alpha>0$, uniformly over the same ensembles,
+\begin{equation}
+ \begin{aligned}
+ N_Z(\alpha)&=\tfrac13\left(\tfrac\alpha4\scaleZ\right)^3(1+o(1)),
+                       &&0<\alpha\le2,\\
+ N_Z(\alpha)&\asymp_{R,\alpha} Z^{3(\alpha-2)/8},
+                       &&\alpha>2 .
+ \end{aligned}
+ \label{eq:counts}
+\end{equation}
+\end{theorem}
+The leading constant in the first line counts both spins. For $\alpha<2/3$ that line follows from the covariance comparison and the spectrum of the hydrogen compression in [S]. Reaching $\alpha=2$ requires additional control of the physical amplitudes. We will obtain it on both sides of zero one-particle energy.
+
+\head{Immediate consequences.}
+For $n\ge A_R\scaleZ^3$ the minimum mean number of particles missed by $n$ spin orbitals in the ball is
+\begin{equation}
+ \inf_{\rank P\le n}\Tr((1-P)G)
+      =\sum_{j>n}\lambda_j(G)\asymp_R Z^{-2}n^{-5/3},
+ \label{eq:discard}
+\end{equation}
+where $P$ ranges over orthogonal projections. This follows by filling the largest eigenvalues and summing \eqref{eq:tail}. For each such fixed $Z$ and $p>0$, $\Tr G^p<\infty$ precisely when $p>3/8$. Both statements apply also to a fixed single spin.
+
+\head{Structure of the argument.}
+A local counterterm in the Hamiltonian of the remaining particles reduces a distant Coulomb interaction to a summable inverse-square weight. For the lower bound, the stationary equation for the connected pair matrix then isolates the diagonal pole with an error of order $Z^{-1}$ in a first Sobolev norm. This preserves the pole at arbitrarily small spatial scales. For the upper bound we use a smooth positive-energy projection in the one-particle coordinate. Its output has local second derivatives with a square-root translation modulus and overall size $Z^{-1}$. The bounded energy range has very small orbital tails. The last part of the paper separates the low and intermediate energy ranges to prove the sharp count at the threshold.
+
+\section{Conventions and inputs}\label{sec:inputs}
+Let $\HH=L^2(\R^3;\CC^2)$ and $\KK=L^2(D;\CC^2)$. Use the same symbol $D$ for restriction and extension by zero. All scalar products are antilinear on the left. Write $a(f)$ for the antilinear annihilation operator, $a^*(f)$ for creation, and use normalized wedges. Let $\gamma$ be the global one-body matrix, $G=D\gamma D$, and $M$ the global unordered pair matrix, so
+\begin{align*}
+ \ang{f,\gamma h}&=\ang{a(h)\Psi,a(f)\Psi},\\
+ \ang{f\wedge g,M(h\wedge k)}
+       &=\ang{a(k)a(h)\Psi,a(g)a(f)\Psi}.
+\end{align*}
+Write $\gamma^{[2]}$ for the exterior square and put $B=M-\gamma^{[2]}$. If $X=(x_1,\ldots,x_j)$ includes spins, define the columns in the remaining Hilbert space by
+\[
+ F_j(X)=a(x_j)\cdots a(x_1)\Psi,\qquad
+ n_j(X)=\|F_j(X)\|^2 .
+\]
+Spatial integrals sum the appropriate spins unless they are fixed. In tensor coordinates the kernel of $M$ extended by zero off the exterior square is $\ang{F_2(Y),F_2(X)}/2$. The factorial $1/2$ disappears on normalized wedge tests.
+
+We use the following inputs, all on the above nuclear scale.
+\begin{enumerate}
+ \item \emph{Nuclear-State} [U], Sections 6--7, gives uniform bounds for every fixed local count moment and for $F_j$ on compact sets, including the Lipschitz bound for the uncorrected column. Indeed its cusp-corrected column has a uniform $C^{1,1/2}$ bound and the multiplying factor and its reciprocal are locally Lipschitz. We need only $j\le3$ for the columns. The same work gives local uniform convergence of the ordered kernels to the hydrogen minors for each fixed $j$. For all positions the boundedness of $n_j$ follows by the translated argument recorded in \emph{Pair-Trace} [P], Section 8.
+ \item By [P], Theorem 1, for each fixed ball $D'$,
+ \begin{equation}
+ \|(D')^{[2]}B(D')^{[2]}\|_1\le C_{D'} Z^{-1}.
+ \label{eq:B}
+ \end{equation}
+ This is the only quantitative many-body response estimate used for the lower bound in Theorem~\ref{thm:tail}. We do not use an estimate for derivatives of its error.
+ \item We use the radial solution and the finite-shell lower estimate of [S], Sections 2--3. The scalar negative spectral projection $\Pi=\one_{\{H<0\}}$ has injective compression to every ball by the regular-solution argument in \emph{Fock-Response} [F], Section 3. This elementary fact will ensure a nonzero contact amplitude.
+\end{enumerate}
+The Coulomb test in \emph{Mode-Response} [M], Section 5, motivates the array below. We give the estimates for the true columns explicitly. Constants in local estimates may depend on any fixed compact enlargement and on a fixed moment order, and are uniform in $Z$ and the ensemble.
+
+\section{Uniform estimates for the remaining electrons}\label{sec:weight}
+Write $\av{x}=(1+|x|^2)^{1/2}$ for the position weight. If $I$ is a region, $N_I$ denotes the particle count there. Expectation under the position-spin law and auxiliary purification is denoted by $\mathbb E$.
+
+\begin{lemma}\label{lem:annulus}
+For $S\ge1$ and any fixed $p\ge1$,
+\begin{equation}
+ \|1+N_{\{S\le|y|\le2S\}}\|_{L^p(\mathbb E)}
+    \le C_p S^{3/2},\qquad
+ \left\|1+\sum_{i=1}^Z \av{y_i}^{-2}\right\|_{L^p(\mathbb E)}
+    \le C_p .
+ \label{eq:annulus}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Cover the annulus by a bounded number of cubes of side $cS$ whose fixed dilations still have distances comparable to $S$ from the origin. On nested cubes $I\subset I'$ in such an enlargement with gap $\delta S$, use $0\le\eta\le1$ supported in $I'$, equal to one in $I$, with gradient bounded by $C/(\delta S)$. Put
+\[
+ U=1+\sum_i\eta(y_i)^2,\qquad g=U^{q/2},\qquad f_i=\eta(y_i)g,\qquad q\ge0.
+\]
+Test the ground-state equation with $f_i^2$. On functions antisymmetric in the other labels the remaining Hamiltonian is at least $E$ by the distant-electron trial argument of [U], Section 6. The repulsions are positive and the nuclear attraction on the support of $\eta(y_i)$ is at most $C/S$ in modulus. Thus
+\[
+ \sum_i\|\nabla_i(f_i\Psi)\|^2\le
+ C_q\big(S^{-1}+(\delta S)^{-2}\big)\mathbb E(1+N_{I'})^{q+1}.
+\]
+Indeed the localization identity has right side $\tfrac12\mathbb E\sum_j|\nabla_j f_i|^2$ for each $i$, and $\sum_j|\nabla_j g|^2\le C q^2(\delta S)^{-2} U^{q-1}$. In $I$ the derivatives on the left are those of $g\Psi$. For fixed outside coordinates and fixed labels inside, $g\Psi$ is antisymmetric in these labels. Filling the Neumann levels of the cube gives kinetic energy at least $S^{-2}(cN_I^{5/3}-C N_I)$ including spin. This follows from the cube lattice count, since the scaled sides stay in a fixed positive range. As $g^2\ge(1+N_I)^q$ and $g^2\le(1+N_{I'})^q$, we obtain
+\begin{equation}
+ \mathbb E(1+N_I)^{q+5/3}
+   \le C_q (S+\delta^{-2}) \mathbb E(1+N_{I'})^{q+1}.
+ \label{eq:iterate}
+\end{equation}
+
+For the first moment take $q=0$ and nest cubes with successive relative gaps $c_0 2^{-i}$, $i\ge0$, inside the fixed enlargement. Jensen gives for $M_i=\mathbb E(1+N_{I_i})$ the recursion
+$M_i\le(C S4^i M_{i+1})^{3/5}$. Iterate and use $M_i\le1+Z$ at the outermost step before letting the number of steps tend to infinity at fixed $Z$. The log constants have convergent sum, and the exponent of $S$ is $\sum_{j\ge1}(3/5)^j=3/2$. For higher moments take finitely many further nested steps in \eqref{eq:iterate}, starting with the first moment on a slightly larger cube. Each increase by $2/3$ in the moment order costs a factor $C_q S$, as required. Interpolation and the finite cover prove the first estimate. The second follows by summing the dyadic annuli with weights $S^{-2}$ and using [U] on the unit ball.
+\end{proof}
+
+\head{Weighted columns.}
+For the remaining coordinates $Y$ put
+\[
+ A(Y)=1+\sum_{y_i\in Y}\av{y_i}^{-2}.
+\]
+On fixed compact sets of distinguished variables $X$, for $j=1,2$ and every fixed integer $b\ge0$,
+\begin{equation}
+ \|A^b F_j\|_{L^2_X}+\|A^b\nabla_X F_j\|_{L^2_X}\le C_b .
+ \label{eq:weighted}
+\end{equation}
+Norms include the remaining coordinates. The first estimate follows by counting ordered choices in the compact set and applying Cauchy--Schwarz to the count moments and \eqref{eq:annulus}. On a product of balls of radius $S\ge1$ this gives a polynomial bound in $S$, by summing the inner annuli.
+
+For the derivative estimate test the column equation with the square of $\eta(X)A(Y)^b$ for a compact cutoff. The equation is the ground-state equation with the first $j$ positions marked. The factor is symmetric on the remaining labels, their Hamiltonian is at least $E$, and we may discard all repulsive potentials involving the distinguished labels. The localization error is bounded by the first estimate since $\sum_i|\nabla_{y_i}A|^2\le C A$. The negative nuclear terms on $X$ are absorbed into half of the distinguished kinetic energy with a constant times the squared norm by Hardy. This proves \eqref{eq:weighted} after shrinking the cutoff. All weights are bounded at fixed $Z$.
+
+\head{Subtracting a spatially constant field.}
+Let $v(y)=\av{y}^{-1}$ and put
+\begin{equation}
+ r(x,y)=W(x,y)-v(y),\qquad
+ R(x;Y)=\sum_{y_i\in Y} r(x,y_i),\qquad
+ \mathcal R_j(X;Y)=\sum_{a=1}^j R(x_a;Y).
+ \label{eq:R}
+\end{equation}
+Here $v$ is independent of the distinguished position $x$. For $|x|\le S$, $|y|\ge2S+2$,
+\begin{equation}
+ |r(x,y)|+|\nabla_x r(x,y)|\le C(1+S)\av{y}^{-2}.
+ \label{eq:far}
+\end{equation}
+This follows by a mean-value estimate from $x=0$ and $||y|^{-1}-v(y)|\le C|y|^{-3}$.
+
+\begin{lemma}\label{lem:sources}
+The vector-valued source $F(x)=R(x;Y)F_1(x)$ satisfies, for some fixed integer $q$ and each fixed ball $D'$,
+\begin{align}
+ \|\av{x}^{-q}F\|_{L^2_x}&\le C,\qquad
+ \|F(\cdot+h)-F\|_{L^2(D')}\le C_{D'} |h|^{1/2}
+          \quad (|h|\le1).\label{eq:source}
+\end{align}
+For $j=1,2$ define the scalar kernel
+\begin{equation}
+ \mathcal V_j(X;X')=
+ \ang{F_j(X'),(\mathcal R_j(X;Y)-\mathcal R_j(X';Y))F_j(X)}.
+ \label{eq:interaction}
+\end{equation}
+On compact products this kernel and its weak first derivatives in $X$ are bounded in $L^2_{X,X'}$ uniformly in $Z$.
+\end{lemma}
+\begin{proof}
+On the ball of radius $S\ge1$ the contribution to $F$ from $|y_i|\ge2S+2$ is polynomially bounded in $L^2$ by \eqref{eq:far} and the first part of \eqref{eq:weighted}. For the other terms, expanding the squared norm gives integrals of
+\[
+ |r(x,y)|^2 n_2(x,y),\qquad
+ r(x,y)r(x,z)n_3(x,y,z)
+\]
+over the indicated regions, with the corresponding spin sums. This follows by distinguishing equal and distinct labels in the square. The global density bounds and local square integrability of $W$ give a polynomial bound on that ball. Dyadic summation with a sufficiently large $q$ proves the first estimate in \eqref{eq:source}.
+
+For translations on a fixed ball fix the near and far split using a unit enlargement. The far contribution has bounded first derivatives in $L^2$ by \eqref{eq:weighted} and \eqref{eq:far}. In the near contribution, when the difference hits a pole, use the same square expansion with
+\[
+ \int_{\R^3}\left||x+h-y|^{-1}-|x-y|^{-1}\right|^2\dd y=C|h|.
+\]
+The integral is finite by decay of the difference and local square integrability, and the scaling gives the indicated power. The distinct-label term is bounded by Cauchy--Schwarz on the fixed near ball. When the difference hits $F_1$, the equal-label and distinct-label densities in the expansion are replaced by the squared norms of the differences in the first variable of $F_2$ and $F_3$, respectively. Both are $O(|h|^2)$ pointwise by the local Lipschitz estimate. This proves \eqref{eq:source}.
+
+For \eqref{eq:interaction}, on the far part the field difference and its derivative are bounded by $C A(Y)$ by \eqref{eq:far}. Use \eqref{eq:weighted} and Cauchy--Schwarz in $Y$. In the near part, each sum over a remaining label becomes an integral in $y$ of a difference of poles times
+$\ang{F_{j+1}(X',y),F_{j+1}(X,y)}$. These factors are uniformly bounded and Lipschitz on the fixed product. Differentiating the poles costs at most an inverse square, uniformly integrable in $y$ there. The derivative formula holds weakly by local integrability and Fubini. This proves the kernel claim.
+\end{proof}
+
+\section{The connected pair equation at arbitrarily small scales}\label{sec:pair}
+Set $H_2=H_x+H_y$. In stationary form the first two equations of the reduced density hierarchy are
+\begin{equation}
+ [H,\gamma]=-Z^{-1}\mathcal V_1,\qquad
+ [H_2,M]=-Z^{-1}[W,M]-\tfrac1{2Z}\mathcal V_2 .
+ \label{eq:hierarchy}
+\end{equation}
+The second equation is in ordinary tensor coordinates with extension by zero on the symmetric subspace. To verify it, apply the column equation to $F_2(X)$ and the adjoint equation to $F_2(X')$ in the kernel of $M$. The remaining Hamiltonians and $E$ cancel. The direct repulsion contributes the difference of $W$ in the two arguments, and the cross terms give \eqref{eq:interaction}, since the subtracted $v$ terms are identical. The factor $1/2$ is the normalization of $M$. The first equation follows in the same calculation with $F_1$. These are distributional identities on compact tests. At fixed $Z$ the Coulomb multiplication terms are locally square integrable on the wavefunction by Hardy and the eigenfunction is in the operator domain. Thus the cancellations are valid by testing before taking the remaining inner product.
+
+\begin{lemma}\label{lem:pair}
+Let $\zeta$ be any fixed smooth compactly supported exterior test in $(D\setminus\{0\})^2$. On compact subsets of $(D\setminus\{0\})^2$,
+\begin{equation}
+ -\tfrac12\Delta_6 B\zeta
+       =-Z^{-1}W M\zeta+Z^{-1}E_\zeta,\qquad
+ \|E_\zeta\|_{H^1}\le C_\zeta .
+ \label{eq:localpair}
+\end{equation}
+The bound includes coincident positions $x=y$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:hierarchy}, on exterior tests,
+\begin{align}
+ H_2 B\zeta&=B H_2\zeta-Z^{-1}W M\zeta+Z^{-1}T_\zeta,\nonumber\\
+ T_\zeta&=M W\zeta-\tfrac12\mathcal V_2\zeta+
+        (\mathcal V_1\otimes\gamma+\gamma\otimes\mathcal V_1)\zeta .
+ \label{eq:Bcomm}
+\end{align}
+Indeed the last two factors in the second line arise by differentiating the two factors of $\gamma^{[2]}$. The sum preserves antisymmetry. Lemma~\ref{lem:sources} and the local Lipschitz kernels of $\gamma,M$ show $\|T_\zeta\|_{H^1}\le C_\zeta$ locally. For $M W\zeta$ use compact support and $W\zeta\in L^1$, so that the derivative is taken only on the output kernel. For the tensor terms use the local $L^2$ bounds for each factor and its output derivatives, integrating over the fixed input compact set.
+
+Now apply \eqref{eq:Bcomm} both to $\zeta$ and to $H_2\zeta$. All input tests through $H_2^2\zeta$ are smooth with the same support bound, and $B$ applied to each of them has local $L^2$ norm $O(Z^{-1})$ by \eqref{eq:B}. Both $WM\zeta$ and $WM H_2\zeta$ are uniformly bounded in local $L^2$ by boundedness of the two outputs before multiplication and square integrability of the pole. Thus interior regularity on nested sets away from the nucleus gives
+\[
+ \|B\zeta\|_{H^2}+\|B H_2\zeta\|_{H^2}\le C_\zeta Z^{-1}.
+\]
+Here the nuclear potentials are smooth and bounded on the enlarged compact sets. Moving them to the right in \eqref{eq:Bcomm} and using this last estimate proves \eqref{eq:localpair}.
+\end{proof}
+
+\head{Choosing a nonzero diagonal.}
+Take a real scalar $f\in C_c^\infty(D\setminus\{0\})$ of unit norm and let $\zeta=f_\uparrow\wedge f_\downarrow$. Set
+\[
+ (\UU\psi)(x,y)=\sqrt2\,\psi(x,\uparrow;y,\downarrow),\qquad
+ A_Z=\UU M\zeta,\quad K_Z=\UU B\zeta,\quad g_Z(x)=A_Z(x,x).
+\]
+The spin map $\UU$ contracts the exterior space to $L^2(D^2)$ after restriction. The functions $A_Z$ are uniformly Lipschitz on fixed compact subsets. By [U] the functions $g_Z$ converge there uniformly to $(\Pi D f)(x)^2$ in a scalar spin channel. In fact the limit on $\zeta$ is the product of the two spin-independent hydrogen columns. It is nonzero somewhere in $D\setminus\{0\}$ by injectivity of the compression and continuity. Choose an open cube $\Omega$ with closure inside this region, so that
+\begin{equation}
+ |g_Z(x)|\ge c_R>0\quad (x\in\overline\Omega)
+ \label{eq:contact}
+\end{equation}
+for all large $Z$. We fix $f,\Omega$ depending only on $R$. The convergence and estimates are uniform in spin basis because the reference projection is spin independent and the spin space has fixed dimension.
+
+On $\Omega^2$ the difference $(A_Z(x,y)-g_Z(x))/|x-y|$ is bounded in $H^1$. Its numerator is $O(|x-y|)$, so the derivatives away from the diagonal cost at most $C/|x-y|$. No additional distribution on the diagonal occurs, as cutting out a tube of radius $\eta$ gives an error tending to zero by boundedness of the quotient and the $O(\eta^2)$ surface measure on bounded sets. By Lemma~\ref{lem:pair},
+\begin{equation}
+ -\tfrac12\Delta_6 K_Z=-\frac{g_Z(x)}{Z|x-y|}+Z^{-1}F_Z^{(2)},
+ \qquad \|F_Z^{(2)}\|_{H^1(\Omega^2)}\le C_R .
+ \label{eq:pole}
+\end{equation}
+The factor $Z^{-1}$ on the entire remainder is needed for uniformity as the spatial scale decreases.
+
+\section{From the diagonal pole to all measured eigenvalues}\label{sec:lower}
+Identify scalar kernels on $D^2$ with Hilbert--Schmidt maps from the conjugate of $L^2(D)$ to $L^2(D)$. Denote the singular values by $s_j$. We prove
+\begin{equation}
+ s_j(K_Z)\ge c_R Z^{-1} j^{-4/3}\qquad(j\ge1).
+ \label{eq:sinlower}
+\end{equation}
+
+\head{Local tests.}
+Choose a real radial function $\varphi\in C_c^\infty(B_1)$ with mean zero and $\|\varphi\|_2=1$. Its Newton potential vanishes outside $B_1$ by the harmonic mean-value property. Its Coulomb energy
+\[
+ c_\varphi=\int\!\!\int\varphi(x)\varphi(y)|x-y|^{-1}\dd x\dd y
+\]
+is strictly positive, as it is the squared gradient norm of that potential divided by $4\pi$. In $\Omega$ use $N=k^3$ disjoint balls of radius $h=c_\Omega/k$ on a cubic grid, with centres $x_i$. Put $\varphi_i(x)=h^{-3/2}\varphi((x-x_i)/h)$. Form the matrix
+\[
+ (\AAA_h K)_{ij}
+   =-\tfrac12 h^2\int_{D^2} K(x,y)
+       \left[\Delta\varphi_i(x)\varphi_j(y)+
+                 \varphi_i(x)\Delta\varphi_j(y)\right]\dd x\dd y .
+\]
+Each summand factors as a compression of $K$ by two maps of uniformly bounded operator norm. Indeed the $\varphi_i$ are orthonormal and the $h^2\Delta\varphi_i$ are orthogonal with fixed norms. It follows that
+\begin{equation}
+ s_{2j-1}(\AAA_h K)\le C_\varphi s_j(K).
+ \label{eq:rank}
+\end{equation}
+This follows also by testing a rank-$(j-1)$ approximation to $K$, producing a rank at most $2j-2$ approximation to the array with operator error at most a fixed multiple of the input error.
+
+\head{Keeping a positive fraction of the singular values.}
+By \eqref{eq:pole}, after multiplying the array by $Z$ the leading term equals
+\[
+ -h^2\int\!\!\int
+       \frac{g_Z(x)\varphi_i(x)\varphi_j(y)}{|x-y|}\dd x\dd y .
+\]
+For $i\ne j$ this vanishes exactly by integration in $y$, without requiring constancy of $g_Z$ on either ball. On the diagonal it equals $-h^4 c_\varphi g_Z(x_i)+O_R(h^5)$ by the Lipschitz bound and scaling. Thus for all sufficiently large $k$ the diagonal matrix has every singular value at least $c_0 h^4$ by \eqref{eq:contact}. The remaining term in $Z\AAA_h K_Z$ has Hilbert--Schmidt norm at most $C_R h^3$. Indeed the array of $F_Z^{(2)}$ against $\varphi_i\otimes\varphi_j$ is unchanged on subtracting its average in $x$ over each ball separately, at each $y$. Poincar\'e bounds the resulting $L^2$ norm on the union of balls times $\Omega$ by $C_R h$. Apply Bessel's inequality and multiply by $h^2$.
+
+The error therefore has at most $C_R h^{-2}$ singular values above $c_0 h^4/2$. On the orthogonal complement of their right singular subspace the sum has lower norm bound $c_0 h^4/2$. Since $N\asymp_R h^{-3}$, at least half the singular values of $Z\AAA_h K_Z$ satisfy this lower bound when $k$ is large. For each $j$, choose $k\asymp_R j^{1/3}$ above that fixed threshold with $k^3\ge4j$. Then \eqref{eq:rank} proves \eqref{eq:sinlower} for every $j$.
+
+\head{Using positivity of the physical law.}
+The kernel $A_Z-K_Z=\UU\gamma^{[2]}\zeta$ has rank at most two because it is obtained from a single wedge. Consequently $s_j(A_Z)\ge s_{j+2}(K_Z)$. By the field norm and the canonical anticommutation relations,
+\begin{equation}
+ A_Z A_Z^*\le G_{\uparrow\uparrow},\qquad
+ A_Z^* A_Z\le\overline{G_{\downarrow\downarrow}} .
+ \label{eq:car}
+\end{equation}
+Indeed the scalar test against $u(x)v(y)$ equals
+$\ang{a(f_\downarrow)a(f_\uparrow)\Psi,a(v_\downarrow)a(u_\uparrow)\Psi}$.
+For $\|v\|_2=1$ its modulus is bounded by $\|a(u_\uparrow)\Psi\|$. Exchange the two annihilators to test the other spin similarly. This is the same column domination as in [S], Section 5. Squaring \eqref{eq:sinlower}, using \eqref{eq:car}, and applying min--max to the spin compression prove the lower bounds in \eqref{eq:all}.
+
+\section{Removing the positive energies with a weight}\label{sec:weighted-resolvent}
+Let $u(x)=F_1(x)$ as a function with values in the Hilbert space of the $Z-1$ remaining particles and the purification. In this space put
+\[
+ L=\HN_{Z-1}-E+Z^{-1}\sum_{i=1}^{Z-1}v(y_i)\ge0.
+\]
+The lower bound uses the distant-electron comparison and $v\ge0$. On the distinguished spin-position space tensored with the remaining space the equation is
+\begin{equation}
+ (H_x+L)u=-Z^{-1}F,\qquad F=R(x;Y)F_1(x).
+ \label{eq:one}
+\end{equation}
+The two operators on the left strongly commute. The right side is in global $L^2$ at fixed $Z$ by Hardy. Its uniformly bounded \emph{weighted} norm comes from Lemma~\ref{lem:sources}.
+
+Choose a smooth real $\chi$ with $\chi(s)=0$ for $s\le1$ and $\chi(s)=1$ for $s\ge2$, with $0\le\chi\le1$. We detail the weighted calculus used here, to keep track of the dependence on small energies.
+
+\begin{lemma}\label{lem:multiplier}
+For any integer $q\ge0$, any $0<\delta\le1$ and $\mu\ge0$,
+\begin{equation}
+ \left\|\av{x}^{-q}\frac{\chi(H/\delta)}{H+\mu}\av{x}^q\right\|_{\op}
+       \le C_q\delta^{-1-q},
+ \label{eq:multiplier}
+\end{equation}
+where the fraction is zero where the numerator vanishes. For any fixed smooth compactly supported function $\psi$ of energy, $\psi(H)$ is bounded on both $L^2$ spaces with weights $\av{x}^{\pm2q}$. It also sends $L^2(\av{x}^{-2q}\dd x)$ boundedly to $H^1$ on every compact ball.
+\end{lemma}
+\begin{proof}
+Write $R_z=(H-z)^{-1}$, $z=a+ib$ with $b\ne0$. Suppose $|z|\le C_* t$ and $|b|\le C_*t$, $t>0$. By the spectral theorem, Hardy and the form bound $H\ge-\Delta/4-C$,
+\[
+ \|R_z\|_{\op}\le |b|^{-1},\qquad
+ \|\nabla R_z\|_{\op}\le C\sqrt{1+t}\,|b|^{-1}.
+\]
+For the second estimate bound the kinetic form of $R_z f$ by the equation $H R_z f=f+zR_z f$. We claim
+\begin{align}
+ &\|\av{x}^{\pm q} R_z f\|_2
+ +(1+t)^{-1/2}\|\av{x}^{\pm q}\nabla R_z f\|_2\nonumber\\
+ &\hspace{18mm}\le C_q |b|^{-1}
+ \left(1+\frac{\sqrt{1+t}}{|b|}\right)^q\|\av{x}^{\pm q}f\|_2 .
+ \label{eq:weightedres}
+\end{align}
+For the positive power commute the bounded weight
+$w_A=\av{x}/(1+\av{x}/A)$, $A\ge1$, through the equation. Its first and second derivatives are uniformly bounded and $w_A\ge1/2$. Thus
+\[
+ (H-z)w_A^j R_z f=w_A^j f+[H,w_A^j]R_z f,\qquad
+ \|[H,w_A^j]g\|_2\le C_j
+        (\|w_A^{j-1}\nabla g\|_2+\|w_A^{j-1}g\|_2).
+\]
+The unweighted resolvent estimate, induction on $j$ and the product rule give \eqref{eq:weightedres} with $w_A$ and the positive powers. Let $A$ tend to infinity. For the negative power the first term follows by duality from the positive estimate at $\overline z$. The derivative term follows by testing $(H-z)g=f$ with $\av{x}^{-2q}g$ and taking real parts. With $w=\av{x}^{-q}$, the form identity and $|\nabla w|\le C_q w$ give
+\[
+ \|w\nabla g\|_2^2\le C_q\big(\|w f\|_2\|w g\|_2+(1+t)\|w g\|_2^2\big).
+\]
+This proves the claim first for $L^2$ inputs and then by completion.
+
+\head{Integrating the resolvent.}
+Use smooth dyadic pieces to decompose $s\mapsto\chi(s/\delta)/(s+\mu)$ at scales $t=2^j\delta$, $j\ge0$. One such partition uses $\chi(s/t)-\chi(s/(2t))$ in the numerator. Each piece $f_t$ is supported in $[t,4t]$ and has derivatives bounded by $C_i t^{-1-i}$. Choose a smooth cutoff $\eta$ on $[-1,1]$ equal to one near zero. Put
+\[
+ \widetilde f_t(a+ib)=\eta(b/t)
+             \sum_{j=0}^{q+1}\frac{(ib)^j}{j!} f_t^{(j)}(a).
+\]
+By cancellation in $\partial_{\bar z}=(\partial_a+i\partial_b)/2$,
+$|\partial_{\bar z}\widetilde f_t|\le C_q t^{-2}(|b|/t)^{q+1}$. The scalar Cauchy--Pompeiu formula integrated against the spectral resolution gives
+\[
+ f_t(H)=\pi^{-1}\int_{\R^2} \partial_{\bar z}\widetilde f_t(z)
+                               (H-z)^{-1}\dd a\dd b .
+\]
+The weighted norm is bounded by \eqref{eq:weightedres} and absolute integration by
+\[
+ C_q t^{-1}\left(1+\frac{\sqrt{1+t}}{t}\right)^q .
+\]
+For example, after changing $b$ to $t u$, the highest singularity in $u$ is $|u|^{q+1}|u|^{-1-q}$, which is integrable. Summing over the dyadic pieces proves \eqref{eq:multiplier}. The same argument at a fixed scale on a bounded energy interval, keeping the gradient term, gives the assertions about $\psi$. One may test the integrals first on compactly supported input and output vectors before extending by the norm bounds.
+\end{proof}
+
+\head{A consequence uniform in the remaining Hamiltonian.}
+Apply \eqref{eq:multiplier} fiberwise in the spectral representation of $L$. The weights act on $x$ only, so \eqref{eq:one} yields
+\begin{equation}
+ \|\av{x}^{-q}\chi(H/\delta)u\|_2\le C_q Z^{-1}\delta^{-q-1},
+ \qquad 0<\delta\le1 ,
+ \label{eq:smoothed}
+\end{equation}
+for the fixed $q$ of \eqref{eq:source}. No inverse at zero is used.
+
+\section{The high-energy contribution to the occupations}\label{sec:high}
+The vector-valued function $u$ defines a linear operator $\AAA_u$ from the conjugate one-particle space to the remaining space by $\AAA_u\bar f=\int\overline{f(x)}u(x)\dd x=a(f)\Psi$. In particular $\|\AAA_u\|_{\op}\le1$, and the singular values of $\AAA_{D u}$ are $\sqrt{\lambda_j(G)}$. For a real scalar spectral multiplier $\theta$,
+\[
+ \AAA_{D\theta(H)u}=\AAA_u\,\overline{\theta(H)D}.
+\]
+For any vector-valued square-integrable function $b$, the Hilbert--Schmidt norm of $\AAA_b$ equals $\|b\|_2$ by Parseval. Thus approximation in the ordinary coordinate $x$ gives finite-rank approximations of the operators, independently of the dimension of the remaining space.
+
+\begin{lemma}\label{lem:high}
+For $u_>=\chi(H)u$ and any fixed ball $D$,
+\begin{equation}
+ s_j(\AAA_{D u_>})\le C_R Z^{-1}j^{-4/3}\qquad (j\ge1).
+ \label{eq:high}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $\psi$ smooth compactly supported and equal to $1-\chi$ on $[-1/2,\infty)$, which contains the spectrum of $H$. Then
+\[
+ (H+L)u_>=-Z^{-1}F_>,\qquad F_>=F-\psi(H)F.
+\]
+On any fixed enlarged ball $u_>$ has $L^2$ norm $O(Z^{-1})$ by \eqref{eq:smoothed}. The source $F_>$ has bounded local $L^2$ norm and translation differences $O(|h|^{1/2})$ there by Lemmas~\ref{lem:sources} and \ref{lem:multiplier}. The compact spectral term has bounded local $H^1$ norm.
+
+\head{Two derivatives and their translations.}
+Testing with a squared cutoff, dropping $L\ge0$ and absorbing the nuclear attraction by Hardy gives the local bound $\|\nabla u_>\|_2\le C_R Z^{-1}$. For a compactly supported smooth $\eta$, let $b=\eta u_>$. The equation gives
+\begin{equation}
+ (-\Delta/2+L)b=-Z^{-1}\eta F_>+|x|^{-1}b+
+                                 [-\Delta/2,\eta]u_>.
+ \label{eq:cut}
+\end{equation}
+The right side costs $O(Z^{-1})$ in $L^2$ by Hardy and the local bound. The Fourier transform in $x$ and spectral theorem for $L$ now give
+\[
+ \|b\|_{H^2_x}+\|L b\|_2\le C_\eta Z^{-1}.
+\]
+In particular $\|b\|_{L^\infty_x}\le C_\eta Z^{-1}$ with values in the remaining Hilbert space, by three-dimensional Sobolev embedding. The same argument on a larger cutoff controls the commutator in \eqref{eq:cut} in $H^1$.
+
+Use $\delta_h b=b(\cdot+h)-b$. The translation difference of the nuclear term in \eqref{eq:cut} is bounded in $L^2$ by
+\[
+ C |h|^{1/2}\|b\|_{L^\infty_x}
+       +C\|\nabla\delta_h b\|_2
+ \le C_\eta Z^{-1}|h|^{1/2},\qquad |h|\le1 ,
+\]
+using the translated pole integral of Lemma~\ref{lem:sources} and translated Hardy. All other terms satisfy the same bound. Since translations commute with the operator on the left,
+\begin{equation}
+ \|\delta_h\nabla^2 b\|_2\le C_\eta Z^{-1}|h|^{1/2}.
+ \label{eq:translate}
+\end{equation}
+
+\head{Counting Fourier modes.}
+Choose $\eta=1$ near $\overline D$ and periodize $b$ on a cube $(-a,a)^3$ containing its support strictly inside. For small translations the same estimates hold on the torus. Average the squared estimate \eqref{eq:translate} over $h\in[-a/m,a/m]^3$. For each frequency index with $|k|_\infty>m$ the averaged squared difference multiplier is
+\[
+ 2\left(1-\prod_{i=1}^3\operatorname{sinc}(\pi k_i/m)\right)
+        \ge 2(1-1/\pi)>0,
+\]
+with $\operatorname{sinc}(s)=\sin(s)/s$ extended at zero. Parseval therefore gives an $L^2$ error at most $C_R Z^{-1}m^{-5/2}$ on discarding those frequencies. The retained space, including both spins, has dimension $O_R(m^3)$. Restricting to $D$ cannot increase the error. Consequently
+$\sum_{j>n}s_j(\AAA_{D u_>})^2\le C_R Z^{-2} n^{-5/3}$ for all $n\ge1$, with small $n$ covered by the local $L^2$ bound. Monotonicity of the singular values gives \eqref{eq:high}.
+\end{proof}
+
+\section{Angular estimates on a bounded hydrogen band}\label{sec:band}
+Let $P_m^H=\one_{\{-1/2\le H\le 2/m^2\}}$, $m\ge1$. This projection includes a positive-energy interval as well as the bound states. We need estimates on the singular values of $D P_m^H$ uniform down to the shrinking energy scale. Write
+\[
+ d_m=2\binom{m+3}3\quad (m\text{ a nonnegative integer}).
+\]
+
+\begin{lemma}\label{lem:band}
+For all integers $m\ge2$,
+\begin{equation}
+ s_{d_m+1}(D P_m^H)\le \exp(-2m\log m+C_R m).
+ \label{eq:band}
+\end{equation}
+For the fixed band $P_1^H$, and also with $2$ replaced by any fixed positive upper endpoint, there exist one-body projections $Q_k$ on the ball of ranks at most $C_* k^3$, $k\ge2$, such that
+\begin{equation}
+ \|(1-Q_k)D P_1^H\|_{\HS}\le C_R \exp(-c_R k\log k).
+ \label{eq:fixed}
+\end{equation}
+The constants in the latter case may depend on the fixed endpoint.
+\end{lemma}
+\begin{proof}
+Use one spin and one magnetic component at angular momentum $\ell$, with reduced radial measure $\dd r$. The channel operator is
+\[
+ H_\ell=-\partial_r^2/2+\ell(\ell+1)/(2r^2)-1/r.
+\]
+Let $T_\ell$ be its bounded restriction to the band $[-1/2,2/m^2]$. Denote by $F_\ell(r)$ the evaluation vector in this band for the reduced radial function. A bounded hydrogen band maps $L^2$ to $H^2$ by the graph estimate from Hardy, so the spatial diagonal is uniformly bounded. Integrating that bound on each sphere and using orthonormal harmonics gives
+\begin{equation}
+ \|F_\ell(r)\|\le C r\qquad (r>0)
+ \label{eq:banddiag}
+\end{equation}
+uniformly in $m,\ell$.
+
+\head{A vector of regular solutions.}
+Use the entire regular solution $u_\ell(r,z)$ of [S], equation (2.1),
+\[
+ u_\ell(r,z)=r^{\ell+1}\sum_{j\ge0}a_j(z)r^j,\qquad
+ a_{-1}=0,\quad a_0=1,\quad
+ j(j+2\ell+1)a_j=-2a_{j-1}-2z a_{j-2}.
+\]
+Then for a vector $b_\ell$ in the band,
+\begin{equation}
+ F_\ell(r)=u_\ell(r,T_\ell)b_\ell .
+ \label{eq:vector}
+\end{equation}
+Here is a direct justification avoiding generalized eigenfunction normalizations. Testing against band vectors gives $H_\ell F_\ell=T_\ell F_\ell$ weakly on $r>0$. Local continuity and the equation give two strong derivatives there. For fixed $\ell$ the second derivative is $O_\ell(r^{-1})$ near zero by \eqref{eq:banddiag}, hence the first is $O_\ell(1+|\log r|)$. The vector Wronskian
+\[
+ u_\ell(r,T_\ell) F_\ell'(r)-u_\ell'(r,T_\ell)F_\ell(r)
+\]
+has derivative zero because both factors solve the same equation and $u_\ell$ commutes with $T_\ell$. It tends to zero at the origin. The operator $r^{-\ell-1}u_\ell(r,T_\ell)$ tends to the identity in norm, so for small positive $r$ the derivative of $u_\ell(r,T_\ell)^{-1}F_\ell(r)$ vanishes. Uniqueness of the ordinary differential equation on compact subintervals of $(0,\infty)$ now gives \eqref{eq:vector} everywhere.
+
+\head{A radius depending on $\ell$ and the upper energy.}
+Put $a=\ell+1$, $L_*=\min(a,m)$ and $r_*=c a L_*$ with a small absolute $c>0$. For $z\le 2/m^2$ the function $y=u_\ell(r,z)/r^a$ satisfies
+\[
+ \mathcal D y=y''+2a y'/r+2(z+1/r)y=0,\qquad y(0)=1 .
+\]
+For $v_*(r)=e^{-4r/L_*}$ and $r\le r_*$,
+\[
+ (\mathcal D v_*)/v_*
+  \le 20/L_*^2-(8a/L_*-2)/r\le0
+\]
+by choosing $c\le1/4$. Thus $y\ge v_*$ through $r_*$, since the derivative of $r^{2a}(y'v_*-yv_*')$ is nonnegative while $y$ is positive, and the quantity vanishes at zero. The ratio $y/v_*$ cannot decrease or reach zero. By the spectral theorem, \eqref{eq:vector} and \eqref{eq:banddiag} at $r_*$ we obtain
+\begin{equation}
+ \|b_\ell\|\le e^{C a}(a L_*)^{-\ell}.
+ \label{eq:b}
+\end{equation}
+If the fixed band has a larger upper endpoint, use $L_*=1$ and decrease $c$ accordingly in the same comparison.
+
+\head{First the fixed band.}
+On a bounded energy interval the recurrence gives $|a_j(z)|\le C_*^j/j!$ with a constant depending only on the interval, by induction as in [S]. Retain $\ell\le k$ and $j\le k$ in \eqref{eq:vector}. In ordinary coordinates these terms lie in the span of $r^{\ell+j}Y_{\ell h}$ with spins, of dimension $O(k^3)$. Errors in the radial evaluation vector give squared Hilbert--Schmidt errors by integration of their squares on $[0,R]$ and summation over channels. The factorial tail for $j>k$ and \eqref{eq:b} with $L_*=1$ for $\ell>k$ yield \eqref{eq:fixed}. More explicitly each channel costs at most $C_R^{\ell+1}(\ell+1)^{-\ell}$ in the full radial norm, with an extra factor at most $C_R^{k+1}/(k+1)!$ for the radial tail. The spin and angular multiplicities are only $2(2\ell+1)$. Taking the orthogonal projection onto the retained span proves the assertion.
+
+\head{Interpolation for the shrinking band.}
+For $\ell\le m$ let $p_\ell=\floor{(m-\ell)/2}+1$. Interpolate $u_\ell(\cdot,z)$ as an $L^2(0,R)$ vector in $z$ on the first $p_\ell$ energies $E_{\ell+i}=-1/(2(\ell+i)^2)$. The interpolated vectors take values in a radial space of dimension at most $p_\ell$. In the spectrum of $T_\ell$ either $z$ is one of these nodes or
+\[
+ |z-E_{\ell+i}|\le C(\ell+i)^{-2}
+ \quad (1\le i\le p_\ell).
+\]
+Indeed all remaining negative energies are closer to zero, and the positive interval ends at $2/m^2$ with $\ell+i\le m+1$. For the product of these differences the factorial bound gives $e^{C m}m^{-2p_\ell}$. In the Cauchy interpolation remainder on $|\xi|=4(m+1)^2$, the product of the denominator distances is at least $m^{2p_\ell}$. The solution norm there is at most $e^{C_Rm}$ by the recurrence, as in [S], equation (2.4). Consequently the radial error is bounded by
+\[
+ e^{C_Rm}m^{-4p_\ell}.
+\]
+Applying the spectral theorem in \eqref{eq:vector} and then integrating in $r$ multiplies this bound by at most $\|b_\ell\|$. For $\ell\le m$, \eqref{eq:b} gives $\|b_\ell\|\le e^{Cm}m^{-2\ell}$ by $\ell\log(m/\ell)\le m$ for $\ell>0$. Thus each retained angular channel has error at most $e^{C_Rm}m^{-2m}$ since $2\ell+4p_\ell\ge 2m$. For $\ell>m$ discard the channel and use $L_*=m$ in \eqref{eq:b}. The entire radial norm is at most $e^{C_R(\ell+1)}((\ell+1)m)^{-\ell}$. Summing squares including multiplicities gives a Hilbert--Schmidt error at most $e^{C'_Rm}m^{-2m}$. Finally the retained dimension is bounded by
+\[
+ \sum_{\ell=0}^m 2(2\ell+1)p_\ell=d_m
+\]
+by the angular count of [S], Section 4. This proves \eqref{eq:band}.
+\end{proof}
+
+\head{Conclusion of Theorem~\ref{thm:tail}.}
+For the bounded energy part $(1-\chi(H))u$, the contraction $\AAA_u$ and \eqref{eq:fixed} imply singular values bounded by $C_R e^{-c_R j^{1/3}\log(1+j)}$. For the other part use Lemma~\ref{lem:high}. Adding the two approximations, each of rank less than $j$, bounds $s_{2j-1}(\AAA_{D u})$ by the sum of these bounds. Squaring, adjusting the constants and using monotonicity give the upper estimate in \eqref{eq:all}. When $j\ge A_R\scaleZ^3$ with sufficiently large $A_R$, the exponential term is at most $Z^{-2}j^{-8/3}$ by taking logarithms. Section~\ref{sec:lower} gives the matching lower bound. This proves Theorem~\ref{thm:tail} and \eqref{eq:discard}. \hfill$\square$
+
+\section{Deep holes and a lower bound on the occupation count}\label{sec:deep}
+It remains to prove the first line of \eqref{eq:counts}, especially at $\alpha=2$. On global bound orbitals the vacancy amplitudes will be bounded by $Z^{-1}$ times a polynomial in the shell number. This suffices because only logarithmically many shells in the principal quantum number will enter.
+
+\begin{lemma}\label{lem:holes}
+For a normalized hydrogen bound orbital $g$ of principal quantum number $n\le Z^{1/4}$, including an arbitrary normalized combination in that eigenspace,
+\begin{equation}
+ \|a^*(g)\Psi\|\le C Z^{-1} n^{C_*}.
+ \label{eq:holes}
+\end{equation}
+The constants are independent of $n,Z$ for large $Z$.
+\end{lemma}
+\begin{proof}
+On $Z+1$ particles introduce
+\[
+ L_+=\HN_{Z+1}-E-Z^{-1}\sum_{i=1}^{Z+1}v(y_i).
+\]
+We first claim $L_+\ge-C Z^{-2/3}$. By averaging the Hamiltonians omitting each label, $\HN_{Z+1}\ge(1+1/Z)E$. Indeed the sum of the omitted-label Hamiltonians divided by $Z$ counts each one-body term once and each repulsion with coefficient $(Z-1)/Z$ relative to its full coefficient. Also $-CZ^{1/3}\le E\le0$, by filling the independent negative hydrogen shells for the lower bound and using distant orbitals for the upper bound. The same lower bound applies to a sum of $Z+1$ independent hydrogen operators with twice the nuclear attraction, since the energies scale by four. Thus
+\[
+ \HN_{Z+1}-Z^{-1}\sum_i v(y_i)
+ \ge (1-Z^{-1})\HN_{Z+1}
+       + Z^{-1}\sum_i(-\Delta_i/2-2/|y_i|)\ge E-C Z^{-2/3},
+\]
+using $v(y)\le1/|y|$. This proves the claim.
+
+\head{The addition equation.}
+Since $Hg=E_n g$ with $E_n=-1/(2n^2)$, direct action on the antisymmetrized product gives
+\begin{equation}
+ (L_+-E_n)a^*(g)\Psi
+    =Z^{-1}\left[\int g(x)a^*(x)R(x;Y)\Psi\dd x-a^*(v g)\Psi\right],
+ \label{eq:add}
+\end{equation}
+where $Y$ denotes the original $Z$ variables. The last term comes from $v$ on the added label. The integral means the antisymmetrization of the indicated vector-valued column with the usual creation normalization. The following estimate keeps its norm independent of the total particle count.
+
+For a square-integrable $Z$-particle column $b(x)$, the anticommutation identity gives
+\begin{equation}
+ \left\|\int a^*(x)b(x)\dd x\right\|^2
+  =\int\|b(x)\|^2\dd x
+     -\int\!\!\int\ang{a(y)b(x),a(x)b(y)}\dd x\dd y .
+ \label{eq:creation}
+\end{equation}
+It follows on simple spinor expansions and extends by continuity at fixed $Z$, since integrating the annihilation norm squared gives the particle number times the squared norm. For $b(x)=g(x)R(x;Y)\Psi$, Cauchy--Schwarz and interchange of the variables bound the absolute value of the double integral by
+\[
+ \int\!\!\int |g(x)g(y)|\,
+              \|a(y)R(x;Y)\Psi\|^2\dd x\dd y .
+\]
+
+\head{Polynomial bounds on the two integrals.}
+For $S\ge1$ there is a fixed finite $b_*$ such that
+\begin{equation}
+ \int_{|x|\le S}\|R(x;Y)\Psi\|^2\dd x+
+ \int_{|x|,|y|\le S}\|a(y)R(x;Y)\Psi\|^2\dd x\dd y
+       \le C S^{b_*}.
+ \label{eq:addfield}
+\end{equation}
+For the first term use the near and far split of Lemma~\ref{lem:sources} with $n_1,n_2$ in the near square and \eqref{eq:annulus} in the far region. For the second, pulling out a coordinate gives
+\[
+ a(y)R(x;Y)\Psi=(r(x,y)+R(x;Y'))F_1(y)
+\]
+with the remaining $Z-1$ labels $Y'$. The direct pole is square integrable on the product of balls. Squaring the near sum uses $n_2,n_3$ at the distinguished coordinate $y$ and the one or two other coordinates. Their uniform bounds give polynomial integrals, since each pole in the other coordinates has locally integrable square. The far sum costs at most $C(1+S)A(Y')$ times the column norm and \eqref{eq:weighted} with its polynomial extension applies.
+
+For every fixed integer $s\ge0$,
+\begin{equation}
+ \|\av{x}^s g\|_\infty\le C_s n^{C_s}.
+ \label{eq:orbital}
+\end{equation}
+We include the proof to justify the uniformity in degenerate shells. For the weighted $L^2$ estimate, test the eigenvalue equation with the square of $\av{x}^s$ and use the localization identity. Finite polynomial moments at fixed $n$ follow from the exponential times polynomial form of the radial bound states, or one may first truncate the weights. For $s\ge1$, dropping the kinetic term and using $1/|x|\le1/(4n^2)$ at $|x|\ge4n^2$ gives
+\[
+ \frac1{4n^2}\|\av{x}^s g\|_2^2
+ \le C_s\|\av{x}^{s-1}g\|_2^2+
+  \int_{|x|\le4n^2}\frac{\av{x}^{2s}}{|x|}|g(x)|^2\dd x.
+\]
+The last integral is $O_s(n^{4s})$ by the unweighted $H^2$ bound on negative orbitals and Hardy. Induction gives polynomial weighted norms. The same identity, retaining the kinetic term and absorbing the Coulomb term by Hardy, gives polynomial bounds on $\nabla(\av{x}^s g)$. Commuting $H$ with the weight and using the $H^2$ graph estimate gives a polynomial $H^2$ bound on the weighted function. Sobolev embedding proves \eqref{eq:orbital}.
+
+Taking $s>b_*+2$ in \eqref{eq:orbital} and summing \eqref{eq:addfield} on dyadic boxes, the two terms in \eqref{eq:creation} are polynomially bounded in $n$. For the double integral group the boxes by $\max(|x|,|y|)$, so at least one spinor gains the large inverse power. The term $a^*(vg)$ has norm at most one. Finally $L_+-E_n\ge 1/(4n^2)$ for $n\le Z^{1/4}$ and large $Z$ by the lower bound on $L_+$. Equation \eqref{eq:add} gives \eqref{eq:holes}.
+\end{proof}
+
+\head{A finite set of well-occupied orbitals.}
+For an integer $m\ge2$, let $P_m^-$ project onto the global orbitals with $\ell\le m$ and $n=\ell+1,\ldots,\ell+p_\ell$, with the $p_\ell$ of Lemma~\ref{lem:band}. Their number is $d_m$. If $m+1\le Z^{1/4}$, Lemma~\ref{lem:holes} and Cauchy--Schwarz on the coefficients imply
+\[
+ \sup_{g\in\ran P_m^-,\ \|g\|=1}\|a^*(g)\Psi\|\le C Z^{-1}m^{C_*}
+\]
+with a possibly increased fixed power. The restriction of this global subspace to the ball has smallest singular value at least
+\begin{equation}
+ s_{d_m}(D P_m^-)\ge \exp(-2m\log m-C_Rm).
+ \label{eq:boundlower}
+\end{equation}
+Indeed the proof of [S], Section 3, bounds the norm from below on \emph{the first $k$ bound states} in each radial channel by $e^{-C_R(\ell+k)}(\ell+k)^{-2\ell-4(k-1)}$. Here $k=p_\ell$, so $\ell+k\le m+1$ and $\ell+2(k-1)\le m$. Angular channels and spins remain orthogonal after restriction to the ball. This proves \eqref{eq:boundlower} for their direct sum.
+
+For any unit spinor $f$ on $D$, anticommutation gives
+\[
+ |\ang{g,Df}|\le\|a(D f)\Psi\|+\|a^*(g)\Psi\|
+\]
+for every unit $g$. Taking the supremum in $\ran P_m^-$ and using the first $d_m$ right singular directions of $P_m^-D$, min--max and \eqref{eq:boundlower} yield
+\begin{equation}
+ \sqrt{\lambda_{d_m}(G)}
+ \ge \exp(-2m\log m-C_Rm)-C_R Z^{-1}m^{C_*},
+ \qquad m+1\le Z^{1/4}.
+ \label{eq:countlower}
+\end{equation}
+
+\section{Counting through the interaction threshold}\label{sec:counts}
+We will separate the occupied directions at a scale slightly above $m^{-2}$ from the fixed high-energy contribution. In the intermediate energy interval we must keep the rank cost small compared to $d_m$ and the error small compared to $Z^{-1}$.
+
+\begin{lemma}\label{lem:three}
+There are constants depending on the ball such that for all sufficiently large integers $m$ and every integer $r\ge m^2$,
+\begin{equation}
+ \sqrt{\lambda_{d_m+r}(G)}
+ \le \exp(-2m\log m+C_Rm)+C_R Z^{-1} r^{-4/3}.
+ \label{eq:countupper}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $\delta=m^{-2}$ and decompose the distinguished coordinate,
+\[
+ u=u_<+u_{\rm mid}+u_>,\qquad
+ u_<=(1-\chi(H/\delta))u,\qquad
+ u_{\rm mid}=(\chi(H/\delta)-\chi(H))u .
+\]
+The map from $D u_<$ admits a rank-$d_m$ approximation of operator norm error at most the first term in \eqref{eq:countupper}, by contraction of $\AAA_u$ and Lemma~\ref{lem:band} on $P_m^H$. By Lemma~\ref{lem:high}, the map from $D u_>$ admits a rank at most $\floor{r/3}$ approximation with error $C_R Z^{-1}r^{-4/3}$.
+
+For the intermediate interval we have both
+\begin{equation}
+ \|\av{x}^{-q}u_{\rm mid}\|_2\le C_q Z^{-1}m^{2q+2},
+ \qquad u_{\rm mid}=\psi_*(H)u_{\rm mid}
+ \label{eq:mid}
+\end{equation}
+by \eqref{eq:smoothed} and support, for a fixed compactly supported smooth $\psi_*$ equal to one on $[0,2]$. Use the fixed-band part of Lemma~\ref{lem:band} on a band containing the support of $\psi_*$ in the spectrum, and call the resulting local projections $Q_k$. Then
+\begin{align*}
+ \|\psi_*(H)D(1-Q_k)\|_{\op}&\le C_R e^{-c_R k\log k},\\
+ \|\av{x}^{2q}\psi_*(H)D(1-Q_k)\|_{\op}&\le C_R .
+\end{align*}
+We take $\psi_*$ real. The first estimate follows by adjoints, the second by Lemma~\ref{lem:multiplier} and boundedness of the weight on $D$. Cauchy--Schwarz on the image of each input gives the estimate with weight $\av{x}^q$ and half the exponential rate. Taking adjoints and applying to \eqref{eq:mid} yields
+\[
+ \|(1-Q_k)D u_{\rm mid}\|_2
+    \le C_R e^{-c'_R k\log k} Z^{-1}m^{2q+2}.
+\]
+The tensor extension to the remaining Hilbert space preserves the operator norm. Take $k=\floor{c r^{1/3}}$ with $c$ small enough that $\rank Q_k\le\floor{r/3}$. Since $r\ge m^2$, the last error is at most $C_R Z^{-1}r^{-4/3}$. This controls the operator error of the corresponding rank approximation by its Hilbert--Schmidt error. Adding the three approximations costs rank at most $d_m+2\floor{r/3}<d_m+r$. This proves \eqref{eq:countupper}.
+\end{proof}
+
+\head{Proof of Theorem~\ref{thm:counts}.}
+Fix $0<\alpha\le2$ and $0<\eta<1$. Take integers $m_\pm$ within one of $(1\pm\eta)(\alpha/4)\scaleZ$. Then
+\[
+ 2m_\pm\log m_\pm=(1\pm\eta+o(1))\tfrac\alpha2\log Z .
+\]
+In \eqref{eq:countlower} at $m_-$ the first term is much larger than $Z^{-\alpha/2}$ and than the subtracted $C_R Z^{-1}m_-^{C_*}$. This is true also at $\alpha=2$. Thus $N_Z(\alpha)\ge d_{m_-}$. In \eqref{eq:countupper} take $m=m_+$ and $r=m_+^2$. The first term is $o(Z^{-\alpha/2})$ and the second is $o(Z^{-1})$. Therefore $N_Z(\alpha)<d_{m_+}+m_+^2$. Since $d_m\sim m^3/3$, letting $\eta$ decrease to zero proves the first line of \eqref{eq:counts}. For $\alpha>2$, the index $Z^{3(\alpha-2)/8}$ is much larger than $\scaleZ^3$. Applying \eqref{eq:tail} at a small and a large constant times that index proves the second line. \hfill$\square$
+
+\begin{cor}[Location of the transition]\label{cor:location}
+Put $J_Z=\scaleZ^3/24$. For every fixed $0<\eta<1$, uniformly in the indicated integer ranges as $Z$ grows,
+\begin{align}
+ -\log\lambda_j(G)&=\tfrac43(3j)^{1/3}\log j+O_{R,\eta}(j^{1/3})
+                      &&(1\le j\le(1-\eta)J_Z),\label{eq:before}\\
+ \lambda_j(G)&\asymp_{R,\eta} Z^{-2}j^{-8/3}
+                      &&(j\ge(1+\eta)J_Z).\label{eq:after}
+\end{align}
+\end{cor}
+\begin{proof}
+For the first assertion choose the least $m$ with $d_m\ge j$ in \eqref{eq:countlower}. Then $m=(3j)^{1/3}+O(1)$ and $2m\log m\le(1-c_\eta)\log Z$ for sufficiently large $Z$, uniformly in this range for $m\ge2$. The polynomial correction times $Z^{-1}$ can be absorbed. In \eqref{eq:countupper} choose the largest $m$ with $d_m+m^2\le j$ and $r=m^2$, again $m=(3j)^{1/3}+O(1)$. The second term can again be absorbed. The resulting two logarithmic bounds agree up to $O_R(j^{1/3})$. Finitely many initial indices are covered by \eqref{eq:countlower} at one sufficiently large fixed $m$ and $\|G\|_{\op}\le1$.
+
+For the second assertion it remains by \eqref{eq:tail} to treat $j\le A_R\scaleZ^3$. Choose $m$ within one of $(1+\theta)\scaleZ/2$ with $\theta>0$ so small that $(1+\theta)^3<1+\eta$. Then $r=j-d_m\ge c_\eta j\ge m^2$ for large $Z$. The exponential in \eqref{eq:countupper} is at most $Z^{-1-\theta/2}$, which is $o(Z^{-1}j^{-4/3})$ in the remaining range. Since $r\ge c_\eta j$, the other term gives the required upper bound. The lower bound holds at all indices by Theorem~\ref{thm:tail}.
+\end{proof}
+
+The corollary locates the transition to relative accuracy $o(1)$ in its index. It does not describe the finer profile for $j/J_Z\to1$. A transition here refers to the different sizes of the occupation numbers. It entails no discontinuity of the spectrum or exact cutoff of the measured state.
+
+\section{Scope and checks}
+The results concern physical ground states in the nonrelativistic, two-spin point-nucleus model and a fixed nuclear ball. They are not estimates for all low-energy trial states.
+\head{Hierarchy and addition.}
+The script \texttt{check\_orbitals.py} constructs finite fermionic Hamiltonians directly on the occupation basis in each number sector. It takes a complex Hermitian one-body term and a real diagonal two-body interaction. A positive polynomial of the full Hamiltonian, normalized to trace one, gives a stationary matrix. The one-, two- and three-body matrices are obtained by forming annihilation strings, independently of the commutator equations. Six examples with three or four particles verify \eqref{eq:hierarchy} and the connected identity \eqref{eq:Bcomm}. The two-body tests are taken on normalized wedges. On the adjacent sector the same examples verify the shifted creation equation as an operator identity and the vector-valued anticommutation formula \eqref{eq:creation}. All these calculations are exact.
+
+\head{Other checks.}
+A radial compactly supported potential $(1-r^2)^4$ on the unit ball supplies a test charge $-\Delta(1-r^2)^4$ of mean zero. The reduced Coulomb integral, with the common angular normalization omitted, changes from $65536/255255$ to $65536/255255+t/14$ under the multiplier $1+tr$. This checks that the linear variation of a diagonal multiplier need not cancel. The script also checks eight derivative orders in the almost analytic extension of Section~\ref{sec:weighted-resolvent}, the comparison inequality of Section~\ref{sec:band} on 2765 angular and band choices, and thirty-five cutoff dimensions.
+
+The supplement \texttt{NaturalOrbitals.lean} covers selected algebra and exponent inequalities. The finite tests do not certify the infinite-dimensional estimates, the limits uniform in $Z$, or the companion manuscripts.
+\end{document}

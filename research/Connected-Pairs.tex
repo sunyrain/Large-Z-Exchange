@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Connected pairs near a large atomic nucleus},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Connected pairs near a large atomic nucleus}{title}
+\noindent{\color{navy}\LARGE\bfseries Connected pairs near a large atomic nucleus\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A local two-body response after subtracting the full one-body covariance\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. We use the comparison estimates of \emph{The local quantum state at a large atomic nucleus} [U] and \emph{Growing nuclear windows in neutral atoms} [W]. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\qf}{\mathrm{qf}}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\HHp}{H_2}
+\section{The two-body limit}\label{sec:main}
+Use the neutral nonrelativistic atom with a fixed point nucleus of charge $Z$, two spins and no external field. In nuclear coordinates $x=Zx_{\rm ph}$ and units of $Z^2$ Hartree let
+\[
+ H=-\Delta/2-|x|^{-1},\qquad
+ \Pi=\one_{\{H<0\}},\quad J=1-\Pi,
+\]
+\[
+ \HN_n=\sum_{i=1}^n H_i+Z^{-1}\WW_n,\qquad
+ \WW_n=\sum_{i<j\le n}|x_i-x_j|^{-1}.
+\]
+The coupling stays fixed at $1/Z$ on all sectors. Use $\EEZ$ for a physical ground-state ensemble on the neutral sector, $\Psi_Z$ for a purification and $G_Z$ for its one-body matrix. All statements are uniform over these ground states. Use the spinor space $\HH=L^2(\R^3;\mathbb C^2)$, scalar products antilinear on the left and annihilation $a(f)$ antilinear in $f$.
+
+\head{Conventions.}
+On normalized wedges $f\wedge g=(f\otimes g-g\otimes f)/\sqrt2$ define the pair matrix $\Gamma_Z$ and its connected part by
+\begin{align}
+ \langle f\wedge g,\Gamma_Z(h\wedge k)\rangle
+ &=\EEZ(a^*(h)a^*(k)a(g)a(f)),\nonumber\\
+ C_Z&=\Gamma_Z-(G_Z\otimes G_Z)|_{\wedge^2\HH}.
+ \label{eq:connected}
+\end{align}
+Thus the trace of $\Gamma_Z$ is $\binom Z2$. In particular we subtract the independent-particle answer for the \emph{actual} one-body matrix, including all its screening corrections. Write $\HHp=H_x+H_y$ and $W=|x-y|^{-1}$. Define the sesquilinear form
+\begin{equation}
+ T=\int_0^\infty
+   (e^{-tH}J)^{\otimes 2}\,W\,(e^{tH}\Pi)^{\otimes 2}\dd t
+ \label{eq:T}
+\end{equation}
+on pairs of compactly supported smooth spinors. The projections are part of the semigroups. Their continuations on the opposite spectral signs are not used.
+
+\begin{theorem}[Proposed connected limit]\label{thm:main}
+For any fixed compactly supported smooth spinors $f,g,h,k$,
+\begin{equation}
+ \lim_{Z\to\infty} Z\langle f\wedge g,C_Z(h\wedge k)\rangle
+       =-\langle f\wedge g,(T+T^*)(h\wedge k)\rangle .
+ \label{eq:main}
+\end{equation}
+The limiting form is nonzero on tests supported in every open ball of positive radius.
+\end{theorem}
+
+For example, on such a ball $B$ let $\rho_Z^B$ be the reduced Fock state of $\Psi_Z$ and $\sigma_Z^B$ the gauge-invariant quasi-free state of the compressed $G_Z$. The theorem implies
+\begin{equation}
+ \|\rho_Z^B-\sigma_Z^B\|_1\ge c_B/Z .
+ \label{eq:lower}
+\end{equation}
+In fact the same lower bound with a possibly smaller constant holds for the distance from every gauge-invariant quasi-free state on $B$. Both statements concern bounded local tests. No diagonal restriction of a singular interaction kernel is inferred from \eqref{eq:main}.
+
+\section{Excitation fields}\label{sec:small}
+
+Put $w=Z^{-2/3}$. Write $b(u)=a(u)$ for $u\in J\HH$, $c(v)=a^*(v)$ for $v\in\Pi\HH$. These excitation annihilators anticommute with each other. We use $\eta$ to denote either, writing $\eta(f)$ for the respective projection of $f$ followed by the field. We use only finitely many fixed test spinors or their damped versions $f(t)=e^{-t|H|}f$, $t\ge0$.
+
+\head{Inputs.}
+From [W], Sections 2--4, for the unscaled interaction $\WW$ on Fock space,
+\begin{align}
+ \|[\WW,a^\#(u)]\Psi_Z\|&\le C Z^{1/3}\|u\|,\label{eq:raw}\\
+ \|[Z^{-1}\WW-\dG(v_Z),a^\#(u)]\Psi_Z\|
+                   &\le C Z^{-5/6}\|u\|,\label{eq:center}
+\end{align}
+where $a^\#$ denotes creation or annihilation and $v_Z$ is the physical Hartree multiplier in nuclear units,
+\[
+ v_Z(x)=Z^{-1}\int\frac{n_Z(y)}{|x-y|}\dd y,\qquad n_Z=\rho_{G_Z}.
+\]
+We use $\|v_Z\|_\infty\le Cw$, $|v_Z(x)-v_Z(0)|\le C Z^{-1}\sqrt{|x|}$.
+
+For tests on $|H|>s$ the same source gives
+\begin{equation}
+ \|\eta(\one_{\{|H|>s\}}u)\Psi_Z\|\le C\min(1,w/s)\|u\|.
+ \label{eq:band}
+\end{equation}
+Finally for $P_s=\one_{\{|H|\le s\}}$, [U], Section 3, gives for fixed compactly supported $f$,
+\begin{equation}
+ \|P_s f\|\le C_f\sqrt s\quad (0<s\le1).
+ \label{eq:local}
+\end{equation}
+Indeed the Hilbert--Schmidt norm of $P_s$ times the indicator of the support is bounded by this right side with a constant depending only on a containing ball. In particular there is no zero eigenspace. We use the following elementary improvement at fixed positive separation.
+
+\begin{lemma}\label{lem:little}
+For fixed $s>0$ and fixed $u\in\one_{\{|H|>s\}}\HH$,
+\[
+ \|\eta(u)\Psi_Z\|=o(w).
+\]
+\end{lemma}
+\begin{proof}
+Write $E=\inf\sigma(\HN_Z)$. For the particle and hole cases respectively, $\eta$ maps into sectors $Z-1,Z+1$. The corresponding Hamiltonians satisfy $\HN_{Z\pm1}-E\ge-Cw$ by [W], Section 4. On the relevant sign band consider
+\[
+ e^{-r(\HN_{Z\pm1}-E)}\eta(e^{-r|H|}u)\Psi_Z .
+\]
+Its derivative is the negative of the same outer semigroup applied to $Z^{-1}[\WW,\eta(e^{-r|H|}u)]\Psi_Z$ since the free commutator is $-\eta(|H|\,\cdot)$. Its norm at infinity vanishes. This calculation can be made for $r>0$ and continued to $0$ in norm. At fixed particle numbers creation and annihilation by $H^2$ spinors preserve the operator domains.
+
+After division by $w$ the derivative is bounded in norm by $C e^{-rs/2}\|u\|$ for large $Z$ by \eqref{eq:raw}. For each fixed $r$ the centered part tends to zero by \eqref{eq:center}. The scalar $v_Z(0)$ gives a multiple of $\eta(e^{-r|H|}u)\Psi_Z$, tending to zero after the same division by \eqref{eq:band}. The remaining multiplier $(v_Z-v_Z(0))/w$ is uniformly bounded and tends pointwise to zero, so its action on the fixed spinor tends to zero in $L^2$. Dominated convergence in $r$ proves the lemma.
+\end{proof}
+
+\begin{lemma}[Small strings]\label{lem:strings}
+Let $\eta_i$ denote the preceding choices applied to fixed compactly supported smooth spinors $f_i$. The following bounds hold for any order of the factors,
+\begin{align}
+ \|\eta_1(f_1)\Psi_Z\|&\le C\sqrt w,\label{eq:one}\\
+ \|\eta_1(f_1)\eta_2(f_2)\Psi_Z\|&\le C w(1+|\log w|),\label{eq:two}\\
+ \|\eta_1(f_1)\eta_2(f_2)\eta_3(f_3)\Psi_Z\|&=o(w).
+ \label{eq:three}
+\end{align}
+In the first two bounds any spinor may be damped at arbitrary nonnegative time with the same constant. For three damped spinors the bound $O(w)$ is uniform. Also
+\begin{equation}
+ \|J f_i(t)\|_{H^1}+\|\Pi f_i(t)\|_{H^1}\le C(1+t)^{-1/2}.
+ \label{eq:decay}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the inputs at $w$, then into dyadic bands $s<|H|\le2s$ up to one, and a final band of larger energies. Give that final band label one. If every factor lies below $w$, the norm for $k$ fields is at most $Cw^{k/2}$. Otherwise move a field of largest label $s$ to the far right by anticommutation and apply \eqref{eq:band}. Each input at scale $u$ has norm at most $C\sqrt u$ by \eqref{eq:local}, also with damping. Summation over all smaller labels for each remaining factor costs at most $C\sqrt s$. Thus the contribution at largest scale $s$ is at most $C w s^{k/2-1}$. This gives the first two bounds and the uniform $O(w)$ for three factors. For $k=3$, bands with largest scale below any fixed $\epsilon$ cost at most $C w\sqrt\epsilon$ if $w<\epsilon$. For the rest use the exact projections onto $|H|>\epsilon$ and its complement, anticommute a high factor to the right and apply Lemma~\ref{lem:little}. This proves \eqref{eq:three} upon taking $\epsilon\downarrow0$.
+
+Finally \eqref{eq:local} gives $O((1+t)^{-1/2})$ for the $L^2$ norm of either damped spinor by the elementary spectral integral. The same holds after applying $H$, using exponential damping above one and $H f_i\in L^2$. The graph norm controls $H^1$ by Hardy and interpolation. This proves \eqref{eq:decay}.
+\end{proof}
+
+\section{What remains after subtracting the covariance}\label{sec:subtract}
+
+Let $\omega_Z^0$ be the gauge-invariant quasi-free state with one-body matrix $G_Z$ on the full spinor space. It has the same expectations as $\EEZ$ on all fields of degree at most two, including non-normal orders. Expand the four letters of \eqref{eq:connected} into excitation fields and reorder with all excitation creators to the left. Every scalar contraction multiplies a product of at most two fields. These terms cancel \emph{exactly} between the two states.
+
+On a normally ordered product of four excitation fields, the expectation in $\omega_Z^0$ is $O(w^2(1+|\log w|)^2)=o(Z^{-1})$. Indeed every pair contraction in its Wick rule is at most $C w(1+|\log w|)$. Use \eqref{eq:one} twice for creator followed by annihilator and \eqref{eq:two} for two annihilators or its adjoint for two creators, using their exact physical expectations. In the physical state any normally ordered product with two creators and two annihilators has the same error bound by \eqref{eq:two} on both sides. With one creator and three annihilators or its adjoint the bound is $\sqrt w\,o(w)=o(Z^{-1})$ by \eqref{eq:one} and \eqref{eq:three}.
+
+Thus only the pure annihilation product and its adjoint can contribute at order $Z^{-1}$. The former is
+\begin{equation}
+ a^*(\Pi h)a^*(\Pi k)a(Jg)a(Jf).
+ \label{eq:pure}
+\end{equation}
+The other is its adjoint with the two pairs interchanged. We obtain the limit of \eqref{eq:pure} by integrating the ground-state equation.
+
+\section{The pure four-field coefficient}\label{sec:pure}
+
+Use $u=J f(t)$, $v=Jg(t)$, $p=\Pi h(t)$, $q=\Pi k(t)$ and
+\[
+ C_1=a^*(p),\quad C_2=a^*(q),\quad B_1=a(v),\quad B_2=a(u),
+ \qquad \theta=(1+t)^{-1/2}.
+\]
+All four are excitation annihilators, and the four input $H^1$ norms are bounded by $C\theta$. If $\mathcal O(t)=C_1C_2 B_1 B_2$, its derivative is the free commutator $[\dG(H),\mathcal O(t)]$. Since $\|\mathcal O(t)\|\le C\theta^4\to0$, stationarity gives
+\begin{equation}
+ Z\EEZ(\mathcal O(0))=\int_0^\infty\EEZ([\WW,\mathcal O(t)])\dd t .
+ \label{eq:stationary}
+\end{equation}
+For fixed $Z$ the commutator identity follows on the operator domain using the $H^2$ test spinors, and absolute integrability follows from \eqref{eq:raw} after moving the interaction terms as below.
+
+\head{First and second commutations.}
+For $F\in\wedge^2\HH$, let $\pair(F)$ be pair annihilation with $\pair(u\wedge v)=a(v)a(u)$. The following identities hold on the finite sectors,
+\begin{align}
+ \{a(v),[\WW,a(u)]\}&=-\pair(W(u\wedge v)),\label{eq:pair-bracket}\\
+ \{a^*(p),[\WW,a(u)]\}&=-\dG(m_{u,p}-K_{u,p}),\label{eq:one-bracket}\\
+ m_{u,p}(y)&=\int\frac{u(x)^*p(x)}{|x-y|}\dd x,\qquad
+ K_{u,p}(y,x)=\frac{p(y)u(x)^*}{|x-y|}.\notag
+\end{align}
+The star on a spinor includes conjugation. The first bracket also gives the analogous formula for two physical creators by taking adjoints. For verification,
+\[
+ [\WW,a(u)]=-\int \overline{u(x,\sigma)}\,
+                 \dG(|x-\cdot|^{-1})a(x,\sigma)\dd x
+\]
+with spin summed, the multiplier acting on the remaining particles. Moving an annihilator past the sum picks out the interaction with the other removed particle. Moving a creator gives the contraction with $a(x,\sigma)$ and the additional term from commuting with the sum. This gives \eqref{eq:pair-bracket}--\eqref{eq:one-bracket}. The formulas also follow first for bounded truncated potentials and then by dominated convergence on the form domain, using Hardy.
+
+\begin{lemma}\label{lem:terms}
+For the indicated inputs, the norm of either right side of \eqref{eq:pair-bracket}--\eqref{eq:one-bracket}, or its adjoint, on $\Psi_Z$ is at most $C\sqrt Z\,\theta^2$. Commuting the second right side with another $C_i$ gives a bounded field of norm at most $C\theta^3$.
+\end{lemma}
+
+\begin{proof}
+By translated Hardy, $\|W(u\wedge v)\|+\|K_{u,p}\|_{\HS}+\|m_{u,p}\|_\infty\le C\theta^2$. For an arbitrary Hilbert--Schmidt kernel $K$,
+$\|\dG(K)\Psi_Z\|\le\sqrt Z\|K\|_{\HS}$. Expand in an orthonormal basis $(e_i)$ as $\sum_i a^*(K e_i)a(e_i)$, use Cauchy--Schwarz and $\sum_i\|a(e_i)\Psi_Z\|^2=Z$. For pair annihilation the same argument with two annihilators gives $\|\pair(F)\Psi_Z\|\le C\sqrt Z\|F\|$ by expanding $F$ in its second variable. Taking the adjoint of the map from $Z+2$ to $Z$ gives the same order for pair creation. All these series converge in the finite-sector operator norms.
+
+For the direct multiplier use
+\[
+ \sup_x\|\dG(|x-\cdot|^{-1})\Psi_Z\|\le C Z^{1/3}.
+\]
+At distances below one the squared norm is bounded by the uniform first and second ordered densities of [W], Section 2, using local integrability of the inverse square. The remaining dyadic annuli cost $C\sum_{S\ge1}S^{-1}\min(S^{3/2},Z)\le C Z^{1/3}$ in norm by the count bound there. Thus $\|\dG(m_{u,p})\Psi_Z\|\le C Z^{1/3}\|u\|\|p\|$, also for the adjoint. Finally commuting \eqref{eq:one-bracket} with a creator just applies the bounded one-body matrix to its spinor, proving the last assertion.
+\end{proof}
+
+\head{Error terms.}
+First expand $[\WW,C_1 C_2] B_1 B_2$. Move the commutator with a single $C_i$ to the far left using anticommutation. The resulting terms contain either this single commutator acting on the bra, or the two-creator bracket on the bra. In both cases $B_1B_2$ acts on the ket. The absolute expectation is therefore at most
+\[
+ C\sqrt Z\,\theta^2\min\{\theta^2,w(1+|\log w|)\}.
+\]
+
+Next use the exact identity
+\begin{equation}
+ [\WW,B_1 B_2]=[\WW,B_1]B_2-[\WW,B_2]B_1-\pair(W(u\wedge v)).
+ \label{eq:last}
+\end{equation}
+In the first two terms move the single commutator left through $C_1,C_2$. A term with no contraction has that commutator on the bra, bounded by $C Z^{1/3}\theta$. The three remaining fields cost at most $C\theta\min\{\theta^2,w(1+|\log w|)\}$ by \eqref{eq:two}. With one bracket the previous $\sqrt Z$ bound again applies with two small fields on the ket. With two commutations there is just a bounded linear field of norm $C\theta^3$ times a single annihilator of cost $C\sqrt w$. These bounds use the uniform damped versions of Lemma~\ref{lem:strings}. Thus all the errors just considered cost after integration at most
+\[
+ C\sqrt Z\,w(1+|\log w|)^2+C\sqrt w=o(1).
+\]
+Indeed integrate the two-field bound up to $t=1/w$ and use the $\theta^4$ bound above this point. Only the last term of \eqref{eq:last} remains.
+
+\head{A uniform pair form.}
+We need a bound that does not lose $\sqrt Z$ on the remaining pair expectation. For all four spinors $p,q,u,v$,
+\begin{equation}
+ |\EEZ(a^*(p)a^*(q)\pair(W(u\wedge v)))|
+ \le C\|p\|\|q\|\|u\|\|v\| .
+ \label{eq:uniform}
+\end{equation}
+For general $L^2$ tests this means the continuous extension from $H^1$ spinors. Split the Coulomb kernel in the relative position $r$ as
+\[
+ |r|^{-1}=\frac2{\sqrt\pi}
+      \left(\int_0^1+\int_1^\infty\right)e^{-s^2 |r|^2}\dd s .
+\]
+
+The first term is the Fourier transform of a positive finite measure of mass $2/\sqrt\pi$ by the Gaussian integral. It acts on the product by superposing opposite modulations, each preserving both $L^2$ norms. Use the CAR and integrate these bounds. The second term belongs to $L^1(\R^3)$ by the Gaussian integral in $r$ and $\int_1^\infty s^{-3}\dd s<\infty$. For each pair of positions the norm of the ordered annihilation column on $\Psi_Z$ is bounded by the square root of the ordered pair density, uniformly bounded by [W], Section 2. Apply Young's convolution inequality with the two $L^2$ spinors and this $L^1$ kernel. This proves \eqref{eq:uniform}.
+
+For fixed spinors the expectation on the left before taking absolute value converges to
+\begin{equation}
+ \langle W(u\wedge v),\Pi^{\otimes 2}(p\wedge q)\rangle .
+ \label{eq:pair-limit}
+\end{equation}
+In fact the expectations of all fixed CAR polynomials converge to the law of $\Pi$, by [U], Section 1, and norm approximation by compact spinors. The finite Fourier measure part thus converges by dominated convergence. For the integrable part one can first approximate the kernel by smooth rapidly decreasing functions in $L^1$, uniformly in the expectation by the preceding bound. Each approximant has integrable Fourier transform and the same polynomial argument applies. For the hydrogen law its two-particle density is bounded by the one-body Gram bound, so the same approximation works there. Wick contraction yields \eqref{eq:pair-limit} with the stated normalization.
+
+Use \eqref{eq:uniform} and \eqref{eq:decay} to dominate the remaining integrand of \eqref{eq:stationary} by $C(1+t)^{-2}$. The projected $p,q$ are already occupied. Thus \eqref{eq:stationary}--\eqref{eq:pair-limit} give
+\[
+ \lim_{Z\to\infty} Z\EEZ(\mathcal O(0))
+  =-\int_0^\infty\langle u\wedge v,W(p\wedge q)\rangle\dd t
+  =-\langle f\wedge g,T(h\wedge k)\rangle .
+\]
+
+This proves \eqref{eq:main} by Section~\ref{sec:subtract}, including absolute convergence of the tested integral.
+
+\section{Nonvanishing in every ball}\label{sec:local}
+
+Let $B$ be an open ball of positive radius. Suppose $T+T^*$ vanished on all the stated tests there. Use tests supported away from the nucleus so that applying $H$ preserves this class. Since the time derivative of the integrand in \eqref{eq:T} is minus its commutator with $H_2$, integration gives, as a form on these tests,
+\begin{equation}
+ [H_2,T+T^*]=J^{\otimes2}W\Pi^{\otimes2}-\Pi^{\otimes2}W J^{\otimes2}.
+ \label{eq:commutator}
+\end{equation}
+Indeed the upper endpoint vanishes by \eqref{eq:decay} and Hardy. For differentiation one may move the free operators onto the tests and apply the same bound to their images. The right side would therefore also vanish locally.
+
+Fix $x_0\in B$ away from zero. Take a real smooth spatial test $\psi$ with compact support close to $x_0$ so that the one-spin projection $u=\Pi\psi$ satisfies $u(x_0)>0$. Such a test exists since the projection kernel is continuous there, with diagonal bounded below by the first shell. Give $h,k$ this same spatial test and opposite pure spins. For the outputs use smooth nonnegative spatial bumps $f_\epsilon,g_\epsilon$ of integral one at $x_0$ with these same respective spins, both scaled from one bump by length $\epsilon$. All projections and multipliers in \eqref{eq:commutator} preserve spin. Consequently the normalized wedge pairing reduces to its direct spatial pairing.
+
+The unprojected output from $W\Pi^{\otimes2}$ in this component is $u(x)u(y)/|x-y|$. Its pairing grows at least as $c/\epsilon$ by continuity and scaling. Each term subtracted by $J^{\otimes2}$ is bounded near $(x_0,x_0)$. For example, projection in the first variable gives
+\[
+ u(y)\int\frac{\Pi(x,z)u(z)}{|z-y|}\dd z ,
+\]
+bounded by the local $L^2$ row norm and translated Hardy. Projection in both variables uses the two row norms and $W(u\otimes u)\in L^2$.
+
+The second term in \eqref{eq:commutator} is bounded by the identical two-row estimate with $J\psi$ in place of $u$. This contradicts local vanishing and completes Theorem~\ref{thm:main}. \hfill$\square$
+
+\head{Distance to every gauge-invariant quasi-free state.}
+Choose a fixed quadruple of normalized tests in $B$ giving a nonzero limit. For any gauge-invariant quasi-free comparison state $\sigma$ there, write $d=\|\rho_Z^B-\sigma\|_1$. Each one-body matrix element between these tests differs by at most $d$ between the two states, by the CAR norm bound. Each of the two products in the Wick determinant therefore differs by at most $2d$. The four-letter expectation differs by at most $d$. The comparison has zero connected expectation, so the absolute value of the physical connected matrix element is at most $5d$. Theorem~\ref{thm:main} proves the asserted lower bound including \eqref{eq:lower}.
+
+\head{Connection with fixed occupied orbitals.}
+If the input pair consists of two hydrogen eigenstates of negative energies $E_i,E_j$, the corresponding column of \eqref{eq:T} is simply
+\[
+ (H_2-E_i-E_j)^{-1}\big|_{\wedge^2 J\HH}
+          J^{\otimes2}\frac{f_i\wedge f_j}{|x-y|}.
+\]
+Its squared norm is the two-hole coefficient of \emph{Holes in fixed hydrogen shells of large atoms}, Section 2. The present local test result concerns a transition amplitude of order $Z^{-1}$. The probability of two specified holes in that other draft has order $Z^{-2}$.
+
+\head{Scope of the checks.}
+The script \texttt{check\_connected.py} tests the brackets on an exterior basis. In three finite gapped models it computes the first variation of the ground vector and the one-body covariance independently, then checks that the connected response equals the opposite-sign two-particle transfer. The supplement \texttt{ConnectedPairs.lean} covers selected algebraic implications. Neither test proves the spectral estimates, the commutation on unbounded domains or the atomic limit.
+
+\end{document}

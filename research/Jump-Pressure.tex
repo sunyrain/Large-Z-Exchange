@@ -1,0 +1,862 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Pressure for spherical jumps},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Pressure for spherical jumps}{title}
+\noindent{\color{navy}\LARGE\bfseries Pressure for spherical jumps\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries All energy scales for a bounded layer or a weighted step\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\negli}{O(h^\infty)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\J}{\mathcal J}
+\newcommand{\sph}{B_*}
+
+\section{The two traces}
+
+In neutral-atom TF coordinates take
+\[
+ h=Z^{-1/3},\qquad P=-h^2\Delta/2+V,\quad Q=\one_{P<0},
+ \quad E_d=\one_{|P|\le d},\qquad k(r)=\sqrt{-2V(r)}
+\]
+with the neutral unit-charge Thomas--Fermi potential and two
+spins. Let $G$ be any physical ground-state ensemble's one-body
+matrix, and $\gamma$ any one-body kinetic minimum at its spin-summed
+density. Use the notation of \emph{Pressure on divided spectral
+windows} (W) and \emph{Response inside the Fermi diameter} (A).
+In particular the local scalar equation for the original minimum
+comes from \emph{Local stability at a radial interface} (I).
+We use \emph{Radial spectral estimates at an interface} (R),
+\emph{Spherical layers and local spectral windows} (Gm), the
+preprint estimates E and B1, \texttt{Nonradial-Exchange.tex} (N)
+and \texttt{Sharp-Exchange.tex} (S). All results are subject
+to these analytic inputs.
+
+Fix $r_*>0$ in the interior of a fixed annulus $\cA$. Let
+$\chi$ be a smooth radial cutoff supported there and equal to
+one near $r_*$. Let $\omega$ be smooth and radial, identically
+one in a ball about zero and zero outside a larger ball, so
+that $w=\sph-\omega$ is supported on $\cA$, where
+$\sph=\one_{|x|<r_*}$. Use the two types of tests
+\begin{align}
+ X_f&=\chi(r) f((r-r_*)/h),\label{eq:xf}\\
+ X_a&=\tfrac12\{w a(P)+a(P) w\} .\label{eq:xa}
+\end{align}
+The possibly discontinuous function $f$ satisfies, for fixed $C$,
+\begin{equation}
+ |f(t)|\lesssim \frac{\log^C(2+|t|)}{1+t^2},\qquad
+ \int_\R f=0,\qquad
+ |\widehat f(K)|\lesssim (1+|K|)^{-1}.
+ \label{eq:classf}
+\end{equation}
+The Fourier convention is $\widehat f(K)=\int e^{-iKt}f(t)\dd t$.
+The real function $a$ is bounded, smooth away from zero, vanishes
+below a fixed negative energy, and satisfies
+\begin{equation}
+ a(0)=0,\qquad
+ |a^{(j)}(E)|\lesssim_j
+ \begin{cases}
+ |E|^{1-j}(1+|\log|E||),&0<|E|\le1,\\
+ E^{-j},&E\ge1
+ \end{cases}
+ \quad(j\ge0).
+ \label{eq:classa}
+\end{equation}
+In the last section we will specify which of these conditions
+are used at the endpoints. No support restriction in transfer
+frequency is imposed.
+
+Use the common pressure mask $\xi$, constant $c_0$ and scalar
+difference $D=\mathcal V-V$ of W. Take the smooth radial
+$\zeta$ of W equal to one near $\cA$ and supported on a slightly
+larger annulus. Define
+\[
+ \cD(b)=\int \xi^2(D-c_0)b\dd x,\qquad
+ \cF_h[b](r)=\frac1{2\pi}\int_{\R}
+                 e^{iK(r-r_*)/h} b(r,K)\dd K .
+\]
+For $K\ne0$, $n=x/r$, put
+\begin{align}
+ \mu&=|p|^2/2-k^2/2,\qquad \lambda=|p+Kn|^2/2-k^2/2,
+                  \qquad q(t)=\one_{t<0},\notag\\
+ M_a(k,K)&=\frac2{(2\pi)^3}\int_{\R^3}
+   \frac{a(\lambda)+a(\mu)}2\,
+   \frac{q(\mu)-q(\lambda)}{\lambda-\mu}\dd p,\qquad M=M_1 .
+ \label{eq:response}
+\end{align}
+The notation $M_1$ uses the constant one just in this integral.
+Take the quotient to be zero where the signs agree. We shall
+use the profiles
+\begin{equation}
+ b_f(r,K)=\widehat f(K)M(k(r),K),\qquad
+ b_a(r,K)=\frac{i}{K}M_a(k(r),K).
+ \label{eq:profiles}
+\end{equation}
+
+\begin{theorem}\label{thm:whole}
+For either test $X=X_f,X_a$, with corresponding $b=b_f,b_a$,
+there is $\delta>0$ such that
+\begin{align}
+ \Tr (G-Q) X &=O(h^{-1+\delta}),\notag\\
+ \Tr(\gamma-Q) X
+       &=-h^{-3}\cD\big(\zeta^2\cF_h[b]\big)+O(h^{-1+\delta}).
+ \label{eq:main}
+\end{align}
+In particular $\big|\cD(\zeta^2\cF_h[b_f])\big|
+\lesssim h^{2+\delta}$ by equality of the prescribed densities.
+The estimates are uniform for $r_*$ in a sufficiently small fixed
+interval and for families with uniform constants and the stated
+fixed margins.
+\end{theorem}
+
+The formula for $X_a$ retains a scalar integral. Its reduction by
+the $X_f$ identity depends on the regularity of $M_a/M$ at zero,
+at the Fermi diameter and at infinity. The theorem does not assume
+any such inversion.
+
+\section{Reductions before division by the spectral difference}
+
+For either $\Gamma=G,\gamma$ set $U=\Gamma-Q$ and
+$S_\Gamma=Q(1-\Gamma)Q+(1-Q)\Gamma(1-Q)$. Choose
+$\sigma>0$ sufficiently small for the inputs of W and A. In
+particular, with $v=h^{1+\sigma}$ and a fixed smooth cutoff
+$\eta$ on an enlarged annulus,
+\begin{align}
+ U^2&\le S_\Gamma,\quad \Tr |P|S_\Gamma\lesssim h^{-1+16\sigma},
+       \quad \|U\|_1\lesssim h^{-3}, \notag\\
+ \|\eta U\|_{\HS}&\lesssim h^{-1+\tau},\qquad
+ \|\eta E_v\|_{\HS}^2\lesssim h^{-2+\tau}, \label{eq:cost}\\
+ |\cD(b)|&\lesssim h^{1+2\sigma}
+            \left(\|b\|_\infty+\|h\nabla b\|_\infty\right)
+ \label{eq:pressure}
+\end{align}
+for some $\tau>0$, for compactly supported $b$ in the working
+region. Here $\|\cdot\|_1$ on operators is trace norm. These are
+A, \S2. The last bound holds for bounded Lipschitz tests of compact
+support by approximation. Put $\ell=1+|\log h|$. Write $\lesssim_*$ for
+bounds up to a fixed power of $\ell$; all final powers may be
+decreased to absorb such factors. Fix
+\[
+ 0<\kappa<\min(\sigma,\tau/4),\qquad
+ s\asymp h^{1-\kappa},\qquad s\ge h^{1-\kappa}.
+\]
+A harmless fixed enlargement of $s$ permits a dyadic endpoint.
+
+\head{Preparing the layer.}
+Let $\eta_0$ be a fixed smooth radial bump on $\cA$ of integral
+one in $\dd r$. By \eqref{eq:classf}, $m_h=\int X_f\dd r$
+is $O(h^2\ell^{C'})$ by extending to the line and estimating
+the removed tails. Write $F=X_f-m_h\eta_0$. Then
+\begin{equation}
+ \|F\|_\infty\lesssim1,\quad \int F\dd r=0,\quad
+ \int |F|\dd r\lesssim h,\qquad
+ \int |r-r_*||F|\dd r\lesssim_* h^2 .
+ \label{eq:F}
+\end{equation}
+The removed smooth part has an admissible trace cost. With
+$T=\one_{P\le1}$, $\|\eta_0 T\|_{\HS}\lesssim h^{-3/2}$
+by the bounded-energy and deep negative estimates of E. In
+$\Tr U\eta_0 T$ insert $\eta=1$ near $\supp\eta_0$ just after
+$U$, and use \eqref{eq:cost} to obtain $O(h^{-5/2+\tau})$.
+The other orientation of a mixed block can also be bounded by
+$\|(1-T)U\|_{\HS}\|T\eta_0\|_{\HS}\lesssim h^{-2}$.
+The compression to $1-T$ costs $O(h^{-1+16\sigma})$ by
+positivity. Multiplication by $m_h$ proves the assertion.
+
+\head{Truncating the energy weight.}
+Take a smooth even $\nu$ equal to one on $[-1,1]$ and supported
+in $[-2,2]$. Replace $a(E)$ by
+$a_s(E)=a(E)(1-\nu(E/s))$. This changes each trace by at most
+\[
+ C_* s\|U\eta\|_{\HS}\|w E_{2s}\|_{\HS}
+   \lesssim_* s h^{-1+\tau} h^{-3/2}\sqrt s
+   \lesssim_* h^{-1+\tau-3\kappa/2},
+\]
+using adjunction for the second orientation. The notation $C_*$
+also allows logarithms. On $|E|\le Cd$, $s\le d\lesssim1$,
+the new weight costs $O_*(d)$ and its Lipschitz constant is
+$O_*(1)$. A factor involving $a_s$ may be expanded on its own
+smooth dyadic intervals of sizes $p\ge s$, with bounded
+seminorms up to logarithms after division by $p$ and rescaling
+by $p$. This observation is for spatial localization and kernel
+calculations. The pressure commutator will use the Lipschitz
+bound on the whole interval.
+
+\head{Outer spectral partition.}
+Use smooth spectral cutoffs on both ends. Spectra below a fixed
+$-C_0$ can be removed with error $\negli$ by E on the annular
+supports and the trace bound in \eqref{eq:cost}. Take $C_0$ so
+large that both classical energies in \eqref{eq:response} exceed
+$-C_0$ on $\supp\zeta$. On the retained axis split off a positive
+tail starting at a sufficiently large fixed level $A_0$, with
+the remaining compact cutoff ending at $2A_0$. When a tail
+occurs, all terms with both ends above one are admissible by
+positivity and \eqref{eq:cost}. Use a smooth split of the compact
+partner at levels one and two. In the remaining pairs the
+bounded end lies in a fixed interval $[-C_1,2]$ and the high
+one is a dyadic band at energy $M^2\gtrsim A_0$ with gap
+comparable to $M^2$. The tail $M>h^{-3}$ can be dropped smoothly.
+Its trace costs at most
+\[
+ C h^3 h^{-1/2+8\sigma}h^{-3/2}
+\]
+by the high end of $U$ and the Hilbert--Schmidt bound on the
+annular multiplier times the bounded end. We can choose the
+dyadic endpoint to within a fixed factor. Take $A_0$ large
+compared also with $C_1$.
+
+\head{The compact square.}
+Denote the compact outer profile by $\eta_c$. In the two
+spectral variables split
+\[
+ \eta_c(\lambda)\eta_c(\mu)=
+ \big(\eta_c(\lambda)\eta_c(\mu)-\rho_{d_0}\big)
+    +\sum_{d>s}(\rho_d-\rho_{d/2})+\rho_s ,
+\]
+with $\rho_d=\rho((\lambda,\mu)/d)$, $\rho$ smooth, equal to
+one on the disk of radius $1/4$ and zero outside the disk of
+radius $1/2$. The sum runs down dyadically from a small $d_0$
+as in Gm. The first term counts as $d=1$.
+
+On $\rho_s$ the step weight $a_s$ vanishes. For the layer
+use R, Proposition~4, to bound the test in Hilbert--Schmidt
+norm by $C_* h^{-1}s$. A smooth joint profile on the disk
+causes only fixed constants by Fourier expansion on a larger
+box with separate cutoffs. Outside $E_v$ at either end use
+$\|U(1-E_v)\|_{\HS}\lesssim h^{-1+15\sigma/2}$. In $E_v$ at
+both ends the trace norm of the layer compression is
+$O_*(h^{-1+\tau})$ by R, Corollary~7, and \eqref{eq:cost}.
+These bounds dispose of the bottom term.
+
+On every other compact piece use a smooth homogeneous cutoff
+equal to one on the opposite-sign quadrants and their neighbourhood,
+supported in $|\lambda-\mu|\ge c(|\lambda|+|\mu|)$. On the
+complement both energies have the same sign and modulus comparable
+to $d$. The compression of $U$ to their union has fixed sign
+and trace norm at most $C h^{-1+16\sigma}/d$. The compressed
+layer has operator norm $O_*(d)$ by R, and the weighted step
+has the same bound by \eqref{eq:classa}. These estimates extend
+to the joint profiles by Fourier expansion on finitely many
+rectangles inside these sign regions. For $d=1$ all constants
+may depend on the outer cutoff.
+
+\head{The separated pieces.}
+Only pairs with a gap comparable to $d$, or to $M^2$ in the
+positive tail, remain. In the step case replace $w$ by $\sph$
+on these pairs. Indeed for the removed smooth multiplier $\omega$,
+$[P,\omega]$ has annular coefficients, and
+\[
+ \|[P,\omega]E_{Cd}\|_{\HS}\lesssim h^{-1/2}\sqrt d .
+\]
+This is W, \S4, by the product rule. Spectral separation bounds
+each such compression of $\omega$ by this expression divided
+by the gap. The weight $a_s$ costs $O_*(d)$, and one endpoint
+of $U$ costs $C h^{-1/2+8\sigma}/\sqrt d$ by \eqref{eq:cost}.
+For a high tail use the bounded end of $[P,\omega]$, divide
+by $M^2$ and use the bounded weight. The products are admissible
+after summation. The same estimates apply to the opposite
+orientation. All decompositions on compact rectangles can
+preserve an ordered gap and a prescribed end at distance
+at least $cd$ from zero.
+
+\section{Divided operators and the high-energy row}
+
+For each remaining term divide its joint multiplier by
+$\lambda-\mu$. Let $B$ be the divided operator, so the test
+is $[P,B]$. For a compact pair the divided terms are sums of
+products of the following two types on ordered separated supports:
+\begin{equation}
+ d^{-1}\alpha(P/d) F\beta(P/d),\qquad
+          \alpha(P/d)\sph\beta(P/d).
+ \label{eq:compact}
+\end{equation}
+In the second type one endpoint profile also contains
+$a_s(P)/d$. For high pairs, up to adjunction, the products are
+\begin{equation}
+ B=M^{-2}\alpha(P/M^2)H\beta(P),\qquad H=F\ \text{or}\ \sph .
+ \label{eq:high}
+\end{equation}
+In the step case one end carries $a_s$ without division. In
+\eqref{eq:compact}--\eqref{eq:high} expand all joint factors
+apart from $a_s$ in Fourier series in fixed rescaled rectangles,
+using $\lambda/M^2,\mu$ on the high pair. The gap ensures
+uniform smoothness of the normalized inverse. Fourier coefficients
+are rapidly decreasing, and the estimates below cost at most
+polynomials in the indices. We present them for one product.
+Denote by $C_b$ a fixed upper bound for the absolute energies
+on the bounded partner in \eqref{eq:high}.
+
+\begin{lemma}\label{lem:rows}
+For \eqref{eq:compact} one has, when $h\le e\le Cd$,
+\[
+ \|B\|_{\op}\lesssim_*1,\quad \|B\|_{\HS}\lesssim_* h^{-1},
+ \qquad
+ \|(E_e B)(\cdot,y)\|_2+
+       \|h\nabla_y(E_e B)(\cdot,y)\|_2
+       \lesssim_* h^{-3/2}\sqrt e .
+\]
+The same holds for $B^*$. For \eqref{eq:high}, in the orientation
+shown, one has
+\begin{align}
+ \|B\|_{\op}&\lesssim_* M^{-2},\qquad
+ \|B\|_{\HS}\lesssim_* h^{-1}M^{-2},\label{eq:highnorm}\\
+ \|B(\cdot,y)\|_2+\|h\nabla_y B(\cdot,y)\|_2
+       &\lesssim_* h^{-3/2} M^{-2},\notag\\
+ \|(E_e B^*)(\cdot,y)\|_2+
+       M^{-1}\|h\nabla_y(E_e B^*)(\cdot,y)\|_2
+       &\lesssim_* h^{-3/2}\sqrt e\,M^{-3/2}
+                         \quad(h\le e\le C_b).
+ \label{eq:highcolumn}
+\end{align}
+These are estimates at $y$ on the fixed working annulus with
+its required enlargements. Additional bounded spectral factors
+at either end are allowed at the cost of their suprema.
+\end{lemma}
+
+\begin{proof}
+For compact products with $F$ these are R and W, Lemma~2, by
+\eqref{eq:F}. With $\sph$, R, Corollary~5, gives the norm
+bounds. For the column use the same channel estimate as in W,
+now from the Wronskian at a single radius. More precisely put
+\[
+ L_l=h\sqrt{l(l+1)},\qquad W_l(r)=V(r)+L_l^2/(2r^2),\qquad
+ v_{l,e}(r)=\max\{\sqrt{|W_l(r)|},\sqrt e,(h|W_l'(r)|)^{1/3}\}
+\]
+on bounded angular parameters. For large $L_l$ take $v_{l,e}=L_l$
+as in R. The reduced evaluation and scaled derivative rows cost
+$\sqrt{e/(h v_{l,e})}$ and $\sqrt{e v_{l,e}/h}$ up to constants,
+with arbitrary additional powers of $h/L_l$ at large $L_l$.
+These estimates allow any fixed upper bound on $e$ by enlarging
+the bounds on the local coefficients and the angular threshold.
+Equivalently divide $P$ and all widths by a fixed constant,
+rescaling $h$ by its square root and enlarging the lowest width
+by a fixed factor if needed.
+
+For $e\le d$ the scaled channel Wronskian has norm at most
+$C\sqrt{ed}\sqrt{v_{l,d}(r_*)/v_{l,e}(r_*)}$, using one
+value and one derivative. The ordered gap argument of R divides
+this by $cd$. On composition with the input row at width $Cd$,
+the squared cost, also for a scaled derivative at bounded $L_l$,
+is bounded by a constant times
+\[
+ \frac e h\,
+ \frac{v_{l,d}(r_*)}{v_{l,e}(r_*)v_{l,d}(|y|)}
+ \le\frac e h\left(\frac1{v_{l,e}(r_*)}
+                       +\frac1{v_{l,d}(|y|)}\right)
+\]
+up to logarithms. The elementary inequality uses
+$v_{l,d}\le v_{l,e}+\sqrt d$ and $v_{l,d}\ge\sqrt d$.
+Fixed multiples of the widths only change constants.
+At every fixed radius,
+$\sum_{L_l\ {\rm bounded}}(2l+1)/v_{l,e}\lesssim h^{-2}$
+by R, \S3. Angular derivatives cost at most $C L_l$ in scaled
+row norms by the differentiated addition formula. The large
+angular tail is summable by rapid decay. This proves the
+compact estimates, also for $d\le e\le Cd$ by the comparable
+width bound.
+
+For the high products the operator bound and undivided column
+bound on the bounded input follow immediately from the size
+of $H$ and the bounded energy rows. To prove the Hilbert--Schmidt
+bound with $F$, use $\|F\|_2\lesssim\sqrt h$ and the bounded
+input row. With $\sph$, smooth it at scale $h$ in the radial
+variable to $w_h$, keeping it constant away from
+$|r-r_*|\le h$. The difference has the same $L^2$ estimate.
+For $w_h$ use the gap after estimating $[P,w_h]\beta(P)$
+in Hilbert--Schmidt norm by $C h^{-1}$. Its coefficients in
+scaled derivatives are bounded on that layer and vanish outside
+it. This proves \eqref{eq:highnorm}.
+
+\head{The column with high input.}
+For this estimate using the full three-dimensional high
+derivative row before the low projection would lose powers.
+In a single channel with radial Hamiltonian $P_l$, a unit
+vector $u$ in the high band satisfies
+$\|P_l u\|\lesssim M^2$. On the fixed annulus a local kinetic test
+gives $\|h u'\|_2\lesssim M$ on a smaller interval independently
+of $l$, since the centrifugal term is positive. The equation
+gives $\|h^2u''\|_2\lesssim M^2+L_l^2$ there. Applying the
+one-dimensional estimate
+$\|v\|_\infty^2\lesssim\|v\|_2(\|v'\|_2+\|v\|_2)$ on an
+intermediate interval to $u$ and $hu'$ gives the value and
+scaled derivative rows
+\begin{equation}
+ C\sqrt{M/h},\qquad C(1+L_l)M\sqrt{M/h}.
+ \label{eq:hirow}
+\end{equation}
+These bounds are uniform over all unit vectors in the band.
+
+For the product with $F$ define $\dd\vartheta=|F(r)|^2\dd r/h$.
+Its mass is bounded. The norm of $F E_{l,e}$ in the channel is
+bounded by
+\[
+ C\sqrt e\left(\int v_{l,e}(r)^{-1}\dd\vartheta(r)\right)^{1/2},
+\]
+retaining rapid decay at large $L_l$. In the step case take
+$\dd\vartheta=\one_{|r-r_*|\le h}\dd r/h$ for the smoothing
+error. The same bound holds for $[P_l,w_h] E_{l,e}$ at bounded
+$L_l$ since $v_{l,e}$ stays bounded above and both value and
+derivative rows are available. At large $L_l$ retain rapid
+decay after absorption of the extra factor $v_{l,e}$. The ordered
+gap of size $M^2$ therefore gives at least this bound for the
+smoothed step between the two bands. Multiplication by
+$M^{-2}$ and the row \eqref{eq:hirow} now bounds the squared
+value cost in the channel by
+\[
+ C_* \frac{e}{h M^3}\int v_{l,e}(r)^{-1}\dd\vartheta(r).
+\]
+The scaled derivative costs at most an additional
+$C M^2(1+L_l)^2$ after squaring, including the angular derivative.
+Sum first with $2l+1$ at each radius of integration as above.
+This proves \eqref{eq:highcolumn}. All estimates used only
+spectral restrictions and operator norms for the additional
+bounded factors.
+\end{proof}
+
+\section{Spatial localization and pressure}
+
+\head{Off the annulus.}
+At either end of the products $B,PB,BP$, and of their adjoints,
+restriction outside a fixed neighbourhood of the layer support
+or step boundary costs $\negli$ in Hilbert--Schmidt norm.
+For layers this follows as in W, \S2. The smooth spectral
+factors are localized by S, \S6, with the high parameter
+$h/M$ for high bands. For a profile involving $a_s$ use the
+smooth dyadic decomposition above, so the smallest width is
+a fixed multiple of $s$ and every factor gains an arbitrary
+power of $h^\kappa$ across a fixed distance. This procedure
+is used only for localization.
+
+For the step the two profiles have disjoint supports, so we
+may replace $\sph$ by $\sph-1$ for an output inside the ball.
+On the exterior side the separated factor preceding $\sph$
+has negligible operator norm across the fixed annular gap.
+The other factor with the ball costs at most a polynomial in
+Hilbert--Schmidt norm. Indeed spectral bands $|P|\le C M^2$
+map $L^2$ to $H^2$ with polynomial bounds in $M,h^{-1}$ by
+Hardy, $|V|\le1/r$ and absorption of the first derivative in
+the equation. Sobolev embedding bounds the rows on the ball.
+On the interior side a compact cutoff of the output, equal
+to one on the required smaller ball, gives negligible operator
+norm by the same separated resolvent argument, now with
+$\sph-1$. Only the intermediate cutoff derivatives must avoid
+the origin in that argument. To get a negligible Hilbert--Schmidt
+norm, expand the compactly supported output in Fourier series in
+a fixed larger cube. For a row index $j\in\Z^3$ its $L^2$
+input norm is both $\negli$ and bounded by
+$C h^{-C'}\av j^{-2}$ by the $H^2$ bound. Square and sum,
+splitting at $|j|=h^{-D}$ for a sufficiently large fixed $D$
+for each target power. Adjunction treats the other endpoint.
+
+\begin{prop}\label{prop:pressure}
+For all products \eqref{eq:compact}--\eqref{eq:high}, write
+$L_B(x)=\tr_{\rm spin}(BQ-QB)(x,x)$. Then, for a common
+$\delta_0>0$,
+\begin{equation}
+ \Tr (G-Q)[P,B]=O(h^{-1+\delta_0}),\qquad
+ \Tr(\gamma-Q)[P,B]=-\cD(\zeta^2 L_B)+O(h^{-1+\delta_0}).
+ \label{eq:divided}
+\end{equation}
+\end{prop}
+\begin{proof}
+For $G$ first replace $G-Q$ by its compression to a smooth
+annular cutoff equal to one near both endpoints, with negligible
+error by the preceding localization. The localized commutator
+of S, \S5, has Hilbert--Schmidt norm $O(h^{\delta_1})$ between
+the two spectral supports for some $\delta_1>0$. Indeed one
+end lies at distance at least $cd$ from zero at bounded scale,
+and the outer positive band with bounded partner is allowed by
+that estimate. Its adjustable window exponent can be taken
+smaller than $\kappa$. Pair with Lemma~\ref{lem:rows} in the
+trace. At fixed $h$ the products have bounded spectral supports,
+so the weak commutator identity follows by finite-rank
+approximation on those supports, as in A, \S7.
+
+For $\gamma$ use W, Theorem~1, for the layer in
+\eqref{eq:compact}, allowing logarithms by \eqref{eq:F}.
+We detail the extensions to the other products. Take the
+partition of W, Lemma~3, with supports $S_i$ on good sets,
+real $\theta_i$, and constants $c_i$. The properties used are
+\begin{align}
+ \sum_i\theta_i^2&=\zeta^2\xi^2,\qquad
+  |\supp(1-\xi)|\lesssim h^{2+8\sigma},\qquad
+  \sum_i g_i^2\lesssim_*1,\notag\\
+ g_i&=\|\theta_i\|_2+\|\nabla\theta_i\|_2+
+                        h\|\nabla^2\theta_i\|_2,\notag\\
+ \sum_i\big(\|W_{\rm pr}-c_i\|_{L^2(S_i)}^2+
+               \|a_1\|_{L^2(S_i)}^2\big)&\lesssim h^{2+4\sigma},
+ \qquad \|\nabla c\|_1\lesssim h^{1+\sigma},\quad
+ c=\sum_i(c_i-c_0)\theta_i^2 ,
+ \label{eq:partition}
+\end{align}
+where $W_{\rm pr}=U_m-U_q$ and $a_1=h\nabla\log\sqrt{m/q}$ as
+in W. On the supports
+\[
+ D=W_{\rm pr}+\tfrac h2\operatorname{div}a_1+
+            \tfrac12(h\nabla\log q)\cdot a_1+\tfrac12|a_1|^2 ,
+ \qquad |h\nabla\log q|\lesssim1 .
+\]
+Here $q$ in the pressure formula denotes the scaled reference
+density. The overlap and scaled first derivatives of the cutoffs
+cost at most logarithms. Exceptional volume is measured on the
+working enlargement.
+
+\head{Localization in the energy norm.}
+Write $C=B-\sum_i\theta_i B\theta_i$. In compact step products,
+the Lipschitz bound for each spectral profile is $O_*(1/d)$
+even for the profile containing $a_s/d$. Thus
+\[
+ \|[\theta_i,B]\|_{\HS}\lesssim_* h^{-1/2}d^{-1/2} g_i .
+\]
+In fact $\theta_i$ commutes with $\sph$, and for each profile
+at least one spectral variable in its difference lies in
+$E_{Cd}$. Apply the Lipschitz estimate in the spectral
+representation to $\|[P,\theta_i]E_{Cd}\|_{\HS}
+\lesssim h^{-1/2}\sqrt d\,g_i$. The bound for $PB$ has one
+additional factor $d$. Lemma~\ref{lem:rows} and these estimates
+give exactly the hypotheses used in W, Lemma~5. In particular
+$\|C\|_{\HS}\lesssim_* h^{-1/2}d^{-1/2}$ and
+$\|PC\|_{\HS}\lesssim_* h^{-1/2}\sqrt d$ in that proof.
+
+For high products, a projection $\Pi_H$ on the high band satisfies
+\[
+ \|[P,\theta_i]\Pi_H\|_{\HS}
+       \lesssim h^{-1/2} M^{5/2} g_i .
+\]
+The value and scaled derivative rows cost $C h^{-3/2}M^{3/2}$
+and $C h^{-3/2}M^{5/2}$ by a smooth majorant at parameter $h/M$
+as in Gm, \S5, or by local elliptic estimates on balls of radius
+$h/M$. In the latter proof apply the local estimate to each
+unit vector and the required powers of $P/M^2$, with the
+potential and its derivatives bounded after rescaling.
+The high profile has Lipschitz constant $O_*(M^{-2})$ and
+the bounded one has constant $O_*(1)$. Including the prefactor
+$M^{-2}$ gives
+\[
+ \|[\theta_i,B]\|_{\HS}\lesssim_* h^{-1/2}M^{-3/2}g_i ,
+\]
+and the bound for $PB$ costs at most $M^2$ more, in either
+orientation.
+
+To see how the exceptional volume enters, use
+\[
+ C=(1-\zeta^2\xi^2)B+\sum_i\theta_i[\theta_i,B],\qquad
+ PC=PB-\sum_i\theta_i(PB)\theta_i-\sum_i[P,\theta_i]B\theta_i.
+\]
+The value rows in Lemma~\ref{lem:rows} cost at most
+$C_* h^{-3/2}M^{-3/2}$ in either orientation, before the
+extra $M^2$ for $PB$. On the exceptional set multiply by
+$O(h^{1+4\sigma})$. Elsewhere outside the cutoff use spatial
+localization. For the first sum apply pointwise Cauchy--Schwarz
+in the output variable using $\sum_i\theta_i^2\lesssim1$.
+The last sum in $PC$ has output overlap at most logarithmic
+and the norm per index is bounded by
+$C_* h^{-1/2}M^{5/2} g_i M^{-2}$ by spectral support and
+\eqref{eq:highnorm}. We obtain
+\[
+ \|C\|_{\HS}\lesssim_* h^{-1/2} M^{-3/2},\qquad
+ \|PC\|_{\HS}\lesssim_* h^{-1/2} M^{1/2}.
+\]
+For all products and their adjoints,
+$\||P|^{1/2}C\|_{\HS}^2\le\|C\|_{\HS}\|PC\|_{\HS}
+\lesssim_*h^{-1}$. Pairing with \eqref{eq:cost} proves
+$\Tr(\gamma-Q)[P,C]=O_*(h^{-1+8\sigma})$.
+
+\head{The pressure error within the blocks.}
+Define
+\[
+ H_i(x)=\tr_{\rm spin}(\theta_iB\theta_i\gamma-
+          \gamma\theta_iB\theta_i)(x,x)-\theta_i(x)^2 L_B(x).
+\]
+The expansion of W, \S5, consists of diagonals, up to signs and
+adjunction, of $U\theta_i B'\theta_i$ and
+$[Q,\theta_i] B'\theta_i$, for $B'=B,B^*$ and $U=\gamma-Q$.
+On the bounded end use the spectral slices $\Pi_e$ of W,
+Lemma~6, terminating in $E_h$. If
+$N_1(Y)=\|Y\|_{\HS}+\|\zeta_1 h\nabla Y\|_{\HS}$ with a
+slightly enlarged cutoff, that lemma gives
+\[
+ \sum_i\left(N_1(U\theta_i\Pi_e)^2+
+              N_1([Q,\theta_i]\Pi_e)^2\right)
+                      \lesssim_* h^{-1}/e .
+\]
+The bounded range here includes any fixed outer level.
+For $\Pi_H$ the same bound holds with $e$ replaced by one.
+Indeed split just to the right of $U$ at $E_1$. For $U(1-E_1)$
+use \eqref{eq:cost} and the square partition. For the other part,
+$\|E_1\theta_i\Pi_H\|_{\HS}\lesssim
+ M^{-2}\|E_1[P,\theta_i]\|_{\HS}\lesssim h^{-1/2} g_i/M^2$.
+The squared sum of the energy norms of $U\theta_i\Pi_H$ is
+bounded by \eqref{eq:cost} directly. For $[Q,\theta_i]\Pi_H$
+use $\|Q[P,\theta_i]\|_{\HS}\lesssim h^{-1/2}g_i$ from E
+and local negative spectral rows. In the spectral representation
+the multiplier $(1+|p|)^{1/2}/|p-q|$ for $p<0$, $q\asymp M^2$
+is bounded. Apply the local form estimate of I to recover $N_1$.
+
+Insert the slices before $B'$. Multiply the preceding row bounds
+in $L^2$ by the column bounds of Lemma~\ref{lem:rows}, once also
+with the scaled derivative. At each bounded slice the factors
+$e^{-1/2}$ and $\sqrt e$ cancel. The high outputs of $B'$
+use its bounded input column, so there is no high derivative
+loss. On the good supports the unprojected rows of $\gamma,Q$
+cost at most $C h^{-3/2}$ by positivity and the density bound
+in I. As in W this proves
+\[
+ \sum_i(\|H_i\|_2^2+\|h\nabla H_i\|_2^2)\lesssim_* h^{-4},
+ \qquad \|H_i\|_\infty\lesssim_* h^{-3}.
+\]
+The functions vanish off $S_i$. Pair with \eqref{eq:partition}
+and integrate the divergence by parts on each good set.
+For $|a_1|^2$ use the sup norm. The total error
+$\sum_i\int(D-c_i)H_i$ is $O_*(h^{-1+2\sigma})$.
+
+\head{The constants.}
+Divide $BQ-QB$ by the spectral difference again to obtain $Y$
+with $[P,Y]=BQ-QB$. This is the Fourier series construction of
+W, Lemma~7. Its operator norm is $O_*(1/d)$ on compact pairs
+and $O_*(M^{-4})$ on high pairs. The diagonal is a divergence,
+\[
+ L_B=-\tfrac h2\operatorname{div}_x
+      \left[\tr_{\rm spin}
+            (h\nabla_x-h\nabla_y)Y(x,y)\big|_{y=x}\right].
+\]
+The vector in brackets has sup norm $O_*(h^{-3})$ on the
+working annulus by spectral rows on both sides. The compact
+row product costs $C h^{-3}d$, and the high pair costs at most
+$C h^{-3}M^{5/2}$ before multiplication by the norm of $Y$.
+Consequently $|\int c L_B|\lesssim_*h^{-2}\|\nabla c\|_1$.
+
+Apply I, Lemma~2, to each localized test $\theta_i B\theta_i$.
+For fixed parameters its kernel is smooth on the good compact
+supports by the bounded spectral ranges, also for discontinuous
+$H$. Smooth finite separated sums approximate it through two
+derivatives, so the weak identity applies as in W, \S6.
+The trace of $Q$ against a $P$ commutator vanishes. Thus up
+to the errors just bounded the trace is
+\[
+ -\sum_i\int(D-c_i)\theta_i^2 L_B\dd x
+       =-\cD(\zeta^2 L_B)+\int c L_B\dd x .
+\]
+Equations \eqref{eq:partition} and the constants estimate finish
+the proof.
+\end{proof}
+
+\section{The diagonal and the missing intervals}
+
+Put $\chi_s(E)=1-\nu(E/(2s))$. In $L_B$ first insert $\chi_s(P)$
+on both ends of $B$. A removed part has one endpoint in $E_{4s}$.
+For instance, with this projection on the output, evaluate the
+diagonal as the product of its row and the column of the compressed
+operator, retaining the factors $Q$ on their original ends.
+By Lemma~\ref{lem:rows} and the local spectral row of $E_{4s}$,
+the error including $h\partial_r$ is $O_*(h^{-3}s)$. Reverse
+the orientation for the other end. On a compact pair with
+$d$ comparable to $s$ use the whole row if necessary.
+By \eqref{eq:pressure} this costs at most
+$O_*(h^{-1+2\sigma-\kappa})$ per pair. The sharp spectral step
+is now multiplied by a cutoff vanishing near its jump. Also
+$a_s=a$ on the remaining parts of its own endpoint.
+
+\head{The use of Gm.}
+Only now split each retained bounded profile dyadically in the
+magnitude of the energy down to $s$. On compact pairs of scale
+$d\le d_0$ one end still has size comparable to $d$ and the
+other has width $e\le Cd$. The normalized joint profiles in
+the two individual widths have seminorms bounded up to logarithms.
+Indeed the ratios $e/d$ arising by differentiation are bounded
+and \eqref{eq:classa} applies to $a(E)/d$ on every such
+piece. A bounded factor of the form $a(E)$ at high energy
+also has the required uniform scaled derivatives.
+Gm, Theorem~1, compares the kernel with its flat expression
+with error $O_*(h^{-2})$ including $h\partial_r$, for either
+$\sph$ or $F/d$, since $\|F\|_1\lesssim h$. The fixed compact
+piece outside the small disk has one energy bounded away from
+zero. Use part 2 of that theorem with $M=1$ on this end,
+retaining the small widths on the other. For a high pair
+use part 2 and the factor $M^{-2}$. These estimates cost
+$O_*(h^{-1+2\sigma})$ per piece after \eqref{eq:pressure}.
+
+In the flat formula for the layer replace $F$ by
+$f((r-r_*)/h)$ on the whole line. The difference $H_0$ has
+$\|H_0\|_\infty+\|H_0\|_1\lesssim_*h^2$ by the fixed margins
+and \eqref{eq:classf}. For small compact pairs the normalized
+surface integral in Gm, \S4, without differencing is bounded
+by $C\ell$ at each normal variable. Indeed it costs at most
+$C_N\int_0^\infty t\av t^{-2}\av{dt}^{-N}\dd t$ with the same
+bound for the scaled derivative taken before the change of
+variables. The common prefactor is $O(h^{-3}de)$ before division
+by $d$. Hence the error is at most
+$C_* h^{-3} e\|H_0\|_1/h\lesssim_* h^{-2}$.
+For the fixed and high pairs use the absolute flat kernels
+of Gm, \S5, with the normalization $M^{-2}$. The cost is
+$O_*(h^{-3}e\|H_0\|_\infty/M)$, again sufficient.
+
+Gm, Corollary~3, gives exactly the form $h^{-3}\cF_h[b]$ for
+the remaining sum, with two spins and the cutoffs retained in
+the momentum integral. Indeed division supplies
+$(\lambda-\mu)^{-1}$ and $BQ-QB$ supplies $q(\mu)-q(\lambda)$.
+In the step case the two orientations supply the average of
+the two energy weights. The Fourier factor of the step on
+each separated rectangle is $i/K$. Every opposite-sign pair
+of classical energies on $\supp\zeta$ is included with full
+weight except for the cuts
+\begin{equation}
+ \min(|\lambda|,|\mu|)\lesssim s,\qquad
+          \max(\lambda,\mu)\gtrsim h^{-6}.
+ \label{eq:cuts}
+\end{equation}
+In fact the deep negative cutoff and the same-sign omissions
+are absent on the classical domain, and the central energy
+disk has already been removed by $\chi_s$.
+All remaining cutoffs depend only on $\lambda,\mu$.
+
+\begin{lemma}\label{lem:cuts}
+For either profile \eqref{eq:profiles}, the effect in $\cF_h[b]$
+of inserting any bounded measurable energy multiplier supported
+in \eqref{eq:cuts}, with a uniform bound, is $O_*(s+h^3)$
+also after $h\partial_r$ on $\supp\zeta$. Here the two sets
+in \eqref{eq:cuts} are taken in union. Both full profiles are
+absolutely integrable in transfer after the momentum integration.
+\end{lemma}
+\begin{proof}
+It suffices to work with $\lambda=x>0$, $\mu=-y<0$, $K>0$
+and $k=k(r)$ in a fixed compact subinterval of $(0,\infty)$.
+The other orientations follow by reflection or interchange
+of the two momenta. Put $D_0=x+y$, and
+\[
+ p_+=\sqrt{k^2+2x},\qquad p_-=\sqrt{k^2-2y}.
+\]
+The axial variable $p\cdot n$ and transverse kinetic energy
+$|p-(p\cdot n)n|^2/2$ have measure $2\pi$ times Lebesgue
+measure after azimuthal integration. The absolute Jacobian to
+the two energies is $K$. The nonnegative transverse energy
+condition gives exactly
+\begin{equation}
+ 0<y<k^2/2,\qquad
+ L=p_+-p_-\le K\le p_++p_-=T,\qquad LT=2D_0 .
+ \label{eq:interval}
+\end{equation}
+Indeed the axial variable is $D_0/K-K/2$ and its absolute
+value must be at most $p_-$. Apart from constants the absolute
+measure is thus $\dd x\,\dd y\,\dd K/(K D_0)$ times
+$|\widehat f(\pm K)|$ for the layer, or times
+$(|a(x)|+|a(-y)|)/K$ for the step.
+
+For $D_0$ small, $T\asymp1$, $L\asymp D_0$, and the
+$k$ derivatives of these endpoints cost $O(1)$ and $O(D_0)$
+respectively. Using \eqref{eq:classa}, the integral in $K$
+for either test costs at most
+\begin{equation}
+ C\,(1+|\log D_0|)/D_0 .
+ \label{eq:log}
+\end{equation}
+For the layer integrate $1/K$, and for the step integrate
+$1/K^2$ with the extra factor $O(D_0(1+|\log D_0|))$.
+The two moving endpoint terms have the same bound, as does
+the extra factor $K$ from a scaled phase derivative.
+The integral of \eqref{eq:log} over $\min(x,y)\lesssim s$
+is $O_*(s)$ by first integrating at fixed $D_0$, where the
+allowed length is at most $C\min(D_0,s)$.
+
+For bounded $x,y$ with $D_0$ bounded below, the lower endpoint
+is separated from zero. The cost including the endpoint
+derivatives is $O(1+1/p_-)$. This is integrable in $y$ and
+costs $O(s)$ on the indicated small strip after both integrations.
+For $x$ sufficiently large both endpoints are comparable to
+$\sqrt x$ and the interval has length at most a constant.
+Using the transfer decay in \eqref{eq:classf} and boundedness
+of $a$, the cost including the phase and endpoint derivatives
+is at most
+\[
+ C x^{-3/2}(1+1/p_-).
+\]
+This integrates to $O(s)$ when $y\lesssim s$ and $O(h^3)$
+when $x\gtrsim h^{-6}$. These estimates also prove absolute
+integrability without the restrictions \eqref{eq:cuts}.
+
+The moving upper boundary $y=k^2/2$ contributes zero since
+the $K$ interval collapses there. More explicitly, for fixed
+$x,y$ extend the integral between $L,T$ by zero for
+$k^2\le2y$. It is absolutely continuous in $k$, since the
+endpoints have the integrable square-root derivative on the
+allowed side and the integral tends to zero at the boundary.
+The bounded energy multiplier is constant during this
+differentiation. The above bounds justify integration of the
+derivative by Fubini, uniformly over the compact $k$ interval.
+This gives the claimed weak derivative estimates in $r$,
+also for the phase with $k=k(r)$, without any condition
+separating $K$ from zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:whole}]
+Apply Proposition~\ref{prop:pressure} to each of the divided
+products in Section~3. For $\gamma$ use the preceding diagonal
+calculation and Lemma~\ref{lem:cuts}. The error from the missing
+intervals after restoring the normalization is at most
+$C_* h^{-3} h^{1+2\sigma}(s+h^3)$ by \eqref{eq:pressure}.
+For $G$ there is no scalar term. In each case the number of
+spectral pieces is bounded by a fixed power of $\ell$, and every
+error has a power saving at the $h^{-1}$ scale.
+The preparatory replacements of Section~2 preserve the same
+conclusion. Finally $\Tr(\gamma-G)X_f=0$ since $X_f$ is scalar
+and the spin-summed densities agree exactly. This gives the
+last statement.
+\end{proof}
+
+\head{Scope.}
+The small-energy assumptions on $a$ control both the
+commutator of the divided product with the pressure partition
+and the logarithmic majorant in \eqref{eq:log}. The zero
+integral of $f$ is used in \eqref{eq:F} for the turning
+channels. Its Fourier decay is needed for a scaled derivative
+at high transfer. None of the estimates imposes a compact
+support on $\widehat f$. The two traces above concern a scalar
+spectral weight and a layer. Identifying the actual first-order
+exchange operator with such a weight is a separate problem.
+\end{document}

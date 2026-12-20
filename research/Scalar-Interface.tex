@@ -1,0 +1,562 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Inverting the spherical pressure},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Inverting the spherical pressure}{title}
+\noindent{\color{navy}\LARGE\bfseries Inverting the spherical pressure\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries The zero-transfer cancellation and a sharp spectral weight\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\negli}{O(h^\infty)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\fhat}{\widehat f}
+\newcommand{\ghat}{\widehat g}
+
+\section{An energy multiplier at a sharp sphere}
+
+In neutral-atom TF coordinates use
+\[
+ h=Z^{-1/3},\qquad P=-h^2\Delta/2+V,\quad Q=\one_{P<0},
+ \qquad k(r)=\sqrt{-2V(r)}
+\]
+with the neutral unit-charge Thomas--Fermi potential and two
+spin states. Let $G$ be the one-body matrix of any physical
+ground-state ensemble and $\gamma$ any one-body kinetic minimum
+at its spin-summed density. Fix a compact annulus away from zero,
+a radius $r_*$ in its interior, $k_*=k(r_*)$, and
+\[
+ w=\one_{r<r_*}-\omega(r)
+\]
+with $\omega$ a smooth radial function equal to one near zero,
+zero near infinity and chosen so that $w$ is supported on the
+annulus. We use \emph{Pressure for spherical jumps} (J),
+Theorem~1, with all its analytic inputs.
+
+Consider bounded real weights $a$ on the energy axis, smooth
+away from zero and zero below a fixed negative level. Assume
+that near the two indicated endpoints
+\begin{equation}
+ a(E)=E\big(b(E)\log|E|+c(E)\big)\quad(E\to0),\qquad
+ a(E)=d(1/E)\quad(E\to+\infty)
+ \label{eq:weight}
+\end{equation}
+with smooth $b,c,d$ up to zero and $a(0)=0$. The functions
+$b,c$ are common to the two signs of $E$. Put $a_\infty=d(0)$.
+
+\begin{theorem}\label{thm:main}
+For $\Gamma=G,\gamma$, under the inputs of J, there exists
+$\delta>0$ such that
+\begin{equation}
+ \left|\operatorname{Re}\Tr(\Gamma-Q)w a(P)\right|
+                \lesssim_a h^{-1+\delta}.
+ \label{eq:main}
+\end{equation}
+The estimate is uniform on sufficiently small fixed intervals
+of radii, and for families with the smooth bounds and margins
+in \eqref{eq:weight} uniform. It includes the frozen exchange
+weight
+\begin{equation}
+ a_{k_*}(E)=\frac{k_*}{\pi}\frac{1-z^2}{2z}
+       \log\left|\frac{1+z}{1-z}\right|,
+ \qquad z=\sqrt{1+2E/k_*^2},
+ \qquad E\ge-k_*^2/2 ,
+ \label{eq:fock}
+\end{equation}
+with continuous values and any admissible smooth extension at
+the lower end of this formula.
+\end{theorem}
+
+Use the pressure difference $D$, constant $c_0$ and common
+mask $\xi$ of J, and write
+\[
+ \cD(b_0)=\int\xi^2(D-c_0)b_0\dd x,\qquad
+ \Lambda_h(r)=\frac1{4\pi}\int_{S^2}\xi(r\omega')^2
+                                      D(r\omega')\dd\omega'.
+\]
+Products on the masked-out sets are zero.
+
+\begin{theorem}\label{thm:zero}
+Let $\ghat\in C_c^\infty(\R)$ and $\ghat(0)=0$, with
+$\ghat(K)=\int e^{-iKt}g(t)\dd t$. For a fixed smooth radial
+cutoff $\chi$ supported on the annulus and equal to one near
+the centres,
+\begin{equation}
+ \left|\int\chi(r)\Lambda_h(r)g((r-r_*)/h)\dd r\right|
+             \lesssim_g h^{2+\delta}
+ \label{eq:zero}
+\end{equation}
+for some $\delta>0$, uniformly for the centres in a sufficiently
+small fixed interval. The support may contain zero and either
+Fermi diameter.
+\end{theorem}
+
+The zero at the origin in Theorem~\ref{thm:zero} is a single
+moment condition. In particular the result controls increments
+of a smoothed pressure over a fixed number of wavelengths.
+A pressure level tested by a profile of nonzero integral needs
+additional information. We record explicitly how the real part
+in \eqref{eq:main} supplies the required cancellation.
+
+\section{The two-sphere integral}
+
+For $k$ in a fixed compact subinterval of $(0,\infty)$ and
+$K\ne0$, choose any unit vector $n$ and put
+\[
+ \mu=|p|^2/2-k^2/2,\quad
+ \lambda=|p+Kn|^2/2-k^2/2,\qquad q(E)=\one_{E<0}.
+\]
+The scalar responses of J are
+\begin{equation}
+ M_a(k,K)=\frac2{(2\pi)^3}\int_{\R^3}
+       \frac{a(\lambda)+a(\mu)}2
+       \frac{q(\mu)-q(\lambda)}{\lambda-\mu}\dd p,
+ \qquad M=M_1.
+ \label{eq:Ma}
+\end{equation}
+Only opposite signs contribute. The average of the weights
+is the one in the symmetrized trace of J, equal to the real
+part in \eqref{eq:main}. The integral is even in $K$. From
+\emph{Response at the Fermi diameter} (C) and its two companion
+calculations,
+\begin{equation}
+ M(k,K)=\frac{k}{2\pi^2}\left[
+ 1+\frac{1-z^2}{2z}\log\left|\frac{1+z}{1-z}\right|\right],
+ \qquad z=\frac{|K|}{2k}.
+ \label{eq:static}
+\end{equation}
+It is positive, with values $k/\pi^2$ at zero and
+$k/(2\pi^2)$ at $|K|=2k$, by continuous extension.
+For completeness, remove $|\lambda-\mu|\le\epsilon$ in both
+terms before the substitution $p\mapsto-p-Kn$. The two integrals
+then agree with the sign incorporated. The single-ball
+integral for $a=1$ reduces at $K>0$ to
+$(2\pi^2 K)^{-1}\operatorname{pv}\int_{-k}^k
+(k^2-u^2)/(u+K/2)\dd u$, giving \eqref{eq:static}.
+The original integral converges absolutely since the measure
+in the two energies is $2\pi\dd\lambda\dd\mu/|K|$ on its
+allowed region, and $(|\lambda|+|\mu|)^{-1}$ is locally
+integrable there. Positivity also follows directly from
+the positive measure of the crossing pairs.
+
+For $K>0$ use interchange to retain $\lambda>0>\mu$ and
+set $p_+=\sqrt{k^2+2\lambda}$, $p_-=\sqrt{k^2+2\mu}$.
+The allowed range is $p_+-p_-<K<p_++p_-$ as in J,
+Lemma~4. With $t=p_+-p_-$, $y=p_++p_-$ one obtains
+\begin{align}
+ \pi^2 K M_a(k,K)&=\int_0^\infty\int_0^\infty
+            H_k(t,y)\one_{t<K<y}\dd y\dd t,\label{eq:triangle}\\
+ H_k(t,y)&=\frac{y^2-t^2}{8yt}
+     \big(a(\lambda)+a(\mu)\big)\one_{|y-2k|<t<y},\notag\\
+ \lambda&=(y+t)^2/8-k^2/2,\qquad
+ \mu=(y-t)^2/8-k^2/2 .\notag
+\end{align}
+Indeed $\dd\lambda\dd\mu=p_+p_-\dd p_+\dd p_-$,
+$\lambda-\mu=yt/2$, and the last linear Jacobian is $1/2$.
+The formulas describe the region close to the double intersection
+without singular moving-angle coordinates.
+
+\section{Three ranges of transfer}
+
+\begin{lemma}\label{lem:ma}
+For weights \eqref{eq:weight} the following bounds are uniform
+in $k$ on the chosen interval.
+\begin{enumerate}
+ \item At small positive $K$,
+ \begin{equation}
+ M_a(k,K)=K^2\big(A(k,K)\log K+B(k,K)\big)
+ \label{eq:small}
+ \end{equation}
+ with $A,B$ smooth up to zero and admitting smooth even extensions
+ in $K$.
+ \item On closed bounded positive $K$ intervals away from zero,
+ $M_a$ is Lipschitz and its first derivatives in $K$ and in $k$
+ have uniformly bounded variation as functions of $K$. The
+ derivatives may be taken weakly.
+ \item At infinity $K^2M_a$ and $K^2 M$ are smooth even functions
+ of $1/K$ near zero with smooth $k$ dependence. In particular
+ \begin{equation}
+ M(k,K)=\frac{4k^3}{3\pi^2 K^2}+O(K^{-4}),\qquad
+ \frac{M_a(k,K)}{M(k,K)}=c_\infty(k)+O(K^{-2}),
+ \label{eq:infty}
+ \end{equation}
+ where
+ \[
+ c_\infty(k)=\frac12\left[a_\infty+
+        \frac{3}{k^3}\int_0^k p^2 a\big((p^2-k^2)/2\big)\dd p\right].
+ \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Small transfer.}
+Take $0<K<k$ sufficiently small. In \eqref{eq:triangle}
+use $p_+=k+tu$, $p_-=k-t(1-u)$ with $0<u<1$ and $0<t<K$.
+Thus $\dd y=2t\dd u$ at fixed $t$, and
+\begin{align}
+ \pi^2 K M_a(k,K)&=\int_0^K\int_0^1
+     \frac{p_+p_-}{p_++p_-}\big(a(\lambda)+a(\mu)\big)
+                   \dd u\dd t,\label{eq:small-int}\\
+ \lambda&=tu(k+tu/2),\qquad
+ \mu=-t(1-u)(k-t(1-u)/2).\notag
+\end{align}
+Insert \eqref{eq:weight}. The coefficient of $\log t$ and the
+remaining term after $u$ integration are smooth functions of
+$t,k$ through zero. The extra logarithms of $u$ and $1-u$ are
+integrable with the same majorant after any fixed $t,k$
+derivatives on the coefficients. Both functions vanish at zero
+and are even, since $(t,u)\mapsto(-t,1-u)$ interchanges the
+two momenta and the two energies. This uses the common smooth
+functions on the two sides in \eqref{eq:weight}. In particular
+the terms linear in $t$ disappear. Factor out $t^2$ from both
+smooth functions, and put $t=Kv$ in \eqref{eq:small-int}.
+Integration with $v^2$ and $v^2\log v$ proves \eqref{eq:small}.
+
+\emph{Compact positive intervals.}
+In \eqref{eq:triangle} insert fixed smooth cutoffs in $t,y$,
+equal to one where needed, with $y$ bounded away from zero and
+both variables bounded. This is possible since $t<K<y<2k+t$.
+We claim that the localized $H_k$ has bounded variation in
+$(t,y)$ with uniform bounds, and that its distributional
+$k$ derivative is a family of signed measures in $(t,y)$
+with uniformly bounded total variation.
+
+In the interior of the indicated region at small $t$ one has
+$|H_k|\lesssim1+|\log t|$. On the interval
+$2k-t<y<2k+t$, the absolute values of the two energies are
+comparable to $y-2k+t$ and $2k+t-y$ respectively. Thus the
+absolute first derivatives in $t,y,k$ cost at most
+\[
+ Ct^{-1}\big(1+|\log t|+|\log(y-2k+t)|+
+                              |\log(2k+t-y)|\big).
+\]
+Integrating in $y$ and then in $t$ gives a uniform bound.
+For $t$ bounded below, only integrable logarithms at the two
+energy boundaries remain. The boundary jumps are bounded by
+$C(1+|\log t|)$ along $y=2k\pm t$ and the value is zero at
+$y=t$. The moving lines have bounded speeds in $k$. These
+claims follow by integration by parts on the clipped polygon
+$t>\epsilon$ and passage to zero. The trace cost on
+$t=\epsilon$ is $O(\epsilon(1+|\log\epsilon|))$.
+This proves the asserted derivative bounds, including the
+$k$ derivative after testing in $k$.
+
+Write $\one_{t<K<y}=\one_{t<K}-\one_{y\le K}$ on the support
+up to measure-zero sets. The derivative in $K$ of the right
+side of \eqref{eq:triangle} is
+\[
+ \int H_k(K,y)\dd y-\int H_k(t,K)\dd t .
+\]
+Each marginal has bounded variation by integrating its
+distributional derivative in the other variable. For the $k$
+derivative integrate the two indicators against the measure
+$\partial_k H_k$. As functions of $K$ each indicator has
+variation at most one, so this gives the same uniform bound.
+These functions have bounded $L^1$ norm on the fixed interval
+and therefore bounded sup norm in their one-dimensional
+representatives. Division by $K$ preserves the asserted
+bounds. The Lipschitz representative agrees with the integral
+itself by continuity, for example by cutting away small $t$
+first and using the above majorant there.
+
+\emph{Large transfer.}
+For $K>2k$ the translated balls are disjoint, and
+\begin{equation}
+ M_a(k,K)=\frac2{(2\pi)^3}\int_{|p|<k}
+      \frac{a(\mu)+a(\mu+K p\cdot n+K^2/2)}
+           {Kp\cdot n+K^2/2}\dd p .
+ \label{eq:large}
+\end{equation}
+Put $p=kz'$ in the fixed unit ball. After multiplication by
+$K^2$, the second weight and denominator give smooth functions
+of $k,1/K$ for sufficiently large $K$. The first weight after
+rescaling allows all $k$ derivatives under the integral since
+$\mu=k^2(|z'|^2-1)/2$. The logarithm at $|z'|=1$ is integrable
+uniformly after these derivatives. Reflection of $z'$ gives
+evenness in $1/K$. Evaluation at zero gives \eqref{eq:infty}.
+\end{proof}
+
+\section{The inverse profiles on the line}
+
+Set
+\begin{equation}
+ \fhat_a(K)=\frac{i M_a(k_*,K)}{K M(k_*,K)},\qquad
+ \fhat_g(K)=\frac{\ghat(K)}{M(k_*,K)}.
+ \label{eq:inverse}
+\end{equation}
+Both take value zero at the origin. We write $f_a,f_g$ for
+their inverse Fourier transforms with factor $(2\pi)^{-1}$,
+initially as distributions.
+
+\begin{lemma}\label{lem:inverse}
+Both inverse transforms are bounded integrable functions that
+satisfy J, Eq.~(1.3), uniformly for the prescribed families.
+More precisely, for $f=f_a$ the difference
+\begin{equation}
+ f(t)+\tfrac12 c_\infty(k_*)\operatorname{sgn}(t)e^{-|t|}
+ \label{eq:jump}
+\end{equation}
+has a continuous representative of size
+$O(\log(2+|t|)/(1+t^2))$. The same bound holds for $f_g$
+without subtraction. For $f=f_a$ or $f_g$ and $j=0,1$,
+\begin{align}
+ \left|\int e^{iKt}K^j \fhat(K)\partial_k M(k,K)\dd K\right|
+     &\lesssim \frac{\log(2+|t|)}{1+|t|},\notag\\
+ \left|\int e^{iKt}K^j\frac{\partial_k M_a(k,K)}K\dd K\right|
+     &\lesssim \frac1{1+|t|} .
+ \label{eq:weak}
+\end{align}
+The last inequality concerns the weight of
+Theorem~\ref{thm:main}. Bounds on weak derivatives hold for
+almost every $k$ with a uniform constant.
+\end{lemma}
+
+\begin{proof}
+We use an elementary Fourier estimate. A compactly supported
+function of bounded variation has transform bounded by its
+variation divided by $|t|$ for $t\ne0$. With an additional
+factor $\log|K-K_0|$ on a fixed compact set, the bound is
+$C\log(2+|t|)/(1+|t|)$, given uniform variation and sup norm
+of the first factor and bounded $K_0$. Indeed for $|t|\ge2$
+the interval of radius $1/|t|$ about $K_0$ costs
+$O(|t|^{-1}\log|t|)$ in absolute value. On the two remaining
+intervals both the variation and sup norm of the logarithm
+are $O(\log|t|)$ up to constants. Apply the variation bound
+there. Small $t$ uses integrability. The same variation argument
+works on tails with integrable function and derivative and
+vanishing limits.
+
+Near positive or negative diameter, \eqref{eq:static} is a
+smooth part plus a smooth coefficient times $u\log|u|$ with
+$u=K\mp2k$. It follows that $M$, $1/M$ have bounded variation
+on compact sets, with $M$ bounded below there. Their first
+derivatives are sums of bounded variation functions and
+bounded variation multiples of $\log|u|$. For $1/M$ multiply
+the derivative of $M$ by $-1/M^2$. All variation bounds here
+are uniform, including on sets containing both diameter points
+as $k$ varies. Near zero, $M$ and $1/M$ are smooth even
+functions of $K$.
+
+Subtract from $\fhat_a$ the function
+$i c_\infty(k_*)K/(1+K^2)$. The remainder is $O(|K|^{-3})$
+with the corresponding symbol derivatives by
+Lemma~\ref{lem:ma}, so it is integrable at infinity.
+Its inverse is exactly \eqref{eq:jump} because the inverse of
+$1/(1+K^2)$ is $e^{-|t|}/2$. The subtracted remainder and
+$\fhat_g$ are continuous, absolutely continuous on compact
+intervals, integrable with integrable first derivative.
+On compact sets away from zero their first derivatives are
+sums of bounded variation functions and bounded variation
+multiples of the two diameter logarithms by
+Lemma~\ref{lem:ma}. At zero \eqref{eq:small} gives the same
+assertion with $\log|K|$ for the first profile, and the
+second is smooth there. Integrate once by parts, then use
+the preceding variation estimate. This proves the claimed
+spatial decay. Each original Fourier profile is continuous,
+so Fourier inversion for the resulting $L^1$ functions gives
+$\int f=\fhat(0)=0$. Both Fourier profiles are
+$O((1+|K|)^{-1})$ as required.
+
+For \eqref{eq:weak} the integrands apart from the exponential
+are $O(|K|^{-3+j})$ with integrable derivatives on the tails,
+by \eqref{eq:infty}. At small $K$ they have bounded variation
+by \eqref{eq:small}. On the intermediate compact sets,
+$\partial_k M_a$ already has bounded variation, and
+$\partial_k M$ has the indicated additional logarithms.
+The bounded variation of $\fhat$ is uniform on these sets.
+Products use the usual variation inequality, which requires
+no separation of the singularities at $k$ and $k_*$. This
+proves both bounds.
+\end{proof}
+
+\section{The density identity and freezing the parameter}
+
+For $\cF_h[B]=(2\pi)^{-1}\int e^{iK(r-r_*)/h}B(r,K)\dd K$
+let $\zeta$ be the fixed cutoff in J. Apply its density identity
+to each profile $f$ in Lemma~\ref{lem:inverse}. It gives
+\begin{equation}
+ \big|\cD\big(\zeta^2\cF_h[\fhat M(k(r),K)]\big)\big|
+                          \lesssim h^{2+\delta_1}.
+ \label{eq:identity}
+\end{equation}
+For $f_a$ put $A(k,K)=iM_a(k,K)/K$, and for $f_g$ put
+$A(k,K)=\ghat(K)$. The difference
+\[
+ B(k,K)=A(k,K)-\fhat(K)M(k,K)
+\]
+vanishes at $k=k_*$ in both cases. Let $t=(r-r_*)/h$. For
+$j=0,1$ integrate the derivative in $k$ and use
+\eqref{eq:weak}. On the support of $\zeta$,
+\[
+ \left|\int e^{iKt}K^j B(k(r),K)\dd K\right|
+  \lesssim |k(r)-k_*|\frac{\log(2+|t|)}{1+|t|}
+  \lesssim h(1+|\log h|).
+\]
+All integrals and the parameter derivatives before multiplication
+by the exponential are locally integrable in the two variables
+and absolutely integrable in $K$, also with the factor $K$.
+The uniform $L^1$ bounds on the parameter derivatives give the
+fundamental theorem in $L^1(\dd K)$ by Fubini. For the scaled
+radial derivative, the phase gives the estimate just obtained
+at $j=1$ and the other term is bounded by the derivative bound
+times $h|k'(r)|$. Equivalently, the estimates for the Fourier
+integrals give Lipschitz control in the parameter at each fixed
+$t$, and differentiation in $t$ uses the absolutely integrable
+first moment. Thus the error is $O(h(1+|\log h|))$ through
+one scaled radial derivative.
+
+By J, Eq.~(2.2), $\cD$ costs $O(h^{1+2\sigma})$ on such
+bounded tests of unit scaled derivative norm. Consequently
+\begin{equation}
+ \big|\cD\big(\zeta^2\cF_h[A(k(r),K)]\big)\big|
+                   \lesssim h^{2+\delta_2}
+ \label{eq:inverted}
+\end{equation}
+for some $\delta_2>0$ in either case. For $f_a$ use
+\eqref{eq:inverted} in J, Theorem~1. Since $\Gamma-Q$ and
+$w,a(P)$ are self-adjoint, the trace of the average of the
+two orderings is the real part of the first trace. This proves
+\eqref{eq:main} for all weights \eqref{eq:weight}.
+
+For $f_g$ the inner function in \eqref{eq:inverted} is exactly
+$g(t)$. Before restoring $c_0$, replace $\zeta^2$ by
+$\chi(r)r_*^2/r^2$. The difference times $g(t)$ has size
+$O(h)$ through one scaled derivative, since $g$ is Schwartz
+and the coefficient vanishes at the centre. Apply the pressure
+bound again. On restoring the constant, the exceptional volume
+costs $O(h^{2+\delta_3})$ by W, Lemma~3, and boundedness of
+$c_0$. Without the mask, the remaining constant contribution
+is a multiple of $\int\chi(r)g((r-r_*)/h)\dd r=\negli$
+because $\int g=0$. In this order no first moment of $g$
+against the radial volume weight is lost. Integrating over
+angles proves Theorem~\ref{thm:zero}. \hfill$\square$
+
+\section{The frozen Fock weight at both endpoints}
+
+We finish the verification of \eqref{eq:fock} and record its
+two endpoint coefficients. Near $z=0$ the ratio
+$\log((1+z)/(1-z))/(2z)$ is a power series in $z^2$ with
+constant one, giving a smooth extension. One can cut off after
+extending it a fixed distance below $E=-k_*^2/2$. At infinity
+the logarithm has an odd power series in $1/z$, giving a smooth
+function of $1/E$ with limit $-k_*/\pi$. Near $E=0$, with
+$p=\sqrt{k_*^2+2E}$, the same expression is
+\begin{equation}
+ a_{k_*}(E)=-\frac{E}{\pi p}
+         \log\frac{(p+k_*)^2}{2|E|}.
+ \label{eq:energy}
+\end{equation}
+This proves \eqref{eq:weight} with common smooth coefficients
+at zero, completing Theorem~\ref{thm:main}.
+
+\begin{prop}\label{prop:coeff}
+At the matched parameter $k=k_*$ and $a=a_k$,
+\begin{align}
+ M_a(k,K)&=\frac{K^2}{36\pi^3}
+        \left(\log\frac{2k}{|K|}-\frac56\right)+O_k(K^4)
+                                   &&(K\to0),\label{eq:coeff}\\
+ \fhat_a(K)&=-\frac{ik}{4\pi K}+O_k(|K|^{-3})
+                                   &&(|K|\to\infty).
+ \label{eq:jumplim}
+\end{align}
+In particular the density test $f_a$ has a jump of
+$k/(4\pi)$ from left to right at zero.
+\end{prop}
+
+\begin{proof}
+Use \eqref{eq:small-int} with $K>0$, $v=1-u$ and set
+\[
+ A_+=\frac{p_-\lambda}{p_++p_-},\qquad
+ A_-=\frac{p_+\mu}{p_++p_-}.
+\]
+By \eqref{eq:energy}, multiplication of the integrand in
+\eqref{eq:small-int} by $\pi$ gives
+\[
+ (A_++A_-)\log t
+       +A_+\log\frac{u}{p_++k}
+       +A_-\log\frac{v}{p_-+k}.
+\]
+Exactly $A_++A_-=(p_+p_--k^2)/2$.
+Its integral in $u$ is $-t^2/12$ with no higher terms.
+For the remaining part use
+\[
+ A_+=ktu/2-t^2uv/4+O_k(t^3),\qquad
+ A_-=-ktv/2-t^2uv/4+O_k(t^3).
+\]
+The $t^2$ coefficient after integration in $u$ is
+\[
+ \int_0^1\left[-\frac{uv}4\log\frac{uv}{4k^2}
+                   -\frac{u^2+v^2}4\right]\dd u
+     =\frac{\log(2k)}{12}-\frac7{72}.
+\]
+Indeed $\int_0^1 uv\log u\dd u=-5/36$.
+Evenness of the smooth integrated remainder gives an $O_k(t^4)$
+error. Integrate over $0<t<K$ and divide by $\pi^3K$.
+The contribution $1/3$ in the average of $-\log t$ with
+weight $t^2$ yields \eqref{eq:coeff}.
+
+At infinity use \eqref{eq:infty}. The average of $a_k$ on
+the occupied ball equals
+\[
+ \frac{3k}{2\pi}\int_0^1 z(1-z^2)
+                 \log\frac{1+z}{1-z}\dd z=\frac{k}{2\pi}.
+\]
+Integrate by parts using $-(1-z^2)^2/4$ as the primitive of
+$z(1-z^2)$. Thus $c_\infty(k)=(-k/\pi+k/(2\pi))/2=-k/(4\pi)$,
+and \eqref{eq:jump} proves the jump with the stated sign.
+\end{proof}
+
+\head{What has been used.}
+The bounded-variation estimates concern the scalar two-sphere
+integral only. The connection to atomic kinetic minima uses
+the pressure and spectral estimates in J. The identification
+of the optical first-order exchange kernel with this energy
+weight still needs an operator approximation. A profile of
+nonzero mean in \eqref{eq:zero} and ordered pair densities
+are outside the two theorems.
+
+\end{document}

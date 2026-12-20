@@ -1,0 +1,707 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Response at the Fermi diameter},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Response at the Fermi diameter}{title}
+\noindent{\color{navy}\LARGE\bfseries Response at the Fermi diameter\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Zero angular momentum and the logarithmic endpoint\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\smallerr}{O(h^\infty)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\fhat}{\widehat f}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\Mphi}{M_\phi}
+
+\section{Crossing the diameter}
+
+Use the TF coordinates of \emph{Response inside the Fermi diameter}
+(A), so
+\[
+ h=Z^{-1/3},\quad P=-h^2\Delta/2+V,\quad Q=\one_{P<0},
+ \qquad k(r)=\sqrt{-2V(r)}
+\]
+with two spins and the neutral unit-charge TF potential.
+At the density of any interacting ground-state ensemble of the neutral
+atom let $\gamma$ be any one-body kinetic minimum. Use the scalar
+variation $D=\mathcal V-V$, pressure constant $c_0$ and common
+mask $\xi$ of A, and write
+\[
+ \Lambda_h(r)=\frac1{4\pi}\int_{S^2}\xi(r\omega)^2D(r\omega)\dd\omega,
+ \qquad
+ \cD(b)=\int \xi^2(D-c_0)b\dd x .
+\]
+All masked products are extended by zero. We prove an extension
+of A with the same analytic inputs and conventions. In particular
+I refers to \emph{Local stability at a radial interface}, T to
+\emph{Response beyond the Fermi diameter}, W to \emph{Pressure
+on divided spectral windows}, and R to \emph{Radial spectral
+estimates at an interface}. N, S and E have the meanings in A.
+
+\begin{theorem}\label{thm:all}
+For any fixed radius $r_0>0$ and any smooth compactly supported
+Fourier profile $\widehat g$ in $\R\setminus\{0\}$,
+\begin{equation}
+ \left|\int\Lambda_h(r)\chi(r)g((r-r_*)/h)\dd r\right|
+       \lesssim_g h^{2+\delta}
+ \label{eq:all}
+\end{equation}
+for some $\delta>0$, uniformly for $r_*$ in a sufficiently small
+fixed neighbourhood of $r_0$. Here $\chi$ is supported in the
+working annulus and equals one on a larger neighbourhood of
+these centres. The scalar field and masks are common to all
+the centres. There is no exclusion at $|K|=2k(r_*)$.
+\end{theorem}
+
+Consequently the wavelength matrix tests of I, Theorem~6, satisfy
+$|\cM_\gamma(B)|\lesssim_B h^{-1+\delta}$ for every fixed smooth
+profile with the spectral separation there. Indeed its occupied
+and empty momentum intervals have positive distance, so the
+marginal obtained after division by the energy difference is
+supported away from zero. Apply \eqref{eq:all} in I, \S7.
+We also prove a result for a class of profiles depending on $h$
+in Section~\ref{sec:packets}.
+
+\head{What changes at the diameter.}
+In A an angular cutoff avoided zero angular momentum,
+the two-energy change of variables covered an entire disk near
+the origin, and the response coefficient was smooth. The first
+two properties fail at the endpoint and the derivative of the
+coefficient acquires a logarithm. We verify the replacements
+in order. All arguments use fixed compact spatial enlargements
+and positive margins from zero transfer. We write $\smallerr$
+for estimates by every positive power of $h$ and
+$\ell=1+|\log h|$.
+
+\section{The frequency profiles needed for inversion}
+
+For $k$ in a compact subinterval of $(0,\infty)$ and $K$ in a
+fixed compact subset of $\R\setminus\{0\}$ put
+\begin{equation}
+ M(k,K)=\frac{k}{2\pi^2}\left(
+      1+\frac{1-z^2}{2z}\log\left|\frac{1+z}{1-z}\right|\right),
+ \qquad z=\frac{|K|}{2k},
+ \label{eq:shape}
+\end{equation}
+with the continuous value $k/(2\pi^2)$ at $z=1$.
+The formulas of T and A show positivity on both open sides
+and hence a uniform positive lower bound on the compact set.
+For the centre $r_*$ set $k_*=k(r_*)$ and
+\begin{equation}
+ \fhat(K)=\widehat g(K)/M(k_*,K),\qquad
+ F(r)=\chi(r)f((r-r_*)/h) .
+ \label{eq:F}
+\end{equation}
+We take the inverse Fourier transform with factor $1/(2\pi)$.
+Cutoffs can be chosen in a fixed small neighbourhood of all
+centres, with $\chi=1$ at a fixed positive distance around them.
+A final enlargement of the test in \eqref{eq:all} costs arbitrary
+powers by rapid decay of $g$.
+
+\begin{lemma}\label{lem:profile}
+The Fourier profiles $\fhat$ are uniformly bounded, compactly
+supported and have bounded total variation. Multiplication by
+any fixed smooth amplitude $a(K)$ with bounded derivatives up
+to order two gives
+\begin{equation}
+ \left|\int e^{iKt}\fhat(K)a(K)\dd K\right|
+       \lesssim \|a\|_{C^2}\frac{\log(2+|t|)}{1+t^2}.
+ \label{eq:decay}
+\end{equation}
+For $k$ in the stated compact interval,
+\begin{equation}
+ \left|\int e^{iKt}\fhat(K)a(K)\partial_k M(k,K)\dd K\right|
+       \lesssim \|a\|_{C^1}\frac{\log(2+|t|)}{1+|t|}.
+ \label{eq:derivative}
+\end{equation}
+Both estimates allow fixed powers of $K$ in the amplitude.
+\end{lemma}
+
+
+\begin{proof}
+Near either exceptional frequency the nonsmooth term of $M$
+is a smooth factor times $u\log|u|$, with $u=K\mp2k$.
+Thus its first derivatives are bounded by $C(1+|\log|u||)$
+and the second derivatives off the point by $C(1+1/|u|)$.
+For $1/M$ the same estimates hold, since the possible squared
+logarithm is bounded by $C(1+1/|u|)$. The profiles are absolutely
+continuous, with uniform variation bounds.
+
+For $|t|\ge2$ integrate once by parts in \eqref{eq:decay}.
+The resulting derivative has integral of absolute value
+$O(|t|^{-1}\log |t|)$ in the intervals of radius $1/|t|$
+around the singularities. Off them it has variation and endpoint
+values $O(\log |t|)$ by the second derivative estimate. Another
+integration by parts there proves the claim.
+For \eqref{eq:derivative} split at the singularities of
+$\partial_k M(k,K)$ itself. Its $L^1$ cost near them has the
+same $O(|t|^{-1}\log |t|)$ bound. Away from them its supremum
+and variation cost $O(\log |t|)$. Multiply by the bounded
+variation profile and integrate by parts once. This argument
+does not require the singularities at $k$ and $k_*$ to be
+separated. Small $t$ follows from the uniform integral bounds.
+\end{proof}
+
+In particular $F$ is smooth, and
+\begin{equation}
+ \|F\|_\infty\lesssim1,\quad \int|F|\dd r\lesssim h,\quad
+ \int|r-r_*|\,|F|\dd r\lesssim h^2\ell^2,\qquad
+ \int F\dd r=\smallerr .
+ \label{eq:layer}
+\end{equation}
+For the last assertion integrate first in $r$ against the
+smooth spatial cutoff, using the positive lower bound on $|K|$.
+The two-window estimates of R and W lose at most a fixed power
+of $\ell$, since their mean-zero bounds are linear in the
+absolute first moment divided by $h^2$. All powers saved in A
+may be decreased to absorb these logarithms.
+
+\section{Zero angular momentum}
+
+Let $b_0>0$ be a lower bound on $|K|$ in the Fourier support.
+Use $L=h\sqrt{l(l+1)}$, $W_L=V+L^2/(2r^2)$, and
+$P_l=-h^2\partial_r^2/2+W_L$ in reduced coordinates.
+As in A, \S3, the relevant small-energy channels satisfy
+$p_L(r,E)=\sqrt{2(E-W_L(r))}\ge c>0$ for $|E|\le2d_0$
+near $r_*$. Indeed two allowed momenta near zero energy
+with a difference of magnitude at least $b_0$ must have
+speed bounded below if $d_0$ and the spatial interval are small.
+Take the angular cutoff $\theta(L)=\Theta(L^2)$ smooth, constant
+one near zero, supported on a bounded interval of such nonturning
+channels and equal to one on all possible resonant channels.
+This can be done uniformly about $r_0$, with a fixed margin.
+The nonresonant channels are negligible by A, Lemma~3.
+In its proof one now keeps the smooth cutoff $\chi$ on the
+layer. For momenta in two compact sets with difference
+separated from $\supp\fhat$, its Fourier kernel is negligible
+to all orders by integration in $r$ against $\chi$ before the
+$K$ integral. This replaces the use of rapid spatial decay there.
+The large-$L$ tail uses R without change. The argument in A,
+Lemma~4, on the bottom angular windows uses the lower bound
+on $p_L$ and \eqref{eq:layer}, both still available.
+
+
+\begin{lemma}\label{lem:wave}
+The radial kernel estimate of A, Lemma~5, including its first
+scaled derivatives, holds uniformly on the indicated channels
+including $L=0$.
+\end{lemma}
+\begin{proof}
+The only use there of a lower bound on $L$ was to obtain a
+uniform global lower bound before applying finite propagation
+to a shifted wave equation. Choose a fixed $C$ large enough
+that $W_L+C\ge1$ on the larger observation interval and on
+the extended full-line model of A. The half-line operator
+is bounded below at each fixed $h$ by the Coulomb lower bound.
+On the part $P_l<-C$ interpret the wave propagator
+$\cos(t\sqrt{P_l+C})$ as the real entire function of $P_l+C$,
+equal there to $\cosh(t\sqrt{-P_l-C})$.
+It is bounded at every fixed $h,t$. The local wave comparison
+of A remains exact by the backward-cone energy identity, since
+the potential plus $C$ is positive on the cone.
+
+We check that the hyperbolic cosine part is locally negligible
+for $|t|\le c_*/h$ with $c_*$ sufficiently small. Enlarge $C$
+so that $W_L+E\ge E/2$ on the larger interval whenever $E\ge C$.
+For a normalized negative eigenvector with energy $-E$,
+\[
+ \frac{h^2}{2}\|(\eta u)'\|_2^2+\int(W_L+E)|\eta u|^2\dd r
+      =\frac{h^2}{2}\int|\eta'|^2|u|^2\dd r .
+\]
+For a dyadic band $D\le E\le 2D$, $D\ge C$, take
+$N=\lfloor c\sqrt D/h\rfloor$ nested cutoffs between two fixed
+interior intervals with derivatives bounded by $C_1 N$.
+Choose $c$ small enough that the squared mass contracts by at
+least a factor $1/4$ at each step. Thus the mass on an intermediate
+interval is bounded by $C_2 e^{-c_2\sqrt D/h}$.
+Interior estimates on intervals of length $h/\sqrt D$ give the
+same bound with a fixed polynomial prefactor in $\sqrt D/h$
+for values and scaled derivatives on the smaller interval.
+One can see this by rescaling the equation to a unit interval
+and applying the elementary one-dimensional $H^2$ estimate.
+There are at most $C_3 h^{-3}$ negative orbitals by the
+rank bound of E, and $E=O(h^{-2})$ by the Coulomb lower bound.
+The polynomial losses are harmless since the hyperbolic cosine
+costs at most $\exp(c_*\sqrt{2D}/h)$ and we choose
+$c_*<c_2/(4\sqrt2)$.
+The same estimates hold for the product of two evaluation rows
+in this band. The smoothed cosine integral has at most polynomial
+Fourier weight, for instance by the uniform $L^1$ profile bound
+and the time support of size $O(h^{-1})$. All negative-shift
+contributions are therefore $\smallerr$.
+
+
+On $P_l+C\ge0$ use the square-root energy variable as in A.
+The smoothing inequality there uses only the local spectral rows
+near $E=0$ and polynomial bounds on the remaining real frequencies.
+The local row argument uses $p_L\ge c$ and remains uniform for
+$0\le L\le L_0$ in the indicated nonturning range.
+Thus the comparison with the full-line model still has $O(1)$
+error. The outgoing-solution proof on that model has no condition
+on $L$ beyond the local momentum bounds, proving the lemma.
+\end{proof}
+
+\section{Angular integration with an endpoint}
+
+We show that A, Proposition~6, holds for \eqref{eq:F} with error
+$O(h^{-2}\ell^C)$ including one scaled radial derivative.
+In that proposition $B$ is a divided window with symbol
+$d^{-1}b(\lambda/d,\mu/d)$ and the comparison profile is
+\begin{equation}
+ \mathfrak m_m(r,K)=\frac2{(2\pi)^3}\int_{\R^3}
+    m(E_x(p+Kn),E_x(p))\big(q(E_x(p))-q(E_x(p+Kn))\big)\dd p,
+ \label{eq:m}
+\end{equation}
+where $n=x/r$, $E_x(p)=|p|^2/2+V(r)$ and $q(t)=\one_{t<0}$.
+Use Lemma~\ref{lem:wave} at each end, after the same separated
+Fourier expansion as in A. At most one energy profile has a
+jump, because in $BQ-QB$ each term has only one step.
+As $\|F\|_1\lesssim h$, the error from the wave formula remains
+$O(1)$ per channel.
+
+\head{Quadrature.}
+Use the angular variable $u=L^2$ in the remaining expression.
+Now $p_L=\sqrt{2(E-V)-u/r^2}$ is smooth in $u$ up to zero
+with all fixed derivatives bounded on the chosen support.
+Write $z=(r-r')/h$. In A, Eq.~(5.4), the scaled momentum
+integral $J_L$ and its first derivative in $h\partial_r$ obey
+\[
+ |\partial_u^j (h\partial_r)^i J_{\sqrt u}|
+     \lesssim_N \frac{d}{h^2}
+        (1+|z|)^j(1+d|z|)^{-N},\qquad 0\le i,j\le1 ,
+\]
+by integration by parts in the smooth energy variable.
+Since $u=h^2l(l+1)$, one has
+$\partial_l u=h^2(2l+1)=O(h)$ even at $l=0$.
+The integral comparison for the sum over $l$ therefore gives
+the same $O(h^{-2})$ error after layer integration as in A.
+The angular measure in the comparison is exactly $\dd u/h^2$.
+
+\head{Opposite directions.}
+For equal signs of the radial momenta the phase difference
+estimate of A uses only the nonturning bounds.
+For opposite signs compare the exact and frozen phases
+\[
+ \Phi=\int_{r'}^r\big(p_L(v,E)+p_L(v,E')\big)\dd v,\qquad
+ \Phi^0=(r-r')\big(p_L(r,E)+p_L(r,E')\big),
+\]
+allowing also their simultaneous negatives.
+At $u=0$ the derivative
+$\partial_u p_L(v,E)=-1/(2v^2p_L(v,E))$ is still separated
+from zero. For every interpolated phase
+$\Phi_t=(1-t)\Phi^0+t\Phi$ one has
+\[
+ |\partial_u(\Phi_t/h)|\asymp |z|,
+ \qquad
+ |(\Phi-\Phi^0)/h|\lesssim h |z|^2.
+\]
+The upper bounds persist under fixed derivatives in $u$ and
+the rescaled energy variables. A scaled endpoint derivative
+of the difference instead costs $C h |z|$.
+Differentiate the interpolated exponential in $t$. When
+$|z|\ge1$ integrate once by parts in $u$ and retain the boundary
+term at zero. The boundary amplitude and the integral amplitude
+each gain a factor $C/|z|$ after integration by parts.
+Their fixed derivatives in the rescaled smooth energy variable
+obey the same bound because
+$\partial_u(\Phi_t/h)/z$ is smooth and bounded away from zero.
+On both the boundary term and the interior term one may still
+integrate by parts in that energy, with a gain
+$(1+d|z|)^{-N}$. Thus after the normalized energy and angular
+integrals the relative cost, also for a scaled endpoint derivative,
+is bounded by
+\[
+ C h\,\frac{|z|+|z|^2}{1+|z|}(1+d|z|)^{-2}\lesssim h/d .
+\]
+For $|z|<1$ the same estimate follows directly.
+The amplitude freezing costs at most the same amount as in A.
+This gives the required absolute error with the prefactor
+$O(h^{-3}d)$ after layer integration. No derivative of an angular
+profile through an artificial cutoff at $L=0$ is needed.
+
+
+\head{The radial Fourier transform.}
+Change the two energy variables to the signed momenta at $r$
+as in A, writing them $q_1,p_1$. With these momenta fixed,
+\begin{align}
+ \int F(r')e^{i(q_1-p_1)(r-r')/h}\dd r'
+   =h e^{i(q_1-p_1)(r-r_*)/h}\fhat(q_1-p_1)+O(h^2\ell).
+ \label{eq:tail}
+\end{align}
+Indeed the lost tail is bounded by
+$C h\int_{|t|\ge c/h}\log(2+|t|)/(1+t^2)\dd t$.
+The same bound holds for a scaled derivative in $r$ at fixed
+momenta. In the transformed integral the remaining momentum
+profiles have $L^1$ norm $O(d)$ in each variable because
+$p_L\ge c$. Their scaled derivatives in $r$, as signed measures,
+have total variation $O(h)\le O(d)$, by the change of energy
+and the uniformly bounded variation of each energy profile.
+This also treats the sharp step. Thus the error in
+\eqref{eq:tail} costs at most
+$C h^{-4}d^{-1}d^2 h^2\ell\lesssim h^{-2}\ell$
+after angular integration and after one scaled derivative.
+Equivalently one may first use smooth energy steps of uniformly
+bounded variation, then take the limit. The angular cutoff
+can now be removed in the leading term since $\fhat$ is
+exactly supported away from zero transfer and the retained
+channels cover every possible resonance. The change to
+three-dimensional momentum, with factor two for spin, gives
+\eqref{eq:m}. This proves the claimed extension of A,
+Proposition~6.
+
+\section{Summing the windows for the less regular profile}
+
+We detail the changes to A, \S\S6--7. Let
+$\cF_h[b]=(2\pi)^{-1}\int e^{iK(r-r_*)/h} b(x,K)\dd K$.
+Use the same smooth compact spectral truncation at fixed energy,
+the same separation of relative energy scales, and the same
+$0<\kappa<\sigma$ as there. The estimates of W apply with the
+logarithmic losses in \eqref{eq:layer}. In particular the trace
+error paired with $\cD$ from the preceding section is at most
+$C h^{-1+2\sigma}\ell^C$ per window by A, Eq.~(2.3).
+The estimate using the physical spectral commutator in S also
+loses only fixed logarithms in the Hilbert--Schmidt norm of
+the test. The lowest window uses the nonturning estimate from
+Section~3 and $\int |F|\lesssim h$.
+
+For clarity, the following details justify the fixed large
+energy step with the profiles of \eqref{eq:F}.
+\begin{enumerate}
+ \item In the compact amplitude calculus of A, \S6, keep $\fhat$
+ as a separate factor depending only on $K$. All expansions in
+ $h$ and the time evolution used there differentiate the remaining
+ amplitudes in $x,p$, never in $K$. Remainders in operator norm
+ use $\|\fhat\|_1$ and decay from momentum integration by parts.
+ The spatial cutoff applied to $F$ is kept throughout.
+ \item The resulting layer kernels satisfy, including two scaled
+ derivatives, the bound
+ \[
+ C_N h^{-3}\av{(x-y)/h}^{-N}\av{(|x|-r_*)/h}^{-3/2}.
+ \]
+ Indeed \eqref{eq:decay} applies after arbitrarily many integrations
+ by parts in $p$. Either endpoint may be used in the last weight
+ after increasing $N$ in the original bound.
+ Proposition~3 of T uses only distance decay, and the layer trace
+ bound of T, Eq.~(2.7), uses the integral of the squared layer
+ weight, still $O(h)$. In T, Lemma~4, the singular-field argument
+ uses the integral of the weight itself, $O(h)$. The cube argument
+ uses the sum of the squared suprema on $h$-cubes, still
+ $O(h^{-2})$. The proof therefore has the same power bounds.
+ \item For the frozen diagonal calculation of T, \S5, the
+ Taylor differences of the amplitudes cost $O(h|z|)$ and the
+ phase differences $O(h|z|^2)$ with $z=(x-y)/h$. Use
+ \eqref{eq:decay} with the remaining smooth factors also in
+ the interpolated phase estimate, shifting the argument of
+ the layer weight by $O(|z|)$ and absorbing polynomial losses
+ into the $p$ decay. The pointwise diagonal error is bounded
+ by $C h^{-2}\av{(r-r_*)/h}^{-3/2}$. Its $L^2$ norm is
+ $O(h^{-3/2})$ and the two-derivative bound is $O(h^{-5/2})$
+ as in T. Thus the interpolation and mask estimates remain
+ valid. The fixed-energy profile multiplying $\fhat$ is smooth,
+ since its energy denominator is separated from zero and the
+ two occupation balls can be integrated separately. Changing
+ spatial cutoffs away from the centres costs $O(h^2\ell)$
+ in the unscaled profile and its first scaled derivative by
+ \eqref{eq:decay}, which is sufficient by A, Eq.~(2.3).
+\end{enumerate}
+
+
+We conclude from the exact density identity, as in A, Eq.~(7.2),
+that for $d_*\asymp h^{1-\kappa}$ and some $\delta_1>0$,
+\begin{equation}
+ \left|\cD\left(\zeta^2\cF_h[\fhat\,\mathfrak m_{\rm cut}]
+                   \right)\right|\lesssim h^{2+\delta_1}.
+ \label{eq:cut}
+\end{equation}
+Here $\zeta$ is a fixed smooth spatial cutoff equal to one
+near all centres and
+\[
+ \mathfrak m_{\rm cut}
+  =\frac{2}{(2\pi)^3}\int_{\R^3}
+    \frac{q(\mu)-q(\lambda)}{\lambda-\mu}
+     \big(1-\rho(\lambda/d_*,\mu/d_*)\big)\dd p ,
+ \quad
+ (\lambda,\mu)=(E_x(p+Kn),E_x(p)).
+\]
+The cutoff $\rho$ is a fixed smooth function supported on the
+unit disk and equal to one near zero. On this transfer range
+the fixed outer energy cutoff may be taken equal to one whenever
+the occupation difference is nonzero.
+
+\section{The moving endpoint of the energy disk}
+
+For $u=p\cdot n$ and $v=|p-un|^2/2$, passage to $(\lambda,\mu)$
+gives the measure $2\pi\dd\lambda\dd\mu/|K|$ restricted by
+\begin{equation}
+ v=\mu-V(r)-\tfrac12\left(\frac{\lambda-\mu}K-\frac K2\right)^2
+   =\frac{k(r)^2}2+\frac{\lambda+\mu}2
+       -\frac{K^2}8-\frac{(\lambda-\mu)^2}{2K^2}\ge0 .
+ \label{eq:v}
+\end{equation}
+Consequently the full integral without $\rho$ is absolutely
+convergent, since near the only possible singularity
+$|q(\mu)-q(\lambda)|/|\lambda-\mu|$ is bounded by
+$1/(|\lambda|+|\mu|)$, integrable in two variables.
+Its value is $M(k(r),K)$ by the principal value computation
+of A and the exterior formula of T. At equality the same
+argument works, since on the single ball the vanishing transverse
+area cancels the endpoint denominator. Alternatively continuity
+follows by dominated convergence in \eqref{eq:v}.
+
+
+Let $M_{\rm rem}=M-\mathfrak m_{\rm cut}$. The disk integral
+gives $\|M_{\rm rem}\|_\infty\lesssim d_*$ directly.
+For its radial derivative we use an integral in $K$.
+On the disk and for $K$ in the compact transfer region,
+\[
+ |\partial_K v|=\left|-K/4+(\lambda-\mu)^2/K^3\right|
+                      \ge c>0
+\]
+for all sufficiently small $h$. In each of the two signs of $K$
+the moving endpoint is thus transverse to $K$.
+Replace $\one_{v\ge0}$ by a smooth monotone transition of arbitrary
+small width. The derivative with respect to $r$ introduces the
+derivative of this transition times $-V'(r)$.
+Its absolute integral in $K$ is uniformly bounded by the lower
+bound on $|\partial_K v|$. Integrate the remaining measure on
+the energy disk, then let the transition width tend to zero.
+This shows
+\begin{equation}
+ \|\cF_h[\fhat M_{\rm rem}]\|_\infty+
+ \|h\partial_r\cF_h[\fhat M_{\rm rem}]\|_\infty\lesssim d_* .
+ \label{eq:disk}
+\end{equation}
+One may take the limit weakly in the derivative and use the
+continuous representatives of the integrals. The pressure bound
+of A applies by bounded Sobolev approximation, or directly to
+the smooth transitions before the limit. In particular, after
+pairing with $\cD$, the error costs
+$O(h^{1+2\sigma}d_*)=O(h^{2+\sigma})$.
+This argument permits cutting the energy disk by a moving arc.
+
+\head{Freezing $k$.}
+In \eqref{eq:cut} with the full profile $M$, replace $k(r)$
+by $k_*$ in $M$. Put $t=(r-r_*)/h$.
+By Lemma~\ref{lem:profile}, integrating the derivative in $k$
+between $k_*$ and $k(r)$ gives
+\[
+ \left|\cF_h[\fhat\,(M(k(r),\cdot)-M(k_*,\cdot))]\right|
+       \lesssim |r-r_*|\frac{\log(2+|t|)}{1+|t|}
+       \lesssim h\ell .
+\]
+The same bound holds after $h\partial_r$. For the phase derivative
+use the estimate with an extra factor $iK$, and for the parameter
+derivative use $h k'(r)$ times \eqref{eq:derivative}.
+The fundamental theorem of calculus is legitimate by absolute
+continuity across the logarithmic points and uniform integrability
+of the derivative in $K$. The pressure estimate again absorbs
+the error. By \eqref{eq:F} we obtain
+\[
+ |\cD(\zeta^2g((r-r_*)/h))|\lesssim h^{2+\delta}.
+\]
+Since $g$ is Schwartz, replacing $r^2$ by $r_*^2$ in the radial
+volume costs a test of size $O(h)$ also after one scaled derivative.
+The constant $c_0$ can be restored by nonstationary phase away
+from zero transfer and the small exceptional volume of W.
+Changing $\zeta^2$ to $\chi$ away from the centres is negligible.
+This proves Theorem~\ref{thm:all}, with all margins uniform for
+$r_*$ in a fixed sufficiently small neighbourhood. \hfill$\square$
+
+\section{Packets of increasing width}\label{sec:packets}
+
+The freedom of the centre in \eqref{eq:all} permits a range of
+tests with shrinking frequency widths. Use the angular multiplier
+$\Phi=\phi(l/L)$ of I on spherical harmonics, where $\phi$ is
+fixed real Lipschitz supported in $[0,1]$ on the nonnegative
+half-axis. Here $L\ge1$ denotes the angular \emph{cutoff}, separate
+from the channel parameter of Section~3, and $hL\lesssim1$.
+For $z=(r-r_0)/h$ put
+\[
+ u=(hA)^{-1/2}\psi(z/A)e^{ipz},\qquad
+ v=(hA)^{-1/2}\vartheta(z/A)e^{iqz},
+ \quad h^{-\alpha_0}\lesssim A\lesssim h^{-\alpha_1},
+ \quad 0<\alpha_0\le\alpha_1<1 .
+\]
+The two smooth compactly supported envelopes may be complex and
+may vary in uniformly bounded sets with common compact support.
+Assume a fixed energy gap for the carriers on all tested channels:
+\begin{equation}
+ p^2/2+W_{L_l}(r_0)\le-2\nu,\qquad
+ q^2/2+W_{L_l}(r_0)\ge2\nu,\qquad
+ L_l=h\sqrt{l(l+1)},\quad l\le L .
+ \label{eq:packets}
+\end{equation}
+The carriers $p,q$ are fixed. For unit spinors $e,d$ let
+$X_u f(r\omega)=r^{-1}u(r)e(\Phi f)(\omega)$ and use $v,d$
+for $X_v$.
+
+\begin{theorem}\label{thm:wide}
+For some $\delta>0$ one has
+\begin{equation}
+ |\Tr_{S^2} X_u^*\gamma X_v|
+      \lesssim h^{-1+\delta}(1+hL\sqrt A) .
+ \label{eq:wide}
+\end{equation}
+This is a single pair without an alignment requirement. In
+particular if $hL\sqrt A\lesssim1$ the bound is $O(h^{-1+\delta})$.
+\end{theorem}
+
+
+\begin{proof}
+\emph{Translation of a fixed frequency filter.}
+Let $K=q-p\ne0$ and
+\[
+ b_A(t)=A^{-1}\overline{\psi(t/A)}\vartheta(t/A)e^{iKt}.
+\]
+Choose a fixed smooth compact Fourier cutoff $\widehat g$ supported
+away from zero, identically one near $K$. Then
+\begin{equation}
+ \|b_A-g*b_A\|_\infty+
+ \|\partial_t(b_A-g*b_A)\|_\infty=\smallerr,\qquad
+ \|b_A\|_1\lesssim1 .
+ \label{eq:convolution}
+\end{equation}
+Indeed the Fourier transform of $b_A$ is the envelope-product
+transform at $A(\cdot-K)$. On the complement of the plateau the
+rapid decay and $A\gtrsim h^{-\alpha_0}$ give arbitrary powers
+also after integrating against $1+|K'|$ in frequency $K'$.
+Inserted with the fixed cutoff $\chi$, the error pairs negligibly
+with $\Lambda_h$ by A, Eq.~(2.3), and boundedness of $c_0$.
+The supports of $b_A$ are in $|t|\le C A$, so that every
+centre $r_0+ht$ in the convolution lies in the uniform range
+of \eqref{eq:all} for small $h$. Fubini at fixed $h$ and
+$\|b_A\|_1\lesssim1$ now imply
+\begin{equation}
+ \left|\int\overline u v\,\Lambda_h\dd r\right|
+  =h^{-1}\left|\int\chi(r)b_A((r-r_0)/h)\Lambda_h(r)\dd r\right|
+  \lesssim h^{1+\delta}.
+ \label{eq:pair}
+\end{equation}
+
+\emph{The commutator.}
+The maps obey the graph gap of I for the same reason as the
+two translated bumps there. After conjugation by a carrier and
+scaling to the envelope variable $y=z/A$, the difference from
+the central channel energy is
+\[
+ -\partial_y^2/(2A^2)-ip\partial_y/A+
+       W_{L_l}(r_0+hAy)-W_{L_l}(r_0),
+\]
+and likewise for $q$. All coefficients and their fixed derivatives
+on the common support are $O(A^{-1}+hA)$, bounded by a fixed
+positive power of $h$. Arbitrary fixed powers of the operator
+and the spectral theorem prove the leakage bound also after one
+factor $P$. This remains true for all fixed derivatives of the
+envelopes. By Proposition~7 of I and \eqref{eq:pair},
+\begin{equation}
+ |\Tr_{S^2} X_u^*[\gamma,P]X_v|
+       \lesssim h^{-1+\delta}(1+hL\sqrt A),
+ \label{eq:comm-wide}
+\end{equation}
+where we used $\Mphi=\sum_l(2l+1)\phi(l/L)^2\lesssim h^{-2}$.
+
+\emph{Recovering the matrix element.}
+Write $U=\gamma-Q$ in the commutator and
+$M(\psi,\vartheta)=\Tr_{S^2}X_u^*U X_v$. The energy and gap
+estimates of I, \S3, give
+\[
+ \|U X_u\|_{\HS}+\|U X_v\|_{\HS}\lesssim h^{-1/2+\delta_2},
+ \qquad |M(\psi,\vartheta)|\lesssim Lh^{-1/2+\delta_2}.
+\]
+When expanding $P$ in \eqref{eq:comm-wide}, the central
+$W_{L_l}(r_0)$ cancels in each angular channel. The remaining
+potential differences cost at most
+$C hA L h^{-1/2+\delta_2}$ by their Hilbert--Schmidt norms.
+This is bounded by
+$C h^{-1+\delta_2}hL\sqrt A$ since $hA\le1$.
+The carrier energy difference $(q^2-p^2)/2$ has a fixed positive
+lower bound by \eqref{eq:packets}. The other kinetic terms simply
+differentiate one of the two envelopes. Hence, after decreasing
+$\delta$,
+\begin{align*}
+ |M(\psi,\vartheta)|\lesssim{}&
+ h^{-1+\delta}(1+hL\sqrt A)\\
+ &+\sum_{j=1}^2 A^{-j}
+     \left(|M(\psi^{(j)},\vartheta)|+
+           |M(\psi,\vartheta^{(j)})|\right).
+\end{align*}
+Iterate a fixed number $N$ of times with $N\alpha_0>1$.
+There are only finitely many derivatives and the final error
+is bounded by $C_N A^{-N} L h^{-1/2+\delta_2}$, which is
+admissible. Finally $\Tr_{S^2} X_u^*Q X_v=\smallerr$ by the
+graph gap. This proves \eqref{eq:wide}.
+\end{proof}
+
+
+\head{The previously constructed rotations.}
+In \emph{A fixed-density obstruction at a sharp ball},
+$A\asymp h^{-1/128}$, $L=\tfrac12h^{-15/16}$ on the tested
+subfamily, $\theta_{\rm rot}=h^{9/16}$, and
+$hL\sqrt A\asymp h^{15/256}$. For each spin separately
+choose its pair $u,v$, incorporating the constant $i$ in
+the second envelope. In each channel the two trial matrices
+have the off-diagonal entry
+$\pm (1-\eta)c_i\sin\theta_{\rm rot}\cos\theta_{\rm rot}$
+up to the common correction of modulus at most $\eta=h^{100}$,
+where $c_i=\pm1$ is the spin sign. For a nonzero angular cutoff
+their individual traces thus have magnitude
+$\asymp L^2\theta_{\rm rot}\asymp h^{-21/16}$.
+Theorem~\ref{thm:wide} excludes this magnitude separately in
+each of the two one-body matrix elements of any physical-density
+kinetic minimum. This is a stronger diagnostic than the aligned
+commutator test. The trial states have a common screened density
+and positive kinetic cost over $Q$ as in their construction.
+
+\head{Scope and checks.}
+The fixed-transfer result requires a positive distance from zero
+frequency. The packet result requires a fixed separation of the
+carrier energies on the specified angular range. The estimates
+do not yet sum a full sharp-ball exchange multiplier across all
+frequencies, and they do not compare ordered pair densities.
+The finite checks concern angular normalization, phase gains,
+the clipped energy disk, frequency profiles and packet powers.
+All infinite-dimensional inputs and limiting estimates remain
+subject to independent analytic review.
+\end{document}

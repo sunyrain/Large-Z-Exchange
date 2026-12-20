@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The local quantum state at a large atomic nucleus},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The local quantum state at a large atomic nucleus}{title}
+\noindent{\color{navy}\LARGE\bfseries The local quantum state at a large\\[3pt]atomic nucleus\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Trace distance on growing balls and cusp regularity of reduced matrices\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The estimates used for the nuclear limit are derived here. No logarithmic exchange expansion or Thomas--Fermi remainder is assumed. OpenAI Codex assisted with the derivation and checks.
+
+\section{The local state}\label{sec:result}
+
+In Hartree units let $\mathcal E_Z$ be the bottom of the spectrum of
+\[
+ \mathcal H_Z=\sum_{i=1}^Z(-\Delta_{x_i}/2-Z/|x_i|)
+                   +\sum_{i<j}|x_i-x_j|^{-1}
+\]
+for $Z$ spin-$1/2$ fermions and a fixed point nucleus. Use nuclear coordinates $z_i=Zx_i$ and, except in statements in physical units, energy $Z^2$. Thus the scaled one-body operator, its negative projection and the scaled many-body operator are
+\[
+ H=-\Delta/2-1/|z|,\qquad
+ \Pi=\one_{\{H<0\}},\qquad
+ \mathcal H=\sum_i H_i+Z^{-1}\sum_{i<j}|z_i-z_j|^{-1}.
+\]
+Here $H$ acts identically on both spins and $\Pi$ contains \emph{all} discrete hydrogen shells. Use $G$ for the scaled one-body matrix of an ensemble $\Psi$, normalized by $\Tr G=Z$.
+
+For a measurable region $B$ let $\omega_\Psi^B$ denote the restriction to its local fermionic Fock space, that is, the state obtained by tracing out the exterior, ordering local modes first. Write $\omega_\Pi^B$ for the gauge-invariant quasi-free state with one-body matrix $C_B=\one_B\Pi\one_B$. In an eigenbasis of $C_B$ this means independent Bernoulli occupations with its eigenvalues as parameters. On finite-volume sets $C_B$ has finite trace, so these occupations are almost surely finite in number. No infinite-particle vector in the vacuum Fock representation is required. We use the full trace norm $\|\cdot\|_1$.
+
+\begin{theorem}[Proposed nuclear limit]\label{thm:state}
+Let $\Psi$ be any ensemble of $Z$ electrons whose energy in physical units is at most $\mathcal E_Z+C_0 Z^{5/3}$. For the nuclear ball $B_R=\{|z|<R\}$, uniformly in $R\ge1$,
+\begin{align}
+ \|\omega_\Psi^{B_R}-\omega_\Pi^{B_R}\|_1
+ &\le C Z^{-1/12} R^{5/8},\label{eq:state}\\
+ \Tr\one_{B_R}\big((G-\Pi)^2+G(1-G)\big)\one_{B_R}
+ &\le C Z^{-1/6} R^{5/4}\qquad (1\le R\le Z^{2/15}).
+ \label{eq:tau}
+\end{align}
+The constants may depend on $C_0$. Both bounds also hold for any ensemble at the spin-summed density $n$ of a physical ground-state ensemble with kinetic energy at most $T_s[n]+C_0 Z^{5/3}$ in physical units, where $T_s[n]$ is the minimum at that density. No restriction on its interaction energy is needed in this second case.
+\end{theorem}
+
+In particular, the trace distance tends to zero even for $R=o(Z^{2/15})$. The result controls \emph{every} bounded local measurement, with no restriction on its particle order or on its variation with $Z$. Examples are the whole probability law for positions and spins in the ball, in total variation, all joint count events in a partition of the ball, and off-diagonal bounded operators. No averaging over rotations is used.
+
+\head{Coupling.}
+At fixed physical density $n$, every minimizing ensemble of $T+u W$ for $0\le u\le1$ satisfies the conclusion, with $W$ the physical interaction. At $u=1$ it is a ground state. For $u<1$, comparison at the two couplings $u$ and $1$ gives $W_u\ge W_{\rm ph}$ and $T_u\le T_{\rm ph}$. The proof below uses only $T\le T_{\rm ph}+C_0 Z^{5/3}$ in the second case. This includes arbitrary kinetic minimizers at zero, independent of any subsequent selection by $W$.
+
+\head{Unbounded observables.}
+The first estimate alone does not control local kinetic energy, point densities or moments of arbitrary order. For true ground states we obtain the following stronger conclusion. Use the kernels $\Gamma_Z^{(j)}(X,Y)$ of the ordered $j$-particle matrices in nuclear units. The trace is $(Z)_j=Z(Z-1)\cdots(Z-j+1)$. The spin indices in $X=(z_i,\sigma_i)_{1\le i\le j}$ and $Y=(y_i,\tau_i)_{1\le i\le j}$ are kept. Put
+\[
+ \phi_Z(X)=\sum_i |z_i|-\frac1{2Z}\sum_{i<k}|z_i-z_k|,
+ \qquad \phi_\infty(X)=\sum_i |z_i|.
+\]
+\begin{theorem}[Proposed kernel limit]\label{thm:kernel}
+For physical ground-state ensembles, every fixed $j\ge1$ and every fixed compact set of the $6j$ position variables,
+\begin{equation}
+ e^{\phi_Z(X)+\phi_Z(Y)}\Gamma_Z^{(j)}(X,Y)
+ \longrightarrow e^{\phi_\infty(X)+\phi_\infty(Y)}
+            \det\big[\Pi(z_i,\sigma_i\,;y_k,\tau_k)\big]_{i,k=1}^j
+ \quad\text{in } C^1.
+ \label{eq:kernel}
+\end{equation}
+The error is $O(Z^{-\delta_j})$ for some $\delta_j>0$. The convergence includes all coincidences after the displayed cusp correction. The uncorrected kernels converge locally uniformly with a power error.
+\end{theorem}
+
+The key inputs are a dimension-independent comparison of local states in Section~\ref{sec:car}, the diagonal of the hydrogenic spectral window across zero in Section~\ref{sec:hydrogen}, and a one-body variational argument in Sections~\ref{sec:transfer} and~\ref{sec:variational}. We use the physical many-body equation only for the higher moment and regularity statements in Sections~\ref{sec:counts} and~\ref{sec:holder}.
+
+\section{A local trace-distance inequality}\label{sec:car}
+
+Let $\mathcal K$ be a one-particle subspace with orthogonal projection $D$, and $P$ any orthogonal projection, possibly of infinite rank. Suppose $\Tr DPD<\infty$. Let $\omega$ have one-body matrix $0\le G\le1$ and a normal restriction to the Fock space of $\mathcal K$. We use $\omega_P^{\mathcal K}$ for the product state defined by the compression $DPD$. The following estimate does not use an energy or a particle bound.
+
+\begin{prop}\label{prop:car}
+For a universal $C$,
+\begin{equation}
+ \|\omega^{\mathcal K}-\omega_P^{\mathcal K}\|_1
+ \le C\sqrt{\tau},\qquad
+ \tau=\Tr D\big(P(1-G)P+(1-P)G(1-P)\big)D .
+ \label{eq:car}
+\end{equation}
+The operator inside parentheses is $(G-P)^2+G(1-G)$. The exponent $1/2$ of $\tau$ is sharp even for one fermion.
+\end{prop}
+
+\begin{proof}
+First take finitely many local modes and diagonalize $DPD$ there. Write
+\[
+ e_i=\sqrt{p_i}\,u_i+\sqrt{1-p_i}\,v_i,\quad
+ u_i=P e_i/\sqrt{p_i},\qquad v_i=(1-P)e_i/\sqrt{1-p_i}
+\]
+for the orthonormal eigenvectors $e_i$ of the compression. All $u_i,v_i$ are mutually orthonormal since $\langle e_i,P e_j\rangle=p_i\delta_{ij}$. Missing modes at $p_i=0$ or $1$ can be adjoined in a fixed occupied or empty state, as appropriate. Use $n_f=a^*(f)a(f)$ for a normalized mode. Thus
+\[
+ \tau=\sum_i\big[p_i\langle 1-n_{u_i}\rangle+
+                          (1-p_i)\langle n_{v_i}\rangle\big].
+\]
+If $p_i>1/2$, exchange creation with annihilation on both modes of this pair and interchange the labels $u_i,v_i$. This replaces $p_i$ by $1-p_i$ and the local annihilator by its adjoint. These are finite changes of canonical generators preserving the anticommutation relations. They preserve the local algebra and the trace distance, and send the product law to the product with the new parameters. The formula for $\tau$ is unchanged. We can therefore use
+\[
+ 0\le p_i\le1/2
+\]
+throughout. The transformed state need not preserve particle number. We keep off-diagonal blocks between \emph{different} particle numbers in the calculation.
+
+\head{Two commuting restrictions.}
+Put $H_*=\sum_i p_i(1-n_{u_i})$. Project onto the event that every $v_i$ is empty and $H_*\le1$. These number projections commute and the probability removed is at most $2\tau+\tau$ by the union and Markov bounds. It suffices to consider $\tau\le1/6$ by the trivial trace bound $2$. Projection and normalization of a purification change the state in trace norm by at most $2\sqrt{3\tau}$, since the squared overlap with the normalized projection is its event probability. Partial trace is contractive. For the projected state the $v$ modes are in their vacuum, and the $u$ state $\eta$ satisfies
+\begin{equation}
+ \eta=\one_{\{H_*\le1\}}\eta\one_{\{H_*\le1\}},\qquad
+ \Tr H_*\eta\le 2\tau.
+ \label{eq:cut}
+\end{equation}
+Hereafter work only on these finite sets of modes. The estimate for $\eta$ will be uniform in their number.
+
+\head{Exact local matrix.}
+Write $c_i=a(u_i)$, $d_i=c_i^*$ for the hole annihilators and $h_i=d_i^*d_i=1-c_i^*c_i$. For an increasing set $I=(i_1,\ldots,i_k)$ let $c_I=c_{i_k}\cdots c_{i_1}$ and likewise for $d_I$. For scalar sequences use products such as $p_I=\prod_{i\in I}p_i$, with empty product one. Define
+\[
+ r_i=1-p_i,\quad t_i=p_i/r_i,\quad
+ s_I=p_I\prod_{i\notin I}r_i,\qquad
+ B_*=\prod_i r_i^{-h_i/2},\qquad \widetilde\eta=B_*\eta B_* .
+\]
+The reference local matrix is diagonal with entries $s_I$. The projected local matrix $\rho$ in the occupation basis is
+\begin{equation}
+ \rho_{IJ}=\sqrt{s_I s_J}\,\Tr\widetilde\eta\, c_J^*c_I .
+ \label{eq:output}
+\end{equation}
+Indeed, to obtain entry $I,J$ place the local vacuum projector between the creation string for $J$ and the annihilation string for $I$. Expand that projector as the product of the empty-mode factors. Each summand is normally ordered, so all $v$ operators give zero in the vacuum. This leaves
+\[
+ \sqrt{p_I p_J}\,\Tr\eta\, c_J^* \mathcal R\, c_I,\qquad
+ \mathcal R=\prod_i(1-p_i c_i^*c_i)
+                   =\Big(\prod_i r_i\Big) B_*^2 .
+\]
+Use $\mathcal R^{1/2}c_I=r_I^{-1/2}c_I\mathcal R^{1/2}$ to obtain \eqref{eq:output}. On the support of \eqref{eq:cut}, $1\le B_*^2\le e^{2H_*}\le1+(e^2-1)H_*$ since $-\log(1-p_i)\le2p_i$. Hence
+\begin{equation}
+ 0\le\Tr\widetilde\eta-1\le C\tau,\qquad
+ \Tr H_*\widetilde\eta\le C\tau.
+ \label{eq:tilt}
+\end{equation}
+
+\head{Summing all hole orders.}
+Let $\epsilon(A,S)$ be the sign of the ordering from the concatenation of increasing disjoint sets $A,S$ to their increasing union. For $S\subset I\cap J$, write $A=I\setminus S$, $B=J\setminus S$, $k=|A|$, $l=|B|$. Then
+\begin{equation}
+ c_J^*c_I=\sum_{S\subset I\cap J}
+ (-1)^{\binom{k+l}{2}}\epsilon(A,S)\epsilon(B,S)\,d_A^*d_B .
+ \label{eq:normal}
+\end{equation}
+To verify, commute the hole annihilators to the right. For the term with exactly the scalar contractions $S$, move these common indices to the inner ends of the two strings first. This gives the two ordering signs. The central $c_S^*c_S$ gives the scalar one for the full contraction. The uncontracted strings require $kl$ interchanges and $\binom k2+\binom l2$ reversals of pairs to reach the indicated order. This also proves the formula if one set is empty.
+
+For fixed $k,l$ use the rectangular matrix
+\[
+ T_{kl}(A,B)=\sqrt{t_A t_B}\,\Tr\widetilde\eta\,d_A^*d_B,
+ \qquad |A|=k,\quad |B|=l .
+\]
+The full matrix of these blocks is a positive Gram matrix. Thus $\|T_{kl}\|_1\le\sqrt{a_k a_l}$ where
+\begin{equation}
+ \begin{split}
+ a_k&=\Tr T_{kk}
+ =\Tr\widetilde\eta\sum_{|A|=k} t_A\prod_{i\in A} h_i
+ \le\frac{2^k}{k!}\Tr\widetilde\eta\,H_*^k,\\
+ a_0&\le C,\qquad a_k\le C\tau\,2^k/k!\quad(k\ge1).
+ \end{split}
+ \label{eq:gram}
+\end{equation}
+Use the Hilbert--Schmidt product inequality for the first claim. For the second use $t_i\le2p_i$, commuting hole projections, \eqref{eq:cut} and~\eqref{eq:tilt}.
+
+Let $U_{S,k}$ send the basis vector at $A$ to $\epsilon(A,S)|A\cup S\rangle$ for $A$ disjoint from $S$, and to zero otherwise. This is a contraction. By \eqref{eq:output}--\eqref{eq:normal} the contribution to $\rho$ of the two orders $k,l$ is
+\[
+ (-1)^{\binom{k+l}{2}}\sum_S s_S U_{S,k} T_{kl} U_{S,l}^* ,
+\]
+since $s_{A\cup S}=s_S t_A$ when $A$ and $S$ are disjoint. As $\sum_S s_S=1$ its trace norm is at most $\sqrt{a_k a_l}$. The term $k=l=0$ is the reference state multiplied by $\Tr\widetilde\eta$. Summing the other terms by \eqref{eq:gram} costs at most $C\sqrt\tau$ because $\sum_k\sqrt{2^k/k!}<\infty$. Equivalently one may use $(k+1)a_{k+1}\le2a_k$, since multiplying the elementary symmetric sum of degree $k$ in the commuting $t_i h_i$ by $\sum_i t_i h_i\le 2H_*$ counts each next product at least $k+1$ times and $H_*\le1$ on the support. Thus $\sqrt{a_2}\le\sqrt{a_1}$ and the following square roots have ratios bounded by $5/6$ in the sense of successive inequalities. This gives $\sum_{k\ge1}\sqrt{a_k}\le7\sqrt{a_1}$. Together with the projection error this proves \eqref{eq:car} in finite dimension.
+
+\head{Limit and sharpness.}
+Take increasing finite local subspaces with dense union. Their costs are bounded by $\tau$ by positivity. The reference restrictions have the stated product laws in a basis diagonalizing the corresponding compression. Indeed their normal moments are the minors of the one-body matrix, by expansion from the independent law, and these moments determine every finite-mode restriction. The finite restrictions, extended by vacuum on the remaining modes, converge in trace norm to the two normal local states. To see this, approximate by finite matrices on occupation vectors of the increasing spaces and use contractivity. This proves the result on the full local Fock space.
+
+For sharpness take $P$ projecting onto $u$, $e=(u+v)/\sqrt2$ the one local mode and $G$ projecting onto $u\cos t+v\sin t$, with $u,v$ orthonormal. Then $\tau=\sin^2 t$ while the trace distance is $2|\sin t\cos t|$.
+\end{proof}
+
+\head{The linear defect matters.}
+If $P$ fills $m$ local modes and the state is a uniform mixture with exactly one of them missing, then its local trace distance from the filled state is two. One may keep the total number unchanged by putting one particle outside. Here $\Tr D(G-P)^2 D=1/m$, whereas the full cost $\tau=1$. Thus the quadratic distance alone cannot give a bound tending to zero uniformly in dimension.
+
+\section{The hydrogen spectral window at zero}\label{sec:hydrogen}
+
+We give a direct estimate that handles the positive continuous spectrum and the infinite sequence of negative shells together. For this section use one spin and $r=|z|$. Write $\rho_J(r)$ for the diagonal of $\one_J(H)$ on a bounded Borel set $J$ of energies.
+
+\begin{prop}\label{prop:window}
+Every $\rho_J$ is decreasing in the non-strict sense. For $a>0$,
+\begin{equation}
+ \rho_{[-a,a]}(r)\le C\big(a(1+r)^{-1/2}+a^{3/2}\big).
+ \label{eq:window}
+\end{equation}
+For $0<a\le1$ and $0\le r\le (2a)^{-1}$ one has also
+\begin{equation}
+ \rho_{[-a,0)}(r)\ge c\,a(1+r)^{-1/2}.
+ \label{eq:window-lower}
+\end{equation}
+\end{prop}
+
+\head{Angular decomposition.}
+The Coulomb Hamiltonian has domain $H^2(\R^3)$ by Hardy and interpolation. Its projection onto any bounded energy set maps $L^2$ boundedly to $H^2$, so the point evaluations are bounded, with locally continuous evaluation vectors in $L^2$. The diagonal is the squared norm of that vector. In the spherical harmonic decomposition, writing a wave as $u(r)Y_{\ell m}/r$, the radial operators on $L^2(0,\infty)$ are
+\[
+ H_\ell=-\half\partial_r^2+\frac{\ell(\ell+1)}{2r^2}-\frac1r
+ \quad(\ell=0,1,\ldots).
+\]
+The form domain is $H^1_0$ by the half-line Hardy inequality. Let $P_\ell=\one_J(H_\ell)$ and $U_\ell(r)=\sum_m|u_m(r)|^2$ for \emph{any} orthonormal basis $(u_m)$ of its range. Here this index $m$ counts radial vectors. Summing angular squares on the unit sphere gives
+\begin{equation}
+ 4\pi\rho_J(r)=r^{-2}\sum_{\ell\ge0}(2\ell+1)U_\ell(r).
+ \label{eq:angular}
+\end{equation}
+The angular sum of squares is constant by invariance and its integral is the dimension $2\ell+1$.
+
+\head{First-order factors.}
+For $k=\ell+1$ put $A_\ell=\partial_r-k/r+1/k$. Then
+\begin{equation}
+ A_\ell^* A_\ell=2H_\ell+k^{-2},\qquad
+ A_\ell A_\ell^*=2H_{\ell+1}+k^{-2},\qquad
+ A_\ell^*=-\partial_r-k/r+1/k .
+ \label{eq:ladder}
+\end{equation}
+Both first-order domains are $H^1_0$. Indeed $\|u'-ku/r\|^2=\|u'\|^2+k(k-1)\|u/r\|^2$ first on compact tests, giving closure with this domain. If $f=u'+ku/r$ belongs to $L^2$ in distributions for $u\in L^2$, then $u/r=\int_0^1 t^k f(rt)\dd t$ since the solution proportional to $r^{-k}$ is excluded at zero. This bounds $\|u/r\|_2$ by $\|f\|_2\int_0^1 t^{k-1/2}\dd t$ and proves the domain assertion for the adjoint. Expanding the squared norms now proves \eqref{eq:ladder} as identities of forms.
+
+In particular $A_\ell P_\ell$ maps to $\operatorname{ran}P_{\ell+1}$ with norm at most $C_J$. Its adjoint is the bounded operator $A_\ell^*P_{\ell+1}$. This follows from polar decomposition and \eqref{eq:ladder}, including possible kernels. Put
+\[
+ B_\ell(r)=\Re\sum_m\overline{u_m(r)}(A_\ell u_m)(r).
+\]
+One obtains the same real number by using a basis of $\operatorname{ran}P_{\ell+1}$ and $A_\ell^*$. Indeed these are real parts of adjoint matrix entries between the evaluation vectors at $r$ in the two ranges. In particular
+$|B_\ell|\le C_J\sqrt{U_\ell U_{\ell+1}}$.
+
+On compact intervals away from zero the radial columns and derivatives are given by bounded evaluation vectors by the radial equation and one-dimensional Sobolev. From $A_\ell$ and $A_{\ell-1}^*$ we obtain
+\[
+ \half U_\ell'=(k/r-1/k)U_\ell+B_\ell,\qquad
+ \half U_\ell'=(-\ell/r+1/\ell)U_\ell-B_{\ell-1}\quad(\ell\ge1)
+\]
+where the first holds also for $\ell=0$. Multiply the first by $k$ and the second by $\ell$. Their sum gives
+\[
+ (2\ell+1)(\half U_\ell'-U_\ell/r)
+  =(\ell+1)B_\ell-\ell B_{\ell-1}-\one_{\{\ell=0\}}U_0
+\]
+with the missing term zero. On summing, the boundary term $(L+1)B_L$ tends to zero locally in $L^1$ away from zero, by the bound on $B_L$ and the summable nonnegative densities in \eqref{eq:angular}. We conclude
+\begin{equation}
+ (4\pi\rho_J)'(r)=-2U_0(r)/r^2 .
+ \label{eq:monotone}
+\end{equation}
+The identity holds first in distributions and then classically on $r>0$. In particular the entire diagonal is monotone, without a choice of generalized eigenfunctions on the continuum.
+
+\head{The radial evaluation vector.}
+Use $L$ for $H_0$ on the radial spectral subspace $\operatorname{ran}P_0$, and $F(r)$ for the evaluation vector there, so $U_0(r)=\|F(r)\|^2$. For $\ell=0$ the half-line equation and Hardy give $H^2$ on the whole half-line for the bounded spectral subspace. Thus $F$ is $C^1$ up to zero, $F(0)=0$, and
+\[
+ F''+2(L+1/r)F=0 .
+\]
+Evaluation at the origin in three dimensions sees only the constant spherical harmonic by rotation invariance. Hence $4\pi\rho_J(0)=\|F'(0)\|^2$. The derivative of the expression on the right below equals $-2\|F\|^2/r^2$, and its value at zero is $\|F'(0)\|^2$. This proves the useful identity
+\begin{equation}
+ 4\pi\rho_J(r)=\|F'(r)\|^2+2\langle F(r),(L+1/r)F(r)\rangle .
+ \label{eq:flux}
+\end{equation}
+
+\head{Evaluation at zero.}
+Take $J\subset[-a,a]$, $0<a\le1$. We claim
+\begin{equation}
+ \|F'(0)\|\le C\sqrt a .
+ \label{eq:origin}
+\end{equation}
+Let $v$ be the solution of $v''+2v/r=0$ with $v(0)=0$, $v'(0)=1$. It is given near zero by $r\sum_{m\ge0}(-2r)^m/(m!(m+1)!)$. A second independent solution $w$ with unit absolute Wronskian is bounded at zero, as follows from $v(r)\int_r^{r_0}v(s)^{-2}\dd s$ for small $r_0$. We need
+\[
+ |v(r)|+|w(r)|\le C(1+r)^{1/4},\qquad
+ \|v\|_{L^2(0,M)}\ge c M^{3/4}\quad(M\ge1).
+\]
+Indeed put $s=\sqrt{8r}$ and write either solution as $r^{1/4}y(s)$. Then
+$y''+(1-3/(4s^2))y=0$. The vector $(y,y')$ in the frame of the free sine and cosine solutions has derivative bounded in norm by $C s^{-2}$ times its norm for $s\ge1$. It has a nonzero limit for a nonzero solution by Gronwall in both directions. Thus $y$ is a sinusoid of nonzero amplitude up to $O(1/s)$, giving both bounds by integration.
+
+For a unit vector $u$ in the radial band, $f=H_0u$ has norm at most $a$. Variation of constants gives $u=u'(0)v$ plus a Volterra integral against $-2f$ with kernel bounded by $C(1+r)^{1/4}(1+t)^{1/4}$ on $0<t<r$. The formula follows also by differentiating the integral and using zero boundary data there. Its operator norm on $(0,M)$ is bounded by $C M^{3/2}$ for $M\ge1$ by the Hilbert--Schmidt bound. Hence $|u'(0)|\,c M^{3/4}\le1+C a M^{3/2}$. Taking $M=a^{-2/3}$ proves \eqref{eq:origin}.
+
+\head{Moving away from the origin.}
+Write $v_E$ for the regular solution $v_E''+2(E+1/r)v_E=0$, $v_E(0)=0$, $v_E'(0)=1$. The equation for $F$ gives $F(r)=v_L(r)F'(0)$ by spectral calculus. Uniqueness at zero follows by integrating twice, using the bounded norm of $F(r)/r$ and a short interval, and then using the ordinary equation. For $|E|\le a\le1$, $0<r\le1/(2a)$,
+\begin{equation}
+ c(1+r)^{-1/2}\le
+ |v_E'(r)|^2+2(E+1/r)|v_E(r)|^2
+ \le C(1+r)^{-1/2}.
+ \label{eq:wave}
+\end{equation}
+For bounded $r$ this follows by continuity and uniqueness, including the limit one at zero. Continuity there is uniform by the same twice integrated equation. On $r\ge1$, the transformed equation has coefficient
+\[
+ Q(s)=1+E s^2/8-3/(4s^2),\qquad
+ c\le Q\le C,\qquad
+ \int_{\sqrt8}^{\sqrt{4/a}}|Q'(s)|\dd s\le C
+\]
+whenever the interval is nonempty. Thus $|y'|^2+Q|y|^2$ stays bounded above and below, since its derivative is $Q'|y|^2$. Substitution gives \eqref{eq:wave} because $r^{1/4}v_E'$ is a fixed nonzero multiple of $y'$ plus $O(r^{-1/2})y$. Equations \eqref{eq:flux}, \eqref{eq:origin} and \eqref{eq:wave} prove the upper bound inside $1/(2a)$. Monotonicity gives the bound $C a^{3/2}$ beyond. For $a\ge1$, $\|\Delta u\|\le C a$ on unit band vectors by Hardy, and splitting the Fourier integral at $\sqrt a$ gives pointwise norms bounded by $C a^{3/4}$. This proves \eqref{eq:window}.
+
+For the lower estimate it suffices to bound $\rho_{[-a,0)}(0)$ from below. The normalized radial hydrogen states
+\[
+ \frac1{\sqrt\pi\, n^{5/2}} e^{-r/n} L_{n-1}^1(2r/n),
+ \qquad E_n=-1/(2n^2)
+\]
+have squared values $1/(\pi n^3)$ at zero. Substitution uses the Laguerre equation. The norm follows from $\int_0^\infty x^2e^{-x}(L_{n-1}^1(x))^2\dd x=2n^2$, by orthogonality with weight $xe^{-x}$, squared norm $n$ and the coefficient $2n$ of $L_{n-1}^1$ in $x L_{n-1}^1$. Equivalently these follow by integration by parts from Rodrigues' formula. Summing over $n\ge(2a)^{-1/2}$ gives at least $c a$. Equations \eqref{eq:flux} and \eqref{eq:wave} prove \eqref{eq:window-lower}. This completes Proposition~\ref{prop:window}. \hfill$\square$
+
+\section{Transferring a spectral energy bound}\label{sec:transfer}
+
+Restore both spins. Let $\widetilde H=H+V$ with a bounded self-adjoint perturbation of norm $w$. Put $Q=\one_{\{\widetilde H<0\}}$, and suppose the one-body matrix $0\le G\le1$ has finite excess
+\[
+ e=\Tr |\widetilde H|\big(Q(1-G)Q+(1-Q)G(1-Q)\big).
+\]
+The trace means the sum of the two nonnegative form traces. No commutation of $G$ with either Hamiltonian is assumed.
+
+\begin{prop}\label{prop:transfer}
+For any finite-volume set $B$, with $\chi=\one_B$, put
+\[
+ b=\int_B(1+|z|)^{-1/2}\dd z,\quad v=|B|,\qquad
+ \tau_B=\Tr\chi\big(\Pi(1-G)\Pi+(1-\Pi)G(1-\Pi)\big)\chi .
+\]
+For every $a>0$,
+\begin{equation}
+ \tau_B\le C\left[
+     (1+w^2/a^2)\big(a b+a^{3/2}v\big)+ e/a\right].
+ \label{eq:spectral}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Write $\tau_B$ as the sum of the squared Hilbert--Schmidt norms of
+$(1-G)^{1/2}\Pi\chi$ and $G^{1/2}(1-\Pi)\chi$. On the input energies $|H|\le a$ use the contractions and \eqref{eq:window}. On $H<-a$ project the output of the sharp energy cutoff onto $\widetilde H<-a/2$ and its complement, \emph{before} applying $(1-G)^{1/2}$. On $H>a$ do the same with $\widetilde H>a/2$ before applying $G^{1/2}$. The two separated-from-zero outputs of matching sign cost at most $2e/a$ in squared norms, using the energy weights.
+
+For the other outputs decompose $|H|>a$ of each fixed sign into $t<|H|\le2t$, $t=2^j a$, $j\ge0$. Let $P_t$ be the corresponding input projection and $F$ the output projection on the remaining half-line. Then
+\[
+ \|F P_t\|\le 2w/t .
+\]
+Indeed $\widetilde H(FP_t)-(FP_t)H=F V P_t$ on the two subspaces, with ordered spectra separated by at least $t/2$. For the case of larger output energies integrate the derivative of $e^{-s\widetilde H}FP_t e^{sH}$ on $s\ge0$ on these ranges. The differentiated expression has norm at most $w e^{-st/2}$. Reverse both exponential signs in the other case. Thus the Hilbert--Schmidt norm of each remaining sum is at most
+\[
+ \sum_{t\ge a}\frac{2w}{t}\|P_t\chi\|_{\HS}
+ \le C w\sum_{t\ge a}(t^{-1/2}\sqrt b+t^{-1/4}\sqrt v)
+ \le C\frac{w}{a}\big(a b+a^{3/2}v\big)^{1/2}.
+\]
+Both sums are dyadic. The summable bound handles the full unbounded positive half-line, and \eqref{eq:spectral} follows.
+\end{proof}
+
+\head{Two useful consequences.}
+When $w\lesssim Z^{-2/3}$ and $e\lesssim Z^{-1/3}$, use $B=B_R$, $1\le R\le Z^{2/15}$, and
+\[
+ b\lesssim R^{5/2},\qquad v\lesssim R^3,\qquad
+ a=Z^{-1/6}R^{-5/4}.
+\]
+Then $w\lesssim a$, $a R\le1$, and \eqref{eq:spectral} gives \eqref{eq:tau}. Proposition~\ref{prop:car} gives \eqref{eq:state} on this range, and for larger $R$ the right side of \eqref{eq:state} is already of order one or greater. The same comparison works for the negative projection $G=Q$ of any such $\widetilde H$, now with $e=0$ and $a=Z^{-2/3}$, giving
+\begin{equation}
+ \|(Q-\Pi)\one_{B_R}\|_{\HS}^2
+ \le C Z^{-2/3} R^{5/2}\qquad (1\le R\le Z^{2/3}).
+ \label{eq:projection}
+\end{equation}
+This includes the screened neutral Thomas--Fermi reference because in nuclear units its difference from $H$ is multiplication by $(1-\chi_{\tf}(Z^{-2/3}r/a_{\tf}))/r$ with a fixed $a_{\tf}>0$, $\chi_{\tf}(0)=1$ and bounded derivative.
+
+\section{A bounded reference field for the interacting atom}\label{sec:variational}
+
+We prove the two bounds on $e,w$ just used. It suffices to compare to a Hartree minimum with the Pauli constraint. The loss of order $Z^{5/3}$ in physical energy is allowed for this purpose.
+
+\head{A priori bounds.}
+In nuclear units write
+\[
+ T_G=\Tr(-\Delta/2)G,\quad n_G=\rho_G,\quad
+ D(n)=\frac12\iint\frac{n(z)n(y)}{|z-y|}\dd z\dd y,\quad
+ \mathcal A(G)=\Tr HG+Z^{-1}D(n_G).
+\]
+For $0\le G\le1$ and $\Tr G\le Z$ we use
+\begin{equation}
+ \int n_G^{5/3}\le C T_G,\qquad
+ \sup_z\int\frac{n_G(y)}{|z-y|}\dd y
+ \le C T_G^{3/5} L^{1/5}+ Z/L\qquad(L>0).
+ \label{eq:apriori}
+\end{equation}
+To see the first, split each column of $\sqrt G$ at kinetic energy $s$. The sum of squared low parts at a point is at most $C s^{3/2}$ by the plane-wave projection and $G\le1$. The sum of squared high parts is therefore at least $(\sqrt{n_G}-C s^{3/4})_+^2$. Integrate in the point and in $s>0$. The left integral of the high parts is $T_G$ and the lower bound is a constant times $\int n_G^{5/3}$. The second estimate follows by H\"older within $L$ and the mass bound outside. Taking $L=Z^{2/3}$ and using Young's inequality gives
+\[
+ \Tr HG\ge \half T_G-C Z^{1/3}.
+\]
+Thus $T_G\lesssim Z^{1/3}$ whenever $\Tr HG\lesssim Z^{1/3}$. In this case the supremum in \eqref{eq:apriori} is $O(Z^{1/3})$.
+
+\head{The comparison energy.}
+Minimize $\mathcal A$ on the above set and call a minimizer $G_*$. For existence take a minimizing sequence, of bounded kinetic energy and trace. With $K=1-\Delta$, take a weak-* limit of $K^{1/2}G K^{1/2}$ in trace class as the dual of compact operators. Conjugation by $K^{-1/2}$ yields a positive contraction with trace and kinetic bounds by lower semicontinuity. The densities converge against bounded compactly supported multipliers by local compactness of $K^{-1/2}$. This gives lower semicontinuity of $D$ by testing the product measures against increasing nonnegative compact continuous truncations of the kernel. The nuclear potential integral converges by \eqref{eq:apriori}, using the small-radius bound and $Z/L$ separately. This proves existence. The zero competitor gives $\mathcal A(G_*)\le0$.
+
+We have
+\begin{equation}
+ Z^{-2}\mathcal E_Z\le\mathcal A(G_*).
+ \label{eq:upper}
+\end{equation}
+For a finite spectral truncation of $G_*$ round its occupations to an ensemble of determinants with at most $Z$ particles. At two fractional occupations $p_i,p_j$ move to the endpoints of the allowed segment $(p_i+t,p_j-t)$ with mean-zero increment. This preserves conditional means and decreases the expectation of the pair product by the variance of the increment. All other distinct pair products keep their conditional means. Round a last fractional entry by a Bernoulli choice, still respecting the integer upper bound. Thus each distinct pair is occupied together with probability at most $p_i p_j$. In a determinant each pair repulsion is its nonnegative direct integral less a nonnegative exchange integral. Hence expected energy is at most the Hartree functional of the truncation. Any missing particles can be put at infinity with arbitrarily small energy cost, by approximating first by compactly supported orbitals and adding widely separated diffuse orbitals. Take the truncations to the limit using finite kinetic energy and monotone convergence of the densities. This proves \eqref{eq:upper}.
+
+\head{The interaction lower estimate.}
+If the physical energy of $\Psi$ is at most $\mathcal E_Z+C_0 Z^{5/3}$, its scaled kinetic energy is $O(Z^{1/3})$ by nonnegative repulsion and \eqref{eq:upper}. For any such kinetic bound,
+\begin{equation}
+ D(n_G)-\left\langle\sum_{i<j}|z_i-z_j|^{-1}\right\rangle_\Psi
+ \le C Z^{2/3}.
+ \label{eq:repulsion}
+\end{equation}
+Indeed for a ball of radius $t$ about $x$ let $N$ be its count and $m=\EE N$. Then $m^2-\EE N(N-1)\le\min(m,m^2)$. The Coulomb kernel is $1/\pi$ times the integral of the product of two ball indicators in $\dd x\,\dd t/t^5$, by integrating their overlap volume. Thus the left side of \eqref{eq:repulsion} is at most the integral of this minimum with factor $1/(2\pi)$. Below $t=Z^{1/3}$ bound it by $m^{5/3}$, whose integral in $x$ is at most $C t^5\int n_G^{5/3}\lesssim t^5 Z^{1/3}$ by convolution. Above use $\int m\dd x\lesssim t^3 Z$. Both ranges cost $O(Z^{2/3})$.
+
+Consequently $\mathcal A(G)\le Z^{-2}\mathcal E_Z+C Z^{-1/3}$ in the first case of Theorem~\ref{thm:state}. The same bound holds in the second case by comparing with the physical $G_{\rm ph}$, since the densities agree and $T_G-T_{G_{\rm ph}}\le C_0 Z^{-1/3}$ in nuclear units. We have proved
+\begin{equation}
+ 0\le\mathcal A(G)-\mathcal A(G_*)\le C Z^{-1/3}.
+ \label{eq:energy}
+\end{equation}
+
+\head{Linearization and chemical potential.}
+Let $L=H+Z^{-1}n_{G_*}*|\cdot|^{-1}$. Its bounded perturbation has norm $O(Z^{-2/3})$ by \eqref{eq:apriori}. Variation on line segments at $G_*$ gives $\Tr L(F-G_*)\ge0$ for every admissible $F$ of finite kinetic energy. Also
+\begin{equation}
+ 0\le \Tr L(G-G_*)\le \mathcal A(G)-\mathcal A(G_*)
+ \label{eq:linear}
+\end{equation}
+since the difference between the two right expressions is $Z^{-1}D(n_G-n_{G_*})\ge0$, by the ball identity.
+
+There is $\mu\le0$ with
+\[
+ \one_{\{L<\mu\}}\le G_*\le\one_{\{L\le\mu\}},
+ \qquad \mu(\Tr G_*-Z)=0 .
+\]
+Indeed below each fixed negative level $L$ has finite spectral dimension by the form comparison $L\ge H$ and compactness of the nuclear potential as a form relative to $1-\Delta$ (truncate its two ends as in \eqref{eq:apriori} or use Hardy). If there are at least $Z$ negative eigenvalues use the $Z$th one including multiplicity, and otherwise take zero. Filling below the chosen level and up to the allowed trace at a negative level gives a linear minimum by summing the nonnegative hole and particle costs relative to that level. Equality in the costs forces the stated bounds for any minimum, including $G_*$. If $\mu<0$ then
+\[
+ -C Z^{1/3}\le\Tr H G_*\le\Tr L G_*\le \mu Z,
+\]
+so $|\mu|\lesssim Z^{-2/3}$.
+
+Taking $\widetilde H=L-\mu$ now gives $w\lesssim Z^{-2/3}$ and
+$e=\Tr(L-\mu)(G-G_*)=\Tr L(G-G_*)\lesssim Z^{-1/3}$ by \eqref{eq:linear}. Here $\Tr G=Z$ and the choice of $\mu$ handles a possible loss of trace in $G_*$. Applying Proposition~\ref{prop:transfer} and then Proposition~\ref{prop:car} completes Theorem~\ref{thm:state}. \hfill$\square$
+
+\section{Particle counts for exact ground states}\label{sec:counts}
+
+Hereafter $\Psi$ is a physical ground-state ensemble, purified when using its vector equation. Put $E=Z^{-2}\mathcal E_Z$. We supply the bounds for passing from the local state to unbounded observables. The constants may depend on a fixed bounded region but are uniform in $Z$ and in the ensemble.
+
+\begin{prop}\label{prop:exp}
+For each fixed ball $B$, its particle count $N_B$ satisfies
+\begin{equation}
+ \EE_\Psi \exp(c N_B^{1/6})\le C .
+ \label{eq:moments}
+\end{equation}
+For a sufficiently small $c>0$ one has, in the local number sectors,
+\begin{equation}
+ \sum_{m\ge0} e^{c m^{1/6}}\,
+   \|(\omega_\Psi^B-\omega_\Pi^B)_m\|_1\le C Z^{-1/24}.
+ \label{eq:weighted}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+First $\EE_\Psi N_B$ is bounded by \eqref{eq:tau} and $\Tr\one_B\Pi\one_B<\infty$. In fact $G\le2\Pi+2(1-\Pi)G(1-\Pi)$ as forms. Fix a containing cube and its fixed enlargement. The same mean bound applies there.
+
+For one fixed particle the remaining Hamiltonian is at least $E$ on the subspace antisymmetric in the remaining particles. This follows by adding a distant electron to trial functions as in \eqref{eq:upper}. Dropping its repulsion with the others gives
+\begin{equation}
+ \mathcal H-E\ge-\Delta_i/2-1/|z_i|\ge-\Delta_i/4-C
+ \label{eq:one}
+\end{equation}
+on that subspace by Hardy. For nested cubes $D\subset D'$ in the fixed enlargement with a gap $\lambda\le1$ choose $0\le\eta\le1$ supported in $D'$, equal to one on $D$, with derivative $O(1/\lambda)$. For $q\ge0$ set
+\[
+ S=1+\sum_i\eta(z_i)^2,\qquad g=S^{q/2},\qquad f_i=\eta(z_i)g .
+\]
+Testing the equation with $f_i^2$ gives
+\[
+ \langle f_i\Psi,(\mathcal H-E)f_i\Psi\rangle
+   =\half\EE\sum_j|\nabla_j f_i|^2.
+\]
+Use \eqref{eq:one}, valid since $f_i$ is symmetric in the remaining labels. The estimate $\sum_j|\nabla_j g|^2\le C q^2\lambda^{-2} S^{q-1}$ and the sum over $i$ give
+\[
+ \sum_i\|\nabla_i(f_i\Psi)\|^2
+ \le C(q+1)^2\lambda^{-2}\EE(1+N_{D'})^{q+1}.
+\]
+On the region $z_i\in D$ these derivatives are those of $g\Psi$, fully antisymmetric. For each fixed set of labels inside $D$, fixing the outside coordinates, the Neumann kinetic energy on the inside variables is at least $cN_D^{5/3}-C N_D$ with spin included. This follows by filling the lowest Neumann eigenvalues on the cube, whose counting function is bounded by $C(1+t^{3/2})$ at energy $t$ by lattice counting. Since $g^2\ge(1+N_D)^q$, the negative linear term paid by the larger cube yields
+\begin{equation}
+ \EE(1+N_D)^{q+5/3}
+ \le C(q+1)^2\lambda^{-2}\EE(1+N_{D'})^{q+1}.
+ \label{eq:step}
+\end{equation}
+
+For an integer $m\ge1$ take $m$ nested steps with gaps comparable to $1/m$, raising the moment by $2/3$ at each step from outside inward. Then
+$\EE(1+N_B)^{1+2m/3}\le C(Cm^4)^m$.
+By monotonicity of probability norms this gives $\|1+N_B\|_p\le C p^6$ for every $p\ge1$. Markov's inequality with $p$ a small multiple of $t^{1/6}$ gives a tail $C e^{-c t^{1/6}}$ at $t\ge1$, proving \eqref{eq:moments}. For the reference all ordinary exponential moments are bounded since $\prod_i(1+(e^s-1)p_i)\le\exp((e^s-1)\sum_i p_i)$ for $s>0$. Both local states are block diagonal in number because the physical state has fixed total count and the reference has independent occupations. Apply Cauchy--Schwarz to the sum in \eqref{eq:weighted}, using \eqref{eq:moments} with twice the exponent and \eqref{eq:state} on the unweighted sum.
+\end{proof}
+
+\head{Ordered matrices.}
+On $m$ particles the ordered $j$-particle reduction is partial trace times $(m)_j$ for $m\ge j$ and zero below. Applied to the local state on $B$ it gives the restriction of $\Gamma_Z^{(j)}$ to $B^j$ in both arguments. This follows by testing products of $j$ creation and $j$ annihilation operators supported in $B$. The reference kernels are
+\[
+ \Gamma_\infty^{(j)}(X,Y)=\det[\Pi(z_i,\sigma_i\,;y_k,\tau_k)]_{i,k=1}^j .
+\]
+Indeed the normal moments in a local eigenbasis are minors by independent occupations and the exterior signs. Truncate the local eigenbasis first. The resulting matrices converge in trace norm by the finite count moments and the summability of the occupations. The determinant formula passes in $L^2$ on $B^j\times B^j$ by expansion into products of the convergent one-body kernels in distinct variables. It follows from \eqref{eq:weighted} that
+\begin{equation}
+ \|\Gamma_Z^{(j)}-\Gamma_\infty^{(j)}\|_{1,B^j}
+       \le C_{B,j} Z^{-1/24}.
+ \label{eq:ordered}
+\end{equation}
+Here and below the displayed subscript on trace norm means compression on both sides. In particular all fixed ordered kernels converge in local $L^2$ with this power.
+
+\head{A limitation for energy-approximate states.}
+The distinction between the two theorems already matters at order two. Mix a physical ground state with probability $Z^{-2}$ of a determinant entirely in $B_1$, using the lowest $Z$ Dirichlet modes in a fixed cube inside the ball. Its kinetic energy in nuclear units is $O(Z^{5/3})$ by counting lattice modes and its density is bounded by $C Z$ by the explicit sine functions. The scaled interaction is bounded by $C Z$ using the direct term. Thus the mixture meets the physical energy allowance in Theorem~\ref{thm:state} and converges in local trace norm. But its ordered pair count in $B_1$ has limit \emph{one larger} than the reference value by \eqref{eq:ordered}. Higher fixed factorial moments of order greater than two diverge. A uniform moment estimate needs additional information.
+
+\section{Uniform regularity after removal of the cusps}\label{sec:holder}
+
+For fixed $j$ write $X$ also for the $3j$ position variables alone. Collect
+\[
+ F_j(X)=\sqrt{(Z)_j}\,\Psi(X,\cdot)
+\]
+as a Hilbert-space vector, including its spin components, the remaining variables and the purifying space. Its squared norm is the spin-summed ordered joint density $n_j(X)$. Its scalar products with specified spin components give the kernel of $\Gamma_Z^{(j)}$. Write
+\[
+ U=\sum_{i\le j}|z_i|^{-1},\qquad W=\sum_{i<k\le j}|z_i-z_k|^{-1},\qquad
+ V_X=Z^{-1}\sum_{i\le j<k}|z_i-z_k|^{-1}.
+\]
+Let $H'= \mathcal H_{\rm rest}-E\ge0$ on the remaining antisymmetric space, by the same argument as in \eqref{eq:one}. Then
+\begin{equation}
+ (-\Delta_X/2+H')F_j=(U-Z^{-1} W-V_X)F_j .
+ \label{eq:column}
+\end{equation}
+At each fixed $Z$, the wave functions are in $H^2$ of all positions by translated Hardy and infinitesimal relative boundedness of the finitely many Coulomb terms. Thus the differential calculations below can first be made at fixed $Z$.
+
+\head{A pointwise bound for every fixed order.}
+The function $g=\|F_j\|$ has bounded local $L^2$ norm by \eqref{eq:moments}. It satisfies
+\[
+ \Delta_X g\ge-2 U g
+\]
+in distributions. To verify, differentiate $(\|F_j\|^2+\eps^2)^{1/2}$, discard the nonnegative gradient contribution by Cauchy--Schwarz, and use \eqref{eq:column} with $H',W,V_X\ge0$. Then pass to zero by local integrability. This use of the norm gives an $H^1_{\loc}$ subsolution in every fixed dimension.
+
+For $\phi=\sum_{i\le j}|z_i|$, one has $\Delta\phi=2U$, $|\nabla\phi|^2=j$ almost everywhere. The first equality holds also in distributions. Put $v=e^\phi g$. The product rule gives
+\[
+ \dv(e^{-2\phi}\nabla v)\ge-j e^{-2\phi}v .
+\]
+One can smooth the radial factors first and pass to the limit by local integrability, since their first derivatives are bounded and the Laplacians are bounded by constant multiples of $U$. Extend in one further variable $s$ by $v_*=e^{\sqrt j s}v$. Then $\dv(e^{-2\phi}\nabla v_*)\ge0$ in all $3j+1$ variables. On fixed balls the coefficient is uniformly elliptic. For completeness, for $p\ge2$ test with $\eta^2 v_*\min(v_*,M)^{p-2}$ using a smooth interior cutoff. Cauchy--Schwarz bounds the squared $L^2$ norm of the gradient of $\eta v_*\min(v_*,M)^{p/2-1}$ by $C p^2\int |\nabla\eta|^2v_*^p$. Sobolev and monotone convergence increase $p$ by the factor $(3j+1)/(3j-1)$. Iterating with geometrically decreasing gaps gives the local supremum bound from the $L^2$ norm, since $\sum_k(1+k)/p_k<\infty$ for the resulting exponents. Hence
+\begin{equation}
+ \sup_{\mathcal K}n_j\le C_{\mathcal K,j}
+ \label{eq:sup}
+\end{equation}
+on fixed compact sets, initially as an essential supremum.
+
+Cauchy--Schwarz in the cross pairs now gives for almost every $X$ in such a set
+\begin{equation}
+ \|V_XF_j(X)\|^2\le
+ \frac{j(Z-j)}{Z^2}\sum_{i\le j}\int\frac{n_{j+1}(X,y)}{|y-z_i|^2}\dd y
+ \le C_{\mathcal K,j}.
+ \label{eq:cross}
+\end{equation}
+Use \eqref{eq:sup} at order $j+1$ inside each unit distance and the exact marginal $(Z-j)n_j(X)$ outside. This is for $Z>j$ as suffices here.
+
+\head{The corrected equation.}
+A local $H^1_X$ bound for $F_j$ follows by testing \eqref{eq:column} with a squared cutoff, dropping repulsive terms and using \eqref{eq:sup} with $U$ locally integrable. The right side of \eqref{eq:column} is locally bounded in $L^2$ by \eqref{eq:cross} and the local square integrability of the other potentials. Commuting one more cutoff gives a local $H^2_X$ bound, since the nonnegative operators $-\Delta_X/2$ and $H'$ strongly commute and either is bounded in norm on a vector by the norm of their sum on that vector.
+
+For $F_j^\sharp=e^{\phi_Z}F_j$ we have the same local $H^2$ bound by \eqref{eq:sup}, bounded first derivatives of the exponent and locally square integrable second derivatives. In distributions
+$\Delta_X\phi_Z=2(U-Z^{-1}W)$ since the Laplacian of each pair distance in its two arguments is $4/|z_i-z_k|$. Thus
+\begin{equation}
+ (-\Delta_X/2+H'+1)F_j^\sharp
+ =-\nabla\phi_Z\cdot\nabla F_j^\sharp+
+ (1+\half|\nabla\phi_Z|^2)F_j^\sharp -V_X F_j^\sharp .
+ \label{eq:corrected}
+\end{equation}
+All coefficients multiplying the vector or its gradient in the first two terms are bounded. The last term is locally bounded by \eqref{eq:cross}.
+
+\head{An estimate uniform in the remaining Hamiltonian.}
+Write $d=3j$. The resolvent on the left of \eqref{eq:corrected} is convolution in $X$ with
+\[
+ K(X)=\int_0^\infty (2\pi t)^{-d/2}
+              \exp(-|X|^2/(2t))\,e^{-t(H'+1)}\dd t .
+\]
+By the spectral theorem its derivatives of orders $k=0,1,2$ have operator norms bounded by $C_d |X|^{2-d-k}$ near zero and by $C_d e^{-c|X|}$ at infinity. These follow by differentiation at $X\ne0$, absorbing powers into the Gaussian and rescaling $t$ by $|X|^2$ near zero.
+
+If the gradient is locally bounded in $L^p$, take a cutoff in \eqref{eq:corrected}. The new right side, including the cutoff commutator, is bounded in $L^p$ on the full space. The gradient kernel lies in $L^q$ for $1-1/q=1/(2d)$, so Young's inequality raises $p$ to $p'$ with $1/p'=1/p-1/(2d)$. Starting from $2$, after $d-1$ steps on nested fixed sets we reach $2d$. A final cutoff gives
+\begin{equation}
+ \|F_j^\sharp\|_{C^{1,1/2}(\mathcal K)}\le C_{\mathcal K,j}.
+ \label{eq:uniform}
+\end{equation}
+Indeed the kernel first derivative in $L^{(2d)'}$ controls the supremum. For its difference at separation $\rho$, use the first derivative on the two $2\rho$ neighbourhoods and $\rho$ times the second derivative outside. Both bounds in $L^{(2d)'}$ are $O(\rho^{1/2})$. These estimates use Hilbert-space norms throughout.
+
+\head{From vector bounds to kernels.}
+The corrected kernels in \eqref{eq:kernel} have uniform local $C^{1,1/2}$ bounds by their Gram representation and \eqref{eq:uniform}. By \eqref{eq:ordered} their local $L^2$ convergence has rate $Z^{-1/24}$ since the correction factors differ from their limits by $O_{\mathcal K,j}(Z^{-1})$. Here we used that Hilbert--Schmidt norm is bounded by trace norm. The limiting kernel is continuous by the continuity of the projection evaluation vectors and has the same corrected regularity by local compactness. On smaller sets a Lipschitz bound and the volume of a $6j$-dimensional ball give supremum error $O(Z^{-1/(24(3j+1))})$. Difference quotients at distance equal to the two-thirds power of the supremum error give a gradient error bounded by the one-third power. This proves Theorem~\ref{thm:kernel}, for instance with
+\[
+ \delta_j=\frac1{72(3j+1)}.
+\]
+The cusp terms have specified signs and factors because \eqref{eq:corrected} used the scaled repulsion $1/Z$ and both Laplacians of each pair distance. \hfill$\square$
+
+\section{Conditioning on fixed electrons}\label{sec:condition}
+
+The two theorems combine to give a limit for the \emph{state of all the other local electrons} after detection at prescribed positions and spins. An observation at an exact position is specified here by the continuous version of the ordered kernel obtained by annihilating the detected particles.
+
+Let $X=(z_i,\sigma_i)_{i\le j}$ be fixed and regard $M_X=[\Pi(z_i,\sigma_i\,;z_k,\sigma_k)]_{i,k=1}^j$ as a matrix. Write $p_i=\Pi(\cdot\,;z_i,\sigma_i)$. If the labelled position-spin pairs are distinct, define
+\begin{equation}
+ \Pi_X=\Pi-\sum_{i,k} |p_i\rangle(M_X^{-1})_{ik}\langle p_k|.
+ \label{eq:palm}
+\end{equation}
+This removes the span of the evaluation vectors from the occupied projection. For a physical ground state and $B=B_R$ containing all the positions, let $\omega_{\Psi\mid X}^B$ be the local restriction of the normalized vector state after annihilating the $j$ specified electrons, using a purification. It concerns the remaining particles.
+
+\begin{cor}\label{cor:condition}
+Take $X$ in a fixed compact set of distinct position-spin pairs, $R\ge1$ such that the positions have distance at least one from the exterior, and
+$\epsilon_R=Z^{-1/12}R^{5/8}\to0$. Then $M_X$ is positive definite and
+\begin{equation}
+ \|\omega_{\Psi\mid X}^{B_R}-\omega_{\Pi_X}^{B_R}\|_1
+       \le C_j\,\epsilon_R^{1/(2(3j+1))}.
+ \label{eq:condition}
+\end{equation}
+First position derivatives of the difference have trace norms at most $C_j\,\epsilon_R^{1/(6(3j+1))}$. The constants may depend on the compact set. Opposite spins at the same point are allowed.
+\end{cor}
+
+\begin{proof}
+First, the evaluation vectors are independent. Separate the spins. For the finitely many distinct positions of one spin take $u=e+i f$ with $e,f$ orthonormal real vectors such that $t_i=u\cdot z_i$ are distinct and nonzero except at the origin. It suffices to choose the normal to the plane to avoid finitely many directions. For each $\ell\ge0$ the functions
+$(u\cdot z)^\ell e^{-|z|/(\ell+1)}$ are bound states by substitution, since $u\cdot u=0$. A linear relation among evaluations would give
+$\sum_i c_i t_i^\ell e^{-|z_i|/(\ell+1)}=0$ for all $\ell$. Divide by the largest positive modulus to the power $\ell$. For a particular index on that circle multiply by the inverse of its phase to the power $\ell$ and take Ces\`aro means. The distinct other phases have zero means, and the radial factors tend to one, giving $c_i=0$. Repeat and use $\ell=0$ for the origin. This proves strict positivity of $M_X$ and a uniform lower bound on its determinant on the stated compact set.
+
+\head{The trace-class kernels.}
+For either local state $\omega$ define, in the sense of smearing,
+\[
+ A(X)=a(z_j,\sigma_j)\cdots a(z_1,\sigma_1),\qquad
+ \mathcal T_\omega(X,Y)= A(X)\omega A(Y)^* .
+\]
+The vectors $A(X)\sqrt\omega$ in Hilbert--Schmidt space are locally square integrable by the $j$th count moment. This follows on each finite number sector from the ordered wave function formula and then by summation. Their Gram kernel is $\Gamma^{(j)}(X,Y)$ in the order $\langle A(Y)\sqrt\omega,A(X)\sqrt\omega\rangle$. For the physical state the vectors therefore agree up to an isometry on their closed span with the corresponding $F_j$ components. For the reference they agree up to an isometry with $p_1\wedge\cdots\wedge p_j$, since the hydrogenic kernel is real in the fixed spin basis and symmetric in its labelled arguments. In both statements define the isometry first on smeared vectors by equality of Gram matrices and extend by continuity.
+
+For clarity, the reference evaluation columns multiplied by $e^{|z|}$ have a bounded $C^{1,1/2}$ norm on fixed sets. The uncorrected columns are uniformly bounded there by the $H^2$ bound of the negative spectral space. They solve \eqref{eq:column} at $j=1$ with $V_X=0$, $H'=-H$ on the negative spectral space, as seen by testing against each band vector. Interior $H^2$ follows from the equation with $H'$ bounded and $|z|^{-1}$ locally square integrable. The argument of \eqref{eq:corrected}--\eqref{eq:uniform} applies. Exterior products thus have the same regularity after multiplication by $e^{\phi_\infty}$. With the isometries just described, the trace-class kernels
+\[
+ e^{\phi_Z(X)+\phi_Z(Y)}\mathcal T_{\omega_\Psi^B}(X,Y),
+ \qquad
+ e^{\phi_\infty(X)+\phi_\infty(Y)}\mathcal T_{\omega_\Pi^B}(X,Y)
+\]
+are uniformly $C^{1,1/2}$ in trace norm on the relevant compact sets, independently of $R$. This uses the product inequality for two Hilbert--Schmidt factors. It also specifies the continuous versions of the uncorrected kernels. The normalized diagonal for the physical state agrees with the restriction of the vector after detection by partial trace, as one sees first for smeared annihilators.
+
+\head{Smeared comparison on growing balls.}
+Let $A(f)=\int\overline{f(X)}A(X)\dd X$ with $f$ supported in a fixed bounded local region $K^j$ inside $B^j$. Use $K$ inside a fixed enlargement of the indicated compact position range. On the sector with $m$ particles in $K$, $A(f)$ has norm at most $\sqrt{(m)_j}\|f\|_2$ by the partial inner product on antisymmetric functions. For the two local states $\omega,\sigma$ in Theorem~\ref{thm:state},
+\begin{equation}
+ \|A(f)(\omega-\sigma)A(g)^*\|_1
+       \le C_j\|f\|_2\|g\|_2\,\epsilon_R^{1/2}.
+ \label{eq:smear}
+\end{equation}
+Indeed insert the projection onto $N_K\le M$ on both sides of the difference. The bounded part costs $C M^j\epsilon_R$ after removing the two test norms. Each discarded term costs at most $C_j M^{-j}$ by factoring through $\sqrt\omega$ or $\sqrt\sigma$, using $\EE N_K^j\one_{\{N_K>M\}}\le M^{-2j}\EE N_K^{3j}$ on the discarded factor. These moments are uniform by Proposition~\ref{prop:exp} on a fixed containing ball, even if $B$ is growing. Take $M=\epsilon_R^{-1/(2j)}$. There is no need for the states to commute with $N_K$.
+
+Smear around $X,Y$ against unit-integral bumps of radius $\rho$ in $3j$ dimensions, incorporating the cusp factors in the tests. Their norms are $O(\rho^{-3j/2})$, and changing the two factors to their limits has relative supremum cost $O(Z^{-1})$ on the fixed range, controlled by the same count bounds. The trace norm of the corrected difference at the points is thus at most
+$C_j(\rho+\rho^{-3j}\epsilon_R^{1/2})$.
+Take $\rho=\epsilon_R^{1/(2(3j+1))}$ and use the gradient interpolation of Section~\ref{sec:holder}. On the diagonal the corrected traces tend to $e^{2\phi_\infty(X)}\det M_X$, bounded away from zero. Normalization cancels both scalar cusp factors exactly and preserves the estimates including the first derivatives.
+
+Finally the reference normalized diagonal has the local law of \eqref{eq:palm}. Testing any normal product of further creation and annihilation operators gives the larger determinant with the first $j$ rows and columns at $X$, divided by $\det M_X$. Taking the Schur complement leaves precisely the minors of $\Pi_X$. These computations follow first for smeared fields and then by continuity in $X$ using the trace-class kernels against bounded normal products of smeared local operators. The minors determine each finite-mode restriction and hence the local state. This proves the corollary.
+\end{proof}
+
+\section{Local energies and the exchange density}\label{sec:energy}
+
+\head{Kinetic and Coulomb tests.}
+For a fixed smooth compact cutoff $\zeta$ in $3j$ dimensions let
+$D_Z=\zeta\Gamma_Z^{(j)}\overline\zeta$ and similarly for $D_\infty$. Put $\Lambda=(1-\Delta_X)^{1/2}$. For each $0\le s<2$,
+\begin{equation}
+ \|\Lambda^s(D_Z-D_\infty)\Lambda^s\|_1
+       \le C_{\zeta,j,s} Z^{-(2-s)/48}.
+ \label{eq:sobolev}
+\end{equation}
+Indeed $\Tr\Lambda^2 D_Z\Lambda^2$ is bounded by the uniform local $H^2_X$ bound on the uncorrected columns. The same holds for the limit by lower semicontinuity and \eqref{eq:ordered}. Bound the norm at $s=0$ by \eqref{eq:ordered}, and at $s=2$ by the sum of these two traces. Apply the scalar three-lines inequality to the pairing of $\Lambda^{2z}(D_Z-D_\infty)\Lambda^{2z}$ with any bounded contraction, first cutting off the spectrum of $\Lambda$, using unitarity of imaginary powers at both boundaries. Passing to the limit by finite-rank tests proves \eqref{eq:sobolev}. At $s=1$ this covers local kinetic forms and inverse pair distances by Hardy, with all displayed particles localized. It does not directly address integration in a freely escaping particle.
+
+\head{Fock exchange with one free endpoint.}
+For a matrix $G$ let
+\[
+ X_G(z)=\half\int\frac{\|G(z,y)\|_{\HS}^2}{|z-y|}\dd y,
+\]
+where the kernel norm is over the two spins. There is a local comparison for this quantity even though $y$ is unrestricted. For a physical ground-state matrix $G$ on each fixed ball $B$ one has
+\begin{equation}
+ \int_B\big(|n_G-n_\Pi|+|X_G-X_\Pi|\big)\dd z
+       \le C_B Z^{-1/12}.
+ \label{eq:exchange}
+\end{equation}
+For the screened projection $G=Q$ in \eqref{eq:projection}, with a nonnegative perturbing multiplier bounded by $C Z^{-2/3}$, the right side can be taken to be $C_B Z^{-1/3}$.
+
+Indeed write $\chi=\one_B$. The diagonal blocks of $G-\Pi$ relative to $\Pi$ have definite signs, with sum of their absolute values giving the defect in $\tau_B$. Bound a cross block after compression by factoring through $\sqrt G$. This gives
+\[
+ \|\chi(G-\Pi)\chi\|_1
+ \le\tau_B+2\sqrt{(\Tr\chi\Pi\chi)\tau_B}.
+\]
+Trace duality controls the first integrand. For the second use
+\[
+ \int_B |X_G-X_\Pi|
+ \le \half\|\chi(G-\Pi)\|_{\HS}
+ \left(\int_B\int
+ \frac{(\|G(z,y)\|_{\HS}+\|\Pi(z,y)\|_{\HS})^2}{|z-y|^2}
+       \dd y\dd z\right)^{1/2}.
+\]
+The first factor costs at most $\sqrt{\tau_B}/2$. For the bracket, inside unit distance use boundedness of the density on fixed balls and the Gram inequality. For the screened projection the same pointwise bound follows from uniform $H^2$ of unit negative-band vectors. Outside unit distance use the row mass bound $G^2\le G$, and likewise for $\Pi$. Equations \eqref{eq:tau} and \eqref{eq:projection} now give the stated estimates.
+
+This supplies a separate integral input for the companion draft \textit{Three exchange sign changes on the nuclear scale}, Section~6. It uses no long-time propagation, threshold estimate for the screened operator, or global exchange asymptotic. The pair density of the actual interacting state is a different observable. The convergence with all $j$ endpoints in fixed balls does not by itself justify replacing an unrestricted Coulomb-weighted physical pair integral by a determinant.
+
+\head{Verification scope.}
+The accompanying \texttt{check\_nuclear.py} tests the finite occupation calculation, the angular identities, radial normalization, the conditional projection and the powers in the estimates. The Lean supplement \texttt{NuclearState.lean} checks selected algebraic steps. The uniform operator, variational and regularity arguments require independent mathematical review.
+
+\end{document}

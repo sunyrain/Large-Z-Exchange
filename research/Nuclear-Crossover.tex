@@ -1,0 +1,926 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The local state at the critical nuclear radius},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{3pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.32}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The local state at the critical nuclear radius}{title}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\uN}{\textnormal{[N]}}
+\newcommand{\trd}{d_R}
+\newcommand{\logp}{\log_+}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Plo}{P_{\rm lo}}
+\newcommand{\PhiTF}{\Phi_{\rm TF}}
+\newcommand{\nTF}{\rho_{\rm TF}}
+\newcommand{\dC}{\mathcal D}
+\newcommand{\eref}{E_{\rm TF}}
+\newcommand{\hv}{H_{\rm v}}
+\newcommand{\Lc}{H_{\rm c}}
+\newcommand{\Pv}{Q_{\rm v}}
+\newcommand{\Pc}{Q_{\rm c}}
+\newcommand{\ns}{n_*}
+\newcommand{\vc}{v_0}
+\newcommand{\true}{\mathrm{ph}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\act}{\omega_{\Psi}^R}
+\newcommand{\jets}{\mathcal J}
+\newcommand{\co}{\mathcal C}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\KR}{K_R}
+\newcommand{\Nrm}{\mathfrak n}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\lf}{\mathfrak l}
+\newcommand{\sml}{\varepsilon_Z}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\iv}{\iota}
+\newcommand{\dlog}{\partial_{\log t}}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\negat}{\mathrm{neg}}
+\newcommand{\src}{\mathrm{src}}
+\newcommand{\Ray}{\mathfrak D}
+\newcommand{\Dist}{\mathcal D}
+\newcommand{\Fid}{\mathfrak f}
+\newcommand{\Aff}{\mathfrak a}
+\newcommand{\LcR}{\mathcal L}
+\newcommand{\McR}{\mathcal M}
+\newcommand{\Tlim}{\vartheta}
+\newcommand{\normcdf}{\Phi}
+\newcommand{\Vvac}{\Omega}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Pmin}{\mathsf P_-}
+\newcommand{\Sset}{\mathsf S}
+\newcommand{\pvh}{\operatorname{pv}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\anno}{\mathfrak n}
+\newcommand{\Sk}{\operatorname{skew}}
+\noindent{\color{navy}\LARGE\bfseries The local state at the critical\\[3pt]nuclear radius\par}
+\vspace{6pt}
+\noindent{\color{teal}\bfseries A proposed trace-distance curve and two closed overlap formulas\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The reduction to a constant screening shift and the weighted radial interpolation use the companion threshold draft. OpenAI Codex assisted with the derivation and checks.
+
+\section{Three comparisons of the same states}\label{sec:result}
+Take a nonrelativistic neutral atom with a fixed point nucleus and $Z$ spin-$1/2$ electrons. In nuclear coordinates $x=Zx_{\rm ph}$ and energy units $Z^2$ Hartree, put
+\[
+ H=-\Delta/2-|x|^{-1},\qquad \Pi=\one_{\{H<0\}},\qquad
+ \HN_Z=\sum_i H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Let $\sigma_Z$ be the state of any ground-state ensemble restricted to the ball of nuclear radius $R$. Let $\rho_Z$ be the restriction to this ball of the gauge-invariant quasi-free state with covariance $\Pi$. Both are density matrices on the local fermionic Fock space. For two such matrices define
+\begin{align*}
+ d(\rho,\sigma)&=\|\rho-\sigma\|_1,\\
+ \Fid(\rho,\sigma)&=\|\sqrt\rho\sqrt\sigma\|_1,\qquad
+ \Aff(\rho,\sigma)=\Tr\sqrt\rho\sqrt\sigma .
+\end{align*}
+Thus the distance has maximum two. We use the root fidelity and the affinity, which can differ for noncommuting matrices.
+
+Let $\rho_{\TF}$ be the neutral unit-mass Thomas--Fermi density of [T], Section 3. Fix $A>0$ and put
+\begin{equation}
+ R=A Z^{1/3},\qquad
+ c_{\TF}=\int_{\R^3}\rho_{\TF}(x)|x|^{-1}\dd x,\qquad
+ s=\frac{c_{\TF}A^2}{\sqrt6},\qquad
+ \kappa=1-\frac4{\pi^2}.
+ \label{eq:param}
+\end{equation}
+The physical radius is $A Z^{-2/3}$. The signal $s$ is dimensionless.
+\clearpage
+\begin{theorem}[Proposed crossover]\label{thm:limit}
+Uniformly over the ground-state ensembles, with $A$ fixed,
+\begin{align}
+ \lim_{Z\to\infty}d(\rho_Z,\sigma_Z)&=\Dist(s),\label{eq:trace}\\
+ \lim_{Z\to\infty}\Fid(\rho_Z,\sigma_Z)&=\exp(-s^2/2),\label{eq:root}\\
+ \lim_{Z\to\infty}\Aff(\rho_Z,\sigma_Z)&=\exp(-\kappa s^2).\label{eq:aff}
+\end{align}
+The universal function $\Dist$ is the norm of a difference of two explicitly specified Gaussian states in Section~\ref{sec:model}. It is continuous and strictly increasing on $[0,\infty)$, with $\Dist(0)=0$. Writing $\normcdf$ for the standard normal distribution function, one has
+\begin{equation}
+       4\normcdf(s)-2\le\Dist(s)\le2\sqrt{1-\exp(-s^2)} .
+ \label{eq:bounds}
+\end{equation}
+As $s\to\infty$ after the atomic limit,
+\begin{equation}
+ \boxed{\qquad
+ 2-\Dist(s)=\sqrt{\frac{\pi}{12-\pi^2}}\,\frac{e^{-\kappa s^2}}s
+                  \big(1+O(s^{-2})\big).\qquad}
+ \label{eq:asym}
+\end{equation}
+\end{theorem}
+The formula for $\Dist$ is variational. It includes joint measurements that need not be functions of an electron count. The single normal test in \eqref{eq:bounds} falls strictly short at large $s$, since $\kappa>1/2$. Section~\ref{sec:sharp} gives a one-dimensional integral with exponentially smaller error. Section~\ref{sec:tangent} connects the small-$s$ slope to the linear response on fixed balls.
+
+\head{Inputs and scope.}
+We use \emph{The ground-state observation threshold in neutral atoms} [T], file \texttt{Nuclear-Threshold.tex}. We take its screening comparison as an input. We also use the one-sided interpolation estimates in its Section 8 and its proof of the weighted Wick estimate. The passage from many small changes to a Gaussian experiment is related to quantum local asymptotic normality. We give the argument for the particular array here, including the upper bound against arbitrary tests. The dimensions of the individual blocks need not stay fixed.
+\clearpage
+\section{The fixed Gaussian experiment}\label{sec:model}
+On $\KK=L^2((0,1)^2,\dd x\dd y;\mathbb C)$ put
+\[
+ a=\sqrt{(1-x)y},\qquad b=\sqrt{x(1-y)},\qquad
+ k(x,y)=\frac{a}{a^2+b^2},\qquad d_0=\frac{\pi}{\sqrt8}.
+\]
+Here $b(x,y)=a(y,x)$. We will verify $\|k\|=d_0$. Use the closed real subspace
+\[
+ \LcR=\overline{\{ia f:\ f\text{ continuous on }[0,1]^2,\
+                        f(x,y)=\overline{f(y,x)}\}} .
+\]
+In symmetric Fock space over $\KK$ use the vacuum $\Vvac$ and the Weyl convention
+\[
+ W(u)W(v)=e^{-i\im\langle u,v\rangle}W(u+v),\qquad
+ \langle\Vvac,W(u)\Vvac\rangle=e^{-\|u\|^2/2}
+\]
+with the second slot linear. Write $\McR=\{W(u):u\in\LcR\}''$, the von Neumann algebra generated by this set. Define
+\begin{equation}
+ \begin{aligned}
+ \Tlim&=s/d_0=2c_{\TF} A^2/(\sqrt3\,\pi),\qquad
+ \Omega_s=W(-\Tlim k)\Omega,\\
+ \Dist(s)&=\sup_{X=X^*\in\McR,\ \|X\|\le1}
+       |\langle\Omega_s,X\Omega_s\rangle-\langle\Omega,X\Omega\rangle| .
+ \end{aligned}
+ \label{eq:model}
+\end{equation}
+The norm here is on the specified algebra only. On the full operator algebra the two pure vector states would give the upper bound in \eqref{eq:bounds} exactly.
+
+\head{Two numerical factors.}
+By interchanging $x,y$,
+\[
+ \|k\|^2=\half\int_0^1\!\!\int_0^1\frac{\dd x\dd y}{x+y-2xy}
+      =\sum_{j\ge0}\frac1{(2j+1)^2}=\frac{\pi^2}8 .
+\]
+For the middle equality substitute $u=1-2x,v=1-2y$, then average the signs before summing the geometric series. The second factor $\kappa$ in \eqref{eq:asym} will follow from the different integral $\int(a+b)^{-2}$.
+\clearpage
+
+\section{Reduction and order of limits}\label{sec:reduce}
+Write $D$ for the ball projection and $\rho(C)$ for a gauge-invariant quasi-free law with one-body matrix $C$. The second theorem of [T] supplies a number $v_0$ such that
+\begin{equation}
+ R^2 v_0\longrightarrow c_{\TF} A^2,\qquad
+ \|\sigma_Z-\rho(C_R-H_R)\|_1=o(1),
+ \label{eq:reduce}
+\end{equation}
+where on the ball
+\[
+ C_R=D\Pi D,\qquad H_R=D\one_{\{-v_0\le H<0\}}D .
+\]
+Also $\rho_Z=\rho(C_R)$. Both compressions commute with rotations and are diagonal in angular momentum, magnetic index and spin. Within a channel the compressed one-body matrices need not commute. Set
+\[
+ h=R^{-1/2},\qquad \lambda_R=4v_0 R^{3/2}\sim 4 c_{\TF}A^2 h.
+\]
+For each angular momentum $l$ there are $2(2l+1)$ identical channels.
+
+\head{Continuity.}
+Errors tending to zero in trace norm do not affect any of the three limits. Indeed for positive density matrices, put $T=\sqrt{\rho}-\sqrt{\rho'}$ and test the difference against $\operatorname{sign} T$. Cyclicity gives
+\[
+ \|\rho-\rho'\|_1\ge\Tr |T|(\sqrt{\rho}+\sqrt{\rho'})
+                      \ge \Tr T^2 .
+\]
+For the last step take a basis diagonalizing $T$ and use the triangle inequality on each diagonal entry. Thus a trace error $\delta$ costs at most $\sqrt\delta$ in either overlap, by the Hilbert--Schmidt product bound. The argument works in the normal infinite-dimensional case as well.
+
+\head{Order of the proof.}
+First obtain the limiting spectral law of $C_R$ as seen by one radial wave at zero energy. Then use weighted interpolation to reduce to one small rank-one change per channel, away from the endpoints of that law. For each fixed endpoint cutoff we take $R\to\infty$ before removing the cutoff. Exponents at large $s$ refer to a third, subsequent limit.
+\clearpage
+\section{The radial overlap at threshold}\label{sec:radial}
+Use the radial representation $u(r)Y_{lm}/r$ with norm in $\dd r$. As in [T], define the regular solutions
+\begin{align*}
+ u_0''+2(E+1/r)u_0&=0,\qquad u_0(0)=0,\quad u_0'(0)=1,\\
+ u_j&=(\partial_r-j/r+1/j)u_{j-1}/\sqrt{j^{-2}+2E}
+                       \qquad (1\le j\le l).
+\end{align*}
+All square roots here are positive at $E=0$. Use $E=\zeta R^{-3/2}$ and put
+\[
+ U_{l,R}(\zeta)=R^{-3/4}u_l(E,\cdot)|_{(0,R)},\qquad
+ f_j(\zeta,x)=R^{-1/4}u_j(E,Rx).
+\]
+Thus the Gram integrals of $U_{l,R}$ are those of $f_l$ on $(0,1)$.
+
+\begin{lemma}[Sine kernel in the energy variable]\label{lem:gram}
+Along any sequence $lh\to z$, $0\le z<\sqrt2$, uniformly on bounded sets of real $\zeta,\eta$,
+\begin{equation}
+ \left\langle U_{l,R}(\zeta),U_{l,R}(\eta)\right\rangle
+ \longrightarrow
+     \frac{\sin(T(z)(\zeta-\eta))}{4\pi(\zeta-\eta)},\qquad
+ T(z)=\frac{(1+z^2)\sqrt{2-z^2}}3 .
+ \label{eq:sinc}
+\end{equation}
+Use the continuous value at equal arguments.
+\end{lemma}
+
+\head{Method.}
+We compute a boundary Wronskian at $r=R$. At that radius the step from $j-1$ to $j$ is an exact two-dimensional matrix of determinant one. In a varying frame it is a rotation followed or preceded by a very small diagonal change. The diagonal changes have oscillating signs in the rotating frame. We will use complex uniformity on each fixed disk of $\zeta$ to treat coincident energies. Such a disk need not be small. For $lh$ bounded, the ladder denominators are nonzero there for all sufficiently small $h$.
+\clearpage
+
+\head{The initial channel.}
+Use $q=\sqrt{8r}$, $u_0(E,r)=\sqrt q\,g_E(q)$. Direct differentiation gives
+\[
+ g_E''+\left(1-\frac{3}{4q^2}+\frac{E q^2}{8}\right)g_E=0,\qquad
+ g_0(q)=\frac{\sqrt q}4 J_1(q).
+\]
+Let $Q=\sqrt8/h$. For $\zeta$ on each fixed complex disk,
+\begin{equation}
+ \binom{g_E(Q)}{g_E'(Q)}
+ =\frac{\sqrt{2/\pi}}4
+      \binom{\cos\theta}{-\sin\theta}+o(1),\qquad
+ \theta=Q-3\pi/4+\zeta\sqrt2/3 .
+ \label{eq:seed}
+\end{equation}
+
+For details write $\mathcal R(\phi)$ for the matrix with rows
+$(\cos\phi,\sin\phi)$ and $(-\sin\phi,\cos\phi)$. The fundamental solution at $E=0$ and its inverse have bounded norm on $q\ge1$ by variation of constants against $\mathcal R$, since $3/(4q^2)$ is integrable. The Cauchy data at $q=1$ change by $O(|E|)$ as $E\to0$. Indeed the original equation gives
+\[
+ u_0(E,r)=r-2\int_0^r (r-v)(E+1/v)u_0(E,v)\dd v .
+\]
+Divide by $r$ and use the bounded Volterra kernel on $u_0(E,v)/v$, then differentiate the original formula. The perturbation in the $q$ equation integrates to $O(|E|q_0^3)=o(1)$ up to $q_0=h^{-1/2}$. Hence by the fixed-order Bessel asymptotics [B] the data there are the right side of \eqref{eq:seed} with $\theta=q_0-3\pi/4$, up to $o(1)$.
+
+On $[q_0,Q]$ put $p=(1-3/(4q^2)+E q^2/8)^{1/2}$ near one. The vector $(\sqrt p\,g_E,g'_E/\sqrt p)$ satisfies a rotation equation of speed $p$ plus the diagonal term $(p'/2p)\operatorname{diag}(1,-1)$. The latter has integral norm $O(q_0^{-2}+|E|Q^2)=o(1)$. Rotations are bounded since the imaginary part of the phase stays bounded. Integration gives $\int_{q_0}^Q p=Q-q_0+E Q^3/48+o(1)$, proving \eqref{eq:seed}.
+\clearpage
+\head{Changing the angular momentum.}
+At $x=1$ put $u=jh$, $d_j=1/u-u$ and $p_j=\sqrt{2-u^2+2h\zeta}$, including $p_0$ by continuity. Write $\mathbf v_j=(f_j,h\partial_x f_j)^{\mathsf T}$ at this endpoint. The exact relation is
+\begin{equation}
+ \mathbf v_j=\frac1{\sqrt{d_j^2+p_j^2}}
+ \begin{pmatrix}d_j&1\\-p_j^2&d_j\end{pmatrix}\mathbf v_{j-1}.
+ \label{eq:step}
+\end{equation}
+Indeed before evaluation the coefficient $1/u-u/x$ has $h$ times derivative $j h^2/x^2$. Combining it with the centrifugal term $j(j-1)h^2/x^2$ gives $j^2h^2/x^2$. Also $d_j^2+p_j^2=u^{-2}+2h\zeta$.
+
+Let $D_j=\operatorname{diag}(\sqrt{p_j},1/\sqrt{p_j})$. For $0\le u\le z_*<\sqrt2$, define the continuous angle $\phi(u,\tau)$ by the sine and cosine
+\[
+  \frac{u\sqrt{2-u^2+2\tau}}{\sqrt{1+2\tau u^2}},\qquad
+  \frac{1-u^2}{\sqrt{1+2\tau u^2}},
+\]
+respectively, with $\phi(0,\tau)=0$. The angle is smooth in $u$ and analytic for small complex $\tau$ uniformly in this interval, by local analytic logarithms continued from the real angle. Set $\phi_j=\phi(jh,h\zeta)$ and $\Phi_j=\sum_{m=1}^j\phi_m$. Then
+\[
+ D_j \mathbf v_j=\mathcal R(\phi_j) D_j D_{j-1}^{-1}D_{j-1} \mathbf v_{j-1}.
+\]
+All rotations of phases $\pm\Phi_j$ are uniformly bounded on the complex disks, since each imaginary part is $O(h)$. We claim
+\begin{equation}
+                D_l \mathbf v_l=\mathcal R(\Phi_l)D_0 \mathbf v_0+o(1).
+ \label{eq:rotate}
+\end{equation}
+\clearpage
+
+\head{Proof of the rotating-frame estimate.}
+Use $y_j=\mathcal R(-\Phi_j)D_j \mathbf v_j$. Then
+\[
+ y_j-y_{j-1}=\left(\gamma_j\mathcal R(-\Phi_{j-1})
+       \begin{pmatrix}1&0\\0&-1\end{pmatrix}
+       \mathcal R(\Phi_{j-1})+O(h^2)\right)y_{j-1},
+ \quad \gamma_j=\tfrac12\log(p_j/p_{j-1}).
+\]
+Thus $|\gamma_j|\le Ch$, $|\gamma_{j+1}-\gamma_j|\le Ch^2$, the $y_j$ are bounded by the product estimate and their increments are $O(h)$. Up to $jh\le\delta$ the total change is $O(\delta)$. On $\delta\le jh\le z_*$ the entries of the conjugated diagonal are combinations of $e^{\pm 2i\Phi_{j-1}}$. Every partial sum of either exponential is bounded by $C_\delta$. Indeed write it as a successive difference of exponentials divided by $e^{\pm 2i\phi_j}-1$, whose modulus is bounded away from zero while the reciprocal has bounded total variation. Summation by parts with $\gamma_j y_{j-1}$ now costs $O_\delta(h)$. Let $h\to0$ and then $\delta\downarrow0$. This proves \eqref{eq:rotate}.
+
+\head{The endpoint determinant.}
+Since
+\[
+ \partial_\tau\phi(u,0)=\frac{u(1-u^2)}{\sqrt{2-u^2}}=T'(u),
+\]
+we get $\Phi_l(\zeta)-\Phi_l(0)=\zeta(T(lh)-T(0))+o(1)$. From \eqref{eq:seed} the vector $D_0 \mathbf v_0$ has the two entries $(\cos\theta,-\sin\theta)$ times $1/\sqrt{2\pi}$, up to $o(1)$. This uses $T(0)=\sqrt2/3$. The total phase is a common real angle plus $\zeta T(lh)+o(1)$.
+
+For the two endpoint vectors, the Wronskian identity gives
+\[
+ 2(\zeta-\eta)\int_0^1 f_l(\zeta,x) f_l(\eta,x)\dd x
+                       =\det(\mathbf v_l(\zeta),\mathbf v_l(\eta)).
+\]
+The lower endpoint contributes zero by regularity. In the determinant the two frames differ by $O(h)$ and have determinant one. The right side tends to $\sin((\zeta-\eta)T(z))/(2\pi)$ up to a uniformly vanishing error. This holds also on complex compact sets. The error vanishes at $\zeta=\eta$, so division preserves convergence by Cauchy's formula. This proves Lemma~\ref{lem:gram}. \hfill$\square$
+\clearpage
+\section{A uniform spectral measure in each bulk channel}\label{sec:measure}
+Let $C_l$ denote the radial compression of $\Pi$ to $(0,R)$ in one channel and write $u_l^0=U_{l,R}(0)$. We claim that for every continuous $g$ on $[0,1]$, whenever $lh\to z<\sqrt2$,
+\begin{equation}
+       \langle u_l^0,g(C_l)u_l^0\rangle\ \longrightarrow\
+          m(z)\int_0^1 g(x)\dd x,\qquad m(z)=T(z)/(4\pi).
+ \label{eq:uniform}
+\end{equation}
+Thus the single unit vector parallel to $u_l^0$ sees a limiting occupation measure uniform from zero to one. We first justify the full negative-energy projection in this limit.
+
+\head{A bounded energy interval.}
+For fixed $J>0$ keep only energies $-J R^{-3/2}\le E<0$, giving the radial compression $C_l^J$. Its exact decomposition for large $R$ is
+\begin{equation}
+ C_l^J=\sum_{n:\,-J\le\zeta_n<0}
+   \frac{4R^{3/2}}{n^3}
+      |U_{l,R}(\zeta_n)\rangle\langle U_{l,R}(\zeta_n)|,
+ \qquad \zeta_n=-\frac{R^{3/2}}{2n^2}.
+ \label{eq:discrete}
+\end{equation}
+Indeed $n>l$ throughout this interval, the normalized $s$-wave slope is $2n^{-3/2}$, and the ladder preserves the radial norm as in [T]. The weights have limiting measure $4\dd\zeta$ on $[-J,0]$ since $\zeta_{n+1}-\zeta_n=R^{3/2}n^{-3}(1+O(1/n))$ and the largest mesh tends to zero.
+
+Let $\phi_\zeta(t)=e^{i\zeta t}/\sqrt{8\pi}$ on $[-T(z),T(z)]$. Their Gram kernel is \eqref{eq:sinc}. Iterating \eqref{eq:discrete} on any fixed finite collection of $U_{l,R}(\eta)$ therefore gives the Gram limits obtained from
+\[
+        C_*^J=4\int_{-J}^0
+                |\phi_\zeta\rangle\langle\phi_\zeta|\dd\zeta.
+\]
+All iterated integrals here use fixed finite intervals, so uniform convergence in Lemma~\ref{lem:gram} suffices.
+\clearpage
+\head{Tail on each test vector.}
+Let $E_R$ extend a radial vector by zero beyond $R$. For each fixed bounded set of real $\eta$ we have
+\begin{equation}
+ \lim_{J\to\infty}\limsup_{R\to\infty}
+       \|(C_l-C_l^J)U_{l,R}(\eta)\|=0 .
+ \label{eq:tail}
+\end{equation}
+To see this, in the coordinate $x=r/R$ the one-body Hamiltonian multiplied by $R^{3/2}$ is
+\[
+             \frac1{2h}\left(-h^2\partial_x^2+
+                   h^2l(l+1)x^{-2}-2/x\right).
+\]
+The field $f_l(\eta,x)$ and $h\partial_x f_l(\eta,x)$ are bounded on a fixed interval $1-\delta_0\le x\le1$. Indeed their boundary data are bounded by Section~\ref{sec:radial}. The quantity $|h f_l'|^2+q(x)|f_l|^2$, with $q=2/x-h^2l(l+1)/x^2+2h\eta$, has derivative $q'|f_l|^2$ and $q$ stays bounded away from zero there. Cutting off the last $\delta$ of the interval costs $C\sqrt\delta$ in norm. Choose the cutoff to vanish near $x=1$ and be one below $1-\delta$. The zero extension of the cut vector is now in the radial operator domain by regularity at zero. The scaled Hamiltonian applied to it has norm bounded by $C_\delta$ by the equation and the cutoff commutator. Thus on energies of scaled magnitude above $J$ its norm before applying the Hamiltonian is at most $C_\delta/J$. Restriction after projection is contractive. Let $J$ increase and then $\delta$ decrease, proving \eqref{eq:tail}.
+
+\head{Passage to powers.}
+As $J\to\infty$, the $C_*^J$ converge strongly to the compression $C_*$ of the negative Fourier projection on $L^2(\R)$, by Plancherel. The span of the $\phi_\eta$ is dense in the interval space. Call a family of vectors an approximation to $v$ if it can be approximated in limsup norm by finite combinations of the $U_{l,R}(\eta)$ whose matching combinations of $\phi_\eta$ approximate $v$, both errors arbitrarily small.
+\clearpage
+Gram convergence implies convergence of inner products for approximating families. For $v=\phi_\eta$ the family $C_l U_{l,R}(\eta)$ approximates $C_*v$. Indeed cut to a fixed interval by \eqref{eq:tail} and use Riemann sums in \eqref{eq:discrete}. The uniform continuity in the limit needed for these sums follows from Gram convergence applied to squared differences between nearby columns. Since $C_l,C_*$ are contractions, applying them preserves approximation for general families. Induct on the power, then use polynomial approximation.
+
+\head{The law of the constant wave.}
+Use $T=T(z)>0$ and the unitary map $g(t)\mapsto\sqrt T\,\sech(u)g(T\tanh u)$ to $L^2(\R,\dd u)$. In the Fourier convention $e^{-ikt}$ the negative projection is $(1-i\mathsf H)/2$, with Hilbert kernel $1/(\pi(t-v))$ in principal value. This follows directly by damping the frequency integral exponentially before removing the damping. After compression and this change of variables the Hilbert kernel becomes
+\[
+             \frac1{\pi\sinh(u-v)}
+\]
+in principal value. The substitution preserves the principal value on smooth interior tests because the two excluded lengths have ratio tending to one. The normalized constant vector becomes $\sech(u)/\sqrt2$. The Fourier formulas are
+\begin{align*}
+ \pvh\int_\R e^{-iku}\,\frac{\dd u}{\sinh u}
+    &=-i\pi\tanh(\pi k/2),&
+ \int_\R e^{-iku}\,\frac{\dd u}{\cosh u}
+    &=\pi\sech(\pi k/2).
+\end{align*}
+For the second, shift the horizontal contour by $i\pi$, taking the residue at $i\pi/2$. For the first, shift the contour from the real line to height $i\pi/2$, indenting above zero. The indented integral equals the principal value minus $i\pi$ and the shifted integral is $-i e^{k\pi/2}$ times the second formula. These identities extend the calculation by unitarity.
+
+Thus the multiplier is $x=(1-\tanh(\pi k/2))/2$, while the normalized vector has spectral mass $\pi\sech^2(\pi k/2)\dd k/4=|\dd x|$. Restoring $\|\phi_0\|^2=m(z)$ proves \eqref{eq:uniform}. \hfill$\square$
+\clearpage
+\section{Keeping only the effective radial directions}\label{sec:weight}
+Here we prepare a small rank-one perturbation on a compact part of the occupation spectrum in each channel. We may work in finite subspaces and increase their dimensions as needed. For each $R$ truncate angular momenta and compress onto finite real radial subspaces in the ball, retaining whole spin and magnetic copies. Take the cutoff above $8\sqrt R$. Denote the finite projection by $D_0$. We can arrange the following as $R\to\infty$.
+\begin{itemize}
+ \item Both local laws are approximated in trace norm by their finite restrictions with vacuum on the omitted modes, with error $o(1)$.
+ \item For $l\le8\sqrt R$, the radial compressions approximate $C_l$ in operator norm and $u_l^0$ in vector norm, with errors at most $R^{-1}$.
+\end{itemize}
+For fixed $R$ the local traces are finite, so the probability of any discarded occupation is bounded by its vanishing expected count. Project a purification onto the complementary vacuum to bound the state error by twice the square root of that probability, plus its mass upon restriction. Compactness gives the second assertion. This choice is made for the two references in \eqref{eq:reduce}, after removing the physical approximation error.
+
+\head{A finite-dimensional comparison.}
+For $0<C<1$ put $\Lambda_C=(C(1-C))^{-1/4}$. For $0\le C_i\le1$ and $Y_i=\Lambda_C(C_i-C)\Lambda_C$,
+\begin{equation}
+ \|\rho(C_1)-\rho(C_2)\|_1\le C_M\|Y_1-Y_2\|_2
+           \qquad(\|Y_i\|_2\le M),
+ \label{eq:wick}
+\end{equation}
+where $\|\cdot\|_2$ is Hilbert--Schmidt norm. Indeed the Wick basis proof of [T], Section 6, bounds the squared left side by
+$\sum_{k\ge1}\|\wedge^k Y_1-\wedge^k Y_2\|_2^2$. The vector of exterior powers is analytic and has squared norm $\det(1+Y^*Y)\le e^{\|Y\|_2^2}$. Apply the unit-circle Cauchy bound on lines of unit Hilbert--Schmidt speed at each point of the segment. This proves \eqref{eq:wick} with $C_M=e^{(M+1)^2/2}$.
+\clearpage
+\head{Noise and weights.}
+Apply [T], Section 8, to $\Pi$, with $S=64R$. In its notation put $L=(1-B)^{1/2}$, $C=LD_0 C_R D_0L+B/2$ on the finite space. Use the same change for the second state and write $\delta=LD_0 H_R D_0L$ for the difference of the resulting covariances. Both changes cost $o(1)$ in state norm, since $\Tr B=o(1)$ by [T]. The construction of $B$ is angularly diagonal, and the additional positive regularization there can be taken scalar. The contour is symmetric under complex conjugation, so the radial matrices may all be taken real. Suppress channel restrictions of $D_0,L,C$ in formulas for individual channels.
+
+We need a slight strengthening of the interpolation estimate. Uniformly for $l\le8\sqrt R$, on a sufficiently small fixed complex disk about zero,
+\begin{equation}
+ \big\|[C(1-C)]^{-3/8} LD_0 U_{l,R}(\zeta)\big\|\le C_1 .
+ \label{eq:strong}
+\end{equation}
+Here the normalization and disk sizes differ by fixed factors from [T]. For detail, take $M=C$ or $1-C$. The one-sided interpolation on $[d,2d]$ or $[-2d,-d]$ there gives approximants $U_n$ for $U=U_{l,R}$ with
+\[
+ \|U-U_n\|\le C\eta^n,\quad
+ \|M^{-1/2}LD_0 U_n\|\le C_d K^n,\quad
+ \|M^{-1/2}LD_0 U\|\le C R^2 .
+\]
+The sign is chosen on the unoccupied side for $1-C$ and on the occupied side for $C$. Here $1\le n\le N=\lceil\log R\rceil$, $K$ is independent of the small disk radius $d$, and $\eta$ tends to zero with $d$. These estimates follow from the averaged Lagrange interpolants and the added contour term of [T].
+\clearpage
+Interpolate the two norms on successive differences with powers $1/4,3/4$, since $3/8=(3/4)(1/2)$. Choose $d$ so that $\eta^{1/4}K^{3/4}<1/2$ and $\eta^{N/4}(R^2+K^N)^{3/4}=O(1)$. Summation and the final difference give \eqref{eq:strong} by splitting the occupation spectrum at $1/2$. The first derivative in $\zeta$ is bounded as well on a smaller disk by Cauchy's formula. For $l>8\sqrt R$ the total weighted Hilbert--Schmidt norm of the missing columns is exponentially small by the tail estimate of [T], Section 8, with the original weight $\Lambda_C$.
+
+\head{The missing projection.}
+Set $u_l=LD_0 u_l^0$ for $l\le8\sqrt R$, suppressing the superscript on the new column solely in the following channel formulas. Write $|u\rangle\langle u|=uu^*$. Then
+\begin{equation}
+ \left\|\Lambda_C\left(\delta-
+             \bigoplus_{l\le8\sqrt R}\lambda_R u_l u_l^*\right)
+                        \Lambda_C\right\|_2=o(1).
+ \label{eq:rank}
+\end{equation}
+Each direct sum in this proof counts the $2(2l+1)$ copies. By \eqref{eq:discrete}, now at width $v_0R^{3/2}=O_A(h)$, the total radial weight in a retained channel is
+\[
+ 4 R^{3/2}\sum_{n\ge(2v_0)^{-1/2}} n^{-3}
+                   =\lambda_R(1+O(\sqrt{v_0})) .
+\]
+The sign of the endpoint inclusion agrees with $H_R$. The weighted column changes by $O_A(h)$ across the band by \eqref{eq:strong}. The resulting error in weighted Hilbert--Schmidt norm is $O_A(h^2)$ per channel. There are $O(h^{-2})$ copies, so the squared errors sum to $o(1)$. The angular tail is negligible as stated above. The total weighted norm of the leading term is $O_A(1)$.
+\clearpage
+\head{Removing both spectral endpoints.}
+For $0<\epsilon<1/8$ take a continuous $0\le g_\epsilon\le1$ supported in $[\epsilon,1-\epsilon]$ and equal to one on $[2\epsilon,1-2\epsilon]$. Put $z_l=g_\epsilon(C)u_l$. By \eqref{eq:strong},
+\[
+ \|\Lambda_C(u_l-z_l)\|\le C\epsilon^{1/8},\qquad
+ \|\Lambda_C u_l\|\le C .
+\]
+Replacing $u_l$ by $z_l$ in \eqref{eq:rank} therefore costs at most $C_A\epsilon^{1/8}$ in the weighted norm. For fixed $\epsilon$ and large $R$,
+\[
+               C^{\rm cut}=C-\bigoplus_{l\le8\sqrt R}\lambda_R z_lz_l^*
+\]
+is a positive contraction since the subtracted matrix acts where $C\ge\epsilon$ and has operator norm $O_A(h)$. The preliminary matrix with the uncut $u_l$ in \eqref{eq:rank} need not be used as a covariance. Applying \eqref{eq:wick} to the two actual changes gives
+\begin{equation}
+ \limsup_{R\to\infty}\|\rho(C-\delta)-\rho(C^{\rm cut})\|_1
+                                    \le C_A\epsilon^{1/8}.
+ \label{eq:cut}
+\end{equation}
+The discarded angular blocks and the spectral subspaces outside $[\epsilon,1-\epsilon]$ are common tensor factors in $\rho(C)$ and $\rho(C^{\rm cut})$. They do not affect the distances or either overlap. This follows by diagonalizing the block covariance in each factor, with a common order of the one-body subspaces for the exterior product.
+
+\head{The occupation measure in the finite model.}
+For a channel write $\mu_l=\sum_i |u_{li}|^2\delta_{p_{li}}$ in a real eigenbasis of $C$, with $p_{li}$ the eigenvalues. Its mass is bounded. If $lh\to z<\sqrt2$, \eqref{eq:uniform} still gives $\mu_l\to m(z)\dd x$ weakly. Indeed the finite compression has the stipulated norm approximation and $\|1-L\|+\|B\|=o(1)$. First use polynomials, with the approximating vector in the finite subspace, then continuous functions.
+\clearpage
+
+If $lh\to z>\sqrt2$ and $lh\le8$, the mass tends to zero. For some fixed $\delta>0$ one has $h^2l(l+1)/x^2-2/x\ge c>0$ for $0<x\le1+2\delta$. The real regular zero-energy wave, with positive initial sign, is positive increasing there by its equation. Its second derivative is at least $ch^{-2}$ times its value. Thus $f_l(0,1+\delta)\ge\cosh(\sqrt c\,\delta/h) f_l(0,1)$ for this sign. The squared integral out to $1+2\delta$ is bounded uniformly by the enlarged interval bound of [T], Section 8. Monotonicity therefore gives exponential decay on $[0,1]$. No pointwise assertion at $z=\sqrt2$ is required.
+
+\head{Combining the channels.}
+For any continuous $F$ on $[0,1]^2$,
+\begin{align}
+ &\lim_{R\to\infty}
+ \lambda_R^2\sum_{l\le8\sqrt R}2(2l+1)
+                  \iint F(x,y)\dd\mu_l(x)\dd\mu_l(y)
+     =\Tlim^2\int_0^1\!\!\int_0^1 F(x,y)\dd x\dd y .
+ \label{eq:array}
+\end{align}
+Indeed $h\sum_l$ may be written as integration of a step function. Use bounded convergence with the preceding limits, including the zero limit beyond $\sqrt2$. The coefficient is
+\begin{align*}
+ (4c_{\TF}A^2)^2\int_0^{\sqrt2}4 z\,m(z)^2\dd z
+   &=\frac{4c_{\TF}^2 A^4}{3\pi^2}=\Tlim^2,\\
+ \int_0^{\sqrt2}z T(z)^2\dd z
+   &=\frac1{18}\int_0^2(1+u)^2(2-u)\dd u=\frac13 .
+\end{align*}
+In particular this factor counts both spins. Also $\lambda_R^3$ times the number of retained copies tends to zero. These two properties are what the Gaussian argument will use.
+
+\head{Convention for the next sections.}
+Work at fixed $\epsilon$. We may keep the full finite set of modes and use only tests supported in the active occupation interval. When identifying the limiting test algebra on the full square, we also allow bounded probes of the common modes inside the retained angular channels. Tensoring them back with identical states leaves the distance unchanged.
+\clearpage
+\section{A purification by rotations}\label{sec:purify}
+We keep a real eigenbasis in each radial channel. For this section omit the channel label, write $u_i$ for the real coordinates of $u_l$ and $p_i$ for the eigenvalues of $C$. In a doubled one-particle space with left and right basis vectors $e_i^L,e_i^R$, let
+\[
+ v_i=\sqrt{p_i}\,e_i^L+\sqrt{1-p_i}\,e_i^R,\qquad
+ w_i=\sqrt{1-p_i}\,e_i^L-\sqrt{p_i}\,e_i^R.
+\]
+The determinant vector $\xi$ occupying exactly the $v_i$ purifies the left law $\rho(C)$. This follows by compression of the projection onto their span, or by direct expansion. Use tensor products over channels, which amounts to fixing their order in the fermionic Fock space. All rotations used below are even operators on their indicated side. In particular every right rotation commutes with any left observable, including operators changing particle number.
+
+\head{One-body rotations.}
+For a continuous kernel $F$ let $[F]$ mean the matrix with entries $u_i F(p_i,p_j)u_j$. Define $g=g_\epsilon$ and
+\[
+  k_\epsilon(x,y)=g(x)g(y)k(x,y),\qquad
+  Q=-[k_\epsilon].
+\]
+This kernel is continuous, set equal to zero near the boundary. Rotate by $e^{\lambda_R J}$ with $J$ skew-adjoint, having block $Q$ from the occupied $v$-space to the empty $w$-space, block $-Q^*$ in reverse and zero diagonal blocks. Then the left covariance of the rotated determinant has first derivative at zero given by
+\[
+ a(p_i,p_j)Q_{ij}+b(p_i,p_j)\overline{Q_{ji}}
+       =-u_i g(p_i)g(p_j)u_j.
+\]
+Indeed the first term uses the left component of $w_i$ times that of $v_j$, the second the reverse transition. The formula is the least squared norm solution for the pair of real amplitudes, since their constraint vector is $(a,b)$. The diagonal case uses $a=b$.
+\clearpage
+
+\head{Uniform bounds despite increasing dimension.}
+For a separable continuous kernel the trace norm of $[F]$ is bounded by the product of the two supremum norms times $\|u_l\|^2$. For $k_\epsilon$ use
+\begin{equation}
+ \frac1{a^2+b^2}=2\sum_{j\ge0}(1-2x)^j(1-2y)^j
+ \label{eq:geom}
+\end{equation}
+on the active square. Multiplication by $a\,g(x)g(y)$ gives a summable series in that same bound. Thus $\|J\|_1\le C_\epsilon$ uniformly in channel and $R$. Expanding the rotated projection, the difference in left covariance from $C-\lambda_R z_l z_l^*$ is supported in the active interval and bounded in Hilbert--Schmidt norm by $C_\epsilon\lambda_R^2$. After applying $\Lambda_C$ on both sides the constant still depends only on $\epsilon$. By \eqref{eq:wick} the product of the rotated left laws differs from $\rho(C^{\rm cut})$ by $o(1)$ in trace norm. In fact the squared weighted errors sum to $O_{\epsilon,A}(h^2)$.
+
+\head{Choice of probes.}
+Consider these skew-adjoint one-body generators, for finite sums of separable continuous kernels $F$ with $F(x,y)=\overline{F(y,x)}$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+generator & action & block from $v$ to $w$\\
+\midrule
+$J$ & rotation above & $[-k_\epsilon]$\\
+$L_F$ & $i[F]$ on the left & $[ia F]$\\
+$R_F$ & $-i[F]$ on the right & $[ib F]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here zero action on the other side is understood in the last two rows. The block formulas follow by the displayed basis change. Each generator has uniformly bounded trace norm for a fixed test. For any such generator $G_1$ define
+\[
+ S(G_1)=\dG(G_1)-\langle\xi,\dG(G_1)\xi\rangle I .
+\]
+Its operator norm is at most $2\|G_1\|_1$ by singular-value expansion and the fermion bound on single creators and annihilators.
+\clearpage
+
+\section{An array of small unitary changes}\label{sec:clt}
+Write $f$ for the kernel in the last column of the table. The vector $S(G_1)\xi$ is a sum of single replacements $v_j\mapsto w_i$, with coefficients $[f]_{ij}$ in the ordering where each replacement occupies the original slot. Indeed any term with a repeated occupied orbital vanishes, and the scalar component is subtracted. These single replacements are orthonormal. In particular
+\[
+ \langle S(G_1)\xi,S(G_2)\xi\rangle
+             =\iint\overline{f_1(x,y)}f_2(x,y)\dd\mu_l(x)\dd\mu_l(y).
+\]
+Let $U_R(f)$ be the product over the retained channel copies of $e^{\lambda_R S(G_1)}$ for the corresponding row. We use the row to specify the physical generator if needed. Denote the product of the unperturbed purifications by $\xi_R$ and set $\xi'_R=U_R(-k_\epsilon)\xi_R$. Their left laws are as above. The subtracted scalar makes no change in a vector state.
+
+\begin{lemma}[All fixed products]\label{lem:clt}
+For every fixed finite list from the table, allowing real multiples, one has
+\begin{equation}
+ \lim_{R\to\infty}\langle\xi_R,\prod_j U_R(f_j)\xi_R\rangle
+       =\langle\Omega,\prod_j W(\Tlim f_j)\Omega\rangle .
+ \label{eq:prod}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a single copy the expectation of the product is
+\[
+ 1-\lambda_R^2\left(\half\sum_j\|S_j\xi\|^2+
+                \sum_{j<k}\langle S_j\xi,S_k\xi\rangle\right)
+                      +O(\lambda_R^3)
+\]
+by skew-adjointness, centering and the uniform bounds just proved. Multiply over the copies, using the logarithm near one. Equation \eqref{eq:array} applies to each product of two continuous kernels. The total third-order error vanishes. The limiting exponent is
+\[
+ -\frac{\Tlim^2}2\left\|\sum_j f_j\right\|^2
+        -i\Tlim^2\sum_{j<k}\im\langle f_j,f_k\rangle ,
+\]
+which is precisely the Weyl expectation.
+\end{proof}
+\clearpage
+\section{Optimal measurements in the limit}\label{sec:optimal}
+We prove that the trace distance for the two left states of $\xi_R,\xi'_R$ converges to the expression \eqref{eq:model} with $k$ replaced by $k_\epsilon$. The restriction to the left algebra in this assertion matters. Convergence of a list of expectations alone gives only one of the two inequalities.
+
+\head{Left and right real spaces.}
+Let $\mathcal R_0$ be the real closed space defined as $\LcR$ with $b$ in place of $a$. Then
+\begin{equation}
+ \mathcal R_0=\{v:\im\langle v,u\rangle=0\ \text{for all }u\in\LcR\}.
+ \label{eq:right}
+\end{equation}
+Indeed $ab$ is symmetric in $x,y$. Conversely the condition says that $a v$ is skew-Hermitian as a kernel, by testing against all continuous Hermitian kernels. Thus $v=ib F$ with $F$ Hermitian almost everywhere in the open square. Truncate to compact interior squares, then approximate $F$ there by Hermitian continuous kernels in $L^2$. This proves the claim. In particular the two spaces are symplectic complements. By the bosonic duality theorem of Araki, in the formulation [D], Theorem 54(6),
+\[
+            \{W(v):v\in\mathcal R_0\}'=\McR .
+\]
+A uniform multiplication of all labels by $i$ or a real rescaling in the field convention preserves this statement.
+
+The complex span of $\LcR$ is dense, since on interior squares one can divide by $a$ and write any kernel as a complex combination of Hermitian ones. The vectors $W(u)\Omega$ for $u\in\LcR$ already span a dense complex subspace of the symmetric Fock space. Indeed these are nonzero scalar multiples of exponential vectors. Orthogonality to them makes all coefficients in the real multivariable power series in any finite family of these labels vanish. By polarization and complex linear extension this gives orthogonality in every particle sector. Separable continuous tests suffice throughout by uniform approximation and symmetrization.
+\clearpage
+
+\head{Lower bound.}
+Any self-adjoint finite linear combination $P$ of products of the allowed left Weyl operators has corresponding self-adjoint matrices $P_R$ obtained by using the same expression and its adjoint. Their norms are uniformly bounded for this fixed expression. Apply the scalar function $\tau(x)=\max(-1,\min(1,x))$ by functional calculus. By polynomial approximation on a common bounded interval and Lemma~\ref{lem:clt}, expectations of $\tau(P_R)$ in both vectors converge to the two corresponding expectations of $\tau(P)$. This includes the rotated vector by adding the two outer rotations to the product. Here $\Tlim>0$ is absorbed into the choice of test.
+
+These limiting contractions suffice for the supremum. Indeed the self-adjoint unit ball of the generated $C^*$-algebra is strongly dense in that of $\McR$ by Kaplansky density. Approximate each such self-adjoint contraction by self-adjoint polynomials in operator norm and clip as above. This gives the lower bound on the limiting distance.
+
+\head{Upper bound.}
+Take any subsequence realizing the upper limit and on each space an optimizing self-adjoint left contraction $X_R$. Choose a countable family of the allowed generators dense in the two real spaces after taking real multiples from a countable dense set. Include the rotation and the inverses of all generators. Use the vectors produced by all finite words on $\xi_R$. Their mutual Gram matrices converge by Lemma~\ref{lem:clt}. By a further subsequence the matrix elements of $X_R$ between every two such vectors converge as well.
+
+The limiting form has absolute value bounded by the product of the limiting norms on all finite linear combinations. It therefore passes to the quotient by zero vectors and gives a self-adjoint contraction $X$ on the closed span, which is the full symmetric Fock space by the density just proved. The right unitaries commute with $X_R$. Testing this identity on the words gives commutation with the corresponding Weyl operators, and strong continuity extends it to $\mathcal R_0$. By \eqref{eq:right} and duality, $X\in\McR$. The two vectors corresponding to the empty word and the rotation are among those tested. Consequently the upper limit is bounded by the claimed supremum.
+
+Finally $k_\epsilon\to k$ in $L^2$ by dominated convergence. Weyl vectors converge in norm, and the distance on a subalgebra is continuous in both vectors. With \eqref{eq:cut} and \eqref{eq:reduce} this proves \eqref{eq:trace}. \hfill$\square$
+\clearpage
+
+\section{Fidelity and the shape of the curve}\label{sec:fidelity}
+\head{An accessible normal variable.}
+The vector $ik$ belongs to $\LcR$, since $k=a/(a^2+b^2)$ and we may use the symmetric cutoffs already employed. For the one-parameter group $W(itk/d_0)$ the vacuum expectation is $e^{-t^2/2}$. In the displaced state conjugation by $W(-\Tlim k)$ gives the additional phase $e^{-2ist}$. Thus the spectral measurement of the generator has laws $N(0,1)$ and $N(-2s,1)$. Their full norm distance is $4\normcdf(s)-2$ by cutting at the midpoint. The upper bound in \eqref{eq:bounds} follows by using the norm distance for the full vector states, whose overlap is $e^{-s^2/2}$.
+
+\head{The root fidelity of the prelimit pair.}
+In finite dimensions the absolute overlap of any two purifications is bounded by the root fidelity. Indeed writing their coefficient matrices in polar form gives a trace pairing of $\sqrt{\rho}\sqrt{\sigma}$ with a contraction. Equality is attained by aligning the polar factors in a common ancillary space. On the other side, any finite projective measurement of the states gives an upper bound on the root fidelity by the sum of square roots of the products of outcome probabilities. Apply Cauchy--Schwarz to each projected pair of purifications realizing equality.
+
+At fixed $\epsilon$ the overlap of $\xi_R,\xi'_R$ tends by Lemma~\ref{lem:clt} to $e^{-\Tlim^2\|k_\epsilon\|^2/2}$. To see the matching upper bound, take the left tests $i a F$ with $F$ approximating
+\[
+ F_\epsilon(x,y)=\frac{g_\epsilon(x)g_\epsilon(y)}{a^2+b^2}
+\]
+by finite separable Hermitian sums. In fact \eqref{eq:geom} permits using $F_\epsilon$ itself in the proof of Lemma~\ref{lem:clt}. For $\|k_\epsilon\|>0$ the left generator scaled to have limiting label $ik_\epsilon/\|k_\epsilon\|$ has limiting measurement laws $N(0,1)$ and $N(-2\Tlim\|k_\epsilon\|,1)$, by the convergence of the characteristic functions.
+\clearpage
+First take any fixed finite partition into intervals. The probabilities converge since the limit has no atoms. Next take finer partitions on growing compact intervals, using Cauchy--Schwarz on the tails. The resulting upper bound is the integral of the geometric mean of the two normal densities, equal to $e^{-\Tlim^2\|k_\epsilon\|^2/2}$. This proves equality at fixed cutoff. The continuity bound of Section~\ref{sec:reduce}, \eqref{eq:cut} and $\|k\|=d_0$ give \eqref{eq:root}.
+
+\head{Continuity and strict increase.}
+Continuity follows from the norm continuity of the displaced vector. For $s,t>0$ take two independent copies of the experiment in \eqref{eq:model}, with signals $s,t$. The product experiment has distance precisely $\Dist(\sqrt{s^2+t^2})$. Indeed identify the product of the two symmetric Fock spaces with that of the direct sum, by sending products of exponential vectors to the corresponding exponential vector. An orthogonal mixing of the two copies carries the displacements into one copy with the combined signal. It preserves $\LcR\oplus\LcR$ and the vacuum. The other copy then contributes a common state, which leaves the distance unchanged by taking its partial expectation.
+
+The distance of this product experiment is strictly larger than $\Dist(s)$. The optimal two-outcome measurement at $s$ exists. The unit ball is weak operator compact and both states are vector states. A maximizing self-adjoint contraction gives the two effects $(1\pm X)/2$. At least one outcome has positive probability in both states since $\Dist(s)<2$. Use in addition the independent normal measurement at $t$. On this common outcome the two subprobability densities, with respective positive weights, have a difference of both signs since the ratio of the shifted normals ranges from zero to infinity. The integral of its absolute value strictly exceeds the absolute difference of the weights. This increases the total separation. Since any larger signal is obtained by such a combination, strict increase follows. At zero use the positive lower bound for every $s>0$.
+
+\head{Weak signals.}
+The limit $\lim_{s\downarrow0}\Dist(s)/s$ exists. Indeed the coherent vector is norm differentiable at zero by its exponential series, so the restricted vector state is differentiable in the predual norm. By \eqref{eq:bounds} this limit lies in $[\sqrt{8/\pi},2]$.
+\clearpage
+
+\section{The affinity and a second exponent}\label{sec:affinity}
+For the affinity and the approach to distance two we work directly with $\rho(C)$ and $\rho(C^{\rm cut})$. On one active block use $P$ for the covariance and $Q=P+\lambda H_1$ for the shifted covariance, with $H_1=-z_l z_l^*$. All $p_i$ now belong to $[\epsilon,1-\epsilon]$. With $\Re t=1/2$ define
+\[
+ B_t(P,Q)=\Tr\rho(P)^t\rho(Q)^{1-t}.
+\]
+We will use
+\begin{align}
+ \log B_t(P,Q)
+  &=-\frac{\lambda^2}2\sum_{i,j}|(H_1)_{ij}|^2
+                              L_t(p_i,p_j)+O_{\epsilon,t}(|\lambda|^3),
+ \label{eq:hess}\\
+ L_t(x,y)&=\frac{(u^t-v^t)(u^{1-t}-v^{1-t})}{(u-v)^2},
+                         \qquad u=(1-x)y,\quad v=x(1-y).
+ \label{eq:lt}
+\end{align}
+At $u=v$ use $t(1-t)/u$. The logarithm is taken near one. The error bound is independent of the block dimension.
+
+\head{Uniform expansion.}
+The exterior-power formula for a faithful quasi-free density matrix gives
+\begin{equation}
+ B_t(P,Q)=\det\big((1-P)^t(1-Q)^{1-t}+P^t Q^{1-t}\big).
+ \label{eq:det}
+\end{equation}
+Indeed $\rho(P)=\det(1-P)\bigoplus_k\wedge^k(P(1-P)^{-1})$. Take the powers, multiply, sum exterior traces and combine the determinant factors on the left and right, keeping this order. Formula \eqref{eq:det} extends analytically in $\lambda$ on a disk of radius depending only on $\epsilon,t$ and the uniform bound on $\|H_1\|_1$. For the one-body matrix inside the determinant, subtract the identity. The trace norm of this difference is $O_{\epsilon,t}(|\lambda|)$ by the contour formula for the powers and the resolvent identity on a fixed contour about the active spectrum, avoiding zero and one. The log determinant series and Cauchy estimates thus bound the third-order remainder uniformly.
+\clearpage
+\head{The Hessian.}
+Conjugating by arbitrary diagonal phases that commute with $P$ shows there is no linear term in off-diagonal entries of $H_1$. At second order they occur only through $|(H_1)_{ij}|^2$ for each unordered pair, since the phases must cancel. For diagonal changes the result is a sum of logarithms of scalar Bernoulli expressions. Their first derivatives vanish and their second derivatives are $-t(1-t)/(p_i(1-p_i))$ for unit changes.
+
+It remains to compute the coefficient for one off-diagonal pair $i,j$. We may work in these two modes alone. For unequal $p_i,p_j$ use the unitary path $e^{\lambda V}P e^{-\lambda V}$ with $V^*=-V$ and $V_{ij}=(H_1)_{ij}/(p_j-p_i)$. This has the correct tangent with just that pair changed. Its second derivative in the covariance does not contribute since the first derivative of the log trace vanishes in all directions. On Fock space only the one-particle sector rotates. Its diagonal weights are $u,v$ of \eqref{eq:lt} in reverse order. The trace change equals
+\[
+ -\sin^2(\lambda |V_{ij}|)
+                   (u^t-v^t)(u^{1-t}-v^{1-t}).
+\]
+Here $u-v=p_j-p_i$. This proves \eqref{eq:hess}, including the factor $1/2$ for the ordered sum. Coalescing eigenvalues follow by continuity on the active interval.
+
+\head{Multiplication over channels.}
+Take $\lambda=\lambda_R$. At fixed cutoff the product of the $B_t$ tends by \eqref{eq:array} to
+\begin{equation}
+           \exp(-\Tlim^2 I_t^\epsilon/2),\quad
+ I_t^\epsilon=\iint g_\epsilon(x)^2g_\epsilon(y)^2
+                              L_t(x,y)\dd x\dd y .
+ \label{eq:moments}
+\end{equation}
+For $t=1/2+i\tau$, $L_t$ is real and
+\[
+ 0\le L_t-L_{1/2}=\frac{2\sqrt{uv}\,(1-\cos(\tau\log(u/v)))}{(u-v)^2}
+               \le C\tau^2 L_{1/2},\qquad L_{1/2}=(a+b)^{-2}.
+\]
+For the upper bound use $1-\cos r\le r^2/2$ and
+$\sqrt{uv}\log^2(u/v)/(\sqrt u-\sqrt v)^2\le4$, from $|\sinh r|\ge |r|$. Take continuous values on the diagonal.
+\clearpage
+
+\head{An elementary integral.}
+Remove the cutoff in \eqref{eq:moments} at $t=1/2$. With $x=r^2/(1+r^2)$, $y=q^2/(1+q^2)$,
+\begin{align*}
+ I_{1/2}&=\iint_{(0,1)^2}\frac{\dd x\dd y}{(a+b)^2}\\
+        &=4\iint_{(0,\infty)^2}
+           \frac{r q}{(1+r^2)(1+q^2)(r+q)^2}\dd r\dd q\\
+        &=4\int_0^\infty
+             \frac{v\log v}{(1+v)^2(v^2-1)}\dd v
+          =\frac{\pi^2}4-1 .
+\end{align*}
+The third line uses $q=rv$ and integrates in $r$. For the last evaluation use
+\[
+ \frac{4v}{(1+v)^2(v^2-1)}
+  =\frac1{v^2-1}-\frac1{(1+v)^2}+\frac2{(1+v)^3}.
+\]
+The integral of $\log v/(v^2-1)$ is twice its integral up to one, namely twice the sum of the reciprocal odd squares. The middle term integrates against $\log v$ to zero by inversion. For the last, substitute $t=v/(1+v)$ and integrate $2(1-t)\log(t/(1-t))$ on $(0,1)$ to obtain $-1$. The estimates above justify cutoff removal by dominated convergence.
+
+Since $\Tlim^2 I_{1/2}/2=\kappa s^2$, the trace-norm approximation \eqref{eq:cut} and continuity of the affinity prove \eqref{eq:aff}. The optimization over purifications used $d_0^2=\pi^2/8$. The two exponents are different even though all screening projections commute on the full one-body space. The ball restriction enters before comparing the states.
+
+\head{An elementary upper bound on the remaining error.}
+The square-root comparison in Section~\ref{sec:reduce} gives $2-d(\rho,\sigma)\le 2\Aff(\rho,\sigma)$. This recovers the exponential part of the upper bound. We keep the complex moments to determine the prefactor.
+\clearpage
+\section{A harmonic approximation with an exponential remainder}\label{sec:sharp}
+For $0<\Re t<1$ write $I_t$ for the integral with the cutoff removed in \eqref{eq:moments}. We will show that
+\begin{equation}
+ I_t=-1-(1-2t)\pi\cot(\pi t)+t(1-t)\pi^2\csc^2(\pi t).
+ \label{eq:closed}
+\end{equation}
+In particular for real $\tau$ put
+\begin{align*}
+ \Psi(\tau)&=\frac4{\pi^2} I_{1/2+i\tau}\\
+ &=\frac4{\pi^2}\left(-1+2\pi\tau\tanh(\pi\tau)
+          +\pi^2(1/4+\tau^2)\sech^2(\pi\tau)\right).
+\end{align*}
+Define the two quantities
+\[
+ \mathsf H(s)=\int_{\R} e^{-s^2\Psi(\tau)}\sech(\pi\tau)\dd\tau,\qquad
+ \kappa_2=4-\frac8\pi-\frac8{\pi^2}>\kappa .
+\]
+Then
+\begin{equation}
+            0\le 2-\Dist(s)-\mathsf H(s)\le e^{-\kappa_2 s^2}.
+ \label{eq:harmonic}
+\end{equation}
+The constants here use the norm distance, without the factor $1/2$.
+
+\head{An input from quantum testing.}
+For positive definite finite density matrices $A_1,B_1$ with eigenvalues $p_i,q_j$ in bases $e_i,f_j$ respectively, Theorem 4.18 of [U] gives
+\begin{align}
+ 0&\le 2-\|A_1-B_1\|_1-
+      \sum_{i,j}\frac{2p_iq_j}{p_i+q_j}|\langle e_i,f_j\rangle|^2
+     \le \Tr\big(A_1^{1/4} B_1^{1/4}\big)^2 .
+ \label{eq:nu}
+\end{align}
+On the right we take the trace of the square. To see the normalization, the noncommutative minimum there is $1-\|A_1-B_1\|_1/2$. Multiply (4.87) and (4.89) there by two, using their parameter $\alpha=1/2$. We apply only this finite estimate, before the atomic or spectral-cutoff limits.
+\clearpage
+\head{The harmonic term.}
+Fourier inversion with the $\sech$ formula of Section~\ref{sec:measure} gives
+\[
+ \frac{2pq}{p+q}=
+ \int_{\R}p^{1/2+i\tau}q^{1/2-i\tau}\sech(\pi\tau)\dd\tau .
+\]
+Hence the double sum in \eqref{eq:nu} for the two active finite laws tends to $\mathsf H(s)$, by \eqref{eq:moments} first at fixed $\epsilon$ and then as $\epsilon\downarrow0$. The traces under the integral have modulus at most one by Hilbert--Schmidt Cauchy--Schwarz. The limit in $I_t^\epsilon$ follows from the integrable bound in Section~\ref{sec:affinity}.
+
+\head{The right side.}
+On each block let $P,Q,H_1$ have the meaning of Section~\ref{sec:affinity}. For $T(P)=P(1-P)^{-1}$ the trace of the square in \eqref{eq:nu} has the exact expression
+\[
+ \sqrt{\det(1-P)\det(1-Q)}
+       \det\left(1+\big(T(P)^{1/4}T(Q)^{1/4}\big)^2\right).
+\]
+This follows by the same exterior-power rule as \eqref{eq:det}. Its logarithm has the expansion \eqref{eq:hess} with $L_t$ replaced by
+\begin{equation}
+ L^{[2]}(x,y)= L_{1/2}(x,y)
+          +\frac{(u^{1/4}-v^{1/4})^4}{(u-v)^2}
+             =4 L_{1/4}(x,y)-2L_{1/2}(x,y).
+ \label{eq:second}
+\end{equation}
+Use continuous values on the diagonal. For uniformity, divide each determinant by its value at $Q=P$ before taking logarithms. The factors inside the determinants have uniformly bounded inverses at zero. Their differences from the unperturbed factors are $O_\epsilon(|\lambda|)$ in trace norm on a small complex disk by the rank-one bound and the resolvent formula. This gives the same dimension-independent Taylor remainder.
+
+For the coefficients, the trace of the square differs from the affinity by
+\[
+   -\tfrac12\|[\rho(P)^{1/4},\rho(Q)^{1/4}]\|_2^2 .
+\]
+\clearpage
+On diagonal directions the commutator vanishes. On an off-diagonal pair use the same two-mode rotation as in the proof of \eqref{eq:hess}. With $\beta=\lambda |V_{ij}|$, the correction is exactly
+\[
+             -(u^{1/4}-v^{1/4})^4\sin^2\beta\cos^2\beta .
+\]
+This proves \eqref{eq:second} by phase invariance, tensoring out the unchanged modes and taking limits for repeated eigenvalues. The algebraic identity in \eqref{eq:second} follows by putting $u=c^4,v=d^4$.
+
+The added kernel in \eqref{eq:second} is between zero and $L_{1/2}$ because $|c-d|\le c+d$. It is positive off the diagonal. Thus the same multiplication and cutoff removal give the right-hand limit in \eqref{eq:nu} as
+\[
+ \exp\big(-\Tlim^2(4I_{1/4}-2I_{1/2})/2\big)
+     =\exp(-\kappa_2 s^2)
+\]
+by \eqref{eq:closed}. This proves \eqref{eq:harmonic} since we already have convergence of the distance from Section~\ref{sec:optimal}. The trace of the square was needed only for the active laws.
+
+\head{Evaluating the exponent.}
+Put $r=x/(1-x)$, $q=y/(1-y)$ and then $q=rv$. Integrating first in $r$ gives
+\begin{equation}
+ I_t=\int_0^\infty
+      (1+v-v^t-v^{1-t})\frac{\log v}{(v-1)^3}\dd v .
+ \label{eq:realint}
+\end{equation}
+Indeed the radial integral is $\int_0^\infty((1+r)(1+rv))^{-1}\dd r=\log v/(v-1)$. Absolute convergence follows by the double zero at $v=1$ and the integrable endpoint powers. This also justifies the definition of $I_t$ in the strip.
+
+For clarity consider the auxiliary function
+\[
+  F(w)=\lim_{\delta\downarrow0}
+  \left(\int_{v>0,\ |v-1|>\delta}
+        \frac{v^w}{(v-1)^3}\dd v-\frac{2w}{\delta}\right).
+\]
+It is analytic for $-1<\Re w<2$ by Taylor expansion at one, locally uniformly on the strip.
+\clearpage
+For $1<\Re w<2$ integrate twice by parts. The endpoint terms at $1\pm\delta$ are each $w/\delta+o(1)$ after combining the two sides at each integration. This gives
+\[
+ F(w)=\frac{w(w-1)}2\pvh\int_0^\infty
+              \frac{v^{w-2}}{v-1}\dd v
+      =\frac{\pi}2 w(1-w)\cot(\pi w).
+\]
+For the principal value, invert the part above one, combine on $(0,1)$ and expand $(1-v)^{-1}$. For $a=w-1$ the result is $\sum_{j\ge0}((j+1-a)^{-1}-(j+a)^{-1})=-\pi\cot(\pi a)$ by the partial fractions of the cotangent. The endpoint ratio after inversion tends to one. Continue analytically, filling in the removable singularities. In \eqref{eq:realint} the subtractions cancel, so
+\[
+ I_t=F'(0)+F'(1)-F'(t)-F'(1-t).
+\]
+Both endpoint derivatives are $-1/2$, which proves \eqref{eq:closed}.
+
+\head{The leading constant.}
+The expression after \eqref{eq:moments} gives $\Psi(\tau)>\kappa$ for $\tau\ne0$, since $\log(u/v)$ varies over an interval. From \eqref{eq:closed} we have $\Psi(\tau)\to\infty$ linearly at infinity, and
+\[
+ \Psi(\tau)=\kappa+(12-\pi^2)\tau^2+O(\tau^4)
+                            \quad(\tau\to0).
+\]
+Thus the part outside any fixed neighborhood of zero is exponentially smaller than $e^{-\kappa s^2}$. Inside a sufficiently small interval use $\tau=y/s$. After removing the factor $e^{-\kappa s^2}$, the difference from the Gaussian integrand $e^{-(12-\pi^2)y^2}$ is bounded by
+$C s^{-2}(y^2+y^4)e^{-c y^2}$ by the mean value theorem applied to the exponential and the Taylor bound for $\sech$. This gives \eqref{eq:asym} from \eqref{eq:harmonic}. \hfill$\square$
+
+The use of [U] here concerns a varying product of finite matrices. Its many-copy limit for repetitions of one fixed pair is a different limit. In particular, the extra exponent in this argument comes from \eqref{eq:second} and the uniform occupation measure.
+\clearpage
+
+\section{The large-ball constant in the linear response}\label{sec:tangent}
+We can identify the constant in the large-$R$ bounds of [C], Section 12. Let $K_R$ be the trace-norm limit as $n\to\infty$ of $n^3 D P_n D$ at fixed $R$, for $P_n$ the full hydrogenic projection of principal quantum number $n$. Write $\jets_{C_R}[K_R]$ for the signed derivative of the quasi-free law with respect to this direction and $\lf_R$ for its trace norm. These objects are defined in [C] by compatible restrictions to finite sets of modes.
+
+\begin{cor}
+Writing $\Dist'_+(0)$ for the right derivative, one has
+\begin{equation}
+ \lim_{R\to\infty}\frac{\lf_R}{R^2}
+    =\frac{\Dist'_+(0)}{\sqrt6}
+    \in\left[\frac2{\sqrt{3\pi}},\sqrt{\frac23}\right].
+ \label{eq:tangent}
+\end{equation}
+\end{cor}
+The right derivative exists by Section~\ref{sec:fidelity}. We prove a uniform remainder before differentiating any limiting distance.
+
+\head{Normalize the direction.}
+Take the finite restrictions of Section~\ref{sec:weight} so large that the norm of the restricted signed derivative differs from $\lf_R$ by at most one. This is possible by the finite-mode norm characterization of [C], Section 3, using an increasing exhaustion in the indicated basis. In each retained copy the kernel $K_R/R^2$ is $4h\,u_l^0(u_l^0)^*$ by [C], Section 12, with the normalization of Section~\ref{sec:radial}. The angular tail is exponentially small in trace norm. For the finite noisy covariance $C$ put
+\[
+  Y=4h\bigoplus_{l\le8\sqrt R}u_lu_l^*,\qquad
+  Y_\epsilon=4h\bigoplus_{l\le8\sqrt R}z_lz_l^* .
+\]
+Then
+\[
+ \left|\lf_R/R^2-\|\jets_C[Y]\|_1\right|=o(1).
+\]
+Indeed the noise has $\Tr B=O(R^{-3})$ by the explicit construction in [T]. Changing the covariance and compressing the direction by $L$ costs $O(\Tr B\,\|K_R\|_1/R^2)=O(R^{-5/2})$ by the graded derivative bounds of [C], Sections 3 and 12, since $\|K_R\|_1=O(R^{5/2})$.
+\clearpage
+\head{Uniform remainder on interior directions.}
+By \eqref{eq:strong} and the square sum over copies,
+\[
+ \|\Lambda_C Y_\epsilon\Lambda_C\|_2\le C_*,
+ \qquad \|\Lambda_C(Y-Y_\epsilon)\Lambda_C\|_2\le C_*\epsilon^{1/8}.
+\]
+Differentiating the Wick estimate at zero gives
+$\|\jets_C[Y-Y_\epsilon]\|_1\le C_*\epsilon^{1/8}$ as in [C]. In the finite space $0<C<1$, so every direction is admissible for a sufficiently small parameter depending on the space.
+
+For $0<b\le1$ and fixed $\epsilon$ the covariance $C-bY_\epsilon$ is admissible for all large $R$. The exterior powers of orders two and higher in the Wick estimate give
+\begin{align*}
+ &\|\rho(C-bY_\epsilon)-\rho(C)+b\jets_C[Y_\epsilon]\|_1^2\\
+ &\hspace{12mm}\le\sum_{j\ge2} b^{2j}
+          \|\wedge^j(\Lambda_CY_\epsilon\Lambda_C)\|_2^2
+       \le e^{b^2C_*^2}-1-b^2C_*^2\le C' b^4 .
+\end{align*}
+Indeed the Wick coefficients are homogeneous minors in the covariance change. Subtracting the derivative deletes precisely the terms of degree one. The second inequality uses the elementary symmetric functions of the squared singular values, bounded by the corresponding powers of their sum divided by $j!$. The bound is independent of $\epsilon$.
+
+Apply Sections~\ref{sec:purify}--\ref{sec:optimal} with $\lambda_R=4bh$ exactly. They concern the finite array alone and allow $R$ tending to infinity through arbitrary positive values. For fixed $b,\epsilon$ the distance tends to the cutoff Gaussian distance with $s=b/\sqrt6$. Letting $\epsilon\downarrow0$ after taking the upper limit in $R$ gives
+\[
+ \limsup_{R\to\infty}
+ \left|\frac{\lf_R}{R^2}-\frac{\Dist(b/\sqrt6)}b\right|\le C''b .
+\]
+Now let $b\downarrow0$ to obtain \eqref{eq:tangent}. This procedure never requires $C_R-b K_R/R^2$ itself to be a positive operator. \hfill$\square$
+\clearpage
+
+\section{Checks and interpretation}\label{sec:checks}
+The following numbers use only the explicit comparison functions, rounded to six decimal places. The first two numerical columns are a lower and an upper bound for $\Dist(s)$. They are included to show the size of the interval left by the elementary tests.
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$s$ & Normal test & Pure-state bound & Root fidelity & Affinity\\
+\midrule
+$0.25$ & 0.394825 & 0.492288 & 0.969233 & 0.963513\\
+$0.50$ & 0.765850 & 0.940636 & 0.882497 & 0.861846\\
+$1.00$ & 1.365379 & 1.590120 & 0.606531 & 0.551720\\
+$2.00$ & 1.908999 & 1.981600 & 0.135335 & 0.092656\\
+$3.00$ & 1.994600 & 1.999877 & 0.011109 & 0.004737\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Finite checks.}
+The script \texttt{check\_crossover.py} evaluates the ladder at 40 sets of boundary data against the separate regular Kummer solution. In the Frobenius normalization its coefficient at $r^{l+1}$ is
+\[
+                \prod_{j=1}^l\frac{-\sqrt{j^{-2}+2E}}{2j+1}.
+\]
+The script compares 60 overlaps with \eqref{eq:sinc}, including nearly equal energies. The maximum absolute differences over the tests at $\sqrt R=16,64,256$ were approximately $0.00250,0.00213,0.000321$. The finite values do not certify a convergence rate.
+
+The matrix tests cover both determinant formulas, noncommuting Hessians and products of rotated left and right probes. Separate quadratures check the overlap integrals and \eqref{eq:closed}. The Lean companion checks selected algebraic implications. Neither computation proves the uniform estimates or the Gaussian limit.
+
+\head{Open issues.}
+The proof gives no elementary formula for the norm in \eqref{eq:model} or for its derivative at zero. It does not give an error estimate uniform in $A$ for the atomic approximation. The large-signal comparison in this note takes the atomic limit first.
+\clearpage
+
+\section{Source notes and review priorities}
+\begin{description}[leftmargin=2.6em,style=multiline,labelwidth=2.1em,itemsep=4pt]
+ \raggedright
+ \item[{[T]}] \emph{The ground-state observation threshold in neutral atoms}, companion draft \texttt{Nuclear-Threshold.tex}. See the two opening results, the finite Wick estimate and the one-sided interpolation of the regular radial solutions.
+ \item[{[B]}] NIST Digital Library of Mathematical Functions,
+ \href{https://dlmf.nist.gov/10.17}{Section 10.17}, fixed-order expansions of Bessel functions and their derivatives. Only the real positive large-argument leading terms at order one enter the initial channel.
+ \item[{[D]}] J. Derezi\'nski,
+ \href{https://arxiv.org/abs/math-ph/0511030}{\emph{Introduction to representations of the canonical commutation and anticommutation relations}}, Theorem 54, in particular part 6 on the commutant of a bosonic real subspace.
+ \item[{[K]}] J. Kahn and M. Gu\c t\u a,
+ \href{https://arxiv.org/abs/0804.3876}{\emph{Local asymptotic normality for finite dimensional quantum systems}}. Background on quantum Gaussian limits. Our channels have varying spectra, multiplicities and dimensions, so we give the product and test arguments explicitly.
+ \item[{[C]}] \emph{First correction to the local state near an atomic nucleus}, companion \texttt{Nuclear-Correction.tex}, Sections 3 and 12.
+ \item[{[Q]}] K. M. R. Audenaert, M. Nussbaum, A. Szko\l a and F. Verstraete,
+ \href{https://doi.org/10.1007/s00220-008-0417-5}{\emph{Asymptotic error rates in quantum hypothesis testing}}, Commun. Math. Phys. 279 (2008), 251--283. Background on eigenvalue-pair distributions.
+ \item[{[U]}] T. Nuradha, S. Bhalerao, C. Hirche, M. M. Wilde and M. Xu, \href{https://arxiv.org/abs/2611.30038}{\emph{Super-Multiplicativity of the Noncommutative Minimum and Applications to Quantum Privacy and Hypothesis Testing}}. We use the finite-matrix inequality in Theorem 4.18, (4.87) and (4.89). For harmonic-mean estimates see also H.-C. Cheng and P.-C. Liu, \href{https://arxiv.org/abs/2606.06246}{Theorem 4.2}.
+\end{description}
+\medskip
+
+\head{Review priorities.}
+The boundary Wronskian uses a radial wave of slope one in the initial channel. This fixes both the factor four in the discrete inverse spectral measure and the constant in the limiting sine kernel. The passage to the full negative-energy compression uses the tail on each test before passing to powers. To control the state norm, check the stronger weight in \eqref{eq:strong}, the finite compression and the order of the endpoint limits in \eqref{eq:cut}. Finally, the upper bound over arbitrary left tests uses the full set of right rotations, including probes of the unchanged modes. Replacing that step by convergence of a single count would give only a lower bound.
+\end{document}

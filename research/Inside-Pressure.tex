@@ -1,0 +1,585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Pressure on divided spectral windows},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Pressure on divided spectral windows}{title}
+\noindent{\color{navy}\LARGE\bfseries Pressure on divided spectral windows\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Local scalar variation near an intersecting Fermi surface\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\smallerr}{O(h^\infty)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Lh}{\mathcal L_h}
+\newcommand{\E}{\mathcal E}
+
+\section{A pressure formula down to narrow spectral windows}
+
+In TF coordinates for a neutral atom put
+\[
+ h=Z^{-1/3},\qquad P=-h^2\Delta/2+V,\qquad
+ Q=\one_{P<0},\qquad E_d=\one_{|P|\le d},
+\]
+with $V$ the neutral unit-charge TF potential and with both spins.
+Let $\gamma$ be any kinetic minimum at the spin-summed density of
+an interacting ground-state ensemble. Use the scalar potential
+$\mathcal V$ of \emph{Local stability at a radial interface} (I)
+and put $D=\mathcal V-V$ on the good open sets there.
+Besides I we use the preprint estimates E, the pressure construction
+of \texttt{Nonradial-Exchange.tex} (N), the local spectral estimates
+of \texttt{Sharp-Exchange.tex} (S) and the two-window estimates of
+\emph{Radial spectral estimates at an interface} (R).
+
+Let $r_0>0$ and let $F=F_h$ be a bounded radial multiplier with
+support in a fixed compact interval about $r_0$ away from zero.
+Suppose
+\begin{equation}
+ \|F\|_\infty\lesssim1,\qquad
+ \int F(r)\dd r=\smallerr,\qquad
+ \int |r-r_0|\,|F(r)|\dd r\lesssim h^2 .
+ \label{eq:layer}
+\end{equation}
+Here all radial integrals use reduced Lebesgue measure.
+In particular a fixed smooth radial cutoff equal to one near
+$r_0$ times $f((r-r_0)/h)$ with $f$ Schwartz of mean zero is
+allowed. Fix $\kappa\in(0,1)$. Let $\alpha,\beta$ be smooth
+functions supported in $[-1,1]$ with supports separated from
+one another by a fixed positive distance. Set
+\begin{equation}
+ h^{1-\kappa}\le d\le d_0,\qquad
+ B=d^{-1}\alpha(P/d) F\beta(P/d),\qquad
+ L_B(x)=\operatorname{tr}_{\rm spin}(BQ-QB)(x,x),
+ \label{eq:B}
+\end{equation}
+where $d_0$ is a fixed sufficiently small constant.
+The notation $\smallerr$ permits every positive power, with
+constants depending on the power.
+
+\begin{theorem}\label{thm:main}
+Choose a smooth real cutoff $\zeta$ equal to one on a fixed
+neighbourhood of the support interval in \eqref{eq:layer}, supported
+on a slightly larger annulus. A common real mask $\xi$ as in I
+can be chosen with $|\supp(1-\xi)|\lesssim h^{2+\delta}$ on the
+annulus, so that
+\begin{equation}
+ \Tr\gamma[P,B]=-\int\zeta^2\xi^2(D-c_0)L_B\dd x
+                   +O(h^{-1+\delta}).
+ \label{eq:main}
+\end{equation}
+Here $c_0$ is the pressure constant of N and $\delta>0$ is independent
+of $d$. Functions multiplied by the mask are extended by zero.
+The constants use only finitely many seminorms of the spectral
+profiles at fixed $\kappa$ and fixed support separation.
+\end{theorem}
+
+The term $L_B$ vanishes if both spectral supports are strictly
+on the same side of zero. Opposite signs and profiles crossing
+zero are allowed. The constant is subtracted in \eqref{eq:main}
+so that the remaining scalar can be paired with a kernel
+approximation whose uniform error has size $O(h^{-2})$.
+
+\section{Rows of a divided radial layer}
+
+For any column or row, $|\cdot|_2$ denotes its Hilbert-space norm,
+summing spin components. The operator bounds of R give
+\begin{align}
+ \|E_D F E_d\|_{\op}&\lesssim D^{3/4}d^{1/4}
+           &&(h\le d\le D\le1),\label{eq:unequal}\\
+ \|B\|_{\op}&\lesssim 1,\qquad
+ \|B\|_{\HS}\lesssim h^{-1} . \label{eq:Bnorm}
+\end{align}
+The notation $D$ in \eqref{eq:unequal} denotes a spectral width.
+One can subtract a fixed bump times the negligible integral in
+\eqref{eq:layer} to use exact zero mean throughout. The removed
+terms obey every stated estimate by local Weyl bounds.
+We use the scaled derivative $h\nabla$ also on kernel endpoints.
+
+\begin{lemma}\label{lem:column}
+On any fixed working annulus, for $h\le e\le d$,
+\begin{equation}
+ |(E_e B)(\cdot,y)|_2
+   +|(h\nabla_y E_e B)(\cdot,y)|_2\lesssim h^{-3/2}\sqrt e .
+ \label{eq:column}
+\end{equation}
+The derivative in this notation acts on the input variable.
+The assertion holds for $B^*$ as well. Any subprojection of
+$E_e$ acting on the output may replace $E_e$.
+\end{lemma}
+\begin{proof}
+Use the radial reduction with
+$L_l=h\sqrt{l(l+1)}$, $W_l=V+L_l^2/(2r^2)$ and let
+\[
+ v_{l,e}(r)=\max\{\sqrt{|W_l(r)|},\sqrt e,
+                          (h|W_l'(r)|)^{1/3}\}
+\]
+for bounded $L_l$. The harmless fixed factor in $h$ used in R
+only changes constants. For $L_l$ larger than a fixed threshold
+use $v_{l,e}=L_l$. R gives the value and scaled derivative bounds
+$\sqrt{e/(hv_{l,e})}$ and $\sqrt{e v_{l,e}/h}$ up to constants
+on the reduced radial window. For large $L_l$ both gain any fixed
+power of $h/L_l$.
+
+
+Define a common positive measure by
+\[
+ \int H(z)\dd\mu(z)=h^{-2}\int |F(r)|
+              \int_{[r_0,r]} H(z)\,|\dd z|\,\dd r ,
+\]
+with the inner segment unoriented. Its mass is bounded by
+\eqref{eq:layer}. In one angular channel the operator norm of
+$E_e B$ is bounded by
+\begin{equation}
+ C\sqrt{e/d}\int\sqrt{v_{l,d}(z)/v_{l,e}(z)}\dd\mu(z).
+ \label{eq:channel}
+\end{equation}
+Indeed subtract the integrand at $r_0$ in the rank-one
+representation of the radial layer between the windows.
+Differentiate the two evaluation rows along the intervening
+segment. The product of a value bound at $e$ and a derivative
+bound at $d$ dominates the reverse pairing since $v_{l,e}\le v_{l,d}$.
+This is the single-channel argument of R. All estimates for large
+$L_l$ can retain arbitrary extra powers of $h/L_l$.
+
+Compose with the evaluation row of the input window at $d$,
+then square using Cauchy--Schwarz in $\mu$. For bounded $L_l$
+the squared cost for values or scaled radial derivatives is at most
+\[
+ C\frac e h\int
+       \frac{v_{l,d}(z)}{v_{l,e}(z)v_{l,d}(|y|)}\dd\mu(z)
+ \ \le\ C\frac e h\int
+       \left(\frac1{v_{l,d}(|y|)}+\frac1{v_{l,e}(z)}\right)\dd\mu(z).
+\]
+Here $v_{l,d}(z)\le v_{l,e}(z)+\sqrt d$ and $v_{l,d}(|y|)\ge\sqrt d$.
+For $e\ge h$, at every fixed radius in the working annulus,
+\[
+ \sum_{L_l\ \mathrm{bounded}}\frac{2l+1}{v_{l,e}}\lesssim h^{-2}.
+\]
+This follows by summing dyadically in $|W_l|$ with the count
+$\sum_{|W_l|\le u}(2l+1)\lesssim h^{-2}u+h^{-1}$ for $u\ge e$,
+as in R. Angular derivatives cost the additional factor $L_l$
+in the row norm by the differentiated addition formula. This
+is bounded in the main range. The upper tail is summable by
+the rapid decay stated above. The factors $1/r$ from the radial
+reduction have bounded derivatives on the annulus. Summing proves
+\eqref{eq:column}.
+\end{proof}
+
+\head{Localizing smooth spectral factors.}
+We shall use that $B$ and $PB$ outside any fixed enlargement of
+the support interval of $F$ at either endpoint are $\smallerr$
+in Hilbert--Schmidt norm. The same applies to $B^*$ and $PB^*$.
+For one smooth compact spectral factor this follows in operator
+norm from the separated resolvent cutoff argument of S, \S6,
+giving $C_N(h/d)^N$ for every $N$.
+A spectral factor with the extra $P$ uses the profile $s\alpha(s)$
+and a factor $d$. The other endpoint costs a polynomial in
+Hilbert--Schmidt norm by the local Weyl estimate on $\supp F$.
+As $h/d\le h^\kappa$ these losses are immaterial. This argument
+also makes explicit that each prescribed error order uses only
+finitely many profile derivatives.
+
+\section{The pressure partition}
+
+We record the needed form of the construction in N, \S\S7--9.
+Write $W=U_m-U_q$ there and $a_1=h\nabla\log\sqrt{m/q}$, with
+$m=h^3\rho_\gamma$ and $q=h^3\rho_Q$. On the good open sets
+of I,
+\begin{equation}
+ D=W+\tfrac12 h\dv a_1+\tfrac12(h\nabla\log q)\cdot a_1+
+                   \tfrac12|a_1|^2,\qquad
+ |W|+|h\nabla\log q|\lesssim1 .
+ \label{eq:scalar}
+\end{equation}
+Fix $\sigma>0$ sufficiently small so that on the enlarged annulus
+the error budgets $\alpha_{\rm N},\epsilon_{\rm N}$ of N and the
+global energy of E obey
+\begin{equation}
+ \alpha_{\rm N}+\epsilon_{\rm N}
+       +h\||P|^{1/2}U\|_{\HS}^2\lesssim h^{16\sigma},
+ \qquad U=\gamma-Q .
+ \label{eq:energy}
+\end{equation}
+In particular the estimates below can absorb fixed logarithmic
+powers. Put $\ell=1+|\log h|$. Let $c_0$ be N's constant in the
+pressure representation $\widetilde W=c_0+R_0+R_1+T$.
+
+
+\begin{lemma}\label{lem:partition}
+There are real smooth functions $\theta_i$, bounded real numbers
+$c_i$ and a mask $0\le\xi\le1$ such that
+\begin{align}
+ \sum_i\theta_i^2&=\zeta^2\xi^2,\qquad
+ |\supp(1-\xi)|\lesssim h^{2+8\sigma},\label{eq:partition}\\
+ \sum_i g_i^2&\lesssim \ell^C,\qquad
+ g_i=\|\theta_i\|_2+\|\nabla\theta_i\|_2+h\|\nabla^2\theta_i\|_2,
+ \label{eq:gi}\\
+ \sum_i b_i^2&\lesssim h^{2+4\sigma},\qquad
+ b_i=\|W-c_i\|_{L^2(S_i)}+\|a_1\|_{L^2(S_i)},\qquad
+ S_i=\supp\theta_i,\label{eq:bi}\\
+ \|\nabla c\|_1&\lesssim h^{1+\sigma},\qquad
+ c=\sum_i (c_i-c_0)\theta_i^2 . \label{eq:c}
+\end{align}
+The exceptional volume is measured in the working annulus.
+The supports $S_i$ are contained in good open sets, have overlap
+$O(\ell)$, and $h|\nabla\theta_i|\lesssim\ell^C$.
+The first two scaled derivatives of $\xi$ are bounded.
+\end{lemma}
+\begin{proof}
+Use the principal set and the secondary cubes of N, \S9.
+The first excluded set and a fixed $h$-enlargement have volume
+$O(h^2\epsilon_{\rm N})$. Choose $\xi$ vanishing on this set
+and a slightly larger neighbourhood, equal to one off a larger
+fixed $h$-enlargement, by smoothing at scale $h$.
+On the remaining region the cutoffs $\rho_i$ of N cover with
+at least one equal to one, overlap bounded at each scale, and
+their supports satisfy the pressure estimates there. The number
+of scales is $O(\ell)$. Denote the principal constant by $c_0$
+and the secondary constants by the corresponding box averages
+from N. They are bounded by the truncated pressure bound.
+Take
+\[
+ \theta_i=\zeta\xi\,\rho_i\Big/\Big(\sum_j\rho_j^2\Big)^{1/2}
+\]
+on the cover and extend by zero. Choose the cover with room around
+$\supp\zeta$ and the transition of $\xi$. For the derivative bounds,
+N gives the square sums in \eqref{eq:gi} for $\rho_i$ up to powers
+of $\ell$. Pointwise $h|\nabla\rho_i|\lesssim\ell^C$ by the product
+of exclusions at scales at least a constant times $h$. In the
+second derivative of the normalization use this bound on one
+factor of each gradient product. The denominator is at least one
+where needed, and the overlap costs only powers of $\ell$.
+The extra derivatives of $\xi$ are paid for by the exceptional
+volume. This gives \eqref{eq:partition}--\eqref{eq:gi}. The pressure
+bounds on the principal piece and the sum at each secondary
+scale in N, \S9, give \eqref{eq:bi} by \eqref{eq:energy}.
+
+For the last estimate use the pointwise identity on good supports
+\[
+ \nabla c=\sum_i(c_i-W)\nabla(\theta_i^2)
+                        +(W-c_0)\nabla(\zeta^2\xi^2).
+\]
+The first term costs $C\sum_i b_i g_i$ in $L^1$. The derivative
+of $\xi$ costs $O(h^{1+8\sigma})$ by boundedness of $W$ and $c_0$.
+For the derivative of $\zeta$ use
+$\|\widetilde W-c_0\|_1\lesssim h(\sqrt{\alpha_{\rm N}}+
+\sqrt{\epsilon_{\rm N}}+\epsilon_{\rm N})$ on this annulus
+from the pressure representation. On $\supp\xi$ the pressure
+truncation agrees with $W$. This proves \eqref{eq:c}.
+\end{proof}
+
+
+\section{Localizing the test in the energy norm}
+
+For a smooth real multiplier $\theta$ supported in the working
+annulus write $g_\theta$ as in \eqref{eq:gi}. We will use
+\begin{equation}
+ \|[P,\theta]E_d\|_{\HS}\lesssim h^{-1/2}\sqrt d\,g_\theta
+ \qquad(h\le d\le1).
+ \label{eq:basic}
+\end{equation}
+This follows from
+$[P,\theta]=-h\nabla\theta\cdot h\nabla-h^2\Delta\theta/2$
+and the local spectral row estimates of N and S. An operator
+between spectral subspaces separated by $a>0$ is bounded in
+Hilbert--Schmidt norm by $a^{-1}$ times the same compression
+of its commutator with $P$. Indeed the latter multiplies the
+kernel by the spectral difference in a spectral representation.
+We also use the analogous Lipschitz bound for a commutator with
+a function of $P$. One may first truncate the spectral parameters,
+using the joint spectral theorem on the Hilbert--Schmidt class
+and passing to the limit.
+
+\begin{lemma}\label{lem:cut}
+With $B$ as in \eqref{eq:B},
+\begin{equation}
+ \|[\theta,B]\|_{\HS}\lesssim h^{-1/2}d^{-1/2}g_\theta .
+ \label{eq:comm}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By adjunction and $[\theta,F]=0$ it suffices to estimate
+$d^{-1}[\theta,\alpha(P/d)]F\beta(P/d)$.
+Insert $E_{2d}$ between the commutator and $F$. The compressed
+commutator has Hilbert--Schmidt norm at most
+$C d^{-1}\|[P,\theta]E_{2d}\|_{\HS}$ by the Lipschitz bound.
+The factor $E_{2d} F E_d$ costs $O(d)$ in operator norm.
+For a dyadic slice $D<|P|\le 2D$, $D\ge2d$, inserted instead,
+only the term with output in $E_d$ remains in the commutator.
+The separation gives $C D^{-1} h^{-1/2}\sqrt d\, g_\theta$
+for that compressed commutator by \eqref{eq:basic} on its output
+side. The other factor costs $C D^{3/4}d^{1/4}$ for $2D\le1$,
+so the dyadic sum converges with ratio $2^{-1/4}$. The remaining
+energies can be taken as one separated slice at fixed positive
+distance, using $\|F\|_\infty$. This proves \eqref{eq:comm}.
+\end{proof}
+
+\begin{lemma}\label{lem:energy-localize}
+For $B_\theta=\sum_i\theta_i B\theta_i$ one has
+\begin{equation}
+ \Tr\gamma[P,B]=\Tr\gamma[P,B_\theta]+O(h^{-1+\sigma}).
+ \label{eq:localize}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $C=B-B_\theta$. We first show
+\begin{equation}
+ \|C\|_{\HS}\lesssim \ell^C h^{-1/2}d^{-1/2},
+ \qquad
+ \|PC\|_{\HS}\lesssim \ell^C h^{-1/2}\sqrt d .
+ \label{eq:C}
+\end{equation}
+In powers of $\ell$ the superscript denotes a fixed constant.
+Use the identity
+\[
+ C=(1-\zeta^2\xi^2)B+\sum_i\theta_i[\theta_i,B].
+\]
+The first term away from $\zeta=1$ is negligible by localization
+of the smooth spectral factors. On the exceptional set use the
+row of $B$ from Lemma~\ref{lem:column} and the square root of the
+exceptional volume, giving $O(h^{-1/2+4\sigma}\sqrt d)$.
+For the sum use pointwise Cauchy--Schwarz in the output variable,
+$\sum_i\theta_i^2\lesssim1$, and \eqref{eq:comm}, \eqref{eq:gi}.
+This proves the first estimate.
+
+For the second estimate use
+\[
+ PC=PB-\sum_i\theta_i(PB)\theta_i-\sum_i[P,\theta_i]B\theta_i .
+\]
+The first difference is the preceding argument with $PB$ in
+place of $B$. It carries an additional $d$ by the spectral support.
+In the last sum the output supports overlap $O(\ell)$ times.
+Each Hilbert--Schmidt norm is bounded by
+$C h^{-1/2}\sqrt d\,g_i$ by \eqref{eq:basic} and \eqref{eq:Bnorm}.
+This proves \eqref{eq:C} without summing nonlocal projections of
+the separate pieces. The same proof applies to $C^*$.
+By the spectral theorem,
+\[
+ \||P|^{1/2} C\|_{\HS}^2\le \|C\|_{\HS}\|PC\|_{\HS}
+       \lesssim \ell^C h^{-1}
+\]
+and likewise for $C^*$. Finally $Q$ commutes with $P$, so
+$\Tr\gamma[P,C]=\Tr U[P,C]$. Pair the last bounds with the
+energy estimate \eqref{eq:energy}. This gives \eqref{eq:localize}.
+\end{proof}
+
+
+\section{Moving the partition through the reference projection}
+
+Partition $E_d$ into the bottom slice $F_h=E_h$ and dyadic
+slices $F_e$ with $e/2<|P|\le e$, up to an immaterial shortening
+at the last scale. One can take the last upper endpoint $d$
+and merge the bottom interval with the next one if necessary.
+All estimates below are unchanged for fixed multiples of the
+endpoint widths. For an operator $Y$ write
+\[
+ N_1(Y)=\|Y\|_{\HS}+\|\zeta_1 h\nabla Y\|_{\HS}
+\]
+where $\zeta_1$ is smooth and identically one around all the
+$S_i$, supported in a larger fixed annulus.
+
+\begin{lemma}\label{lem:moving}
+For every slice,
+\begin{equation}
+ \sum_i\left\{N_1(U\theta_i F_e)^2
+       +N_1([Q,\theta_i]F_e)^2\right\}
+       \lesssim \ell^C h^{-1}/e .
+ \label{eq:moving}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the first expression above the bottom slice, split just after
+$U$ into $1-E_{e/4}$ and $E_{e/4}$. The squared sum of the first
+parts in $L^2$ is bounded by
+\[
+ C\|U(1-E_{e/4})\|_{\HS}^2\lesssim h^{-1+16\sigma}/e
+\]
+by $\sum\theta_i^2\lesssim1$ and \eqref{eq:energy}. For the second
+parts, use $\|U\|_{\op}\le1$ and
+\[
+ \|E_{e/4}\theta_i F_e\|_{\HS}
+       \lesssim e^{-1}\|[P,\theta_i] F_e\|_{\HS}
+       \lesssim h^{-1/2}e^{-1/2}g_i .
+\]
+At the bottom slice simply use
+$\|\theta_i E_h\|_{\HS}\lesssim h^{-1}\|\theta_i\|_2$
+by the local Weyl bound. At every scale
+$\sum_i\||P|^{1/2} U\theta_i F_e\|_{\HS}^2
+\lesssim h^{-1+16\sigma}$. The local form estimate
+$\|\zeta_1 h\nabla f\|_2\lesssim\|(1+|P|)^{1/2}f\|_2$
+from I gives the claimed gradient control.
+
+For $[Q,\theta_i]F_e$ the two spectral signs are opposite.
+In a spectral representation with output $p$ and input $q$
+the ratio $(1+|p|)^{1/2}/|p-q|$ is bounded by $C/e$ for
+$|q|\ge e/2$ on these pairs. Use \eqref{eq:basic} and the
+local form estimate again. On the bottom slice the same argument
+works on the output $|p|>2h$, and the remaining output costs at
+most $C\|\theta_i E_h\|_{\HS}$ in the graph norm of
+$(1+|P|)^{1/2}$ by splitting the two input signs.
+This proves \eqref{eq:moving}.
+\end{proof}
+
+Define scalar functions
+\[
+ H_i(x)=\operatorname{tr}_{\rm spin}
+       \left(\theta_i B\theta_i\gamma-\gamma\theta_i B\theta_i\right)
+              (x,x)-\theta_i(x)^2 L_B(x).
+\]
+In kernel products with $U$ this notation means the pairing of
+a row and a column in $L^2$, defined almost everywhere. By expanding
+$\gamma=Q+U$, each term of $H_i$, up to a sign, adjunction and
+complex conjugation, is a diagonal of one of the forms
+\begin{equation}
+    U\theta_i B'\theta_i,\qquad [Q,\theta_i]B'\theta_i ,
+    \qquad B'=B\ \text{or}\ B^* .
+ \label{eq:errors}
+\end{equation}
+Consequently
+\begin{align}
+ \sum_i (\|H_i\|_2^2+\|h\nabla H_i\|_2^2)
+       &\lesssim h^{-4}\ell^C,\notag\\
+ |H_i(x)|&\lesssim h^{-3}\quad\text{on }S_i,\qquad
+ H_i=0\quad\text{off }S_i .
+ \label{eq:H}
+\end{align}
+For the first line insert $F_e$ before $B'$. Pair the row of the
+first factor with the column of $F_e B'$ at the observation
+point. Its uniform norm is at most $C h^{-3/2}\sqrt e$ by
+Lemma~\ref{lem:column}. The squared sum of the row norms in
+$L^2$ is at most $C\ell^C h^{-1}/e$ by Lemma~\ref{lem:moving}.
+For a derivative use the same estimates, allowing a fixed power
+of $\ell$ for differentiating the last multiplier. Sum the
+$O(\ell)$ slices. The product rule holds by approximation in
+the indicated row and column norms. The pointwise estimate
+instead uses the unprojected good-set rows of $U,Q$, of norm
+at most $C h^{-3/2}$ by the density bounds of I, and
+Lemma~\ref{lem:column} at $e=d$.
+
+The error functions therefore satisfy
+\begin{equation}
+ \left|\sum_i\int(D-c_i)H_i\dd x\right|\lesssim h^{-1+\sigma}.
+ \label{eq:errorsum}
+\end{equation}
+Indeed use \eqref{eq:scalar} and apply Cauchy--Schwarz with
+\eqref{eq:bi} and \eqref{eq:H}, integrating the divergence
+by parts in each good open set. For $|a_1|^2$ use the second
+line of \eqref{eq:H}. The integrations by parts are valid at fixed
+parameters by the local $H^2$ regularity of the density and its
+positive lower bound on these supports.
+
+
+\section{The contribution of the local constants}
+
+\begin{lemma}\label{lem:constant}
+For every smooth compactly supported scalar $b$ on the working
+annulus,
+\begin{equation}
+ \left|\int b L_B\dd x\right|\lesssim h^{-2}\|\nabla b\|_1 .
+ \label{eq:L1}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The two spectral supports in \eqref{eq:B} are separated at scale
+$d$. There is an operator $Y=E_d Y E_d$ with
+\[
+ [P,Y]=BQ-QB,\qquad \|Y\|_{\op}\lesssim 1/d .
+\]
+Indeed choose a smooth compactly supported function of two variables
+equal to $1/(u-v)$ near $\supp\alpha\times\supp\beta$.
+Apply its absolutely convergent Fourier series on a fixed larger
+box to the left and right spectral variables $P/d$ on $BQ-QB$,
+and divide by $d$. The terms are left and right unitary factors
+times $BQ-QB$. The assertions follow by \eqref{eq:Bnorm} and
+the joint spectral theorem. The analogous Hilbert--Schmidt bound
+holds with $\|B\|_{\HS}$ in place of its operator bound.
+
+The diagonal of $[P,Y]$ is a divergence. The multiplication terms
+cancel and the kinetic terms give
+\[
+ L_B(x)=-\frac h2\dv_x
+ \left[\operatorname{tr}_{\rm spin}
+        (h\nabla_x-h\nabla_y)Y(x,y)\big|_{y=x}\right] .
+\]
+Here the divergence differentiates the restricted diagonal.
+Its vector field in brackets is bounded by
+$C d^{-1}(h^{-3/2}\sqrt d)^2=C h^{-3}$ by the local spectral
+rows and their scaled derivatives on both sides of $Y$.
+Local smoothness of the finite-energy spectral rows justifies
+the identities, or they follow by their smooth finite-rank
+approximations on a compact interior region. Integrating by parts
+proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use Lemma~\ref{lem:energy-localize}. On each support the weak
+commutation with $P+D$ from I, Lemma~2, gives
+\begin{align*}
+ \Tr\gamma[P,B_\theta]
+  &=-\sum_i\Tr\gamma[D-c_i,\theta_i B\theta_i]\\
+  &=-\sum_i\int(D-c_i)\big(\theta_i^2 L_B+H_i\big)\dd x .
+\end{align*}
+For fixed $h$ the kernels with compact endpoint cutoffs are smooth
+on good open sets by the bounded spectral supports and the local
+elliptic estimates. Finite smooth separated sums converge there
+through two derivatives, and $D$ is locally $L^2$. Thus the weak
+identity applies also to these kernels, as in
+\emph{Response beyond the Fermi diameter}, \S2.
+By \eqref{eq:errorsum} the second terms cost $O(h^{-1+\sigma})$.
+In the remaining terms write
+\[
+ \sum_i(D-c_i)\theta_i^2=\zeta^2\xi^2(D-c_0)-c .
+\]
+Use Lemma~\ref{lem:constant} and \eqref{eq:c} to absorb the last
+term. This proves \eqref{eq:main}.
+\end{proof}
+
+\head{Scope.}
+The formula applies to all fixed support separations after division
+by $d$. Smooth two-variable amplitudes on separated rectangles
+can be treated by a Fourier expansion after rescaling the two
+variables by $d$, since the bounds above use only finitely many
+derivatives. This result controls the nonlinear error around the
+reference projection. The evaluation of $L_B$ on opposite spectral
+signs is a separate problem. In particular the pressure argument
+alone does not give a sharp-ball exchange comparison.
+\end{document}

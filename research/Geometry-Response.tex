@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Spherical layers and local spectral windows},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Spherical layers and local spectral windows}{title}
+\noindent{\color{navy}\LARGE\bfseries Spherical layers and local spectral windows\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A uniform three-dimensional calculation including tangential rays\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\negli}{O(h^\infty)}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cA}{\mathcal A}
+
+\section{A diagonal formula with two energy widths}
+
+Let $P=-h^2\Delta/2+V$ with the neutral unit-charge Thomas--Fermi
+potential in three dimensions, and let $h\downarrow0$. Work on a
+fixed compact annulus $\cA$ with fixed enlargements away from the
+origin. We use the short-time construction of the preprint,
+\texttt{source/en/local.md} (B1), \S\S4 and 7, and the smooth
+spectral localization of \texttt{Sharp-Exchange.tex} (S), \S6.
+All kernel formulas through Section~\ref{sec:Fourier} are per spin.
+Write $r=|x|$, $n=x/r$ and $\cE_x(p)=|p|^2/2+V(r)$.
+
+For a one-variable profile $a$ put
+\[
+ K_a(x,y)=a(P)(x,y),\qquad
+ \cK_a(x,z)=(2\pi)^{-3}\int_{\R^3} e^{iz\cdot p}
+                                   a(\cE_x(p))\dd p .
+\]
+For a bounded measurable function $F$ on the line define
+\begin{align}
+ I_{a,b}(F)(x)&=\int_{\R^3} K_a(x,y)K_b(y,x)F(|y|)\dd y ,\notag\\
+ J_{a,b}(F)(x)&=h^{-3}\int_{\R^3}
+    \cK_a(x,z)\cK_b(x,-z)F(r-hz\cdot n)\dd z .
+ \label{eq:pair}
+\end{align}
+Thus $I$ is the diagonal with a spherical multiplier, and $J$ uses
+a tangent plane and the potential at the observation point.
+Both are radial. All estimates include one scaled radial derivative,
+with the shorthand $\|u\|_*=\sup_{\cA}(|u|+|h\partial_r u|)$.
+No smoothness of $F$ is required. Let $\av t=(1+t^2)^{1/2}$.
+
+\begin{theorem}\label{thm:pair}
+Fix $0<\kappa<1$ and put $s_*=h^{1-\kappa}$. Let $\alpha,\beta$
+range over bounded smooth families supported in a fixed compact
+interval. Take $d_0>0$ sufficiently small given that interval and
+the enlarged annulus.
+\begin{enumerate}
+ \item For $s_*\le e\le d\le d_0$ set
+ $a(E)=\alpha(E/d)$, $b(E)=\beta(E/e)$. Then
+ \begin{equation}
+ \|I_{a,b}(F)-J_{a,b}(F)\|_*
+ \lesssim h^{-2}e\min\{\|F\|_\infty/d,\ \|F\|_1/h\}.
+ \label{eq:pair-low}
+ \end{equation}
+ \item Fix $B>0$. For $1\le M\le h^{-B}$ set
+ $a(E)=\alpha(E/M^2)$ and take either the same $b$ as in part 1
+ with $s_*\le e\le d_0$, or $b=\beta$ with $e=1$. Then
+ \begin{equation}
+ \|I_{a,b}(F)-J_{a,b}(F)\|_*
+       \lesssim h^{-2}e M\|F\|_\infty .
+ \label{eq:pair-high}
+ \end{equation}
+\end{enumerate}
+One may interchange $a,b$. The bounds use finitely many profile
+seminorms at fixed $\kappa,B$. They do not require spectral
+separation. The $L^1$ norm is in the one-dimensional variable.
+\end{theorem}
+
+For a sharp step part 1 gives at most $C h^{-2}$ since $e\le d$.
+For a layer of $L^1$ norm $O(h)$ it gives the same error even
+after division by $d$. In part 2 multiplication by $M^{-2}$
+leaves an error $O(h^{-2}e/M)$. These are the sizes needed
+before pairing with the scalar pressure in the interior of
+the atom. The proof works throughout the set of directions,
+including the rays tangent to the sphere.
+
+\section{The short-time shell}
+
+Put $\rho=|x-y|$ and $t=\rho/h$. In a fixed small neighbourhood
+of zero energy write
+\[
+ k_E(x)=\sqrt{2(E-V(r))},\qquad s_E(x,y)=
+                   \operatorname{dist}_{k_E^2 dx^2}(x,y)
+\]
+for the local geodesic length in a convex neighbourhood. All
+formulas involving $s_E$ use $\rho$ small. The ratio
+$L_E=s_E/\rho$ is smooth in $x,\rho,\omega=(y-x)/\rho$ down
+to $\rho=0$, with value $k_E(x)$ there. Indeed the inverse
+exponential coordinates are $\rho$ times a smooth vector
+nonzero at zero, by Taylor expansion. In particular
+$\partial_E L_E=1/k_E(x)+O(\rho)$ is positive.
+
+\begin{lemma}\label{lem:shell}
+Let $a(E)=\alpha(E/d)$ with $s_*\le d\le d_0$. For $\rho$ below
+a fixed positive constant,
+\begin{equation}
+ h^3 K_a(x,y)
+ =\int a(E)\left[\frac{k_E(x)}{2\pi^2}
+           \sinc(s_E(x,y)/h)+R_E(x,y)\right]\dd E+\negli .
+ \label{eq:shell}
+\end{equation}
+Here $\sinc u=\sin(u)/u$ by continuous extension. The term in
+brackets integrated against $a$, and the integrated remainder
+alone, satisfy respectively
+\begin{equation}
+ C_N d\,\av t^{-1}\av{dt}^{-N},\qquad
+ C_N d(h+\rho)\av t^{-1}\av{dt}^{-N}
+ \label{eq:kernel}
+\end{equation}
+as absolute bounds, also after either scaled endpoint derivative.
+For $t\ge1$ one can choose
+\[
+ R_E=\frac{\rho}{t}\sum_{\epsilon=\pm1}
+              e^{i\epsilon s_E/h}c_\epsilon(x,\omega,\rho,t,E)
+\]
+where $c_\epsilon$ and each fixed number of derivatives in
+$x,\omega,E,\rho$ and $t\partial_t$ are bounded. The same
+symbol statement holds for the entire bracket with $\rho/t$
+replaced by $1/t$. Any prescribed finite orders of estimates can
+be used by increasing the order of the construction.
+\end{lemma}
+
+\begin{proof}
+Insert a fixed spectral cutoff $\psi$ equal to one on a slightly
+larger energy interval and still in a nonzero momentum band.
+An even smooth time cutoff $\theta$ equals one near zero and
+vanishes outside the short interval of B1. Use the local density
+\[
+ D_E(x,y)=\frac{h^3}{2\pi h}
+ \int e^{iE\tau/h}\theta(\tau)
+       \big(e^{-i\tau P/h}\psi(P)\big)(x,y)\dd\tau .
+\]
+Its integral against $a$ differs from $h^3K_a$ by $\negli$.
+Indeed the omitted time weight has $L^1$ norm bounded by
+$C_N(h/d)^N$ by the decay of $\widehat\alpha$. Compact spectral
+rows on the annulus, also with scaled endpoint derivatives, cost
+only fixed powers of $h^{-1}$. The same reasoning with a single
+row gives a negligible error in $L^2$ of the other variable.
+For any fixed small separation, the kernel row on the complement
+of that neighbourhood is negligible in $L^2$, including a scaled
+first derivative on the annular end. For this last assertion
+one can shorten the time support before applying the propagation
+construction of B1, \S7. The errors with prescribed endpoint
+derivatives are made small to any requested power by taking the
+transport expansion sufficiently far. The region reached in that
+time from the input annulus stays in its smooth enlargement.
+This argument applies in both orientations.
+
+For the local formula use the phase and amplitude of B1, \S4
+with the additional phase $E\tau$. Take $s=s_E(x,y)$,
+$u=s/h$ and use $y=\exp_x^{k_E^2 dx^2}(s\Omega)$.
+By symmetry we can use $x$ as the input. Change $\tau$ to
+$s v$. The phase in the four integration variables $(v,p)$ is
+$u$ times
+\[
+ \frac{\Phi(sv,y,p)-x\cdot p}{s}+Ev ,
+\]
+and the time measure contributes $u\,\dd v/(2\pi)$.
+On the large-$|v|$ tail the momentum gradient is bounded below
+by $c|v|$ since the local momenta stay away from zero. The
+integration by parts of B1, \S4.2, gives rapid decay in $u$,
+uniform in $s$ including zero. There is no pole at $v=0$.
+For a fixed number of $s,x,E,\Omega$ and $u$ derivatives only
+fixed polynomial losses in $1+|v|$ and $u$ arise, and these
+are absorbed by further integrations. The expansion is used
+with $h=s/u$ in the smooth amplitudes.
+
+On the remaining compact domain there are two critical points.
+At $s=0$ they are $(\pm k_E^{-2},\pm k_E\Omega)$, with absolute
+Hessian determinant $k_E^{-2}$. At small $s$ they continue
+smoothly, with critical values exactly $\pm1$ by the endpoint
+action at energy $E$. B1, \S4.3, now gives signed exponentials
+$e^{\pm iu}$ times symbols of order $-1$ in $u$ with uniformly
+bounded parameter derivatives. The change of order from the
+step calculation there is the factor $u$ in the time measure.
+Explicitly the local quadratic-phase integral is $u^{-2}$ times
+an integral of the Fourier transform of a smooth compact
+amplitude against $e^{-iQ(\eta)/(2u)}$ for a fixed quadratic
+form $Q$. Derivatives $u\partial_u$ preserve its bounds, by
+weighted Fourier integrability. A rapidly decreasing remainder
+can be included in either symbol. No differentiation of a sharp
+spectral cutoff in energy has been used.
+
+At $s=0$ with $u$ fixed the time integral is the frozen energy
+density by Fourier inversion, since the cutoff $\psi$ is one
+on the shell. Its value is
+\[
+ (2\pi)^{-3} k_E(x)
+        \int_{S^2}e^{iu\Omega\cdot\omega'}\dd\omega'
+       =\frac{k_E(x)}{2\pi^2}\sinc u .
+\]
+The tail argument just given permits this passage to zero.
+Subtract the value at $s=0$ with $u$ held fixed. Taylor's
+formula on the two symbol amplitudes gives $s$ times symbols
+of order $-1$. Returning to $\rho,t$ uses $s=\rho L_E$ and
+$u=t L_E$, with $L_E$ bounded above and below. This proves the
+specified representation for $t\ge1$, allowing a fixed compact
+overlap in $u$. For bounded $t$ one can instead set $\tau=hv$
+and $y=x+h z$. At bounded $z$, momentum integration on the
+tail gives smooth expansions in $h$ with $z$ derivatives.
+The leading term is the shell at $k_E(x)|z|$, differing from
+the displayed geodesic sinc by $O(h)$ also through one scaled
+endpoint derivative. In this statement one uses smoothness of
+$s_E^2$ across the diagonal and the evenness of sinc.
+Thus the remainder is $O(h)$ there.
+
+For $t\ge1$ the scaled endpoint derivatives on the symbols
+cost a bounded factor, since $h/\rho=1/t$, and the phase
+derivatives are bounded. In the energy integral rescale by
+$d$ and integrate by parts for $dt\ge1$, using
+$\partial_E s_E\asymp\rho$ and uniform derivatives of $L_E$.
+This proves \eqref{eq:kernel}.
+\end{proof}
+
+\section{From a sphere to a plane}
+
+Fix $x$ and integrate first on a sphere of radius $r'=|y|$.
+Rotation invariance identifies the kernels by the three
+parameters $r,r',\rho$. For an integrand $H$ of this type,
+\[
+ \int_{|y|=r'} H\,\dd S_y
+ =2\pi\frac{r'}r\int_{|r-r'|}^{r+r'} H\rho\,\dd\rho .
+ \label{eq:surface}
+\]
+On the plane at signed normal displacement $r-r'$ the
+corresponding measure is $2\pi\rho\,\dd\rho$ with the same
+lower endpoint and upper endpoint infinity. The frozen shell
+in \eqref{eq:pair} for $a(E)=\alpha(E/d)$ is exactly
+\[
+ \cK_a(x,z)=\int a(E)\frac{k_E(x)}{2\pi^2}
+                           \sinc(k_E(x)|z|)\dd E .
+\]
+Use a common smooth cutoff to a sufficiently small $\rho$
+in the two integrals. Outside it the true and frozen terms
+are negligible by Lemma~\ref{lem:shell}, Cauchy--Schwarz for
+the true rows, and energy integration for the frozen ones.
+For an $L^1$ estimate on $F$ only, one also needs uniform
+control on spherical slices of the discarded rows. We record
+this detail below.
+
+\head{Remote radial slices.}
+If $|r'-r|$ or the separation of the endpoints is bounded
+below, the local row restricted to that region has $L^2$
+norm $\negli$ with any fixed number of powers of $P$ on the
+other end before restriction. This follows from the same smooth
+spectral localization, multiplying the profile by the energy
+powers. It holds also with an output derivative at $x$.
+Use a smooth separation cutoff with room, and apply the form
+identity to the row $v(y)$ in that region. The negative Coulomb
+potential is form bounded there with polynomial losses at most,
+since
+\[
+ \int |v|^2/|y|\dd y\le 2\|\nabla v\|_2\|v\|_2
+\]
+by Hardy. Testing with the square of the cutoff and absorbing the
+gradient term therefore gives $\negli$ in the ordinary $H^1$
+norm for the cut row. In polar coordinates $r'v(r'\omega)$
+has $H^1(\R_+;\,L^2(S^2))$ norm bounded by a constant times
+that norm, again by Hardy. One-dimensional Sobolev embedding
+bounds all squared spherical row integrals by $\negli$.
+Cauchy--Schwarz on the sphere proves the discarded $L^1$ bound.
+For the frozen kernels the same bound follows by direct
+integration on the parallel plates. Thus all discards in part 1
+may be taken with either norm of $F$.
+
+\head{Taking the radial derivative.}
+Differentiate the integrands first, with the point on the input
+sphere or plate held fixed. On the flat side choose the normal
+$n$ fixed along the output ray and the normal coordinate on
+the plate equal to $r'$. The multiplier is then $F(r')$ on
+both sides. This avoids both differentiating $F$ and having to
+differentiate a moving lower endpoint. Put
+\[
+ z=(r-r')/h,\qquad t=\rho/h,\qquad
+ u=\frac{r'^2-r^2-\rho^2}{2r\rho}.
+\]
+Here $u=n\cdot\omega$ with $\omega=(y-x)/\rho$.
+For polar angles including the two poles, $L_E$ is a smooth
+function of $r,\rho,u$ with bounded derivatives. For example,
+near a pole a smooth rotation-invariant function of the two
+transverse coordinates is a smooth function of their squared
+length. This follows by restricting to one transverse diameter
+and Taylor expanding the resulting even function to any required
+order, with differentiated remainders. The squared length is
+$1-u^2$. Thus
+\begin{align}
+ L_E&=k_E(r)+\rho\,b_E(r,\rho,u),\qquad
+ |\partial_\rho^j u|_{r,r'\ {\rm fixed}}\le C_j\rho^{-j}
+                     \quad(j\ge1),\notag\\
+ \partial_\rho s_E\big|_{r,r'\ {\rm fixed}}
+             &=k_E(r)+O(\rho),\qquad
+ \partial_r \rho\big|_{y\ {\rm fixed}}
+             =\frac{r-r'}{\rho}+O(\rho).
+ \label{eq:slopes}
+\end{align}
+The last identity follows from
+$\partial_r\rho=(r^2-r'^2+\rho^2)/(2r\rho)$.
+Derivatives of the estimates in $E$ and fixed numbers of
+$\rho\partial_\rho$ at fixed $r,r'$ satisfy the corresponding
+bounds. In particular $\partial_r s_E|_y=k_E(r) z/t+O(\rho)$.
+The frozen derivative of the action is also $k_E(r)z/t+O(\rho)$,
+including differentiation of $k_E(r)$.
+
+For $t\ge1$ write the signed shell terms with exponentials
+removed and a factor $t^{-1}$ taken out. The resulting amplitudes
+are bounded, including after $h\partial_r$ on the original
+kernels. Their differences from the flat counterparts are
+$O(\rho+h)$ with all the fixed energy and $t\partial_t$
+derivatives at fixed $r,r'$ used below. Indeed the main
+undifferentiated factors differ by $k_E/L_E-1=O(\rho)$.
+For the differentiated terms use \eqref{eq:slopes}, retaining
+the derivative of $t^{-1}$ on both sides. Its relative
+contribution is $-(\partial_r\rho)/t$, whose difference from
+the flat one is $O(\rho/t)$. Differentiation of $k_E/L_E$
+costs $O(h)$ after scaling. The remainder in
+Lemma~\ref{lem:shell} costs $O(\rho+h)$ in these amplitudes.
+For $t\le1$ all the corresponding direct kernel differences
+after energy integration are $O(h)$ times the width. For the
+radial derivative at small $t$ use the smooth bounded-$z$ shell
+expansion of that lemma and the even sinc, or
+\eqref{eq:slopes} for $t>0$ followed by a limit.
+
+\section{The two signs of the phase}
+
+We prove part 1 of Theorem~\ref{thm:pair}. Divide each energy
+measure by its width and change the radial and surface measures
+to $\dd z$ and $t\,\dd t$. The common prefactor of the normalized
+integrals is $2\pi h^{-3}de$. We will show that for each fixed
+$z$ the error in the inner integral is bounded by
+\begin{equation}
+ C(h/d)\av{dz}^{-2}.
+ \label{eq:onez}
+\end{equation}
+The part $t\le1$ is covered by the previous section. For
+$t\ge\max(1,|z|)$ the measure after taking out both shell factors
+is $\dd t/t$. The distance cutoff can be kept in all amplitudes.
+An amplitude error, including $r'/r-1=O(\rho)$, costs at most
+\[
+ C_N\int_{\max(1,|z|)}^\infty
+                  ht\av{dt}^{-N}\frac{\dd t}t
+     \lesssim (h/d)\av{dz}^{-2}.
+\]
+Here integration by parts in the normalized energy of width $d$
+supplies $\av{dt}^{-N}$ as in the shell lemma.
+
+It remains to compare the spherical and plane phases in the
+products. Let $E,E'$ be the two energies and interpolate linearly
+between the two actions
+\[
+ \Phi=s_E\pm s_{E'},\qquad
+ \Phi_0=\rho(k_E(r)\pm k_{E'}(r)),\qquad
+ \Phi_v=(1-v)\Phi_0+v\Phi .
+\]
+The simultaneous negative signs give the same estimates.
+Differentiating in $v$ supplies the factor
+$i(\Phi-\Phi_0)/h$. All interpolated phases still give arbitrary
+decay $\av{dt}^{-N}$ on integration in the normalized energy
+$E/d$, since the derivative with respect to $E$ has one sign
+and size comparable to $\rho$.
+
+For the difference of actions one has
+\[
+ |(\Phi-\Phi_0)/h|\lesssim h d\, t^2 .
+\]
+This follows by subtracting $b_E$ and $b_{E'}$ in
+\eqref{eq:slopes}, since both energies have modulus at most
+a constant times $d$. The bound persists after any fixed number
+of normalized energy derivatives. The resulting integral of
+$C_N h d\,t^2\av{dt}^{-N}\dd t/t$ satisfies \eqref{eq:onez}.
+
+For the sum of actions the factor is only $O(ht^2)$, with the
+same bounds under a $t\partial_t$ derivative. But now, at fixed
+$r,r'$ and for the chosen small distance cutoff,
+\begin{equation}
+ |\partial_t(\Phi_v/h)|\ge c>0,\qquad
+ |(t\partial_t)^j\partial_t(\Phi_v/h)|\lesssim_j 1 .
+ \label{eq:fast}
+\end{equation}
+In this differentiation $\rho=ht$. These claims follow from
+\eqref{eq:slopes} and hold uniformly in $v$ with bounded
+derivatives of the inverse slope in the normalized energies.
+Integrate by parts once in $t$ before the energy integrations,
+keeping the lower endpoint $T=\max(1,|z|)$. The amplitude with
+the measure included is $O(ht)$ and its derivative after
+division by the phase slope is $O(h)$. These bounds persist
+under the required normalized energy derivatives. Now integrate
+in energy at the endpoint and inside the integral. The total
+cost is
+\[
+ C_N hT\av{dT}^{-N}
+      + C_N h\int_T^\infty \av{dt}^{-N}\dd t
+ \lesssim (h/d)\av{dz}^{-2}.
+\]
+This proves \eqref{eq:onez} also for the terms obtained by
+differentiating the original kernels. Finally,
+\[
+ \int_{\R}\av{dz}^{-2}|F(r-hz)|\dd z
+       \le C\min\{\|F\|_\infty/d,\ \|F\|_1/h\}.
+\]
+Restoring the prefactor proves \eqref{eq:pair-low}.
+
+\section{Fixed and high energies}
+
+For $a(E)=\alpha(E/M^2)$ use the smooth local calculus with
+semiclassical parameter $\hbar=h/M$ and potential $V/M^2$.
+On the enlarged annulus all potential derivatives are bounded
+uniformly in $M$. For nearby endpoints the result is
+\begin{equation}
+ h^3 K_a(x,y)=\cK_a(x,(x-y)/h)
+                  +O_N\big(M^3\hbar\av{Mt}^{-N}\big)+\negli .
+ \label{eq:large}
+\end{equation}
+The leading term is bounded by $C_N M^3\av{Mt}^{-N}$.
+These bounds allow either endpoint derivative scaled by $\hbar$.
+For clarity, the local smooth spectral construction of B1, \S7,
+applies to $\hbar$ and $V/M^2$ with uniform constants. Insert a
+smooth extension away from the enlarged annulus by the localized
+resolvent comparison there. For the extended operator the first
+symbol is $\alpha(|p|^2/2+V/M^2)$ at the output point, followed
+by positive powers of $\hbar$ with smooth compact momentum
+coefficients. This follows also by solving the symbol equation
+for the resolvent, starting with
+$(|p|^2/2+V/M^2-\lambda)^{-1}$ and applying
+$-i\hbar p\cdot\nabla_x-\hbar^2\Delta_x/2$ to the preceding
+terms. Integration against an almost analytic extension of
+$\alpha$ replaces the higher inverse powers by derivatives of
+$\alpha$. For each fixed order, integration by parts in momentum
+gives arbitrary decay in $\rho/\hbar$ on the finite terms.
+The arbitrarily high order remainder is controlled through
+fixed endpoint derivatives as in B1. Changing the momentum to
+$Mp$ yields \eqref{eq:large}. The same localization gives rapid
+$L^2$ decay off a fixed neighbourhood for the row with its local
+derivative. All polynomial losses in $M$ are harmless in the
+arbitrary-order remainders under $M\le h^{-B}$.
+
+Use the same comparison of spherical and planar measures as
+before. Up to an arbitrary-order error, the large factor has
+bounds $C_N M^3\av{Mt}^{-N}$ after normalization by $h^3$.
+Replacing it by its planar version costs an extra factor
+$C\hbar\av{Mt}$ in these bounds, also for $\hbar\partial_r$.
+Indeed its leading Fourier integral is radial in the displacement
+and the only change in the distance derivative is $O(\rho)$
+by \eqref{eq:slopes}. For the bounded second factor normalized
+by $h^3$ the bounds, including $h\partial_r$, are $Ce$ and
+$Che\av t^3$ for its size and its difference from the planar
+version. When $e=1$ this is \eqref{eq:large} at $M=1$.
+For a small $e$ apply Lemma~\ref{lem:shell}, comparing the
+phases by the direct bound $|s_E-k_E(r)\rho|/h\lesssim ht^2$.
+No decay from the second energy is needed.
+
+The relative measure error is $O(\rho)$. A derivative scaled
+by $h$ on the large factor can cost $M$. Therefore the total
+error for either quantity in $\|\cdot\|_*$ is at most
+\[
+ C_N h^{-3} M^3 e\, hM
+       \int_0^\infty t^2\av{Mt}^{-N}\dd t\,\|F\|_\infty
+       \lesssim h^{-2} e M\|F\|_\infty .
+\]
+We used $|z|\le t$ in the inner normal integration and increased
+$N$ first. This proves part 2. Interchange of $a,b$ follows by
+the symmetry of scalar spectral kernels under transposition and
+by evenness of both frozen momentum symbols.
+\hfill$\square$
+
+\section{The exact flat expression}\label{sec:Fourier}
+
+For a product $m(\lambda,\mu)=a(\lambda)b(\mu)$ write
+$I_m=I_{a,b}$, $J_m=J_{a,b}$. We will also use smooth
+two-variable profiles compact on the indicated energy rectangles,
+after scaling each variable by its own width. Expand the rescaled
+profile in a Fourier series on a larger fixed rectangle and multiply
+the factors by fixed smooth cutoffs equal to one on the projected
+supports. The coefficients have arbitrary polynomial decay.
+All estimates above grow at most polynomially in the Fourier
+indices. Hence the theorem holds for such $m$, with finitely
+many seminorms of the rescaled profile. In operator language
+$I_m(F)$ is the per-spin diagonal of the joint spectral multiplier
+with the output energy first,
+\[
+ \iint m(\lambda,\mu)\dd E_P(\lambda)\,F(|x|)\,\dd E_P(\mu),
+\]
+where $E_P$ denotes the spectral measure of $P$.
+
+\begin{cor}\label{cor:flat}
+Let $F(r)=f((r-r_*)/h)$ on the whole line, with $f$ bounded.
+In the convention $\widehat f(K)=\int e^{-iKt}f(t)\dd t$,
+\begin{equation}
+ J_m(F)(x)=\frac{h^{-3}}{(2\pi)^3}
+ \int_{\R} e^{iK(r-r_*)/h}\widehat f(K)
+  \int_{\R^3}m\big(\cE_x(p+Kn),\cE_x(p)\big)\dd p\,
+                      \frac{\dd K}{2\pi}.
+ \label{eq:Fourier}
+\end{equation}
+The formula allows the distributional Fourier transform.
+For $f=\one_{t<0}$ and $m$ supported off $\lambda=\mu$,
+one may use $i/K$ as an ordinary factor on the support.
+With two spins the diagonal of a scalar operator is multiplied
+by two.
+\end{cor}
+\begin{proof}
+First take a product and a Schwartz function. Fourier inversion
+of the normal profile and integration in the three displacement
+variables impose output momentum $p+Kn$ and input momentum $p$.
+This gives the stated factors of $2\pi$ in \eqref{eq:Fourier}.
+At fixed energies and $h$ the frozen momentum integrals define
+a smooth compact test of $K$, so the formula extends to bounded
+functions by distributional pairing, and then to the above Fourier
+series. For the negative step, $iK\widehat f=-1$ since
+$f'=-\delta_0$. Energy separation excludes a neighbourhood of
+$K=0$ for compact momentum sets. This also explains why no
+constant-mode term occurs in that case.
+\end{proof}
+
+\head{Range of the calculation.}
+The two smooth windows may approach zero energy and may have
+different widths down to $h^{1-\kappa}$. In a commutator with
+$\one_{P<0}$ an endpoint carrying the spectral jump must still
+be separated into smooth pieces and a remainder. The estimates
+here do not by themselves bound that remainder. Nor do they
+identify a pressure for the kinetic minimizer. Those questions
+require the separate spectral and variational estimates.
+
+\end{document}

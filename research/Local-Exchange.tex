@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Spatial exchange at fixed interacting density},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Spatial exchange at fixed interacting density}{title}
+\noindent{\color{navy}\LARGE\bfseries Spatial exchange at fixed interacting density\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A local comparison for ordered pairs, fractional occupations and Fock exchange\par}
+\medskip
+
+\noindent\textbf{Status.} This proposed argument is conditional on two companion research drafts, both dated 20 December 2026. It requires independent review together with their analytic inputs. OpenAI Codex assisted with the derivation and checks.
+
+\section{Which density is compared?}\label{sec:statement}
+
+Use the neutral atom in Hartree units and the conventions of the \href{https://github.com/sunyrain/Large-Z-Exchange/tree/74891cc}{17 December preprint}. Denote the companion drafts \textit{The ensemble correction without spherical averaging} by N and \textit{The linear term in exchange for the neutral Thomas--Fermi potential} by S. Neither a spherical average of the interacting state nor a choice of uniquely occupied orbitals is required.
+
+Let $n$ be the spin-summed spatial density of any interacting atomic ground-state ensemble. Among all $Z$-electron ensembles at $n$ minimize first the kinetic energy, then the repulsion on that set of minima. For \emph{any} such successive minimizer $\Psi$ let $p_\Psi(u,v)$ be its spin-summed ordered pair density. For physical positions $u,v$ set
+\begin{align}
+ d_\Psi(u)&=\frac12\int\frac{n(u)n(v)-p_\Psi(u,v)}{|u-v|}\dd v-c_x n(u)^{4/3},\notag\\
+ d_G(u)&=\frac12\int\frac{\|G(u,v)\|_{\HS}^2}{|u-v|}\dd v-c_x n(u)^{4/3},
+ \qquad c_x=\tfrac34(3/\pi)^{1/3}.
+ \label{eq:densities}
+\end{align}
+Here $G$ can be any one-body kinetic minimizer at $n$ or the one-body matrix of the physical ground-state ensemble. The matrix norm in the second formula sums both spin indices. Integrating the first line over $u$ gives $-E_x[n]-L[n]$, with $E_x$ defined by the right derivative at fixed density and $L[n]=c_x\int n^{4/3}$. We attach the pair contribution to the first electron. The pair density in the first line belongs to the successive minimum at zero coupling. No claim is made about replacing it by the interacting pair density at full coupling.
+
+Write $h=Z^{-1/3}$, $x=u/h$ and
+\[
+ F_Z(x)=Z^{-2}d_\Psi(hx)\quad\text{or}\quad Z^{-2}d_G(hx),\qquad
+ f_h=h^2\mathcal D_h^V.
+\]
+The latter is the scaled density for the doubly occupied negative projection $Q$ of the neutral TF potential as in S. In particular $f_h(x)=Z^{-2}d_Q(hx)$, with $d_Q$ using its own density in the LDA term. The factor $Z^{-2}$ incorporates the volume change and division of the energy by $Z$. Define the relative derivative bound
+\[
+ [w]_m=\max_{0\le j\le m}\sup_{x\ne0}|x|^j|\nabla^j w(x)|
+\]
+for smooth real weights on punctured space. For $m=1$ allow locally Lipschitz weights with the derivative bound in the essential supremum sense.
+
+For the averaging in our result fix a nonnegative smooth density of integral one on real $3$ by $3$ matrices $T$, supported in the unit Frobenius ball and depending only on the Frobenius norm. Let $\mathcal S_\epsilon$ average the pushforwards by $x\mapsto(I+\epsilon T)x$, $0<\epsilon<1/2$. Thus it preserves integrals, is positive, contracts $L^1$ and mixes only points at distance at most $\epsilon |x|$ from the input $x$.
+
+\begin{theorem}[Proposed local comparison]\label{thm:main}
+Under the inputs specified in Section~\ref{sec:inputs} there are $\delta,\tau,\delta'>0$ such that uniformly over the choices above
+\begin{align}
+ \left|\int w(x)(F_Z-f_h)(x)\dd x\right|&\le C[w]_1 Z^{-\delta},\label{eq:weak}\\
+ \int_{|x|\le K h^2}|F_Z-f_h|\dd x&\le C Z^{-\delta},
+       \qquad K=h^{-1/1000},\label{eq:core}\\
+ \|\mathcal S_{Z^{-\tau}} F_Z-f_h\|_1&\le C Z^{-\delta'}.\label{eq:strong}
+\end{align}
+The estimate \eqref{eq:strong} uses the strong expansion in S, \S10. The first two conclusions use N and the underlying preprint estimates alone.
+\end{theorem}
+
+The result for $d_G$ with smooth test functions follows fairly directly from the weighted first-order estimate of the preprint. For $d_\Psi$ a new point arises. The neutral total integral only controls pair fluctuations against \emph{equal} ball indicators. A spatial test function places a different multiplier on one of the two legs. We prove a mixed particle--hole estimate near the nucleus and a Fourier estimate for a commutator of ball averages elsewhere. In particular we keep the negative variance term, even when its untruncated integral alone would not be finite.
+
+\section{Inputs and the active covariance}\label{sec:inputs}
+
+In physical coordinates put $B=B(z,t)$, $F_B=\one_B$, $n_B=\int_B n$ and
+$\dd\mathfrak b=c_{\rm ball}t^{-5}\dd z\,\dd t$ for the positive measure giving
+$\int F_B(u)F_B(v)\dd\mathfrak b=1/|u-v|$. Use the averaging in N, \S5, on any given $\Psi$. Constant spin rotations, conjugation and particle-wise phase changes on components of $\{n>0\}$ preserve the full spin-summed position probabilities. Thus $p_\Psi$ is unchanged. In this section let $\gamma$ be the resulting one-body matrix, $A=\one_{(0,1)}(\gamma)$ and $\eta=A\gamma$. The full and empty orbitals can be removed from the pair correction.
+
+For real bounded multipliers $U,V'$ define the symmetric bilinear form
+\[
+ D(U,V')=\iint U(u)V'(v)
+ [n(u)n(v)-\|\gamma(u,v)\|_{\HS}^2-p_\Psi(u,v)]\dd u\dd v .
+\]
+Write $D_B=D(F_B,F_B)$. Polarizing N, \S5, or expanding the ordered pair identity gives
+\begin{align}
+ D(U,V')&=Q_A(U,V')-\Re\langle T(U),T(V')\rangle,\label{eq:variance}\\
+ Q_A(U,U)&=\|(A-\eta)^{1/2} U\sqrt\eta\|_{\HS}^2,\qquad
+ T(U)=\big(\widehat{AUA}-\langle\widehat{AUA}\rangle\big)\Psi_{\rm act}.
+ \notag
+\end{align}
+A hat means summing over the active electrons and $\Psi_{\rm act}$ denotes a purification of their state. Use the complex linear extension of $T$ in Fourier formulas. It is bounded on $L^\infty$ at fixed $Z$ and continuous in the strong sense on bounded pointwise convergent sequences. These assertions follow by compression and fixed particle number. No uniform bound on the total rank of $A$ is assumed. The same identity without active compression holds using all particles and $1,\gamma$ in place of $A,\eta$.
+
+\head{Quantitative inputs from N.}
+Throughout, $E$ denotes a bound $C Z^{1-\delta_0}$ for some sufficiently small fixed $\delta_0>0$. Constants can change and $\delta_0$ can be decreased finitely many times before summing. All assertions are uniform over the physical ensemble and the successive minimizer. We record the precise inputs used here.
+
+\begin{enumerate}
+\item On a measurable good region $\mathcal G$ the active projection obeys
+\[
+ I_{\mathcal G}=\int \|A F_B\one_{\mathcal G} A\|_{\HS}^2\dd\mathfrak b\le E .
+\]
+This is the final estimate on the principal and secondary pieces of N, \S13. Finite truncations there bound the positive integral for the full active space.
+\item The complement $\mathcal H$ consists of a ball of radius $O(K/Z)$, the exterior beyond a radius comparable with $K Z^{-1/5}$, and exceptional subsets on intermediate annuli. For those nonnuclear sets $L_j$ there are lengths $s_j$, with $L'_j$ their $2s_j$-neighbourhoods, such that
+\[
+ \sum_j\left(s_j^{-1}\int_{L_j} n+\int_{L'_j} n^{4/3}\right)\le E.
+\]
+These are the smallest-scale and exterior estimates in N, \S\S7, 9, 12--13. The exterior uses $s_j$ a small fixed fraction of its inner radius.
+\item The nuclear estimates of N, \S12, give $\int_{r\le C K/Z}n\lesssim K^{3/2}$, $r=|u|$. We will use the same local argument also with $K$ replaced by $K'=K^2$ for larger balls. Its margins are verified below.
+\item We use the weighted bound (L1) from the preprint, uniform for a fixed finite number of derivatives on rescaled annuli, the absolute quadratic bounds (W5), (W6) and the endpoint estimates in N, \S12. The summation in that section saves a power of $Z$.
+\end{enumerate}
+
+We will also use
+\begin{equation}
+ \int |D_B|\dd\mathfrak b\le E .
+ \label{eq:absolute-D}
+\end{equation}
+Indeed N, \S13, bounds the integral of the positive part by summing nonnegative pointwise upper bounds. The integral of $D_B$ itself is nonnegative by the constrained rounding argument of the preprint's constrained-search chapter, \S3. This proves \eqref{eq:absolute-D}. Each of the original three terms defining $D$ is integrable in the ball formula at fixed $Z$ by finite energy.
+
+\head{Retained balls.}
+Discard balls meeting the nuclear set with $t<s_0=K^2/Z$. Also discard any remaining ball meeting an $L_j$ with $t<s_j$ and $n_B<1$. Call the retained family $\mathcal R$. For any $|w|\le1$ we have
+\begin{align}
+ \int_{\mathcal R}\big[Q_A(wF_B,wF_B)+Q_A(F_B,F_B)+\|T(F_B)\|^2\big]\dd\mathfrak b
+ &\le E .\label{eq:kept}
+\end{align}
+Indeed
+\[
+ Q_A(wF_B,wF_B)\le
+ 2\|A F_B\one_{\mathcal G} A\|_{\HS}^2+2\int_{B\cap\mathcal H} n .
+\]
+For the first term expand the squared norm after finite truncation and use $|w|\le1$ in the two-position integral. Pass to the full positive projection, or factor through $F_B\one_{\mathcal G}A$ on both sides. For the second use $A\le1,\eta\le\gamma$. On retained balls the nuclear contribution costs $O(s_0^{-1}K^{3/2})=O(Z K^{-1/2})$. For $t\ge s_j$ the cost is at most $C s_j^{-1}\int_{L_j} n$. On the remaining retained balls meeting $L_j$ use $n_B\ge1$ and
+\begin{equation}
+ \int_{B\subset L'_j}\min(n_B,n_B^2)\dd\mathfrak b\le C\int_{L'_j}n^{4/3}.
+ \label{eq:maximal}
+\end{equation}
+This is the maximal-function bound in N, \S13, with parameter one. Finally use \eqref{eq:variance} and \eqref{eq:absolute-D}.
+
+On the discarded nonnuclear balls there is already an absolute estimate for the mixed deficit. For $|w|\le1$,
+\[
+ |D(wF_B,F_B)|\le 2n_B^2+|D_B|.
+\]
+In fact the absolute value is bounded by the direct term plus the two nonnegative subtracted terms, with the latter summing to $n_B^2-D_B$. Use $n_B<1$, \eqref{eq:maximal} and \eqref{eq:absolute-D}. The remaining discarded balls require the next argument.
+
+
+\section{Mixed particle and hole estimates}\label{sec:mixed}
+
+\begin{lemma}\label{lem:mix}
+Take any fixed-particle-number ensemble with one-body matrix $\gamma$. In this lemma $D$ uses that ensemble's ordered pairs. Put $H=\one_{\gamma\ge1/2}$, $J=1-H$ and
+\[
+ m=\Tr F_B H,\qquad
+ b=\Tr F_B[H(1-\gamma)+J\gamma].
+\]
+For $0\le U,V'\le F_B$ and $b\le1$,
+\begin{equation}
+ D(U,V')\le C\min\{n_B^2,n_B(1+\sqrt{n_B})\sqrt b\}.
+ \label{eq:mixed}
+\end{equation}
+This upper bound holds for two different multipliers without a bound on the second moment of the number of low particles.
+\end{lemma}
+
+\begin{proof}
+The first bound follows by positivity. Write $U=\sum_i |u_i\rangle\langle u_i|$ using the columns of $\sqrt U$ in any orthonormal basis, and similarly $V'=\sum_j |v_j\rangle\langle v_j|$. The sum of squared norms of $Hu_i$ is at most $m\le2n_B$. Each of the sums of $\|a^*(Hu_i)\Psi\|^2$ and $\|a(Ju_i)\Psi\|^2$ is at most $b$, with identical bounds for the $v$'s. We use annihilation and creation operators on a purification. All estimates hold first for truncated column sets with upper bounds from the complete ones.
+
+The direct term less exchange changes by at most $C n_B b$ on replacing $\gamma$ by $H$. Indeed the trace norm of $F_B(\gamma-H)F_B$ is at most $b$ and the traces of the two positive compressions are at most $2n_B$. Expand the two products and apply the trace ideal bound. For the ordered pair term form the array of vectors
+$\{a(v_j)a(u_i)\Psi\}_{ij}$. Its squared norm is the pair expectation by the canonical anticommutation relations. Split into the four arrays $HH,HJ,JH,JJ$ according to the projections applied to the two columns. The $HH$ array has norm at most $m$ and its squared norm is bounded below by the direct term less exchange of $H$, minus $C m b$.
+
+For this last bound take $p=Hu_i$, $q=Hv_j$. Orthogonalize $q$ against $p$ to get $q_\perp$, omitting zero vectors. The deficit of the joint occupation from $\|p\|^2\|q_\perp\|^2$ is at most
+\[
+ \|q_\perp\|^2\|a^*(p)\Psi\|^2+\|p\|^2\|a^*(q_\perp)\Psi\|^2 .
+\]
+This is the union bound on the two commuting hole projections. The second term is at most
+$2\|p\|^2\|a^*(q)\Psi\|^2+2\|q\|^2\|a^*(p)\Psi\|^2$.
+Summing proves the claim. The mixed arrays each have norm at most $\sqrt{m b}$ by moving the low annihilator to the right and using $\|a(p)\|\le\|p\|$.
+
+The $JJ$ norm could be large. Its cross product with $HH$ is the only remaining one needed, since the norm squared of the sum of the other three arrays is nonnegative. Define
+\[
+ C_v=\sum_j a^*(Jv_j)a(Hv_j)=\mathrm d\Gamma(JV'H).
+\]
+The cross product is $\sum_i\langle C_v a(Hu_i)\Psi,a(Ju_i)\Psi\rangle$. Cauchy--Schwarz over $j$ and the mixed bound give
+\[
+ \sum_i\|C_v^* a(Hu_i)\Psi\|^2\le m^2 b .
+\]
+Moreover $[C_v^*,C_v]=\mathrm d\Gamma(HV'JV'H-JV'HV'J)\le m$ on fermionic space. Indeed the trace of the first positive one-body term is at most $\Tr H(V')^2\le m$, and second quantization of a positive trace class operator has norm at most its trace on exterior space. This also applies to partial column sums. Thus
+\[
+ \sum_i\|C_v a(Hu_i)\Psi\|^2\le m^2(1+b),\qquad
+ |\langle HH,JJ\rangle|\le m\sqrt{b(1+b)} .
+\]
+The column limits are justified by the fixed particle number, strong convergence of the bounded partial frame sums and the displayed square sums. Combining these bounds proves \eqref{eq:mixed}.
+\end{proof}
+
+\head{Why this bound is one-sided.}
+Take two disjoint families of $j$ orthonormal orbitals supported inside and outside $B$ respectively, and mix their completely filled determinants with probabilities $p=j^{-2}$ and $1-p$. The mean in $B$ is $jp=1/j$, and the same is true of the low-particle defect $b$. Nevertheless the ordered pair count in $B$ is $j(j-1)p$, giving
+$D_B=-j(j-1)p(1-p)\to-1$.
+Thus even the absolute deficit on a single ball cannot be bounded by a constant times $n_B^2$ for general ensembles. We use the integral sign information \eqref{eq:absolute-D} when passing to absolute estimates.
+
+\head{Application to nuclear balls.}
+In applying Lemma~\ref{lem:mix} we always use the averaged \emph{full} ensemble and its full one-body matrix $\gamma$ from Section~\ref{sec:inputs}. It has exactly the spin-summed pair density $p_\Psi$ of the original successive minimum. Thus we estimate $D$ first in full space. We return to the active compression only by the identity \eqref{eq:variance} with this same $D$.
+
+Let $k=K$ or $K^2$, $R=k/Z$, $s=k^2/Z$. On balls contained in $|u|\le C s$ the estimates from N, \S12, are
+\begin{equation}
+ b\le C h^{1/16},\qquad
+ \int_{|u|\le C s} n\le C k^3,\qquad
+ \int_{|u|\le C s} n^{4/3}\le C Z k^{9/2},\qquad
+ \int_{|u|\le C R}n\le C k^{3/2}.
+ \label{eq:nuclear}
+\end{equation}
+For both choices of $k$ use the same window $Z^2 h^{1/2}$ and outer multiplier radius $Z^{-1}h^{-1/3}$ in (V). The local defect is bounded by $C(k^{5/2}h^{1/12}+h^{1/2+3\sigma})\le C h^{1/16}$ using the power $\sigma$ of E. This controls $b\le2\Tr F_B\gamma(1-\gamma)$. The local mass and kinetic argument is unchanged, with $O(Z^2 k^6)$ in the localized kinetic estimate.
+
+For $0\le w\le1$ the bound \eqref{eq:mixed} applies to $wF_B,F_B$ and to $(1-w)F_B,F_B$. Their deficits add to $D_B$, so
+\[
+ |D(wF_B,F_B)|\le |D_B|+C\min\{n_B^2,k^{3/2} h^{1/32}n_B\}
+\]
+on these balls. By splitting into positive and negative weights the same holds with a fixed factor for $|w|\le1$. For balls meeting $|u|\le C R$ with $t<s$, use the maximal bound in N, \S13, in the form
+\[
+ \int_{B\subset\{|u|\le C's\}}\min(n_B^2,\alpha n_B)\dd\mathfrak b
+ \le C \alpha^{2/3}\int_{|u|\le C's}n^{4/3}.
+\]
+With $\alpha=k^{3/2}h^{1/32}$ this costs at most $C Z h^{1/48} k^{11/2}\le E$ even for $k=K^2$. Together with \eqref{eq:absolute-D} this treats all discarded nuclear balls and proves the same small-ball estimate on the enlarged nuclear region.
+
+\head{Arbitrary bounded weights on the enlarged nuclear region.}
+For $k=K^2$ and any $0\le U\le\one_{|u|\le C R}$, we claim
+\begin{equation}
+ \|T(U)\|^2\le C(k^{3/2}+R E).
+ \label{eq:compressed}
+\end{equation}
+For every ball of radius comparable with $R$ containing the support region, decompose $F_B=U+(F_B-U)$. Applying \eqref{eq:mixed} to the remaining three terms yields
+\[
+ -D(U,U)\le |D_B|+C k^{3/2}(1+k^{3/4})h^{1/32}.
+\]
+Indeed such balls have mass $O(k^{3/2})$. Average over centres in $|z|<R$ and radii in $[(C+2)R,(C+3)R]$, a family of $\mathfrak b$ measure comparable with $R^{-1}$. Use \eqref{eq:absolute-D} and $Q_A(U,U)\le\int U^2 n$ to get \eqref{eq:compressed}. It extends to signed weights by splitting into two parts and using the squared triangle inequality.
+
+Suppose $|w|\le1$ is supported in $|u|\le C K^2/Z$. For $t\ge s$ the family of balls meeting this support has measure $O(s^{-1})$. Thus
+\[
+ \int_{t\ge s}\|T(wF_B)\|^2\dd\mathfrak b
+ \le C s^{-1}(k^{3/2}+R E)\le E
+\]
+after enlarging the constant. Use Cauchy--Schwarz in \eqref{eq:variance} and \eqref{eq:kept} on retained balls of these sizes. All other balls have been treated above. Consequently
+\begin{equation}
+ \int |D(wF_B,F_B)|\dd\mathfrak b\le E
+ \qquad\text{for any such nuclear weight}.
+ \label{eq:core-mixed}
+\end{equation}
+No derivative of the nuclear weight was used.
+
+
+\section{Multiplying a vector distribution inside a ball}\label{sec:commutator}
+
+For a linear map $T$ on bounded scalar functions as in \eqref{eq:variance}, set
+\[
+ \mathcal J_T(w)=\int\|T((w-w(z))F_B)\|^2\dd\mathfrak b,\qquad
+ \chi_b(t)=\min(1,t^2/b^2).
+\]
+The following inequality is independent of particle number, the active space and the ensemble. It applies also after replacing $T(U)$ by $T(vU)$ for any fixed bounded $v$.
+
+\begin{lemma}\label{lem:commutator}
+For $w(x)=w_0(x/b)$, $w_0$ supported in the unit ball with derivatives through order eight bounded by one,
+\begin{equation}
+ \mathcal J_T(w)\le C\int\chi_b(t)\|T(F_B)\|^2\dd\mathfrak b .
+ \label{eq:commutator}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Dilation reduces to $b=1$, replacing $T$ by its dilate. Let
+\[
+ m(p)=\int_{|u|<1} e^{-ip\cdot u}\dd u
+ =4\pi\frac{\sin q-q\cos q}{q^3},\qquad q=|p|.
+\]
+In particular $|m(p)|+|\nabla m(p)|\lesssim(1+q)^{-2}$. Write
+$\widehat T(p)=T(e^{-ip\cdot u})$.
+For fixed $t$ the Fourier transform in $z$ of $T(F_B)$ is $t^3 m(tp)\widehat T(p)$. This identity follows weakly against any vector by scalar Fubini on the position variables. Indeed matrix elements of $T$ against unit vectors are finite complex measures of uniformly bounded variation at fixed particle number, by Cauchy--Schwarz on each particle's position integral. The corresponding measures of $U\mapsto T(vU)$ are obtained by multiplying by $v$ and still have finite variation. The right side is square integrable in $p$, so the identity also holds in the vector-valued Plancherel sense. The Fourier transform of the difference in $\mathcal J_T(w)$ is
+\[
+ \frac{t^3}{(2\pi)^3}\int\widehat w(k)
+ \big(m(tp)-m(t(p-k))\big)\widehat T(p-k)\dd k.
+\]
+The bound $|\widehat w(k)|\lesssim(1+|k|)^{-8}$ follows from the eight derivatives. By Cauchy--Schwarz in $k$ and Plancherel, $\mathcal J_T(w)$ is bounded by $C\int J(p)\|\widehat T(p)\|^2\dd p$ with
+\[
+ J(p)=\int\frac{\dd k}{(1+|k|)^8}
+       \int_0^\infty t\,|m(t(p+k))-m(tp)|^2\dd t .
+\]
+The right side of \eqref{eq:commutator} has the same integral with weight a positive constant times
+$H(p)=\int_0^\infty t\min(1,t^2)|m(tp)|^2\dd t$.
+
+For $0<q\le2$, $H(p)\gtrsim q^{-2}$ by integrating over $1\le tq\le2$, and
+$J(p)\lesssim q^{-2}$ using $\int t|m(tp)|^2\dd t=Cq^{-2}$ and the local integrability of $|p+k|^{-2}$. For $q>2$, the same change of variables gives
+\[
+ H(p)\gtrsim q^{-4}\log(2+q).
+\]
+Indeed on the interval $1\le u\le q$ the integral of $u^3|m(u)|^2$ grows at least logarithmically, by the subintervals with $|\cos u|\ge 1/2$ for $u\ge4$ and a fixed positive contribution on $[1,2]$.
+
+In $J$ restrict first to $|k|\le q/2$. The difference is bounded by
+$C\min(1,t|k|)(1+tq)^{-2}$. Integrating in $k$ and then splitting the $t$ integral at $1/q,1$ gives
+\[
+ C\int_0^\infty t\min(1,t^2)(1+tq)^{-4}\dd t
+ \lesssim q^{-4}\log(2+q).
+\]
+On $|k|>q/2$ integrate the upper bound $C(q^{-2}+|p+k|^{-2})$ with the weight $(1+|k|)^{-8}$. This costs $O(q^{-7})$ by scaling and the local integrability at $k=-p$. Thus $J\le C H$ almost everywhere. All squared estimates can first be used on finite $t$ intervals before taking limits.
+\end{proof}
+
+
+\subsection{Two obstructions for the ball estimate}\label{sec:sharp}
+
+Even for a single active electron, the power two in $\chi_b$ cannot be increased, and one cannot control the left side using only the supremum of $w$. Both assertions concern Lemma~\ref{lem:commutator} on general active ensembles. They impose no conclusion about the existence of a stronger atomic argument.
+
+Use two orthogonal spin states with spatial probability densities $\rho_\pm$, taking occupation $1/2$ on each orbital. A scalar multiplier compresses diagonally. Up to a fixed unit vector, the fluctuation map is the signed measure
+$T(U)=\int U(\rho_+-\rho_-)/2$. The examples below have smooth compactly supported orbitals of finite kinetic energy. Fix $b=1$.
+
+\head{Sharp power.}
+Choose a probability density $\varphi$ equal to the square of a smooth bump in $|x|<1/8$ and set
+\[
+ c_N=\int\varphi(x)\cos(Nx_1)\dd x,\qquad
+ \rho_\pm=\varphi\big[1\pm(\cos(Nx_1)-c_N)/4\big].
+\]
+Take a fixed smooth $w$ supported in the unit ball and equal to $c x_1$ on $|x|\le1/2$ for some small nonzero $c$. For $t<1/8$ the commutator on all contributing balls is the convolution with a first moment of the ball, up to sign and a fixed factor. Its Fourier magnitude is $|c|t^4|m'(tq)p_1/q|$ times $|\widehat T(p)|$, using radial notation $q=|p|$. The transformed measure has mass bounded below in a fixed small ball about $N e_1$, since $c_N$ decays faster than any power and $\widehat\varphi(0)=1$. There
+\[
+ \int_0^{1/8}t^3 |m'(tq)|^2\dd t
+ =q^{-4}\int_0^{q/8}u^3|m'(u)|^2\dd u
+ \gtrsim N^{-4}\log N.
+\]
+Indeed $m'(u)=4\pi\sin(u)/u^2+O(u^{-3})$ for $u\ge1$. This gives the same lower bound for $\mathcal J_T(w)$.
+
+For any $\beta>2$ the weight $\min(1,t^\beta)$ in the right side of \eqref{eq:commutator} would give a Fourier multiplier at most $C_\beta \min(q^{-2},q^{-4})$ by splitting the integral at $1/q$ and one. Since $\widehat T$ is a linear combination of two translates of a Schwartz function and a rapidly small multiple of that function, the resulting bound is $O_\beta(N^{-4})$. Near $p=0$ use local integrability of $q^{-2}$ and rapid decay of the translates. This contradicts the lower bound.
+
+\head{Rapidly varying weights.}
+For $0<a<1/10$ take $\rho_\pm$ in disjoint balls of radius $a/4$ about $\pm a e_1$, obtained by translating the same smooth squared bump at scale $a$. Take $|w|\le1$ smooth with opposite constant values $1,-1$ on the two supports. On $|z|\le1/2$, $1<t<2$, we have $T(F_B)=0$ but $|T(wF_B)|=1$. Thus the left side is bounded below independently of $a$. For each $t$, the squared $L^2$ norm in $z$ of $T(F_B)$ is at most $C\min(t^3,a t^2)$ by Jensen's inequality and the volume of the symmetric difference of two translated balls. Integration with $t^{-5}\min(1,t^2)$ gives $O(a(1+|\log a|))$ on the right, tending to zero. This explains the use of spatial regularity in \eqref{eq:weak}.
+
+\section{Localizing the commutator through several scales}\label{sec:iterate}
+
+Only the small mass of exceptional points and the good-region energy enter the following iteration. Write $M(R)=\int_{\mathcal H\cap\{|u|<R\}}n$. The inputs of Section~\ref{sec:inputs} and H\"older give
+\begin{equation}
+ M(R)\le C\big(K^{3/2}+(ZR)^{3/4}\big),\qquad
+ M(\infty)\le C Z^{3/5}K^{3/4}.
+ \label{eq:mass}
+\end{equation}
+For the first inequality the nonnuclear exceptional sets together have $4/3$ power integral $O(Z)$. For the second use this bound up to $R=C K Z^{-1/5}$ and the mass bound $O(R^{-3})$ in Y beyond it. Constants in fixed enlargements below are harmless.
+
+For every $b\ge K^2/Z$ and $B_0\ge b$, \eqref{eq:variance} and the good-region estimate give
+\begin{align}
+ \int_{|z|\le B_0}\chi_b(t)\|T(F_B)\|^2\dd\mathfrak b
+ &\le C E + C b^{-1}M(2B_0)
+       + C\int_{\mathcal H\cap\{|u|>2B_0\}}\frac{n(u)}{|u|}\dd u .
+ \label{eq:local-weight}
+\end{align}
+Use the bound on $Q_A(F_B,F_B)$ in the proof of \eqref{eq:kept} before restricting balls and pay \eqref{eq:absolute-D} once. For $u\in B$ the unrestricted centre volume is $4\pi t^3/3$ and $\int_0^\infty\chi_b(t)t^{-2}\dd t=2/b$. If $|u|>2B_0$ we must have $t>|u|/2$, giving the last term. It is bounded by $C E$, since dyadic summation in \eqref{eq:mass} gives
+\[
+ C\big(K^{3/2}/B_0+Z(ZB_0)^{-1/4}\big)\le C Z K^{-1/2}.
+\]
+The unrestricted version of \eqref{eq:local-weight} costs at most $C(E+b^{-1} M(\infty))$, which is $O(E)$ for $b\ge Z^{-1/3}$.
+
+\begin{prop}\label{prop:frequency}
+For every $b\ge K^2/Z$ and every $w$ as in Lemma~\ref{lem:commutator},
+$\mathcal J_T(w)\le E$ after a fixed enlargement of $C$.
+\end{prop}
+
+\begin{proof}
+For $b\ge Z^{-1/3}$ apply the unrestricted bound and Lemma~\ref{lem:commutator}. For a smaller $b$ set
+\[
+ B_0=4b(Zb)^{1/6}
+\]
+and take $v$ supported in $|u|<B_0$, equal to one for $|u|\le B_0/2$, a fixed smooth profile at that scale. In particular $vw=w$. We have
+\[
+ b^{-1}M(2B_0)\lesssim K^{3/2}/b+ Z(Zb)^{-1/8}
+ \lesssim Z K^{-1/4}\lesssim E.
+\]
+Put $T_v(U)=T(vU)$. For every ball the two exact identities
+\begin{align*}
+ T((w-w(z))F_B)&=T_v((w-w(z))F_B)+w(z)T((v-v(z))F_B),\\
+ T_v(F_B)&=v(z)T(F_B)+T((v-v(z))F_B)
+\end{align*}
+give, by Lemma~\ref{lem:commutator} for $T_v$ and \eqref{eq:local-weight},
+\[
+ \mathcal J_T(w)\le C\big(E+\mathcal J_T(v)\big).
+\]
+The fixed profile of $v$ costs a constant in the next application. Repeating this step takes a uniformly bounded number of iterations. In fact $\log(ZB_0)\ge(7/6)\log(Zb)$, and initially $\log(Zb)\ge2\log K=(\log Z)/1500$. At most $45$ iterations suffice, since $(7/6)^{45}>1000$. Thus the constants introduced on the way to $Z^{-1/3}$ remain independent of $Z$.
+\end{proof}
+
+For such $w$, $\int_{\mathcal R}\|T(wF_B)\|^2\dd\mathfrak b\le E$ by the proposition and \eqref{eq:kept}, writing $w=w(z)+(w-w(z))$. Cauchy--Schwarz in \eqref{eq:variance} gives
+\begin{equation}
+ \int |D(wF_B,F_B)|\dd\mathfrak b\le E
+ \label{eq:mix-global}
+\end{equation}
+after adding the discarded ball estimates. Unlike a comparison of the total integrals, this uses both the spatial multiplier and the absolute value in the ball variables.
+
+
+\section{Transfer to the physical densities}\label{sec:transfer}
+
+We first prove \eqref{eq:weak} with $[w]_m$ on the right and prove \eqref{eq:core}. Take a real physical weight $w$ with $[w]_m\le1$ for a sufficiently large fixed $m\ge8$. This bound is invariant under dilation. Split it into a nuclear cutoff supported in $|u|\le C K^2/Z$, $O(1+\log Z)$ smooth dyadic pieces at scales between $K^2/Z$ and $Z^2$, and an exterior piece. For the first use \eqref{eq:core-mixed}, for the intermediate pieces use \eqref{eq:mix-global} after division by a fixed constant. The exterior piece $w_\infty$ satisfies $\|\nabla w_\infty\|_\infty\lesssim Z^{-2}$. For any $U$ supported on $B$,
+\[
+ \|T(U)\|^2\le Z\int |U|^2 n
+\]
+by Cauchy--Schwarz in particle number and compression. Therefore
+\[
+ \mathcal J_T(w_\infty)
+ \lesssim Z\int \min(1,t^2/Z^4)n_B\dd\mathfrak b
+ \lesssim Z^2/Z^2=1.
+\]
+This suffices in the retained-ball argument, and the discarded estimates only used the supremum. We have proved
+\begin{equation}
+ \left|\int w(u)(d_\Psi-d_\gamma)(u)\dd u\right|
+ =\frac12\left|\int D(wF_B,F_B)\dd\mathfrak b\right|
+ \le C Z^{1-\delta}
+ \label{eq:pair-transfer}
+\end{equation}
+for a positive $\delta$. This also holds for arbitrary bounded weights of norm at most one supported in the enlarged nuclear ball. Fubini follows from the absolute integrability of the direct, Fock and pair terms at fixed $Z$.
+
+For the comparison between $d_G$ and $d_Q$, use the same partition as N, \S12, with intermediate annuli $K/Z\lesssim b\lesssim K Z^{-1/5}$. The weighted expansion on each annulus has two quadratic remainders controlled in absolute integral by (W5), (W6). Its first-order part is the real part of the localized trace of
+$w(K_Q-v_q)(G-Q)$ in (L1). Multiplication by $w$ preserves the fixed derivative bounds on the rescaled cutoff, provided $m$ is at least the finite order required in that estimate. This is why the first-order result transfers to such test functions. The nuclear and exterior comparisons in N, \S12, use absolute integrals. In particular on the ball of radius $K/Z$ the direct absolute difference has the power bound there. Summing as in N gives
+\[
+ \left|\int w(d_G-d_Q)\right|+\int_{|u|\le K/Z}|d_G-d_Q|
+ \le C Z^{1-\delta}.
+\]
+This applies also to the averaged $\gamma$ in \eqref{eq:pair-transfer}. Testing the latter with the sign of $d_\Psi-d_\gamma$ on the small nuclear ball gives the absolute estimate for the pair term by duality. Changing variables and dividing by $Z$ proves \eqref{eq:weak} and \eqref{eq:core}.
+
+
+\section{Reduction to one relative derivative}\label{sec:lip}
+
+We refine the preceding proof to allow any locally Lipschitz $w$ away from the origin with $[w]_1\le1$, taking the essential supremum of the weak derivative. Two different estimates at the local wavelength are needed for this. Keep the physical length $b$, and put
+\[
+ b_+=KZ^{-1/5},\quad k^2=\min(Z/b,b^{-4}),\quad
+ \lambda_b=(bk)^{-1},\qquad H_b^0=b^{-1}\lambda_b^{-2}.
+\]
+Thus $\lambda_b$ denotes the local parameter called $h$ in N, \S7. We first treat the pair comparison. For one intermediate cutoff at radius $b\ge K^2/Z$, write $w$ for the localized weight so that $|w|+b|\nabla w|\le C$. Let $v$ be a nonnegative smooth cutoff equal to one in a fixed enlargement of this support, both contained in annuli of radii comparable with $b$. Put
+\[
+ s=b\lambda_b\quad (b<c_0 b_+),\qquad
+ s=b_+^2\quad (b\ge c_0 b_+),\qquad \mu=s/b,
+\]
+where $c_0>0$ is fixed small enough to keep the first set of enlarged annuli away from the exceptional exterior. In either case $\mu=o(1)$ uniformly. Write $\rho_\eta$ for the spin-summed density of the fractional part $\eta$ in physical units and $\mathfrak D(a)=\iint a(u)a(y)/|u-y|\dd u\dd y$.
+
+\begin{lemma}\label{lem:two-bounds}
+On each such annulus we have
+\begin{equation}
+ \int_{t\ge s}\|T(v F_B)\|^2\dd\mathfrak b\le E,
+ \qquad \mu^2\mathfrak D(v\rho_\eta)\le E .
+ \label{eq:two-bounds}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first bound we can replace $v$ by $v(z)$ at the cost of $\mathcal J_T(v)\le E$ using Proposition~\ref{prop:frequency}. Use \eqref{eq:absolute-D} and the bound on $Q_A$ from \eqref{eq:kept}. The good term is admissible. For $b\ge c_0 b_+$ the exceptional term costs at most $C b_+^{-2}M(\infty)\lesssim Z K^{-5/4}$. At smaller $b$, exceptional points near $\supp v$ are in the sets $L_j$ with $s_j\asymp s$. Their cost is bounded by $C\sum_j s_j^{-1}\int_{L_j}n$. Points outside a fixed enlargement require $t\gtrsim\max(b,|u|)$, so their cost is bounded using \eqref{eq:mass} as in \eqref{eq:local-weight}.
+
+For the second bound, Hardy--Littlewood--Sobolev and interpolation give
+$\mathfrak D(a)\lesssim\|a\|_1^{2/3}\int |a|^{4/3}$. Since $\rho_\eta\le n$, the case $b\ge c_0 b_+$ follows at once from Y as extended in N, \S12, with cost $O(b_+^2 b_+^{-7})=O(Z K^{-5})$. At smaller radii abbreviate $\lambda_b$ by $\lambda$. It suffices to treat the bounded number of intersected annuli of the fixed partition of N, \S13, separately, since their parameters $\lambda_b,H_b^0$ are comparable and the square root of Coulomb energy is subadditive. Use $\epsilon_b$ of N, \S7, on one such annulus. On its exceptional cells the mass and $4/3$ power integral are bounded by
+\[
+ C\lambda^{-1}\epsilon_b,\qquad C H_b^0\epsilon_b
+\]
+respectively, by the smallest-scale estimate in N, \S13. Thus the cost there is $O(H_b^0\epsilon_b(\lambda^2\epsilon_b)^{2/3})\le E$. Cross terms may be bounded by the geometric mean in Coulomb energy.
+
+On the good subset let $a$ be the ordinary density of the active projection $A$ in unit coordinates $u/b$, cut down to this subset within the enlarged annulus. We use the two estimates
+\begin{equation}
+ H_b^0 \lambda^2\|a\|_1\le E,\qquad
+ \|a\|_2^2\le C\lambda^{-4}(1+\epsilon_b)(1+\log Z)^C .
+ \label{eq:active-density}
+\end{equation}
+The first is precisely the mass part of N, \S\S10--11, summed as in \S13. For the second, take a finite set of fractional columns. Apply the two spectral inequalities of N, \S10, to the masked columns $Y$ there, with the first cutoff $\theta_0$. On the retained set $\theta_0=1$ and the density of the columns before the change by $\omega$ is comparable with that after it. For the low band use the first inequality directly. The normalized high-band density is bounded pointwise on the retained set by twice the sum of the full and low densities, each bounded by the unmarked-cell Bessel estimate and the width-one spectral bound, respectively. Thus one power can be removed there before applying the second spectral inequality. With $\rho(Y)$ in N normalized by $\lambda^3$, the resulting upper bound on $\int(\lambda^3 a)^2$ is the sum of $C(e(Y)+d^2|Q'|)$ over the pieces. The energy proposition of N, \S10, and the volume bounds following it give at most $C\lambda^2(1+\epsilon_b)(1+\log Z)^C$. Pass to all columns by monotone convergence.
+
+In these coordinates $\mathfrak D(a)\lesssim\|a\|_1^{4/3}\|a\|_2^{2/3}\lesssim\|a\|_1\|a\|_2$ since the volume is bounded. Consequently
+\[
+ \mu^2\mathfrak D(v\rho_\eta\one_{\mathcal G})
+ \lesssim H_b^0\lambda^2\|a\|_1\sqrt{1+\epsilon_b}\,(1+\log Z)^C .
+\]
+When $\epsilon_b\le1$ use the first bound of \eqref{eq:active-density}. Otherwise use $\|a\|_1\lesssim\|a\|_2$ and $H_b^0\epsilon_b(1+\log Z)^C\le E$ by N, \S7. This proves both bounds.
+\end{proof}
+
+\head{Truncation and multiplication.}
+For $T_v(U)=T(vU)$ the Plancherel formula in Section~\ref{sec:commutator} gives the equivalence
+\begin{equation}
+ \int_{t\ge s}\|T_v(F_B)\|^2\dd\mathfrak b
+ \asymp\int\frac{\|\widehat T_v(p)\|^2}{|p|^2(1+s^2|p|^2)}\dd p .
+ \label{eq:cut-symbol}
+\end{equation}
+In fact direct differentiation gives
+\[
+ \int_y^\infty u|m(u)|^2\dd u
+ =4\pi^2\left(\frac{(\sin y-y\cos y)^2}{y^4}
+                    +\frac{\sin^2 y}{y^2}\right)
+ \asymp (1+y^2)^{-1}.
+\]
+For $y\ge1$ use $\cos^2 y\le 2(\sin y/y-\cos y)^2+2\sin^2 y$. The right side is a constant times the squared dual norm for the completion of smooth compactly supported tests under
+\[
+ \left(\|\nabla f\|_2^2+s^2\|\Delta f\|_2^2\right)^{1/2}.
+\]
+For vector distributions this statement can be applied component by component and summed. Fourier tests supported away from zero are dense on the weighted Fourier side, and their inverse transforms can be cut off at infinity, giving the stated completion.
+
+Let $w_s$ be a smooth convolution of $w$ at physical radius $s$. Its bounds are
+\[
+ |w_s|+b|\nabla w_s|+bs|\nabla^2 w_s|\le C,\qquad
+ |w-w_s|\le C\mu v,\qquad vw_s=w_s .
+\]
+Multiplication by $w_s$ has bounded norm on this completion, by the product rule, $s\le b$ and Hardy's inequality $\|f/|u|\|_2\le2\|\nabla f\|_2$ on the annular support of its derivatives. By duality and \eqref{eq:two-bounds}--\eqref{eq:cut-symbol},
+\[
+ \int_{t\ge s}\|T(w_s F_B)\|^2\dd\mathfrak b\le E.
+\]
+
+\head{Errors below the wavelength.}
+For arbitrary real $U_B$ with $|U_B|\le C\mu vF_B$ one has
+\begin{equation}
+ \int_{\mathcal R}\|T(U_B)\|^2\dd\mathfrak b\le E .
+ \label{eq:residual}
+\end{equation}
+To see this, expand $D$ in the active space as direct term less exchange and ordered pairs. This follows by removing the fully occupied determinant, or by \eqref{eq:variance} for the compressed observables. In this expansion the direct term for $(U_B,U_B)$ is a square. The exchange and pair terms in absolute value are bounded by $C\mu^2$ times the corresponding nonnegative terms at $(vF_B,vF_B)$ because their two-position densities are nonnegative. Their sum there is at most
+\[
+ \left(\int_B v\rho_\eta\right)^2+\|T(vF_B)\|^2 .
+\]
+The integral of the first term times $\mu^2$ is admissible by \eqref{eq:two-bounds}. For the second, use \eqref{eq:kept} and Proposition~\ref{prop:frequency}. The $Q_A(U_B,U_B)$ term obeys the same pointwise bound as in \eqref{eq:kept} with an absolute constant. This proves \eqref{eq:residual}.
+
+For $t\ge s$ apply \eqref{eq:residual} to $(w-w_s)F_B$. For $t<s$ apply it to $(w-w(z))F_B$, which satisfies the required support and size conditions. The $w(z)F_B$ term on retained balls costs at most $C E$. Thus \eqref{eq:mix-global} holds for the Lipschitz weights under consideration. The nuclear and exterior arguments in Section~\ref{sec:transfer} were already valid with this regularity. This proves \eqref{eq:pair-transfer} with one relative derivative.
+
+\head{One derivative in the Fock estimate.}
+Return to the intermediate annuli of the Fock proof, including the first ones at $b\asymp K/Z$, and write $\lambda=\lambda_b$ on each. Use the notation of L in unit coordinates. Mollify a localized Lipschitz weight at scale $\lambda$ to obtain $w_\lambda$. Its first derivative is bounded and its second derivative is $O(1/\lambda)$. The $O(\lambda)$ remainder is admissible even in the linear terms. Indeed on this annulus
+\[
+ \iint_{u\ {\rm in\ annulus}}
+    \frac{\|Q(u,y)\|_{\HS}^2}{|u-y|}\dd y\dd u\lesssim H_b^0\lambda^{-2}.
+\]
+For $|u-y|\le b\lambda$ use $\rho_Q\lesssim k^3$ at both points, and for larger distances use $Q^2=Q$. Apply Cauchy--Schwarz with (W5). For the density term write $q=\rho_Q$ in physical units. On $n\le2q$ the convex remainder in (W6) controls $q^{-2/3}|n-q|^2$, and on $n>2q$ it controls $q^{1/3}|n-q|$. Since $\int q^{4/3}\lesssim H_b^0\lambda^{-2}$ locally, (W6) and Cauchy--Schwarz yield
+\[
+ \lambda\int_{\rm annulus} q^{1/3}|n-q|
+ \lesssim H_b^0(\sqrt{z_b}+z_b).
+\]
+Both costs are summable as in N, \S12.
+
+We verify uniformity of (L1) for $w_\lambda$. In (L2) use a fixed smooth cutoff equal to one near its support to form $A_0$, so the new operator is $A=w_\lambda A_0$. In (L3) only the supremum of the weight is used. Write $A_0=\mathcal B P+\mathcal C$ as in (L4). One further bound on the fixed factor is
+\[
+ \|\lambda\nabla\mathcal B\|\lesssim\Lambda_b .
+\]
+Indeed on each distance annulus $r\gtrsim\lambda$ the derivative on the phase leaves the same amplitude class, and hitting the amplitude costs at most $C\lambda/r$. The transverse oscillatory estimate of L, \S2, therefore gives norm $O(1)$ per annulus. At $r\lesssim\lambda$ the differentiated kernel is bounded by $C\lambda^{-1}r^{-2}$ by the formula for $G(t)$ there, giving norm $O(1)$ by Schur. Differentiation here is weak, with the boundary at zero vanishing by local integrability and the original $O(\lambda^{-2}/r)$ singularity.
+
+Consequently
+$\|[P,w_\lambda]\mathcal B\|\lesssim\lambda\Lambda_b$
+by the product rule, with the input restricted to the same fixed enlarged annulus. This proves (L4) for $A$ with factor $w_\lambda\mathcal B$. For the adjoint we have
+\[
+ \|A^*-A\|\le C\lambda\Lambda_b .
+\]
+In fact the fixed-cutoff estimate in L leaves only $[A_0,w_\lambda]$. On distance scales $r\gtrsim\lambda$, split into the same pairs of cubes as in the transverse estimate. On a pair subtract from $w_\lambda$ on both sides its value at one cube centre. The multipliers now each have norm $O(r)$, while the fixed operator between the cubes has norm $O(\lambda/r)$. Boundedly many partners per cube and summation in $r$ give the bound. At smaller distances use the Lipschitz difference and Schur. This argument never differentiates a rough weight in an oscillatory integral. The adjoint difference can be added to $\mathcal C$ since it has the same endpoint supports. Thus the spectral argument of L, \S3, applies without change, proving (L1) uniformly for the mollified weights. This completes the reduction of \eqref{eq:weak} to $[w]_1$.
+
+\section{Relative spatial averaging}\label{sec:average}
+
+The adjoint of the averaging operator is
+\[
+ \mathcal S_\epsilon^* w(x)
+ =\int w(y)\,(\epsilon|x|)^{-3}
+   \varphi\big((y-x)/(\epsilon|x|)\big)\dd y,\qquad x\ne0 ,
+\]
+where $\varphi$ is the smooth compactly supported probability density of the first column of $T$. Here $T$ again denotes the random matrix in Section~\ref{sec:statement}. Orthogonal invariance gives this formula. Differentiating the density in the integral gives
+$[\mathcal S_\epsilon^* w]_1\le C\epsilon^{-1}\|w\|_\infty$.
+Hence
+\begin{equation}
+ \|\mathcal S_\epsilon(F_Z-f_h)\|_1\le C \epsilon^{-1} Z^{-\delta}.
+ \label{eq:dual}
+\end{equation}
+
+We need a modulus of continuity for averaging the reference term. Write $L=\log(1/h)$. From S, \S10,
+\begin{equation}
+ f_h=h^{-6}W(\cdot/h^2)
+ +\one_{h^2<r<1}K_C+L A_0+B_0+O_{L^1}(h^\nu),
+ \quad K_C=\frac7{96\pi^3 r^3},\quad A_0=\frac{\Delta V}{36\pi^3}.
+ \label{eq:profile}
+\end{equation}
+Here $r=|x|$, $W=\mathcal D_1^{V_C}-\one_{r>1}K_C$, $B_0=\mathcal C_V-\one_{r<1}K_C$ and $V_C=-1/r$. Write $\mathcal E_\epsilon(g)=\|\mathcal S_\epsilon g-g\|_1$. For each linear map used in the averaging, the inverse matrix and the Jacobian are within $C\epsilon$ of the identity and one, respectively. Therefore
+\[
+ \mathcal E_\epsilon(A_0)\le C\epsilon,\qquad
+ \mathcal E_\epsilon(\one_{h^2<r<1}K_C)\le C\epsilon(1+L).
+\]
+The first uses $\int(|A_0|+r|\nabla A_0|)<\infty$ from the TF equation and the bounds on its logarithmic derivative. The second uses homogeneity and the two transition shells at the endpoints.
+
+For $W$, its tail integral is $O(R^{-\beta/2})$ by S, \S10. The Coulomb density $\mathcal D_1^{V_C}$ is bounded and uniformly $1/2$-Hölder by S, Appendix C. Thus the cost on $|x|<R$ for $R\ge2$ is $O(R^3(\epsilon+\sqrt{\epsilon R})+\epsilon(1+\log R))$ including the sharp cutoff of $K_C$. The averaged tail is controlled by the original tail past $R/2$. Taking $R=\epsilon^{-1/10}$ gives $\mathcal E_\epsilon(W)\lesssim\epsilon^{c_1}$ for some $c_1>0$. Averaging commutes with dilations.
+
+The same type of modulus holds for $B_0$ without differentiating an infinite-time orbit integral. Apply \eqref{eq:profile} at an auxiliary parameter $s=\epsilon^{1/40}$. The nuclear representation in S, Appendix C, gives
+$f_s(x)=s^{-6}D_{1,s}(x/s^2)$ with a uniform bound on the supremum and $1/2$-Hölder seminorm of $D_{1,s}$. On $|x|\le 2/s$ its averaging cost is bounded by
+\[
+ C s^{-9}(\epsilon+\sqrt{\epsilon/s^3}).
+\]
+For $|x|>1/s$ the absolute mass is $O(s^3)$ by the large-parameter exterior bound in B2, \S6, summed over dyadic annuli. Therefore $\mathcal E_\epsilon(f_s)$ is bounded by a positive power of $\epsilon$. Moving the other terms in \eqref{eq:profile} to the opposite side and using the preceding estimates gives the same assertion for $B_0$, including an $O(s^\nu)$ error.
+
+We have thus shown, for some $c>0$,
+\[
+ \mathcal E_\epsilon(f_h)\le C\big(h^\nu+\epsilon^c+\epsilon(1+L)\big).
+\]
+Combining with \eqref{eq:dual} and choosing $0<\tau<\delta/2$ proves \eqref{eq:strong}. This completes the proposed Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Consequences and limitations}
+
+\head{A spatial double logarithm.}
+Take $\epsilon=Z^{-\tau}$ as in \eqref{eq:strong}. The three expansions (10.3)--(10.5) in S hold with $f_h$ replaced by $\mathcal S_\epsilon F_Z$ and the \emph{same} constants. For example
+\[
+ \|\mathcal S_\epsilon F_Z\|_1=
+ \frac{25}{36\pi^2}L-\frac7{18\pi^2}\log L+
+ 2C_+-C_{\rm TF}+O(L^{-\delta_1})
+\]
+for some $\delta_1>0$. This follows from the 1-Lipschitz maps to positive part, negative part and absolute value. Each mass for $F_Z$ itself has the corresponding lower bound since averaging is positive and integral preserving. An upper bound of the same precision for the three unaveraged masses is open in this argument. The signed integral is unchanged by averaging, including its constant term and the power error in S.
+
+\head{Signs without averaging.}
+The signed density $F_Z$ itself has ordered regions of opposite sign in the following integral sense, uniformly for the ensembles under consideration.
+\begin{enumerate}
+\item On the nuclear scale,
+\[
+ h^6 F_Z(h^2 z)\longrightarrow \mathcal D_1^{V_C}(z)
+ \quad\text{in local }L^1
+\]
+with power errors by \eqref{eq:core} and S, \S8. Hence some fixed nuclear ball has strictly negative integral in these units, while a larger fixed annulus has positive integral by the Coulomb annulus estimate. In particular the sign change detected by these two integrals does not depend on projecting onto a noninteracting ground state.
+\item On the transition scale $r=L^{-2/3}|z|$, the functions $L^{-2}F_Z(L^{-2/3}z)$ converge against smooth annular tests to
+\[
+ \frac{7}{96\pi^3|z|^3}-\frac{1}{36\pi^3 a^{3/2}|z|^{3/2}} .
+\]
+Indeed \eqref{eq:weak} applies to the dilated test with unchanged derivative bound and S, (10.6), gives the limit. Smooth nonzero nonnegative weights supported just inside and just outside $|z|=a(21/8)^{2/3}$ therefore have opposite signed integrals for all large $Z$. The convergence here becomes local $L^1$ away from zero after applying $\mathcal S_\epsilon$ before the rescaling.
+\item On each fixed TF annulus a nonzero nonnegative smooth weight gives a negative integral for large $Z$ by $\Delta V<0$ and S, (2.1). This remains true at annulus radius $h^{-\theta}$ for sufficiently small fixed $\theta>0$. The reference integral at that scale is bounded above by $-c h^{3\theta}L$ by the last proof in S, and one can choose $\theta<\delta$ so the error in \eqref{eq:weak} is smaller.
+\end{enumerate}
+These assertions give sets of positive measure of the indicated signs. They do not assume continuity or spherical symmetry of the physical densities. The more specific zero locations, derivative and eventual positivity of the far tail proved for the radial projector in S are separate statements. We make no such pointwise claims for the unaveraged physical densities.
+
+
+
+\head{Sharp boundaries at almost all dilations.}
+Let $\rho>0$ be a Lipschitz function on the sphere extended by homogeneity of degree one and put
+\[
+ G_Z(t)=\int_{\rho(x)<t}(F_Z-f_h)(x)\dd x .
+\]
+For any $0<t_1<t_2$,
+\begin{equation}
+ \int_{t_1}^{t_2}|G_Z(t)|\frac{\dd t}{t}
+ \le C_\rho (1+\log(t_2/t_1)) Z^{-\delta}.
+ \label{eq:cumulative}
+\end{equation}
+Indeed test with $w(x)=\int_{t_1}^{t_2}\one_{\rho(x)<t}\sgn(G_Z(t))\dd t/t$. Its supremum costs $\log(t_2/t_1)$ and the relative derivative is bounded by $\|\nabla\rho\|_\infty/\min_{S^2}\rho$. Fubini gives the claim. For example, on $Z^{-C_1}<t<Z^{C_1}$ the set where $|G_Z(t)|> Z^{-\delta/2}$ has logarithmic measure $O_{\rho,C_1}((1+\log Z)Z^{-\delta/2})$. The exceptional set may depend on the ensemble. In particular for any sequence of choices along $Z=2^j$, the bound $|G_Z(t)|\le Z^{-\delta/2}$ holds eventually for almost every fixed $t>0$ by summability.
+
+More generally let $g$ have bounded variation on $\R$. In \eqref{eq:cumulative} one can replace $G_Z(t)$ by the pairing with $g(\log(\rho(x)/t))$, at the cost of a factor $\|g\|_\infty+\operatorname{Var}(g)$. Write $g$ as a constant plus an integral of steps against its finite signed derivative measure, then apply \eqref{eq:cumulative} at the translated logarithmic endpoints. Values at jumps are immaterial by radial integration. This controls the mean over dilations of sharp radial or star-shaped tests. A bound uniform in each individual radius for the atomic densities is still open here.
+
+\head{A small loss of regularity.}
+The same conclusion as \eqref{eq:weak} with a smaller positive power holds for weights of supremum at most one satisfying
+$|w(x)-w(y)|\le (|x-y|/|x|)^\alpha$ for $|x-y|\le |x|/2$, provided $\alpha<1$ is sufficiently close to one. Indeed $\|F_Z\|_1+\|f_h\|_1\lesssim Z^{4/3}$ by \eqref{eq:profile}, the kinetic bound, Hardy--Littlewood--Sobolev and the upper bound on total repulsion by the direct term from constrained rounding. Explicitly $\int n^{4/3}\lesssim Z^{5/3}$ and $\mathfrak D(n)\lesssim Z^{7/3}$. For $\epsilon=Z^{-3}$ the cost of replacing the weight by $\mathcal S_\epsilon^* w$ is $O(Z^{4/3-3\alpha})$. The relative derivative of this replacement is $O(\epsilon^{\alpha-1})$ by subtracting $w(x)$ in the integral with the differentiated kernel. Thus $3(1-\alpha)<\min(1,\delta/2)$ suffices.
+
+\section{A boundary obstruction for general constrained densities}\label{sec:bv}
+
+One might try to remove the derivative requirement in \eqref{eq:weak} using only fixed density, small quadratic error and both successive minima. The following example rules out such an argument even for a single radial step of bounded variation. The constructed densities have open vacuum regions and are not asserted to be atomic ground-state densities. In particular this is not a counterexample under the full hypotheses of Theorem~\ref{thm:main}.
+
+\begin{prop}\label{prop:bv}
+For every sufficiently large even $Z$ there exists a spin-summed density of mass $Z$ with two successive minimizers that are Slater determinants. Denote their one-body projections by $G_0,G_s$ and let $g=d_{G_s}-d_{G_0}$ as in \eqref{eq:densities}. Their common kinetic energy is $O(Z^{7/3})$, their densities are identical, $\int g=0$ and
+\begin{align}
+ Z^{-1}\iint\frac{\|(G_s-G_0)(u,v)\|_{\HS}^2}{|u-v|}\dd u\dd v
+ &\lesssim Z^{-1/16},\notag\\
+ Z^{-1}\left|\int w g\right|&\lesssim [w]_1 Z^{-2/3-3/32},
+ \label{eq:example-smooth}\\
+ Z^{-1}\int_{|u|<Z^{-1/3}}g(u)\dd u&=c_* Z^{1/32}
+ \qquad(c_*>0).
+ \label{eq:example-step}
+\end{align}
+Since the two states are determinants, the same example applies to their ordered-pair densities. The step in \eqref{eq:example-step} is fixed in TF coordinates.
+\end{prop}
+
+\begin{proof}
+Take $R=Z^{-1/3}$, $\ell=Z^{-9/8}$ and fix orthogonal unit vectors $e,e'$. Let $d\in(1,2)$ be the unique solution of
+\[
+ \frac1d=\frac14+\frac1{\sqrt{4+d^2}} .
+\]
+The difference is strictly decreasing with opposite signs at one and two. Take four normalized smooth spatial orbitals, all translates of the same radial bump at scale $\ell/10$, positive in that open ball with zero extension. Their centres are
+\[
+ x_1=(R-\ell)e,\quad x_2=(R+3\ell)e,\quad
+ x_3=(R+\ell)e,\quad x_4=(R+\ell)e+d\ell e'.
+\]
+The supports are disjoint and only the first lies inside radius $R$. Write $J_{ij}$ for the Coulomb integral of the two orbital probability densities. For $i\ne j$ Newton's theorem gives $J_{ij}=|x_i-x_j|^{-1}$. The equation for $d$ gives the exact additive form
+\begin{equation}
+ J_{ij}=(b_i+b_j)/\ell\quad(i\ne j),\qquad
+ (b_1,b_2,b_3,b_4)=
+ \left(\tfrac18,\tfrac18,\tfrac38,\tfrac1{\sqrt{4+d^2}}-\tfrac18\right).
+ \label{eq:additive}
+\end{equation}
+On one site $J_{ii}\ge5/\ell>2b_i/\ell$ by the support diameter.
+
+Fill $(Z-2)/2$ other disjoint spatial bumps with both spins. They can have radii $c Z^{-2/3}$ in $2R<|u|<10R$, on a cubic grid with $c$ sufficiently small. Their total kinetic energy is $O(Z^{7/3})$, and the four small bumps cost $O(\ell^{-2})=O(Z^{9/4})$. On the four distinguished sites use only spin up and occupy the rank-two projection
+\[
+ G_s^{\rm act}=\frac12
+ \begin{pmatrix} I&U_s\\ U_s^{\mathsf T}&I\end{pmatrix},
+ \qquad
+ U_s=\begin{pmatrix}
+ \sqrt{1/2+s}&\sqrt{1/2-s}\\
+ -\sqrt{1/2-s}&\sqrt{1/2+s}
+ \end{pmatrix},\qquad |s|<1/2.
+\]
+All these determinants have local populations $1/2$ at each distinguished site. All attain the von Weizs\"acker kinetic lower bound since the supports are disjoint and the vector of occupied amplitudes has constant direction on each open support.
+
+To check the \emph{second} minimum, every kinetic minimizer at this density is supported on the same collection of spatial orbitals with their two spin directions. Indeed equality in the kinetic lower bound says that the normalized vector of all occupied components has zero weak derivative on each open ball. Thus each occupied component there is a constant times the prescribed bump. This argument uses the one-body matrix of an arbitrary ensemble. The other spatial bumps with population two are therefore filled in both spins with certainty. On the four remaining sites exactly two electrons remain, and their repulsion is a diagonal function of the site counts because all spatial products between different sites vanish. By \eqref{eq:additive} the repulsion for the pair is at least $(b_i+b_j)/\ell$ for every assignment, with equality whenever there is no double occupation. Its expected lower bound depends only on the four given populations. The spin-up determinants never have a double occupation and attain this lower bound. All interactions with the filled orbitals are fixed. This proves successive minimality.
+
+For $s=Z^{-3/32}$ the changed matrix elements are $O(s)$ and confined to off-site blocks. Thus the quadratic integral is $O(s^2/\ell)$ before division by $Z$. On the first ball the changes in squared matrix elements to sites $3,4$ equal $s/4,-s/4$, respectively. Including the exchange factor yields
+\[
+ \int_{|u|<R} g(u)\dd u
+ =\frac{s}{8\ell}\left(\frac12-\frac1{\sqrt{4+d^2}}\right).
+\]
+This proves \eqref{eq:example-step}. The full integral vanishes by equal total repulsion, and $\int|g|\lesssim s/\ell$ by the same off-site calculation. The variation of $w$ on the four balls is $O([w]_1\ell/R)$, proving \eqref{eq:example-smooth}.
+\end{proof}
+
+\head{Review priorities.}
+The quantitative inputs from N and S remain analytic obligations. Within this note the mixed high--low cross term, the full-space ball commutator, the restriction to retained balls, the scale iteration, the two wavelength bounds and the differentiated fixed factor are the steps most sensitive to loss of a power. The ordered-pair argument treats all successive minimizers but uses the preservation of the spin-summed pair density during the averaging in N. No estimate of the interaction correlation energy follows from this procedure.
+
+\end{document}

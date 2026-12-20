@@ -1,0 +1,850 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Particle-hole estimates for the correlation energy of neutral atoms},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Particle-hole estimates for atomic correlation}{title}
+\noindent{\color{navy}\LARGE\bfseries Particle--hole estimates for the correlation\\[3pt]energy of neutral atoms\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A proposed bound below order \(Z^{4/3}\) and a local pair estimate\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The analytic inputs are listed in Section~\ref{sec:inputs}. OpenAI Codex assisted with the derivation and checks.
+
+\section{The physical correlation term}\label{sec:intro}
+
+Consider a neutral nonrelativistic atom with $Z$ spin-$1/2$ electrons and a fixed nucleus of charge $Z$ in Hartree units. Let $n$ be the spin-summed density of any interacting ground-state ensemble $\Psi_{\rm ph}$. For an ensemble $\Psi$ of that density, using a purification when convenient, write $G$ for its one-body matrix, $p$ for the spin-summed ordered pair density and $W_\Psi=\langle W_{ee}\rangle_\Psi$ for its interaction energy. Put
+\begin{align}
+ c_\Psi(x)&=\frac12\int\frac{n(x)n(y)-\|G(x,y)\|_{\HS}^2-p(x,y)}
+                                    {|x-y|}\dd y ,\notag\\
+ C_\Psi&=\int c_\Psi(x)\dd x=U[n]-X[G]-W_\Psi .
+ \label{eq:C}
+\end{align}
+Here $U$ is the direct Coulomb energy and $X$ the positive Fock exchange magnitude, both including the factor $1/2$. Write $E_Z$ for the ground energy, $E_{\rm HF}$ for the Hartree--Fock infimum over determinants and $T_G$ for the kinetic energy of $G$. For the physical ensemble write $G_{\rm ph}$ for its matrix, $T_{\rm ph}$ for its kinetic energy and $W_{\rm ph}$ for its interaction energy.
+
+At fixed density $n$ let $T_s[n]$ be the minimum kinetic energy and $W_*(n)$ the minimum interaction energy among the kinetic minima. The exchange functional given by the right derivative is $E_x[n]=W_*(n)-U[n]$, and the correlation functional at this density is
+\[
+ E_c[n]=T_{\rm ph}+W_{\rm ph}-T_s[n]-W_*(n).
+\]
+The physical pair density in \eqref{eq:C} differs in its definition from the ordered pair density attaining $W_*$. We do not identify $C_\Psi$ with either $-E_c[n]$ or $E_{\rm HF}-E_Z$.
+
+\begin{theorem}[Proposed correlation estimate]\label{thm:main}
+Under the inputs in Section~\ref{sec:inputs}, there is a $\delta>0$ such that uniformly over the physical ensembles
+\begin{align}
+ 0\le E_{\rm HF}-E_Z&\le C_{\Psi_{\rm ph}}\le C Z^{4/3-\delta},
+ \label{eq:hf}\\
+ 0\le T_{\rm ph}-T_s[n]-E_c[n]&\le C Z^{4/3-\delta}.
+ \label{eq:kinetic}
+\end{align}
+The two terms $T_{\rm ph}-T_s[n]$ and $-E_c[n]$ on the left of \eqref{eq:kinetic} are separately nonnegative. For $\Psi=\Psi_{\rm ph}$, and also for any ensemble of density $n$ satisfying
+\begin{equation}
+ 0\le T_G-T_s[n]\le C_{\rm kin} Z^{4/3},\qquad C_\Psi\ge0,
+ \label{eq:class}
+\end{equation}
+one has $C_\Psi\le C Z^{4/3-\delta}$ and, for every real bounded weight locally Lipschitz off the origin,
+\begin{align}
+ \left|\int w(x)c_\Psi(x)\dd x\right|
+ &\le C Z^{4/3-\delta}
+ \big(\|w\|_\infty+\||x|\nabla w\|_\infty\big),\label{eq:local}\\
+ \int |c_\Psi(x)|\dd x&\le C Z^{3/2-\delta} .
+ \label{eq:abs}
+\end{align}
+No spin or spatial averaging is required. The weaker absolute estimate \eqref{eq:abs} permits arbitrary measurable tests of supremum norm at most one.
+\end{theorem}
+
+The constants may depend on $C_{\rm kin}$. In Section~\ref{sec:coupling} we show how the result applies along the entire constrained search with density $n$ and coupling from zero to one, including every minimizing ensemble at positive coupling.
+
+The main gain comes from a choice of which end of a fluctuation to estimate by particle number and which by hole number. Use the spectral subspaces of a fixed reference Hamiltonian even though the one-body matrix need not commute with this reference. On two bands use the energy bound at the larger distance from the Fermi level and a local trace bound at the smaller distance. At radii below one wavelength a second cancellation is needed to keep the small particle count factor in the nonoscillatory error.
+
+\section{Inputs and notation}\label{sec:inputs}
+
+Use the setting and normalization of the
+\href{https://github.com/sunyrain/Large-Z-Exchange/tree/74891cc}{17 December preprint}. We require the global spectral estimates (E), (E2), the localized estimates of O and W, and the power window, conditional screening and one-body summation bounds of the companion draft \textit{The ensemble correction without spherical averaging} (N). The latter are in \S\S3--4, 7, 12 of N. We give the needed local particle argument and cutoff estimates explicitly. In all one-body estimates $\Psi$ is either physical or satisfies \eqref{eq:class}. For these estimates we need only the kinetic part of \eqref{eq:class}. Neither the study of fractional orbitals of constrained minima nor the long-time expansion of the TF projection is an input. For \eqref{eq:abs} we will use the elementary mixed inequality in \textit{Spatial exchange at fixed interacting density} (D), \S3. For \eqref{eq:local} we develop the ball commutator method of D for smooth profiles and prove an estimate with independent first and second derivative scales.
+
+Put $h=Z^{-1/3}$, $K=h^{-1/1000}$. Use the same dyadic partition as in N, \S12, with middle physical radii
+\[
+ K/Z\lesssim b\lesssim K Z^{-1/5}.
+\]
+Endpoints of the middle range can be changed by fixed factors. On such an annulus put
+\[
+ \begin{aligned}
+ B&=b/h, & k^2&=\min(Z/b,b^{-4}),\\
+ \lambda&=(bk)^{-1}=h\max(B^{-1/2},B),&
+ H_b^0&=b^{-1}\lambda^{-2}=Z\min(1,B^{-3}).
+ \end{aligned}
+\]
+Here $\lambda$ is the local semiclassical parameter, at most $C h^{1/2000}$. Write $H$ for the screened TF Hamiltonian and $Q=\one_{H<0}$ including the two spins. Set
+\[
+ J=1-Q,\quad R=G-Q,\quad
+ S_G=Q(1-G)Q+JGJ=R^2+G(1-G).
+\]
+On an annulus pass unitarily to length $b$ and energy $k^2$ and call the rescaled operator $P$. We keep the notation $Q,J,G,R,S_G$. All local trace and density estimates below are in these unit coordinates unless otherwise indicated. The global excess in these units satisfies
+\begin{equation}
+ e=\Tr |P| S_G,\qquad \lambda e\lesssim
+  h^{3\sigma}\begin{cases}\sqrt B,& B\le1,\\ B^5,& B\ge1,\end{cases}
+ \qquad \Tr S_G\lesssim Z^{7/9}
+ \label{eq:global}
+\end{equation}
+by E for some fixed $0<\sigma\le1/18$ as in N, \S3. For \eqref{eq:class}, $\Tr H(G-G_{\rm ph})=T_G-T_{\rm ph}\le C_{\rm kin} Z^{4/3}$ since the potential energies agree. Thus the same bounds hold, including (E2) by its spectral splitting. We may reduce $\sigma$ to use the same exponent in all the bounds.
+
+\head{Localized defects.}
+For any fixed enlarged unit annulus $\mathcal K$ we use nonnegative numbers $z_b$ satisfying
+\begin{align}
+ \int_{\mathcal K}\rho_{S_G}&\lesssim\lambda^{-2} z_b,\notag\\
+ \sum_b H_b^0\big(\sqrt{z_b}+z_b\big)(1+\log Z)^C
+ &\lesssim_C Z^{1-\delta_0}\qquad(\text{each fixed }C)
+ \label{eq:defect}
+\end{align}
+for some $\delta_0>0$. The first line can be enlarged by the local contribution
+\begin{equation}
+ \int_{\mathcal K}(\rho_{J_0 G J_0}+\rho_{Q_0(1-G)Q_0})
+ \lesssim\lambda^{-2} z_b,\quad
+ J_0=\one_{0\le P\le\lambda},\quad Q_0=\one_{-\lambda\le P<0}.
+ \label{eq:near}
+\end{equation}
+
+We include the localization details since the excess of a near-minimizer must be charged at the right length. In physical units for a smooth cutoff $\chi$ let $\bar\chi$ be its smooth complement, $\chi^2+\bar\chi^2=1$, and use
+\[
+ S_\chi(G)=J\chi G\chi J+Q\chi(1-G)\chi Q,\qquad
+ \mathcal D_\chi(G)=\Tr |H| S_\chi(G)
+                 =\Tr H\chi G\chi-\Tr HQ\chi^2 .
+\]
+Take either $\chi=1$ globally, or a smooth annular cutoff equal to one on all needed annuli, with both gradients bounded by $C/b$, using a sine and a cosine. In the latter case
+\begin{equation}
+ \mathcal D_\chi(G)
+ \le\mathcal D_\chi(G_{\rm ph})+
+       C b^{-2}\int_{\supp\nabla\chi\cup\supp\nabla\bar\chi} n
+       +C_{\rm kin} Z^{4/3}.
+ \label{eq:IMS}
+\end{equation}
+This is immediate for physical $G$. Otherwise
+$\bar\chi G\bar\chi+\chi G_{\rm ph}\chi$ is a positive contraction with the same density. Its kinetic energy is at least $T_s[n]$ by representability in the preprint, S, \S3. Apply the localization identity to $G$ and compare kinetic energies, using $T_G\le T_s[n]+C_{\rm kin} Z^{4/3}$. This gives \eqref{eq:IMS}. For either cutoff $u=\chi,\bar\chi$, the reference costs $\mathcal D_u(Q)=\tfrac12\int\rho_Q|\nabla u|^2$.
+
+Use the global cutoff if $B\le h^{-\sigma/20}$. Otherwise use the annular cutoff. Let
+\[
+ \eta_b=\frac{\lambda}{k^2}
+ \big(\mathcal D_\chi(G)+\mathcal D_\chi(Q)+\mathcal D_{\bar\chi}(Q)\big).
+\]
+In the global case $\eta_b=\lambda e$. In the annular case (O2), (W1), the mass bounds and \eqref{eq:IMS} give
+\begin{equation}
+ \eta_b\lesssim B^{5/2}+h B^5 .
+ \label{eq:eta}
+\end{equation}
+Indeed the gradients cost $O(b^{-5})$ in physical units, and the extra kinetic allowance costs $C_{\rm kin}\lambda Z^{4/3}/k^2=C_{\rm kin} h B^5$ in $\eta_b$. Since $B\lesssim h^{-2/5-1/1000}$, this extra term multiplied by $B^{-3}$ is at most $C h^{1/5-2/1000}$.
+
+For $S_b=S_\chi(G)+S_\chi(Q)$, (W0) and its proof give $\chi R^2\chi\le2 S_b$ and $\chi G(1-G)\chi\le S_\chi(G)$, hence $\chi S_G\chi\le3 S_b$. In annulus units split the columns of $\sqrt{S_b}$ at $|P|=a=\lambda/M_b$, where $M_b$ is $M$ of N, \S7, for the global cutoff and $M_b=1$ otherwise. The small band costs at most $C\Tr\one_\mathcal K\one_{|P|\le a}\one_\mathcal K$ since $\|S_b\|\le2$. The remainder costs $C a^{-1}\eta_b/\lambda$. Thus we may use
+\begin{equation}
+ z_b=\lambda^2\Tr\one_\mathcal K\one_{|P|\le a}\one_\mathcal K
+                   +(M_b+1+\log Z)\eta_b .
+ \label{eq:z}
+\end{equation}
+In the global case this obeys \eqref{eq:defect} by the summation in N, \S7. In the annular case use (W2) for the first term and \eqref{eq:eta} for the second. The summation in \eqref{eq:defect} follows because $B^{-3}(1+B^{5/2})\lesssim h^{\sigma/40}$ there and the extra term was estimated above. To get \eqref{eq:near} in the global case split the columns of $J_0\sqrt G$ and $Q_0\sqrt{1-G}$ in the same way. In the annular case (W2) at width $\lambda$ is already included in \eqref{eq:z}.
+
+We will also use
+\begin{equation}
+ y_b=z_b+\lambda e,\qquad
+ \sum_b H_b^0\sqrt{y_b}(1+\log Z)^C\lesssim_C Z^{1-\delta_1}
+ \label{eq:yb}
+\end{equation}
+with some $\delta_1>0$. In fact for $B>1$ the term from \eqref{eq:global} now has weight $B^{-3}B^{5/2}=B^{-1/2}$. Only the square root of the global excess is used in this summation.
+
+\head{Local density.}
+By (W2) on the unit annulus, $\rho_Q\lesssim\lambda^{-3}$ and
+$\rho_{\one_{|P|\le d}}\lesssim\lambda^{-3}d$ for $\lambda\le d\le1$. We also have
+\begin{equation}
+ n\lesssim\lambda^{-3}.
+ \label{eq:n}
+\end{equation}
+Here is a direct argument for the physical matrix. By conditional screening in N, \S4, when electron $i$ is in the enlarged annulus the many-body Hamiltonian minus its ground energy is bounded below in forms by $-\lambda^2\Delta_i/2-C$ on functions antisymmetric in the remaining variables. Inside the TF radius the same bound follows from dropping cross repulsion. It follows that $\Delta n\ge -C\lambda^{-2} n$ weakly there by differentiating a squared norm. On two nested cubes of side comparable with $\lambda$ separated by $a_0\lambda$, $0<a_0\le1$, let $N_1,N_2$ be their particle counts. Test the equation against the square of a one-electron cutoff supported in the larger cube and equal to one on the smaller, with derivative cost $C/(a_0\lambda)$. Summing in $i$ gives at most $C a_0^{-2}\EE N_2$ for the kinetic energy of electrons inside the smaller cube in these units. At fixed outside variables, Neumann eigenvalue counting with spin gives the lower bound $c\EE N_1^{5/3}-C\EE N_1$. Thus $\EE N_1\le C(a_0^{-2}\EE N_2)^{3/5}$. Iterate with gaps comparable with $2^{-j}\lambda$ and use $\EE N_j\le Z$ at fixed $Z$ for the terminal term. The resulting bounded mean and the local subharmonic estimate give \eqref{eq:n}. For the last estimate one may apply the mean-value inequality to $e^{C'y/\lambda}n(x)$ in one extra dimension. This is the first-moment case of the argument in \textit{Sharp boundaries for physical Fock exchange}.
+
+Only the physical equation for the common density is used here. No count moments of a constrained ensemble have been assumed.
+
+\section{Variance without a commuting reference}\label{sec:variance}
+
+Use a bounded nonnegative multiplication operator $F\le1$ and the decomposition $Q+J=1$. Let
+\[
+ a=QFQ,\quad b_1=JFQ,\quad c=JFJ,\qquad
+ A=\mathrm d\Gamma(b_1),\quad B_1=\mathrm d\Gamma(a+c).
+\]
+Define the following scalars and fluctuation,
+\begin{align*}
+ \mu&=\Tr FG,\quad m=\Tr F(G+Q),\quad b_F=\Tr F S_G,\qquad
+ M_F=\mathrm d\Gamma(F)-\mu,\\
+ V&=\|M_F\Psi\|^2,\qquad V_0=\Tr G F(1-G)F,\qquad
+ r_F=\|A^*\Psi\| .
+\end{align*}
+For real bounded multipliers define the symmetric bilinear form
+\[
+ D(F_1,F_2)=\iint F_1(x)F_2(y)
+ \left(n(x)n(y)-\|G(x,y)\|_{\HS}^2-p(x,y)\right)\dd x\dd y .
+\]
+Expanding the density variance gives $D_F=D(F,F)=V_0-V$. In particular $0\le (D_F)_+\le\min(V_0,\mu^2)$, with $V_0\le\mu$.
+
+\begin{lemma}\label{lem:cap}
+For a general fixed-particle-number ensemble and any finite-rank reference projection $Q$, one has
+\begin{align}
+ (D_F)_+&\le C\left(b_F+r_F\sqrt{V_0}\right),\label{eq:cap-large}\\
+ (D_F)_+&\le C\left(m b_F+r_F\sqrt m\right).\label{eq:cap-small}
+\end{align}
+No commutation of $Q$ with $G$ is needed.
+\end{lemma}
+
+\begin{proof}
+Write $\omega=\langle[A^*,A]\rangle$. The key block identity is
+\begin{equation}
+ V_0-\omega-2\Re\langle[B_1,A]\rangle
+ =\Tr (1-G)a^2+\Tr G c^2-\Tr R F R F .
+ \label{eq:block}
+\end{equation}
+Indeed
+$V_0=\Tr G(F^2-2FQF)+\Tr QFQF-\Tr RFRF$,
+and in the $Q,J$ decomposition
+\[
+ F^2-2FQF=
+ \begin{pmatrix}
+ b_1^*b_1-a^2 & b_1^*c-ab_1^*\\
+ c b_1-b_1 a & c^2-b_1 b_1^*
+ \end{pmatrix}.
+\]
+The off-diagonal terms are precisely the second commutator in \eqref{eq:block}. Also $\Tr RFRF\ge0$ by positivity of $F$.
+
+Use the equality
+\[
+ V=2\Re\langle M_F\Psi,A\Psi\rangle-\|A\Psi\|^2
+       +\|A^*\Psi+(B_1-\mu)\Psi\|^2.
+\]
+Move $A$ past $M_F$ in the scalar product and use
+$\|A\Psi\|^2=\omega+r_F^2$. In combination with \eqref{eq:block} this gives
+\begin{align}
+ D_F={}&\Tr (1-G)a^2+\Tr G c^2-\Tr R F R F+r_F^2\notag\\
+       &-2\Re\langle A^*\Psi,M_F\Psi\rangle
+           -\|A^*\Psi+(B_1-\mu)\Psi\|^2 .
+ \label{eq:exact}
+\end{align}
+The first two terms sum to at most $b_F$. For $D_F>0$ we have $V\le V_0$. When $r_F\le\sqrt{V_0}$ discard the last square to obtain \eqref{eq:cap-large}. Otherwise use $D_F\le V_0\le r_F\sqrt{V_0}$.
+
+For the smaller count bound, keep the last square. Put $C_1=\mathrm d\Gamma(c)\ge0$ and $H_1=\Tr a-\mathrm d\Gamma(a)$. Pauli exclusion gives $0\le H_1\le\Tr a$ and $[H_1,C_1]=0$. Thus
+\begin{align}
+ \|(B_1-\mu)\Psi\|^2
+ &=\langle (C_1-H_1+\Tr a-\mu)^2\rangle\notag\\
+ &\ge\langle C_1^2\rangle-2m\langle C_1\rangle
+ \ge\Tr G c^2-2m b_F .
+ \label{eq:charge}
+\end{align}
+Use $H_1\le\Tr a$ and $\Tr a\le m$ in the cross term, then $C_1^2\ge\mathrm d\Gamma(c^2)$ by positivity of each distinct-particle product. This cancels the term $\Tr G c^2$ in \eqref{eq:exact}, even though the operator $c$ need not have small norm on a small ball. We also have $\|a\|\le\Tr a\le m$, so $\Tr(1-G)a^2\le m b_F$.
+
+Finally
+\[
+ r_F^2\le(\Tr F Q)\Tr FJGJ\le m b_F,\qquad
+ \omega\le\Tr b_1^* b_1\le m .
+\]
+The first follows by factoring $QFJ=Q\sqrt F\sqrt FJ$, as in the next lemma. Hence when $D_F>0$,
+$\|(B_1-\mu)\Psi\|\le\sqrt V+\sqrt{\omega+r_F^2}+r_F\le2\sqrt m+2r_F$.
+Expand the last square in \eqref{eq:exact}, apply \eqref{eq:charge} and use Cauchy--Schwarz on the two cross terms. This proves \eqref{eq:cap-small}.
+\end{proof}
+
+\section{Choosing the smaller spectral end}\label{sec:bands}
+
+Fix a middle annulus, in unit coordinates. Let $F=F_{z,t}$ be any family of measurable nonnegative multipliers bounded by the indicator of $B(z,t)$. Here $z$ ranges over a fixed annulus $1\le |z|\le2$ and $0<t\le c_0$ for a sufficiently small fixed $c_0>0$. Thus all supports lie in a fixed enlargement $\mathcal K$. In this section $\int_z$ denotes integration over these centres.
+
+\begin{lemma}\label{lem:bands}
+With $\ell=1+\log Z$ and $y_b$ as in \eqref{eq:yb},
+\begin{equation}
+  \int_z r_F^2\dd z\le C\ell^4 t^6\lambda^{-4} y_b .
+ \label{eq:bands}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For two spectral projections $X\le Q$, $Y\le J$ the following choices are available:
+\begin{align}
+ \|\mathrm d\Gamma(X F Y)\Psi\|^2
+ &\le (\Tr F X)\Tr F Y G Y,\notag\\
+ \|\mathrm d\Gamma(X F Y)\Psi\|^2
+ &\le (\Tr F Y)\Tr F X(1-G)X .
+ \label{eq:choices}
+\end{align}
+Use the second estimate only when its first trace is finite. For the first inequality take a basis $(e_i)$ and write the observable as
+$\sum_i a^*(X\sqrt F e_i)a(Y\sqrt F e_i)$.
+Cauchy--Schwarz and the norm bound on a fermionic creator prove the inequality. For the second, move the creator to the right. The contraction is zero since $XY=0$. Now use the norm of the annihilator and the hole expectation for the creator. Partial sums converge strongly on fixed particle number by the factorization of $X F Y$ and uniform boundedness. The first estimate with $X=Q,Y=J$ needs no upper bound on $\Tr FJ$.
+
+Partition both signs by magnitude into the near group $|P|\le\lambda$, dyadic bands $\lambda<|P|\le1$ of width comparable with their upper endpoint, and one final band $|P|>1$ on each sign. Adjust the last bounded band by a fixed factor if needed. Pair the negative near group with the nonnegative near group first. The first estimate of \eqref{eq:choices}, the local trace bound on the negative near group and \eqref{eq:near} give a bound
+\[
+ C(t^3\lambda^{-2})(t^3\lambda^{-2}z_b)
+\]
+after integration in $z$, since $\int_z F_{z,t}(x)\dd z\lesssim t^3\one_{\mathcal K}(x)$.
+
+For every other pair let $d\ge\lambda$ be the larger magnitude scale, assigning $d=1$ to a final band. If the positive band is the larger, use the first estimate. The negative end has squared row density at most $C\lambda^{-3}d$ by (W2), also when it includes deep negative energies at $d=1$. On the positive band the particle trace is bounded by $C e/d$ by spectral calculus. If the negative band is the larger use the second estimate, applying the local row bound to the positive band and the global hole trace bound to the negative band. In ties involving an unbounded positive band always use the first estimate. Consequently every such pair costs at most
+\[
+ C(t^3\lambda^{-3}d)(t^3 e/d)=C t^6\lambda^{-4}(\lambda e).
+\]
+There are $O(\ell^2)$ pairs. Sum the square roots by the triangle inequality in the Hilbert space including the $z$ variable. Squaring proves \eqref{eq:bands}.
+\end{proof}
+
+The factor $d$ from the smaller spectral end cancels $1/d$ from the larger one. A single splitting by the occupations of $G$ would not provide this factor.
+
+
+\section{Variance of a smooth count}\label{sec:V0}
+
+In this section assume also $|\nabla^j F_{z,t}|\le C_j t^{-j}$ for $j=1,2$ in unit coordinates. Then for $\lambda\le t\le c_0$,
+\begin{equation}
+ \int_z V_0\dd z\lesssim t^3\lambda^{-2}(z_b+t^{-1}).
+ \label{eq:V0}
+\end{equation}
+Indeed the identity
+\[
+ V_0=\Tr G(1-G)F^2+\tfrac12\|[G,F]\|_{\HS}^2
+\]
+and the commutator split $G=Q+R$ cost at most $C t^3\lambda^{-2}z_b$ apart from $\|[Q,F]\|_{\HS}^2=2\|JFQ\|_{\HS}^2$, by \eqref{eq:defect} and $R^2\le S_G$.
+
+For this last term put $u=\lambda/t\le1$. The negative input within $u$ of zero gives squared norm at most $C t^3\lambda^{-3}u$ by (W2) on the support of $F$. On each negative input band $E_d$ of size $d$ from $u$ to one, spectral separation gives
+\[
+ \|JF E_d\|_{\HS}^2\lesssim d^{-2}\|[P,F]E_d\|_{\HS}^2
+ \lesssim d^{-2}u^2 t^3\lambda^{-3}d .
+\]
+For the first step use the joint spectral theorem on the left and right of the Hilbert--Schmidt operator. For the second use the two derivatives of $F$, the row bound and the local kinetic identity on the support enlarged by a fixed multiple of $t$. In detail the squared norm of one $\lambda\nabla$ derivative on this band integrated on the support is bounded by $C t^3\lambda^{-3}d$ using $P E_d P\le C d^2 E_d$ and the cutoff gradient cost $\lambda/t\le1$. The same estimate with $d=1$ applies to the deep negative end by testing each negative eigenstate, dropping its negative energy and using $\rho_Q$. Sum the squares on orthogonal input bands, using $\sum_{d\ge u}u^2/d\lesssim u$. This proves \eqref{eq:V0}.
+
+We record also a bound for larger spatial scales. For a fixed smooth real multiplier $a_0$ supported on the enlarged unit annulus,
+\begin{equation}
+ \|[Q,a_0]\|_{\HS}^2\lesssim\lambda^{-2}.
+ \label{eq:Qa}
+\end{equation}
+Use the preceding argument at fixed $t$ and a finite partition. With $a_0$ equal to one, and then to each Cartesian coordinate, on a neighbourhood of the annulus this implies
+\begin{equation}
+ \int_{1\le |x|<2}\dd x\int
+   \min(1,|x-y|^2)\|Q(x,y)\|_{\HS}^2\dd y\lesssim\lambda^{-2}.
+ \label{eq:Qdist}
+\end{equation}
+Indeed choose the same scalar cutoff $\xi$ for $\xi$ and $x_j\xi$. For $\xi(x)=1$ and $|x|\le2$ the differences of those four functions control $\min(1,|x-y|)$ by the triangle inequality, separating $\xi(y)<1/2$ from its complement. The estimates remain valid for the finite sums of cutoffs used here.
+
+\section{Summing the ball bounds}\label{sec:sum}
+
+Fix a real smooth nonnegative radial function $f$, supported in the unit ball, with $0\le f\le1$ and positive near zero. In physical coordinates put
+\[
+ F_{z,t}(x)=f((x-z)/t),\qquad
+ \dd\mathfrak b=c_f t^{-5}\dd z\dd t .
+\]
+There is a positive $c_f$ such that $\int F_{z,t}(x)F_{z,t}(y)\dd\mathfrak b=|x-y|^{-1}$ for distinct points. Indeed translation, rotation and scaling give that dependence, and at unit distance the integral is positive and bounded by $C\int_{1/2}^\infty t^{-2}\dd t$. In particular
+\[
+ 2C_\Psi=\int D_F\dd\mathfrak b .
+\]
+Fubini for the separate nonnegative terms follows from finite energy and the direct bound on exchange.
+
+\head{Local balls on the middle annuli.}
+For centres in $b\le |z|<2b$ and radii $t<c_0 b$ pass to unit coordinates, using again $t,z$ for the new variables. The measure costs the factor $b^{-1}$. We show
+\begin{equation}
+ \int_0^{c_0}t^{-5}\dd t\int_z (D_F)_+\dd z
+ \lesssim\lambda^{-3}\big(z_b+\ell^3\sqrt{y_b}\big).
+ \label{eq:main}
+\end{equation}
+The proof applies to any family of nonnegative profiles with the derivative and support bounds of Sections~\ref{sec:bands}--\ref{sec:V0}, allowing a constant upper bound by rescaling. The elementary estimates are
+\[
+ m\lesssim t^3\lambda^{-3},\qquad
+ \int_z b_F\dd z\lesssim t^3\lambda^{-2} z_b
+\]
+by \eqref{eq:n} and \eqref{eq:defect}.
+
+For $t\le\lambda$ use \eqref{eq:cap-small} and \eqref{eq:bands}. The two terms after integration in $z$ cost at most
+\[
+ C t^6\lambda^{-5} z_b,\qquad
+ C\ell^2 t^{9/2}\lambda^{-7/2}\sqrt{y_b}.
+\]
+After integration against $t^{-5}\dd t$ both have the desired order. This is where the cancellation in \eqref{eq:charge} is needed.
+
+For $t>\lambda$ with $t z_b\ge1$, use $(D_F)_+\le V_0$ and \eqref{eq:V0}. The cost before scale integration is $O(t^3\lambda^{-2}z_b)$. When $t z_b<1$, use \eqref{eq:cap-large}. The first term has the same bound, and the second costs at most
+\[
+ C\left(\int_z r_F^2\dd z\right)^{1/2}
+    \left(\int_z V_0\dd z\right)^{1/2}
+ \lesssim \ell^2 t^4\lambda^{-3}\sqrt{y_b}.
+\]
+The last scale integral costs one logarithm. This proves \eqref{eq:main}. Since
+$b^{-1}\lambda^{-3}=H_b^0/\lambda\le Z^{1/3}H_b^0$,
+\eqref{eq:defect} and \eqref{eq:yb} give a total $O(Z^{4/3-\delta})$ for some $\delta>0$.
+
+\head{Other local balls.}
+For centres on the inner and outer endpoint regions and $t$ less than a sufficiently small fixed fraction of $|z|$, the balls are contained in fixed enlargements of the two regions. On the union $\mathcal U$ of the enlarged regions, the endpoint bounds of N, \S12, give
+\[
+ \int_{\mathcal U} n^{4/3}
+ \lesssim Z(K^{9/2}+K^{-5}).
+\]
+Use $(D_F)_+\le\min(\mu,\mu^2)$, bounding $\mu$ by $C t^3\mathcal M(n\one_{\mathcal U})(z)$ with the centred Hardy--Littlewood maximal function. Integration of this minimum against $t^{-5}\dd t$ gives a constant times the maximal function to the $4/3$ power. The strong maximal inequality yields a total bounded by the preceding display, which saves a power on $Z^{4/3}$.
+
+\head{Large balls.}
+All remaining balls have $|z|\le C_0 t$. We prove the stronger estimate
+\begin{equation}
+ \int_{|z|\le C_0 t} V_0\dd\mathfrak b\lesssim
+  Z(\ell+K^{15/4}) .
+ \label{eq:large}
+\end{equation}
+Here we only need the fixed profile $f$. The first term and the $R$ term in the proof of \eqref{eq:V0} cost at most a constant times $\int \rho_{S_G}(x)/|x|\dd x$, since $F(x)$ requires $t\gtrsim|x|$ and the centre volume is $O(t^3)$. On the middle annuli this is bounded by $\sum_b C H_b^0 z_b$. Elsewhere use $S_G\le C(G+Q)$ in forms, by $JGJ\le2G+2Q$. Near the nucleus Cauchy--Schwarz and Hardy applied to the localized columns of $G,Q$ give a bound $C Z K^{15/4}$ using the mass $O(K^{3/2})$ there and localized kinetic energy $O(Z^2K^6)$ in N, \S12. In the exterior use $\int_{r>b_+}n\lesssim b_+^{-3}$, $b_+=KZ^{-1/5}$, and the corresponding $\int_{r>b_+}\rho_Q/r\lesssim b_+^{-4}$ from Y.
+
+Finally the kernel difference $|F(x)-F(y)|$ is bounded by
+$C\min(1,|x-y|/t)$ and is supported where at least one endpoint is in the ball. By symmetry, integration in $z,t$ bounds the cost of $\|[Q,F]\|_{\HS}^2$ by
+\[
+ C\int\frac{\dd x}{|x|}\int
+ \min(1,|x-y|^2/|x|^2)\|Q(x,y)\|_{\HS}^2\dd y.
+\]
+On the middle annuli use \eqref{eq:Qdist}, for cost $C\sum_b H_b^0\lesssim Z\ell$. On the two endpoints use $Q^2=Q$ and the same weighted density bounds as before. This proves \eqref{eq:large}.
+
+\head{Energy consequences.}
+We have proved $\int (D_F)_+\dd\mathfrak b\lesssim Z^{4/3-\delta}$. The Hartree--Fock functional of $G_{\rm ph}$ is at least its determinant infimum by the constrained rounding argument of the preprint, S, \S3, and equals $E_Z+C_{\Psi_{\rm ph}}$. In particular $C_{\Psi_{\rm ph}}\ge E_{\rm HF}-E_Z\ge0$. This proves \eqref{eq:hf}. For the other ensembles use the sign in \eqref{eq:class}. In both cases $\int D_F\dd\mathfrak b\ge0$, hence
+\begin{equation}
+ \int |D_F|\dd\mathfrak b \le C Z^{4/3-\delta}.
+ \label{eq:absD}
+\end{equation}
+
+For any same-density kinetic minimizer $\gamma$ the same rounding gives $W_*(n)\le U[n]-X[\gamma]$. Thus
+\[
+ 0\le T_{\rm ph}-T_s[n]-E_c[n]=W_*(n)-W_{\rm ph}
+ \le C_{\Psi_{\rm ph}}+X[G_{\rm ph}]-X[\gamma].
+\]
+Indeed the constrained minimizer attaining $W_*$ is a valid trial for the physical ground energy, so $E_c[n]\le0$, while $T_{\rm ph}\ge T_s[n]$. By (W5) summed in N, \S12, and the absolute endpoint estimates there,
+$X[G_{\rm ph}-Q]+X[\gamma-Q]\lesssim Z^{1-\delta'}$ for some $\delta'>0$. Coulomb Cauchy--Schwarz with $X[Q]\lesssim Z^{5/3}$ then gives
+$|X[G_{\rm ph}]-X[\gamma]|\lesssim Z^{4/3-\delta'/2}$.
+This proves \eqref{eq:kinetic} after reducing the exponent. The analytic comparison of fractional-orbital ensembles at zero coupling is not needed for this bound.
+
+For later use note also that the nuclear estimates from N used above remain valid for $G$ under the kinetic condition in \eqref{eq:class}. They require the global excess and use the same spectral splitting, nuclear mass and Hardy bound. The exterior estimates of Y for exchange apply to any positive contraction with this density. The signed integral and the large-ball arguments thus make no additional assumptions on an ensemble in \eqref{eq:class}.
+
+\section{Arbitrary multipliers on balls above one wavelength}\label{sec:rough}
+
+We turn to \eqref{eq:abs}. The rough variance is larger than the smooth variance in Section~\ref{sec:V0}. The following estimate will let us polarize at a smaller amplitude. Work on the same middle annuli in unit coordinates. Use real multipliers $W=W_{z,t}$, $|W|\le \one_{B(z,t)}$, with no regularity required. Write $V(W)=\|M_W\Psi\|^2$ and $V_0(W)=\Tr G W(1-G)W$.
+
+\begin{lemma}\label{lem:rough}
+Put
+\[
+ Y_b=(\lambda/h) z_b .
+\]
+For $\lambda\le t\le c_0$,
+\begin{equation}
+ \int_z V(W)\dd z
+ \le C\ell^4\left(t^3\lambda^{-3}+t^5\lambda^{-4}Y_b\right) .
+ \label{eq:rough}
+\end{equation}
+There is also a version with $t=1$ and no $z$ integral, valid for every $|W|\le\one_{\mathcal K}$. The constants can depend on the fixed enlarged annulus.
+\end{lemma}
+
+\begin{proof}
+\head{Filling the complement of the cutoff.}
+Use the cutoff from \eqref{eq:z}. Take a second copy of fermionic space in the filled determinant $Q$, independent of $\Psi$, and consider first-output observables in the isometric embedding $u\mapsto(\chi u,\bar\chi u)$. Explicitly, on the exterior space of the direct sum put
+\[
+ a'(u)=a(\chi u\oplus\bar\chi u).
+\]
+These satisfy the same canonical anticommutation relations. The product state has total particle count $Z+\Tr Q\le C Z$, and the one-body matrix on the embedded space is
+\[
+ G'=\chi G\chi+\bar\chi Q\bar\chi,\qquad
+ e'=\Tr |P|S_{G'}\le\eta_b/\lambda
+\]
+in annulus units. Indeed $S_{G'}=S_\chi(G)+S_{\bar\chi}(Q)$ by $\chi^2+\bar\chi^2=1$. All moments of $\mathrm d\Gamma(W)$ are unchanged in the embedded space since $\chi=1$ on the support. By \eqref{eq:z} and the split at $a=\lambda/M_b$, the near-band bound \eqref{eq:near} holds for $G'$ as well, now using $e'$ for the high part. This construction keeps the number of particles at most $C Z$ while charging only the localized energy. All first-output formulas below can be applied with the other degrees of freedom retained in the purification.
+
+In the rest of this proof use $G',e'$ in place of $G,e$, suppressing the primes. Write $F^0=\one_{B(z,t)}$, or $\one_{\mathcal K}$ for the last assertion, and $m_0=t^3\lambda^{-3}\ge1$. We may subtract any scalar from $\mathrm d\Gamma(W)$ before taking its squared norm on the state, since the mean minimizes that norm. Subtract $\Tr QW$ and estimate separately the two cross blocks, the nonnegative spectral block and the negative spectral block after the subtraction.
+
+For the cross block $QWJ$ repeat Lemma~\ref{lem:bands}, inserting $\sgn W$ in one of the square-root factors, with $F^0$ bounding the traces. This costs $C\ell^4 t^6\lambda^{-4}z_b$ after integration, since $\lambda e\le\eta_b\le z_b$ with the present convention. For the reverse orientation the additional commutator costs at most $\Tr Q W J W Q\le C m_0$.
+
+Consider next $JWJ$ and use the same partition into bands. For two bands $X,Y\le J$ we have
+\[
+ \|\mathrm d\Gamma(X W Y)\Psi\|^2
+ \le (\Tr F^0 X)\Tr F^0 Y G Y
+\]
+whenever the first trace is finite. Swapping $X,Y$ changes the squared norm by the expectation of a one-body commutator. When $X$ is the bounded end and the displayed orientation has been estimated, the reverse orientation thus costs at most the same plus
+\[
+ \Tr G X W Y W X\le \Tr F^0 X\le C m_0 .
+\]
+Use the smaller magnitude as the bounded end. The argument of Lemma~\ref{lem:bands} now applies verbatim to all but the pair with both ends in $P>1$. For instance when both ends are near zero, use \eqref{eq:near} at the second end. When the larger end has magnitude scale $d\ge\lambda$, use $C m_0 d$ at the smaller end and the particle bound $Ce/d$ at the larger end before integrating $F^0$ in $z$. For $t=1$ replace this last integration by $F^0\le1$.
+
+On the negative space use the hole operators interchanging creation and annihilation in a fixed orthonormal basis of $Q$. The exact identity for the centered block is
+\[
+ \mathrm d\Gamma(QWQ)-\Tr QW
+ =-\mathrm d\Gamma_{\rm hole}\big((QWQ)^{\mathsf T}\big).
+\]
+Here the one-hole matrix is the transpose of $Q(1-G)Q$. Take a basis adapted to the bands and transpose also the compressed factors. The same two estimates just given then have hole traces, including \eqref{eq:near} at the near end. The deep negative space already has the bound $C m_0$ for its local trace, so every pair is covered.
+
+\head{The unbounded positive pair.}
+When both bands are in $P>1$, subdivide further at dyadic magnitudes $D\ge1$ up to
+\[
+ D_*=(\lambda/h)^2 t^{-2}\ge1,
+\]
+and keep a single remaining tail. The number of bands is $O(\ell)$ since $t\ge\lambda$. For a bounded end $X$ at magnitude $D$ paired with an equal or larger end $Y$, use
+\[
+ \Tr F^0 X\lesssim m_0 D^{3/2},\qquad
+ \int_z\Tr F^0 YGY\dd z\lesssim t^3 e/D .
+\]
+This follows from (W2) on the first end and the energy bound on the second. Their product is at most
+\begin{equation}
+ C t^6\lambda^{-3}e\sqrt{D_*}
+ \le C t^5\lambda^{-4}Y_b .
+ \label{eq:high}
+\end{equation}
+The change of orientation now costs at most $\Tr G X W Y W X\le \Tr F^0 XGX$, whose integral is $O(t^3 e/D)$. This cost fits in \eqref{eq:high} since $t^3 e\le t^5\lambda^{-4}Y_b$ by $t\ge\lambda$, $\lambda e\le z_b$ and $h\le\lambda\le1$.
+
+For $Y=\one_{P>D_*}$ the last pair satisfies
+\[
+ \|\mathrm d\Gamma(YWY)\Psi\|^2
+ \le C Z\Tr G(YWY)^2
+ \le C Z\Tr F^0 Y G Y ,
+\]
+by Cauchy--Schwarz over the particle labels on the total space. Its integral costs $C Z t^3 e/D_*$, exactly the order of the left side of \eqref{eq:high} since $m_0 D_*^{3/2}=Z$. Endpoints can be assigned to either adjacent band. When $t=1$ all these estimates use $F^0\le1$ in place of integration over $z$. Summing the square roots over $O(\ell^2)$ pairs proves \eqref{eq:rough}.
+\end{proof}
+
+\section{A power gain in the absolute integral}\label{sec:absolute}
+
+We use the notation $E$ for any bound $C Z^{4/3-\delta}$ for some fixed $\delta>0$. The exponent may be decreased finitely often. In particular logarithmic factors are harmless. Write
+\[
+ M=\max(1,B),\qquad a_b=\sqrt{\lambda/M},\qquad
+ \mathcal A_b=\{x:b\le |x|<2b\}
+\]
+in physical coordinates. We have $\sqrt h\le a_b\lesssim h^{1/4000}$. We will use
+\begin{align}
+ \ell^C\sum_b b^{-1}a_b^2\lambda^{-4}Y_b&\le E,\notag\\
+ \sum_b b^{-1}a_b^2\lambda^{-4}&\lesssim \ell Z^{4/3}.
+ \label{eq:budget}
+\end{align}
+Indeed after division by $Z^{4/3}$ the weight is $M^{-4}h/\lambda$, equal to $\sqrt B$ inside $B=1$ and $B^{-5}$ outside. Multiplication by $Y_b$ leaves $M^{-4}z_b$, so the first line follows from \eqref{eq:defect}. The second line is immediate.
+
+We prove the stronger middle estimate
+\begin{equation}
+ \sum_b a_b\int_{\mathcal A_b}|c_\Psi|\le E .
+ \label{eq:middle}
+\end{equation}
+On each annulus take a real measurable $w$, supported there with $|w|\le1$. In the ball representation set $W=w F$. We need to bound
+\[
+ 2\left|\int w c_\Psi\right|
+ \le\int |D(W,F)|\dd\mathfrak b .
+\]
+All estimates are uniform in $w$. The same proof works with fixed enlargements of $\mathcal A_b$. For $t<c_1 b$ the contributing centres lie on a fixed enlargement of this annulus, and we can use the local estimates with $c_1$ sufficiently small. For $t\ge c_1 b$ they have $|z|\le C_0 t$ with a fixed $C_0$. We increase this constant as needed in \eqref{eq:large}.
+
+\head{Below one wavelength.}
+For local balls pass to annulus coordinates. Put $n_0=\int_{B(z,t)} n$, $b_0=\int_{B(z,t)}\rho_{S_G}$. Then for $t\le\lambda$,
+\begin{equation}
+ |D(W,F)|\le |D_F|+C n_0\sqrt{b_0}.
+ \label{eq:smallmixed}
+\end{equation}
+To see this apply D, \S3, Lemma on mixed particle and hole estimates to $(F\pm W)/2$ and $F$. Both are nonnegative and bounded by the ball indicator. That argument uses the natural-orbital projection $\Pi=\one_{G\ge1/2}$ and the defect
+\[
+ b'=\Tr\one_{B(z,t)}\big(\Pi(1-G)+(1-\Pi)G\big)\le 2 b_0
+\]
+by spectral calculus and $G(1-G)\le S_G$. It gives an upper bound $C n_0(1+\sqrt{n_0})\sqrt{b'}$ for each mixed term if $b'\le1$. For $b'>1$ use the direct bound by $n_0^2$. Since $n_0\lesssim(t/\lambda)^3\le1$ up to a constant by \eqref{eq:n}, and the two terms sum to $D_F$, this proves \eqref{eq:smallmixed}.
+
+By \eqref{eq:defect} the second term in \eqref{eq:smallmixed} integrates in $z$ to at most $C t^{9/2}\lambda^{-4}\sqrt{z_b}$. Multiply by $b^{-1}a_b$, integrate against $t^{-5}\dd t$ up to $\lambda$ and use $a_b\le\sqrt\lambda$. The cost is at most $C b^{-1}\lambda^{-3}\sqrt{z_b}$, summable to $E$. The first term is covered by \eqref{eq:absD} with bounded overlap.
+
+\head{Above one wavelength.}
+For $\lambda<t<c_1$ in unit coordinates put $\alpha=h^\gamma a_b$ for a small fixed $\gamma>0$ and use the two profiles $F^\pm=F\pm\alpha W$. They are nonnegative and bounded by $2F$. Although they need not be smooth, the proof of \eqref{eq:main} above one wavelength still applies. Indeed \eqref{eq:bands} holds for them up to constants. Also
+\[
+ V_0(F^\pm)\le 2V_0(F)+2\alpha^2\int_{B(z,t)} n .
+\]
+Since $\alpha^2\le\lambda$, the extra contribution fits in \eqref{eq:V0}. No other derivative bound is used.
+
+By bilinearity and $D(W,W)\ge -V(W)$,
+\begin{equation}
+ 2a_b |D(W,F)|
+ \le h^{-\gamma}\big((D_{F^+})_++(D_{F^-})_++|D_F|\big)
+        +h^\gamma a_b^2 V(W).
+ \label{eq:polar}
+\end{equation}
+Take $\gamma$ small enough to retain the savings in \eqref{eq:main} after summation and in \eqref{eq:absD}. For the last term integrate \eqref{eq:rough} against $t^{-5}\dd t$ from $\lambda$ upwards to $c_1$. The result is bounded by $C\ell^4\lambda^{-4}(1+Y_b)$. Thus \eqref{eq:budget} saves a power in this term as well, with $h^\gamma$ used on the first summand.
+
+\head{Large balls.}
+For all real weights, Cauchy--Schwarz on the two covariance forms gives
+\begin{equation}
+ |D(W,F)|\le\sqrt{V_0(W)V_0(F)}+\sqrt{V(W)V(F)}.
+ \label{eq:CS}
+\end{equation}
+On $|z|\le C_0 t$ the integral of $V_0(F)+V(F)$ is bounded by $E$ by \eqref{eq:large} and \eqref{eq:absD}. For $t\ge c_1 b$ in physical units use Lemma~\ref{lem:rough} with its fixed-support version, and $V_0(W)\lesssim\lambda^{-3}$. The total measure here is $O(b^{-1})$, so
+\[
+ a_b^2\int_{\substack{t\ge c_1 b\\|z|\le C_0t}}
+       (V(W)+V_0(W))\dd\mathfrak b
+ \lesssim b^{-1} a_b^2\ell^4(\lambda^{-3}+\lambda^{-4}Y_b).
+\]
+This is bounded by $E$ by \eqref{eq:budget} and $b^{-1}a_b^2\lambda^{-3}\le Z$. Applying \eqref{eq:CS}, then summing over $O(\ell)$ annuli gives \eqref{eq:middle}.
+
+\head{Endpoints.}
+Let $R=K/Z$. For $|w|\le1$ supported in $|x|\le C R$ and physical $t<R$, use $|D(wF,F)|\le 2(\Tr FG)^2+|D_F|$, since the two subtracted terms of $D_F$ are nonnegative. All contributing balls have support in a fixed enlargement $\mathcal U$ of the nuclear ball. By the Coulomb representation and Hardy--Littlewood--Sobolev,
+\[
+ \int_{t<R,\ W\ne0} (\Tr FG)^2\dd\mathfrak b
+ \le 2U[n\one_{\mathcal U}]
+ \lesssim\left(\int_{\mathcal U} n\right)^{2/3}
+             \int_{\mathcal U} n^{4/3}
+ \lesssim Z K^{11/2}.
+\]
+For larger balls all contributing centres satisfy $|z|\le C_0 t$. Use the following consequence for $N_R^*$, the particle count in $|x|\le C R$:
+\[
+ R^{-1}\EE (N_R^*)^2\le E .
+\]
+Indeed for $A R<t<2 A R$ and $|z|<R$ with $A$ sufficiently large, $F\ge c>0$ on that support. This family has measure comparable with $R^{-1}$. Integrate $\EE (N_R^*)^2\lesssim V(F)+(\Tr FG)^2$ there. The first integral is at most $E$ and $\Tr FG\lesssim K^{3/2}$ there by the nuclear mass bound. This proves the claim. Consequently $\int_{t\ge R,\,|z|\le C_0t} (V(wF)+V_0(wF))\dd\mathfrak b\le E$, using the same second moment and the mean count. Equation~\eqref{eq:CS} gives
+\begin{equation}
+ \int_{|x|\le C R}|c_\Psi|\le E.
+ \label{eq:nuclear}
+\end{equation}
+
+For $|w|\le1$ supported in $|x|\ge c b_+$, first consider balls meeting this exterior with $|z|>C_0t$. They lie in a fixed enlargement of the exterior. The direct bound and \eqref{eq:absD} as above give cost $C b_+^{-7}+E$, by the mass and $4/3$ power bounds of Y. On the remaining balls meeting this set, $t\gtrsim b_+$ and $|z|\le C_0t$. We need an exterior second-moment estimate also for the nonphysical ensembles. For any $r\gtrsim b_+$,
+\[
+ r^{-1}\EE N_{\{r\le|x|<2r\}}^2\lesssim E+r^{-1} b_+^{-6}.
+\]
+Cover the annulus by a fixed number of balls of radius $c' r$ with $c'$ small. On each, repeat the argument for $N_R^*$ with a family of profiles of radii comparable with $r$, supported away from $|x|\le c''r$ and bounded below on the covering ball. Its measure is comparable with $r^{-1}$. The variance integral is at most $E$ by \eqref{eq:large}, \eqref{eq:absD} with a suitably large fixed centre constant. The mean is bounded by $C b_+^{-3}$ by Y. Sum using Cauchy--Schwarz on the fixed cover.
+
+For $t\lesssim Z^2$ split the contributing exterior into dyadic annuli up to radius $C t$. The second moment of its total count is bounded by $C\ell^2(t E+b_+^{-6})$ by the preceding estimate. Both $V(wF)$ and $V_0(wF)$ are bounded by this second moment. Integration against $C t^{-2}\dd t$ from $c' b_+$ to $Z^2$ gives $C\ell^3(E+b_+^{-7})$. For $t>Z^2$ use the trivial bound $Z^2$ at cost $O(1)$. By \eqref{eq:CS}, absorbing logs by the power margin in the bound for $V_0(F)+V(F)$, this proves
+\begin{equation}
+ \int_{|x|\ge c b_+}|c_\Psi|\lesssim b_+^{-7}+E .
+ \label{eq:exterior}
+\end{equation}
+As $b_+^{-7}\le Z^{7/5}$ and $a_b\ge Z^{-1/6}$, \eqref{eq:middle} and \eqref{eq:nuclear}--\eqref{eq:exterior} give \eqref{eq:abs}.
+
+
+
+\section{A commutator with two derivative scales}\label{sec:commutator}
+
+We now interpolate the multiplier regularity by controlling the centered ball averages themselves. For a bounded function $u$ consider either of the Hilbert-space valued maps
+\[
+ T(u)=M_u\Psi,\qquad
+ T(u)=(1-G)^{1/2}u\sqrt G .
+\]
+Their squared norms for real $u$ are $V(u)$ and $V_0(u)$ respectively, using the Hilbert--Schmidt norm for the second map. Both maps extend complex linearly and are bounded on $L^2(n\dd x)$ at fixed $Z$, since the first norm is at most $\sqrt Z\|u\|_{L^2(n)}$ and the second at most $\|u\|_{L^2(n)}$. The same properties hold for $T_v(u)=T(vu)$ for bounded $v$. Set
+\[
+ \mathcal J_T(w)=\int\|T((w-w(z))F_{z,t})\|^2\dd\mathfrak b,
+ \qquad \chi_s(t)=\min(1,t^2/s^2).
+\]
+
+\begin{lemma}\label{lem:comm}
+Suppose $w$ is smooth, supported in $|x|\le C b$, and
+\[
+ \|w\|_\infty+b\|\nabla w\|_\infty+
+ a b^2\|\nabla^2 w\|_\infty\le1,\qquad 0<a\le1 .
+\]
+Then
+\begin{equation}
+ \mathcal J_T(w)\lesssim\int\chi_{a b}(t)\|T(F_{z,t})\|^2\dd\mathfrak b .
+ \label{eq:comm}
+\end{equation}
+The constant is independent of $Z,a,b,T$, including the version with $T_v$.
+\end{lemma}
+
+\begin{proof}
+By dilation take $b=1$. With $\widehat T(p)=T(e^{-ip\cdot x})$ and $q=|p|$, Plancherel in $z$ shows that the right side is comparable with
+\begin{equation}
+ \int \frac{\|\widehat T(p)\|^2}{q^2+a^2q^4}\dd p .
+ \label{eq:Fourier}
+\end{equation}
+Indeed the multiplier before comparison is a constant times
+$\int_0^\infty t\chi_a(t)|\widehat f(tp)|^2\dd t$, and $\widehat f$ is radial, Schwartz and bounded below in magnitude near the origin. Use $tq$ as variable. This Fourier identity holds weakly by Fubini since the scalar matrix elements of $T$ are finite complex measures by the fixed-$Z$ bound, and hence also in the Hilbert-valued Plancherel sense. Alternatively the latter follows componentwise by summation. Expression \eqref{eq:Fourier} is finite for fixed $a>0$ by boundedness of $\widehat T$.
+
+In distributions write
+\begin{equation}
+ T=\sum_i\partial_i U_i+a\sum_{ij}\partial_i\partial_j V_{ij},
+ \qquad \sum_i\|U_i\|_2^2+\sum_{ij}\|V_{ij}\|_2^2
+  =C\int \frac{\|\widehat T(p)\|^2}{q^2+a^2q^4}\dd p .
+ \label{eq:div}
+\end{equation}
+Use the multipliers $-ip_i/(q^2+a^2q^4)$ and $-a p_i p_j/(q^2+a^2q^4)$ on $\widehat T$. It suffices to estimate the commutator applied to each summand separately.
+
+When $t\ge1$, integrate the derivatives onto $(w(x)-w(z))F_{z,t}(x)$. Each resulting coefficient is uniformly bounded, supported in $|x-z|\le t$, and requires either $x$ or $z$ in a fixed ball. Its Hilbert--Schmidt norm as a scalar kernel from $x$ to $z$ is at most $C t^{3/2}$. The same bound suffices for the operator on vector-valued $L^2$. Its square is integrable against $t^{-5}\dd t$.
+
+When $t<1$, one derivative on the product gives a coefficient bounded by $C$ using $|w(x)-w(z)|\le t$. Two derivatives, both on $w$, similarly cost $C$ with the factor $a$. In the term with both on $F$ write
+\[
+ w(x)-w(z)=\nabla w(x)\cdot(x-z)+O(t^2/a).
+\]
+The remainder gives the same bound $C$. The operator norm for each bounded kernel here is $O(t^3)$ by the support, sufficient upon squaring and integrating.
+
+The terms with one derivative on each factor and the linear Taylor term have the following form, up to bounded multipliers on the input:
+\[
+ u\longmapsto \int t^{-1}\phi((x-z)/t)u(x)\dd x ,
+ \qquad
+ \phi(v)=\partial_j f(v)\quad\text{or}\quad
+ \phi(v)=v_k\partial_i\partial_j f(v).
+\]
+Both profiles have mean zero by integration by parts. Their Fourier transforms are rapidly decreasing and vanish at the origin. Consequently
+\[
+ \sup_p\int_0^1 |\widehat\phi(tp)|^2\frac{\dd t}{t}<\infty .
+\]
+This is precisely the required squared Fourier multiplier integral for the last terms by Plancherel. Combining with \eqref{eq:div} proves \eqref{eq:comm}.
+\end{proof}
+
+The factor $a$ in front of the second derivative matters here. A bound with eight derivatives of the rescaled weight, as in D, would incur a power loss when the weight is smoothed near the scale $b\sqrt h$.
+
+
+
+\section{Localizing the commutator and finishing the estimate}\label{sec:finish}
+
+Here all ball measures are again in physical coordinates. Define $V_*(F)=V(F)+V_0(F)$. In weighted integrals we may bound $V_*(F)$ by $2V_0(F)+|D_F|$.
+
+\head{Two truncated bounds.}
+For the local balls of a fixed middle annulus, let $\int_b$ restrict $z$ to that annulus or a fixed enlargement and $t<c_1 b$. Then for any $s>0$,
+\begin{equation}
+ \int_b\chi_s(t)V_0(F)\dd\mathfrak b
+ \lesssim H_b^0\left(\lambda^{-1}z_b+\ell (b/s)^2\right).
+ \label{eq:trunc}
+\end{equation}
+In annulus units below $\lambda$ use $V_0\lesssim t^3\lambda^{-3}$ and $\chi_{s/b}(t)\le (bt/s)^2$. Above $\lambda$ use \eqref{eq:V0} with $\chi_{s/b}\le1$ on the term containing $z_b$ and $\chi_{s/b}\le (bt/s)^2$ on the other term. The latter costs at most one logarithm. Restoring the factor $b^{-1}$ proves \eqref{eq:trunc}.
+
+In particular
+\begin{equation}
+ \int\chi_s(t)V_*(F)\dd\mathfrak b\le E\qquad(s\ge h^{7/6}).
+ \label{eq:truncglobal}
+\end{equation}
+Indeed $\sum_b H_b^0 b^2\lesssim Z h^2$ by the geometric series on either side of $b=h$. Sum \eqref{eq:trunc} and use \eqref{eq:defect}. On local balls in the two end regions integrate $V_0\le\Tr FG$ directly, for cost $C s^{-1}(K^{3/2}+b_+^{-3})$. Use \eqref{eq:large} elsewhere, and \eqref{eq:absD} for the absolute term throughout.
+
+\head{Fixed smooth cutoffs.}
+First we show
+\begin{equation}
+ \mathcal J_T(v)\le E\qquad
+ (b\ge K/Z,\quad v=v_0(x/b)),
+ \label{eq:cutoff}
+\end{equation}
+for fixed smooth profiles supported in a fixed ball, say of radius four. When $b\ge h^{7/6}$ this follows from \eqref{eq:comm} with $a=1$ and \eqref{eq:truncglobal}. For $b<h^{7/6}$ take $b'=8b h^{-1/100}$ and a smooth cutoff $v'$ on scale $b'$ with a fixed profile, equal to one on $\supp v$ and supported in $|x|\le b'$. We use the identities
+\begin{align*}
+ T((v-v(z))F)&=T_{v'}((v-v(z))F)
+                        +v(z)T((v'-v'(z))F),\\
+ T_{v'}(F)&=v'(z)T(F)+T((v'-v'(z))F).
+\end{align*}
+Apply \eqref{eq:comm} to $T_{v'}$ to deduce
+\begin{equation}
+ \mathcal J_T(v)\lesssim
+ \mathcal J_T(v')+\int_{|z|\le b'}\chi_b(t)V_*(F)\dd\mathfrak b .
+ \label{eq:iter}
+\end{equation}
+For the last term \eqref{eq:absD} reduces the estimate to $V_0(F)\le\Tr FG$. At each $|x|\le2b'$ the integrated weight costs $C/b$ by integration over all centres. At $|x|>2b'$ it costs $C(b')^3/|x|^4$ by restricting the centre volume and using $t\gtrsim|x|$. The inner counting bound of E, \S4, is $\int_{|x|\le r}n\lesssim (Zr)^{3/2}$ for $r\ge Z^{-1}$, with the result trivial for $r\ge h$. Summing dyadically gives cost at most
+\[
+ C b^{-1}(Z b')^{3/2}\lesssim h^{-4+1/12-3/200}.
+\]
+Iterate \eqref{eq:iter}. The new profile is always the same, and at most $200$ steps suffice since the initial $b$ is at least $K/Z$ and every step increases $b$ by at least $h^{-1/100}$. This proves \eqref{eq:cutoff} with constants independent of $Z$.
+
+\head{Smoothing a relative Lipschitz weight.}
+Normalize the norm in \eqref{eq:local} to be at most one. Use a smooth radial dyadic partition to split $w$ into an inner piece supported on $|x|\lesssim K/Z$, $O(\ell)$ annular pieces of radii $b$ up to $Z^2$, and an outer piece supported in $|x|\gtrsim Z^2$. Each piece retains bounded relative Lipschitz norm. The inner piece is handled by \eqref{eq:nuclear}. We handle the outer piece by a global Lipschitz bound below.
+
+On a middle annulus let $a=h^{-\eta}a_b$ with a fixed $\eta>0$ small enough to preserve \eqref{eq:middle} after multiplication by $h^{-\eta}$, and $\eta<1/8000$. Then $a=o(1)$ and $a\ge\lambda$. Indeed for $B\le1$ we have $a_b=\sqrt\lambda$, and for $B\ge1$ we have $a_b=\sqrt h$ and $\lambda=b\lesssim h^{3/5-1/1000}$. Smooth the annular piece by convolution at length $a b$ with a compactly supported smooth probability density. Write the result as $w_b$. It is supported on a fixed enlargement, differs in supremum norm by $O(a)$ from that piece, and satisfies
+\begin{equation}
+ \|w_b\|_\infty+b\|\nabla w_b\|_\infty
+                  +a b^2\|\nabla^2 w_b\|_\infty\lesssim1 .
+ \label{eq:moll}
+\end{equation}
+The error in the weighted integral summed over the middle range is bounded by $E$ by \eqref{eq:middle}, with fixed enlargements permitted.
+
+We claim $\mathcal J_T(w_b)\le E$ for each of the two maps. Use $v$ a fixed smooth annular cutoff at scale $b$, equal to one on $\supp w_b$. Repeat the two identities preceding \eqref{eq:iter}, with $w_b,v$ in place of $v,v'$ respectively. This time apply \eqref{eq:comm} with parameter $a$ and use \eqref{eq:cutoff} for $v$. Thus the remaining cost is bounded by
+\[
+ C\int_{z\in\supp v}\chi_{ab}(t)V_*(F)\dd\mathfrak b\le E .
+\]
+For the local balls use \eqref{eq:trunc}, noting $a^{-2}\le h^{-1+2\eta}$, and \eqref{eq:defect}. For the larger balls use \eqref{eq:large}, and use \eqref{eq:absD} throughout.
+
+For the exterior annuli beyond the middle range use $a=h^{1/2-\eta}$. The cost of smoothing is still at most $E$ by \eqref{eq:exterior}, taking $\eta$ sufficiently small. Since $ab\gtrsim h^{11/10-\eta}\ge h^{7/6}$ up to a fixed factor, $\mathcal J_T(w_b)\le E$ follows directly from \eqref{eq:comm} and \eqref{eq:truncglobal}.
+
+\head{Returning to the pair density.}
+For a smoothed piece put $U=(w_b-w_b(z))F$. On large balls \eqref{eq:CS} with $W=U$, \eqref{eq:large} and $\mathcal J_T(w_b)\le E$ bound the integral of $|D(U,F)|$ by $E$. On local balls contributing to $U$, the centre is on a fixed enlargement of the annulus. The two profiles $F^\pm=F\pm c U$ are nonnegative and bounded by $2F$ for some fixed $c>0$. On exterior annuli the endpoint estimate for their positive deficits in Section~\ref{sec:sum} is immediate from the direct and single-count bounds. On middle annuli \eqref{eq:main} continues to hold. Indeed in unit coordinates $\nabla F^\pm=O(1/t)$ and $\nabla^2 F^\pm=O(t^{-2}+a^{-1})$ by \eqref{eq:moll}. In the commutator of Section~\ref{sec:V0} the additional term has size $C\lambda^2/a\lesssim\lambda/t$ as $a\ge\lambda$. No derivative bound is needed below the wavelength. Consequently
+\[
+ 2c|D(U,F)|\le(D_{F^+})_++(D_{F^-})_++|D_F|+c^2 V(U)
+\]
+has integral bounded by $E$. The term $w_b(z)D_F$ is covered by \eqref{eq:absD} on all balls. This proves the desired estimate for each smoothed piece.
+
+Finally denote the outer piece beyond radius comparable with $Z^2$ by $w_\infty$. Use
+\[
+ \mathcal J_T(w_\infty)
+ \lesssim Z\int\dd\mathfrak b\int n(x) F_{z,t}(x)^2
+                     \min(1,t^2/Z^4)\dd x\lesssim 1 .
+\]
+Indeed the global Lipschitz constant of this piece is $O(Z^{-2})$. Integrate first in $z,t$ and use $\int n=Z$. Thus the same argument with $U=(w_\infty-w_\infty(z))F$ applies. The positive-deficit bounds on local balls require only the exterior single-count and direct estimates here. Summing over the pieces proves \eqref{eq:local}, completing Theorem~\ref{thm:main}. \hfill$\square$
+
+
+
+\section{Consequences at fixed density and all couplings}\label{sec:coupling}
+
+For $0<u\le1$ let $\Psi_u$ be any minimizer, at the specified $n$, of
+\[
+ F_u[n]=\min_{\Psi\mapsto n}(T_G+u W_\Psi).
+\]
+At $u=0$ take any successive minimizer, i.e.\ require also $W_{\Psi_0}=W_*(n)$. Write $G_u,T_u,W_u$ for the corresponding matrix and energies. The minima exist by the compactness argument of the preprint, S, \S2. At $u=1$ every such ensemble is a physical ground state because the external potential has fixed expectation.
+
+\begin{cor}[Uniform along the constrained search]\label{cor:coupling}
+The two spatial estimates \eqref{eq:local} and \eqref{eq:abs} hold uniformly for $c_{\Psi_u}$ throughout $0\le u\le1$. In addition,
+\begin{align}
+ 0&\le W_*(n)-W_u\le C Z^{4/3-\delta},\notag\\
+ 0&\le T_u-T_s[n]\le u\big(W_*(n)-W_u\big),\notag\\
+ 0&\le T_s[n]+uW_*(n)-F_u[n]\le C u Z^{4/3-\delta}.
+ \label{eq:search}
+\end{align}
+The same constant works for couplings depending on $Z$.
+\end{cor}
+
+\begin{proof}
+The minimizing inequalities at $0\le u<v\le1$ imply
+\[
+ u(W_u-W_v)\le T_v-T_u\le v(W_u-W_v).
+\]
+Thus $W_u$ decreases and $T_u$ increases in the non-strict sense. At a fixed positive coupling no uniqueness of the minimizing energy components is assumed. The bounds in \eqref{eq:search} follow by comparison with zero and one and by \eqref{eq:kinetic}. Rounding at $G_u$ preserves the one-body matrix in expectation and gives an ensemble with repulsion at most $U[n]-X[G_u]$. Minimality at $u>0$, or the second minimization at zero, gives $C_{\Psi_u}\ge0$. Hence \eqref{eq:class} applies throughout the interval.
+\end{proof}
+
+\head{Stability of the one-body comparison.}
+There is also a more accurate statement on the one-body side alone. Put $C_x=\tfrac34(3/\pi)^{1/3}$ and
+\[
+ d_G(x)=\frac12\int\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y
+                -C_x n(x)^{4/3}.
+\]
+Use $\rho_Q$ in place of $n$ for $d_Q$. With the additional one-body inputs (L1) and the last part of D, \S7, for every matrix of density $n$ satisfying the kinetic condition of \eqref{eq:class}, one has
+\begin{equation}
+ \left|\int w(d_G-d_Q)\right|
+ \lesssim Z^{1-\delta'}\big(\|w\|_\infty+\||x|\nabla w\|_\infty\big)
+ \label{eq:one}
+\end{equation}
+for a fixed $\delta'>0$. This requires no choice of pair density or sign of $C_\Psi$. To verify the extension, use $G$ in the one-body argument of N, \S12. Its only local excess requirement in (W5), (W6) and (L1) is the quantity $z_b$ of W. This is bounded by \eqref{eq:z}, using the cutoffs of Section~\ref{sec:inputs}. Indeed the two quadratic bounds and the first-order trace on the annulus with a fixed smooth test cost
+\[
+ C H_b^0 \ell^C(z_b+\sqrt{z_b}) .
+\]
+For the Lipschitz version, D, \S7, mollifies at scale $b\lambda$. The same quadratic bounds absorb the $O(\lambda)$ remainder by Cauchy--Schwarz, and the commutator with the smooth fixed factor costs $C\lambda\ell$ in operator norm. Those steps concern only the reference kernel and the same local excess. The sum is admissible by \eqref{eq:defect}. The two endpoints are covered by the absolute bounds explained after \eqref{eq:absD}. This proves \eqref{eq:one}.
+
+In particular the Fock magnitudes $X[G_u]$ differ from one another by at most $C Z^{1-\delta'}$. With the expansion in \textit{The linear term in exchange for the neutral Thomas--Fermi potential}, these Fock magnitudes have the same linear coefficient relative to local density exchange at $n$. For $u>0$ the pair quantity $U[n]-W_u$ contains the additional $C_{\Psi_u}$. The present bound on this additional term is too large to identify its coefficient at the $Z\log Z$ scale.
+
+\head{Scope.}
+The principal estimates are upper bounds with some power saving at $Z^{4/3}$. They give neither a matching lower bound nor the leading asymptotic of the interacting correlation energy. They give the stronger spatial order for relative Lipschitz weights and a different exponent for arbitrary bounded weights. The hypotheses concern neutral nonrelativistic Coulomb atoms and their exact densities. A kinetic-energy bound by itself, without the specified density, is insufficient for this argument.
+
+\end{document}

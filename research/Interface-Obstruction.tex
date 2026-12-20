@@ -1,0 +1,611 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A fixed-density obstruction at a sharp ball},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A fixed-density obstruction at a sharp ball}{title}
+\noindent{\color{navy}\LARGE\bfseries A fixed-density obstruction at a sharp ball\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Two near-minima with equal kinetic energies and distinct boundary terms\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\kin}{\mathcal K}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\smallerr}{O(h^\infty)}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\ddg}{\mathcal D}
+
+\section{A restriction on possible sharp-boundary arguments}
+
+Let $V$ be the neutral unit-charge Thomas--Fermi (TF) potential in
+Hartree units, and in TF coordinates use
+\[
+ P=-h^2\Delta/2+V,\qquad Q=\one_{P<0},\qquad
+ q=\rho_Q,\quad N=\Tr Q .
+\]
+Both spins are included. Fix $r_0$ with
+$k=\sqrt{-2V(r_0)}=1/2$, possible by continuity and the TF tails.
+Let $w(x)=\one_{|x|<r_0}$. For an ensemble $\Omega$ of $N$ fermions
+write $\Gamma$ for its one-body matrix and $p_\Omega$ for the
+spin-summed ordered pair density. Define
+\begin{align}
+ \cX_w(\Gamma)&=\frac{h^2}{2}\iint
+       \frac{w(x)\|\Gamma(x,y)\|_{\HS}^2}{|x-y|}\dd x\dd y,\\
+ \cY_w(\Omega)&=\frac{h^2}{2}\iint
+       \frac{w(x)(q(x)q(y)-p_\Omega(x,y))}{|x-y|}\dd x\dd y .
+\end{align}
+The second expression is used for ensembles of density $q$.
+For a determinant of that density the two quantities agree. Since the
+density is fixed, subtracting the same weighted local density
+approximation from the two sides of any comparison has no effect.
+The factor $h^2$ is the scaling of the linear exchange term for
+$h=Z^{-1/3}$.
+
+\begin{theorem}[Two states of the same screened density]\label{thm:main}
+For all sufficiently small $h>0$ there exist two ensembles
+$\Omega_\pm$, each a mixture of two Slater determinants, whose
+one-body matrices $\Gamma_\pm$ commute with spatial rotations and obey
+\begin{align}
+ \Tr\Gamma_\pm&=N,\qquad \rho_{\Gamma_+}=\rho_{\Gamma_-}=q,
+       \label{eq:same}\\
+ \Tr(-\Delta)\Gamma_+&=\Tr(-\Delta)\Gamma_-,\qquad
+  \Tr P(\Gamma_\pm-Q)\asymp h^{-3/4}>0,\label{eq:energy}\\
+ \cX_w(\Gamma_+)-\cX_w(\Gamma_-)&\asymp h^{-39/128},\qquad
+ \cY_w(\Omega_+)-\cY_w(\Omega_-)\asymp h^{-39/128}.
+ \label{eq:obstruction}
+\end{align}
+The signs are labelled so that both differences are positive.
+\end{theorem}
+
+The energy in \eqref{eq:energy} is measured in TF units.
+Because the densities agree, this excess is precisely the difference
+of the kinetic energies with coefficient $h^2/2$ from the minimum
+at $q$. Indeed the spectral variational principle gives
+$\Tr P(\Gamma-Q)\ge0$ for every positive contraction of finite
+kinetic energy and particle number. Equality at this density forces
+all negative states to be filled, and equality of traces leaves no
+particles outside them. Thus $\Gamma=Q$ at a minimum.
+
+The example satisfies a power improvement over the $h^{-1}$ global
+spectral cost scale, yet the sharp differences grow after the
+linear exchange normalization. The two states are strictly above the
+kinetic minimum. They have density $q$ of the full screened projection,
+with $N$ its rank, which can differ from $Z$. Neither is asserted to
+have the density of an interacting ground state or to be a successive
+constrained minimizer. The result concerns attempts to replace such
+hypotheses by cost bounds and equality of densities alone.
+
+\head{Inputs.}
+We use the neutral TF equation, the local spectral bounds in E
+and the short-time kernel approximation of B1 from the
+\href{https://github.com/sunyrain/Large-Z-Exchange/tree/74891cc}{17 December preprint}.
+No large-time nonreturn assumption or exchange expansion is needed.
+We write $\smallerr$ for bounds by every fixed positive power of $h$,
+with constants that can depend on the power. All packet estimates are
+uniform over the angular channels used below.
+
+\section{Two momentum transfers with opposite signs}
+
+Let
+\begin{equation}
+ A\asymp h^{-1/128},\quad R=h^{-3/128},\quad
+ \theta=h^{9/16},\quad L_l=h\sqrt{l(l+1)}\le h^{1/16}.
+ \label{eq:parameters}
+\end{equation}
+There are $M=\sum_l(2l+1)\asymp h^{-15/8}$ such spatial angular
+channels, counting magnetic multiplicities. Set
+\[
+ p_1=k/4,\qquad p_2=3k/4,\qquad s_i=p_i+k,\qquad
+ \delta_1=1,\quad \delta_2=-1.
+\]
+Choose a real smooth bump $\psi_0$ supported in $(-1,1)$ with
+$\psi_0(0)>0$ and $\|\psi_0\|_2^2=1/2$. Let
+$\psi(t)=\psi_0(t)+\psi_0(t-4)$ and choose $A$ in the stated range
+so that $4k A$ is an odd multiple of $\pi$.
+In the reduced radial measure $\dd r$, with $t=(r-r_0)/h$, define
+\begin{equation}
+ u_i(r)=(hA)^{-1/2}\psi(t/A)e^{ip_i t},\qquad
+ v_i(r)=i_{\rm c}(hA)^{-1/2}\psi(t/A)e^{is_i t},\qquad
+ i_{\rm c}=\sqrt{-1}.
+ \label{eq:packets}
+\end{equation}
+The index $i$ labels the two spin directions.
+A packet $u_i$ in channel $(l,m)$ means the three-dimensional
+function $r^{-1}u_i(r)Y_{lm}(\omega)$ in spin $i$, with $Y_{lm}$
+normalized on $S^2$. Use the same convention for $v_i$.
+
+Within each channel the two packets have norm one and are exactly
+orthogonal since their product picks up opposite phases on the two
+copies of the bump. They have identical squared absolute values.
+The product $\overline{u_i}v_i$ is independent of $i$ in radial
+coordinates. Its integral up to the sharp radius has nonzero real part,
+\begin{equation}
+ \Re\int_0^{r_0}\overline{u_i}v_i\dd r
+    =\frac{\psi_0(0)^2}{k A}+O(A^{-2}),
+ \label{eq:half}
+\end{equation}
+by two integrations by parts on the first bump.
+This endpoint contribution will survive the opposite signs because
+the exchange multiplier at the two pairs of momenta differs.
+
+
+\subsection{Location in the spectrum}
+
+In reduced coordinates the radial Hamiltonian is
+$P_l=-h^2\partial_r^2/2+W_l(r)$, with
+$W_l=V+L_l^2/(2r^2)$. For the generic packet of carrier $p$ in
+\eqref{eq:packets} put $E_{l,p}=p^2/2+W_l(r_0)$.
+The two $E_{l,p_i}$ are strictly negative and both $E_{l,s_i}$
+strictly positive, separated from zero by a fixed constant.
+In the coordinate $y=t/A$ conjugation by the carrier changes
+$P_l-E_{l,p}$ to
+\[
+ -\frac{1}{2A^2}\partial_y^2-\frac{i_{\rm c}p}{A}\partial_y
+            +W_l(r_0+hAy)-W_l(r_0).
+\]
+On the support of $\psi$ the last term and its derivatives of every
+fixed order are $O(hA)=O(A^{-1})$. Thus for every fixed $j$ the norm of
+$(P_l-E_{l,p})^j$ applied to the packet is $O_j(A^{-j})$.
+By the spectral theorem this gives
+\begin{equation}
+ \|(1-Q)u_i\|_{H^2}+\|Qv_i\|_{H^2}=\smallerr .
+ \label{eq:leak}
+\end{equation}
+Here and below the Sobolev norms are in three-dimensional coordinates.
+First the spectral theorem yields the assertion in the graph norm of
+$P$ by using one more power. For the $H^2$ norm use $|V(x)|\le |x|^{-1}$
+and Hardy's inequality with interpolation to obtain
+$\|\Delta f\|_2\lesssim h^{-2}\|P f\|_2+h^{-4}\|f\|_2$.
+Only polynomial factors have been lost.
+In particular the packets themselves have polynomially bounded
+$H^2$ norms. The estimates also hold with $Q$ replaced by the
+appropriate fixed energy bands about the four carrier energies in
+the statement that each packet misses its own band by $\smallerr$.
+
+\subsection{An exactly occupied and an exactly empty packet}
+
+In one channel suppress the indices. Write $|u\rangle\langle u|=uu^*$
+and similarly for other vectors. Define
+\begin{align}
+ P'&=(1-vv^*)\left(Q+\frac{(Qv)(Qv)^*}{1-\|Qv\|^2}\right)(1-vv^*),
+      & z&=\frac{P'u}{\|P'u\|},\notag\\
+ Q^0&=P'-zz^*+uu^* .\label{eq:replace}
+\end{align}
+Here $Q$ denotes the channel projection. The map $1-vv^*$ on
+$\ran Q$ has Gram matrix $1_{\ran Q}-(Qv)(Qv)^*$ on that space.
+It is invertible in Gram norm by \eqref{eq:leak}.
+The displayed $P'$ is the orthogonal projection onto its image,
+using the rank-one inverse formula.
+Since $P'v=0$, $u\perp v$ and $u$ is orthogonal to
+$\ran P'\cap z^\perp$, the last line is an orthogonal projection
+of the same rank, containing $u$ and killing $v$.
+Only quantities bounded away from zero occur in the denominators.
+
+Perform this construction in every indicated channel and leave all
+other channels unchanged. By \eqref{eq:leak} and the finite-rank
+formulas,
+\begin{equation}
+ \|Q^0-Q\|_{\trc}+\|(1-\Delta)(Q^0-Q)\|_{\trc}=\smallerr,\qquad
+ \|z-u\|_{H^2}=\smallerr
+ \label{eq:projection}
+\end{equation}
+with the last bound in each channel. Indeed $P'-Q$ is a sum of
+rank-one terms with at least one small factor $Qv$ or its norm
+squared. Also $P'u-u$ is small by \eqref{eq:leak} and the estimate
+for $P'-Q$. Expand $zz^*-uu^*$ using $z-u$. Polynomially many
+terms preserve the estimate. The same expansion, using $H^2\subset
+L^\infty$ on one factor when differentiating the density, gives
+\begin{equation}
+ \|q^0-q\|_\infty+\|\nabla(q^0-q)\|_2=\smallerr,\qquad q^0=\rho_{Q^0}.
+ \label{eq:density-small}
+\end{equation}
+
+Let $P^\pm$ be the two projections obtained from $Q^0$ by replacing
+the occupied $u_i$ in every such channel with
+$\cos\theta\,u_i\pm\delta_i\sin\theta\,v_i$.
+They have rank $N$ and commute with spatial rotations because the
+same radial operations are used for all $m$ in each $(l,i)$.
+Their spin-summed densities both equal $q^0$. Indeed the two diagonal
+squares are unchanged and the two spin cross terms cancel pointwise.
+Likewise the cross terms in the sum of kinetic energies of the occupied
+orbitals vanish within each pair of spin directions. For the radial
+second derivative the integral against the opposite packet is zero
+in each spin, since translations of the entire differentiated bump
+still have opposite phases. The centrifugal term is a radial
+multiplier with coefficients independent of spin, so it cancels
+in the spin sum. The potential term cancels in exactly the same way.
+The change of the diagonal energy in a given spin is
+$\sin^2\theta\,(s_i^2-p_i^2)/2$, since the common envelope is real.
+Consequently
+\begin{equation}
+ \Tr P(P^\pm-Q)=\Tr P(Q^0-Q)
+       + M\sin^2\theta\sum_{i=1}^2(s_i^2-p_i^2)/2
+         \asymp M\theta^2\asymp h^{-3/4}.
+ \label{eq:cost}
+\end{equation}
+The two costs are exactly equal. They are strictly positive for
+small $h$ by \eqref{eq:projection}.
+
+\section{Restoring the exact screened density}\label{sec:restore}
+
+A small absolute error in \eqref{eq:density-small} is insufficient
+where $q$ decays. We prove an upper bound relative to $q$, together
+with a kinetic estimate on the correction.
+Let $\mathcal L$ be the spherical layer $|r-r_0|\le 6h A$.
+On this layer $q\ge c h^{-3}$ by the local Weyl estimate,
+so \eqref{eq:density-small} gives $q^0\le(1+\smallerr)q$.
+Outside the layer both packets vanish. There \eqref{eq:replace} gives
+\begin{equation}
+ q^0=q+b-c,\qquad
+ b=\sum_j\frac{|Qv_j|^2}{1-\|Qv_j\|^2},\qquad
+ c=\sum_j|z_j|^2 ,
+ \label{eq:tail}
+\end{equation}
+where $j$ runs over the chosen angular and spin channels. Since
+$|(Qv_j)(x)|^2\le q(x)\|Qv_j\|^2$ by spectral Cauchy--Schwarz,
+$b\le\smallerr q$. It follows that
+\begin{equation}
+ q^0\le(1+\smallerr)q\quad\text{everywhere}.
+ \label{eq:relative}
+\end{equation}
+
+Set $\eta=h^{100}$ and
+\[
+ \rho=\frac{q-(1-\eta)q^0}{\eta},\qquad
+ \lambda=(1-\eta)/\eta .
+\]
+This is radial, has integral $N$ and satisfies $\rho\ge q/2$
+for small $h$. We claim
+\begin{equation}
+ I(\rho)=\int|\nabla\sqrt\rho|^2\lesssim h^{-5}.
+ \label{eq:fisher}
+\end{equation}
+The rank bound $N\lesssim h^{-3}$ follows from the
+Cwikel--Lieb--Rozenblum inequality and $|V|\in L^{3/2}$.
+Also $I(q)\le\Tr(-\Delta)Q\lesssim h^{-5}$. For the last estimate
+use negativity of $P$ on $\ran Q$, the kinetic Lieb--Thirring
+inequality, H\"older and $|V|\in L^{5/2}$. The bound on the gradient
+of the square root follows from the orbital expansion.
+On $\mathcal L$ write $\rho=q-\lambda(q^0-q)$ and bound
+$|\nabla\rho|^2/\rho$ by the corresponding quotient for $q$
+times a constant, plus $C h^3\lambda^2|\nabla(q^0-q)|^2$.
+The latter has rapidly small integral by \eqref{eq:density-small}.
+
+Off $\mathcal L$, \eqref{eq:tail} gives
+$\rho=q-\lambda b+\lambda c\ge q/2+\lambda c$.
+By pointwise Cauchy--Schwarz on the finite sums,
+\[
+ |\nabla b|^2\lesssim b\sum_j|\nabla Qv_j|^2,\qquad
+ |\nabla c|^2\le4c\sum_j|\nabla z_j|^2 .
+\]
+The $b$ term of $|\nabla\rho|^2/\rho$ has rapidly small integral
+by \eqref{eq:leak} and $b\le\smallerr q$. The $c$ term is bounded
+by $C\lambda\sum_j|\nabla z_j|^2$ there. Its integral is rapidly
+small since $u_j$ vanishes off the layer and
+\eqref{eq:projection} holds in $H^2$. This proves \eqref{eq:fisher},
+with quotients at zero understood by regularizing the square root
+and passing to the limit.
+
+\head{A single correcting determinant.}
+Set $F(r)=N^{-1}\int_{|x|\le r}\rho(x)\dd x$. The $N$ orbitals
+\begin{equation}
+ b_j(x)=\sqrt{\rho(x)/N}\,\exp(2\pi i_{\rm c} j F(|x|)),
+       \qquad 1\le j\le N ,
+ \label{eq:harriman}
+\end{equation}
+in one common spin direction are orthonormal, since the distribution
+of $F$ under $\rho(x)\dd x/N$ is uniform on $[0,1]$. Their projection
+$R_0$ has density $\rho$ and commutes with spatial rotations.
+The reduced radial function $f(r)=\sqrt{4\pi}\,r\sqrt{\rho(r)}$
+has $\|f\|_2^2=N$ and $\|f'\|_2^2=I(\rho)$, by the radial kinetic
+identity, first for smooth radial approximations and then by closure.
+Thus $\|F'\|_\infty=\|f\|_\infty^2/N\le2\sqrt{I(\rho)/N}$.
+Differentiating \eqref{eq:harriman} gives
+\begin{equation}
+ \Tr(-\Delta)R_0\lesssim (1+N^2) I(\rho)\lesssim h^{-11}.
+ \label{eq:cost-correction}
+\end{equation}
+In particular $|\Tr P R_0|\lesssim h^{-9}$ by Hardy and
+Cauchy--Schwarz, using $N\lesssim h^{-3}$.
+
+Take $\Omega_\pm$ to be the mixtures of the determinants of $P^\pm$
+and $R_0$ with weights $1-\eta,\eta$. Then
+$\Gamma_\pm=(1-\eta)P^\pm+\eta R_0$ have exactly the required density
+$q$. The correcting determinant is common to the two states.
+Its energy cost multiplied by $\eta$ is negligible in \eqref{eq:cost}.
+This proves \eqref{eq:same} and \eqref{eq:energy}.
+
+
+\section{Linearization on the trial packets}
+
+For a kernel $T$ write $K_T(x,y)=T(x,y)/|x-y|$. Put
+\begin{align}
+ D&=P^+-P^-=2\sin\theta\cos\theta
+             \sum_j\delta_{i(j)}(v_j u_j^*+u_j v_j^*),\notag\\
+ B&=(P^++P^-)/2=Q^0+\sin^2\theta\sum_j(v_j v_j^*-u_j u_j^*).
+ \label{eq:average}
+\end{align}
+Thus $\|D\|_{\HS}\lesssim\theta\sqrt M$ and
+$\|D\|_{\trc}\lesssim\theta M$. It is supported on $\mathcal L$ at
+both ends. For the determinants the exact quadratic identity is
+\[
+ \cX_w(P^+)-\cX_w(P^-)=h\,\Re\Tr w(h K_B)D .
+\]
+Hardy's inequality on kernel columns gives
+\begin{equation}
+ \|h K_{B-Q}\|_{\HS}\le 2h\|\nabla_x(B-Q)\|_{\HS}
+        \lesssim\sqrt M\theta^2+\smallerr .
+ \label{eq:average-error}
+\end{equation}
+Indeed the packets have gradient norms at most $C/h$ by direct
+differentiation, and all the columns in the sum of \eqref{eq:average}
+are orthonormal. The projection remainder uses \eqref{eq:projection}.
+Thus replacing $B$ by $Q$ in the trace costs
+$O(M\theta^3)+\smallerr=o(M\theta/A)$ before the outer $h$ factor.
+For $\Gamma_\pm$ the mean is $(1-\eta)B+\eta R_0$ and the difference
+is $(1-\eta)D$. The same estimate still suffices since
+\[
+ \|h K_{R_0}\|_{\HS}\lesssim h\big(\Tr(-\Delta)R_0\big)^{1/2}
+       \lesssim h^{-9/2}
+\]
+and $h\|K_Q\|_{\HS}\lesssim h^{-3/2}$. For the ordered pairs
+the difference of the two mixed expectations is $1-\eta$ times
+the determinant difference, and the direct terms of those two
+determinants agree at their common density $q^0$.
+It remains to evaluate $\Re\Tr w(h K_Q)D$.
+
+\section{Freezing the reference kernel on the layer}
+
+Work per spin and put
+\[
+ F_k(z)=(2\pi)^{-3}\int_{|\xi|\le k} e^{i_{\rm c}\xi\cdot z}\dd\xi
+ =\frac{k^3}{2\pi^2}\frac{\sin(k|z|)-k|z|\cos(k|z|)}{(k|z|)^3}.
+\]
+We use only the following two local estimates on $\mathcal L$.
+For $|x-y|=r\le c_0$ with fixed $c_0$ small, and for $r\le hR$
+respectively,
+\begin{align}
+ |Q(x,y)|&\lesssim h^{-3}(1+r/h)^{-2}+h^{-2},
+   \label{eq:kernel}\\
+ Q(x,y)&=h^{-3}F_k((x-y)/h)+O(h^{-2}R^2).
+   \label{eq:freeze}
+\end{align}
+They follow from the short-time estimates B1, Sections~2 and 4.
+The sharp step differs from the short-time smoothing by $O(h^{-2})$
+pointwise on the enlarged annulus by the spectral window estimate.
+The smoothed kernel has leading term
+$h^{-3} \kappa(x)^3 f_0(s/h)/(2\pi^2)$ with
+$\kappa(x)=\sqrt{-2V(x)}$, $f_0(v)=(\sin v-v\cos v)/v^3$,
+and $s$ the geodesic distance for $\kappa^2\dd x^2$.
+The short-time amplitude error is
+$O(h^{-3}(r+h)(1+r/h)^{-2})$. This gives \eqref{eq:kernel}
+since $s\asymp r$. For \eqref{eq:freeze} use
+$|\kappa(x)-k|\lesssim hA$ and
+$|s-kr|/h\lesssim h(R^2+AR)$, with $f_0,f_0'$ bounded.
+In particular the estimates concern a fixed annulus separated from
+the pole, even though the test reaches the nucleus.
+
+Define the frozen operator
+\begin{equation}
+ T_R f(x)=\int_{|z|\le R}\frac{F_k(z)}{|z|}\,f(x+h z)\dd z .
+ \label{eq:TR}
+\end{equation}
+We show
+\begin{equation}
+ \Tr w(h K_Q)D=\Tr w T_R D+o(M\theta/A).
+ \label{eq:replacement}
+\end{equation}
+Insert the two layer cutoffs since $D$ has both endpoints there.
+At $r\le hR$ the error in \eqref{eq:freeze} costs $C h R^4$
+in operator norm after multiplication by $h/r$, by Schur.
+At $r\ge c_0$ the Hilbert--Schmidt norm of the restricted $hK_Q$
+is $O(\sqrt A)$, using $Q^2=Q$ and
+$\int_{\mathcal L}q\lesssim h^{-2} A$.
+
+On $hR<r<c_0$, \eqref{eq:kernel} after multiplication by $h/r$
+has majorant $C(r^{-3}+h^{-1}r^{-1})$.
+The first kernel restricted to the layer has operator norm
+$O(A/R)$ by Schur. The second has Hilbert--Schmidt norm
+$O(A\sqrt{1+|\log h|})$. In fact, for fixed $x\in\mathcal L$
+the measure of $y\in\mathcal L$ per unit $r$ is at most $C h A r$.
+This follows by polar integration about the nucleus using
+$r^2=|x|^2+|y|^2-2|x||y|\cos\varphi$. Both radii are bounded away
+from zero. Integrating $r^{-3}$ gives $C hA/(hR)$ for each row.
+Integrating $h^{-2}r^{-2}$ and then $x$ gives
+$C A^2(1+|\log h|)$. The two bounds can be applied separately
+by splitting the kernel in proportion to its two positive majorants.
+
+Consequently the total trace error is at most
+\[
+ C M\theta(hR^4+A/R)
+     + C\sqrt M\theta\,A\sqrt{1+|\log h|}=o(M\theta/A)
+\]
+by \eqref{eq:parameters}. The layer localization permits these
+absolute kernel estimates even for the portion of the test with a jump.
+
+
+\section{Momentum dependence of the boundary term}
+
+\subsection{A radial multiplier on one packet}
+
+Write $U_p(t)=A^{-1/2}\psi(t/A)e^{i_{\rm c}p t}$.
+The generic packet is $h^{-1/2}r^{-1}U_p(t)Y_{lm}(\omega)$,
+possibly multiplied by $i_{\rm c}$. Up to that same phase,
+the output of $T_R$ on $\mathcal L$ in reduced coordinates is
+\begin{equation}
+ h^{-1/2}Y_{lm}(\omega)
+   \int_{|z|\le R}\frac{F_k(z)}{|z|}
+                      U_p(t+z\cdot\omega)\dd z
+ \label{eq:line}
+\end{equation}
+with $L^2(\dd r\dd\omega)$ error $o(A^{-1})$.
+Indeed with $x=r\omega$ and $x+h z=r'\omega'$ one has
+\[
+ r/r'=1+O(hR),\qquad
+ (r'-r_0)/h=t+z\cdot\omega+O(hR^2).
+\]
+For fixed $r,z$ the map $\omega\mapsto\omega'$ and its interpolates
+with $h$ replaced by $\tau h$, $0\le\tau\le1$, are diffeomorphisms
+with uniformly bounded inverse Jacobian. This follows by radial
+projection from a point less than $r/2$ from the centre of the sphere.
+The velocity of the map in $\tau$ is $O(hR)$. Hence
+\[
+ \|Y_{lm}(\omega')-Y_{lm}(\omega)\|_{L^2(\dd\omega)}
+        \le C hR\sqrt{l(l+1)}=C R L_l
+\]
+by integration and the angular gradient identity.
+Both $U_p$ and its first derivative are $O(A^{-1/2})$.
+The output region in $t$ has length $O(A)$ and
+$\int_{|z|\le R}|F_k(z)|/|z|\dd z\lesssim 1+\log R$.
+Thus the total error is at most
+$C(hR^2+R L_l)(1+\log R)=o(A^{-1})$.
+The integral of \eqref{eq:line} is independent of the orientation
+since $F_k$ is radial. The change affects the radial function, with
+the same spherical harmonic outside.
+
+The resulting one-dimensional multiplier has symbol
+\begin{equation}
+ m_R(p)=4\pi\int_0^R r F_k(r)\operatorname{sinc}(pr)\dd r,\qquad
+ \operatorname{sinc}(t)=\sin(t)/t .
+\end{equation}
+Its supremum is $O(1+\log R)$.
+In a fixed neighbourhood of each of the four positive carriers,
+$m_R(p)=m(p)+O(R^{-1})$, by the absolute tail after using the sinc
+factor. The limiting symbol there is
+\begin{equation}
+ m(p)=\frac{1}{2\pi^2}\int_{|\xi|\le k}\frac{\dd\xi}{|\xi+p e_1|^2}
+      =\frac{k}{\pi}+\frac{k^2-p^2}{2\pi p}
+                     \log\frac{k+p}{|k-p|}.
+ \label{eq:multiplier}
+\end{equation}
+To identify it, first insert $e^{-\varepsilon |z|}$ into
+\eqref{eq:line}. Radial integration of the damped Coulomb kernel
+gives $4\pi/(|\xi+p e_1|^2+\varepsilon^2)$.
+Pass to the limit using the integrability of the inverse square
+and the absolutely convergent radial sinc integral. Integrating
+the polar angle leaves
+$(\pi p)^{-1}\int_0^k v\log((p+v)/|p-v|)\dd v$, which gives
+\eqref{eq:multiplier}.
+
+All carriers are separated from zero and from $k$, so $m$ is smooth
+on their fixed small neighbourhoods. By Fourier transformation in
+$t$, the integral of \eqref{eq:line}, without the external factors,
+equals
+\begin{equation}
+ A^{-1/2}e^{i_{\rm c}p t}
+ \left(m(p)\psi(t/A)-\frac{i_{\rm c}}A m'(p)\psi'(t/A)\right)
+       +O_{L^2(\dd t)}(A^{-2}+R^{-1}).
+ \label{eq:expansion}
+\end{equation}
+Indeed outside the chosen neighbourhood the Fourier tail decays
+faster than any power of $A$ and absorbs $1+\log R$.
+Inside, after replacing $m_R$ by $m$, Taylor's remainder is bounded
+by a constant times the squared distance to the carrier. Its $L^2$
+cost on the modulated envelope is $O(A^{-2})$ by Plancherel.
+
+\subsection{The two spin contributions}
+
+For each pair of packets in one channel the contribution of the
+envelope derivative term in \eqref{eq:expansion} to the sharp
+mixed matrix element is $O(A^{-2})$. Besides the explicit $1/A$
+there is an integration by parts of the product $\psi\psi'$
+over the negative half-line at frequency $k A$.
+Using \eqref{eq:half}, it follows uniformly in the channels that
+\begin{align}
+ &\Re\big(\langle u_i,w T_R v_i\rangle
+              +\langle v_i,w T_R u_i\rangle\big)\notag\\
+ &\hspace{14mm}=\frac{\psi_0(0)^2}{k A}\big(m(p_i)+m(s_i)\big)
+                          +o(A^{-1}).
+ \label{eq:element}
+\end{align}
+The scalar part $k/\pi$ cancels in the spin sum. The remaining
+coefficient has the fixed positive sign
+\begin{align}
+ \frac{\pi}{k}\sum_i\delta_i\big(m(p_i)+m(s_i)\big)
+ &=\frac{15}8\log(5/3)-\frac9{40}\log 9
+       -\frac7{24}\log 7+\frac{33}{56}\log(11/3)>0 .
+ \label{eq:positive}
+\end{align}
+For example $\log(5/3)>1/2$, $\log9<9/4$, $\log7<2$
+and $\log(11/3)>1$ already suffice. These inequalities follow from
+the exponential series, or the positive series for
+$\log x=2\operatorname{arctanh}((x-1)/(x+1))$ with geometric
+remainder.
+
+Combining \eqref{eq:average}, \eqref{eq:replacement} and
+\eqref{eq:element} gives, for each of the two differences in
+\eqref{eq:obstruction}, the asymptotic
+\begin{equation}
+ \frac{2 h M\theta}{A}\left(
+    \frac{\psi_0(0)^2}{k}\sum_i\delta_i\big(m(p_i)+m(s_i)\big)
+           +o(1)\right).
+ \label{eq:leading}
+\end{equation}
+In fact $\sin\theta\cos\theta/\theta\to1$ and the common correction
+has weight tending to zero with the bounds in Section~\ref{sec:restore}.
+Finally $h M\theta/A\asymp h^{1-15/8+9/16+1/128}=h^{-39/128}$.
+This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+\section{Scope of the obstruction}
+
+The large signal comes from transitions between positive and
+negative spectral regions separated by a fixed distance from the
+threshold. This is consistent with the near-threshold estimate of
+\textit{Radial spectral estimates at an interface}. In particular the
+construction imposes exact density matching, spatial rotation symmetry,
+equal kinetic expectations between the two trial states and a
+subleading spectral cost. It retains a strictly positive kinetic
+excess over $Q$. A sharp comparison for genuine constrained minima
+can exploit their exact variational property, which this construction
+does not test. It also does not settle sharp comparisons for
+interacting ground-state densities.
+
+The finite checks accompanying this draft concern the packet phases,
+the projection replacement, the logarithmic coefficient and the
+powers of the parameters. They do not prove the local spectral
+expansion, the regularity of the density correction or convergence of
+the infinite-dimensional estimates.
+\end{document}

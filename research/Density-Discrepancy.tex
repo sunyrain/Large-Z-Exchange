@@ -1,0 +1,980 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Absolute density errors and the nuclear attraction},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Absolute density errors and the nuclear attraction}{title}
+\noindent{\color{navy}\LARGE\bfseries Absolute density errors and the nuclear attraction\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries From separated propagation times to a signed Scott correction\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cD}{\mathfrak D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cU}{\mathcal U}
+
+\section{A weighted limit with both spin states}
+
+Use Hartree units. In Thomas--Fermi (TF) coordinates $x$ and nuclear
+coordinates $z$ the physical position is $h x=h^3z$, with $h=Z^{-1/3}$.
+Put $r=|x|$, $a=\tfrac12(3\pi/4)^{2/3}$, and
+\[
+ V(x)=-\chi(r/a)/r,\quad
+ \chi''(s)=\chi(s)^{3/2}/\sqrt{s},\quad
+ \chi(0)=1,\quad \chi(\infty)=0.
+\]
+Take the positive neutral solution. Use the following spin-summed densities,
+each per unit volume in its indicated coordinates,
+\begin{align}
+ H_h&=-h^2\Delta/2+V,\quad Q_h=\one_{H_h<0},\qquad
+ q_h(x)=2 Q_h(x,x),\qquad
+ \tau_h(x)=\frac{(-2V(x))^{3/2}}{3\pi^2 h^3},\label{eq:tf}\\
+ H_C&=-\Delta/2-|z|^{-1},\qquad
+ d_C(z)=2\one_{H_C<0}(z,z)-\frac{(2/|z|)^{3/2}}{3\pi^2} .\label{eq:coulomb}
+\end{align}
+The kernels displayed here act on scalar functions.
+Write $n_h(x)=h^3 n_{\rm ph}(hx)$ for the rescaled density of any neutral
+interacting ground-state ensemble. Both $n_h$ and $\tau_h$ have mass
+$h^{-3}$.
+
+\begin{theorem}[Proposed absolute estimates]\label{thm:main}
+There is an exponent $c>0$ such that, for $u_h=q_h$ and $u_h=n_h$,
+\begin{equation}
+ \int_{\R^3}\left|h^6(u_h-\tau_h)(h^2z)-d_C(z)\right|
+               \frac{\dd z}{|z|}\le C h^c .
+ \label{eq:main}
+\end{equation}
+The signed coefficient has the absolutely convergent formula
+\begin{equation}
+ \int_{\R^3}d_C(z)\frac{\dd z}{|z|}=-1 .
+ \label{eq:coefficient}
+\end{equation}
+Consequently, for some $\delta>0$,
+\begin{equation}
+ \int_{\R^3}\frac{n_{\rm ph}(y)-\tau_{\rm ph}(y)}{|y|}\dd y
+     =-Z+O(Z^{1-\delta}),\qquad
+ \tau_{\rm ph}(hx)=h^{-3}\tau_h(x).
+ \label{eq:attraction}
+\end{equation}
+The constants are independent of the choice of the physical ensemble.
+\end{theorem}
+
+Thus the electron--nucleus energy alone has a correction $+Z^2$
+in these units. Formula \eqref{eq:main} retains the full spatial dependence
+of the correction against bounded weights on the Coulomb integral.
+No spherical averaging of $n_h$ is required.
+
+\begin{theorem}[Screened projection]\label{thm:screened}
+For the full strictly negative projector and each $1\le p<3/2$,
+\begin{equation}
+ \|q_h-\tau_h\|_{L^p(\R^3)}\le C_p h^{-2+c_p},\qquad c_p>0 .
+ \label{eq:lp}
+\end{equation}
+For $3/2\le p<2$, there is $c_p>0$ such that
+\begin{equation}
+ \|h^6(q_h-\tau_h)(h^2\,\cdot)-d_C\|_{L^p(\R^3)}
+   \le C_p h^{c_p}.
+ \label{eq:lp2}
+\end{equation}
+These claims hold for real $h$ sufficiently small. In particular
+the endpoint $p=3/2$ in the first estimate cannot have a power saving.
+\end{theorem}
+
+\head{Dependencies.}
+We use the TF differential equation, the local estimate preceding
+Section~1 of E, and the fixed short-time kernel estimates of B1 from the
+\href{https://github.com/sunyrain/Large-Z-Exchange/tree/74891cc}{17 December preprint}.
+The key additional input is the two-time lemma of
+\textit{The linear term in exchange for the neutral Thomas--Fermi potential}
+(S, Section~4), including its uniformity for measurable weights.
+We use the compressed nuclear comparison from S when matching at the pole.
+For the physical density we use E after deriving its two spectral
+inputs here. Only the subcritical physical mass estimate uses the outer
+screening bound (O2). Section~\ref{sec:moving} treats moving probes,
+including the full electronic field on the nuclear scale. The arguments for \eqref{eq:lp} and \eqref{eq:coefficient}
+use neither the energy comparison for the atom nor the exchange expansion.
+The quantitative nonreturn and propagation estimates in S require
+independent review.
+
+
+\section{Separated propagation times}\label{sec:separated}
+
+On a fixed compact annulus $\cA$, use
+\[
+ \mu_R=\min(R^{-1},R^{-4}),\quad
+ U_R(y)=V(Ry)/\mu_R,\quad \eta=h/(R\sqrt{\mu_R}),\quad
+ P=-\eta^2\Delta/2+U_R .
+\]
+Also allow $U_0=-1/|y|$ with any small $\eta>0$.
+The potential on a fixed enlargement has uniformly bounded derivatives
+and is bounded above by a strictly negative constant. Below, estimates
+on a fixed annulus may use a fixed enlargement still avoiding zero.
+
+\begin{lemma}[Absolute local trace]\label{lem:local}
+There is a fixed $b>0$ such that, uniformly for $0\le R\le M=\eta^{-b}$
+and $|s|\le M$, the spinless density satisfies
+\begin{align}
+ \int_\cA\left|\one_{P<\eta s}(y,y)-
+        \frac{(2\eta s-2U_R(y))^{3/2}}{6\pi^2\eta^3}\right|\dd y
+   &\le C\eta^{-2}M^{-1},\label{eq:local}\\
+ \Tr\one_\cA\one_{|P-\eta s|\le\eta/M}\one_\cA
+   &\le C\eta^{-2}M^{-1}.\label{eq:window}
+\end{align}
+The bound in \eqref{eq:local} also holds for a closed endpoint. With
+$M^{-1}$ replaced by one the density error is bounded pointwise for
+all $R\ge0$ and every sufficiently small $|\eta s|$.
+\end{lemma}
+
+\begin{proof}
+Choose an even real Schwartz function $\rho$ with Fourier transform
+one near zero and supported in a fixed sufficiently short time interval,
+and put $f=\one_{(-\infty,0)}*\rho$. We use
+$\widehat b(t)=\int e^{itv}b(v)\dd v$.
+Fix a real, compactly supported energy cutoff $\chi_0=1$ near zero.
+Take it nonnegative and at most one.
+Replacing the step by
+\begin{equation}
+ S_s=\one_{P<\eta s}(1-\chi_0(P)^2)
+              +f(P/\eta-s)\chi_0(P)^2
+ \label{eq:short}
+\end{equation}
+gives the displayed Weyl density with pointwise error $O(\eta^{-1})$.
+This is the diagonal short-time expansion of B1, applied to
+$P-\eta s$. The first odd term vanishes by Weyl quantization with zero
+subprincipal symbol and the plateau of $\widehat\rho$ at zero.
+The expansion is uniform for $|\eta s|\le c_0$ small. Indeed one
+works on a common energy band with momentum separated from zero.
+Moving the cutoff on the part separated from the jump changes the
+smoothed correction by a rapidly small amount, using the local band
+bound. For the negative part far below the potential use E's local
+deep-spectrum estimate. The same short-time argument with a positive
+majorant gives the uniform pointwise diagonal bound $C\eta^{-2}$
+for windows of width $\eta$ inside the band. Summing such bounds against
+the rapid tails of $\one_{v<0}-f(v)$ gives the last claim of the lemma.
+
+For the improvement, write $B_d=d(P/\eta)\chi_0(P)$.
+Here is the consequence of S, Section~4, that we need.
+Take a smooth spatial cutoff $\psi=1$ on $\cA$. For two Schwartz
+profiles $u,v$ whose Fourier transforms are smooth and supported in
+$[-C_0M,C_0M]$, and with each required seminorm bounded by a fixed power
+of $M$, it gives
+\begin{align}
+ \eta^2 \Tr w\psi B_u^* B_v\psi
+ &= (2\pi)^{-3}\int w\psi^2\dd\Sigma_R
+               \int_{\R}\overline{u(t)}v(t)\dd t
+   +O(M^{-2}+\eta^{1/2}M^C),\label{eq:two}\\
+ \dd\Sigma_R &= \dd y\dd\xi\,\delta(|\xi|^2/2+U_R(y)) .\notag
+\end{align}
+Take output weight one, use polarization and Plancherel, and leave
+the measurable input weight $|w|\le1$ outside the propagation.
+This applies for $\eta\le M^{-P_*}$ with $P_*$ sufficiently large.
+We fix all profiles below as functions of $M,s$ before choosing $b$.
+A finite set of such bounds is enough, and $b$ is chosen so that all
+their remainders are $O(M^{-2})$.
+
+First, given a function $g$ rapidly decreasing at both ends and bounded
+everywhere, one can dominate $|g|$ by $|d|^2$ for a Schwartz function
+$d$ with smooth compactly supported Fourier transform. Take a nonnegative
+Schwartz function of this Fourier class at least one on $[-1,1]$,
+and sum its integer translates against the corresponding interval
+suprema of $\sqrt{|g|}$. The translates are summable in every Schwartz
+seminorm. Apply \eqref{eq:two} with both profiles $d(M(\cdot-s))$.
+Their squared integral is $O(M^{-1})$. This proves \eqref{eq:window}
+and controls the step minus $f(M(\cdot-s))$ with the same error in
+absolute diagonal integral. In this application take $w=\one_\cA$ and
+use positivity for the majorant. The cutoff $\chi_0$ is one on the
+entire window.
+
+It remains to treat $v(t)=f(M(t-s))-f(t-s)$.
+Its Fourier transform is smooth, vanishes on a fixed neighbourhood
+of zero and is supported in $[-C_0M,C_0M]$. These statements follow by
+differentiation, since the numerator is proportional to
+$e^{its}(\widehat\rho(t/M)-\widehat\rho(t))$ in the Fourier variable.
+All the required seminorms grow at most polynomially for $|s|\le M$.
+Choose real Schwartz $u_0$ with $u_0(0)=1$ and smooth Fourier transform
+supported inside that fixed gap. Put $u(t)=u_0((t-s)/M)$.
+The two Fourier supports in \eqref{eq:two} are disjoint.
+The entire leading term therefore vanishes. Moreover for each $j$,
+\[
+ |(1-u(t))v(t)|\le C_j M^{-1}(1+|t-s|)^{-j}.
+\]
+The width-$\eta$ diagonal bound on the support of $\chi_0$ shows that
+replacing $u$ by one in $B_u^* B_v$ costs $O(\eta^{-2}/M)$ there
+in absolute local trace. Taking $w$ to be the sign of the resulting
+diagonal on $\cA$, zero elsewhere, proves \eqref{eq:local}
+together with \eqref{eq:short}. No differentiability of this sign is used.
+\end{proof}
+
+For any $0<d\le1$ one can cover $[-d,d]$ by $O(1+Md)$ such windows
+in the variable $P/\eta$. Thus
+\begin{equation}
+ \Tr\one_\cA\one_{|P|\le\eta d}\one_\cA
+       \le C\eta^{-2}(d+\eta^b) \qquad (R\le\eta^{-b}).
+ \label{eq:variable}
+\end{equation}
+On a range $h^\theta\le R\le h^{-\theta}$ with $\theta$ sufficiently
+small this gives the narrow-window input of
+\textit{The ensemble correction without spherical averaging}
+for a sufficiently small power in its window. It covers both sides of
+zero in one estimate.
+
+
+\section{The full charge and its discrepancy}\label{sec:global}
+
+On dyadic shells $A_R=\{R<|x|<2R\}$ the local lemma gives, writing
+$D_h=q_h-\tau_h$ and $\eta=\eta_R$,
+\begin{align}
+ \|D_h\|_{L^\infty(A_R)}&\lesssim R^{-3}\eta^{-2},\label{eq:sup}\\
+ \|D_h\|_{L^1(A_R)}&\lesssim \eta^{-2}
+ \begin{cases}
+ \eta^b & R\le \eta^{-b},\\
+ 1 & R>\eta^{-b}.
+ \end{cases}\label{eq:one}
+\end{align}
+Here $h^2\le R\le h^{-1}$, so $\eta=h/\sqrt R$ for $R\le1$ and
+$\eta=hR$ otherwise. When $\eta$ is bounded below, use the rank-independent
+local density estimate of E on a ball of radius $cR$.
+For $R<h^2$ use $q_h\lesssim h^{-6}$ from the nuclear graph bound in E,
+and $\tau_h\lesssim h^{-3}r^{-3/2}$.
+For $R>h^{-1}$ the same local estimate on balls of radius $cR$ gives
+$q_h\lesssim R^{-3}$. At this outer end the pointwise estimate alone
+does not bound the total trace.
+
+\begin{lemma}[Mass past the last semiclassical shell]\label{lem:tail}
+One has $\int_{r>h^{-1}}q_h\dd x\le C h^{-1}$.
+\end{lemma}
+
+\begin{proof}
+Write $A=h^{-1}$ and separate the spherical harmonics. In the radial
+space $L^2(\R_+,\dd r)$ the kinetic form for angular momentum $l$ is
+\[
+ \frac{h^2}{2}\int_0^\infty
+       (|u'|^2+l(l+1)r^{-2}|u|^2)\dd r,\qquad u(0)=0 .
+\]
+For each fixed $l$ the negative rank is at most $C/h$. Drop its
+centrifugal term, split the interval at $h^2$ and $A$, and use
+Neumann bracketing on the intervening dyadic intervals. The count per
+interval of size comparable to $R$ is at most
+$1+C R\sqrt{\mu_R}/h$ by comparison with the constant potential
+$-C\mu_R$. The sum is $O(h^{-1})$, since $R\sqrt{\mu_R}$ is
+$\sqrt R$ on the inner side and $1/R$ on the outer side.
+A final shorter interval obeys the same upper bound.
+
+At either end, impose one zero value at the finite splitting
+point at a cost of at most one in the count.
+With a zero boundary value at $r_0$, a negative subspace has dimension
+at most $2h^{-2}\int|r-r_0||V(r)|\dd r$. Indeed take a basis orthonormal
+in the derivative norm, express each value by integrating the derivative
+from $r_0$, apply Bessel's inequality and sum the negative form
+inequality. Use $r_0=0$ for the inner interval and $r_0=A$ for the outer
+one. The integrals are $O(h^2)$ by the two TF tails.
+
+For $l\ge l_0$ with a sufficiently large constant $l_0$, let $u$ be
+any normalized negative eigenfunction. Take $f(r)=\min(r,T)\zeta(r/A)$,
+where $T>A$, $\zeta=0$ up to $1/2$, $\zeta=1$ from one on, with bounded
+smooth derivative. On $r>A/2$, $|V(r)|\le C h^2/r^2$. The cutoff
+identity gives
+\[
+ c h^2 l(l+1)\int f^2r^{-2}|u|^2\dd r
+    \le \tfrac12 h^2\int |f'|^2|u|^2\dd r
+    \le C h^2\int_{A/2}^\infty |u|^2\dd r .
+\]
+Pass to $T=\infty$ and absorb the part on $r>A$ on the right.
+After summing all such modes with multiplicity, the exterior mass costs
+at most a constant times the transition mass on $A/2<r<A$, which is
+$O(1)$ by the local bound. The finitely many lower angular channels
+cost $O(h^{-1})$ by the first part. All counts are for the whole
+negative subspace. Finiteness also follows initially from the
+Cwikel--Lieb--Rozenblum inequality since $|V|^{3/2}$ is integrable.
+\end{proof}
+
+\head{Summation below the critical exponent.}
+For $1\le p<3/2$, choose $0<b'<b$ with $3-2p-b'/2>0$.
+From \eqref{eq:sup}--\eqref{eq:one}, the integral of $|D_h|^p$
+on an inner shell is bounded by
+\[
+ C h^{-2p+b'} R^{3-2p-b'/2}\qquad(h^2\le R\le1).
+\]
+The innermost ball costs $O(h^{6-6p})$. On $1\le R\le h^{-\theta}$
+choose $0<\theta<b/(1+b)$, so $R\le\eta^{-b}$. The corresponding
+estimate is $C h^{-2p+b'}R^{3-5p+b'}$, decreasing geometrically
+for $b'$ small. On $h^{-\theta}\le R\le h^{-1}$ drop the saving
+factor $\eta^{b'}$ and use the negative exponent $3-5p$.
+Past $h^{-1}$, the density bound $C h^3$ for both functions and
+Lemma~\ref{lem:tail} give the bound $C h^{3(p-1)-1}$ on the integral.
+These estimates prove \eqref{eq:lp}.
+
+\head{Two consequences for the energy argument.}
+At $p=1$ this gives
+$|2\rank Q_h-h^{-3}|\lesssim h^{-2+c_1}$, which is stronger
+than the rank estimate used in E. At $p=6/5$ the
+Hardy--Littlewood--Sobolev bound gives, in physical units,
+\begin{align}
+ \cU[q_{\rm ph}-\tau_{\rm ph}]
+ &\le C h^{-1}\|q_h-\tau_h\|_{6/5}^2
+ \le C Z^{5/3-2c_{6/5}/3},\label{eq:disc}\\
+ \cU[f]&=\tfrac12\iint f(x)f(y)|x-y|^{-1}\dd x\dd y,\qquad
+ q_{\rm ph}(hx)=h^{-3}q_h(x).\notag
+\end{align}
+Thus the two inputs quoted from the literature in E, Section~1, can
+both be replaced by these estimates conditional on the two-time lemma.
+There is no reliance on a choice of the occupation at a degenerate last
+negative shell.
+
+
+\section{The singular weight and the critical exponent}\label{sec:critical}
+
+Write $\widetilde D_h(z)=h^6D_h(h^2z)$. On $L<|z|<2L$ for
+$1\le L\le h^{-2}$, the inner part of
+\eqref{eq:sup}--\eqref{eq:one} reads
+\begin{equation}
+ \|\widetilde D_h\|_\infty\lesssim L^{-2},\qquad
+ \|\widetilde D_h\|_1\lesssim L^{1-b/2}.
+ \label{eq:nuclear-shell}
+\end{equation}
+For $d_C$ the same estimates hold for every $L\ge1$ by
+Lemma~\ref{lem:local} with $R=0$ and $\eta=L^{-1/2}$.
+It follows that the weighted $L^1$ error per shell is $O(L^{-b/2})$
+for either discrepancy, and the integral of its $p$th power is at most
+$C L^{3-2p-b/2}$. Both are summable for $p\ge3/2$. At $z=0$ the
+projector densities are bounded by the nuclear estimate of E, and
+the singularity $|z|^{-3/2}$ of either classical term permits $p<2$
+and the weight $|z|^{-1}$ separately.
+
+For $|x|\ge1$ the weighted bound for $\widetilde D_h$ follows from
+$h^2\|D_h\|_1$ by \eqref{eq:lp}. The $p$th power integral in $z$ is
+$h^{6p-6}$ times the one in $x$. Repeating the exterior summation in
+Section~\ref{sec:global} gives $O(h^{4p-6+c})$ for some $c>0$ if
+$3/2\le p<2$. In particular at $p=3/2$ this is still a power.
+
+It remains to compare the functions on $|z|\le B=h^{-1/1024}$.
+Here we use the following two estimates in the proof of the
+compressed nuclear comparison in S. With
+\begin{equation}
+ K_h=-\Delta_z/2-\chi(h^2|z|/a)/|z|,\qquad
+ \Pi_h=\one_{K_h<0},\qquad \Pi_C=\one_{H_C<0},
+\end{equation}
+and $\psi=1$ on $|z|<L=h^{-1/128}$, supported in $|z|<2L$,
+\begin{equation}
+ \|\psi(\Pi_h-\Pi_C)\psi\|_{\mathfrak S_1}\lesssim h^{1/16},
+ \qquad
+ \Tr\psi\one_{|K_h|\le h^{1/2}}\psi\lesssim h^{1/16}.
+ \label{eq:core}
+\end{equation}
+Indeed the window estimate there is
+$C L^{5/4} h^{1/12}$, with $1/12-5/512>1/16$.
+The first bound implies an $L^1$ bound of the same order on the density
+difference, by trace duality. The uniform density bounds give the
+$L^p$ comparison by interpolation. For the singular weight, split at
+$|z|=h^{1/64}$. The inner cost is $O(h^{1/32})$ by boundedness,
+and the remaining cost is $O(h^{1/16-1/64})$.
+The classical terms differ by at most $C h^2|z|^{-1/2}$ by the
+global Lipschitz bound on $\chi$. Its norms on this ball also save
+powers. This proves \eqref{eq:lp2} and the case $q_h$ of
+\eqref{eq:main}. Since $d_C$ is nonzero at small positive radii,
+the critical norm is asymptotic to
+$h^{-2}\|d_C\|_{3/2}$.
+
+\section{Evaluation of the signed attraction}\label{sec:attraction}
+
+Fix a nondecreasing smooth $F$ with $F=0$ below one and $F=1$
+above two. For $T\ge1$ set
+\begin{equation}
+ d_{C,T}(z)=2F(-T H_C)(z,z)-
+    \frac{2}{(2\pi)^3}\int_{\R^3}
+          F\big(T(|z|^{-1}-|\xi|^2/2)\big)\dd\xi .
+ \label{eq:smooth}
+\end{equation}
+The two terms separately have finite attraction. We first prove
+\begin{equation}
+ \int_{\R^3}|d_{C,T}-d_C|\,|z|^{-1}\dd z\longrightarrow0 .
+ \label{eq:limit}
+\end{equation}
+On a fixed ball this follows by monotone convergence on the individual
+terms, which are bounded there by the limiting nonnegative densities
+with finite attraction on that ball. The issue is uniformity at infinity.
+
+On a large dyadic shell of radius $L$ use unit shell coordinates,
+$\eta=L^{-1/2}$, $U_0=-1/|y|$ and $d=L/T$. The multiplier for $P$
+in these coordinates is $F(-P/d)$. We claim that its absolute diagonal
+error against the corresponding Weyl density is bounded on the annulus
+in $L^1$ by $C\eta^{-2+b}$, uniformly for all $d>0$.
+
+If $d$ is bounded below by a fixed sufficiently small constant, smooth
+functional calculus gives the pointwise error $O(\eta^{-1})$.
+To see uniformity at arbitrarily large $d$, first remove energies
+below a fixed large negative constant by E's local deep-spectrum
+estimate. The remaining multiplier has a fixed compact energy support
+and all its derivatives are bounded uniformly. The corresponding
+classical deep term vanishes on this annulus.
+
+For smaller $d$ use
+\[
+ F(-E/d)=\int_1^2 F'(s)\one_{E<-ds}\dd s .
+\]
+If $d/\eta\le M/2$, use Lemma~\ref{lem:local} at each threshold.
+For $D=d/\eta>M/2$ replace each sharp step by \eqref{eq:short}
+at shift $-Ds$. Its Weyl error is again $O(\eta^{-1})$.
+The averaged residual, apart from the fixed energy cutoff, equals
+\[
+ g_D(v)=\int F'(s)g(v+Ds)\dd s,\qquad
+ g(t)=\one_{t<0}-f(t),\qquad v=E/\eta.
+\]
+Every moment of $g$ vanishes by the plateau of $\widehat\rho$
+near zero, as follows by Fourier transformation of the distributional
+derivative. After the change of variables $t=v+Ds$,
+Taylor expansion of $D^{-1}F'((t-v)/D)$ in $t$ to arbitrary order
+gives, for any integer $j\ge1$,
+\[
+ |g_D(v)|\le C_j D^{-1-j}(1+|v|/D)^{-2}.
+\]
+For $|v|\le4D$ use the bounded derivatives and vanishing moments.
+For $|v|>4D$ the original integral samples only $|t|\ge |v|/2$
+and rapid decay suffices. Summing the width-$\eta$ diagonal estimates
+on the support of $\chi_0$ thus costs $O(\eta^{-2}D^{-j})$.
+This proves the claimed bound in all three regimes. Each shell now
+costs $O(L^{-b/2})$ in attraction, proving \eqref{eq:limit}.
+
+The hydrogen energies are $-1/(2n^2)$ of spatial multiplicity $n^2$.
+By the virial identity each normalized bound state at that energy
+has attraction $1/n^2$. Thus the first term of \eqref{eq:smooth}
+has attraction $2\sum_{n\ge1} F(T/(2n^2))$. For the classical term put
+$u=1/r-|\xi|^2/2$ and integrate first in $r$ at fixed $u>0$. The
+attraction is
+\begin{align*}
+ \frac{4\sqrt2}{\pi}\int_0^\infty F(Tu)
+             \int_0^{1/u} r^{1/2}(1-ur)^{1/2}\dd r\dd u
+ &=\frac1{\sqrt2}\int_0^\infty F(Tu)u^{-3/2}\dd u\\
+ &=2\int_0^\infty F(T/(2t^2))\dd t .
+\end{align*}
+With $g_0(y)=F(1/(2y^2))$ and $g_0(0)=1$, the integrand is smooth,
+compactly supported and constant near zero as a function of $y=t/\sqrt T$.
+The composite trapezoidal formula gives
+\[
+ 2\sum_{n\ge1}g_0(n/\sqrt T)-2\sqrt T\int_0^\infty g_0(y)\dd y
+     =-g_0(0)+O(T^{-1/2}).
+\]
+Now \eqref{eq:limit} proves \eqref{eq:coefficient}. In particular
+no value is assigned separately to either divergent uncut attraction.
+
+
+\section{From the screened projector to the physical density}\label{sec:physical}
+
+In TF coordinates write $G$ for the interacting one-body matrix
+and $Q$ for $Q_h$ with both spin states. Tensor $H_h$ with the spin
+identity below. Put
+\[
+ S=Q(1-G)Q+(1-Q)G(1-Q),\qquad (G-Q)^2\le S.
+\]
+With Section~\ref{sec:global} supplying the two spectral inputs, E
+gives for some fixed $0<\sigma<1$
+\begin{equation}
+ e=\Tr |H_h| S\le C h^{-1+\sigma}.
+ \label{eq:energy}
+\end{equation}
+Indeed physical energy is $h^{-4}$ times TF energy.
+We first prove the weighted theorem using just \eqref{eq:energy} and
+$\Tr G=h^{-3}$ on the physical side.
+
+\subsection{The nuclear ball}
+
+In nuclear coordinates $h^2 H_h$ becomes $K_h$. Thus the energy cost
+there is $h^2e\lesssim h^{1+\sigma}$.
+Let $P_B$ be multiplication by the indicator of the ball
+$|z|\le B=h^{-1/1024}$. Use the same letters for the unitarily rescaled
+matrices. The operator $S$ is a positive contraction. Splitting its
+square root by $\one_{|K_h|\le h^{1/2}}$ and the complement, and
+using \eqref{eq:core}, gives
+\[
+ \Tr P_B S P_B\lesssim h^{1/16}+h^{-1/2} h^2e
+      \lesssim h^{1/16}.
+\]
+To see this, split $P_B S^{1/2}$ on the left of $S^{1/2}$
+and use the squared Hilbert--Schmidt triangle inequality.
+For $D=G-Q$ we have $D^2\le S$. On compressing
+$G=(Q+D)^2+G(1-G)$, the two cross terms cost at most
+$2(\Tr P_B Q P_B)^{1/2}(\Tr P_B S P_B)^{1/2}$ in trace norm.
+Here $D^2+G(1-G)=S$ and $\Tr P_B Q P_B\lesssim B^3$.
+Consequently for $F_h=n_h-q_h$,
+\begin{equation}
+ \|h^6 F_h(h^2\,\cdot)\|_{L^1(|z|\le B)}
+          \lesssim B^{3/2}h^{1/32}.
+ \label{eq:physical-core}
+\end{equation}
+Its $L^3$ norm on this ball is $O(B)$. Indeed the low part of $G$
+compressed by $\one_{K_h\le1}$ has bounded density by the graph
+bound of E. On the high part the total kinetic form is $O(h^2e)$,
+since $-\Delta_z\le C(K_h+C)$ by Hardy's inequality.
+Sobolev applied to each column and the triangle inequality in $L^3$
+give the same bound for its density. The density of $G$ is at most
+twice the sum of these two densities by rowwise Cauchy--Schwarz.
+Interpolation gives the $L^2$ bound $C B^{9/8}h^{1/128}$ for the
+difference in \eqref{eq:physical-core}. Even after multiplication by
+$\||z|^{-1}\|_{L^2(|z|\le B)}=O(B^{1/2})$ this saves a power.
+
+\subsection{A local diagonal estimate}
+
+Return to TF coordinates. We include a version with localization
+to use in Section~\ref{sec:strong}. Let $\chi$ be a cutoff with
+$0\le\chi\le1$, equal to one on $A_R$, possibly identically one, and set
+\begin{align*}
+ S_\chi(P)&=(1-Q)\chi P\chi(1-Q)+Q\chi(1-P)\chi Q,\\
+ S_*&=S_\chi(G)+S_\chi(Q),\qquad
+ e_*=\Tr |H_h|S_*,\qquad D_*=\chi(G-Q)\chi.
+\end{align*}
+For $\chi=1$ these costs are $S,e$. By W, (W0),
+$D_*^2\le2 S_*$ and $\|D_*\|\le1$.
+Indeed $(\chi P-Q\chi)(\chi P-Q\chi)^*
+       =S_\chi(P)-\chi P(1-P)\chi$ for $P=G,Q$.
+Let $\mu=\mu_R$ and use the notation
+\[
+ d=h^{\sigma/4},\quad a_R=\mu\eta d,\quad
+ E_a=\one_{|H_h|\le a_R},\quad
+ m_R=\eta^2\Tr\one_{A_R}E_a\one_{A_R},\qquad
+ \ell=1+|\log h|.
+\]
+Below $h^2 B\le R\le h^{-2/3}$. In particular $\eta\to0$
+uniformly. Lemma~\ref{lem:local} and \eqref{eq:variable} imply
+\begin{equation}
+ m_R\lesssim 1,\qquad m_R\lesssim h^{c_0}
+      \quad (h^2 B\le R\le h^{-\theta})
+ \label{eq:m}
+\end{equation}
+for some $c_0>0$ and sufficiently small $\theta>0$.
+Indeed $\eta\le h^{1/2048}$ in this range and
+$R\le\eta^{-b}$ holds if $\theta<b/(1+b)$.
+
+Put $P_-=\one_{H_h\le\mu}$, $P_+=1-P_-$ and
+$D_+=P_+\chi(G+Q)\chi P_+$. Denote its density by $v$.
+On $A_R$ we have
+\begin{align}
+ |F_h|&\le u+v,\qquad
+ \|u\|_{2}\lesssim R^{-3/2}\eta^{-2}\sqrt{m_R}
+      +h^{-3/2}\mu^{1/4}\sqrt{(d^{-1}+\ell)e_*},\label{eq:u}\\
+ \|v\|_1&\le e_*/\mu.\label{eq:v}
+\end{align}
+Here and below local norms are on $A_R$. We recall the argument
+from W, Section~4. For the diagonal of $P_-D_*P_-$ start with
+$E_aD_*E_a$. It is bounded in absolute spin trace by $\rho_{E_a}$,
+whose supremum is $O(R^{-3}\eta^{-2})$ by the short-time bound
+and whose integral is $\eta^{-2}m_R$.
+Pair each next band $J$ with the cumulative lower absolute energies
+$J'$ in $P_-$, counting equal bands only once and using adjoints on
+the opposite triangle. For the diagonal spin trace the square satisfies
+\[
+ |\operatorname{tr}_{\rm spin}(J D_* J')(x,x)|^2
+        \le 2\rho_{J'}(x)\rho_{J S_*J}(x).
+\]
+For $a_R<|H_h|\le\mu\eta$ the first factor costs
+$C h^{-3}\sqrt\mu\,\mu\eta$ and the integral of the second at most
+$a_R^{-1}\Tr |H_h|J S_* J$. In each dyadic band from $\mu\eta$
+to $\mu$ replace both energy widths by the band size, using the
+short-time Weyl estimate at energies near zero and the full local
+bound for energies comparable to $\mu$. Group all $H_h<-\mu$ in
+one last band using $\rho_{P_-}\lesssim h^{-3}\mu^{3/2}$ and cost
+$\mu^{-1}$. Summing in $L^2$ by Cauchy--Schwarz gives the bound in
+\eqref{eq:u}. The two mixed blocks of each matrix can be included
+in $u$, since their summed absolute diagonal is bounded by
+$C h^{-3/2}\mu^{3/4}\sqrt v$ and $\Tr D_+\le e_*/\mu$.
+The remaining high terms are bounded by $v$. This is the only
+point requiring both endpoints of the localized difference.
+
+\subsection{The singular weight without an outer screening estimate}
+
+Take $\chi=1$ and $R\le A=h^{-1/3}$. Write
+$J_R=\int_{A_R}|F_h|$. By \eqref{eq:u}--\eqref{eq:v},
+$J_R\lesssim R^{3/2}\|u\|_2+e/\mu$.
+Using \eqref{eq:energy} gives
+\begin{equation}
+ \frac{h^2 J_R}{R}\lesssim
+ \begin{cases}
+ \sqrt{m_R}+h^{\sigma/4} R^{1/4}+h^{1+\sigma}, & R\le1,\\
+ R^{-3}\sqrt{m_R}+h^{\sigma/4}R^{-1/2}+h^{1+\sigma}R^3,
+        & 1\le R\le A .
+ \end{cases}\label{eq:per-shell}
+\end{equation}
+Here $d^{-1}+\ell\lesssim h^{-\sigma/2}$ suffices.
+The first terms save a power by \eqref{eq:m} or $R^{-3}$.
+Since $A^3=h^{-1}$ the last terms also save a power. There are
+$O(\ell)$ shells.
+
+For the exterior, conservation of mass and positivity give
+\[
+ \int_{|x|>A}|F_h|
+ \le |h^{-3}-2\rank Q_h|+\int_{|x|<A}|F_h|+2\int_{|x|>A} q_h .
+\]
+The last integral is $O(h^{-2})$ by \eqref{eq:lp} and
+$\int_{|x|>A}\tau_h\lesssim h^{-3}A^{-3}$.
+Multiply by $h^2/A$. This only decreases the preceding shell
+weights for radii below $A$, up to a fixed factor on the last shell.
+The core estimate \eqref{eq:physical-core} handles the ball at zero.
+Together these bounds prove $h^2\int|F_h(x)|\,|x|^{-1}\dd x\lesssim h^c$,
+possibly with a smaller $c$. By the result for $q_h$ we obtain
+\eqref{eq:main} for the physical density. Since physical attraction
+is $Z$ times the attraction in nuclear coordinates, \eqref{eq:coefficient}
+now gives \eqref{eq:attraction}.
+
+
+
+\section{Absolute norms for the actual atom}\label{sec:strong}
+
+\begin{theorem}[Physical density]\label{thm:physical}
+For some fixed $c>0$,
+\begin{equation}
+ h^2\|n_h-q_h\|_{3/2}+ h^3\|n_h-q_h\|_2\le C h^c .
+ \label{eq:physical}
+\end{equation}
+Consequently \eqref{eq:lp2} holds also for $n_h$, and
+\begin{equation}
+ h^2\|n_h-\tau_h\|_{3/2}=\|d_C\|_{3/2}+O(h^c)
+ \label{eq:physical-critical}
+\end{equation}
+after decreasing $c$ if necessary.
+Using also the localized energy estimate (O2) in O, one has
+$\|n_h-q_h\|_1\le C h^{-2+c}$ and \eqref{eq:lp} for $n_h$.
+\end{theorem}
+
+\begin{proof}
+We first prove \eqref{eq:physical} using only the global cost
+\eqref{eq:energy} and the total particle number on the physical side.
+Use $\chi=1$ in Section~\ref{sec:physical}, so $e_*=e$.
+For the nuclear ball, the $L^1$ and $L^2$ estimates in nuclear variables
+from that section also give the $L^{3/2}$ bound there by interpolation.
+
+\head{Low and mixed terms.}
+On $h^2 B\le R\le A_*=h^{-2/3}$, H\"older and \eqref{eq:u} give
+\[
+ h^2\|u\|_{3/2}\lesssim h^2 R^{1/2}\|u\|_2\lesssim
+ \begin{cases}
+ \sqrt{m_R}+R^{1/4}h^{3\sigma/8},&R\le1,\\
+ R^{-3}\sqrt{m_R}+R^{-1/2}h^{3\sigma/8},&R\ge1 .
+ \end{cases}
+\]
+This saves a power uniformly by \eqref{eq:m}. The $h^3$-scaled
+$L^2$ estimate has the additional factor $h R^{-1/2}\le1$.
+For $r\ge A_*$ use the same spectral splitting at
+$\mu=A_*^{-4}=h^{8/3}$. The densities of both low compressions
+are bounded above by $C h^{-3}\mu^{3/2}=C h$ there.
+Indeed the negative projector has this bound by the local estimate
+in E, and the positive spectral band $[0,\mu]$ by interior $H^2$
+on balls of radius $h/\sqrt\mu=h^{-1/3}\ll A_*$. After scaling,
+the operator applied to normalized band vectors is bounded in $L^2$
+and so is the local potential. The squared point evaluation bound
+then scales back by the inverse ball volume. The low compressions
+each have mass $O(h^{-3})$, so their $L^{3/2}$ and $L^2$ norms
+cost $O(h^{-5/3})$ and $O(h^{-1})$. Here one can bound each
+whole density by twice the sum of the two diagonal blocks.
+
+\head{High terms.}
+We show on each such region, including the final exterior,
+\begin{align}
+ \|v\|_{3/2}&\lesssim \ell^2 (h^{-3})^{1/6}(h^{-2}e)^{1/2},
+ &\|v\|_2&\lesssim \ell^2 (h^{-2}e)^{3/4}.
+ \label{eq:high}
+\end{align}
+Split $P_+$ into dyadic bands $J$ with positive energies between
+$\mu$ and $h^{-2}$, then the entire band above $h^{-2}$. There are
+$O(\ell)$ bands. Let $T_J=J D_+ J$ and
+$e_J=\Tr H_h T_J$. Their energy sum is at most $e$.
+Take a smooth cutoff $\zeta=1$ on the region supported on a fixed
+enlargement with $|\nabla\zeta|\le C/R$, using $R=A_*$ on the exterior.
+We have
+\begin{equation}
+ \Tr(-\Delta)\zeta T_J\zeta\le C h^{-2}e_J.
+ \label{eq:kinetic}
+\end{equation}
+Indeed for a bounded band $[w,2w]$ test a column $u$ in that band
+with $\zeta^2 u$. The term $|\langle \zeta^2 u,H_hu\rangle|$ is
+at most $2w\|u\|^2$, and $|V|+h^2|\nabla\zeta|^2\lesssim\mu$
+on the support. Sum over the columns of $T_J^{1/2}$ and use
+$w\Tr T_J\le e_J$. For the unbounded final band use the global form
+inequality $-h^2\Delta\le C(H_h+C h^{-2})$ from Hardy, then the
+cutoff gradient bound. This argument does not commute $D_+$ with
+the Hamiltonian.
+
+Since $0\le T_J\le1$, kinetic Lieb--Thirring gives
+$\int\rho_{\zeta T_J\zeta}^{5/3}\le C h^{-2}e_J$,
+and Sobolev on columns gives
+$\|\rho_{\zeta T_J\zeta}\|_3\le C h^{-2}e_J$.
+Also $\Tr T_J\le\Tr G=h^{-3}$ since $\chi=1$ and $JQ=0$.
+Interpolating the mass and the $5/3$ bound yields the first
+expression in \eqref{eq:high} without $\ell^2$, with $e_J$ in place
+of $e$. Interpolating between $5/3$ and $3$ gives the second one.
+To sum the off-diagonal terms too, write $\sqrt v$ as the row norm
+of $D_+^{1/2}$ and split the output by the projections $J$.
+Apply the triangle inequality in $L^3$ and $L^4$ and square to
+obtain \eqref{eq:high}.
+By \eqref{eq:energy}, the scaled bounds in \eqref{eq:physical}
+cost at most $C\ell^2(h^{\sigma/2}+h^{3/4})$ per region.
+Summing $O(\ell)$ regions proves \eqref{eq:physical}.
+Interpolation in nuclear coordinates from $3/2$ to $2$ proves the
+claimed profile with Theorem~\ref{thm:screened}.
+
+\head{The mass norm using O.}
+Now stop at $A_0=h^{-2/5}$. On the shells $h^2 B\le R\le A_0$
+we may take $\chi$ from W, (W1), so that
+\begin{equation}
+ e_*\lesssim h^{-1}E_R,\qquad E_R=
+ \begin{cases}
+ h^\sigma,&R\le1,\\
+ \min(h^\sigma,R^{-5/2}),&R\ge1.
+ \end{cases}
+ \label{eq:weighted-e}
+\end{equation}
+The choice is either one or the annular cutoff of O.
+For the latter, physical radius is $hR$ and the cost in TF units
+is bounded by $C h^4 Z^{5/6}(hR)^{-5/2}=C h^{-1}R^{-5/2}$.
+The reference cutoff costs $C h^4(hR)^{-5}$, no larger when $R\ge1$.
+The radius $h A_0=Z^{-1/5}$ lies within the range of (O2).
+
+Multiplying \eqref{eq:u} by $h^2 R^{3/2}$ gives the $h^2$-scaled
+$L^1$ bound
+\[
+ C\begin{cases}
+ R\sqrt{m_R}+R^{5/4}h^{-\sigma/8}\sqrt{E_R},&R\le1,\\
+ R^{-2}\sqrt{m_R}+R^{1/2}h^{-\sigma/8}\sqrt{E_R},&R\ge1 .
+ \end{cases}
+\]
+All terms save a power uniformly. For the last use
+$E_R\le h^{\sigma/2}R^{-5/4}$. From \eqref{eq:v},
+$h^2\|v\|_1\lesssim h E_R/\mu$. This is bounded by $C h$ for
+$R\le1$ and by $C hR^{3/2}\lesssim h^{2/5}$ otherwise.
+The remaining exterior mass follows by conservation as in the proof of
+\eqref{eq:per-shell}, since $\int_{r>A_0}\tau_h\lesssim h^{-9/5}$
+and \eqref{eq:lp} holds for the screened projection.
+Interpolate from $1$ to $3/2$ in TF coordinates to conclude.
+\end{proof}
+
+\section{Moving probes and the electric field}\label{sec:moving}
+
+Write $u^N(z)=Z^{-3}u_{\rm ph}(z/Z)$, for either $q_{\rm ph}$ or
+$n_{\rm ph}$, and similarly for $\tau^N$. Let $q_C(z)=2\Pi_C(z,z)$,
+$\tau_C(z)=(2/|z|)^{3/2}/(3\pi^2)$, and set
+\[
+ g_h=u^N-\tau^N-d_C,\qquad f_h=u^N-q_C .
+\]
+The first difference subtracts the bulk density as well as the
+nuclear correction. The second compares directly with the infinite
+hydrogenic projector.
+
+\begin{theorem}[Two ranges of singular tests]\label{thm:moving}
+For each fixed $s$ in the indicated ranges there is $\delta_s>0$ with
+\begin{align}
+ \sup_{w\in\R^3}\int |g_h(z)|\,|z-w|^{-s}\dd z
+       &\le C_s Z^{-\delta_s},\qquad 1\le s<5/2,
+       \label{eq:uniform}\\
+ \sup_{w\in\R^3}\int |f_h(z)|\,|z-w|^{-s}\dd z
+       &\le C_s Z^{-\delta_s},\qquad 3/2<s<3.
+       \label{eq:uniform-pure}
+\end{align}
+For $g_h$ the upper endpoint fails at $w=0$.
+For $f_h$ neither endpoint can be included.
+Neither probe bound requires O.
+\end{theorem}
+
+\begin{proof}
+We first record a global bound $0\le u^N\le C$.
+For $q_{\rm ph}$ this is the nuclear graph estimate in E.
+For the physical state let $m=n^N$. In nuclear units one has
+\begin{equation}
+ \Delta m\ge-4m/|z|,\qquad
+ \int_{|z|<L}m(z)\dd z\le C L^{3/2}\quad(L\ge1).
+ \label{eq:upper}
+\end{equation}
+The count follows from E, Section~4, and the total mass for
+$L\gtrsim h^{-2}$. For the first inequality regard a wavefunction
+as a vector in the remaining coordinates and spins, with weight
+$\sqrt Z$ for the first particle. The Hamiltonian of the remaining
+electrons is bounded below by the neutral ground energy, by allowing
+one electron to escape to infinity in the variational principle.
+All repulsions involving the specified electron are nonnegative.
+Taking the Laplacian of the squared vector norm therefore gives the
+inequality in distributions. It is preserved under ensemble averaging.
+For fixed $Z$, these densities are bounded and continuous. Indeed
+Hardy's inequality in the relative coordinates and interpolation give
+relative Laplacian bound zero for the Coulomb terms at fixed particle
+number. This supplies an $H^2$ bound in the specified position with
+values in the remaining Hilbert space, followed by Sobolev embedding.
+The resulting bound may initially depend on $Z$.
+
+For $r=|z|\ge2$ apply the mean-value estimate to $m$ on a ball about
+$z$ of radius $c\sqrt r$. By \eqref{eq:upper} its value at the
+centre is bounded by $C r^{-3/2}\int_{|y|\le2r}m(y)\dd y\le C$.
+For example use the extra variable $t$ to make
+$e^{C t/\sqrt r}m$ subharmonic on the four-dimensional ball.
+On a fixed annulus between $r_0>0$ and 2 the same proof gives a
+bound depending only on $r_0$. Inside $r_0$ use comparison with
+\[
+ \sup_{|z|=r_0}m(z)+2\big(\sup_{|z|\le r_0}m(z)\big)(r_0-|z|).
+\]
+Its Laplacian is $-4\sup m/|z|$ there without a point mass.
+Choosing $2r_0<1$ gives a uniform bound by absorption. This proves
+the asserted global density control.
+
+For each $2<p<\infty$,
+\begin{equation}
+ \|f_h\|_p\le C_p h^{c_p}.
+ \label{eq:purelp}
+\end{equation}
+Indeed the critical comparison and \eqref{eq:lp2} give a power
+bound on $\|g_h\|_{3/2}$. On $|z|\le B=h^{-1/1024}$ the
+$L^1$ difference of $u^N$ and $q_C$ saves a power by
+\eqref{eq:core} and \eqref{eq:physical-core}, and one can interpolate
+with the uniform density bound. Outside this ball use
+$f_h=g_h+\tau^N-\tau_C$. Here $g_h$ is uniformly bounded, so again
+interpolate. The $L^p$ norm of either classical term there is
+$O_p(B^{3/p-3/2})$, proving \eqref{eq:purelp}.
+
+For $2<p<6$ the bound
+\begin{equation}
+ |\tau^N-\tau_C|\le C\min(h^2 |z|^{-1/2}, |z|^{-3/2})
+ \label{eq:classical}
+\end{equation}
+gives $\|\tau^N-\tau_C\|_p\le C_p h^{3-6/p}$ by splitting at $h^{-2}$.
+Together with \eqref{eq:purelp} and interpolation this implies
+$\|g_h\|_p\le C_p h^{c_p}$ for every $3/2\le p<6$. For $p\ge2$
+the cancellation at zero is taken before forming this norm.
+For some $p_0<3/2$ close enough to $3/2$ we have $d_C\in L^{p_0}$
+by \eqref{eq:nuclear-shell}, since $3-2p_0-b/2<0$.
+Thus $\|g_h\|_{p_0}$ grows at most polynomially by interpolation between the mass bounds on $u^N,\tau^N$
+and the critical estimate for $u^N-\tau^N$. Interpolating once more gives a
+power bound also at some $p_-<3/2$.
+
+For either integral use H\"older on the unit ball about $w$ with an
+exponent strictly larger than $3/(3-s)$, and on the complement with
+one strictly smaller than $3/(3-s)$. The two intervals of available
+exponents give \eqref{eq:uniform} and \eqref{eq:uniform-pure}.
+The bounds are independent of $w$.
+
+At fixed $h$, $\tau_C-\tau^N\sim C h^2|z|^{-1/2}$ at the origin
+with $C>0$, by strict negativity of $\chi'(0)$.
+The bounded difference $f_h$ cannot remove this singularity.
+This excludes $s=5/2$ in \eqref{eq:uniform}.
+For $s=3/2$ the attraction with $q_C$ diverges at infinity by
+\eqref{eq:nuclear-shell} and the leading $\tau_C$, whereas $u^N$
+has finite mass. For $s=3$ take any point of nonzero difference
+$f_h$, which exists by the different total masses, and use continuity.
+\end{proof}
+
+\begin{cor}[Potential and field]\label{cor:field}
+With the convention of a positive electronic number density let
+\[
+ V_u(y)=\int u_{\rm ph}(x)|y-x|^{-1}\dd x,\qquad
+ \mathcal E_u(y)=-\nabla V_u(y).
+\]
+Then uniformly over $w\in\R^3$, for some $\delta>0$,
+\begin{align}
+ Z^{-1}(V_u-V_\tau)(w/Z)&=\int\frac{d_C(z)}{|w-z|}\dd z+O(Z^{-\delta}),
+        \label{eq:potential}\\
+ Z^{-2}\mathcal E_u(w/Z)
+   &=\frac{w}{|w|^3}\int_{|z|\le |w|}q_C(z)\dd z+O(Z^{-\delta}).
+        \label{eq:field}
+\end{align}
+The field on the right is zero at $w=0$ by continuous extension.
+\end{cor}
+
+\begin{proof}
+Apply \eqref{eq:uniform} at $s=1$ to the potential and
+\eqref{eq:uniform-pure} at $s=2$ to the gradient kernel.
+The limiting field integral converges absolutely by boundedness at
+the pole and $q_C(z)=O(|z|^{-3/2})$ at infinity from
+\eqref{eq:nuclear-shell}. Newton's theorem gives the radial formula.
+The field of the TF singularity alone need not have a value at zero.
+The direct comparison in \eqref{eq:field} avoids that separation.
+\end{proof}
+
+
+\section{The separate energy terms}
+
+\begin{cor}[Scott term from the attraction]\label{cor:energy}
+Let $T_Z$, $W_Z$, $E_Z$ denote the physical kinetic, repulsion
+and total energies of the ground-state ensemble. Use the subscript
+$\rm TF$ for the corresponding TF values with classical repulsion.
+For some $\delta>0$,
+\[
+ W_Z-W_{\rm TF}=O(Z^{2-\delta}),\quad
+ T_Z-T_{\rm TF}=-\tfrac12 Z^2+O(Z^{2-\delta}),\quad
+ E_Z-E_{\rm TF}=\tfrac12 Z^2+O(Z^{2-\delta}).
+\]
+\end{cor}
+
+\begin{proof}
+By E the physical Coulomb cost
+$\cU[n_{\rm ph}-\tau_{\rm ph}]\lesssim Z^{5/3-\sigma'}$
+for some $\sigma'>0$. Since
+$\cU[\tau_{\rm ph}]=O(Z^{7/3})$, Coulomb Cauchy--Schwarz gives
+$\cU[n_{\rm ph}]-\cU[\tau_{\rm ph}]=O(Z^{2-\sigma'/2})$.
+The Lieb--Oxford bound in E gives
+$W_Z-\cU[n_{\rm ph}]\ge-C Z^{5/3}$. For the other direction use
+the physical one-body operator $H$ and the full negative projector
+$Q$ of E. The identity
+\[
+ E_Z=\Tr HG-\cU[\tau_{\rm ph}]+\cU[n_{\rm ph}-\tau_{\rm ph}]
+                     +W_Z-\cU[n_{\rm ph}]
+\]
+together with $\Tr HG\ge\Tr HQ$ and (E1) bounds the same difference
+above by $C Z^{5/3}$. This proves the repulsion estimate.
+By \eqref{eq:attraction} the two total potential energies differ by
+$Z^2+O(Z^{2-\delta})$. Both the quantum and the TF minimum satisfy
+twice the kinetic energy plus the potential energy equal to zero,
+by differentiation under number-preserving dilations. This proves
+the other two formulas. This argument recovers the Scott coefficient
+at a coarser error scale than a full energy expansion.
+\end{proof}
+
+\head{Finite checks.}
+The accompanying Python script integrates the radial Laguerre
+polynomials for all 253 pairs $(n,l)$ with $n\le22$, verifies a
+cutoff endpoint calculation, checks 64 noncommuting matrix inequalities
+and tests 2400 rational choices of scale and exponent.
+The Lean companion checks selected finite identities and inequalities.
+Neither check addresses the analytic limits.
+
+\head{Scope.}
+The estimates concern the spin-summed density and electronic potential.
+They do not determine the many-body exchange energy by a local density
+substitution. The signed attraction in \eqref{eq:coefficient} comes
+from the entire negative hydrogenic spectrum. The annular error,
+the matching at the pole and the energy comparison are analytic
+inputs beyond the finite checks in the companion files.
+\end{document}

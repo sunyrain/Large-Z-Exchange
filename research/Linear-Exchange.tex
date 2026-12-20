@@ -1,0 +1,1140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The linear term in exchange for the neutral Thomas-Fermi potential},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The linear term for the screened exchange problem}{title}
+\noindent{\color{navy}\LARGE\bfseries The linear term in exchange for the\\[3pt]neutral Thomas--Fermi potential\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A candidate finite part and a quantitative matching argument\par}
+\medskip
+
+\noindent\textbf{Status.} This research draft extends the spectral calculation B1--B3 of
+\href{https://github.com/sunyrain/Large-Z-Exchange/tree/74891cc}{the 17 December preprint}.
+The new uniform estimates and the proposed expansion require independent review. The original manuscript is unchanged. OpenAI Codex assisted with the derivation and checks.
+
+\section{Statement and normalization}
+
+Let $V(r)=-\chi(r/a)/r$ be the neutral unit-charge Thomas--Fermi (TF) potential in Hartree units, $a=\frac12(3\pi/4)^{2/3}$ and $\chi''(u)=\chi(u)^{3/2}/\sqrt u$, $\chi(0)=1$, $\chi(\infty)=0$. Use also $V_C(r)=-1/r$. For a potential $U$ let
+\[
+ H_h^U=-h^2\Delta/2+U,\qquad P_h^U=\one_{H_h^U<0}.
+\]
+Here $P=P_h^U$ is the \emph{single-spin} projector. Including the two spins and the exchange factor $1/2$, write
+\begin{align*}
+ \mathcal D_h^U(x)&=\int\frac{|P(y,x)|^2}{|y-x|}\dd y
+       -\frac34(3/\pi)^{1/3}(2P(x,x))^{4/3},\\
+ D_h^U(w)&=\int w(x)\mathcal D_h^U(x)\dd x.
+\end{align*}
+The Coulomb projector has infinite rank. All its traces below have a spatial cutoff.
+
+\begin{theorem}[Proposed expansion]\label{thm:linear}
+Under the local semiclassical and Coulomb-annulus inputs specified below, for some $\nu>0$,
+\begin{equation}
+ h^2 D_h^V(1)=\frac{17}{36\pi^2}\log(1/h)+C_{\tf}+O(h^\nu).
+ \label{eq:linear}
+\end{equation}
+The constant is given by \eqref{eq:global-constant} below and is independent of the matching cutoff.
+\end{theorem}
+
+Section~\ref{sec:signed} gives a second proposed theorem for the positive and negative parts of $\mathcal D_h^V$ with this particular spatial convention. Both contain a $\log\log(1/h)$ term which cancels in the integral in \eqref{eq:linear}. Appendix~\ref{app:sign} includes an independent bound at the nucleus and a consequence for radial sign changes.
+
+The scaling to physical variables multiplies $D_h^V(1)$ by $Z^{1/3}$ and takes $h=Z^{-1/3}$. Combining this statement with the separate proposed reduction in \textit{The ensemble correction without spherical averaging}, Theorem~1, would give
+\[
+ E_x[n]-E_x^{\rm LDA}[n]=
+ -\frac{17}{108\pi^2}Z\log Z-C_{\tf}Z+O(Z^{1-\nu'})
+\]
+for some $\nu'>0$, uniformly over interacting atomic ground-state ensemble densities. The spectral calculation here does not require that reduction and does not identify the projector's density with the interacting one.
+
+\head{A formula for the constant.}
+For a smooth negative potential $U$ away from its pole set $k=\sqrt{-2U(x)}$, $g=\nabla U(x)$ and $H=\nabla^2 U(x)$. Write $Y(t)=Y(t;x,\xi)$ for the Hamiltonian trajectory position at energy zero with initial momentum $\xi=k\omega$, $\omega\in S^2$. Put
+\[
+ a_1=-\frac{\xi\cdot g}{2k^2},\qquad
+ a_2=\frac{|g|^2}{8k^2}-\frac{\xi^{\mathsf T}H\xi}{6k^2}
+             -\frac{(\xi\cdot g)^2}{8k^4}.
+\]
+These are the first two coefficients in $|Y(t)-x|/(k|t|)=1+a_1t+a_2t^2+O(|t|^3)$. Define
+\begin{align}
+ \mathcal T_U(x)&=\frac{k}{(2\pi)^4}
+ \int_{S^2}\int_{\R}\left[
+ \frac1{|Y(t)-x|}-\frac1{k|t|}
+ +\frac{\one_{|t|<1}}{k}\big(a_1\sgn t-(a_1^2-a_2)|t|\big)
+ \right]\frac{\dd t}{t^2}\dd\omega,\label{eq:classical}\\
+ \mathcal C_U(x)&=\mathcal T_U(x)+
+   \frac{\Delta U(x)}{36\pi^3}\big(\log(2k^2)+\gamma_{\rm E}-3\big).
+ \label{eq:profile}
+\end{align}
+Here $\gamma_{\rm E}$ is Euler's constant. The ordinary Laplacian is taken off the pole. Zero angular momentum can be omitted. The integrand in \eqref{eq:classical} is absolutely integrable after integration in $x$ on any compact annulus for the potentials used below.
+
+Choose a smooth nonincreasing $\varphi$ equal to one on $[0,1]$, zero on $[2,\infty)$, and write $\varphi(x)=\varphi(|x|)$, $v(x)=-|x|\varphi'(|x|)$. Put
+\begin{align}
+ N_\varphi&=D_1^{V_C}(\varphi)
+ +\int_1^\infty
+ \left[s^{-1}D_{s^{-1/2}}^{V_C}(v)-\frac7{24\pi^2}\right]\frac{\dd s}{s},\label{eq:nucleus}\\
+ C_{\tf}&= N_\varphi+\int_{\R^3}
+ \left[\mathcal C_V(x)-\varphi(x)\frac7{96\pi^3|x|^3}\right]\dd x.
+ \label{eq:global-constant}
+\end{align}
+Both integrals converge absolutely with the displayed subtractions. Appendices~\ref{app:shells} and~\ref{app:period} reduce the formula to a finite shell calculation, a TF entropy integral and an orbit integral over one radial period with controlled truncations. No fitted value for the constant is used.
+
+\head{Inputs and route.}
+We use the ODE analysis of E and B1, \S7, the local short-time calculus of B1, \S\S2, 4, 5, 7, its quasimode estimate (6), the Hilbert--Schmidt transport calculation of B2, \S5 and the evaluation (K1) of B3. We spell out the changes needed when parameters grow. The main additional point is a quantitative bound on the time and spatial returns of the reference flow. It turns the near-diagonal estimate for the sharp spectral error into a power of distance, so its dyadic sum converges without normalization by a logarithm. The far piece then has a finite classical limit including trajectories with opposite radial signs. Last we match to the pure Coulomb projector by varying the nuclear cutoff continuously.
+
+\section{Rescaled annuli and the required precision}\label{sec:annuli}
+
+For $R>0$ set $\mu_R=\min(R^{-1},R^{-4})$, $U_R(x)=V(Rx)/\mu_R$, and put $U_0=V_C$. Let $w$ be measurable with $|w|\le1$ and support in a fixed compact annulus. All estimates for such weights are uniform, including for weights depending on the parameters. Fixed larger suprema merely multiply the constants. All estimates may use fixed slightly larger annuli. Denote
+\[
+ D_R(w;\eta)=D_\eta^{U_R}(w),\quad
+ A_R(w)=\int w\frac{\Delta U_R}{36\pi^3},\quad
+ C_R(w)=\int w\mathcal C_{U_R}.
+\]
+Uniformly in $R\ge0$, $U_R$ has local bounds on all prescribed derivatives and $k_R=\sqrt{-2U_R}$ is bounded above and below. In the exterior this uses the TF tail and the logarithmic derivative estimates of E. All semiclassical estimates are local around the input annulus unless otherwise specified. At small $R$, the TF equation and B2, (2), give
+\[
+ \big\|U_R-U_0\big\|_{C^j}\lesssim_j R,\qquad
+ \big\|\Delta U_R\big\|_\infty\lesssim R^{3/2}.
+\]
+
+\begin{prop}[Uniform finite part]\label{prop:uniform}
+There are $\alpha,\beta>0$ such that
+\begin{equation}
+ \eta^2D_R(w;\eta)=A_R(w)\log(1/\eta)+C_R(w)+O_w(\eta^\beta)
+ \qquad (0\le R\le\eta^{-\alpha}).
+ \label{eq:uniform}
+\end{equation}
+The error constant in \eqref{eq:uniform} uses just the fixed annulus and $\|w\|_\infty$. Equivalently the expansion holds in local $L^1$ away from zero. Moreover $|C_R(w)|\lesssim_w 1+\log(2+R)$ and for some $\gamma>0$,
+\begin{equation}
+ \int_{\mathcal K}|\mathcal C_{U_R}-\mathcal C_{U_0}|\le C_{\mathcal K} R^\gamma
+ \quad(0<R\le1),\qquad
+ \int_{\mathcal K}|\mathcal C_{U_R}|\le C_{\mathcal K}(1+\log(2+R))
+ \quad(R\ge1)
+ \label{eq:profiles}
+\end{equation}
+on each fixed compact annulus $\mathcal K$.
+\end{prop}
+
+We prove the proposition in Sections~\ref{sec:rays}--\ref{sec:finite}. We use $M\ge2$ as a large auxiliary parameter. Bounds by $C M^C$ may have different fixed exponents and constants at each occurrence. They can involve a prescribed finite derivative count and the fixed annuli. We use only finitely many such bounds before imposing $\eta\le M^{-P}$ with $P$ sufficiently large. The proof only gives existence of positive exponents. In particular we never use an exponential flow estimate for a time interval of length $M$.
+
+
+\section{A quantitative return estimate}\label{sec:rays}
+
+Let $p_R(x,\xi)=|\xi|^2/2+U_R(x)$ and use
+$\dd\Sigma_R=\dd x\,\dd\xi\,\delta(p_R)=\dd x\,k_R(x)\dd\omega$.
+Write $\Phi_R^t$ for the phase space flow and $Y_R(t)$ for its position.
+
+\begin{lemma}\label{lem:nonreturn}
+Fix an initial compact annulus, a small $t_0>0$, $C_0>1$ and $N>0$. For $0\le R\le M$ one can choose a smooth symbol $a$ with $0\le a\le1$, compactly supported in a fixed slightly enlarged annulus and a fixed compact momentum set with speed bounded below. It has the following properties.
+\begin{enumerate}
+\item On the zero shell over the initial annulus the set where $a\ne1$ has measure $O(M^{-N})$.
+\item At every point of its support,
+\[
+ |Y_R(t)-x|\ge c M^{-C},\qquad t_0\le |t|\le C_0 M .
+\]
+\item For $|t|\le C_0 M$ the transported supports stay in
+$\{|x|+|\xi|+|x|^{-1}\le C M^C\}$. Every prescribed finite set of derivatives of $a$ and of the flow in a neighbourhood of its support has polynomial bounds in $M$. The inverse flow has the same bounds on the transported support.
+\end{enumerate}
+The support includes an energy thickness of inverse polynomial size over the retained directions. Its polynomial derivative bounds may depend on $N$.
+\end{lemma}
+
+\subsection{The zero-energy apsidal angle}
+
+First work in unit TF coordinates. Set $z=r/a$, $\tau=\log z$, $p=-z\chi'/\chi$, $v=z^{3/2}\sqrt{\chi}$, and $U(r)=-2r^2 V(r)=2r\chi(r/a)$ in this subsection. Dots denote derivatives in $\tau$. The letter $U$ here denotes the radial function, with unique nondegenerate maximum $U_*$ at $p=1$. From E, $p,v$ increase strictly from zero to $3,12$, respectively. We have
+$\dot p=p+p^2-v$, $\dot v=(3-p)v/2$.
+For $0<u<U_*$ put
+\[
+ W(u)=\sum_{U(r)=u}\frac{1}{|1-p|},\qquad
+ \Theta(l)=\int_{l^2}^{U_*}\frac{l W(u)}{u\sqrt{u-l^2}}\dd u,
+ \quad 0<l<\sqrt{U_*}.
+\]
+Here $\Theta$ is the angle between successive turning points. In particular a complete radial oscillation changes angle by $2\Theta$. Both terms in $W$ are increasing.
+
+We need a derivative bound at the lower endpoint. Put $\delta=3-p$ and $y=(12-v)/\delta$. Then
+\[
+ \dot y=y^2-7y-6+\tfrac32\delta y,\qquad
+ \dot p/\delta=y-7+\delta.
+\]
+As in B1, \S7, $y<(7+\sqrt{73})/2$ since reaching this value forces blowup. For large $\tau$ we also have $y>7+c$ for some $c>0$. Otherwise choose $c$ small so the right side of the first equation is at most $-1$ throughout $7-\delta\le y\le7+c$ at large $\tau$. Once in this interval $y$ would cross the lower endpoint, contradicting $\dot p>0$. It follows that for any fixed $(\sqrt{73}-7)/2<\beta_0<1$,
+\[
+ \dot p\ge c\delta,\qquad \delta\ge c e^{-\beta_0\tau}
+ \qquad(\tau\ \text{large}).
+\]
+On the right branch $u\asymp e^{-2\tau}$. Differentiating that branch directly gives
+\[
+ u W'(u)\ge \frac{\dot p}{(p-1)^3}\ge c u^{\beta_0/2}
+\]
+for small $u$. To differentiate $\Theta$, split at a fixed small $u_0$. The upper piece has bounded derivative near $l=0$ since $W$ has an integrable square-root singularity. In the lower piece substitute $u=l^2\sec^2\theta$, obtaining
+$2\int_0^{\arccos(l/\sqrt{u_0})} W(l^2\sec^2\theta)\dd\theta$.
+The moving upper endpoint costs $O(1)$. Restricting the nonnegative differentiated integrand to $[0,\pi/4]$ yields
+\begin{equation}
+ \Theta'(l)\ge c l^{\beta_0-1}-C,\qquad 0<l\ll1.
+ \label{eq:angle}
+\end{equation}
+
+The angle is real analytic up to and including the upper endpoint. Indeed the analytic ODE and the local coordinate $s$ with $U=U_*-s^2$ show that $\sqrt{U_*-u}\,W(u)$ extends analytically there after combining the inverse branches. Use $u=l^2+(U_*-l^2)\sin^2\theta$ in the integral. Together with \eqref{eq:angle} this proves that there are $c_1,C>0$ such that
+\begin{equation}
+ \big|\{l:|\Theta(l)-b|\le e\}\big|\le C e^{c_1}
+ \qquad(b\in\R,\ 0<e<1).
+ \label{eq:sublevel}
+\end{equation}
+Near zero use the derivative bound. On the remaining compact interval the derivative has finitely many zeros, each of finite order. On each side of a zero of order $m$ integrate a lower bound $c|l-l_0|^m$ for the absolute derivative. A finite cover proves \eqref{eq:sublevel}.
+
+\subsection{Polynomial control between two turning points}
+
+We prove Lemma~\ref{lem:nonreturn} first for $M^{-A}\le R\le M$, with $A$ any fixed large constant. In the original annulus coordinates discard initial conditions with angular momentum $|x\times\xi|$ or absolute radial speed $|x\cdot\xi|/|x|$ below $M^{-N-2}$. These cost $O(M^{-N-2})$ in $\Sigma_R$ by spherical coordinates. We may adjust the thresholds by fixed factors. Change to unit TF coordinates using
+\[
+ x'=Rx,\qquad \xi'=\sqrt{\mu_R}\xi,\qquad t'=R t/\sqrt{\mu_R}.
+\]
+The change and its inverse have polynomial costs. In the rest of this subsection use the primed coordinates, omitting primes. The angular momentum $l$ is bounded below by $cM^{-C}$, and $U_*-l^2\ge cM^{-C}$ on the retained shell since $U(r)-l^2=r^2\dot r^2$ there, with the dot now denoting physical flow time.
+
+For energy $E$ write
+\[
+ F(r)=U(r)+2E r^2-l^2,\qquad
+ \dot r^2=F(r)/r^2,\qquad \dot\theta=l/r^2.
+\]
+At $E=0$ the two zeros $r_-<r_+$ satisfy
+$r_-\gtrsim l^2$, $r_+\lesssim 1/l$. Their gap and both absolute slopes are bounded below by $cM^{-C}$. This follows from the nondegenerate maximum and the two tails, where $rU'/U=1-p$ is bounded away from zero. All derivatives of fixed order are polynomial on the relevant intervals. These assertions persist for $|E|\le M^{-C'}$ with $C'$ sufficiently large, for the two continued zeros bounding the inner allowed interval. Any farther allowed component at positive energy is irrelevant.
+
+More explicitly, take intervals of inverse polynomial length about the two zeros on which the slopes are bounded below and of fixed sign, using the second derivative bound. Outside these intervals and between the zeros, unimodality at $E=0$ gives $F\ge c M^{-C}$. These three estimates persist under the stated energy perturbation. Implicit differentiation controls derivatives of the zeros. The quotient
+\[
+ G(r)=F(r)/((r-r_-)(r_+-r))
+\]
+is bounded below by a positive inverse polynomial and has polynomial derivative bounds through the endpoints. Near a zero use the integral of $F'$ along the segment from that zero to divide out its factor. This argument also works after parameter differentiation.
+
+Set $r=\tfrac12(r_++r_-)-\tfrac12(r_+-r_-)\cos u$ and let $u$ increase through the turning points. The equations become
+\[
+ \frac{\dd t}{\dd u}=\frac{r}{\sqrt{G(r)}},\qquad
+ \frac{\dd\theta}{\dd u}=\frac{l}{r\sqrt{G(r)}} .
+\]
+Both functions are smooth periodic with positive polynomial upper and inverse polynomial lower bounds. The initial $u$ is a smooth local coordinate with polynomial derivatives since the initial radial speed is separated from zero. Over times bounded by any prescribed polynomial, integration therefore covers only a polynomial length of the $u$-axis. Differentiate the time integral and invert using its positive derivative, then integrate the angle. All fixed orders have polynomial bounds, including derivatives transverse to the zero shell. The orbital plane is given by the initial direction and normalized tangential velocity. These too have polynomial derivative bounds. For the inverse flow one can also differentiate the identity for the inverse, since a symplectic matrix has inverse of the same norm. This proves the required derivative control without exponential time losses.
+
+\subsection{Counting close returns}
+
+Consider an initial point retained above and a separation $e>0$ much smaller than the inverse polynomial margins. If $|Y_R(t)-x|\le e$ for $t_0\le|t|\le C_0 M$, then in TF coordinates the radius at that time differs from its initial value by at most $C M^C e$. In a neighbourhood of the initial radius the absolute radial speed is at least $c M^{-C}$ on both branches. Moving backward or forward by $O(M^C e)$ gives exactly the initial radius. The angular discrepancy from a multiple of $2\pi$ is then $O(M^C e)$, since the initial radius is bounded below and the angular speed bounded above polynomially. This time is nonzero as the lower time cutoff in TF units is at least $cM^{-C}$. Time reversal covers negative times.
+
+For the same radial sign the angle has the form $2m\Theta(l)$ with $m\ge1$. Both the possible $m$ and the possible winding integers are polynomially bounded by the time and speed estimates. Apply \eqref{eq:sublevel}. For the opposite sign, one adds to $2m\Theta(l)$, now allowing $m=0$, either
+\[
+ 2\int_{r}^{r_+}\frac{l\,\dd q}{q\sqrt{U(q)-l^2}}
+ \quad\text{or}\quad
+ 2\int_{r_-}^{r}\frac{l\,\dd q}{q\sqrt{U(q)-l^2}}.
+\]
+Each has absolute derivative in $r$ at fixed $l$ bounded below by $c M^{-C}$ and has constant derivative sign. The measure in $r$ for a given pair of integers is therefore at most $C M^C e$. On each initial velocity branch the Jacobian of the change from shell variables to $r,l$ and the orientation angles is polynomially bounded. The only small denominators are powers of radius, speed and absolute radial speed. Thus the union of both kinds of close returns has measure $O(M^C e^{c_2})$ for $c_2=\min(c_1,1)>0$. Choose $e=M^{-L}$ with $L$ sufficiently large after $A,N$.
+
+
+\subsection{The Coulomb end and smooth cutoffs}
+
+It remains to choose $A$ and handle $0\le R<M^{-A}$. Work in the rescaled initial annulus. At zero energy or $|E|\le M^{-A}$ the radial function in the equation for $\dot r^2$ is now
+\[
+ F_R(r)=2r\chi(Rr/a)+2Er^2-l^2
+\]
+with $l=|x\times\xi|$. Use the same preliminary angular and velocity exclusions. Energy conservation gives $r(t)\lesssim1+|t|$ since the speed is bounded for $r\ge1$. On this range $F_R'\ge1$ for large $A$. There is one relevant turning point $r_-\asymp l^2$. Write $u=\sgn(\dot r)\sqrt{r-r_-}$, so
+\[
+ \dot u=\frac{1}{2r}\sqrt{\frac{F_R(r)}{r-r_-}} .
+\]
+The same integration and inversion as above yield polynomial bounds through this turn. They also give a polynomial bound on the first derivative with respect to $R$ down to $R=0$ at fixed initial point and momentum direction on the shell. Indeed $r\in[c M^{-C}, C M^C]$, and the expansion of $\chi$ at zero in B2, (2), gives bounds for every fixed radial derivative of the potential and of its first $R$ derivative there. The latter also follows by writing $\partial_R U_R=-\chi'(Rr/a)/a$ and using the TF equation. These polynomial bounds use only the preliminary exclusions and the travel time, independently of $A$ once $A$ is large enough.
+
+At $R=0$, the angle through the turn between the two passages at radius $r$ is
+$4\arccos(l/\sqrt{2r})$. It is separated from both $0$ and $2\pi$ by an inverse polynomial because both $l$ and the absolute initial radial velocity have such lower bounds. No nontrivial same-sign passage occurs. The argument comparing a close return to an exact radial passage therefore excludes a full spatial neighbourhood of inverse polynomial radius. The first $R$ derivative bound gives the same property for all $R<M^{-A}$ after taking $A$ sufficiently large. We first choose $A$ here, then the exponent $L$ in the preceding subsection.
+
+In both regimes extend the retained directions to an energy tube of inverse polynomial thickness, using the flow derivative bounds just proved. To make a smooth symbol, discard directions with twice the preliminary thresholds and twice the return separation, retaining a slightly enlarged initial annulus. Take the indicator of a small neighbourhood of the resulting good shell set in phase space and convolve with a smooth nonnegative mollifier of still smaller radius. Both radii can be inverse polynomial since energy, initial direction and all relevant flows are Lipschitz with polynomial bounds on the preliminary region. On the retained set the convolution is one, and its support satisfies the weaker exclusions and separation. We have proved Lemma~\ref{lem:nonreturn}. \hfill$\square$
+
+\section{Propagation with a polynomial loss}\label{sec:propagation}
+
+Use $P=-\eta^2\Delta/2+U_R$ for the Hamiltonian in this section, $U(t)=e^{-itP/\eta}$, and a real smooth energy cutoff $\chi_0$ supported in a small fixed interval about zero, identically one on a smaller interval. Fix a real smooth spatial cutoff $\psi$ in the initial annulus. For $b$ with $\widehat b(t)=\int e^{itv}b(v)\dd v$ put
+\[
+ B_b=b(P/\eta)\chi_0(P).
+\]
+The Fourier transforms used below are smooth with support in $|t|\le C_0 M$, and each fixed number of derivatives is bounded by $C M^C$. We suppose the function and its frequency moments on the real axis have a fixed polynomial envelope in $M$, in the sense that for each needed $j$,
+\[
+ |b(v)|(1+|v|)^j\le C_j M^{C_j}.
+\]
+The constants below need only finitely many of these bounds. We will always prescribe the multiplier family and the desired precision before choosing the exceptional measure in Lemma~\ref{lem:nonreturn}.
+
+\begin{lemma}[Two-time estimate]\label{lem:times}
+Fix $J>0$ and a smooth $c(x,y)$ with all required derivatives bounded by fixed powers of $M$. Let $w$ be any measurable multiplier with $|w|\le1$. Uniformly for $0\le R\le M$ and $0<\eta\le M^{-P_*}$ with $P_*$ sufficiently large, one has
+\begin{align}
+ &\eta^2\iint w(x)\psi(x)^2 c(x,y)|B_b(y,x)|^2\dd y\,\dd x\notag\\
+ &\quad=(2\pi)^{-4}
+ \int w(x)\psi(x)^2\int_{\R}|\widehat b(t)|^2 c(x,Y_R(t))\dd t\,\dd\Sigma_R
+       +O(M^{-J}+\eta^{1/2}M^C).
+ \label{eq:two-time}
+\end{align}
+The constants and the required scale $P_*$ are uniform over all $|w|\le1$, even when the multiplier varies with $R$, $\eta$ or $M$. The bilinear version in the spectral multipliers follows by polarization. The exponent $C$ can depend on $J$ and on the polynomial bounds for the multipliers and weights. It is independent of $R,M,\eta$.
+\end{lemma}
+
+\begin{proof}
+We explain the estimates, following B2, \S5. First take $c$ depending only on the output $y$. At the end we give the bounds for general weights.
+
+\emph{Initial data.}
+Let $a$ be the symbol in Lemma~\ref{lem:nonreturn} with the time interval doubled and $N$ large. Use Weyl quantization with kernel cut off in $|x-y|\le M^{-C_1}$, equal to the full kernel on the half-sized tube. The choices below are ordered as follows. First fix the leading real-axis envelope exponent $C_b$, the weight bounds and the number of weight factors (given at the end of this proof). Next choose $N$ to control their total bad-set error. This determines the required return separation and the distance to the pole. Choose $C_1$ last among the symbol parameters, so the kernel tubes respect both distances. Only after these choices do we take $P_*$ large. Each omitted smooth-symbol kernel and a fixed number of its derivatives cost $O(\eta^j M^{C_j})$ in Hilbert--Schmidt norm for any fixed $j$ by integration by parts in momentum. We will need only fixed $j$. Write $A=(a\psi)^w$ for the resulting operator.
+
+By the short-time trace estimate in B1, (2),
+\begin{align}
+ \eta^2\|B_b\psi\|_{\HS}^2&\lesssim M^{C_b},\notag\\
+ \eta^2\|B_b(\psi-A)\|_{\HS}^2
+ &\lesssim M^{C_b-N}+\eta M^C .
+ \label{eq:bad}
+\end{align}
+The exponent $C_b$ is independent of $N$. Indeed first fix a sufficiently large integer $m$ for the finite number of time derivatives needed for one short-time remainder. Take a nonnegative Schwartz window $g\ge1$ on $[-1,1]$ with sufficiently short Fourier support. A constant times
+$M^{C_b}\sum_{j\in\Z}(1+|j|)^{-m}g(v-j)$
+majorizes $|b(v)|^2$. This is a fixed positive profile times $M^{C_b}$, with short Fourier support and at least $m-2$ continuous Fourier derivatives. The initial chart and the integration orders determining $m$ are fixed independently of $N$. Increasing $N$ affects symbol seminorms but does not require a higher order short-time expansion. The leading integral in the second line contains $|\psi|^2|1-a|^2$, of shell integral $O(M^{-N})$. The error for a short-time estimate uses only finitely many symbol seminorms, hence costs $O(\eta M^C)$ even with the energy tube in $a$. In more detail, put the spatial multiplier and the compact symbols on the two sides of the local propagator as in B1. Each intermediate stationary phase expansion has derivatives bounded by $C M^C$ at any fixed order. In the normal variables of time and energy the remainder after the leading term gains one power of $\eta$. The energy cutoff is fixed in this calculation. No sharp functional calculus on shrinking bands is required.
+
+It follows that we may replace $B_b\psi$ by $b(P/\eta) A$ in the normalized square at cost $O(M^{-J}+\eta^{1/2}M^C)$. The factor $\chi_0$ can be dropped on $A$ by the rapid real-axis decay and $\|A\|_{\HS}\lesssim\eta^{-3/2}M^C$. This proves the replacement for any prescribed $J$ on choosing $N$ after the leading envelope bounds. The same deletion of $1-a$ is allowed in the final shell integral.
+
+\emph{Transport.}
+For a symbol $d$ supported in the retained set with the indicated polynomial derivative bounds put $D_t=(d\circ\Phi_R^{-t})^w$. By Lemma~\ref{lem:nonreturn}, the symbol seminorms, support volumes, inverse distance from the pole and needed derivatives of $U_R$ along the transport all have polynomial bounds. For the potential derivatives use TF scaling when $R\ge M^{-A}$ and the Coulomb bounds otherwise. Through times $|t|\le 2C_0 M$ the commutator computation gives
+\[
+ \|\partial_t D_t+(i/\eta)[P,D_t]\|_{\HS}\le C\eta^{1/2}M^C .
+\]
+Indeed the kinetic commutator for Weyl quantization is exact, away from the rapidly small tube error. The potential difference has a cubic remainder after the midpoint linear term. Three integrations in momentum and division by $\eta$ leave $\eta^2$ times the Hilbert--Schmidt scale $\eta^{-3/2}$. All kernels being differentiated avoid the pole in both variables. Duhamel and unitarity give, also for negative times,
+\[
+ U(t)d^w=(d\circ\Phi_R^{-t})^w U(t)+O_{\HS}(\eta^{1/2}M^C).
+\]
+Apply this to $d=a\psi$ and to $d_t=(a\psi)(c\circ Y_R(t))$ with $t$ held fixed in the second transport. Replacing output multiplication by $c$ by midpoint multiplication costs $O_{\HS}(\eta^{-1/2}M^C)$ by one kernel difference factor. We obtain
+\[
+ c U(t)A=U(t)d_t^w+O_{\HS}(\eta^{-1/2}M^C).
+\]
+Integrate this substitution on the right of the squared norm before Fourier inverting the left side. The left factor has norm $O(\eta^{-1}M^C)$ by \eqref{eq:bad}. Multiplication on the input by $w$ preserves all these upper bounds. Hence the normalized error is $O(\eta^{1/2}M^C)$.
+
+
+\emph{Time difference.}
+Put $v=t-s$ in the double Fourier integral. The remaining expression is
+\[
+ \frac{\eta^2}{(2\pi)^2}\iint
+ \widehat b(t)\overline{\widehat b(t-v)}
+ \Tr(w A^* U(v)d_t^w)\dd t\dd v .
+\]
+For $|v|\ge t_0$, partition the two symbols by cubes of inverse polynomial diameter less than one tenth the return separation, using smooth factors with polynomial derivative bounds. Take the kernel tube thinner still. Disjoint input supports give zero by the Hilbert--Schmidt pairing. For overlapping input supports transport the second factor by the preceding formula for $U(v)d_t^w$. Its transported output support is disjoint from that of the first factor. A multiplier on the input preserves both disjointness arguments. The normalized cost of pairing the remainder is $O(\eta^2\eta^{-3/2}\eta^{1/2} M^C)=O(\eta M^C)$, including the polynomial number of pieces and the time integration.
+
+Take $t_0$ sufficiently small that the remaining time difference lies in the common short-time chart. We use a smooth partition of time with overlap there. The trace phase in that chart has the form
+\[
+ \Phi(v,x,\xi)-x\cdot\xi=-vE+v^2G(v,x,E,\omega),\qquad
+ E=p_R(x,\xi).
+\]
+We keep $w(x)$ outside the calculation of the diagonal kernel of $A^*U(v)d_t^w$. Here the superscript on $d_t^w$ always denotes Weyl quantization. To see the uniformity, before stationary phase the composed kernel on the diagonal has phase
+\[
+ (x-z)\cdot\lambda+\Phi(v,z,\xi)-y\cdot\xi+(y-x)\cdot\mu .
+\]
+At fixed $x,\xi$ the critical point in $z,\lambda,y,\mu$ has $z=y=x$, $\lambda=\partial_x\Phi(v,x,\xi)$, $\mu=\xi$. The mixed identity blocks give a uniformly invertible Hessian. Thus the leading amplitude at $v=0$ is $\overline{a\psi}\,d_t$ and the trace prefactor is $(2\pi\eta)^{-3}$. The local calculation is uniform in $x$ and uses no derivative of $w$. One may pair any Hilbert--Schmidt remainder of the localized propagator with $Aw^*$ before this calculation, using the same order as in B2. The change $E'=E-v G$ has Jacobian one at zero time and bounded inverse on the chart. The identity
+\[
+ \iint e^{-ivE'/\eta}F(v,E')\dd v\,\dd E'
+    =2\pi\eta F(0,0)+O(\eta^2 M^C)
+\]
+for the resulting smooth amplitudes follows by Fourier inversion and one Taylor difference, using finitely many derivatives. The $O(\eta)$ symbol corrections gain the same power from time integration. Truncation of the propagator can be made before the trace with residual of arbitrary fixed order in $\eta$ times a fixed polynomial in $M$. The argument only needs the uniform short-time chart on the starting annulus. This gives the factor $(2\pi)^{-4}$ and the claimed integral.
+
+For a general weight, extend it periodically in the initial variable after inserting a smooth cutoff equal to one over $\supp\psi$ in a fixed cube. Its Fourier coefficients in that variable satisfy
+\[
+ \|\partial_y^\ell c_j\|_\infty\le C_{m,\ell} M^{C_{m,\ell}}(1+|j|)^{-m}
+\]
+for all needed indices. Truncate at $|j|\le M^L$. The error is bounded by the uniform tail times the first line of \eqref{eq:bad} or its classical analogue. Choose $m>4$ and then $L$ sufficiently large for $O(M^{-J})$. Each retained initial exponential can simply be absorbed in $w$, and there are polynomially many terms. Choose the accuracy of each term after fixing $L$. The same proof works with two different spectral multipliers by polarization. This proves \eqref{eq:two-time}.
+\end{proof}
+
+\head{Narrow remainder.}
+Let $\rho$ be real and even Schwartz with $\widehat\rho=1$ near zero and supported in a sufficiently short time interval as in B1. Put $f=\one_{(-\infty,0)}*\rho$, $v=P/\eta$, and
+\[
+ R_M=(\one_{v<0}-f(Mv))\chi_0(P).
+\]
+We will use
+\begin{equation}
+ \eta^2\|v^j R_M\psi\|_{\HS}^2\le C(M^{-1}+\eta^{1/2}M^C),\qquad j=0,1,2,3.
+ \label{eq:remainder}
+\end{equation}
+Choose a nonnegative Schwartz $b$ with compact Fourier support majorizing all $|u|^{2j}|\one_{u<0}-f(u)|^2$, by the positive translate construction of B1. Take another such $b_0\ge1$ on $[-1,1]$. On $|v|\le1$ the required multiplier is bounded by $b(Mv)b_0(v)$. On $|v|>1$ rapid decay gives $O(M^{-2})$ times a fixed short-time positive majorant. For the product use the bilinear version of \eqref{eq:two-time} with $c=1$ and multipliers $b(M\,\cdot),b_0$. The time integral is $2\pi\int b(Mu)b_0(u)\dd u=O(M^{-1})$ by Plancherel. This proves \eqref{eq:remainder} for the full range $0\le R\le M$.
+
+\section{A power of distance at the diagonal}\label{sec:near}
+
+For this and the next section keep $P$ for the Hamiltonian. Use the actual spectral projection $\Pi=\one_{P<0}$, a short-time smoothed step $S=\Pi-Q$, and
+\[
+ Q=(\one_{v<0}-f(v))\chi_0(P),\qquad Q_j=v^jQ,\quad v=P/\eta.
+\]
+All bounds below refer to a fixed enlarged initial annulus $\mathcal K$. Put $R_+=1+R$.
+
+\begin{lemma}\label{lem:row}
+For constants $C,\gamma_1>0$ depending on the annulus there is a fixed small $d_0>0$ such that
+\begin{equation}
+ \frac{\eta^2}{d}\int_{\mathcal K}\dd x
+ \int_{|y-x|<d}(|Q|^2+|Q_1|^2)(y,x)\dd y
+ \le C\min\{1,R_+^C d^{\gamma_1}\},\qquad \eta\le d\le d_0 .
+ \label{eq:row}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use B1, (6), in the form
+\[
+ \int_{|y-x|<d}|u(y)|^2\dd y
+ \le C d\big(\|u\|_2^2+\|v u\|_2^2\big),
+ \qquad x\in\mathcal K,\quad \eta\le d\le d_0 .
+\]
+Apply this to each column indexed by $x$ and integrate in $x$. The constant bound follows immediately by the short-time windows for $Q_j$, $j\le3$. This step and the following applications are column estimates at the output of an operator, so no derivative of a cutoff in the input variable appears.
+
+In this proof only, take $M=d^{-\theta}$ with $\theta>0$ sufficiently small, to be fixed at the end. If $R>M$ the constant bound suffices. For $R\le M$, split $Q_j=v^j R_M+B_{b_j}$, $b_j(v)=v^j(f(Mv)-f(v))$. Use \eqref{eq:remainder} and the ball estimate for the first term, with an input cutoff $\psi=1$ on $\mathcal K$. The normalized cost is bounded by $C(M^{-1}+\eta^{1/2}M^C)$. The Fourier transforms of $b_j$ are supported in $t_0\le|t|\le C_0 M$ for some fixed $t_0>0$, by the plateau of $\widehat\rho$. They have all required polynomial bounds. On the real axis $b_j$ and $v b_j$ have rapidly decreasing envelopes independent of $M$.
+
+For the second term replace $B_{b_j}\psi$ by $b_j(v)A$ as in \eqref{eq:bad}, choosing $N$ large and using the same estimate for $v B_{b_j}$. By the ball estimate the normalized error in squared norm is $O(M^{-1}+\eta M^C)$, including removal of $\chi_0$ on $A$. This use of the ball estimate is essential before restricting the output to small distances.
+
+Choose $d$ less than one tenth the separation in Lemma~\ref{lem:nonreturn}. Use a partition of the symbol of $A$ by spatial cubes and kernel tubes as in the off-diagonal time argument. The kernel of the leading term of $U(t)A$ for each such piece, with input restricted to that piece's initial neighbourhood, vanishes when $|x-y|<d$ by the separation. More precisely, multiply the transported identity on the right by the indicator of that neighbourhood, which leaves the original $A$ piece unchanged. The leading operator then has separated input and output supports. Only the Hilbert--Schmidt error $O(\eta^{1/2}M^C)$ remains, after all pieces and the time integral. Its normalized square is at most $C\eta^3 M^C/d\le C\eta^2 M^C$.
+
+The powers of $M$ in these finitely many bounds are fixed before choosing $\theta$. Since $\eta\le d=M^{-1/\theta}$, choose $\theta$ small enough to absorb each remainder into $O(M^{-1})$ and to ensure the required separation. A bounded range of $M$ uses the constant estimate. This proves \eqref{eq:row}, for example with $\gamma_1=\theta$ and an enlarged power of $R_+$.
+\end{proof}
+
+
+\subsection{The sharp step in a truncated exchange integral}
+
+Take a fixed smooth nonincreasing cutoff $\zeta$, one up to one and zero from two on. Write $\mathcal E^{\rm near}(P')$ for exchange with the factor $\zeta(|x-y|/\Delta)$ in the kernel, minus the \emph{complete} LDA at the density of $P'$, integrated against $w(x)$. Here $\eta\ll\Delta\ll1$, and $P'$ stands for $S,\Pi$ or the starting-point frozen kernel. For some $\gamma_2>0$,
+\begin{equation}
+ \eta^2|\mathcal E^{\rm near}(\Pi)-\mathcal E^{\rm near}(S)|
+ \le C R_+^C\Delta^{\gamma_2}+C\eta\Delta^{-2}.
+ \label{eq:sharp-near}
+\end{equation}
+
+We give details to keep track of the lower endpoint of the radial integral. From \eqref{eq:row} and the interior $H^2$ bound on balls of radius $C\eta$ for the first kernel variable,
+\[
+ \int_{\mathcal K}\sup_{|y-x|\le c\eta}|Q(y,x)|^2\dd x
+ \le C\eta^{-3}\int_{\mathcal K}\dd x
+   \int_{|y-x|\le C\eta}(|Q|^2+|Q_1|^2)\dd y
+ \le C R_+^C\eta^{-4+\gamma_1}.
+\]
+The same estimate holds for $Q_1$ because the proof of \eqref{eq:row} also applies to $Q_2$, using \eqref{eq:remainder} and real-axis moments through order three. The squared $Q$ term inside $c\eta$ has normalized cost $O(R_+^C\eta^{\gamma_1})$ by integrating the Coulomb weight. On a shell at radius $r\ge c\eta$ up to $2\Delta$ its cost is $O(R_+^C r^{\gamma_1})$. Summing gives a power of $\Delta$. The LDA difference after subtracting
+$2k_R(x)Q(x,x)/(\pi\eta)$ has normalized integral bounded by $C R_+^C\eta^{\gamma_1}+C\eta$. Indeed the linear coefficient for $S$ differs from that for the frozen density by $O(\eta)$, and the quadratic term before normalization is $O(\eta^2 |Q(x,x)|^2)$ by B1, \S6.
+
+For the cross term use the Jacobi distance $s$, its polar Jacobian $J$, and the spherical average
+\[
+ A_x(s)=\frac1{4\pi}\int_{S^2}J^{1/2}\sqrt{k_R(x)/k_R(y)}\,Q(y,x)\dd\omega
+\]
+of B1, \S6. The amplitude replacement there costs $O(r(1+r/\eta)^{-2})$ in the normalized smooth kernel $\eta^3 S$ on $r/2<s<r$, $r\ge\eta$. Replacing the cutoff by $\zeta(s/(k_R(x)\Delta))$ has the same cost on the transition, since $s=k_R(x)|y-x|+O(|y-x|^2)$. By Cauchy--Schwarz with \eqref{eq:row}, the $L^1$ norm of $Q$ over the shell and the initial region is $O(R_+^C r^{2+\gamma_1/2}/\eta)$. Including $\eta^2$, the Coulomb weight and the factor $\eta^{-3}$ thus costs $O(R_+^C r^{\gamma_1/2})$ per shell. Below $\eta$ the amplitude error is $O(\eta)$, and the preceding local supremum estimate gives the same integrated bound at $r=\eta$.
+
+The exact spherical mean equation in B1, \S6, gives
+\[
+ A_x(s)-Q(x,x)\operatorname{sinc}(s/\eta)
+ =\frac{\eta}{s}\int_0^s\sin((s-t)/\eta)t D_x(t)\dd t .
+\]
+Here $D_x(t)$ is a spherical integral of smooth bounded coefficients times $Q,\eta^{-1}Q_1$. For $s\ge\eta$, Cauchy--Schwarz first on the sphere and then in $t,x$ gives, using \eqref{eq:row},
+\[
+ \iint_{0<t<s} t^2|D_x(t)|^2\dd t\,\dd x
+ \le C R_+^C s^{1+\gamma_1}\eta^{-4},\qquad
+ \iint_{0<t<s} t|D_x(t)|\dd t\,\dd x
+ \le C R_+^C s^{1+\gamma_1/2}\eta^{-2}.
+\]
+Here $x$ runs over the starting annulus and $t^2\dd t\,\dd\omega$ is comparable to volume. Multiplication by $\eta/s$ bounds the integral in $x$ of the absolute difference by $C R_+^C s^{\gamma_1/2}/\eta$. Below $\eta$ use the same bound with $s$ replaced by $\eta$, by the two supremum estimates above. Integration against the normalized radial cross weight $C\eta^{-1}s(1+s/\eta)^{-2}\dd s$ gives $O(R_+^C\Delta^{\gamma_1/2})$. Finally
+\[
+ \int_0^T u f_0(u)\operatorname{sinc}u\dd u
+   =(1-\operatorname{sinc}^2 T)/2,\qquad
+ f_0(u)=(\sin u-u\cos u)/u^3 .
+\]
+Average the upper endpoint over the smooth cutoff. The remaining coefficient is $2k_R/(\pi\eta)+O(\eta\Delta^{-2})$. The first term cancels the linear LDA term, and the second has normalized cost $O(\eta\Delta^{-2})$ by the uniform diagonal bound $|Q|\lesssim\eta^{-2}$. This proves \eqref{eq:sharp-near}.
+
+\subsection{The short-time finite part}
+
+Write $k=k_R(x)$, $g=\nabla U_R(x)$. With $P_{\rm fr}(y,x)=k^3 f_0(k|y-x|/\eta)/(2\pi^2\eta^3)$, the expansion B1, (9c), gives
+\begin{align}
+ \eta^2\big(\mathcal E^{\rm near}(S)-\mathcal E^{\rm near}(P_{\rm fr})\big)
+ &=\int w\left[\frac{|g|^2}{48\pi^3 k^2}
+ +\frac{\Delta_x U_R}{36\pi^3}
+ \big(\log(k\Delta/\eta)+c_0\big)\right]\dd x\notag\\
+ &\quad +O(\Delta+\eta/\Delta),\label{eq:short}
+\end{align}
+where $\Delta_x$ denotes the Laplacian and $\Delta$ alone the distance cutoff. The remainder uses the explicit $O(\eta^3(1+L))$ Taylor bound of B1, \S5.1, before division by $\eta^2$, and $L=k\Delta/\eta$. After division it costs $O(\eta+\Delta)$. The exact finite integrals in B1, \S5.3, have $O(L^{-1})$ endpoint errors after averaging, and the diagonal Taylor error costs $O(\eta)$. Thus the bound is uniform for the slowly shrinking cutoffs used here.
+
+For the constant, let $m_\zeta=\int_1^2(-\zeta'(u))\log u\dd u$. Then
+\[
+ c_0=\gamma_{\rm E}+\log2-2+m_\zeta .
+\]
+Indeed a primitive of the Laplacian integrand
+$-2u f_0(u)(u\sin(u)/18+\cos(u)/12)$ is
+\[
+ \frac{\log u-\operatorname{Ci}(2u)-\cos(2u)}{36}
+ +\frac{\sin(2u)}{12u}.
+\]
+Its limit at zero is $(5-\gamma_{\rm E}-\log2)/36$. At the moving upper endpoint the cosine averages to $O(L^{-1})$ and $\operatorname{Ci}(2u)=O(u^{-1})$. The diagonal subtraction adds $1/12$, giving precisely the displayed $c_0$. The gradient coefficient in \eqref{eq:short} is B1, (9b).
+
+
+\section{The far integral}\label{sec:far}
+
+Take $\Delta=M^{-1/10}$ and
+\[
+ G_\Delta(z)=\frac{1-\zeta(|z|/\Delta)}{|z|},
+ \qquad G_\Delta(0)=0 .
+\]
+All the required derivatives are bounded by fixed powers of $M$ on the whole space. For $0\le R\le M$, $\eta\le M^{-P_0}$ with $P_0$ sufficiently large, we claim
+\begin{align}
+ &\eta^2\iint w(x)G_\Delta(y-x)|\Pi(y,x)|^2\dd y\,\dd x\notag\\
+ &\qquad=(2\pi)^{-4}\int w(x)\int_\R
+       G_\Delta(Y_R(t)-x)\frac{\dd t}{t^2}\dd\Sigma_R+O(M^{-1/4}).
+ \label{eq:far}
+\end{align}
+Set $\tau=c\Delta$ for a small fixed $c>0$. Use
+\[
+ b(v)=f(Mv)-f(\tau v),\qquad
+ \widehat b(t)=\frac{\widehat\rho(t/M)-\widehat\rho(t/\tau)}{it} .
+\]
+The quotient is smooth, zero near $t=0$ and supported in $|t|\le C M$. On the real axis $|b(v)|\le C_j(1+\tau|v|)^{-j}$.
+
+First decompose $\Pi=S_\tau+B_b+R_M$, where $S_\tau$ has smoothed step $f(\tau v)$ on the fixed threshold band. On $|y-x|\ge\Delta$ this short-time kernel has negligible Hilbert--Schmidt norm from the initial annulus, at most $C_j\eta^j M^{C_j}$ for each fixed $j$. In fact choose $c$ so that every ray in the fixed short-time band travels less than $\Delta/3$ on the support of $\widehat\rho(t/\tau)$. In the local chart of B1 the momentum phase gradient on the complementary endpoints is bounded below by $c'\Delta$. Integration by parts thus loses only powers of $\Delta^{-1}$. The principal value at zero uses one time derivative after subtraction, with at most an extra power of $\eta^{-1}$ and of $\tau^{-1}$. Beyond the chart use the unrestricted output Hilbert--Schmidt estimate of B1, \S7, or its Duhamel construction with the fixed spatial collar. The smooth negative part and deep negative tail have the same bounds. This justifies the estimate without an assumption on the total rank of $\Pi$.
+
+In normalized squared norm with the input cutoff,
+$\eta^2\|B_b\psi\|_{\HS}^2\le C/\tau$ by summing the width-$\eta$ local windows. Here $\psi=1$ over $\supp w$. By \eqref{eq:remainder} the corresponding norm squared for $R_M$ is $O(M^{-1})$. The cost of omitting both remainders from the far pairing is thus at most
+\[
+ C\Delta^{-1}\left(M^{-1}+(M\tau)^{-1/2}\right)+O(\eta M^C)
+ \le C M^{-1/4}
+\]
+for sufficiently large $P_0$. Apply Lemma~\ref{lem:times} to $B_b$ with $c(x,y)=G_\Delta(y-x)$. In the resulting integral the time cutoff at $\tau$ has no effect since $G_\Delta$ vanishes along all such short trajectories. Replacing $|\widehat b(t)|^2$ by $1/t^2$ therefore costs at most $C\Delta^{-1}M^{-1}$ from the large times, by the plateau at zero of $\widehat\rho$. This proves \eqref{eq:far}. Only the bounded output weight enters the large-time truncation.
+
+For the frozen kernel the corresponding formula has $Y_R(t)-x$ replaced by $t\xi$. This follows directly by expanding $f_0^2$, averaging $\cos^2(kd/\eta)$ to $1/2$ and integrating by parts once for its oscillatory term. More explicitly the leading expression per starting point is
+\[
+ \frac{k^2}{2\pi^3}\int_0^\infty G_\Delta(r)\frac{\dd r}{r^2},
+\]
+where radial notation is used. The error is $O(\eta\Delta^{-3}+\eta^2\Delta^{-4})$, uniform in the starting point. Since full frozen exchange equals its LDA exactly, the full difference is obtained by adding \eqref{eq:sharp-near}, \eqref{eq:short} and the difference of these far formulas.
+
+\section{Passage to the finite part}\label{sec:finite}
+
+Define
+\begin{align}
+ C_{R,\Delta}(w)
+ &=\int w\left[\frac{|g|^2}{48\pi^3k^2}
+ +\frac{\Delta_x U_R}{36\pi^3}\big(\log(k\Delta)+c_0\big)\right]\dd x
+ \notag\\
+ &\quad+\frac1{(2\pi)^4}
+ \int w(x)\int_\R
+ \big[G_\Delta(Y_R(t)-x)-G_\Delta(t\xi)\big]\frac{\dd t}{t^2}\dd\Sigma_R .
+ \label{eq:cut-constant}
+\end{align}
+For some $c_2,\kappa>0$, $P_1$ finite and $\Delta=M^{-1/10}$ we now have
+\begin{equation}
+ \left|\eta^2D_R(w;\eta)-A_R(w)\log(1/\eta)-C_{R,\Delta}(w)\right|
+ \le C M^{-\kappa},
+ \qquad 0\le R\le M^{c_2},\quad \eta\le M^{-P_1}.
+ \label{eq:cauchy}
+\end{equation}
+Indeed first choose $0<c_2\le1$ small enough so that $R_+^C\Delta^{\gamma_2}\le C M^{-\gamma_2/20}$ in \eqref{eq:sharp-near}. All previous polynomial losses were obtained on the larger range $R\le M$. Now choose $P_1$ large enough to absorb those losses. This order is possible since the estimates on the annulus depend only on the starting region and finitely many prescribed seminorms. In particular $P_1$ is independent of the dilation $R$.
+
+For any $M'\ge M$ apply \eqref{eq:cauchy} twice at the same $\eta\le (M')^{-P_1}$. Thus $C_{R,\Delta}(w)$ has a limit with error $O(M^{-\kappa})$, uniformly for $0\le R\le M^{c_2}$. We compute the limit next. Taking $M=\eta^{-1/P_1}$ then gives \eqref{eq:uniform} with $\alpha=c_2/P_1$, $\beta=\kappa/P_1$.
+
+\subsection{A moving distance cutoff}
+
+For clarity do the small-time calculation before integrating in the initial point. All errors here are uniform on a fixed annulus, including in $R$. Write $d(t)=|Y_R(t)-x|$. For $t>0$ small,
+\[
+ d(t)=kt(1+a_1 t+a_2 t^2+O(t^3)).
+\]
+At $-t$ the sign of $a_1$ changes. Fix a sufficiently small time $t_*>0$ for which both radial distance functions increase with $|t|$. Express $1-\zeta(d/\Delta)$ as the average of $\one_{d>u\Delta}$ with density $-\zeta'(u)$ on $[1,2]$. Put $\epsilon=u\Delta/k$. The positive cutoff time solving $d(t_\epsilon)=u\Delta$ is
+\[
+ t_\epsilon=\epsilon-a_1\epsilon^2+(2a_1^2-a_2)\epsilon^3+O(\epsilon^4).
+\]
+Compared with a common time cutoff $\epsilon$, the extra integral for the positive-time trajectory equals
+\[
+ \int_{t_\epsilon}^{\epsilon}\frac{\dd t}{t^2d(t)}
+ =\frac1k\left[\frac{a_1}{\epsilon}+a_2-\tfrac32 a_1^2+O(\epsilon)\right].
+\]
+This follows by integrating $k^{-1}(t^{-3}-a_1t^{-2}+O(t^{-1}))$ over the signed interval. Add the negative-time expression. The odd term cancels. With the common time cutoff the regularizing terms subtracted in \eqref{eq:classical} leave the addition
+$2(a_1^2-a_2)\log(1/\epsilon)/k$ to the regularized integral, up to $O(\epsilon)$. This compares the terms for $|t|<t_*$ and keeps the explicitly integrable subtractions on $t_*\le|t|<1$. For $|t|\ge t_*$ the frozen kernel already equals its uncut value.
+
+With spherical average denoted by a bar,
+\[
+ \overline{a_1^2}=\frac{|g|^2}{12k^2},\qquad
+ \overline{a_1^2-a_2}=\frac{\Delta_x U_R}{18},\qquad
+ \overline{a_2-\tfrac32a_1^2}=-\frac{\Delta_x U_R}{18}-\frac{|g|^2}{24 k^2}.
+\]
+The measure factor after summing both signs and averaging is $2\cdot4\pi/(2\pi)^4=1/(2\pi^3)$, since $\dd\Sigma_R=k\,\dd x\,\dd\omega$ cancels $1/k$. Thus the extra local term in the second line of \eqref{eq:cut-constant} is
+\[
+ \frac{\Delta_x U_R}{36\pi^3}\left[\log(k/\Delta)-m_\zeta-1\right]
+ -\frac{|g|^2}{48\pi^3 k^2}.
+\]
+Adding the first line cancels the gradient square, both distance logarithms and $m_\zeta$. The result is exactly the local summand in \eqref{eq:profile}.
+
+\head{Integrability away from zero time.}
+On $|t|<t_*$ the regularized integrand in \eqref{eq:classical} is bounded by Taylor expansion after division by $t^2$. The only remaining term whose convergence requires proof is the actual trajectory contribution for $|t|\ge t_*$. For nonnegative smooth $w$, it is the limit of nonnegative increasing integrals since $G_\Delta$ increases as $\Delta$ decreases. Equations~\eqref{eq:cauchy} and the explicit small-time calculation show that the limit is finite. Monotone convergence therefore gives absolute integrability on each compact annulus after taking a smooth majorant of its indicator. It also proves
+\[
+ C_R(w)=\lim_{\Delta\downarrow0} C_{R,\Delta}(w).
+\]
+The argument for a general bounded signed weight follows by domination. All the bounds in Sections~\ref{sec:near}--\ref{sec:far} used $w$ only after pointwise kernel calculations or in absolute integral bounds, apart from \eqref{eq:two-time} where the uniformity was proved explicitly. Thus taking the supremum over such weights in \eqref{eq:uniform} is legitimate. In particular the multiple integrals defining \eqref{eq:classical} hold for almost every starting point, without any assertion at an exceptional exactly returning orbit.
+
+
+\subsection{Control of the profiles}
+
+Write $\mathcal C_{R,\Delta}(x)$ for the integrand of \eqref{eq:cut-constant} after removing $w$, including the integration over directions. For a fixed compact annulus $\mathcal K$ let $w\ge0$ be smooth and at least one on $\mathcal K$. From the preceding comparison the difference
+$\mathcal C_{U_R}(x)-\mathcal C_{R,\Delta}(x)$ equals a nonnegative omitted trajectory integral over $|t|\ge t_*$ plus a uniformly $O(\Delta)$ error. Hence
+\begin{equation}
+ \int_{\mathcal K}|\mathcal C_{U_R}-\mathcal C_{R,\Delta}|
+ \le C(M^{-\kappa}+\Delta),\qquad R\le M^{c_2}.
+ \label{eq:L1cut}
+\end{equation}
+The nonnegative part of the distant trajectory integral also gives the uniform lower bound $\mathcal C_{U_R}\ge-C_{\mathcal K}$. All the other terms have uniform bounds once $t_*$ is fixed. By B1's rough estimate without return assumptions, $\eta^2|D_R(w;\eta)|\le C(1+\log(1/\eta))$ uniformly for all $R\ge0$ and $\eta$ small, as in B2, \S6. In \eqref{eq:uniform} take $\eta$ a small constant times $(2+R)^{-1/\alpha}$. Since $A_R(w)$ is bounded, this bounds $|C_R(w)|$ by $C(1+\log(2+R))$. The lower bound gives the same estimate for the integral of the absolute value on $\mathcal K$.
+
+For the first part of \eqref{eq:profiles} it suffices by \eqref{eq:L1cut} to compare the two cutoff formulas. The first lines differ by $O(R(1+\log M))$ in local $L^1$. In the time integrals omit $|t|>M$ at cost $O(\Delta^{-1}M^{-1})$. For $|t|<c\Delta$ both cutoffs vanish. Omit the caps of angular momentum below $M^{-1}$ in either set of initial directions, using the common direction variable $\omega$. This costs $O(\Delta^{-2}M^{-2})$. For the remaining directions the two positions through time $M$ differ by $O(R M^C)$ if $R\le M^{-A}$ for sufficiently large fixed $A$. Indeed the Coulomb-end argument in Section~\ref{sec:rays} applies. At an initial radial turning point use
+\[
+ u(0)=r\dot r(0)\big/\sqrt{F_R(r)/(r-r_-)}
+\]
+in the single-turn coordinates there, so the bound on $\partial_R$ needs no initial radial speed cutoff. The initial and frozen speeds differ by $O(R)$. The Lipschitz bound $C\Delta^{-2}$ on $G_\Delta$ thus makes the remaining difference $O(R M^{C'})$ after time integration, including the shell density change. Take $M=R^{-\theta}$ with $\theta>0$ sufficiently small after $A,C'$. All these errors and \eqref{eq:L1cut} are positive powers of $R$. This proves Proposition~\ref{prop:uniform}. \hfill$\square$
+
+\head{The pure Coulomb value.}
+At $R=0$ the Laplacian vanishes off zero. Comparing \eqref{eq:uniform} with the scalar evaluation (K1) of B3 for arbitrary smooth compact annular weights gives
+\begin{equation}
+ \mathcal C_{V_C}(x)=\frac{7}{96\pi^3 |x|^3}\quad\text{a.e. off the pole}.
+ \label{eq:Coulomb}
+\end{equation}
+This step uses only the value of the limit in B3. The rate required below follows from \eqref{eq:uniform}.
+
+\section{Scaling and the nuclear region}\label{sec:nuclear}
+
+We now use $h$ for the original TF parameter. Direct unitary scaling gives
+\begin{equation}
+ h^2 D_h^V(w(\cdot/R))=R\mu_R\,\eta^2D_R(w;\eta),
+ \qquad \eta=\frac{h}{R\sqrt{\mu_R}} .
+ \label{eq:dilate}
+\end{equation}
+For the profiles, let $A_R(x)=(\Delta U_R)(x)/(36\pi^3)$ when its argument denotes a point. Then
+\begin{equation}
+ \mathcal C_V(Rx)=\frac{\mu_R}{R^2}
+ \big[\mathcal C_{U_R}(x)+A_R(x)\log(R\sqrt{\mu_R})\big].
+ \label{eq:profile-scale}
+\end{equation}
+Indeed at a fixed $R>0$ compare the two expansions \eqref{eq:uniform} in \eqref{eq:dilate} as $h\to0$, using $U_1=V$ and the ordinary scaling of the Laplacian. This proves equality against every smooth annular weight and thus almost everywhere. Equivalently in \eqref{eq:classical} the change of time variable is $t_{\rm TF}=R t/\sqrt{\mu_R}$. The regularization at unit time changes the bracket by $-A_R(x)\log(\sqrt{\mu_R}/R)$ and the local logarithm adds $A_R(x)\log\mu_R$.
+
+By \eqref{eq:profiles} and \eqref{eq:Coulomb}, the integral on a fixed annulus scaled by $R\le1$ of the absolute difference between $\mathcal C_V$ and $\mathcal C_{V_C}$ is
+$O(R^\gamma+R^{3/2}|\log R|)$. In the exterior the integral of $|\mathcal C_V|$ on such an annulus is $O(R^{-3}(1+\log R))$. This proves the asserted absolute convergence of the spatial integral in \eqref{eq:global-constant}.
+
+\subsection{A continuous nuclear cutoff}
+
+Pure Coulomb scaling is exact. With $F(T)=D_1^{V_C}(\varphi(\cdot/T))$ one has
+\[
+ h^2 D_h^{V_C}(\varphi)=F(h^{-2}),\qquad
+ \frac{\dd F}{\dd\log T}=D_1^{V_C}(v(\cdot/T))
+       =T^{-1} D_{T^{-1/2}}^{V_C}(v).
+\]
+Local integrability suffices to differentiate the cutoff. By \eqref{eq:uniform} and \eqref{eq:Coulomb} the last expression is
+$7/(24\pi^2)+O(T^{-\beta/2})$ since $\int(-\varphi')=1$. Integration gives absolute convergence in \eqref{eq:nucleus} and
+\begin{equation}
+ h^2 D_h^{V_C}(\varphi)=\frac7{12\pi^2}\log(1/h)+N_\varphi+O(h^\beta).
+ \label{eq:nuclear}
+\end{equation}
+The use of a continuous parameter here avoids introducing a fractional part of $\log_2(1/h)$ in the finite term.
+
+\subsection{A comparison on a growing ball}
+
+The innermost region in B2 is bounded after multiplying by $h^2$. To take a finite part we need a vanishing bound on the \emph{difference} there. We prove the following statement for some $\nu_0>0$,
+\begin{equation}
+ h^2\int_{|x|\le h^{2-1/1024}}|\mathcal D_h^V-\mathcal D_h^{V_C}|\dd x
+ \le C h^{\nu_0}.
+ \label{eq:core}
+\end{equation}
+A fixed enlargement is harmless.
+
+Use $x=h^2 z$, energy $h^{-2}$. The two Hamiltonians become $H_1=-\Delta/2-\chi(h^2|z|/a)/|z|$ and $H_0=-\Delta/2-1/|z|$ in these nuclear units. Their difference is bounded by $C h^2$ everywhere since $\chi$ is globally Lipschitz. The normalized integral in \eqref{eq:core} becomes the unweighted integral of the absolute difference in these units over a ball of radius $b=h^{-1/1024}$. Write $\Pi_i=\one_{H_i<0}$. Choose $L=h^{-1/128}$ and a smooth cutoff $\psi=1$ on $|z|<L$ supported in $|z|<2L$ with scaled derivatives. We claim
+\begin{equation}
+ \|\psi(\Pi_1-\Pi_0)\psi\|_1\lesssim h^{1/16}.
+ \label{eq:core-trace}
+\end{equation}
+
+Take the threshold width $e=h^{1/2}$. For both operators the inner multiplier leading to (V) in W gives
+\[
+ \Tr\psi\one_{|H_i|\le e}\psi
+ \lesssim L^{5/4}e^{1/6}.
+\]
+Indeed use nuclear charge one there, $b'=2L$ and $r_*=e^{-2/3}$, so $b'\gg1$, $b'\ll r_*$, $h^2 r_*\ll1$. Write $H_i=-\Delta/2-\Phi_i$. In W the restriction $r_*\ll Z^{-1/3}$ provides a Coulomb lower bound on the inner region. Here $h^2r_*\ll1$ provides it. On $r<3r_*$ we have
+\[
+ \Phi_i\ge r^{-1}-C h^2,\qquad r\Phi_i'\ge-r^{-1},\qquad
+ \tfrac32(\Phi_i-e)+r\Phi_i'\ge(2r)^{-1}-C(h^2+e)\ge(4r)^{-1}.
+\]
+The second inequality follows from $\chi-z\chi'\le1$ by convexity. The derivative errors in (W3) for $g=((b')^2+r^2)^{-1/8}$ are bounded by $C g/(b'+r)^2=o(1)g/r$. On the outer cutoff annulus, scaling by $r_*$ gives semiclassical parameter $r_*^{-1/2}=e r_*$. The local mass of the width-$e$ window is therefore $O(r_*)$ by B1, and its integrated kinetic density is $O(1)$ by (W3) with a squared cutoff. Summing the two identities of (W3) as in (V), with $\alpha=1/4$, gives
+\[
+ (b')^{-5/4}\Tr\psi\one_{|H_i|\le e}\psi
+ \lesssim\int_{r<r_*}(g/r)\rho_{\one_{|H_i|\le e}}
+ \lesssim r_*^{-1/4}=e^{1/6}.
+\]
+The lower bound on the weight holds on the entire inner ball. No rank estimate enters this argument.
+
+Let $g_e(E)=g(E/e)$ with $0\le g\le1$ smooth, equal to one below $-1$ and zero above one. Then
+\[
+ \|g_e(H_1)-g_e(H_0)\|\le C h^2/e.
+\]
+For example use the Fourier representation of $g'$ and integrate the difference of the two unitary groups divided by time. By Duhamel the operator norm of this difference is at most $C|t|h^2/e$. The constant term in the antiderivative cancels. Alternatively first cut both multipliers off below the common spectral lower bound.
+
+The local negative and low-positive spectral density bounds in E give, for $D_i=\psi g_e(H_i)\psi$,
+\[
+ \Tr D_i+\Tr(-\Delta)D_i\lesssim L^3.
+\]
+For completeness, the hydrogenic comparison gives $H_i\ge-1/2$. The whole band $H_i\le1$ maps normalized vectors to a bounded set of $H^2$ by Hardy and interpolation, giving bounded point evaluations. The same bound holds for the columns after applying $H_i$ on this band. Testing each column against its product with $\psi^2$ and summing bounds the kinetic form by $C\int_{|z|\le2L}(1+|z|^{-1})\dd z$. The argument applies also to $\Pi_i$.
+
+In a containing cube of side $6L$ project onto Dirichlet modes of frequency below $T=h^{-1/4}$. Their number is $O(L^3 T^3)$. The discarded trace of each $D_i$ is at most $C L^3/T^2$. The off-diagonal blocks have trace norm $\lesssim L^3/T$ by Hilbert--Schmidt Cauchy--Schwarz through the positive square root. Thus the total cost, including the two sharp-to-smooth differences, is
+\[
+ C\big(L^{5/4} e^{1/6}+L^3 T^3 h^2/e+L^3/T\big)\lesssim h^{1/16}.
+\]
+This proves \eqref{eq:core-trace}.
+
+
+On $|z|\le C b$ the density difference has $L^1$ norm bounded by \eqref{eq:core-trace}, by trace duality against bounded multipliers. The densities are bounded, so this controls the LDA difference. For exchange with both kernels multiplied on each side by $\psi$, apply Cauchy--Schwarz with the Hilbert--Schmidt difference of the kernels and translated Hardy on the other factor. This gives an absolute integral at most $C h^{1/16}L^{3/2}$. For $|z|\le C b$ the discarded other endpoints are at distance $\gtrsim L$, costing $C b^3/L$ by $\Pi_i^2=\Pi_i$ and the local diagonal bound. Both quantities are positive powers of $h$. This proves \eqref{eq:core}.
+
+\section{Matching over all radii}\label{sec:sum}
+
+We prove
+\begin{align}
+ h^2\big[D_h^V(1)-D_h^{V_C}(\varphi)\big]
+ &=\frac{\log(1/h)}{36\pi^3}\int_{|x|>0}\Delta V(x)\dd x\notag\\
+ &\quad+\int\big(\mathcal C_V-\varphi\mathcal C_{V_C}\big)\dd x+O(h^{\nu_1})
+ \label{eq:match}
+\end{align}
+for some $\nu_1>0$. Apply a smooth dyadic partition with
+$w(x)=\varphi(x)-\varphi(2x)$ at $R=2^j$, $j\in\Z$. The terms $j\le0$ add up to $\varphi$ away from zero.
+
+For $h^{2-1/1024}\le R\le1$ use \eqref{eq:uniform} for the TF and Coulomb terms at $\eta=h/\sqrt R$. By \eqref{eq:dilate} and \eqref{eq:profile-scale} the annulus gives exactly the corresponding terms on the right of \eqref{eq:match} up to $O((h/\sqrt R)^\beta)$. The sum of these errors is $O(h^{\beta/2048})$. On the remaining inner ball the left difference costs a power by \eqref{eq:core}. The right side there also costs a power since the local integral of $|\Delta V|$ is $O(R^{3/2})$ and the profile difference has the power bound proved after \eqref{eq:profile-scale}.
+
+For $R>1$ there is no pure Coulomb subtraction. Choose $0<\theta<1/2$ with $\theta<\alpha(1-\theta)$. If $1<R\le h^{-\theta}$, $\eta=h R$ and $R\le\eta^{-\alpha}$. The error from \eqref{eq:uniform} after scaling is $O(R^{-3}(hR)^\beta)$, summing to a positive power. For $R>h^{-\theta}$ with $\eta$ small use the uniform rough bound in B2, \S6, of $C R^{-3}(1+\log(1/\eta))$ for the left side per annulus. Both this rough bound and its version for bounded multipliers hold because the short-time estimate is pointwise and the crude cross-term and square estimates of B1, \S6, use only the input supremum. When $\eta$ is bounded below the same section of B2 bounds the integral of the sum of absolute terms by $C h^2/R$ instead. The profile and Laplacian terms on the right cost at most $C R^{-3}(1+\log(2+R)+\log(1/h))$ on each annulus. Geometric summation proves the claim for the entire tail, and establishes \eqref{eq:match}.
+
+The ordinary flux integral is $-4\pi$, since the inner flux of $\nabla V$ tends to $4\pi$ and the exterior flux tends to zero. Adding \eqref{eq:nuclear} yields
+\[
+ \frac7{12\pi^2}-\frac1{9\pi^2}=\frac{17}{36\pi^2}
+\]
+as the coefficient of $\log(1/h)$ and gives \eqref{eq:global-constant} for the constant term. This proves the proposed Theorem~\ref{thm:linear}. Uniqueness in \eqref{eq:linear} also proves that the constant is independent of $\varphi$. \hfill$\square$
+
+
+
+\section{The signed spatial distribution}\label{sec:signed}
+
+The use of an arbitrary bounded input multiplier in \eqref{eq:two-time} has consequences for the exchange assigned to the position of the first electron. In this section all statements concern that specific convention for the reference projector. The global reduction to an interacting density makes no assertion about its local energy distribution.
+
+Write $r=|x|$, $L=\log(1/h)$ and
+\[
+ f_h(x)=h^2\mathcal D_h^V(x),\qquad d(x)=\mathcal D_1^{V_C}(x),\qquad
+ K(x)=\frac{7}{96\pi^3r^3},\qquad A(x)=\frac{\Delta V(x)}{36\pi^3}.
+\]
+Define
+\[
+ W=d-\one_{r>1}K,\quad B=\mathcal C_V-\one_{r<1}K,\quad
+ W_+=d_+-\one_{r>1}K,
+\]
+where $d_+=\max(d,0)$. For clarity $W_+$ denotes the remainder for the positive part, which may itself take either sign. Put
+\[
+ b=\frac1{36\pi^3 a^{3/2}},\qquad
+ \rho_*=a(21/8)^{2/3},\qquad s_L=\rho_* L^{-2/3},\qquad
+ \lambda_C=\frac7{24\pi^2}.
+\]
+
+\begin{theorem}[Spatial expansion and cancellation]\label{thm:signed}
+Under the inputs of Theorem~\ref{thm:linear}, $W,W_+,B$ are absolutely integrable. For some $\nu,\delta>0$ we have in $L^1(\R^3)$
+\begin{align}
+ f_h(x)
+ &=h^{-6}W(x/h^2)+\one_{h^2<r<1}K(x)+LA(x)+B(x)+O_{L^1}(h^\nu),
+ \label{eq:signed}\\
+ (f_h(x))_+
+ &=h^{-6}W_+(x/h^2)
+   +\one_{h^2<r<s_L}\big(K(x)-bLr^{-3/2}\big)
+   +O_{L^1}(L^{-\delta}).
+ \label{eq:positive}
+\end{align}
+In particular $C_{\tf}=\int W+\int B$. Set
+$C_+=\int W_++\lambda_C(\log\rho_*-2/3)$.
+For $(f_h)_-=\max(-f_h,0)$,
+\begin{align}
+ \int(f_h)_+&=\frac7{12\pi^2}L-\frac7{36\pi^2}\log L+C_++O(L^{-\delta}),
+ \label{eq:plus}\\
+ \int(f_h)_-&=\frac1{9\pi^2}L-\frac7{36\pi^2}\log L+C_+-C_{\tf}+O(L^{-\delta}),
+ \label{eq:minus}\\
+ \|f_h\|_1&=\frac{25}{36\pi^2}L-\frac7{18\pi^2}\log L+2C_+-C_{\tf}+O(L^{-\delta}).
+ \label{eq:absolute}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Apply the $L^1$ form of Proposition~\ref{prop:uniform} on Coulomb annuli of radius $R>1$ with parameter $R^{-1/2}$ and use \eqref{eq:Coulomb}. This gives
+\[
+ \int_{R<r<2R}|d-K|\dd x\le C R^{-\beta/2}.
+\]
+Local integrability at zero follows by the bounded density and the exchange bound in the nuclear units of Section~\ref{sec:nuclear}. Thus $W\in L^1$ and $\int_{r>T}|W|\lesssim T^{-\beta/2}$ for $T\ge1$. Since $|W_+|\le |W|$, the same assertions hold for $W_+$. For $B$ they follow at zero and infinity from the estimates after \eqref{eq:profile-scale}, with the powers stated there.
+
+The proof of \eqref{eq:match} is valid after inserting an arbitrary measurable multiplier of absolute value at most one in every integral. On the core use \eqref{eq:core}, on the intermediate annuli use the uniformity in the weight, and on the far tail use the absolute estimates there. Duality and Coulomb scaling give
+\[
+ \big\|f_h-\varphi h^{-6}d(\cdot/h^2)-LA-(\mathcal C_V-\varphi K)\big\|_1
+ \le C h^\nu.
+\]
+Insert $d=W+\one_{r>1}K$ and use the tail of $W$ to remove $\varphi$ from its term at a cost $O(h^\beta)$. The two remaining $K$ contributions combine exactly as in \eqref{eq:signed}. Integrating the expansion and using the punctured flux gives the constant formula.
+
+We prove \eqref{eq:positive} by separating radii. The exact Laplacian off the pole is
+\[
+ A(x)=-b r^{-3/2}\chi(r/a)^{3/2}.
+\]
+On $r<h$, the $LA$ and $B$ terms in \eqref{eq:signed} cost $O(L h^{3/2}+h^{\gamma'})$ for some $\gamma'>0$. The remaining main term equals $h^{-6}d(x/h^2)$. Taking positive parts is 1-Lipschitz. Replacing the positive part of this last expression by the right side of \eqref{eq:positive} costs at most $O(L h^{3/2})$ there. On $r\ge h$ both rescaled $W$ remainders can be omitted at cost $O(h^{\beta/2})$.
+
+Choose $0<c<\min(c_2,1/4)$ using \eqref{eq:cauchy}. On $h\le r\le L^{-c}$ the cost of $B$ is $O(L^{-c\gamma'})$. We may therefore take the positive part of $K+LA$ here. Since $\chi$ is bounded below near zero this positive part vanishes for $r>C L^{-2/3}$. Up to this last radius replacing $\chi^{3/2}$ by one costs at most $C L(L^{-2/3})^{5/2}=C L^{-2/3}$ in $L^1$. The resulting positive part has endpoint exactly $s_L$.
+
+On $r>L^c$ the $K$ term vanishes and $A$ is negative. The positive part costs at most the tail of $B$ and the preceding error terms. It remains to bound the positive mass on $L^{-c}\le r\le L^c$. Use dyadic annuli scaled to $U_R$. There \eqref{eq:uniform} gives the two leading terms
+\[
+ A_R(x)\log(1/\eta)+\mathcal C_{U_R}(x),
+ \qquad \eta=h/(R\sqrt{\mu_R}),
+\]
+with an overall mass factor $R\mu_R\le1$. On each such rescaled annulus $\log(1/\eta)\ge L/2$ for small $h$ and
+\[
+ -A_R(x)\gtrsim\min(R^{3/2},1).
+\]
+This follows from the displayed Laplacian and the TF tail. With $M=L$, $\Delta=L^{-1/10}$, replace $\mathcal C_{U_R}$ by $\mathcal C_{R,\Delta}$ using \eqref{eq:L1cut}. The local $L^1$ error is $O(L^{-\kappa}+L^{-1/10})$. By \eqref{eq:cut-constant},
+\[
+ |\mathcal C_{R,\Delta}(x)|\le C(1+|\log\Delta|+\Delta^{-2}).
+\]
+Indeed the two far kernels are bounded by $1/\Delta$ and vanish for $|t|<c'\Delta$. This bound is $O(L^{1/5})$, whereas the negative term has absolute value at least $c' L^{1-3c/2}$. Thus the approximant has no positive mass on these annuli. The $O(\log L)$ error terms still sum to a negative power of $L$. This proves \eqref{eq:positive}.
+
+Finally $4\pi b \rho_*^{3/2}=\lambda_C$. Integrating the explicit positive profile gives
+\[
+ \lambda_C\log(s_L/h^2)-\tfrac{8\pi}3 b L(s_L^{3/2}-h^3)
+ =\lambda_C(2L-\tfrac23\log L+\log\rho_*-2/3)+O(L h^3).
+\]
+This proves \eqref{eq:plus}, and subtraction of \eqref{eq:linear} gives \eqref{eq:minus} and \eqref{eq:absolute}.
+\end{proof}
+
+\head{The transition radius.}
+In fact \eqref{eq:signed} implies
+\begin{equation}
+ L^{-2} f_h(L^{-2/3}x)\longrightarrow
+ K(x)-b|x|^{-3/2}
+ \quad\text{in local }L^1(\R^3\setminus\{0\}).
+ \label{eq:transition}
+\end{equation}
+The rescaled $W$ term there uses its integrable tail, $B$ its small-radius integral, and the Laplacian term the exact formula above. The convergence has a power error in $L$ on each fixed annulus. The limit changes sign at $|x|=\rho_*$. Appendix~\ref{app:sign} shows that the actual radial density also changes sign on this scale and on at least two more separated scales.
+
+\appendix
+\section{Finite hydrogen shells for the nuclear contribution}\label{app:shells}
+
+Here and in Appendix~\ref{app:period} we give a lower-dimensional representation of the finite part. It has a power estimate for truncation before numerical quadrature. The exponents inherited from the semiclassical argument are existential.
+
+\head{An explicit uniform shell bound.}
+Write $P_n$ for the orthogonal projection onto principal quantum number $n$ of $-\Delta/2-1/r$, without spin. For $r=|x|>0$, put $s=|y|$, $z=y\cdot x/r$ and use ordinary Laguerre polynomials $L_j$. Then
+\begin{equation}
+ P_n(y,x)=\frac{e^{-(r+s)/n}}{\pi n^4}
+ \sum_{j=0}^{n-1}L_j(2r/n)L_j((s+z)/n)L_{n-1-j}((s-z)/n).
+ \label{eq:shell}
+\end{equation}
+In particular
+\begin{equation}
+ P_n(x,x)=\frac{e^{-2r/n}}{\pi n^4}\sum_{j=0}^{n-1} L_j(2r/n)^2
+ \le\frac1{\pi n^3}.
+ \label{eq:shell-diag}
+\end{equation}
+
+Here is one derivation. Use parabolic coordinates $u=s+z$, $v=s-z$, $\theta$ the azimuth about the $x$-axis. The volume element is $(u+v)\dd u\dd v\dd\theta/4$. With $m\in\Z$, $d=|m|$, $j+q+d+1=n$, an orthonormal basis is
+\[
+ \left(\frac{j!\,q!}{\pi n^4(j+d)!(q+d)!}\right)^{1/2}
+ (uv/n^2)^{d/2}e^{im\theta-(u+v)/(2n)}
+ L_j^d(u/n)L_q^d(v/n).
+\]
+Indeed the Laplacian is
+$4(\partial_u u\partial_u+\partial_v v\partial_v)/(u+v)+(uv)^{-1}\partial_\theta^2$.
+The Laguerre equation gives energy $-1/(2n^2)$. The functions extend across the axis since $(uv)^{d/2}e^{im\theta}$ is a transverse polynomial. The identities
+\[
+ \int_0^\infty e^{-t}t^d L_j^d L_i^d\,\dd t=\delta_{ij}\frac{(j+d)!}{j!},\qquad
+ \int_0^\infty e^{-t}t^{d+1}(L_j^d)^2\dd t=(2j+d+1)\frac{(j+d)!}{j!}
+\]
+follow by Rodrigues' formula and the three-term recurrence. Each of the two volume terms enforces orthogonality in one coordinate, fixing the other index, and the norms follow from the second identity.
+
+For completeness, the $n^2$ functions exhaust the shell. In angular momentum $l$ the reduced radial operator on the half-line factors as
+\[
+ H_l=A_l^* A_l-\frac1{2(l+1)^2},\quad
+ H_{l+1}=A_l A_l^*-\frac1{2(l+1)^2},\quad
+ A_l=2^{-1/2}\left(\partial_r-\frac{l+1}r+\frac1{l+1}\right).
+\]
+Applying $A_l$ to a negative eigenfunction preserves its energy in the next channel unless it vanishes. The regular solution at zero is proportional to
+$r^{l+1}(1-r/(l+1)+O(r^2))$, by the equation, so its image is regular and the boundary term vanishes. At infinity the negative eigenfunction decays exponentially. The lower bound in the factorization forces termination at $l=n-1$ for some $n$. The radial eigenspace in each channel has dimension at most one by uniqueness of the regular solution. This leaves at most $\sum_{l<n}(2l+1)=n^2$ states at the specified energy. The negative spectrum is discrete away from zero by relative compactness of the potential against the free resolvent, using local square integrability and decay. On the positive $x$-axis only $m=0$ survives in the basis, giving \eqref{eq:shell}.
+
+Finally $e^{-t/2}L_j(t)$ is the integral of $e^{i\sqrt{2t}\,v}$ against the probability density $e^{-v^2}H_j(v)^2/(\sqrt\pi\,2^j j!)$ of the Hermite polynomial $H_j$. This follows by taking equal powers of $a,b$ in
+\[
+ \frac1{\sqrt\pi}\int_\R e^{-v^2+i\sqrt{2t}\,v}
+ e^{2av-a^2}e^{2bv-b^2}\dd v
+ =e^{-t/2+2ab+i\sqrt{2t}(a+b)}.
+\]
+Hence its absolute value is at most one, proving \eqref{eq:shell-diag}, also at the nucleus.
+
+\head{Truncating all shell indices.}
+Set $P^{(N)}=\sum_{n\le N}P_n$, $P=\one_{-\Delta/2-1/r<0}$, $Q=P-P^{(N)}$. Let $D^{(N)}$ denote $D_1^{V_C}$ with the finite projector in both terms. We have, for $T\ge1$,
+\begin{equation}
+ \left|D^{(N)}(\varphi(\cdot/T))-D_1^{V_C}(\varphi(\cdot/T))\right|
+ \le 16\pi T^3/N .
+ \label{eq:finite-shell}
+\end{equation}
+Indeed $Q(x,x)\le 1/(2\pi N^2)$, $P(x,x)\le z_3/\pi$ where $z_3=\sum_{n\ge1}n^{-3}<5/4$. For any vector in the negative subspace,
+\[
+ \int \frac{|u(y)|^2}{|y-x|}\dd y
+ \le \|u\|_2\|\nabla u\|_2\le2\|u\|_2^2 .
+\]
+The first inequality is integration by parts against the unit radial field about $x$. Apply it at zero in the negative-energy inequality to get the second. It applies to all the projector columns by \eqref{eq:shell-diag} and the spectral lower bound. Weighted Cauchy--Schwarz bounds the pointwise exchange error by
+$4\sqrt{P(x,x)Q(x,x)}$. The LDA derivative in the single-spin diagonal variable is at most two throughout this range, so the combined error is bounded by
+\[
+ \frac{4\sqrt{z_3}}{\sqrt2\pi N}+\frac{1}{\pi N^2}
+ \le \frac3{2N}.
+\]
+Integrate over the ball of radius $2T$ to obtain \eqref{eq:finite-shell}. Consequently
+\begin{equation}
+ N_\varphi=D^{(N)}(\varphi(\cdot/T))-\frac7{24\pi^2}\log T+
+ O(T^{-\beta/2}+T^3/N).
+ \label{eq:finite-nucleus}
+\end{equation}
+
+\head{One remaining quadrature.}
+At fixed $r>0$ the exchange term for $P^{(N)}$ equals
+\[
+ \frac{2\pi}{r}\int_0^\infty s\dd s
+ \int_{|r-s|}^{r+s}|P^{(N)}(y,x)|^2\dd d,\qquad
+ z=\frac{r^2+s^2-d^2}{2r}.
+\]
+Insert \eqref{eq:shell}. The $d$ integral is polynomial. Splitting at $s=r$ leaves polynomials in $s$ times decaying exponentials, with coefficients depending on $r$. Both ranges integrate by finite recurrence, leaving only the integral in $r$ for the nuclear term. These exact reductions make no claim about floating point stability at large $N$.
+
+\section{A radial period and a convergent angular sum}\label{app:period}
+
+\head{The local term.}
+For the normalized TF density $\rho=k^3/(3\pi^2)$, the equation and flux give $\Delta V=-4\pi\rho$ off zero and $\int\rho=1$. Hence
+\begin{equation}
+ \int(\mathcal C_V-\mathcal T_V)\dd x
+ =\frac{3-\gamma_{\rm E}-\log 2-\tfrac23\int\rho\log(3\pi^2\rho)\dd x}{9\pi^2}.
+ \label{eq:entropy}
+\end{equation}
+The entropy integral is absolutely convergent by the two TF tails.
+
+\head{Reduction to the three variables $l,s,z$.}
+Use the unit TF coordinates of Section~\ref{sec:rays}. For $0<l<\sqrt{U_*}$ let $r(s),\theta(s)$ solve the zero-energy radial equations at angular momentum $l$ starting at the inner turning point. Let $T=T(l)$ be the period of the radius, $\Omega=2\Theta(l)$ the angular advance per period. These quantities can be obtained from the regularized integrals in Section~\ref{sec:rays}. Write $X(s)=r(s)e^{i\theta(s)}$ for the planar orbit. For a radial starting weight, integrating out rotations gives
+\[
+ \dd\Sigma=8\pi^2 l\,\dd l\,\dd s,\qquad 0\le s<T.
+\]
+Indeed at fixed $r$ the angular variable $m=\omega\cdot e_r$ has unsigned differential $l\,\dd l/(r^2k^2 |m|)$ on each branch. Multiplying by $8\pi^2r^2 k\,\dd r$ and using $\dd r/|\dot r|$ gives the time measure on that branch.
+
+Fix $l,s$. Use $x=X(s)$, $\xi=\dot X(s)$ to evaluate $k,a_1,a_2$. Denote the bracket of \eqref{eq:classical} by $B_s(t)$. For $|z|\le1/2$ put
+\[
+ r=r(s),\quad r'=r(s+Tz),\quad \vartheta=\theta(s+Tz)-\theta(s),\quad
+ d_n=|r-r'e^{i(\vartheta+n\Omega)}|.
+\]
+Set
+\[
+ S(z)=\sum_{n\in\Z\setminus\{0\}}\frac1{(n+z)^2 d_n}.
+\]
+With $\log_+ u=\max(\log u,0)$ the time integral in \eqref{eq:classical} is
+\begin{equation}
+ I(l,s)=
+ \frac1T\int_{-1/2}^{1/2}
+ \left[\frac{B_s(Tz)}{z^2}+S(z)\right]\dd z
+ -\frac4{kT^2}-\frac{2(a_1^2-a_2)}k\log_+(2/T).
+ \label{eq:fold}
+\end{equation}
+This follows by dividing the time axis into intervals of length $T$. Outside the central interval the free integral is $4/(kT^2)$ and the odd subtraction integrates to zero. Thus for bounded radial $w$ supported in a compact annulus,
+\begin{equation}
+ \int w\,\mathcal T_V\dd x=
+ \frac1{2\pi^2}\int_0^{\sqrt{U_*}}l\,\dd l
+ \int_0^{T(l)}w(r(s))I(l,s)\dd s.
+ \label{eq:folded-average}
+\end{equation}
+The positive series can first be integrated by Tonelli. It lies away from zero time uniformly on an initial annulus. In fact there is a positive lower bound for $T$ there, also in the rescaled coordinates for every $U_R$ with $R>0$. If $T$ is small, the whole radial oscillation stays on a fixed enlargement by the uniform velocity and force bounds. There $r''=F(r)$ with $F=l^2/r^3-U_R'(r)$ uniformly Lipschitz. Subtracting the mean radius $\bar r$ and integrating by parts gives
+\[
+ \int_0^T|\dot r|^2\dd t\le C\int_0^T |r-\bar r|^2\dd t
+ \le CT^2\int_0^T|\dot r|^2\dd t.
+\]
+This bounds $T$ below for nonconstant radial orbits. The circular orbit is a null set. Absolute integrability in \eqref{eq:folded-average} now follows from Section~\ref{sec:finite}.
+
+\head{Summing the returns without following many periods.}
+Write $R_>=\max(r,r')$, $q=\min(r,r')/R_>$, $c_j=\binom{2j}j/4^j$. For $0<\sigma<1$ replace $d_n^{-1}$ by
+\[
+ \frac{\sqrt\sigma}{R_>|1-\sigma q e^{i(\vartheta+n\Omega)}|}.
+\]
+This increases to $1/d_n$ because the squared reciprocal of the replacement divided by $R_>^2$ is $\sigma^{-1}+\sigma q^2-2q\cos(\vartheta+n\Omega)$. Denote the modified series by $S_\sigma$. The binomial expansion of both square roots gives
+\begin{align}
+ S_\sigma(z)
+ &=\frac{\sqrt\sigma}{R_>}\sum_{j\ge0}(\sigma q)^j
+ \sum_{a=0}^j c_a c_{j-a}
+ e^{i(2a-j)\vartheta}\,
+ F_{(2a-j)\Omega}(z),\label{eq:angular}\\
+ F_b(z)&=\sum_{n\ne0}\frac{e^{inb}}{(n+z)^2}.\notag
+\end{align}
+Reduce $b$ modulo $2\pi$ to $[0,2\pi)$ and write $u=\pi-b$. Then
+\begin{equation}
+ F_b(z)=
+ \begin{cases}
+ \displaystyle\frac{\pi e^{iuz}}{\sin(\pi z)}
+        \left[\pi\cot(\pi z)-iu\right]-\frac1{z^2},& z\ne0,\\[4pt]
+ u^2/2-\pi^2/6,& z=0.
+ \end{cases}
+ \label{eq:fourier-cell}
+\end{equation}
+To see this, for $z\ne0$ the $n$-th Fourier coefficient in $b$ of
+$\pi e^{i(\pi-b)z}/\sin(\pi z)$ on $[0,2\pi]$ is $1/(n+z)$ by direct integration. Negating its $z$ derivative gives a continuous periodic function with absolutely summable coefficients $1/(n+z)^2$. Subtract the zero mode and take the Taylor limit at $z=0$. This also treats resonant $b$ with no small angular denominator. Since $\sum_{a=0}^j c_a c_{j-a}=1$ and $|F_b(z)|\le\sum_{n\ne0}(|n|-1/2)^{-2}=\pi^2$, the absolute tail after $j=J$ is at most
+\begin{equation}
+ \frac{\pi^2}{R_>}\frac{\sigma^{J+3/2}}{1-\sigma}.
+ \label{eq:angular-tail}
+\end{equation}
+
+\head{An integrated truncation rate.}
+Choose $M$ large, $\sigma=1-M^{-1}$ and $J=\lceil M^2\rceil$. Replace $S$ in \eqref{eq:fold} by the partial sum of \eqref{eq:angular} through $J$. For some $c,\lambda>0$, in the spatial integral
+\[
+ \int\left(\mathcal T_V-\varphi\mathcal C_{V_C}\right)\dd x
+\]
+one may restrict to $M^{-c}\le |x|\le M^c$ and make this replacement with total error $O(M^{-\lambda})$.
+
+Indeed choose $0<c<c_2$ from \eqref{eq:cauchy}. The discarded radii cost a power by \eqref{eq:profiles}, \eqref{eq:profile-scale} and the two entropy tails. On each retained dyadic annulus scale to $U_R$ as before. The ratios $q$, angular advances and the phases $s/T,z$ are unchanged. The modified kernel scales exactly as inverse distance. Thus the \emph{error} in the averaged term scales with factor $R\mu_R$. There is no change to the zero-time subtraction. On the rescaled annulus $R_>$ is bounded below by a constant since the initial point lies there. The time weight outside the central interval has bounded integral by the period lower bound. Consequently \eqref{eq:angular-tail} costs $O(M e^{-M})$ in rescaled units.
+
+To bound the change from $S$ to $S_\sigma$, put $\Delta=M^{-1/10}$ in rescaled distances. The contribution where $d_n<\Delta$ to the undamped integral is bounded by $C(M^{-\kappa}+\Delta)$ by the omitted positive integral used in \eqref{eq:L1cut}. There one takes $t_*$ smaller than half the uniform lower bound on the rescaled period. For $d_n\ge\Delta$ the change of a single inverse distance is at most
+\[
+ C(1-\sigma)\frac{R_>^2}{d_n^3}
+ \le C'(1-\sigma)\Delta^{-3}.
+\]
+Indeed the squared reciprocal changes by $R_>^2(1-\sigma)(\sigma^{-1}-q^2)$, and $R_>\le r+d_n$. The time weight has bounded integral here as well. All errors are powers after summing $O(1+\log M)$ annuli with $R\mu_R\le1$.
+
+Together with \eqref{eq:finite-nucleus} at $T=M$, $N=\lceil M^4\rceil$, and the single integral \eqref{eq:entropy}, this gives a representation of $C_{\tf}$ with power truncation errors and at most three continuous integration variables after the orbit and its period are evaluated. It still requires quadrature of an integrable function with return singularities. The argument supplies neither a numerical value nor an effective bound for the smallest exponent.
+
+
+\section{The nuclear cusp and radial sign changes}\label{app:sign}
+
+Here the signs refer to exchange magnitude minus the complete same-density LDA at the starting point. Write $X_i,L_i,D_i=X_i-L_i$ for the pointwise densities in nuclear units of Section~\ref{sec:nuclear}, so $D_0=d$ and $D_1(z)=h^8\mathcal D_h^V(h^2 z)$.
+
+\begin{prop}[Nuclear sign and slope]\label{prop:cusp}
+For the pure Coulomb projector at parameter one the following are outward enclosures,
+\begin{equation}
+ -0.10470<d(0)<-0.10403,\qquad
+ 0.55270<d'(0+)<0.55404.
+ \label{eq:cusp-bounds}
+\end{equation}
+In the screened problem $D_1(0)$ and its radial right derivative converge with power errors to these respective quantities as $h\to0$.
+\end{prop}
+
+\head{An integer calculation at zero.}
+For $0<n\le m$ put $a'=m-n$, $b'=m+n$, and set
+\[
+ e_{nm}=\pi\int\frac{P_n(y,0)P_m(y,0)}{|y|}\dd y .
+\]
+The diagonal value in \eqref{eq:shell} gives $\Pi_0(0,0)=z_3/\pi$. For the exchange term \eqref{eq:shell} at $x=0$ reduces to
+$P_n(y,0)=e^{-s/n} L_{n-1}^1(2s/n)/(\pi n^4)$ by the Laguerre generating function. Consequently
+\begin{equation}
+ e_{nm}=\frac{4(a')^{m-n}}{n^2 m (b')^{m+n}}
+ \sum_{j=0}^{n-1}(-1)^j
+ \binom{m-1}{n-1-j}\binom{m+j}j
+ (a')^{2j}(b')^{2(n-1-j)}.
+ \label{eq:origin-pair}
+\end{equation}
+In particular $e_{nn}=n^{-5}$, taking $0^0=1$. To verify the formula let $\lambda=1/n+1/m$, $\delta=a'/b'$. The generating function in $t,u$ of the moments
+\[
+ \int_0^\infty s e^{-\lambda s}L_i^1(2s/n)L_j^1(2s/m)\dd s
+\]
+equals $\lambda^{-2}(1+\delta t-\delta u-tu)^{-2}$ by integrating at small parameters. Extract $u^{m-1}$ and then $t^{n-1}$ and multiply by $4/(n^4m^4)$.
+
+Let $E_N=\sum_{1\le n\le m\le N}(2-\one_{n=m})e_{nm}$. The triangle inequality for the weighted columns gives
+\begin{equation}
+ \left|\sqrt{\pi X_0(0)}-\sqrt{E_N}\right|
+ \le\sum_{n>N}n^{-5/2}\le\frac{2}{3N^{3/2}},\qquad
+ L_0(0)^3=\frac{81 z_3^4}{4\pi^5}.
+ \label{eq:origin-error}
+\end{equation}
+Four shells suffice to determine the sign. Direct evaluation gives
+\[
+ E_4=\frac{2418303006147979}{1921161110400000}<\left(\frac98\right)^2,
+ \qquad X_0(0)<\frac13\left(\frac98+\frac1{12}\right)^2<\frac{49}{100}.
+\]
+Using $z_3\ge\sum_{n=1}^5 n^{-3}$ and $\pi<22/7$ gives $L_0(0)>1/2$.
+
+For \eqref{eq:cusp-bounds}, the companion \texttt{check\_linear.py} uses $N=128$ and integer arithmetic. Each unordered pair with its multiplicity is rounded down to a multiple of $10^{-22}$, and the sum of the rounding errors is bounded by $N(N+1)10^{-22}/2$. Using the integral test on the remaining $z_3$ tail gives the following outward bounds,
+\[
+ \begin{array}{c|cc}
+ &\text{lower}&\text{upper}\\ \hline
+ E_{128}&1.29621279&1.29621280\\
+ X_0(0)&0.41226374&0.41293109\\
+ L_0(0)&0.51696182&0.51696211
+ \end{array}
+\]
+The program uses alternating series for Machin's formula for $\pi$ and verifies integer inequalities for all square and cube roots. The interval describes one point of the reduced density, without estimating the total constant $C_{\tf}$.
+
+\head{Regularity and the slope.}
+Regard $F_i(x)=\Pi_i(\cdot,x)$ as a vector in the negative subspace of the nuclear Hamiltonian $H_i$. It is uniformly bounded and $1/2$-Hölder in $L^2$ by the uniform $H^2$ bound on that spectral subspace and Sobolev embedding applied to each unit vector. The same holds in $H^1_y$ by the form estimate of Appendix~\ref{app:shells}, valid also for the smaller screened attraction. The functions $X_i,L_i$ are uniformly $1/2$-Hölder as well. For $L_i$ use the bounded diagonal $\|F_i(x)\|_2^2$. For $X_i$ use the form estimate on differences of the columns and, when translating the pole, the inequality
+\[
+ \left|\frac1{|y-x|}-\frac1{|y-x'|}\right|
+ \le\frac{|x-x'|}{|y-x|\,|y-x'|}
+\]
+with translated Hardy twice. The proof of \eqref{eq:core} controls each difference separately in $L^1$ on every fixed ball by $O(h^{\nu_0})$. A uniformly $1/2$-Hölder function of absolute value $m$ at a point has absolute value at least $m/2$ on a ball of radius $c m^2$ about it. It follows that the convergence is locally uniform with error $O(h^{\nu_0/7})$.
+
+For the radial derivative use the equation in $x$,
+\[
+ \Delta_x F_i(x)=-2\Phi_i(x)F_i(x)-2H_i F_i(x).
+\]
+It holds weakly by the projector identity, testing on any vector of the subspace. Here $H_i$ on the right acts in the column space and has norm at most $1/2$ there. Since $\Phi_i=1/r+O(1)$, the Laplacian of $F_i(x)-(1-r)F_i(0)$ has norm $O(r^{-1/2})$ near zero. Pair with an arbitrary unit vector. Interior $W^{2,4}$ and Morrey estimates give, uniformly in that vector, the first-order expansion with $O(r^{5/4})$ error. By the Riesz representation theorem the linear coefficients are vectors in the same subspace. Thus
+\[
+ F_i(x)=(1-r)F_i(0)+\sum_{j=1}^3 x_j B_{ij}+O_{H^1_y}(r^{5/4}).
+\]
+The upgrade from $L^2_y$ again uses the spectral form bound. Inversion symmetry makes $B_{ij}$ odd in $y$ and $F_i(0)$ radial. Their cross terms vanish at zero both in $L^2$ and with the weight $1/|y|$. With the translated weight the cross integral is $O(r)$ by the preceding Hardy argument. The translated potential of $|F_i(0)|^2$ changes by $O(r^2)$ at zero by spherical integration, since the radial density is bounded. This proves
+\[
+ X_i(x)=(1-2r)X_i(0)+O(r^{5/4}),\qquad
+ L_i(x)=(1-\tfrac83 r)L_i(0)+O(r^{5/4}).
+\]
+In particular $D_i'(0+)=8L_i(0)/3-2X_i(0)$. The interval and convergence assertions follow. \hfill$\square$
+
+\begin{cor}[Three radial sign changes]\label{cor:sign}
+For sufficiently small $h$ there are at least three changes of sign of the continuous radial function $\mathcal D_h^V$. One occurs at a radius comparable with $h^2$. A second can be chosen at radius
+\[
+ r_h=(\rho_*+o(1))(\log(1/h))^{-2/3}.
+\]
+A third can be chosen at a radius at least $h^{-\theta}$ in TF units for some $\theta>0$. At fixed sufficiently small $h$ there are finitely many sign changes and their number is odd. Writing $P=P_h^V$, the far tail satisfies
+\begin{equation}
+ \mathcal D_h^V(x)=\frac{P(x,x)}{r}\big(1+O_h(r^{-1})\big),\qquad r\to\infty.
+ \label{eq:far-sign}
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Proposition~\ref{prop:cusp} gives a strictly negative neighbourhood of the origin of fixed size in nuclear units. A fixed sufficiently large Coulomb annulus in those units has positive mean by \eqref{eq:uniform} and \eqref{eq:Coulomb}. The screened density has positive mean there for small $h$ by \eqref{eq:core}. This gives the first change.
+
+For any small fixed $\varepsilon>0$, \eqref{eq:transition} gives a positive mean just inside $\rho_*$ and a negative mean just outside it, in two intervals of lengths less than $\varepsilon$ in the rescaled coordinate. Choosing the intervals to approach the transition after taking $h$ sufficiently small proves the second assertion.
+
+Take a nonzero nonnegative smooth weight on the annulus $1<r<2$ and rescale by $R=h^{-\theta}$. For small fixed $\theta>0$ we have $R\le(hR)^{-\alpha}$. In \eqref{eq:uniform} the logarithmic term is then at most $-c(1-\theta)\log(1/h)$ by the exterior TF tail and the exact Laplacian. The finite part is bounded by $C(1+\theta\log(1/h))$ in absolute value. Taking $\theta$ sufficiently small gives a negative mean and thus a negative point at radius at least $h^{-\theta}$. Fix any sufficiently small $h$. The negative projector is nonzero and of finite rank by the local Coulomb comparison and the Cwikel--Lieb--Rozenblum bound, since $|V|^{3/2}$ is integrable. Choose an orthonormal eigenbasis $u_j$ of the range. Each eigenfunction decays exponentially. Indeed in the exterior $V-E_j$ is bounded below by a positive constant, so comparison of the real and imaginary parts with a multiple of $e^{-\kappa r}/r$ works for small $\kappa>0$, using both signs. Each $H^2$ eigenfunction tends uniformly to zero at infinity. It follows that
+\[
+ \int\frac{\overline{u_j(y)}u_k(y)}{|x-y|}\dd y
+ =\frac{\delta_{jk}}r+O_h(r^{-2}).
+\]
+On $|y|<r/2$ use the first absolute moment. The remainder is exponentially small by splitting again at $|y-x|=1$. The finite matrix error is $O_h(r^{-2})$ in operator norm. Testing on the vector of coefficients of $P(\cdot,x)$ gives the required exchange asymptotic. LDA divided by $P(x,x)$ decays exponentially and the diagonal is strictly positive by the nodeless ground state. This proves \eqref{eq:far-sign} and the final change of sign. No uniform decay length is claimed as $h$ varies.
+
+Finally the radial density is real analytic away from zero. One can separate into the finitely many occupied spherical harmonics. Each radial equation has analytic coefficients there. Products of the harmonics have finite angular expansions, so the Poisson equations for the matrix entries above likewise give analytic radial factors. The diagonal is positive, hence its fractional power is real analytic as well. The zeros are isolated and lie away from zero and infinity at fixed $h$. This proves finiteness, and the opposite endpoint signs give odd parity. No uniqueness in the three regions is asserted.
+\end{proof}
+
+\section*{Scope and remaining checks}
+\addcontentsline{toc}{section}{Scope and remaining checks}
+The formula for $C_{\tf}$ is analytic. This draft gives no certified numerical interval for it. Existing finite-charge extrapolations in the repository are separate computations. The steps requiring review include the quantitative separation of both types of return, propagation with a growing time cutoff, diagonal cancellation at distances comparable with the wavelength and the comparison of compressed infinite-rank projectors at the nucleus. Formal algebra and finite identities cannot establish these uniform estimates.
+
+\end{document}

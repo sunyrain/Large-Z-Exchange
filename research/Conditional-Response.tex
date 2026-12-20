@@ -1,0 +1,493 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=30mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Conditional Coulomb fields near an atomic nucleus},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{3pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.38}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Conditional Coulomb fields near an atomic nucleus}{title}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\uN}{\textnormal{[N]}}
+\newcommand{\trd}{d_R}
+\newcommand{\logp}{\log_+}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Plo}{P_{\rm lo}}
+\newcommand{\PhiTF}{\Phi_{\rm TF}}
+\newcommand{\nTF}{\rho_{\rm TF}}
+\newcommand{\dC}{\mathcal D}
+\newcommand{\eref}{E_{\rm TF}}
+\newcommand{\hv}{H_{\rm v}}
+\newcommand{\Lc}{H_{\rm c}}
+\newcommand{\Pv}{Q_{\rm v}}
+\newcommand{\Pc}{Q_{\rm c}}
+\newcommand{\ns}{n_*}
+\newcommand{\vc}{v_0}
+\newcommand{\true}{\mathrm{ph}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\act}{\omega_{\Psi}^R}
+\newcommand{\jets}{\mathcal J}
+\newcommand{\co}{\mathcal C}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\KR}{K_R}
+\newcommand{\Nrm}{\mathfrak n}
+\newcommand{\gr}{\mathrm{gr}}
+\newcommand{\lf}{\mathfrak l}
+\newcommand{\sml}{\varepsilon_Z}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\iv}{\iota}
+\newcommand{\dlog}{\partial_{\log t}}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\negat}{\mathrm{neg}}
+\newcommand{\src}{\mathrm{src}}
+\newcommand{\col}{\mathcal F}
+\newcommand{\lp}{\ell}
+\newcommand{\cent}{M_s}
+\newcommand{\sP}{P_\circ}
+\newcommand{\deter}{\mathfrak d}
+\newcommand{\Wick}{\mathcal W}
+\newcommand{\Cr}{\mathcal C}
+\noindent{\color{navy}\LARGE\bfseries Conditional Coulomb fields\\[3pt]near an atomic nucleus\par}
+\vspace{6pt}
+\noindent{\color{teal}\bfseries The first shift of the interacting hole and its three zero surfaces\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion estimates listed in Section~\ref{sec:tools}. OpenAI Codex assisted with the derivation and checks.
+
+\section{A field with an unrestricted endpoint}\label{sec:what}
+In nuclear coordinates $x=Zx_{\rm ph}$ and energy units $Z^2$ Hartree, put
+\[
+ H=-\Delta/2-|x|^{-1},\quad \Pi=\one_{\{H<0\}},\quad
+ \HN_m=\sum_{i\le m} H_i+Z^{-1}\sum_{i<k\le m}|x_i-x_k|^{-1}.
+\]
+Use spin $1/2$ and let $\Psi$ purify any ground-state ensemble of the neutral atom $\HN_Z$ on the antisymmetric space. Write $\Gamma_j$ for its ordered reduced kernel with trace $(Z)_j$, $G=\Gamma_1$, $n(z)=\sum_\sigma G(z\sigma,z\sigma)$ and $W_s(z)=|z-s|^{-1}$. In a list $X$ of $j$ detections each $X_i$ includes a spin. Define
+\begin{equation}
+ \Cr_j(X,Y;s)=\int_{\R^3} W_s(z)
+ \left(\sum_\sigma\Gamma_{j+1}(X,z\sigma\,;Y,z\sigma)
+                 - n(z)\Gamma_j(X,Y)\right)\dd z .
+ \label{eq:c}
+\end{equation}
+For $X=Y$, division by the joint density gives the change in mean Coulomb potential when the remaining electrons are observed after the specified detections. The centering always uses the full original state. For a kernel $P$ write
+\[
+ [P]_{ik}=P(X_i,Y_k),\qquad
+ \deter(A;B)=\left.\frac{\dd}{\dd t}\det(A+tB)\right|_{t=0}.
+\]
+Here $\deter$ pairs the cofactors of $A$ with the entries of $B$, including at singular matrices. Use
+\[
+ w=Z^{-2/3},\qquad b=Z^{-3/4},\qquad
+ \lp=1+\log Z,\qquad a_Z=Z^{-13/15}.
+\]
+All estimates below hold for fixed $j$ on fixed compact sets of $X,Y,s$, uniformly over the ensembles. No separation of positions is required unless we divide by a density.
+\clearpage
+\begin{theorem}[Proposed comparison with the measured covariance]\label{thm:wick}
+For any fixed $j\ge1$,
+\begin{align}
+ \Gamma_j(X,Y)&=\det[G]+O_j(a_Z), \label{eq:gamma}\\
+ \Cr_j(X,Y;s)&=-\deter([G];[G W_s G])+O_j(b\lp^4).
+ \label{eq:field}
+\end{align}
+The constants may depend on the compact sets. In particular $b\lp^4=o(w)$.
+\end{theorem}
+The argument treats the Coulomb sum in \eqref{eq:c} as one centered operator. Even a pointwise estimate on every fixed ball for the integrand would require an additional argument for the exterior region.
+
+\head{Universal coefficients.}
+Use the hydrogenic zero-energy kernel and the central Thomas--Fermi coefficient of [C],
+\begin{align*}
+ K(x,y)&=\frac{I_2}{\pi}\int_0^1 J_0(2\sqrt{tu})J_0(2\sqrt{tv})\dd t,\qquad
+ c_{\TF}=\int\frac{\rho_{\TF}(z)}{|z|}\dd z,\\
+ u&=|x|+|y|-|x-y|,\qquad v=|x|+|y|+|x-y|.
+\end{align*}
+Here $J_0$ is the Bessel function and $\rho_{\TF}$ has total mass one. Put $\alpha=c_{\TF}w$ and define the two matrices
+\[
+ A=[\Pi]-\alpha[K],\qquad
+ B=[\Pi W_s\Pi]-\alpha[\Pi W_s K+K W_s\Pi].
+\]
+Only the displayed products are needed. In particular $K$ need not map a point source into global $L^2$.
+
+\begin{cor}[Proposed first displacement of the conditional field]\label{cor:shift}
+With the same uniformity,
+\begin{align}
+ \Gamma_j(X,Y)&=\det A+O_j(b\lp^{1/4}), \label{eq:gexp}\\
+ \Cr_j(X,Y;s)&=-\deter(A;B)+O_j(b\lp^4). \label{eq:cexp}
+\end{align}
+On a compact set of distinct position-spin pairs $X=Y$, the normalized shift is $-\Tr(A^{-1}B)+O_j(b\lp^4)$.
+\end{cor}
+This last assertion follows by division. Strict positivity of $\det[\Pi]$ there is given in [N], Section 8. At coincidences use the unnormalized assertions.
+\clearpage
+\section{Three physical surfaces}\label{sec:physical}
+Put $n_2(x,z)=\sum_{\sigma,\tau}\Gamma_2(x\sigma,z\tau\,;x\sigma,z\tau)$ and
+\begin{align*}
+ X_{\rm pair}(x)&=\half\int W_x(z)\big(n(x)n(z)-n_2(x,z)\big)\dd z,\\
+ X_P(x)&=\half\Tr_{\rm spin}(P W_x P)(x,x),\\
+ d_{\rm pair}(x)&=X_{\rm pair}(x)-C_x n(x)^{4/3},\qquad C_x=\tfrac34(3/\pi)^{1/3}.
+\end{align*}
+The factor $1/2$ uses ordered pairs. The convention assigns the energy to the first electron position. Use $d_P$ for the corresponding Fock expression with the density of $P$.
+
+\begin{theorem}[Proposed physical displacement]\label{thm:surfaces}
+With $\mathcal B(x)=\Re\Tr_{\rm spin}(\Pi W_x K)(x,x)$,
+\begin{equation}
+  X_{\rm pair}=X_G+O(b\lp^4)=X_\Pi-c_{\TF} w\,\mathcal B+O(b\lp^4).
+ \label{eq:pair}
+\end{equation}
+On $|x|\le4$, the three radial graphs of the zeros of $d_{\rm pair}$ from [H] obey, uniformly in direction,
+\begin{equation}
+ r_{i,Z}^{\rm pair}(\omega)=r_{i,Z}^{G}(\omega)+O(b\lp^4)
+                    =r_i+c_{\TF} w s_i+o(w).
+ \label{eq:motion}
+\end{equation}
+In the notation of [C], Section 13, $s_i=C_*(2r_i)/(2 D_*'(2r_i))$. The same enclosures apply to the physical hole.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$i$ & $10^6 r_i$ & $s_i$\\ \midrule
+1 & $(541846,541847)$ & $(.135,.140)$\\
+2 & $(2595070,2595076)$ & $(3.08,3.37)$\\
+3 & $(3220126,3220136)$ & $(2.25,2.82)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+Thus all surfaces move outward from their respective limiting locations. The outer negative shell narrows, since its inner radius moves faster. In physical length the displacement has order $Z^{-5/3}$. These are asymptotic comparisons with the limiting profile. Neighboring integer charges need not be ordered by the proof.
+\clearpage
+
+\head{Proof of Theorem~\ref{thm:surfaces} given the field result.}
+Take $j=1$, $s=x$ and $X=Y=x\sigma$. Sum \eqref{eq:field} and \eqref{eq:cexp} over spin and multiply by $-1/2$. This proves \eqref{eq:pair}. Subtracting the common Dirac term gives $d_{\rm pair}-d_G=O(b\lp^4)$. On fixed small annuli about the three radii $r_i$, the radial derivatives of $d_G$ are bounded away from zero by [S]. The two graphs belong to these annuli for large $Z$ by [S,H]. Apply the mean value theorem and then the displacement result of [C]. \hfill$\square$
+
+\head{Integrated changes.}
+In nuclear coordinates, for a fixed spherical interval $I\subset[0,4]$ the signed integral of $d_{\rm pair}-d_\Pi$ on that region is
+\[
+  -c_{\TF}w J_I+O(b\lp^4),\qquad J_I=4\int_I r^2 C_*(2r)\dd r .
+\]
+This follows from [C] and \eqref{eq:pair}. Moving either endpoint at a simple zero to its physical graph costs $O(w^2)$, since the defect is $O(w)$ there. Thus the two negative masses both decrease in magnitude, by the enclosures of $J_{[0,r_1]}$ and $J_{[r_2,r_3]}$ in [C]. The signed integral to radius four increases. The positive zero $r_*$ of the reference cumulative integral in this range moves outwards by
+\[
+ c_{\TF}w \frac{J_{[0,r_*]}}{4\pi r_*^2 d_\Pi(r_*)}+o(w).
+\]
+Indeed its derivative is strictly positive there by [S], and the cumulative integrals converge with their first derivatives by uniform convergence. Near zero the integrands keep their strict sign.
+
+\head{Scope.}
+The comparison is with the fully interacting hole, including correlation. The bound on the absolute integral of $X_{\rm pair}-X_G$ over a fixed nuclear ball, in physical energy units, is $O(Z^{1/4}\lp^4)$. This follows by multiplying by $Z$. The estimate leaves room for a finite nonzero correlation contribution in those units. Also, the radial displacement controls values, without a first-order formula for angular derivatives.
+\clearpage
+\section{Companion inputs and the proof strategy}\label{sec:tools}
+Use the following drafts in the same directory.
+\begin{itemize}
+ \item [N] \emph{Nuclear-State}. Sections 5--8 give the Hartree comparison, count bounds, ordered columns and positivity of the limiting joint densities.
+ \item [W] \emph{Nuclear-Windows}. Section 2 gives the uniform translated cube count estimates.
+ \item [T] \emph{Nuclear-Threshold}. Sections 2--4 compare the interaction with a radial Hartree minimum and estimate the central potential.
+ \item [C] \emph{Nuclear-Correction}. Sections 5--11 give the one-mode estimates used below and the expansion of $G$. Section 13 gives the coefficients of the three displacements.
+ \item [H] \emph{Physical-Hole}. Sections 2--4 give a bound on the variance of a long-range field and its extension after detections. The graph result also uses [S], \emph{Shell-Exchange}.
+\end{itemize}
+
+\head{Notation.}
+On $L^2(\R^3;\mathbb C^2)$ use inner products linear in the second entry and the annihilator $a(f)$ antilinear in $f$. Put
+\[
+ A(u)=a(u_j)\cdots a(u_1),\quad
+ \col_j(X)=a(X_j)\cdots a(X_1)\Psi,\quad
+ \cent=\dG(W_s)-\Tr G W_s.
+\]
+Here $a(X_i)$ means a point removal with the indicated spin. Use the continuous ordered column $\sqrt{(Z)_j}\,\Psi(X,\cdot)$ of [N]. Thus
+\[
+ \Gamma_j(X,Y)=\langle\col_j(Y),\col_j(X)\rangle,\qquad
+ \Cr_j(X,Y;s)=\langle\col_j(Y),\cent\col_j(X)\rangle .
+\]
+On each sector $\cent$ subtracts the same number. We will approximate each $\col_j$ by a string with all inputs in a bounded spectral band. A finite-time heat evolution of the $j$ observed coordinates controls the error in this approximation.
+
+With the inputs now bounded, a separate decomposition into smaller bands provides the gain. At each step use an input of largest width. On the positive side its removal costs little. On the negative side its addition costs little. In the latter case crossing the centered field produces a shorter calculation with one arbitrary input. We keep the final one-body contraction exact in that calculation.
+\clearpage
+
+\section{Translated bounds}\label{sec:translation}
+Let $F_*$ be the radial Hartree minimum of [T] with
+\[
+ v=Z^{-1} n_{F_*}*|\cdot|^{-1},\quad v_0=v(0),\quad
+ L=H+v_0,\quad v_G=Z^{-1} n*|\cdot|^{-1}.
+\]
+The following estimates hold globally in all the displayed positions. We write $\langle x\rangle=(1+|x|^2)^{1/2}$.
+\begin{align}
+ \|\col_j(X)\|&\le C_j,\label{eq:sup}\\
+ \|M_s\col_j(X)\|&\le C_j\langle s\rangle^3\lp^{3j+4},\qquad j\ge0,
+ \label{eq:weighted}\\
+ |v_G(z)-v_0|&\le C(Z^{-8/9}+Z^{-1}\sqrt{|z|}).\label{eq:mean}
+\end{align}
+
+\head{The conditional field.}
+For \eqref{eq:sup} use the argument of [W], Section 2, for any fixed order. The integral of the squared column on a product of translated unit cubes is bounded by the expectation of the product of the counts there. Use H\"older and the uniform moments in [W]. In the subsolution argument of [N], Section 7, subtract from $\sum_i|x_i|$ its value at the local centre. The coefficient after conjugation then has uniformly bounded ellipticity ratio on each fixed enlargement. This gives \eqref{eq:sup}.
+
+Split $W_s$ with a smooth cutoff at unit distance from its pole. On the part within distance two use the square of the sum on the remaining particles. Its diagonal terms integrate $W_s^2$ against a bounded ordered density of order $j+1$. The cross terms integrate two factors of $W_s$ against order $j+2$. Both are bounded, as is the centering term, by \eqref{eq:sup}.
+
+On the rest, the derivative bounds through order two in [H], Section 3, hold at cost $C\langle s\rangle^3$, since $1+|z|\le(1+|s|)(1+|z-s|)$. Apply that estimate to $\Psi$. To apply Section 4 there to $\col_j$, we specify why its constants can be taken uniform in the centres.
+\clearpage
+\head{Uniformity in the observed points.}
+On each translated cube of fixed side, the exponential count moment of [N], Section 6, is uniform. Start its nested cube proof with the translated mean bound of [W]. The one-electron lower bound, gaps and Neumann estimate there are independent of the centre. For a union of $j$ such cubes the same bound follows by H\"older with a smaller constant in the exponential. Thus, in the weighted local integral of [H], Section 4, one can still cut the count at $C_j\lp^6$, with all higher values contributing a bounded amount even after the crude squared cost $O(Z^2)$. The auxiliary weight in that proof uses uniform second moments on unit cubes. The same conjugation by the oscillation of $\sum_i|x_i|$ as above finishes the translated estimate. In this argument one uses the original column, before any exponential correction for pairs among detected particles. This proves \eqref{eq:weighted}.
+
+\head{The mean.}
+The modulus $|v(z)-v_0|\le C Z^{-1}\sqrt{|z|}$ is from [T], Section 2. To compare $v_G$ and $v$, write $m,m_*$ for the two masses on a ball of radius $t$ and centre $u$. The ball estimates in that section and their proofs give
+\[
+ |m-m_*|\le
+ \begin{cases}
+  Ct^3,&t<1,\\
+  Cw^{1/2}t^2,&1\le t\le Z^{4/9}.
+ \end{cases}
+\]
+Indeed the second bound uses only the local particle and hole trace costs $O(wt^{5/2})$ and the mass $O(t^{3/2})$, valid up to $w^{-1}$. Compare each mean to the hydrogenic one by Cauchy--Schwarz on the cross block. For $\dd\nu=\dd u\dd t/(\pi t^5)$ the Hartree comparison of [T] gives $\int|m-m_*|^2\dd\nu\le C Z^{2/3}$. The ball representation of the potential at $z$ integrates $(m-m_*)\one_{|z-u|<t}$ in this measure. Up to $D=Z^{4/9}$ use the two bounds above, and beyond $D$ use Cauchy--Schwarz. Thus
+\[
+ Z\|v_G-v\|_\infty\le C(1+\sqrt w\,D+Z^{1/3}D^{-1/2})\le C Z^{1/9}.
+\]
+This proves \eqref{eq:mean}. \hfill$\square$
+\clearpage
+
+\section{Removing high energies in a string of point fields}\label{sec:hi}
+Let $\chi$ be a real smooth cutoff equal to one on $[-1,1]$ and zero outside $[-2,2]$. Put $P=\chi(L)$, $u_i=P\delta_{X_i}$. We claim
+\begin{equation}
+             \|\col_j(X)-A(u)\Psi\|\le C_j a_Z
+ \label{eq:replace}
+\end{equation}
+on compact sets. It does not suffice to put all but one point field outside a single-mode estimate. The other point fields need not represent bounded operators.
+
+\head{Heat evolution.}
+Write $E=\inf\sigma(\HN_Z)$, $L'=\HN_{Z-j}-E\ge0$, and $D_j=L'+\sum_{i\le j}L_i$ acting on the ordered column. The ground-state equation gives
+\begin{align*}
+ -D_j\col_j(X)&=\left\{\sum_i\big(v_G(x_i)-v_0+Z^{-1}M_{x_i}\big)
+              +Z^{-1}\sum_{i<k}|x_i-x_k|^{-1}\right\}\col_j(X).
+\end{align*}
+Each $M_{x_i}$ here acts on the remaining particles. At fixed $Z$ the equation holds on the operator domain by Hardy as in [N]. The estimates of Section~\ref{sec:translation} show that the norm of the right side is at most
+\[
+ C_j\left[Z^{-8/9}\lp^{3j+4}\sum_i\langle x_i\rangle^3+
+                         Z^{-1}\sum_{i<k}|x_i-x_k|^{-1}\right].
+\]
+For $0<t\le1$ the kernel of $e^{-tL}$ is nonnegative on each spin copy and bounded by $C t^{-3/2}\exp(-|x-y|^2/(C t))$. Here is a direct derivation. Use the free Gaussian $p_t$ and first truncate the Coulomb attraction at height $n$. In the Duhamel expansion for time $t$, division by $p_t(x-y)$ gives at an intermediate time $r$ the Gaussian bridge factor
+\[
+  p_r(x-z)p_{t-r}(z-y)/p_t(x-y)
+     =p_{r(t-r)/t}(z-m_r),
+\]
+where $m_r$ is the linearly interpolated centre. Its integral against $|z|^{-1}$ is at most $C\sqrt{t/(r(t-r))}$ by scaling.
+\clearpage
+Thus on a sufficiently short interval of length $t_0$ each successive term in the expansion is bounded by $(C\sqrt{t_0})^k p_t$ for order $k$, by induction with the bridge identity. Sum the series there, then iterate to time one by Gaussian convolution. The discarded potential is bounded by $n^{-1}|x|^{-2}$, so the forms converge by Hardy. The kernel bounds pass by testing on nonnegative compact functions. The nonnegative shift $v_0$ only lowers the kernel.
+
+Integrate $e^{-tD_j}(-D_j)\col_j$ from zero to one. The $L'$ semigroup is contractive, and the product Gaussians average each pair pole at cost $Ct^{-1/2}$. Consequently
+\begin{equation}
+ \|\col_j(X)-e^{-D_j}\col_j(X)\|
+ \le C_j a_Z\sum_i\langle x_i\rangle^3 .
+ \label{eq:heat}
+\end{equation}
+Here $Z^{-8/9}\lp^{3j+4}=O_j(a_Z)$. The identity holds first in $L^2$. Both columns on the left have continuous representatives, the first by [N] and the second by the continuous one-body heat columns in $L^2$. The estimate therefore holds everywhere.
+
+\head{Localization of the fixed cutoff.}
+For a bounded set of $x$ and each fixed integer $k$,
+\begin{equation}
+ \|\langle z\rangle^k(P\delta_x)(z)\|_2\le C_{k,R}.
+ \label{eq:weight}
+\end{equation}
+To check this, let $B=(L+3)^{-1}$. Conjugation by $e^{i\xi\cdot z}$ gives a resolvent $B_\xi$ smooth in $\xi$ near zero in the $L^2$ to $H^2$ norm, with uniform bounds on fixed derivatives. Indeed the change in $L$ is linear in the gradient and quadratic in $\xi$, so the resolvent identity and the uniform $H^2$ graph bound suffice. Write $P=g(B)B$ with $g$ smooth and compactly supported away from zero, using the spectral interval $L\ge-1/2$. The derivatives of $e^{it B_\xi}$ in $L^2$ operator norm have at most polynomial growth in $t$ by repeated Duhamel differentiation. Fourier inversion gives the corresponding bounds for $g(B_\xi)$.
+\clearpage
+By duality $B_\xi\delta_x$ has all these parameter derivatives in $L^2$, since point evaluation is bounded on $H^2$. Differentiate
+\[
+        e^{i\xi\cdot(z-x)}P\delta_x=g(B_\xi)B_\xi\delta_x
+\]
+in $L^2$ at zero. This proves \eqref{eq:weight} and in particular a uniform $L^1$ bound with weight $\langle z\rangle^3$, by taking $k=5$.
+
+\head{After smoothing.}
+Apply $I-P^{\otimes j}$ on the observed variables of \eqref{eq:heat}. By \eqref{eq:weight} the resulting error on a fixed compact set is $O_j(a_Z)$. In the smoothed term $e^{-D_j}\col_j$ we are left with the difference of two strings acting on $\Psi$, followed by $e^{-L'}$. Their inputs are
+\[
+       e^{-L}\delta_{X_i},\qquad e^{-L}P\delta_{X_i},
+\]
+respectively. All have bounded norms. This follows by the heat bound or spectral calculus. Telescoping the products and moving the changed annihilator to the far right by anticommutation bounds the difference by
+\[
+ C_j\sum_i\|a((1-P)e^{-L}\delta_{X_i})\Psi\|\le C_j' a_Z.
+\]
+For the last inequality use [C], Section 7, on positive dyadic scales at least one. The profiles are smooth there with uniformly bounded scaled derivatives, since they include $e^{-L}$. There is no negative contribution because $L\ge-1/2$. The high-energy sum in that section is $O(a_Z)$. This proves \eqref{eq:replace}. \hfill$\square$
+
+\head{Consequence for field tests.}
+We may thus use $u_i=P\delta_{X_i}$ and $v_k=P\delta_{Y_k}$ in the two columns. The unweighted error is $O_j(a_Z)$. With $M_s$ between the columns it is $O_j(a_Z\lp^{3j+4})=O_j(b\lp^4)$, by \eqref{eq:weighted} and the bounded-band estimate in the next section. In this comparison one moves $M_s$ to the unchanged column in each term.
+\clearpage
+\section{Ordinary inputs and one exceptional mode}\label{sec:wick}
+In this section compare the true state with the gauge-invariant quasi-free state of covariance $G$ on the whole space. Write $\Omega$ for a purification of either, with the same symbols for the fields in both copies. Existence for the second follows by diagonalizing the trace-class contraction $G$ and using independent Bernoulli occupations. We use
+\begin{equation}
+ \|M_s\Omega\|\le C\lp^4,\qquad
+ \|M_s A(v)\Omega\|\le C_j\lp^4\prod_i\|v_i\|
+ \label{eq:Mword}
+\end{equation}
+for inputs $v_i$ supported in the spectral band $|L|\le2$ and bounded $s$. For the first estimate in the true state use \eqref{eq:weighted}. For the quasi-free law the variance is
+\[
+ \Tr G W_s^2-\Tr G W_sG W_s\le\Tr G W_s^2\le C .
+\]
+Indeed [T], Section 2, bounds the mass in any ball of radius $r\ge1$ by $Cr^{3/2}$. Use dyadic shells outside radius one and bounded density inside. Wick's rule first applies to bounded truncated fields, with passage in mean square by this same estimate. In the actual state one may pass by fixed particle number and $\Tr G W_s^2<\infty$. The second estimate follows by
+\[
+ M_s a(v)=a(v) M_s-a(W_s v),\qquad
+ \|W_s v\|\le 2\|\nabla v\|\le C\|v\|
+\]
+on this band, by translated Hardy and the uniform graph bound.
+
+\head{Pieces.}
+Decompose each $P\delta_X$ by the dyadic cutoff differences of [C], Section 9, multiplying them by $P$. Use one central piece of width $b$ and two signed pieces per scale $t=b,2b,\ldots$ up to a fixed constant. The central piece is ordered first at a tie. An ordinary piece $u$ at scale $t$ has $\|u\|\le C\sqrt t$. In both states the following hold for signed pieces by [C], Section 7, since the squared norms only involve $G$.
+\begin{equation}
+ \|a(u)\Omega\|\le C e_t/\sqrt t\quad(+),\qquad
+ \|a^*(u)\Omega\|\le C e_t/\sqrt t\quad(-).
+ \label{eq:side}
+\end{equation}
+\clearpage
+Here and below the constants absorb finitely many scales comparable with one, and
+\[
+ e_t=a_Z+Z^{-1}(1+t^{-1}\sqrt{1+t/w})^{1/3}.
+\]
+For the central piece use $e_b^{\rm cen}=b$ in both inequalities. Then, counting the central term too,
+\begin{equation}
+ \sum e_t\le C b,\qquad
+ \sum e_t\sqrt t\le C a_Z .
+ \label{eq:sums}
+\end{equation}
+Indeed the variable cost up to $w$ is $O(Z^{-1}t^{-1/3})$, and from $w$ to one it is $O(Z^{-1}(tw)^{-1/6})$. The first sum is that of [C]. In the weighted sum the variable part is bounded by geometric sums ending at $w$ and one respectively, hence by $C Z^{-8/9}$. The constant cost $a_Z$ uses the summable weights $\sqrt t$. The central piece costs $b^{3/2}$.
+
+\head{Unweighted words.}
+For products of ordinary pieces in two lists let
+\[
+  U_j(u,v)=
+  \langle A(v)\Psi,A(u)\Psi\rangle-
+                  \det(\langle u_i,Gv_k\rangle)_{i,k\le j}.
+\]
+The determinant is the second state's expectation. Allow also one ordinary piece in the two lists together to be replaced by a single arbitrary input $f\in L^2$. We claim the sum of $|U_j|$ over all choices of ordinary pieces is at most
+\begin{equation}
+       C_j a_Z\quad\text{or}\quad C_j a_Z\|f\|,
+ \label{eq:u}
+\end{equation}
+respectively, including for any subsets of the summation ranges.
+
+For $j\le1$ the difference vanishes identically. For $j\ge2$ choose a largest ordinary piece $u$, say at width $t$. By taking adjoints and permuting within the lists we may take it in the ket. Use a fixed tie rule. If it is positive or central, place its annihilator on the far right. Both expectations are bounded by $C e_t/\sqrt t$ times the product of all remaining norms. If it is negative, move its annihilator to the far left across all creators. The last term has the same bound by the addition estimate. There are also contractions with each creator.
+\clearpage
+\head{Summing the errors.}
+All remaining ordinary norms sum to at most $C\sqrt t$ per slot, since their widths are at most $t$. Thus the end terms cost at most
+\[
+ C_j\sum e_t t^{j-1}\quad\text{or}\quad
+ C_j\|f\|\sum e_t t^{j-3/2},
+\]
+both sufficient by \eqref{eq:sums}. Each contraction in the difference is an inner product of two inputs times $U_{j-1}$ on the remaining lists, up to a sign. Sum absolute values ignoring the ordering restriction, using $\sum\|u\|\le C$ over the pieces of any one input. Apply induction with $f$ retained if present, or use its norm in the contraction where it disappears. This proves \eqref{eq:u}.
+
+\head{Words with the field.}
+Let $V_j(u,v)$ be the difference of the two expectations of $A(v)^* M_s A(u)$, now with ordinary pieces only. We claim
+\begin{equation}
+                     \sum |V_j(u,v)|\le C_j b\lp^4 .
+ \label{eq:v}
+\end{equation}
+At $j=0$ both expectations are zero. As before take a largest piece in the ket. On a positive or central piece the same rightmost placement works by \eqref{eq:Mword}. On a negative piece place it next to $M_s$ on its right. With $u=u_j$, $u'$ the remaining list and $v^{\hat k}$ the list with entry $k$ deleted, the exact identity is
+\begin{align}
+ A(v)^* M_s a(u) A(u')
+  &=- A(v)^* a(W_s u) A(u')\nonumber\\
+  &\quad+\sum_{k=1}^j(-1)^{j-k}\langle u,v_k\rangle
+                  A(v^{\hat k})^*M_s A(u')\nonumber\\
+  &\quad+(-1)^j a(u) A(v)^* M_s A(u') .
+ \label{eq:car}
+\end{align}
+Here the final annihilator at the far left is tested as a creator on the bra. The field in the remaining word is bounded on the desired vector by \eqref{eq:Mword}. This is why the cost of the largest piece is available on either sign.
+\clearpage
+The end terms now cost at most
+$C_j\lp^4\sum e_t t^{j-1}\le C_j' b\lp^4$, including $j=1$. Each contraction uses \eqref{eq:v} at $j-1$ as in the unweighted argument. The first line of \eqref{eq:car} contributes an unweighted difference with one arbitrary input $W_s u$. By \eqref{eq:u} its cost after summing the other slots is at most $C_j a_Z\|W_s u\|$. The sum of these norms over $u$ is bounded by the band estimate after \eqref{eq:Mword}. This proves \eqref{eq:v}. In particular no norm of a long string of point creators is used.
+
+\head{Returning to the point measurements.}
+For $u_i=P\delta_{X_i}$, $v_k=P\delta_{Y_k}$ the two expectations in the quasi-free state are
+\begin{equation}
+ \det(\langle u_i,Gv_k\rangle)_{ik},\qquad
+ -\deter\big((\langle u_i,Gv_k\rangle)_{ik};
+                 (\langle u_i,G W_s Gv_k\rangle)_{ik}\big).
+ \label{eq:qf}
+\end{equation}
+To see the second identity, expand the determinant of size $j+1$ with last row and column the additional observation. Its lower right entry times the old determinant cancels the centering. The other entries give the negative cofactor sum. This follows first for finite-rank tests, then for $W_s$ by truncation and the variance bound above, or by the absolutely convergent row integrals.
+
+One may remove $P$ in \eqref{eq:qf} at cost $O_j(a_Z)$. In fact
+\[
+ \|G(\delta_X-P\delta_X)\|\le\|a(X)\Psi-a(P\delta_X)\Psi\|
+                  \le C a_Z
+\]
+by duality against annihilators and \eqref{eq:replace} for $j=1$. Both $\|W_s G\delta_X\|$ and $\|W_s G P\delta_X\|$ are uniformly bounded. Their unweighted norms are bounded by the corresponding column norms. Near $s$ use the pointwise bound by $C\sqrt{n(z)}$ on either row and the local integrability of $W_s^2$. This gives the desired replacement for the second matrix. For the first matrix take scalar products of the two one-particle removals. Together with the comparison after \eqref{eq:replace} and \eqref{eq:u}, \eqref{eq:v}, this proves Theorem~\ref{thm:wick}. \hfill$\square$
+\clearpage
+\section{The expansion with two different endpoints}\label{sec:linear}
+We finish Corollary~\ref{cor:shift}. The expansion $[G]=A+O(b\lp^{1/4})$ is the pointwise result of [C]. It remains to check
+\begin{equation}
+       [G W_s G]=B+O(b\lp^{1/4}).
+ \label{eq:b}
+\end{equation}
+The spin labels, the two endpoints and the pole may all be different. We give the details extending the exchange argument of [C] since its diagonal spin trace alone would not imply this assertion.
+
+Write $Q=\one_{\{L<0\}}$, $\Delta=G-Q$, $B_\eta=\one_{\{-\eta\le H<0\}}$ with $\eta=v_0$. Thus $G-\Pi=\Delta-B_\eta$. By [C], Sections 9--10, the squared free row of $\Delta$ is $O(b)$ and its kernel on compact sets is $O(b)$. The squared row of $B_\eta$ is $O(\eta)$ and its kernel everywhere $O(\eta)$. The squared row weighted by $W_s$ costs $O(b)$ for $\Delta$ by splitting at distance one. For $B_\eta$, splitting at distance $\eta^{-1/3}$ costs $O(\eta^{4/3})=O(b)$. By Cauchy--Schwarz the full quadratic term is $O(b)$.
+
+The linear term of $\Delta$ uses the test
+\[
+ f_{Y,s}(z)=W_s(z)\Pi(z,Y).
+\]
+The norm on a fixed ball containing all points with a margin is bounded by the uniform hydrogenic kernel bound. On each exterior dyadic annulus of radius $D$ it is $O(D^{-1})$ by the squared row bound on $\Pi$. In particular this test has exactly the two properties used for $f_x$ in [C], Sections 5--6. The first spectral projection estimate there follows by summing $C\sqrt t\, D^{-1/4}$ over the annuli at width $t\le1$. The position weight on the test itself has to be used with care since $D^{3/2}D^{-1}$ grows. The constant part of the weight at large distances is useful here. We detail the summation on the next page.
+\clearpage
+\head{The mixed test.}
+For $\xi$ comparable with $\min(\langle z\rangle^{3/2},w^{-3/2})$ the annuli give
+\[
+ \|\xi f_{Y,s}\|\le C+C\sum_D D^{-1}\min(D^{3/2},w^{-3/2})
+ \le C' w^{-1/2}
+ \le C''(1+t/w)^{1/2}(\sqrt t+t^{3/4})/t .
+\]
+The commutator part of the weighted estimate in [C] uses only the band bounds just verified. Thus one can interpolate after applying the spectral filter and use the mixed estimate of [C], Section 9, to obtain
+$|\langle\delta_X,\Delta f_{Y,s}\rangle|\le C b$. This treats both linear terms of $\Delta$ by adjunction.
+
+\head{The missing shell.}
+For the other linear terms [C], Section 11, gives
+\[
+ \|\one_{|z|\le D}(B_\eta/\eta-K)(\cdot,X)\|
+      \le C D^{3/4}(\sqrt\eta+\eta D^{3/2})
+                         \quad (1\le D\le2\eta^{-1/2}).
+\]
+Pair with $f_{Y,s}$. Up to $D=\eta^{-1/2}$ the error is $O(\sqrt\eta+\eta^{3/8})$ by geometric summation. Further out, [C], Section 10, bounds both rows on the $D$ ball by $C D^{3/4}$. The tail is then $O(\eta^{1/8})$, also proving absolute convergence for the mixed products in $B$. Multiply by $\eta$ and use $\eta^{9/8}=O(b)$ and $\eta=c_{\TF}w+O(b\lp^{1/4})$ from [C]. This proves \eqref{eq:b}. The determinant and the cofactor formula are polynomials on bounded sets of entries, which completes the proof. \hfill$\square$
+
+\head{Checks and remaining questions.}
+The companion script \texttt{check\_conditional.py} tests finite complex fermion systems, including states with a nonzero connected part. It checks the signed identity \eqref{eq:car}, the centered pair convention, the quasi-free formula, and the sums and intervals used for the power and displacement comparisons. \texttt{ConditionalResponse.lean} checks selected algebraic implications. Both checks leave the spectral, regularity and asymptotic arguments for independent review. In particular the first nonzero term in $X_{\rm pair}-X_G$ with an unrestricted second endpoint is left open.
+\end{document}

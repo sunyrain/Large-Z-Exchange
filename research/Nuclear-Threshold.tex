@@ -1,0 +1,1021 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The ground-state observation threshold in neutral atoms},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.27}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The ground-state observation threshold in neutral atoms}{title}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\uN}{\textnormal{[N]}}
+\newcommand{\trd}{d_R}
+\newcommand{\logp}{\log_+}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Plo}{P_{\rm lo}}
+\newcommand{\PhiTF}{\Phi_{\rm TF}}
+\newcommand{\nTF}{\rho_{\rm TF}}
+\newcommand{\dC}{\mathcal D}
+\newcommand{\eref}{E_{\rm TF}}
+\newcommand{\hv}{H_{\rm v}}
+\newcommand{\Lc}{H_{\rm c}}
+\newcommand{\Pv}{Q_{\rm v}}
+\newcommand{\Pc}{Q_{\rm c}}
+\newcommand{\ns}{n_*}
+\newcommand{\vc}{v_0}
+\newcommand{\true}{\mathrm{ph}}
+\newcommand{\rad}{\mathrm{rad}}
+\noindent{\color{navy}\LARGE\bfseries The ground-state observation threshold\\[3pt]in neutral atoms\par}
+\vspace{6pt}
+\noindent{\color{teal}\bfseries Screening of weakly bound shells and the local Fock state\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. We use three companion arguments on the local quantum state, identified on the next page. OpenAI Codex assisted with the derivation and checks.
+
+\section{The radius for true ground states}\label{sec:result}
+For a point nucleus of charge $Z$ and $Z$ nonrelativistic electrons of spin $1/2$, use nuclear coordinates $z=Zx_{\rm ph}$ and energy units $Z^2$ Hartree. Thus
+\[
+ H=-\Delta/2-1/|z|,\quad \Pi=\one_{\{H<0\}},\quad
+ \HN_n=\sum_{j=1}^n H_j+Z^{-1}\sum_{i<j\le n}|z_i-z_j|^{-1}.
+\]
+Let $E_n=\inf\sigma(\HN_n)$ on antisymmetric states, keeping the coupling $1/Z$ fixed, and $E=E_Z$. Let $\Psi$ be any neutral ground-state ensemble, $G$ its one-body matrix, and $D=\one_{B_R}$ for $B_R=\{|z|<R\}$. Denote by $\omega_\Psi^R$ its local Fock state after tracing out the exterior, with the local modes ordered first. For a one-body projection $Q$ of locally finite trace use $\omega_Q^R$ for the gauge-invariant quasi-free law of covariance $DQD$ on the ball. Put $d_R=\|\omega_\Psi^R-\omega_\Pi^R\|_1$, the full trace norm. The reference fills every negative hydrogen shell, on both spins.
+
+\begin{theorem}[Proposed threshold]\label{thm:critical}
+Uniformly over all neutral ground-state ensembles, for each fixed $A>0$,
+\begin{equation}
+ c\min(1,A^2)\ \le\ \liminf_{Z\to\infty}d_{A Z^{1/3}}
+ \ \le\ \limsup_{Z\to\infty}d_{A Z^{1/3}}\ \le\ C A^2 .
+ \label{eq:threshold}
+\end{equation}
+Writing $d_-,d_+$ for those limits we also have
+\begin{equation}
+ c_1 e^{-C_1 A^4}\le 2-d_+\le 2-d_-\le C_2 e^{-c_2 A^4}.
+ \label{eq:decay}
+\end{equation}
+In particular, along any sequence of these states,
+\[
+ \boxed{\quad d_{R_Z}\to0\quad\Longleftrightarrow\quad
+                  R_Z=o(Z^{1/3}) .\quad}
+\]
+Likewise $d_{R_Z}\to2$ if and only if $R_Z/Z^{1/3}\to\infty$.
+\end{theorem}
+
+\noindent The constants in \eqref{eq:threshold} are absolute. The corresponding physical radius is of order $Z^{-2/3}$. At this scale a bounded local measurement can detect screening even though the observation region is a vanishing fraction of the atom on its Thomas--Fermi scale.
+\clearpage
+\head{More precise comparison.}
+Let $F_*$ be a rotation-averaged minimizer of the Pauli-constrained Hartree functional
+\[
+ \cA(F)=\Tr HF+Z^{-1}\dC(n_F),\quad
+ \dC(f)=\half\iint\frac{f(x)f(y)}{|x-y|}\dd x\dd y ,
+ \qquad 0\le F\le1,\quad \Tr F\le Z .
+\]
+Finite kinetic energy is understood. With $w=Z^{-2/3}$ set
+\[
+\begin{gathered}
+ v= Z^{-1}n_{F_*}*|\cdot|^{-1},\qquad \vc=v(0),\qquad
+ \hv=H+v,\quad \Lc=H+\vc,\\
+ \Pv=\one_{\{\hv<0\}},\qquad \Pc=\one_{\{\Lc<0\}} .
+\end{gathered}
+\]
+No chemical potential is subtracted in these projections.
+
+\begin{theorem}[Screening by a constant at the threshold]\label{thm:replace}
+One has $\vc/w\to c_{\rm TF}>0$ as specified in Section~\ref{sec:tf}. For every fixed $A>0$ and $R=A Z^{1/3}$,
+\begin{equation}
+ \|\omega_\Psi^R-\omega_{\Pv}^R\|_1
+       +\|\omega_{\Pv}^R-\omega_{\Pc}^R\|_1=o(1).
+ \label{eq:replace}
+\end{equation}
+The estimates are uniform in the ground state.
+\end{theorem}
+
+\noindent In particular the only change needed in the hydrogenic reference at this scale is a cutoff of very high shells. The theorem compares \emph{states}. Convergence of unbounded observables does not follow automatically.
+
+\head{Dependencies.}
+We use the following companion drafts in the same directory.
+\begin{itemize}
+\item [N] \emph{The local quantum state at a large atomic nucleus}, Sections 2--5. We use the local CAR comparison, the hydrogen window estimates and the variational comparison.
+\item [W] \emph{Growing nuclear windows in neutral atoms}, Sections 2--5. We use the uniform count estimates, the interaction formula, the ground-state band inequalities and the angular flux argument.
+\item [P] \emph{The critical radius for energy allowances}, Sections 2--5. We use its finite Wick basis and its interpolation of regular radial columns. We explain the version required here, in particular why its comparison noise for a change of projection is unnecessary.
+\end{itemize}
+
+The proof has two parts. To obtain the first distance in \eqref{eq:replace} we improve the bound on the centred interaction by a second application of the local count estimate and bound the energy of adding one electron. The second distance needs a different comparison. The low angular channels see an analytic family of radial waves. We treat the weighted low energies in a local Wick norm, removing high energies by a small rotation. The radius is then determined by a count on only $O(R)$ local modes.
+\clearpage
+\section{Reducing the interaction error}\label{sec:variance}
+Below we use purified vectors for ensembles. The letters $c,C$ denote positive constants which can change between occurrences. The subscript $A$ allows dependence on the fixed radius multiplier. All spin traces are included. For a ball or cube of size $s$ (radius or side) and arbitrary centre write $D_s$ for its indicator and $N=\dG(D_s)$ for the corresponding count. Define
+\[
+ m=\Tr D_s\Pi D_s,\qquad
+ \tau(F)=\Tr D_s\big(\Pi(1-F)\Pi+(1-\Pi)F(1-\Pi)\big)D_s .
+\]
+For $1\le s\le w^{-1}$,
+\begin{equation}
+ m\le C s^{3/2},\qquad \tau(G)+\tau(F_*)\le C w s^{5/2}.
+ \label{eq:tau0}
+\end{equation}
+Indeed the mass estimate in [W], Section 4, is uniform in the centre. For the other two estimates use [N], Section 3, to obtain
+\begin{equation}
+ \|D_s\one_{\{|H|\le t\}}\|_{\HS}^2
+ \le C(t s^{5/2}+t^{3/2}s^3)
+ \label{eq:window0}
+\end{equation}
+by integrating the radial decreasing envelope on any such region. The estimate for $G$ follows exactly as in [W], Section 4. For $F_*$, by [N], Section 5, $\|v\|_\infty+|\mu_*|\le Cw$ and
+\[
+ \one_{\{\hv<\mu_*\}}\le F_*\le\one_{\{\hv\le\mu_*\}},
+ \qquad \mu_*\le0,\qquad \mu_*(\Tr F_*-Z)=0 .
+\]
+Thus the norm of $F_*^{1/2}$ on $H>t$, and that of $(1-F_*)^{1/2}$ on $H<-t$, are at most $C\min(1,w/t)$ by dividing by the spectral gap against $\hv-\mu_*$, including its zero eigenspace. Dyadic summation proves \eqref{eq:tau0}.
+
+Both matrices have $\Tr D_s F D_s\le C s^{3/2}$ for $s\ge1$, by $F\le2\Pi+2(1-\Pi)F(1-\Pi)$ and the mass bound $Z$ for $s\ge w^{-1}$. For smaller balls use $Cs^3$ by bounded density, from [W], Section 2, for $G$, and from the uniform $H^2$ graph bound on the occupied band of $\hv$ for $F_*$. In particular
+\begin{equation}
+ 0\le v(z)\le Cw,\qquad |v(z)-\vc|\le C Z^{-1}\sqrt{|z|}.
+ \label{eq:mod}
+\end{equation}
+For the modulus split at $2|z|$ and sum dyadic shells as in [W], Section 3. Newton's formula also gives $-r^{-2}\le v'(r)\le0$ almost everywhere for $r>0$.
+\clearpage
+\begin{lemma}[Fluctuations about the hydrogenic count]\label{lem:variance}
+For $1\le s\le Z^{2/5}$,
+\begin{align}
+ \|(N-m)\Psi\|&\le C(s^{3/4}+w^{1/4}s^{7/4}),\label{eq:average}\\
+ |\Tr D_s(F_*-\Pi)D_s|&\le C w^{1/2}s^2 .\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $P=1-\Pi$, and on the fixed particle sector set
+\[
+ B=\dG(P D_s P),\quad C_h=m-\dG(\Pi D_s\Pi),\quad
+ Y=\dG(\Pi D_sP).
+\]
+Then $N-m=B-C_h+Y+Y^*$. By Pauli, $0\le C_h\le m$, and $\langle B+C_h\rangle=\tau(G)=:\tau$. Thus $\|C_h\Psi\|\le\sqrt{m\tau}$. Also
+\[
+ \|Y\Psi\|\le\sqrt{m\tau},\qquad
+ \|Y^*\Psi\|^2\le m\tau+m .
+\]
+For the first inequality sum $a^*(\Pi e_i)a(Pe_i)\Psi$ over an orthonormal basis of the local range, using Cauchy--Schwarz on the creation norms and the annihilated vectors. For the second, the commutator $[Y,Y^*]$ is bounded above by $\dG(\Pi D_s P D_s\Pi)$, whose norm is bounded by its one-body trace $m$ or less. These arguments also follow by increasing finite local projections, since the sector is fixed and $m<\infty$.
+
+There is no uniform deterministic bound by $m$ for $B$. Instead $B\le 2N+2m$ as forms by expanding $P=1-\Pi$ before applying the local projection. With $x=\|(N-m)\Psi\|$, we have
+\begin{align*}
+ x^2&\le
+ |\langle (N-m)\Psi,B\Psi\rangle|+C x\sqrt{m(1+\tau)}\\
+ &\le\sqrt{\tau}\,
+ \big(2\EE[(N+m)(N-m)^2]\big)^{1/2}
+                  +C x\sqrt{m(1+\tau)}\\
+ &\le C\sqrt\tau\,s^{9/4}+C x\sqrt{m(1+\tau)} .
+\end{align*}
+The third moment bound is [W], Lemma 3, on a containing cube. By \eqref{eq:tau0}, $\tau\le C s^{3/2}$. Absorb the final linear term by Young's inequality to get
+$x\le C(s^{3/4}+w^{1/4}s^{7/4})$.
+For the second assertion the two diagonal costs and Cauchy--Schwarz on a cross block bound the absolute mean difference by
+$\tau(F_*)+2\sqrt{m\tau(F_*)}\le Cw^{1/2}s^2$.
+\end{proof}
+\clearpage
+\begin{prop}\label{prop:remainder}
+With $W$ the unscaled repulsion in nuclear coordinates, write $B(f)=[a(f),W]$. Then on the physical ground vector
+\begin{equation}
+ \|(Z^{-1} B(f)-a(v f))\Psi\|
+ +\|(Z^{-1} B(f)^*-a^*(v f))\Psi\|
+ \le C Z^{-13/15}\|f\| .
+ \label{eq:field}
+\end{equation}
+\end{prop}
+\begin{proof}
+Use [W], Section 3, including its justification by truncation of the ball representation. For $\chi=\one_{B(x,t)}$, $N=\dG(\chi)$ and $\dd\nu=\dd x\dd t/(\pi t^5)$,
+\[
+ |y-z|^{-1}=\int \chi(y)\chi(z)\dd\nu,\qquad
+ B(f)-Z a(v f)=\int(N-m_*)a(\chi f)\dd\nu ,
+ \quad m_*=\int\chi n_{F_*}.
+\]
+For $t<1$ the separate bounds for counts and means on each dyadic band sum to $O(\|f\|)$ by [W]. On $1\le s\le t<2s$ up to $L=Z^{2/5}$ the integrands, and also their adjoints, have norms on $\Psi$ bounded by
+\[
+ C\big(1+s^{3/4}+w^{1/4}s^{7/4}\big)\|\chi f\|
+\]
+by Lemma~\ref{lem:variance}, since $w^{1/2}s^2\le w^{1/4}s^{7/4}$ here. For annihilation use $(N-m_*)a(\chi f)=a(\chi f)(N-m_*-1)$. Partition $f$ over cubes of side $s$, integrate over the contributing balls for each cube at cost $C/s$, and sum squares in each of finitely many colours as in [W]. The operators are odd and are supported inside the $4s$ enlargement of the cubes. The sum up to $L$ costs
+$C(1+w^{1/4}L^{3/4})\|f\|$ for the two norms.
+
+At $t\ge L$ we use
+\[
+ \int_{t\ge L}\|(N-m_*)\Psi\|^2\dd\nu
+ \le C Z^{2/3}+2\dC(n_G-n_{F_*})\le C' Z^{2/3}.
+\]
+The variance part follows from [W], equation (3.5), since $L\ge Z^{1/3}$. The squared mean difference is bounded by the full Coulomb form by the ball representation. Its bound follows from $\cA(G)-\cA(F_*)\le C Z^{-1/3}$ and linearization at $F_*$ in [N], Section 5. Therefore the large balls cost $C(Z^{1/3}/\sqrt L+1/L)\|f\|$ by Cauchy--Schwarz and $\int_{t\ge L}\|\chi f\|^2\dd\nu=C\|f\|^2/L$. The term with $1/L$ comes from the integrated single annihilator in the commutation. Since $w^{1/4}L^{3/4}=Z^{1/3}/\sqrt L=Z^{2/15}$, division by $Z$ gives \eqref{eq:field}.
+\end{proof}
+\clearpage
+\section{A coarse estimate on adding one electron}\label{sec:tf}
+We need an upper bound on $E-E_{Z+1}$. A short Thomas--Fermi comparison with a power remainder suffices. We include the argument so that no sharp ionization or correlation estimate is required. Set
+\[
+ h=Z^{-1/3},\qquad w=h^2,\qquad
+ y=wz,\qquad \alpha_h=h(1+|\log h|).
+\]
+In this section the one-electron energy unit is $w$ times the nuclear unit, and we take energy \emph{per} $Z$ electrons. The operator and scaled density are therefore
+\[
+ \mathbb H_n=\HN_n/w=\sum_{i=1}^n(-h^2\Delta_i/2-|y_i|^{-1})
+                   +Z^{-1}\sum_{i<j}|y_i-y_j|^{-1},
+ \qquad \rho=n_\gamma/Z ,
+\]
+where $\gamma$ is the one-body matrix in the $y$ variables, with $\Tr\gamma=n$ for an $n$-electron state. In particular the per-particle functional with classical repulsion is
+\[
+ \cA_h(\gamma)=Z^{-1}\Tr(-h^2\Delta/2-|y|^{-1})\gamma+\dC(\rho)
+             =\cA(F)/(Zw)
+\]
+for the unitarily rescaled $F$. We also allow one-body contractions of trace at most $Z+1$.
+
+\head{The neutral reference.}
+Define $p(u)=2\int_{\R^3}(u-|\xi|^2/2)_+\dd\xi/(2\pi)^3$. Thus $p(u)=c_1 u_+^{5/2}$ and $p'(u)=c_2 u_+^{3/2}$ with positive constants. The positive radial screened potential $\PhiTF$ and the unit-mass density $\nTF$ solve
+\begin{equation}
+ \PhiTF=|y|^{-1}-\nTF*|\cdot|^{-1},\qquad
+ \nTF=p'(\PhiTF),\qquad
+ \PhiTF(r)\asymp\min(r^{-1},r^{-4}).
+ \label{eq:TF}
+\end{equation}
+Here and below $\dC$ has the same definition in whichever spatial coordinate is in use. Set
+\[
+ \eref=-\int p(\PhiTF)\dd y-\dC(\nTF),\qquad
+ c_{\rm TF}=\int\frac{\nTF(y)}{|y|}\dd y>0 .
+\]
+
+Here are elementary details for \eqref{eq:TF}. Shoot $u=r\PhiTF$ from $u(0)=1$, $u'(0)=-a$ with
+$u''=4\pi c_2 r^{-1/2}u_+^{3/2}$. Local existence, uniqueness and continuous dependence follow by integration twice, since $r^{-1/2}$ is integrable. For small positive $a$ the derivative reaches zero while $u>0$. For large $a$ one crosses zero while decreasing, since $u''\le4\pi c_2 r^{-1/2}$ up to the first of these events. At the two events the crossings are strict by the equation and uniqueness away from zero.
+\clearpage
+The two sets of slopes are disjoint and open. An intermediate slope gives a positive decreasing solution for all $r$, tending to zero with $u'(r)\to0$ by convexity and the equation. On $r\ge1$ compare $\PhiTF$ with large and small positive multiples of $r^{-4}$ using
+\[
+ \Delta\PhiTF=4\pi c_2\PhiTF^{3/2},
+ \qquad \Delta(C r^{-4})=12 C r^{-6}.
+\]
+The large multiple has smaller Laplacian than the right-hand side evaluated on it. A positive maximum of $\PhiTF-Cr^{-4}$ is therefore impossible after arranging the boundary order at one. The reverse comparison gives the lower bound. Integrating the radial equation now gives
+$-r^2\PhiTF'(r)=1-\int_{|y|\le r}\nTF$, with left side tending to zero by the decay and the equation. Thus the mass is one and Newton's formula gives the potential in \eqref{eq:TF}. In particular for $j=1,2$,
+\[
+ |\nabla^j\PhiTF|\le C_j |y|^{-j}\PhiTF,\qquad
+ |\nabla^j\nTF|\le C_j |y|^{-j}\nTF\qquad(y\ne0).
+\]
+The same derivative bounds hold for $\PhiTF^{5/2}$. Uniqueness also follows by the maximum principle on the radial equation for $u$.
+
+\begin{lemma}\label{lem:tf}
+Uniformly for $0\le\gamma\le1$, $\Tr\gamma\le Z+1$ with finite kinetic energy,
+\begin{equation}
+ \cA_h(\gamma)\ge\eref+\dC(\rho-\nTF)-C\alpha_h,
+ \qquad
+ \inf_{\substack{0\le\gamma\le1\\\Tr\gamma\le Z}}\cA_h(\gamma)
+           \le\eref+C\alpha_h .
+ \label{eq:Hartree}
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the lower bound it suffices, by expanding the Coulomb form, to show
+\begin{equation}
+ Z^{-1}\Tr(-h^2\Delta/2-\PhiTF)\gamma
+             \ge-\int p(\PhiTF)\dd y-C\alpha_h .
+ \label{eq:traceTF}
+\end{equation}
+Use a smooth real quadratic partition of unity with a core of radius comparable with $h^2$ and dyadic annuli $r\asymp s$, $s=2^k h^2$, $k\ge0$. The cutoffs $\eta_s$ have derivatives bounded by $C_j s^{-j}$, and the same with $s=h^2$ on the core. Such a partition follows by normalizing overlapping rescalings of fixed bumps. The sum of gradient squares is bounded by $C/(h^2+r)^2$. By expanding gradients in the localized kinetic terms, pay an extra potential $Ch^2/s^2$ on each piece, acting on $\eta_s\gamma\eta_s$.
+
+For the core use $Z^{-1}\Tr(-h^2\Delta/2)\Gamma\ge c\int(n_\Gamma/Z)^{5/3}$ for contractions, from [N], Section 5. Pointwise minimization against the enlarged attraction costs at most
+$C\int_{r\lesssim h^2}(r^{-1}+h^{-2})^{5/2}\dd y=O(h)$.
+\clearpage
+\head{Annuli.}
+Fix a real radial smooth bump $g$ of norm one supported in the unit ball. On each annulus set
+\[
+ d_s=\varepsilon
+ \begin{cases}
+ h^{1/2}s^{3/4}& (s\le1),\\
+ h^{1/2}s&(s>1),
+ \end{cases}\qquad
+ g_s(x)=d_s^{-3/2}g(x/d_s).
+\]
+Choose $\varepsilon>0$ so small that $d_s$ is less than a quarter of the minimum radius of the annulus. Use the vectors $g_s(x-y)e^{i\xi\cdot x/h}$ on each spin, with measure $\dd y\,\dd\xi/(2\pi h)^3$. Their projectors integrate to the identity by Plancherel. Weighting by $|\xi|^2/2$ gives $-h^2\Delta/2+h^2\|\nabla g_s\|^2/2$, by integration of the squared derivative. Weighting by a function of $y$ gives multiplication by its convolution with $g_s^2$.
+
+For $\Gamma=\eta_s\gamma\eta_s$, the occupation of a packet is at most $(g_s^2*\eta_s^2)(y)$, and vanishes outside the enlarged annulus. The preceding identities and Taylor's theorem for the radial average show that the localized trace per $Z$, after the partition cost, is at least
+\[
+ -\int(g_s^2*\eta_s^2)(y)\,p(\PhiTF(y)+e_s)\dd y ,
+ \qquad
+ e_s=C\big(h^2/s^2+h^2/d_s^2+d_s^2 s^{-2}\PhiTF(s)\big).
+\]
+Indeed $\PhiTF*g_s^2-\PhiTF$ has magnitude at most the last term on the support of $\eta_s$. The factor $h^{-3}$ cancels $Z$. We only need the symbol near the packet centres in the enlarged annulus.
+
+Replace the last integral by $-\int\eta_s^2 p(\PhiTF)$. The error is at most
+\begin{equation}
+ C s^3\left[(d_s/s)^2\PhiTF(s)^{5/2}
+     +e_s\PhiTF(s)^{3/2}+e_s^{5/2}\right].
+ \label{eq:annuluscost}
+\end{equation}
+This uses spherical cancellation of the first derivative in the convolution, and $p(a+b)-p(a)\le C(b a^{3/2}+b^{5/2})$ for $a,b\ge0$. For $s\le1$ we have $e_s\le C h s^{-3/2}$, so \eqref{eq:annuluscost} costs $O(h)$ per annulus since $s\ge h^2$. For $s>1$ we have $e_s\le C h s^{-2}$ and the cost is $O(h s^{-2})$. These errors sum to $O(\alpha_h)$. This proves \eqref{eq:traceTF}. The infinite partition is legitimate by the gradient identity and integrability of the densities against the potentials, or by convergence of the nonnegative localized kinetic terms and the attraction terms separately.
+\clearpage
+\head{A trial contraction.}
+On both spins integrate the packets of the preceding page over $|\xi|^2/2\le\PhiTF(y)$ to obtain $0\le\Gamma_s\le1$. Put
+$\gamma_0=\sum_s\eta_s\Gamma_s\eta_s$, omitting the core. It is a positive contraction with density divided by $Z$ equal to
+\[
+ \rho_0=\sum_s\eta_s^2 (g_s^2*\nTF).
+\]
+On each enlarged annulus the convolution differs from $\nTF$ by at most $C(d_s/s)^2\nTF(s)$. Thus $\rho_0\le C\nTF$, and
+\[
+ \|\rho_0-\nTF\|_1\le C h,\qquad
+ \int|\rho_0-\nTF|/|y|\dd y\le C\alpha_h.
+\]
+Indeed the omitted core costs $O(h^3)$ in mass and $O(h)$ in attraction. An inner annulus costs at most $C h s$ in mass and $C h$ in attraction. The exterior annuli have summable costs $C h s^{-3}$ in mass. By boundedness of the reference Coulomb potential, the direct energies differ by $O(h)$.
+
+The kinetic energy per $Z$ of the trial contraction is at most
+\[
+ \int\big(\PhiTF\nTF-p(\PhiTF)\big)\dd y+C\alpha_h .
+\]
+To see this, differentiation of each localized packet splits the energy exactly into the phase part and the square of the derivative of its real envelope. For the phase part the density of kinetic energy in the packet centres is $\PhiTF\nTF-p(\PhiTF)$, a multiple of $\PhiTF^{5/2}$. Its convolution error is the first term of \eqref{eq:annuluscost}, and omitting the core only lowers the integral. The derivative cost is at most
+$C s^3(h^2/s^2+h^2/d_s^2)\nTF(s)$ on each annulus by the norm bounds for the packet and partition derivatives. Its sum is $O(\alpha_h)$. These estimates also give finite trace and kinetic energy. If the mass is larger than one multiply the contraction by the reciprocal of that mass. The change is $O(h)$ in the functional, since all separate terms are bounded. The estimates and \eqref{eq:TF} give the upper bound in \eqref{eq:Hartree}.
+\end{proof}
+
+\head{The central field.}
+For $F_*$ the two inequalities of the lemma imply $\dC(\rho_*-\nTF)\le C\alpha_h$, where $\rho_*$ denotes its rescaled density of mass at most one. Pair the difference with $\min(1/r,1/s)$, the potential of unit mass on a sphere of radius $s$. By Coulomb Cauchy--Schwarz this costs $C\sqrt{\alpha_h/s}$. The omitted attraction inside $s$ costs $C\sqrt s$ by \eqref{eq:TF} and the count bound preceding \eqref{eq:mod}, transformed to the $y$ coordinates. Taking $s=\sqrt{\alpha_h}$ gives
+\begin{equation}
+ \vc=w\big(c_{\rm TF}+O(\alpha_h^{1/4})\big).
+ \label{eq:vc}
+\end{equation}
+\clearpage
+\section{Testing the last electron in an outer annulus}\label{sec:affinity}
+We continue in the variables of Section~\ref{sec:tf}. In nuclear units the required estimate is
+\begin{equation}
+ 0\le E-E_{Z+1}\le C w\alpha_h^{4/7}\le C Z^{-17/20}.
+ \label{eq:affinity}
+\end{equation}
+The spare power in the last inequality is $6/7-17/20=1/140$ before absorbing the logarithm. We make no assumption that a negative ion is bound.
+
+\head{A minimizing sequence.}
+At fixed $Z$ take normalized antisymmetric $\psi$ in a spectral interval of $\mathbb H_{Z+1}$ from its bottom to within $\epsilon$ of it, with $\epsilon\downarrow0$. Use $\rho$ for the rescaled one-body density. Adding a distant orbital and the rounding comparison of [N] give
+\[
+ E_{Z+1}/(Zw)\le E/(Zw)\le\inf_{\Tr\gamma\le Z}\cA_h(\gamma)
+                   \le\eref+C\alpha_h
+\]
+over admissible contractions. The per-particle kinetic energy is bounded uniformly, since the attraction is bounded by $\frac12$ times the kinetic energy plus a constant by the kinetic inequality and the mass bound. Thus $\int\rho^{5/3}\le C$.
+
+For a ball $\chi=\one_{B(x,t)}$ in these coordinates write $M=N/Z$ and $m=\int\chi\rho$. With $\nu$ as in Section~\ref{sec:variance} the difference of per-particle interaction from $\dC(\rho)$ equals
+\[
+ \half\int\big(\Var M-m/Z\big)\dd\nu.
+\]
+The negative part of the integrand is at most $\min(m^2,m/Z)$. On $t<h$ use $\min(m^2,m/Z)\le Z^{-1/3}m^{5/3}$ and $\int m^{5/3}\dd x\le C t^5$. At $t\ge h$ use $m/Z$ with integral $O(1/(Zh))$. The total negative bound is $O(h^2)$. Therefore Lemma~\ref{lem:tf} implies, for $\epsilon\le h^2$,
+\begin{equation}
+ \dC(\rho-\nTF)\le C\alpha_h .
+ \label{eq:close}
+\end{equation}
+In fact $\int_{t\ge h}\Var M\dd\nu\le C h^2$. For this stronger statement the same rounding comparison applies at trace $Z+1$, giving $(Z+1)$-particle infimum per $Z$ at most $\cA_h(\gamma)$ for the matrix of $\psi$. Thus the interaction minus $\dC(\rho)$ is at most $\epsilon/Z$. Use the negative bound on the smaller balls. In particular
+\begin{equation}
+ \int_{t\ge h}\EE M^2\dd\nu\le C
+ \label{eq:m2}
+\end{equation}
+since $\dC(\rho)$ is bounded by the mass and kinetic bounds.
+\clearpage
+\head{A weighted repulsion.}
+For any multiplier $0\le f\le1$, put $M_f=Z^{-1}\sum_i f(y_i)\chi(y_i)$. Then
+\begin{equation}
+ Z^{-2}\EE\sum_{i\ne j}\frac{f(y_i)}{|y_i-y_j|}
+ \ge\int f\rho\,(\rho*|\cdot|^{-1})-C h .
+ \label{eq:weighted}
+\end{equation}
+Indeed on $t\ge h$ the integrand for the left side is
+$\EE(M_f M-M_f/Z)$. The diagonal deduction integrates to $O(h^2)$. Replacing $M$ in the first product by its mean costs at most $C h$ by \eqref{eq:m2}, $0\le M_f\le M$ and the integrated variance bound. On smaller balls drop the nonnegative left integrand. The lost classical term is at most
+\[
+ \int_{t<h} m^2\dd\nu\le C\int_0^h t^{27/5-5}\dd t=O(h^{7/5})
+\]
+by $\|\chi_{B(0,t)}*\rho\|_2\le\|\chi_{B(0,t)}\|_{10/9}\|\rho\|_{5/3}$.
+
+Fix a nonzero real smooth radial $\eta$ supported in $1<|y|<2$, with $|\eta|\le1$, and put $f(y)=\eta(y/L)^2$ for
+\[
+                         L=c_0\alpha_h^{-1/7}.
+\]
+Take fixed $c_0>0$ sufficiently small. By \eqref{eq:close} and Coulomb duality
+$|\int f(\rho-\nTF)|\le C\sqrt{L\alpha_h}$, since $\|\nabla f\|_2=O(\sqrt L)$. By \eqref{eq:TF} the reference integral is comparable with $L^{-3}$. Thus for large $Z$,
+\begin{equation}
+ \int f\rho\ge c L^{-3},\qquad
+ \int_{L/2<|y|<3L}\rho\le C L^{-3},\qquad
+ \dC(f\rho)\le C L^{-7}.
+ \label{eq:mass}
+\end{equation}
+For the upper mass use a smooth enlarged cutoff. For the last bound the reference term has this size by scaling its density $O(L^{-6})$ on the annulus. Multiplication by $f$ is bounded uniformly in the Coulomb norm by duality, since
+\[
+ \|\nabla(fg)\|_2\le\|\nabla g\|_2+\|\nabla f\|_3\|g\|_6
+                   \le C\|\nabla g\|_2 .
+\]
+Here we used the Sobolev inequality and the fact that the Coulomb norm is a constant times the dual homogeneous gradient norm, by the Fourier formula. This gives cost $O(\alpha_h)$ in squared norm by \eqref{eq:close}, at most $C L^{-7}$.
+\clearpage
+\head{Using the energy of the other $Z$ electrons.}
+Put $I=(E-E_{Z+1})/w$. In the $(Z+1)$-electron equation multiply by $f(y_i)$ and integrate by parts, then sum over $i$ and divide by $Z$. For $\eta(y_i/L)\psi$ the Hamiltonian of the other labels is at least $E/w$ since antisymmetry in those labels is preserved. Discard the selected kinetic energy after localization. The residual of the spectral equation is at most $\epsilon$ in norm, and the localization costs $C h^2 L^{-2}$ times the mass of the annulus. Thus
+\begin{align*}
+ I\int f\rho
+ &\le\int f\rho/|y|-
+       Z^{-2}\EE\sum_{i\ne j}\frac{f(y_i)}{|y_i-y_j|}
+          +C h^2 L^{-5}+2\epsilon\\
+ &\le \int f\rho\,\PhiTF+
+     2\sqrt{\dC(f\rho)\dC(\nTF-\rho)}
+           +C(h+h^2 L^{-5})+2\epsilon\\
+ &\le C L^{-7}+2\epsilon .
+\end{align*}
+Use \eqref{eq:weighted} and \eqref{eq:mass}, noting $\PhiTF=O(L^{-4})$ on the annulus. The mass lower bound is uniform along the sequence. Letting $\epsilon\downarrow0$ proves $I\le C L^{-4}$ and hence \eqref{eq:affinity}. This argument concerns the amount one \emph{additional} electron can lower the energy. Removal from the neutral atom needs only $E_{Z-1}\ge E$.
+
+\head{Returning to nuclear units.}
+For the rest of the proof set
+\[
+ a=Z^{-17/20},\qquad R=A Z^{1/3},\qquad w=Z^{-2/3}.
+\]
+The bound in \eqref{eq:field} is $O(a)$ since $13/15>17/20$. With $v$ real the subtraction of its commutator from the interaction in [W], equation (4.2), puts $\hv$ on the one-particle side in both equations. Applying the argument of [W], Lemma 5, with \eqref{eq:affinity} gives for every $t>0$
+\begin{equation}
+ \|G^{1/2}\one_{\{\hv>t\}}\|
+      +\|(1-G)^{1/2}\one_{\{\hv<-t\}}\|
+       \le C\min(1,a/t).
+ \label{eq:band}
+\end{equation}
+Indeed for $t$ larger than twice the possible lowering of energy the off-sign integrals decay at least as $e^{-st/2}$ in the semigroup parameter $s$. At smaller $t$ use contraction. Complex conjugation in the annihilation equation commutes with $\hv$. The argument does not require a real or radial ground-state ensemble.
+
+To use \eqref{eq:band} at our radius, we need a local trace bound through the narrower window of size $a\ll w$. A direct comparison of arbitrarily narrow windows with $H$ at cost $w$ would be insufficient.
+\clearpage
+\section{A radial spectral window for the screened operator}\label{sec:screened}
+For the threshold proof $A>0$ remains fixed and $Z$ is taken sufficiently large depending on it.
+
+\begin{prop}\label{prop:screened}
+For $t\ge a$,
+\begin{equation}
+ \|D\one_{\{|\hv|\le t\}}\|_{\HS}^2
+      \le C(t R^{5/2}+t^{3/2}R^3).
+ \label{eq:windowv}
+\end{equation}
+\end{prop}
+\begin{proof}
+For $t\ge w$ insert the hydrogen band $|H|\le2t$ and on the remainder use dyadic bands of magnitudes $u$ to $2u$. Each overlap between that band and $|\hv|\le t$ is at most $C w/u$ in operator norm by the ordered spectral gap. By \eqref{eq:window0} the sum of Hilbert--Schmidt norms is at most
+$C(\sqrt t R^{5/4}+t^{3/4}R^{3/2})$.
+
+Suppose $a\le t\le w$. Use the radial decomposition for one spin, in the convention $f(r)Y_{\ell m}/r$ with radial measure $\dd r$. In a channel $\ell\le 8\sqrt R$ set
+\[
+ b=\ell(\ell+1),\quad T=512R,\quad S=t^{-2/3}.
+\]
+Here $S/T\to\infty$ and $wS=o(1)$ uniformly since $w a^{-2/3}=Z^{-1/10}$. A unit radial band vector $f$ satisfies
+\[
+ -f''/2+(b/(2r^2)-1/r+v)f=g,\qquad \|g\|_2\le t.
+\]
+On $[S,2S]$ the derivative has squared integral at most $C/S$. Indeed use a squared cutoff equal to one there, supported in $[S/2,3S]$ and with derivative $O(1/S)$, and drop the nonnegative terms. Since $\|f\|_2\le1$ there is $s_0\in[S,2S]$ with
+\[
+ |f(s_0)|^2+ S |f'(s_0)|^2\le C/S .
+\]
+
+\head{Propagation to $T$.}
+Write $f=r^{1/4}Y(\xi)$, $\xi=\sqrt{8r}$. The equation becomes
+\[
+ Y''+qY=-r^{3/4}g,\qquad
+ q=1-(4b+3/4)/\xi^2-rv(r).
+\]
+On $T\le r\le2S$, $q$ is bounded above and below by positive absolute constants and has total variation $O(1)$. The centrifugal term is monotone and $v$ is nonnegative decreasing, with $\int_T^{2S} r|v'|\le 2S v(T)$. The initial size of $|Y|+|Y'|$ at $s_0$ is at most $C S^{-3/4}$.
+\clearpage
+The forcing has $L^1(\dd\xi)$ norm bounded by $C\int_T^{2S}r^{1/4}|g(r)|\dd r\le C S^{3/4}t$. Differentiating $(|Y'|^2+q|Y|^2)^{1/2}$ and integrating the scalar inequality, with a positive regularizer if necessary, gives
+\[
+ T^{-1/4}|f(T)|+T^{1/4}|f'(T)|
+       \le C(S^{-3/4}+t S^{3/4})=C\sqrt t .
+\]
+This estimate is uniform for all unit band vectors. In terms of the radial evaluation column $F$ of that band it gives
+$\|F(T)\|^2\le Ct\sqrt T$, $\|F'(T)\|^2\le Ct/\sqrt T$.
+
+\head{Integrated mass at smaller radii.}
+Let $L$ denote the restriction of the radial Hamiltonian to the band. Put $K=2L+2/r-2v-b/r^2$. Then $F''+KF=0$, as in [W], Section 5, now including the bounded real multiplier $v$. With
+\[
+ \mathfrak F(r)=r\big(\|F'\|^2+\langle F,KF\rangle\big)
+                           -\Re\langle F,F'\rangle
+\]
+differentiation at positive $r$ gives
+\begin{equation}
+ \mathfrak F'=\langle F,(4L+2/r-4v-2rv')F\rangle
+                       \ge r^{-1}\|F\|^2\qquad(0<r\le T).
+ \label{eq:virial}
+\end{equation}
+The centrifugal term cancels exactly. The lower bound uses $v'\le0$ and $T(t+\|v\|_\infty)=o(1)$. Derivatives may be taken almost everywhere since $v$ is locally absolutely continuous away from zero. The lower boundary is zero. For $\ell\ge1$ one has $F=o(r)$ by continuity of full band evaluations at zero and their rotational invariance there, hence $F'=o(1)$ by the equation and averaging on $[r,2r]$ as in [W]. For $\ell=0$, the half-line Hardy estimate gives bounded $F'$ up to zero and $F(0)=0$. Thus
+\[
+ \int_0^R\|F(r)\|^2\dd r\le T\mathfrak F(T)\le C t T^{3/2}.
+\]
+Summing the multiplicities through $8\sqrt R$ including spin gives $C t R^{5/2}$.
+
+\head{Remaining channels.}
+For $\ell>8\sqrt R$ the squared evaluation norm $u$ satisfies $u''\ge\ell^2u/r^2$ for $0<r\le 2R$ by the vector equation, since $v\ge0$. From $u(0)=0$ the maximum principle yields $u(r)\le(r/(2R))^\ell u(2R)$. The value $u(2R)$ is bounded by $CR^2/(2\ell+1)$ by the full $H^2$ graph bound and the angular sum of squares. Thus their total contribution is $O(R^3 2^{-8\sqrt R})$, absorbed by the desired bound. This proves \eqref{eq:windowv}.
+\end{proof}
+\clearpage
+\head{First state comparison.}
+The projection $\Pv$ has locally finite trace by the same graph bound. Decompose at $|\hv|\le a$ and into the dyadic bands beyond, separately by sign as in [W]. Using \eqref{eq:band} and \eqref{eq:windowv}, we obtain
+\begin{align}
+ &\Tr D\big(\Pv(1-G)\Pv+(1-\Pv)G(1-\Pv)\big)D \nonumber\\
+ &\hspace{2em}\le C\left(\sqrt a R^{5/4}+a^{3/4}R^{3/2}
+ +\sum_{k\ge0} 2^{-k}
+       \big(\sqrt{2^k a}R^{5/4}+(2^k a)^{3/4}R^{3/2}\big)\right)^2
+ \le C' a R^{5/2}.
+ \label{eq:firstcost}
+\end{align}
+Hence the local CAR comparison in [N], Section 2, gives
+\begin{equation}
+             \|\omega_\Psi^R-\omega_{\Pv}^R\|_1
+              \le C\sqrt a R^{5/4}=O_A(Z^{-1/120}).
+ \label{eq:first}
+\end{equation}
+
+\head{The remaining question.}
+The variation of $v$ is small near the nucleus, but $\|v-\vc\|_\infty$ is of order $w$, the size of the leading correction. A spectral estimate using this global bound alone could lose the main effect. Even the comparison of $\Pc$ with $\Pi$ pays too much if one takes the square root of the full missing mass. At $R=A Z^{1/3}$ the mass removed from the ball in that model grows like $wR^{5/2}$, of order $\sqrt R$ for fixed $A$.
+
+We use two separate facts about quasi-free states below. A change of occupied subspace away from the energy threshold can be controlled by the Hilbert--Schmidt size of a rotation on the local modes. For the narrow band at zero, the expectation coefficients of the local Wick products give a useful estimate in terms of a weighted \emph{quadratic} sum. A change of order $R^{-1/2}$ per effective mode is then visible on the scale of $R$ modes.
+
+\head{Notation.}
+Write $\HH=L^2(\R^3;\mathbb C^2)$, $\|\cdot\|_2$ for the Hilbert--Schmidt norm of operators, and $\|\cdot\|$ for the operator norm. Vector norms will always be Hilbert space norms. Constants $C_A$ may depend on the fixed $A$, while $C$ in the bound for the shifted projection against $\Pi$ will be absolute. The scaled identities
+\[
+               wR^2=A^2,\qquad Z^{-1}=A^3 R^{-3}
+\]
+will be used frequently. All little-oh bounds in the proof of the second comparison of \eqref{eq:replace} are for fixed $A$.
+\clearpage
+\section{Two comparisons for quasi-free states}\label{sec:quasi}
+Write $\rho(C)$ for the gauge-invariant quasi-free state of covariance $C$ on a finite set of modes. All of its balanced normal moments are minors of $C$, and the unbalanced moments vanish. In an eigenbasis it has independent occupations.
+
+\begin{lemma}[Weighted covariance]\label{lem:wick}
+For $0<C<1$ and $0\le C'\le1$, put
+\[
+ \Lambda=(C(1-C))^{-1/4},\qquad
+ Y=\Lambda(C'-C)\Lambda .
+\]
+Then $\|\rho(C')-\rho(C)\|_1\le(\exp(\|Y\|_2^2)-1)^{1/2}$.
+In particular the distance is at most $C_* \|Y\|_2$ with an absolute constant.
+\end{lemma}
+\begin{proof}
+Diagonalize $C$ with eigenvalues $p_i$. As in [P], Section 2, use the inner product
+$\Tr\rho(C)^{1/2} X^*\rho(C)^{1/2}Y_1$ on the operator algebra. The norm of any test $X$ for this inner product is bounded by its operator norm by Cauchy--Schwarz. Take the letters $c_i^*,c_i$ in that order for each successive mode, and form ordered products on subsets of all letters. Replace each paired $c_i^*c_i$ by $c_i^*c_i-p_i$. Divide each single letter by $(p_i(1-p_i))^{1/4}$, counting both letters for a pair. These products are an orthonormal basis. Indeed single letters give the specified changes of occupations with signs cancelling in inner products for identical changes. The remaining diagonal factors are orthogonal by independence, with squared norm $p_i(1-p_i)$ before normalization.
+
+The difference of expectations of such a normalized product vanishes unless the numbers of creations and annihilations are equal and positive. With $k$ of each the result, up to a sign, is the corresponding $k$ by $k$ minor of $Y$. This follows by expanding the centred factors. In moving the letters to normal order, only the two letters from the same mode can contract, and they already occur in creation-first order. Equivalently expand the corresponding minor of $C'-C$ in the selected diagonal entries of $C$. Deleting an adjacent pair gives exactly the cofactor sign after the permutation to normal order.
+
+By duality the squared distance is bounded by the sum of squares of these minors, equal to $\det(1+Y^*Y)-1$ by Cauchy--Binet. This is at most $\exp(\|Y\|_2^2)-1$. For $\|Y\|_2\ge1$ use the trivial bound two.
+
+A useful refinement is
+\begin{equation}
+ 2-\|\rho(C')-\rho(C)\|_1\ge \half e^{-\|Y\|_2^2}.
+ \label{eq:notfull}
+\end{equation}
+Indeed keeping the identity coefficient gives, for an effect $0\le X\le1$,
+\[
+ (\Tr\rho(C')X)^2\le e^{\|Y\|_2^2}
+ \Tr \rho(C)^{1/2}X\rho(C)^{1/2}X\le e^{\|Y\|_2^2}\Tr\rho(C)X
+\]
+by Cauchy--Schwarz and $X^2\le X$. Take $X$ the positive spectral projection of the difference. If the first probability is below $1/2$ the distance is at most one. Otherwise the second probability is at least $e^{-\|Y\|_2^2}/4$ and the trace norm is twice their difference.
+\end{proof}
+
+\clearpage
+\head{A small amount of auxiliary noise.}
+Given $0\le B\le1/2$ on the finite local space, write $L=(1-B)^{1/2}$. The map $C\mapsto LCL+B/2$ changes the quasi-free state by trace norm at most $C_*\sqrt{\Tr B}$. We recall the finite rotation argument in the next lemma.
+\begin{lemma}[Rotating the tested modes]\label{lem:rotation}
+If $J_1,J_2:\KK\to\HH$ are isometries from the same finite-dimensional space and $0\le Q\le1$, then
+\[
+ \|\rho(J_1^*QJ_1)-\rho(J_2^*QJ_2)\|_1
+             \le C\|J_1-J_2\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+It suffices to work on the finite sum of the two ranges with $Q$ compressed there. We may assume $\|J_1-J_2\|_2<1/8$ since otherwise the trivial bound suffices. Put $P_i=J_iJ_i^*$ and
+\[
+ V=J_2 J_1^*+(1-P_2)(1-P_1).
+\]
+Then $\|V-1\|_2\le\|J_2-J_1\|_2+\|P_2-P_1\|_2\le3\|J_2-J_1\|_2$. Its polar unitary $U$ sends $J_1$ to $J_2$ because $V^*V$ is the identity on $P_1$. Also $\|U-1\|_2\le C\|V-1\|_2$ by the convergent expansion of $(V^*V)^{-1/2}$ near one, or by singular value decomposition. Write $U=e^{iK}$ with $K=K^*$, $\|K\|_2\le(\pi/2)\|U-1\|_2$.
+
+On a purification of $\rho(Q)$ the rotation is implemented by $e^{i\dG(K)}$. Subtract the scalar $\Tr KQ$ from the generator to change only a phase. By the two-body moment formula its squared norm on the vector is
+$\Tr KQK(1-Q)\le\|K\|_2^2$. Integration of the unitary group bounds the change of vector by this standard deviation. Partial trace and the trace norm bound for two vector states prove the claim.
+\end{proof}
+
+For the auxiliary noise take $J_1 f=(f,0)$ and $J_2 f=(Lf,\sqrt B f)$, with covariance $Q=C\oplus(1/2)$. Since $\|1-L\|_2^2\le\Tr B$ we obtain the asserted cost. The same noise will be added to both tested states.
+
+\head{Passage to the whole ball.}
+The constants below are uniform for the projection $D_0$ onto any finite-dimensional subspace $\KK\subset D\HH$. It suffices to treat all such restrictions. All the local states in question are normal because the one-body traces are finite. Increasing finite-dimensional restrictions on a dense sequence of local modes recover trace distance. Indeed first approximate both states in trace norm by finite matrices on finite occupation vectors and then use trace-norm contractivity under restriction.
+\clearpage
+\section{A rotation at high energies}\label{sec:rotate}
+We give an operator construction used for $\Pc$ and $\Pv$. Let $Q,Q_0$ be projections in $\HH$, and $P=P_-+P_+$ a sum of orthogonal high-mode projections with $P_-\le Q_0$, $P_+\le1-Q_0$. Put $P_l=1-P$ and
+\[
+ K=Q P_-+(1-Q)P_+,\qquad X=K-P=(Q-Q_0)(P_--P_+).
+\]
+\begin{lemma}\label{lem:rotate}
+Suppose $\|X\|\le\varepsilon\le1/8$. There is a unitary $U$ such that $Q'=U^*QU$ agrees with $Q_0$ on $P$ and
+\begin{align}
+ \|(U-1)D_0\|_2&\le C\big(\|XD_0\|_2+\|X^*P_lD_0\|_2\big),
+ \label{eq:rotate}\\
+ \|P_l(Q'-Q)P_l\|&\le C\varepsilon^2 .\label{eq:second}
+\end{align}
+\end{lemma}
+\begin{proof}
+On the high space $K^*K=P-X^*X$. This follows by orthogonality of the two outputs of $K$, and also of the two outputs of $X$ on the separate high spaces. The partial isometry
+$W=K(P-X^*X)^{-1/2}$ with domain $P$ sends the two high spaces into the required subspaces of $Q,1-Q$. It satisfies
+\[
+ \|W-P\|\le C\varepsilon,\qquad
+ \|(W-P)D_0\|_2\le C\|XD_0\|_2 .
+\]
+Use the power series on $P$, in which each correction contains a rightmost factor $X$. Write $P'=WW^*$. Since $\|P'-P\|<1$ (for example $\|W-P\|\le2\varepsilon$), complete the unitary by the polar isometry of $(1-P')P_l$ on $P_l$. It is onto $1-P'$ because both compressions of the complementary pair of projections are invertible on their respective ranges. Its difference from $P_l$ on $D_0$ has Hilbert--Schmidt norm bounded by
+$C\|P'P_lD_0\|_2=C\|W^*P_lD_0\|_2\le C'\|X^*P_lD_0\|_2$
+by the same series. This proves \eqref{eq:rotate}.
+
+The low-to-low block of $U$ is $(P_l-P_lP'P_l)^{1/2}$ on $P_l$, hence differs from $P_l$ by $O(\varepsilon^2)$ since $\|P'P_l\|\le C\varepsilon$. The high-to-low and low-to-high blocks are $O(\varepsilon)$. Also $\|P_l QP\|\le\varepsilon$ since $Q_0$ preserves $P$ and $\|(Q-Q_0)P\|=\|X\|$. Multiplying the blocks gives \eqref{eq:second}. By construction $Q'P_-=P_-$ and $Q'P_+=0$.
+\end{proof}
+\clearpage
+\section{Weighted hydrogenic columns}\label{sec:analytic}
+Fix the finite projection $D_0$ as in Section~\ref{sec:quasi}. For the vacuum comparison choose $Q_0=\Pc$ or $\Pi$, and let
+\begin{equation}
+ C_0=D_0 Q_0 D_0,\quad C=L C_0 L+B/2,\quad
+ T_0=(C(1-C))^{-1/4} L D_0 .
+ \label{eq:weight}
+\end{equation}
+All functions of the finite covariance are on $\KK$. We use the argument of [P], Sections 4--5, with the following normalizations and two small modifications. We need the bounds in a complex neighbourhood of zero, and only the modes of the \emph{chosen reference} need to supply one-sided estimates.
+
+Put $S=64R$. Let $\mathcal L$ collect the spin and magnetic indices with $0\le\ell\le8\sqrt R$. Its dimension is at most $C_* R$. Write $P_{\rm ang}$ for the corresponding angular projection. Use the regular hydrogenic radial waves
+\begin{align*}
+ &u_0''+2(E+1/r)u_0=0,\qquad u_0(0)=0,\quad u_0'(0)=1,\\
+ &u_j=(\partial_r-j/r+1/j)u_{j-1}/(j^{-2}+2E)^{1/2},
+               \qquad j\ge1 .
+\end{align*}
+The branch is positive at zero energy. In a disk $|\zeta|<c$ let $U(\zeta):\mathcal L\to D\HH$ send each label to its normalized angular vector times the radial column
+\[
+             S^{-3/4} u_\ell(\zeta S^{-3/2},r),\quad 0<r<R,
+\]
+in the radial $L^2(\dd r)$ representation. The spatial factor $1/r$ is implicit. We record the facts from [P] that we use.
+\begin{enumerate}[label=(\roman*)]
+\item The operator $U$ is analytic and uniformly bounded. The same is true on the larger spatial interval $0<r<8S$ with the same normalization, decreasing $c$ if needed, by using the radial estimate there with radius $8S$.
+\item For $H$ on the indicated channels, in the energy coordinate $\zeta=E S^{3/2}$ the local inverse spectral map on a small real interval $I$ is
+\begin{equation}
+ g\longmapsto\int_I U(\zeta)g(\zeta)\dd\nu_S(\zeta),
+ \qquad g\in L^2(I,\dd\nu_S;\mathcal L).
+ \label{eq:inverse}
+\end{equation}
+The same formula works on the enlarged interval of radii. Here $\nu_S(I)=S^{3/2}\mu_0(S^{-3/2}I)$ and $\mu_0$ is the measure of the evaluation of the derivative at zero in the radial $s$-wave band. In particular $\nu_S([-t,t])\le C t$ for small $t>0$.
+\end{enumerate}
+\clearpage
+\begin{enumerate}[label=(\roman*),start=3]
+\item For fixed small $d>0$, each interval of length $d/(4n)$ inside $[d,2d]$ or $[-2d,-d]$, $1\le n\le\lceil\log R\rceil$, has $\nu_S$ mass at least $c_1 d/n$ for large $R$. One tests the radial equation with a packet supported at distance comparable with $(n S^{3/2}/d)^{2/3}$ as in [P], Lemma on mass on both sides.
+\item At $s_*=c_* S^{-3/2}$ with small fixed $c_*>0$, for $P_*=(1-P_{\rm ang})\one_{\{|H|\le s_*\}}$ we have $\|DP_*\|_1\le C e^{-c_3\sqrt R}$. Indeed the power bound for the squared evaluation vector in each remaining channel implies exponential smallness on a slightly enlarged ball. The local graph bound and factorization through $D(1-\Delta)^{-1}$ give trace norm as in [P], Section 5, angular tail.
+\end{enumerate}
+
+\begin{lemma}\label{lem:T}
+There is a choice of $0<B\le1/2$ with $\Tr B=o(1)$ uniformly in $D_0$ such that, for some fixed $d>0$,
+\begin{equation}
+ \sup_{|\zeta|\le d}\|T_0 U(\zeta)\|\le C,\qquad
+ \|T_0 P_*\|_2\le C e^{-c_4\sqrt R}.
+ \label{eq:T}
+\end{equation}
+The first supremum includes complex $\zeta$. The constants are independent of $A$ for all sufficiently large $Z$ depending on $A$.
+\end{lemma}
+\begin{proof}
+Take for $B$ the compression to $\KK$ of
+\[
+ R^{-4}\int U(\zeta_\theta)U(\zeta_\theta)^*\frac{\dd\theta}{2\pi}
+        +e^{c_3\sqrt R}D P_*D,\qquad \zeta_\theta=(c/2)e^{i\theta},
+\]
+plus a strictly positive addition of trace at most $R^{-4}$. The first term has trace $O(R^{-3})$ and the tail costs $O(e^{-c_3\sqrt R})$ by (iv) after decreasing $c_3$ if necessary. We can choose the same noise for both references. Write $M=C$ or $1-C$, $T'=M^{-1/2}LD_0$. Since $M\ge B/2$ and $LBL\le B$, the tail gives $\|T'P_*\|\le C e^{-c_3\sqrt R/2}$. Then
+$\|M^{-1/4} LD_0 P_*\|_2^2\le\|T'P_*\|\|LD_0 P_*\|_1$.
+The square of the weight in \eqref{eq:weight} is bounded by a constant times $C^{-1/2}+(1-C)^{-1/2}$. This proves the tail assertion.
+\clearpage
+\head{Averaging one-sided interpolants.}
+For $M=C$ use $I=[-2d,-d]$ and for $M=1-C$ use $[d,2d]$. Since $S^{3/2}\vc=o(1)$, on these intervals $Q_0$ is respectively one and zero, for either reference. The norm of $T'$ times the inverse band map \eqref{eq:inverse} is at most one, by $M\ge LD_0 Q_0 D_0L$ or the corresponding inequality with $1-Q_0$. No comparison of $Q_0$ to any further projection is needed in this step.
+
+For $1\le n\le N=\lceil\log R\rceil$ divide $I$ into $n$ equal intervals. Choose one point from the central quarter of each, distributed according to the normalized restrictions of $\nu_S$ and independently. Let $U_n$ be the average of the degree at most $n-1$ Lagrange interpolant at these nodes. For $|\zeta|\le d$, real or complex, we have
+\[
+ \|U-U_n\|\le C\eta^n,\qquad
+ \|T'U_n\|\le C_d K^n,\qquad \eta=C_1 d
+\]
+with $C_1,K$ fixed independently of $d$. Indeed the contour remainder on $|\zeta_\theta|=c/2$ has $n$ ratios, each bounded by $3d/(c/2-2d)$. The $j$th Lagrange coefficient in modulus is at most $(4n)^{n-1}/((j-1)!(n-j)!)$ by the node separation. After averaging, the interpolator factors through \eqref{eq:inverse} on $I$ at cost at most the maximum of those bounds times the square root of the sum of the reciprocal central masses. Use (iii) to absorb this cost in $C_d K^n$. These estimates are unchanged by complex evaluation inside the disk.
+
+By Cauchy--Schwarz, $\|M^{-1/4}LD_0 X\|^2\le\|X\|\|T'X\|$. Apply this to the successive differences $U_n-U_{n-1}$, starting with $U_1$, and choose $d$ so small that $\eta K<1/4$. The series of norms is bounded. The contour formula also gives
+$D_0 U(\zeta)U(\zeta)^* D_0\le C R^4 B$, hence $\|T'U(\zeta)\|\le C R^2$. For the last difference $U-U_N$ we get a squared cost at most $C_d\eta^N(R^2+K^N)$, bounded on decreasing $d$ once more. This proves the first part of \eqref{eq:T}.
+\end{proof}
+
+\head{A shifted real window.}
+For $b_1=Z^{-3/4}$, $t\ge b_1$ and $|\lambda|\le C w$, the measure of $[\lambda-t,\lambda+t]$ for the radial origin satisfies
+\begin{equation}
+                \mu_0([\lambda-t,\lambda+t])\le C' t
+                   \qquad (t\le c_* S^{-3/2}).
+ \label{eq:origin}
+\end{equation}
+Indeed take $M=t^{-2/3}$. Then $|\lambda|M=o(1)$. We give the verification since centring the band at $-\vc$ matters below.
+\clearpage
+\head{Proof of \eqref{eq:origin}.}
+Use the radial argument of Section~\ref{sec:screened} with $\ell=0$, $v=0$, $S$ there replaced by $M$ and the outer point $T$ there replaced by a fixed sufficiently large constant. Use $(H_0-\lambda)f=g$, $\|g\|\le t$ for a unit radial band vector. The coefficient $q$ now has the additional term $r\lambda$, bounded with its total variation by $2M|\lambda|$ on the propagation interval. The derivative estimate on $[M,2M]$ is unchanged since $|\lambda|\le C/M$. Thus $|f(T)|+|f'(T)|\le C\sqrt t$. On $[0,T]$ the regular solution with initial slope one and its derivative at $T$ have joint norm bounded below uniformly for small $|\lambda|$, by continuity and uniqueness. The Volterra term for $g$ at $T$ and its derivative cost $O(\|g\|_2)$, using the bounded fundamental solutions on that interval, as in [N], Section 3. This gives $|f'(0)|\le C\sqrt t$, proving \eqref{eq:origin} by the definition of $\mu_0$.
+
+Combining \eqref{eq:T}--\eqref{eq:origin}, for $P_t=\one_{\{|\Lc|\le t\}}$ and $b_1\le t\le c_5 R^{-3/2}$ with $c_5>0$ sufficiently small, we have
+\begin{align}
+ \|T_0 P_t\|+\|D P_t\| &\le C\sqrt{t R^{3/2}},\nonumber\\
+ \|T_0 P_t\|_2+\|D P_t\|_2 &\le C\sqrt{R\,t R^{3/2}} .
+ \label{eq:weightedbands}
+\end{align}
+For the low angular channels use the operator norm bound in the integral representation and the fact that the input fibre has dimension $O(R)$. For the remaining channels use the exponential estimates. The same estimates hold with $H$ in place of $\Lc$. They also hold, with a changed constant, when $D$ on the unweighted side is replaced by the indicator of a ball of radius $C_* R$ with fixed $C_*\ge1$, on reducing $c_5$ in terms of $C_*$. In that assertion apply the argument at the new radius, or use the same radial decomposition with a larger $S$.
+
+\head{Why a position estimate is also needed.}
+The weights in \eqref{eq:weight} have no a priori uniform bound without the band restriction. In particular $T_0^*$ need not send unit vectors to uniformly bounded inputs. The next section gives a way to replace its action on a band by bounded, compactly supported input vectors. We will then use the modulus in \eqref{eq:mod} on the smoothly filtered vectors. An estimate with the full norm $\|v-\vc\|_\infty$ would give an error of the size we are trying to distinguish.
+\clearpage
+\section{Compactly supported inputs for weighted bands}\label{sec:anchor}
+Let $J:\mathcal L\to\HH$ be the following isometry. In each angular label use the normalized real zero-energy regular radial wave restricted to the annulus $4S<r<8S$. The numerator before normalization is $S^{-3/4}u_\ell(0,r)$. Write $U_{\rm ext}(\zeta)$ for the columns of Section~\ref{sec:analytic} extended to $8S$ and zero beyond. The diagonal matrix
+\[
+ F(\zeta)=U_{\rm ext}(\overline\zeta)^*J
+\]
+is analytic. We claim that both $F$ and $F^{-1}$ have uniformly bounded norm on a fixed small disk.
+
+\head{A lower bound on the annulus.}
+For $4S<r<8S$, let $z_j=(u_j(0,r),\sqrt r\,u_j'(0,r))^{\rm t}$. Differentiating the ladder formula gives
+\[
+ z_j=M_j z_{j-1},\qquad M_j=
+ \begin{pmatrix}
+ 1-j^2/r & j/\sqrt r\\
+ (-2+j^2/r)j/\sqrt r & 1-j^2/r
+ \end{pmatrix}.
+\]
+The matrix has determinant one and preserves the form
+$(2-j^2/r)|z_1|^2+|z_2|^2$. Those forms decrease with $j$ and stay uniformly equivalent to squared norm for $j\le\sqrt S$. Thus the product has bounded norm, and bounded inverse by the determinant. By the zero-energy radial wave estimate of [N], Section 3, we have
+\[
+ c\sqrt r\le |u_\ell(0,r)|^2+r|u_\ell'(0,r)|^2\le C\sqrt r.
+\]
+Integrate the lower bound on $5S<r<7S$. By testing the equation with a squared cutoff, the integral of $|u_\ell'|^2$ there is at most $C S^{-1}$ times the integral of $|u_\ell|^2$ on the full annulus. Consequently $\int_{4S}^{8S}|u_\ell(0,r)|^2\dd r\ge c S^{3/2}$. This proves the lower bound for $F(0)$, uniformly in the label and in the radius. Uniform analyticity and Cauchy's estimate prove the claim.
+
+\head{Representation.}
+Set $B(\zeta)=F(\zeta)^{-1}U(\overline\zeta)^* T_0^*$ on this disk, reducing its radius to lie inside that of \eqref{eq:T}. This use of the argument $\zeta$ distinguishes the matrix function from the auxiliary noise. It is analytic and uniformly bounded. On real energies the forward spectral transform of $P_{\rm ang}T_0^*$ equals $F(\zeta)B(\zeta)$ by \eqref{eq:inverse}. The forward transform of $J$ itself is $F(\zeta)$ there.
+\clearpage
+Choose $d_1>0$ with $B(\zeta)$ bounded and analytic for $|\zeta|\le 2d_1$. For any bounded multiplier $\psi(E)$ supported on $|E|S^{3/2}\le d_1$, the Cauchy formula therefore gives the exact identity
+\begin{equation}
+ \psi(H)P_{\rm ang}T_0^*=
+   \int_0^{2\pi} \psi(H)\frac{\zeta_\theta}
+                    {\zeta_\theta-S^{3/2}H}\,J B(\zeta_\theta)
+                         \frac{\dd\theta}{2\pi},
+ \qquad \zeta_\theta=2d_1 e^{i\theta}.
+ \label{eq:anchor}
+\end{equation}
+The fraction is used only on the support of $\psi$. This is a bounded scalar multiplier, even at the two real contour points. Equality follows by applying the spectral transform, integrating the matrix function on the input side and multiplying on the left by $F(\zeta)$. In particular, for $\psi(E)=\varphi((E+\vc)/t)$ on a band with $tS^{3/2}$ bounded, the extra scalar factor on the right has bounded derivatives of every fixed order in the scaled variable on that band.
+
+\head{Convention on widths.}
+Fix a sufficiently small constant $d_2>0$ and write $t_*=d_2 R^{-3/2}$. Choose it so that $|E+\vc|\le 16 t_*$ implies all of $|E|\le s_*$, $|E|S^{3/2}\le d_1$ and the range of \eqref{eq:weightedbands} for the windows used here, for large $Z$. We may also reduce $d_2$ for fixed enlargements of the ball. This choice is independent of $A$. We will place the high-energy cut between $t_*$ and $2t_*$. Define
+\[
+ U_*=\one_{\{|z|<8S\}},\qquad
+ L_t=\sqrt t\,R^{3/4},\qquad J_t=\sqrt R\,L_t,
+ \qquad b_1=Z^{-3/4}.
+\]
+Only here $U_*$ denotes a spatial cutoff. In particular $J=U_* J$. For $b_1\le t\le 4t_*$, the two bounds for $T_0P_t$ in \eqref{eq:weightedbands} are $C L_t$ and $C J_t$. They also hold with $T_0$ replaced by $U_*$.
+
+\head{Role of the representation.}
+The localized input in \eqref{eq:anchor} has operator norm bounded uniformly, even if $\dim\KK$ is very large. The number of its angular columns accounts for at most one extra factor $\sqrt R$ in Hilbert--Schmidt norm. Thus a smooth multiplier estimate for compactly supported tests will also control the weighted covariance. We will not need bounds on $T_0$ at high energies.
+\clearpage
+\section{Position after a smooth energy cutoff}\label{sec:position}
+Let $\varphi$ range over smooth functions supported in $[-4,4]$ with uniform bounds on derivatives up to order four, and write $\varphi_t=\varphi(\Lc/t)$. We shall prove for $b_1\le t\le4t_*$ and $Y=U_*$ or $T_0^*$ that
+\begin{equation}
+ \|(v-\vc)\varphi_t Y\|\le C_A b_1 L_t,\qquad
+ \|(v-\vc)\varphi_t Y\|_2\le C_A b_1 J_t .
+ \label{eq:locv}
+\end{equation}
+For $Y=U_*$ we also use \eqref{eq:locv} on intervals $t_*\le t\le K t_*$ for any fixed $K>1$, with constants allowed to depend on $K$. For this extension $\varphi$ is supported in the same fixed interval. Only this unweighted version will be used beyond the small analytic disk.
+
+\head{A commutator with position.}
+Choose a smooth positive radial $\zeta$ agreeing with $\langle r\rangle^{3/2}=(1+r^2)^{3/4}$ for $r\le w^{-1}$, flattened to a constant by $2/w$, with
+\[
+ \zeta\asymp\min(\langle r\rangle^{3/2},w^{-3/2}),\qquad
+ |\nabla\zeta|\le C\langle r\rangle^{1/2},\quad
+ |\Delta\zeta|\le C .
+\]
+In particular $|v-\vc|\le C Z^{-1}\zeta^{1/3}$ by \eqref{eq:mod}. On $P_{8t}$,
+\begin{equation}
+ \|[H,\zeta]P_{8t}\|\le C(1+t/w)^{1/2}=:M_t .
+ \label{eq:bracket}
+\end{equation}
+Indeed the derivative term is bounded by the weighted gradient norm with weight squared $\langle r\rangle$ on $r\le2/w$. Extend the squared weight smoothly to zero by $4/w$ with supremum $C/w$ and bounded Laplacian. Integrate the kinetic form by parts with this weight on a unit band vector. The Hamiltonian term costs $C(t+w)/w$. For the attraction, the weight divided by $r$ is bounded by $C(1+1/r)$ and the expectation of $1/r$ is bounded by Hardy and the uniform kinetic bound of the band. This proves \eqref{eq:bracket}. All commutators use bounded smooth multipliers at fixed $Z$ preserving $H^2$.
+
+Fourier inversion of $\varphi$ and integration of the commutator of the unitary group give
+\[
+ \|[\zeta,\varphi_t] P_{8t}\|\le C M_t/t.
+\]
+In the integration the evolved input remains in the band. Four derivatives suffice to bound the first absolute moment of the Fourier transform.
+\clearpage
+On the complementary signed bands $P_{u}'$ of $u<|\Lc|\le2u$, $u=2^j8t$, $j\ge0$, we have
+\[
+ \|[\zeta,\varphi_t]P'_u\|=\|\varphi_t\zeta P'_u\|
+                                      \le C M_t/u .
+\]
+To see this, use the adjoint, and divide the equation with source $P'_u[H,\zeta]\overline\varphi(\Lc/t)$ by the spectral gap. This is the same ordered semigroup argument as in [W], Section 6.
+
+For all $u\ge b_1$, the input estimates needed for $U_*$ are
+\[
+ \|P_u U_*\|\le C L_u,\qquad
+ \|P_u U_*\|_2\le C(J_u+u^{3/4}R^{3/2}).
+\]
+They follow from \eqref{eq:weightedbands} for small widths. For larger widths use contraction and \eqref{eq:window0}, since then $u\gtrsim R^{-3/2}\gg w$. Thus both dyadic sums for $[\zeta,\varphi_t]U_*$ converge in norm. As $tR\le1$ in our range, their bounds are $C M_t L_t/t$ and $C M_t J_t/t$. In the remaining term $\varphi_t\zeta U_*$, the multiplier on the support costs $C R^{3/2}$. We get
+\[
+ \|\zeta\varphi_t U_*\|\le C(R^{3/2}+M_t/t)L_t,\qquad
+ \|\zeta\varphi_t U_*\|_2\le C(R^{3/2}+M_t/t)J_t .
+\]
+By H\"older in the output variable the same bounds for $\zeta^{1/3}$ use the one-third power of the parenthesis, for both norms. For the Hilbert--Schmidt norm include the basis sum in the integration. Since $t\ge b_1$,
+\[
+ R^{3/2}+M_t/t\le C_A/b_1,\qquad
+               Z^{-1} b_1^{-1/3}= b_1 .
+\]
+This proves \eqref{eq:locv} on $U_*$.
+
+For $T_0^*$ use \eqref{eq:anchor}. The extra scalar multiplier on the contour has uniformly bounded derivatives on the scaled support. Hence the result on $U_*$ applies inside the contour integral since $J=U_*J$, $\|J\|=1$ and $\|B(\zeta_\theta)\|\le C$. On the complementary angular channels use \eqref{eq:T} and $\|v-\vc\|_\infty\le Cw$. Their cost in both norms is exponentially small. This proves \eqref{eq:locv}.
+
+\head{Off-sign output.}
+Put $\Delta_Q=\Pv-\Pc$. For a profile as above supported on $1/2\le|x|\le4$,
+\begin{equation}
+ \|\Delta_Q\varphi_t Y\|\le C_A(b_1/t)L_t,\qquad
+ \|\Delta_Q\varphi_t Y\|_2\le C_A(b_1/t)J_t .
+ \label{eq:off}
+\end{equation}
+\clearpage
+Indeed on the positive input $\Delta_Q\varphi_t=\Pv\varphi_t$. In the ordered integral the only source is
+$\Pv(v-\vc)\varphi_t$. With right evolution $e^{-s\Lc}$ the new profile is $\varphi(x)e^{-st x}$ on that half-line. Its first four derivatives are bounded by $C(1+st)^4e^{-st/2}$. Thus \eqref{eq:locv} gives \eqref{eq:off} after integration in $s\ge0$. For negative inputs use $1-\Pv$ and reverse the two exponential signs. This also gives the unweighted estimate for $t\le Kt_*$ at any fixed $K$ as specified above.
+
+For arbitrary sharp signed bands with $|\Lc|\ge t$ we retain the global bound
+\begin{equation}
+                  \|\Delta_Q\one_{\{|\Lc|\ge t\}}\|\le Cw/t.
+ \label{eq:global}
+\end{equation}
+It follows from the same proof using the supremum norm of $v-\vc$. The distinction between \eqref{eq:off} and \eqref{eq:global} is important at the edge of a sharp band.
+
+\section{Replacing the screened potential by its value at zero}\label{sec:replace}
+We prove the second part of \eqref{eq:replace}. In the weight \eqref{eq:weight} take $Q_0=\Pc$. Fix $0<\epsilon<1/16$. We will make the choice of a sharp cut separately for each local test space. The constants are uniform in those spaces.
+
+\head{Choosing a boundary.}
+For some $\tau\in[t_*,2t_*]$ the projection
+$P_e=\one_{\{||\Lc|-\tau|\le2\epsilon t_*\}}$ satisfies
+\begin{equation}
+ \|P_e D\|_2+\|T_0 P_e\|_2\le C\sqrt{\epsilon R}.
+ \label{eq:edge}
+\end{equation}
+Indeed integrate the squares over $\tau$ with normalized Lebesgue measure on the indicated interval. Each energy belongs to the edge for a fraction at most $4\epsilon$, while \eqref{eq:weightedbands} bounds the total squared norms for $P_{3t_*}$ by $C R$. This argument allows arbitrary spectral atoms.
+
+Use Lemma~\ref{lem:rotate} with $Q=\Pv$, $Q_0=\Pc$, $P_\pm$ the high bands $\pm\Lc>\tau$ and $P_l=P_\tau$. In particular $\varepsilon$ in that lemma may be taken to be $C w/t_*=O_A(R^{-1/2})$ by \eqref{eq:global}. We distinguish this bound from the fixed edge parameter $\epsilon$.
+\clearpage
+\head{High columns.}
+For any fixed $K>8$ we have
+\begin{equation}
+ \limsup_{Z\to\infty}\big(\|X D_0\|_2+\|X^*P_l D_0\|_2\big)
+          \le C_A(\sqrt\epsilon+K^{-1/2}) .
+ \label{eq:columns}
+\end{equation}
+For the first norm, treat the two high signs separately. Smooth each cutoff at $\tau$ on width $\epsilon t_*$, with difference supported in $P_e$. This costs $C(w/t_*)\sqrt{\epsilon R}\le C_A\sqrt\epsilon$ by \eqref{eq:global} and \eqref{eq:edge}. Multiply the smoothed test by a further smooth cutoff equal to one up to $K t_*$ in magnitude and zero above $2K t_*$. On the resulting fixed range in units of $t_*$, a bounded number depending on $K$ of smooth dyadic profiles have derivatives bounded in terms of $\epsilon,K$. For example use differences of rescalings of a smooth cutoff at one. Each term is bounded by $C_{A,\epsilon,K} (b_1/t_*)\sqrt R$ by \eqref{eq:off} with $U_*$ followed by $D_0$. This tends to zero because
+\[
+                b_1 R^2=A^2 Z^{-1/12}\longrightarrow0 .
+\]
+For the remaining tail the global gap bound and the localized Hilbert--Schmidt norms give the dyadic sum
+\[
+ C\sum_{u\ge Kt_*}\frac{w}{u}
+             \big(\sqrt u R^{5/4}+u^{3/4}R^{3/2}\big)
+ \le C w R^2 K^{-1/2}+ C w R^{15/8} K^{-1/4}
+\]
+with fixed factors depending on $d_2$. The second term tends to zero.
+
+For the other norm use $X^*=(P_--P_+)\Delta_Q$, with $\|X^*\|\le C w/t_*$. In $P_lD_0$ remove the energies $|\Lc|\le\epsilon t_*$ with a smooth transition ending at $2\epsilon t_*$. Also smooth the cutoff at $\tau$ as before. The omitted pieces cost at most $C_A\sqrt\epsilon$ after applying $X^*$, by \eqref{eq:edge} and \eqref{eq:weightedbands} at $2\epsilon t_*$. For fixed $\epsilon$ this width eventually exceeds $b_1$. The retained part is again a fixed collection of smooth dyadic profiles. Apply \eqref{eq:off} to $\Delta_Q$ acting on them. This proves \eqref{eq:columns}.
+
+Let $Q'=U^*\Pv U$ be as in Lemma~\ref{lem:rotate}. Lemma~\ref{lem:rotation} applied to the inclusion of $\KK$ and its rotation by $U$ shows that the change of local state has upper limit bounded by the right side of \eqref{eq:columns} times an absolute constant. The remaining difference $Q'-\Pc$ acts entirely on $P_l$.
+\clearpage
+\head{Low columns.}
+The weighted covariance difference, with the auxiliary noise, is
+$T_0 P_l(Q'-\Pc)P_l T_0^*$. The part with $Q'-\Pv$ has Hilbert--Schmidt norm at most
+\[
+ C(w/t_*)^2\|T_0 P_l\|\,\|T_0P_l\|_2\le C_A R^{-1/2}
+\]
+by \eqref{eq:second}. It remains to estimate $T_0P_l\Delta_Q P_l T_0^*$. Replace each $P_l$ by a smooth multiplier equal to one for $|\Lc|\le\tau-\epsilon t_*$, zero for $|\Lc|>\tau$, between zero and one elsewhere. Each replacement costs $C_A\sqrt\epsilon$ by \eqref{eq:edge}, since the edge touches $\Delta_Q$ with operator norm at most $Cw/t_*$ and the other weighted low factor has operator norm $O(1)$.
+
+Decompose the remaining smooth multiplier into a central test on $|\Lc|\le2b_1$ and signed-scale tests $\varphi(\Lc/t)$ with $t$ doubling from $b_1$ up to $2t_*$. These can be chosen using successive differences of a smooth even profile equal to one up to one in magnitude and zero from two on. The scaled derivatives are bounded in terms of $\epsilon$ only. For a pair of widths $s\le t$, the product through $\Delta_Q$ costs at most
+\begin{equation}
+ C_{A,\epsilon}\,\sqrt R\, L_s L_t\, b_1/t
+       = C_{A,\epsilon}\, b_1 R^2\sqrt{s/t}
+ \label{eq:low}
+\end{equation}
+in Hilbert--Schmidt norm. Indeed put \eqref{eq:off} on the larger band with $Y=T_0^*$, and use \eqref{eq:weightedbands} on the smaller one. If both are central use contraction with label $s=t=b_1$. Reverse the order by adjunction. The sum over $s$ is geometric and the sum over $t$ costs $O(1+\log Z)$. Thus the total from \eqref{eq:low} tends to zero for each fixed $\epsilon$.
+
+By Lemma~\ref{lem:wick} and removal of the auxiliary noise the remaining state difference has upper limit at most $C_A\sqrt\epsilon$. Combining this with the high rotation and passing to all finite restrictions gives
+\[
+ \limsup_{Z\to\infty}
+      \|\omega_{\Pv}^R-\omega_{\Pc}^R\|_1
+        \le C_A(\sqrt\epsilon+K^{-1/2}).
+\]
+All convergence estimates before the upper limit are uniform in $D_0$ and in the permitted choices of $\tau$. Send $K$ to infinity and $\epsilon$ to zero. This proves Theorem~\ref{thm:replace}. \hfill$\square$
+
+The replacement just proved uses a constant shift of the same order as the full variation of the potential. Its validity for local states rests on \eqref{eq:locv} for smoothly filtered local tests, and on the separation of the trace estimate into the two comparisons above.
+\clearpage
+\section{Detecting the missing shells}\label{sec:detect}
+Only commuting hydrogenic projections now remain. The difference is the projection
+\[
+       P_{\rm miss}=\Pi-\Pc=\one_{\{-\vc\le H<0\}} .
+\]
+Here $\vc\asymp w$ with absolute upper and lower constants by \eqref{eq:vc}. For every fixed $A$ and $R=A Z^{1/3}$, $\vc R^{3/2}\to0$. In particular the relevant bands lie in the analytic disk for all sufficiently large $Z$.
+
+\head{Upper bound.}
+Take $Q_0=\Pi$ in Section~\ref{sec:analytic} and use \eqref{eq:weightedbands} for $H$ and $t=\vc$. The weighted Hilbert--Schmidt norm in Lemma~\ref{lem:wick} is
+\[
+ \|T_0 P_{\rm miss} T_0^*\|_2
+      \le\|T_0 P_{\rm miss}\|\,\|T_0P_{\rm miss}\|_2
+      \le C \vc R^2 .
+\]
+Removing the auxiliary noise costs $o(1)$. Passing to all local restrictions and applying \eqref{eq:replace} proves the upper bound of \eqref{eq:threshold} with a constant independent of $A$. Moreover \eqref{eq:notfull} gives the left inequality of \eqref{eq:decay} in the same limit. The square of the state bound depends here on the squared Hilbert--Schmidt size of a weighted compression. Simply adding the missing occupations gives a different scale.
+
+\head{A count on a smaller subspace.}
+By the lower bound for the negative window in [N], Section 3, and \eqref{eq:window0},
+\begin{equation}
+          c\vc R^{5/2}\le\Tr D P_{\rm miss}D
+                       \le C\vc R^{5/2}.
+ \label{eq:missing}
+\end{equation}
+The lower bound applies since $\vc R=o(1)$. We claim that a fixed fraction of this trace lies on a subspace of dimension at most $C R$. Take $P_{\rm test}$ to be the projection in $D\HH$ onto the range of $U(0)$, the regular zero-energy columns through $\ell\le8\sqrt R$. By \eqref{eq:inverse} and Cauchy's estimate on $U$, the part on the orthogonal complement satisfies
+\begin{align*}
+ \|(D-P_{\rm test}) P_{\rm miss}\|_2^2
+ &\le C R\!\int_{[-\vc S^{3/2},0)}
+        \|U(\zeta)-U(0)\|^2\dd\nu_S(\zeta)+C e^{-c'\sqrt R}\\
+ &\le C R(\vc S^{3/2})^3+C e^{-c'\sqrt R}
+            =o(\vc R^{5/2}) .
+\end{align*}
+The angular tail is controlled by Section~\ref{sec:analytic}, part (iv). Thus the claimed subspace can be chosen independently of the unknown occupied orbitals of the physical atom.
+\clearpage
+Let $Y=\dG(P_{\rm test})$ and measure it in the two local reference states. Denote the probability masses by $p_j,q_j$, their means by $m_p,m_q$ and their variances by $V_p,V_q$. Their mean separation and variances satisfy
+\begin{equation}
+ m_p-m_q=:M\ge c\vc R^{5/2},\qquad
+ V_p+V_q\le C R .
+ \label{eq:signal}
+\end{equation}
+The variance bound uses the eigenvalues of the covariance on the tested subspace as Bernoulli parameters. This is a finite projective measurement. We will transfer its distinguishability using \eqref{eq:replace}, without inferring convergence of variances in the physical state.
+
+\head{Small and moderate signals.}
+Let $n=\operatorname{rank}P_{\rm test}\le C R$. In this subspace both compressions are diagonal in the angular labels, since the radial projections preserve each label and the test has only one vector there. Thus $Y$ in the two laws is the sum of $n$ independent Bernoulli variables with probabilities $p_i^*,q_i^*$ respectively. We have $p_i^*\ge q_i^*$ for each $i$, by inclusion of projections, and $\sum_i(p_i^*-q_i^*)=M$.
+
+Suppose first that $M\le4\sqrt n$. Let $f$ be the linear function of slope $1/(16\sqrt n)$ taking value $1/2$ at $(m_p+m_q)/2$, clipped to $[0,1]$. Interpolate the success probabilities linearly from $q_i^*$ to $p_i^*$. With parameter $s\in[0,1]$ and $Y_i$ the sum omitting index $i$, we have
+\[
+ \frac{\dd}{\dd s}\EE_s f(Y)
+  =\sum_i(p_i^*-q_i^*)\EE_s[f(Y_i+1)-f(Y_i)] .
+\]
+This follows by differentiating the finite product probabilities. The mean of $Y_i$ is within $2\sqrt n+1$ of the midpoint. Its variance is at most $n/4$. With probability at least $3/4$ it is within $\sqrt n$ of that mean by Chebyshev. Both arguments then lie in the linear region. The increment elsewhere is nonnegative. Integration gives a difference of expectations at least $c M/\sqrt n\ge c'\vc R^2$. The same lower bound, with an absolute constant, holds for the trace distance.
+
+\head{Large signals.}
+The test at the midpoint of the means has total error probability at most $2e^{-M^2/(2n)}$. Indeed for a Bernoulli variable $B$, $\log\EE e^{s(B-\EE B)}\le s^2/8$ since its second derivative is the variance under a tilted law, at most $1/4$. Multiply over the independent labels and optimize the exponential bound at deviation $M/2$. The two errors give
+\[
+ \|\omega_\Pi^R-\omega_{\Pc}^R\|_1
+    \ge 2-4 e^{-M^2/(2n)}
+    \ge 2-4 e^{-c A^4}.
+\]
+This bound holds for all $A$ and is bounded below by a positive constant when $M>4\sqrt n$, using the first expression.
+\clearpage
+\head{Arbitrary radii.}
+Theorem~\ref{thm:replace} transfers these two tests to the physical state. This proves \eqref{eq:threshold}--\eqref{eq:decay}. Since $d_R$ is nondecreasing by restriction, for $R_Z=o(Z^{1/3})$ compare first with $A Z^{1/3}$ and then let $A\downarrow0$ in the upper bound. If the radius condition fails, some fixed $A>0$ is a lower comparison along a subsequence and gives strictly positive lower distance.
+
+For $R_Z/Z^{1/3}\to\infty$ take any fixed large $A$ as a lower comparison and then send $A\to\infty$. If this radius condition fails, compare from above by a fixed $A$ on a subsequence and use the strictly positive lower bound for $2-d_+$ in \eqref{eq:decay}. This completes the proof. \hfill$\square$
+
+\head{Scale comparison.}
+For orientation, the following are the three products which govern this proof at the critical radius. All energies in the table are in units of $Z^2$ Hartree.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Size at $R=A Z^{1/3}$ & Use\\
+\midrule
+$aR^{5/2}$ & $A^{5/2} Z^{-1/60}$ & Ground-state error squared\\
+$b_1 R^2$ & $A^2 Z^{-1/12}$ & Variation of the screening field\\
+$w R^2$ & $A^2$ & Missing-shell signal\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $a=Z^{-17/20}$ bounds the addition energy as well as the residual after subtraction of the Hartree field. The slightly larger $b_1=Z^{-3/4}$ bounds the error of the spatially varying field on localized smooth spectral tests. The last line uses $w=Z^{-2/3}$ and $\vc/w\to c_{\rm TF}>0$. The unweighted missing mass is comparable to $w R^{5/2}$, of order $\sqrt R$ at fixed $A$.
+
+\head{Scope.}
+The estimates determine the small-$A$ power of the distance and the large-$A$ power in the exponential bounds on its deficit. They do not identify a limiting trace distance at every fixed nonzero $A$, or the corresponding best constants. The argument concerns the full interacting ground state. Under just the physical allowance $O(Z^{5/3})$ the different threshold of [P] and [W] applies. The nuclear and physical radii must be distinguished in both statements.
+
+\head{Verification.}
+The script \texttt{check\_threshold.py} and supplement \texttt{NuclearThreshold.lean} cover finite models and selected algebraic steps. They do not formalize the analysis, particularly the ionization comparison, spectral estimates, local Fock comparison or the inputs from the companion manuscripts.
+\end{document}

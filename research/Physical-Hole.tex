@@ -1,0 +1,624 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The physical Coulomb hole at a large atomic nucleus},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The physical Coulomb hole at a large atomic nucleus}{title}
+\noindent{\color{navy}\LARGE\bfseries The physical Coulomb hole at a large\\[3pt]atomic nucleus\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Unrestricted pair integrals, conditioning and a nonzero commutator limit\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. We use the companion drafts \textit{The local quantum state at a large atomic nucleus} (U) and, for the sign statement and a hydrogen kernel identity, \textit{Three exchange sign changes on the nuclear scale} (S). OpenAI Codex assisted with the derivation and checks.
+
+\section{A Coulomb integral over the entire atom}\label{sec:statement}
+
+Use any ground-state ensemble of the nonrelativistic neutral atom with a fixed point nucleus of charge $Z$ and $Z$ electrons of spin $1/2$. Use nuclear coordinates $x=Z x_{\rm ph}$ and energy $Z^2$ in Hartree units, so that
+\[
+ H=-\Delta/2-1/|x|,\qquad
+ \Pi=\one_{\{H<0\}},\qquad
+ \mathcal H=\sum_i H_i+\frac1Z\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+The one-body operators include both spins. For the physical state let $G$ be its scaled one-body matrix, $n$ the spin-summed density and $n_2$ the spin-summed \emph{ordered} pair density. Define
+\begin{equation}
+ X_{\rm pair}(x)=\half\int_{\R^3}
+ \frac{n(x)n(y)-n_2(x,y)}{|x-y|}\dd y,\qquad
+ X_G(x)=\half\int_{\R^3}\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y .
+ \label{eq:pair}
+\end{equation}
+The Hilbert--Schmidt norm here is for the spin matrix. Define $X_\Pi$ similarly. In the first integral the two direct-size contributions can grow even for fixed $x$. The local limit of $n_2$ with both positions bounded leaves open the effect of the other electrons far from the nucleus.
+
+\begin{theorem}[Proposed physical hole limit]\label{thm:pair}
+For every fixed nuclear ball $B$ about zero, uniformly over the physical ensembles,
+\begin{equation}
+ \|e^{2|x|}(X_{\rm pair}-X_\Pi)\|_{C^1(B)}
+ +\|e^{2|x|}(X_{\rm pair}-X_G)\|_{C^1(B)}
+ \le C_B Z^{-1/504}.
+ \label{eq:hole}
+\end{equation}
+In particular the physical correlation contribution $X_{\rm pair}-X_G$, integrated in absolute value over the physical ball $Z^{-1}B$ in physical units, costs at most $C_B Z^{1-1/504}$.
+\end{theorem}
+
+We will apply \eqref{eq:hole} to the zero set of
+\[
+ d_{\rm pair}(x)=X_{\rm pair}(x)-\tfrac34(3/\pi)^{1/3}n(x)^{4/3}.
+\]
+This convention assigns the energy to the first electron position. The pair density comes from the fully interacting state. The exchange functional defined by constrained minimization at zero coupling has a different pair density.
+
+\begin{cor}[Three physical zero surfaces]\label{cor:zeros}
+Using the rational sign calculation of S, for all sufficiently large $Z$ the zero set of $d_{\rm pair}$ on $|x|\le4$ consists of three disjoint $C^1$ radial graphs. On every ray the signs are successively $-,+,-,+$. The graph radii approach the same three constants
+\[
+ r_1\in(17,18)/32,\qquad r_2\in(81,85)/32,\qquad
+ r_3\in(100,106)/32
+\]
+as the pure Coulomb Fock profile in S, with $O(Z^{-1/504})$ errors in $C^1(\mathbb S^2)$.
+\end{cor}
+
+\head{More than one observation.}
+For $X=(x_i,\sigma_i)_{i\le j}$ and $Y=(y_i,\tau_i)_{i\le j}$ let $\Gamma^{(j)}(X,Y)$ be the ordered reduced kernel of trace $(Z)_j$, with spin labels retained. Write
+\[
+ M_{ik}=\Pi(X_i,Y_k),\quad
+ C_{ik}(M)=(-1)^{i+k}\det M_{\widehat i,\widehat k},\qquad
+ \phi_Z(X)=\sum_i|x_i|-\frac1{2Z}\sum_{i<k}|x_i-x_k|.
+\]
+A hat indicates deletion and the empty determinant is one. Write $\phi_\infty$ for the first sum alone. For an additional point $s$ define
+\begin{align}
+ \mathcal C_Z(X,Y;s)
+ &=\int\frac{\sum_\sigma\Gamma^{(j+1)}(X,z\sigma\,;Y,z\sigma)
+                   -n(z)\Gamma^{(j)}(X,Y)}{|s-z|}\dd z,\label{eq:cov}\\
+ \mathcal C_\infty(X,Y;s)
+ &=-\sum_{i,k} C_{ik}(M)\int
+ \frac{\sum_\sigma \Pi(X_i,z\sigma)\Pi(z\sigma,Y_k)}{|s-z|}\dd z.
+ \label{eq:limit}
+\end{align}
+Here $z\sigma=(z,\sigma)$.
+
+\begin{theorem}[Proposed field limit]\label{thm:field}
+For every fixed $j\ge1$, on compact sets in all $6j+3$ positions including coincidences,
+\begin{equation}
+ \left\|e^{\phi_Z(X)+\phi_Z(Y)}\mathcal C_Z
+    -e^{\phi_\infty(X)+\phi_\infty(Y)}\mathcal C_\infty\right\|_{C^1}
+ \le C Z^{-\delta_j},\qquad \delta_j=\frac1{72(3j+4)}.
+ \label{eq:field}
+\end{equation}
+\end{theorem}
+
+For $X=Y$ with distinct position-spin pairs one can divide by $\Gamma^{(j)}(X,X)$, which is bounded below on fixed compact subsets of this set for large $Z$ by U, \S8. This gives the difference between the mean Coulomb potential of the remaining electrons after detection and the unconditioned mean potential. The limiting difference is the negative potential of the projection onto the span of the $j$ evaluation vectors $\Pi(\cdot,X_i)$, since the cofactors divided by the determinant give the transposed inverse. The normalized difference converges in $C^1$ with the same power. The determinants or minors in this result concern \emph{conditional} charges. The unconditioned potential itself need not remain bounded.
+
+Section~\ref{sec:response} uses the off-diagonal case of \eqref{eq:field} to compute the limit of $Z[H,G]$. Its nonvanishing will give a lower bound $c_B/Z$ on the trace distance between local quantum states on any fixed nuclear ball of positive radius. This identifies an order-$Z^{-1}$ correction in concrete one-body measurements.
+
+\section{Reference Hamiltonian and annular traces}\label{sec:trace}
+
+From U, \S5, choose a Hartree minimum $G_*$ with $0\le G_*\le1$, $\Tr G_*\le Z$. Take a rotation average of a minimum, which is again a minimum by convexity. Only this auxiliary matrix is averaged. Write
+\[
+ \widetilde H=H+V,\qquad V=Z^{-1}\rho_{G_*}*|\cdot|^{-1}-\mu,\qquad
+ Q=\one_{\{\widetilde H<0\}},\qquad J=1-Q,
+\]
+where $\mu\le0$ is its chemical potential. We use
+\begin{equation}
+ 0\le V\le C Z^{-2/3},\quad
+ -r^{-2}\le V'(r)\le0,\quad
+ \Tr Q\le Z,\quad
+ e=\Tr |\widetilde H|\big(Q(1-G)Q+JGJ\big)\le C Z^{-1/3}.
+ \label{eq:reference}
+\end{equation}
+The derivative bounds follow directly from Newton's formula and the trace bound on $G_*$. All other assertions are in the indicated variational argument. These estimates have no logarithmic exchange input.
+
+On a nuclear annulus $S\le |x|\le2S$ with $1\le S\le c_0 Z^{2/3}$, pass to lengths $S$ and energy $1/S$. Use $r=|x|/S$ in this section. Write
+\begin{equation}
+ P=S\widetilde H=-\lambda^2\Delta/2+U(r),\qquad
+ \lambda=S^{-1/2},\quad U(r)=-1/r+ S V(Sr) .
+ \label{eq:P}
+\end{equation}
+Choose $c_0$ small and fixed. On $1/2\le r\le4$ we have
+\begin{equation}
+ |U|+|U'|\le C,\qquad 2U+rU'\le-c<0
+ \label{eq:turn}
+\end{equation}
+by \eqref{eq:reference}. In particular no uniform higher derivatives of $V$ will be needed. Below $\chi$ denotes the indicator of $1\le r\le2$ and $\ell=1+\log Z$.
+
+\begin{lemma}[Local trace estimates]\label{lem:trace}
+For all the indicated annuli,
+\begin{align}
+ \Tr\chi\one_{\{P\le d\}}\chi&\le C\lambda^{-3}(1+d)^{3/2}
+                       &&(d\ge0),\label{eq:high}\\
+ \Tr\chi\one_{\{|P|\le d\}}\chi&\le C\ell\,\lambda^{-3}d
+                       &&(\lambda\le d\le1).
+ \label{eq:near}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:high} let $E=\one_{\{P\le d\}}$, and let $A,A'$ be nested fixed-size annuli between the two endpoints in \eqref{eq:turn}, separated by $\alpha\le1$. Let $\eta$ be a cutoff on $A'$ equal to one on $A$, with gradient $O(1/\alpha)$. Write $m(A)=\Tr\one_A E\one_A$. For each fixed $Z,d$ these traces are finite by the $L^2$ to $H^2$ bound for bounded spectral bands as in U. The operator is bounded below for fixed parameters. The local energy identity gives
+\[
+ \Tr(-\Delta)\eta E\eta
+ \le C\big(\lambda^{-2}(1+d)+\alpha^{-2}\big)m(A').
+\]
+For example, test on each band vector with its product by $\eta^2$, sum and use $\Tr E\eta^2 E P\le d\Tr E\eta^2 E$. The trace on the left of this last inequality is defined by the two Hilbert--Schmidt factors $\eta E$ and $\eta E P$. The positive-contraction kinetic inequality in U, \S5, and H\"older on $A$ give
+$m(A)^{5/3}\le C\lambda^{-2}(1+d)\alpha^{-2}m(A')$. Iterate with gaps proportional to $2^{-i}$. Since $\sum_{i\ge1}(3/5)^i=3/2$ and $\sum_i i(3/5)^i<\infty$, the terminal finite trace disappears and \eqref{eq:high} follows. The same argument permits fixed enlargements.
+
+\head{A bounded annulus with Dirichlet conditions.}
+Let $P_D$ be the Dirichlet operator on $1/2<r<4$, and $N_D(t)$ the number of its eigenvalues in $[-t,t]$. We claim
+\begin{equation}
+ N_D(t)\le C\ell\,\lambda^{-3}t\qquad(\lambda\le t\le1).
+ \label{eq:dirichlet}
+\end{equation}
+The total number below $s\ge0$ is at most $C\lambda^{-3}(1+s)^{3/2}$ by comparison with a containing cube, since $U$ is bounded. Thus it suffices to treat $t,\lambda$ smaller than a fixed constant. In angular sector $l\ge0$, the radial equation with the factor $1/r$ removed has effective potential
+\[
+ U_l=U+\lambda^2 l(l+1)/(2r^2).
+\]
+Only $l\le C/\lambda$ contribute, by the centrifugal term. For these $l$, $|U_l|+|U_l'|\le C$. Moreover $2U_l+rU_l'=2U+rU'$ so for $|U_l|\le c/4$ we have $U_l'\le-c/8$. Thus in the range of energies close to zero the allowed interval can have at most one turning point, and it is simple.
+
+For one angular sector, let $n_l(E)$ count Dirichlet levels below $E$ without multiplicity. Uniformly for $|E|\le c/8$,
+\begin{equation}
+ n_l(E)=\frac1{\pi\lambda}\int_{1/2}^4\sqrt{2(E-U_l)_+}\dd r
+          +O(1+|\log\lambda|).
+ \label{eq:prufer}
+\end{equation}
+Here are details of the elementary phase count. Solve the radial equation with $u(1/2)=0$, $u'(1/2)=1$. The number of zeros up to $4$ counts the eigenvalues up to a possible endpoint difference of one. Indeed the continuous angle of $(\lambda u',u)$ starting at zero crosses multiples of $\pi$ in the increasing direction. Its value at $4$ increases strictly with $E$, with derivative
+\[
+ \frac{2\int_{1/2}^4 u^2\dd r}{\lambda(u(4)^2+\lambda^2u'(4)^2)}
+\]
+by the Wronskian identity. Below the whole potential that angle stays in the first quadrant. Each multiple at the right endpoint is a Dirichlet eigenvalue.
+
+The forbidden interval has at most one zero, by testing the equation between any two. Where $0<E-U_l<\lambda$, the length is $O(\lambda)$ by the derivative bound. Comparison with constant wave number $\sqrt{2\lambda}$ gives $O(1)$ zeros there, also by the one-dimensional Dirichlet inequality between consecutive zeros. The phase integral over this part divided by $\lambda$ is bounded. On the remaining allowed interval put $k=\sqrt{2(E-U_l)}$, $u=A\sin\theta$, $\lambda u'=k A\cos\theta$. Then
+\[
+ \theta'=k/\lambda+(k'/2k)\sin(2\theta),\qquad
+ \int |k'|/k\dd r\le C(1+|\log\lambda|).
+\]
+For the integral use monotonicity where $k$ is small and the uniform derivative bound away from small $k$. The zeros are still the increasing crossings of multiples of $\pi$. This proves \eqref{eq:prufer}. The action integral there is Lipschitz in $E$ with a uniform constant. Indeed $\int_{U_l<E}(E-U_l)^{-1/2}\dd r$ is bounded by the simple turning estimate. Subtract the two counts at $t,-t$ and sum with the multiplicities $2(2l+1)$, including spin. This gives \eqref{eq:dirichlet}.
+
+\head{Returning to the whole space.}
+Take a fixed smooth cutoff $\eta$ supported in the Dirichlet annulus and equal to one on the support of $\chi$. For $E=\one_{\{|P|\le d\}}$, $d\ge\lambda$, $d\le1$, one has
+\[
+ \|P_D\eta E\|\le C(d+\lambda)\le C' d .
+\]
+Indeed commute $\eta$ through $P$ and use $\|\eta'\lambda\nabla E\|\le C$ for a cutoff on its derivatives, by the same local energy test on individual unit band vectors. For normalized Dirichlet eigenvectors $v_i$ with eigenvalues $E_i$ this yields $\|E\eta v_i\|\le C\min(1,d/|E_i|)$, interpreted by the first bound at zero. Sum the squares. The levels within $d$ and the dyadic bands up to order one cost at most $C\ell\lambda^{-3}d$ by \eqref{eq:dirichlet}. The remaining bands cost $C\lambda^{-3}d^2$ by the cube bound. This proves \eqref{eq:near}, also for a window meeting the continuous spectrum.
+\end{proof}
+
+\section{Fluctuations of a distant field}\label{sec:variance}
+
+For a real measurable multiplier $\varphi$ define the centered one-body sum on Fock space by
+\[
+ M_\varphi=\mathrm d\Gamma(\varphi)-\Tr G\varphi .
+\]
+The centering is always at the \emph{original} $Z$-particle state, including when $M_\varphi$ acts after particle removal. We use a unit purification $\Psi$ of the physical ensemble. In this section
+\begin{equation}
+ |\nabla^k\varphi(x)|\le (1+|x|)^{-1-k},\qquad k=0,1,2 .
+ \label{eq:class}
+\end{equation}
+Fixed constants on the right are allowed by scaling. This includes the spatial tail of the Coulomb potential with its pole varying in a fixed smaller ball, and its first pole derivatives.
+
+\begin{prop}\label{prop:fluct}
+Uniformly for the class \eqref{eq:class},
+\begin{equation}
+ \|M_\varphi\Psi\|\le C\ell^4 .
+ \label{eq:fluct}
+\end{equation}
+\end{prop}
+
+\begin{proof}
+The core $|x|\le2$ costs a constant by the second count moment of U, \S6. We treat the annuli of Section~\ref{sec:trace} and the remaining large distances separately.
+
+\head{Annular estimate.}
+For any real measurable $W$ on the scaled annulus with $|W|\le\chi$, we claim
+\begin{equation}
+ \|M_W\Psi\|\le C\ell^3\lambda^{-2}=C\ell^3 S .
+ \label{eq:annulus}
+\end{equation}
+We give the band argument explicitly, adapting the choice of particle or hole in \textit{Particle--hole estimates for the correlation energy of neutral atoms}, \S\S4,7. In annular units the energy cost is
+\[
+ e_S=S e\le C S Z^{-1/3}\le C\lambda^{-1}.
+\]
+Since the mean minimizes the squared norm after subtraction of a scalar, subtract $\Tr QW$. Split at $Q+J=1$. On $QWQ$ use the hole matrix $Q(1-G)Q$ transposed in a basis of $Q$. Indeed exchanging creation and annihilation in this finite-dimensional space gives
+\[
+ \mathrm d\Gamma(QWQ)-\Tr QW=-\mathrm d\Gamma_{\rm hole}((QWQ)^{\mathsf T}).
+\]
+On $JWJ$ use particles.
+
+For two spectral bands $X,Y$ the choices
+\begin{align}
+ \|\mathrm d\Gamma(XWY)\Psi\|^2
+ &\le(\Tr\chi X\chi)\Tr\chi Y GY\chi,\label{eq:particle}\\
+ \|\mathrm d\Gamma(XWY)\Psi\|^2
+ &\le(\Tr\chi Y\chi)\Tr\chi X(1-G)X\chi
+                       \qquad (XY=0)\label{eq:holechoice}
+\end{align}
+hold whenever the first trace on the right is finite. For the first, expand $XWY=X\chi W Y$ using a basis between the two factors, and apply Cauchy--Schwarz with the norm bound on each creator and the expected particle norm on each annihilator. For the second move the creator to the right first. The contraction vanishes because $YX=0$. Now take the annihilator norm and the expected hole norm. The bound $W^2\le\chi$ suffices for both choices. Basis truncations converge strongly after the one-body sum on fixed particle number. In the negative diagonal block \eqref{eq:particle} applies in hole variables, transposing the factors and reversing their order. For transposed multipliers the same trace bounds follow by transposing back.
+
+There is also an orientation estimate. For $B=XWY$, the reversed block costs in squared norm at most the forward bound plus
+\begin{equation}
+ \Tr G BB^*\le\Tr\chi X G X\chi\le\Tr\chi X\chi ,
+ \label{eq:reverse}
+\end{equation}
+by $[\mathrm d\Gamma(B),\mathrm d\Gamma(B^*)]=\mathrm d\Gamma(BB^*-B^*B)$ and $W Y W\le\chi$. This holds also in hole variables.
+
+Partition each sign into a near band of magnitude at most $\lambda$, dyadic bands up to one, and a final band of magnitudes above one. Assign a final band scale one. Use the orientation with a bounded smaller end $X$ at the first trace in \eqref{eq:particle} or \eqref{eq:holechoice}. In a cross pair take the negative-to-positive and positive-to-negative blocks together. Estimate $QWJ$ using whichever of the two inequalities has the local trace at the smaller end. Its reverse costs in addition at most $\Tr\chi Q\chi$ by \eqref{eq:reverse}. In ties with the unbounded positive end always put the local trace on the other side. Within a single sign use \eqref{eq:particle} or its hole version and \eqref{eq:reverse}.
+
+When both magnitudes are at most $\lambda$, each trace is at most $C\ell\lambda^{-2}$ by \eqref{eq:near}. In all remaining pairs except two high positive ends, write $d\ge\lambda$ for the larger scale. The first trace is at most $C\ell\lambda^{-3}d$ by \eqref{eq:near} and \eqref{eq:high}, including deep negative energies for $d=1$. The other trace is a particle or hole cost bounded by $C e_S/d$. Thus the product is at most $C\ell\lambda^{-4}$. The reversal term here costs at most $C\lambda^{-3}$.
+
+For two ends in $P>1$, subdivide at dyadic scales up to
+\[
+ D_*=Z^{2/3}/S\ge1 ,
+\]
+keeping a single remaining tail. If the smaller end is a bounded band of magnitude $D$, use \eqref{eq:high} at that end and the energy estimate at the larger end. This costs at most
+\[
+ C\lambda^{-3}D^{3/2}e_S/D
+ \le C S^{3/2}(S Z^{-1/3})(Z^{1/3}S^{-1/2})=C S^2.
+\]
+For the reversal retain the middle trace of \eqref{eq:reverse}, at most $C e_S/D$. With both ends in $Y=\one_{\{P>D_*\}}$, Cauchy--Schwarz over particles gives the bound $Z\Tr G(YWY)^2\le Z e_S/D_*\lesssim S^2$. Thus all squared costs are at most $C\ell^2 S^2$. Summing the norms over $O(\ell^2)$ pairs proves \eqref{eq:annulus}. Applying it with the factor $1/S$ in \eqref{eq:class} and adding over dyadic annuli costs $C\ell^4$.
+
+\head{Large distances via the particle counts.}
+The annular argument can stop at any radius comparable with $Z^{2/3}$ below its fixed endpoint, leaving a smooth outer part $\varphi_\infty$ supported in $|x|\ge L$, $L\asymp Z^{2/3}$, satisfying \eqref{eq:class} up to a fixed constant. We prove
+\[
+ \|M_{\varphi_\infty}\Psi\|\le C .
+\]
+For a ball $B(z,t)$ write $N_{z,t}$ for its count, $m=\EE N_{z,t}$, and
+\[
+ D_{z,t}=m^2-\EE N_{z,t}(N_{z,t}-1)=m-\Var N_{z,t}.
+\]
+The positive part integrates to at most $C Z^{2/3}$ in $\dd z\dd t/t^5$ by U, \S5, using $\min(m^2,m)$ and the kinetic inequality. The full integral is nonnegative by the ball representation of the Coulomb kernel and $\langle\sum_{i<j}|x_i-x_j|^{-1}\rangle\le D(n)$, where $D(n)$ is the direct energy including $1/2$. Indeed the rounding argument of U applied to $G$ gives a trial energy at most the Hartree value of $G$ with unchanged expectation of the one-body terms. Therefore $\int|D_{z,t}|\dd z\dd t/t^5\lesssim Z^{2/3}$. With $T=Z^{1/3}$ it follows that
+\begin{equation}
+ \int_{t\ge T}\Var N_{z,t}\frac{\dd z\dd t}{t^5}
+ \le C(Z/T+Z^{2/3})\lesssim Z^{2/3}.
+ \label{eq:counts}
+\end{equation}
+
+For the random centered measure $\nu=\sum_i\delta_{x_i}-n$ use the Fourier convention with phase $-i p\cdot x$. Plancherel in $z$ and the ball transform at $q=|p|$ give
+\[
+ \int \frac{\EE|\widehat\nu(p)|^2}{q^2+T^2 q^4}\dd p\lesssim Z^{2/3}.
+\]
+Indeed the squared multiplier integrated over $t\ge T$ is
+\[
+ \frac{16\pi^2}{q^2}\int_{qT}^\infty
+                 \frac{(\sin s-s\cos s)^2}{s^5}\dd s
+ \gtrsim \frac1{q^2(1+q^2 T^2)} .
+\]
+For a bounded lower limit use a fixed interval above it. For a large one restrict to the portion of the next doubled interval with $|\cos s|\ge1/2$, of length comparable to the lower limit. Cauchy--Schwarz and \eqref{eq:class} now bound the outer variance by
+\[
+ C Z^{2/3}\big(\|\nabla\varphi_\infty\|_2^2+
+                  T^2\|\nabla^2\varphi_\infty\|_2^2\big)
+ \le C Z^{2/3}(L^{-1}+T^2 L^{-3})\le C.
+\]
+One may truncate smoothly at infinity and then pass to the limit by the derivative bounds and uniform convergence at fixed particle number. This proves \eqref{eq:fluct}.
+\end{proof}
+
+\section{The field in a state with specified positions}\label{sec:weighted}
+
+As in U take a purification and define the column
+\[
+ F_j(X)=\sqrt{(Z)_j}\,\Psi(X,\cdot).
+\]
+We include all spins of the first $j$ electrons in its Hilbert space when taking norms, and take specific components for scalar products. Put $F_j^\sharp=e^{\phi_Z(X)} F_j$. We use the uniform bound in $C^{1,1/2}_{\loc}$ for $F_j^\sharp$ proved in U, \S7. With $M_\varphi$ acting on the remaining $Z-j$ particles, we need the following additional fact.
+
+\begin{lemma}\label{lem:weight}
+For every fixed $j$ and compact set of the positions,
+\begin{equation}
+ \|M_\varphi F_j^\sharp(X)\|\le C_j\ell^{3j+4}
+ \label{eq:weight}
+\end{equation}
+for the fields in \eqref{eq:class}. The constant can depend on the compact set.
+\end{lemma}
+
+\begin{proof}
+First, the second moment of the count on \emph{any} unit cube is bounded uniformly in the centre and $Z$. Indeed the estimate of U, \S6, for nested cubes $D,D'$ at gap $\alpha\le1$,
+\[
+ \EE(1+N_D)^{q+5/3}
+    \le C(q+1)^2\alpha^{-2}\EE(1+N_{D'})^{q+1},
+\]
+uses only $\mathcal H-E\ge-\Delta_i/4-C$ on the space antisymmetric in the other particles. Here $E$ denotes the scaled ground energy. No location enters this bound. Taking $q=0$ and using Jensen gives the same iteration as for \eqref{eq:high} with $\lambda=1,d=0$. The terminal mean is bounded by $Z+1$ before iteration to infinity at each fixed $Z$. This proves the uniform first bound and then the second by $q=0,1/3$ on two more nested cubes.
+
+Use the two real multipliers $B_1=M_\varphi$, $B_2=(\sum_{k>j}w(x_k)^2)^{1/2}$ on the remaining particles, where $w(y)=(1+|y|^2)^{-1}$. Both are symmetric there. They satisfy
+\begin{equation}
+ \sum_{a=1}^2\sum_{k>j}|\nabla_k B_a|^2\le C B_2^2
+ \label{eq:weights}
+\end{equation}
+by \eqref{eq:class} and $|\nabla w|\le C w$. Put $g(X)^2=\sum_a\|B_a F_j(X)\|^2$. On a fixed ball $K$ containing the desired positions with room to spare,
+\begin{align*}
+ \int_{K^j} g(X)^2\dd X
+ &\lesssim_j\EE(1+N_K)^j
+ \left(1+\left|\sum_{k=1}^Z\varphi(x_k)-\Tr G\varphi\right|^2+
+                      \sum_{k=1}^Z w(x_k)^2\right)\\
+ &\lesssim_j \ell^{6j+8}.
+\end{align*}
+For the first line sum over all ordered labels in $K$ and use boundedness of the $j$ removed terms. For the second, U, \S6, gives a bounded exponential moment of $N_K^{1/6}$. For the centered sum squared use \eqref{eq:fluct} on $N_K\le C\ell^6$ and the trivial $4Z^2$ above, with $C$ large. For the last term sum over unit cubes, using the uniform second moment, Cauchy--Schwarz and summability of the local suprema of $w^2$.
+
+\head{A weighted subsolution.}
+Write $H'=\mathcal H_{\rm rest}-E\ge0$ on the remaining antisymmetric space, by adding distant particles to trial functions. The equation in the specified positions is
+\[
+ (-\Delta_X/2+H')F_j=(U_j-W_j)F_j,\qquad
+ U_j=\sum_{i\le j} |x_i|^{-1},
+\]
+where $W_j\ge0$ contains all scaled repulsions involving a specified position. The $B_a$ commute with these multiplication terms. At fixed $Z$ the kinetic product rule gives
+\[
+ \Re\langle B_a F_j,B_a H'F_j\rangle
+ =\langle B_a F_j,H' B_a F_j\rangle
+    -\half\sum_{k>j}\|(\nabla_k B_a) F_j\|^2 .
+\]
+The first term is nonnegative since $B_a$ is symmetric. Using the equation for the vector with the two components $B_aF_j$, \eqref{eq:weights} and the norm subsolution inequality yields
+\[
+ \Delta_X g\ge-(2U_j+C)g
+\]
+in distributions. More explicitly, differentiate $(g^2+\eps^2)^{1/2}$, discard the nonnegative gradient terms, and pass to $\eps=0$. The total negative cutoff cost is at most $C\|B_2 F_j\|^2$ before division. All multipliers and their first derivatives are bounded for each fixed $Z>j$, so the form tests and norm regularization apply as in U.
+
+For $v=e^{\phi_\infty}g$ the inequality is
+$\dv(e^{-2\phi_\infty}\nabla v)\ge-(j+C)e^{-2\phi_\infty}v$.
+The local $L^2$ to supremum argument of U, \S7, applies with the additional variable factor $e^{\sqrt{j+C}\,s}$. The coefficient is uniformly elliptic on fixed sets. This proves \eqref{eq:weight} from the local integral just obtained, using continuity of the columns at fixed $Z$.
+\end{proof}
+
+\section{Replacing all detected positions by occupied modes}\label{sec:replace}
+
+For $p(x,\sigma)=\Pi(\cdot\,;x,\sigma)$ put
+\[
+ A_X=a(p(X_j))\cdots a(p(X_1)),\qquad
+ A_X^\sharp=e^{\phi_\infty(X)}A_X .
+\]
+The one-particle vector $p^\sharp(x,\sigma)=e^{|x|}p(x,\sigma)$ is uniformly $C^{1,1/2}$ with values in $L^2$ on fixed compact sets by U, \S8. Thus $A_X^\sharp$ has the same local regularity in operator norm, by the canonical anticommutation relations. All creation and annihilation operators below act with the purifying degrees of freedom left unchanged.
+
+\begin{lemma}\label{lem:replace}
+For every fixed $j$ and compact position range,
+\begin{align}
+ \|F_j^\sharp(X)-A_X^\sharp\Psi\|_{C_X^1}
+ &\le C_j Z^{-\beta_j},\qquad \beta_j=\frac1{18(3j+2)},\label{eq:replace}\\
+ \|a^*(p^\sharp(x,\sigma))\Psi\|_{C_x^1}
+ &\le C Z^{-\beta_1}.
+ \label{eq:holes}
+\end{align}
+In the first line take the specified spin component of $F_j^\sharp$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be the indicator of a fixed larger ball. By U, Theorem~1,
+\[
+ \Tr D\big(\Pi(1-G)\Pi+(1-\Pi)G(1-\Pi)\big)D\le C Z^{-1/6}.
+\]
+Consequently, for $f$ supported in the ball,
+\[
+ \|a((1-\Pi)f)\Psi\|+\|a^*(\Pi f)\Psi\|
+ \le C Z^{-1/12}\|f\|_2 .
+\]
+Smear the uncorrected $F_j$ in each position against a unit-integral smooth bump of radius $\rho$ in that ball. This gives the ordered string of annihilators with the $j$ bump functions including their spin labels. Replace one annihilator at a time by its projection onto $\Pi$. Anticommute the difference to the extreme right and apply the preceding estimate, using the operator norms of all other annihilators. The error is bounded by
+$C_j Z^{-1/12}\rho^{-3j/2}$.
+
+Both uncorrected columns have uniformly Lipschitz dependence on their positions on bounded sets, by their corrected $C^{1,1/2}$ bounds and the cusp factors. Thus removing the averages costs $O_j(\rho)$. Multiplying by the respective corrections costs a bounded factor and an additional error $O_j(Z^{-1})$ since $\phi_Z-\phi_\infty=O_j(Z^{-1})$ there. Use
+$\rho=Z^{-1/(6(3j+2))}$. The uniform corrected $C^{1,1/2}$ bounds and differences at distance $\rho^{2/3}$ give the first assertion. The same one-mode argument with a creator gives \eqref{eq:holes}.
+\end{proof}
+
+\head{The centered field on a projected string.}
+Let the superscript $\sharp$ on a factor $p$ continue to mean the multiplication by its own $e^{|x|}$. Each projected string and each of its first derivatives is a sum of products of annihilators in uniformly bounded $L^2$ vectors. In particular
+\begin{equation}
+ \|M_\varphi A_X^\sharp\Psi\|+
+ \|M_\varphi(\nabla_X A_X^\sharp)\Psi\|\le C_j\ell^4
+ \label{eq:fieldprojected}
+\end{equation}
+by \eqref{eq:fluct} and $[M_\varphi,a(u)]=-a(\varphi u)$. For $\varphi$ in \eqref{eq:class}, \eqref{eq:weight}, \eqref{eq:replace} and \eqref{eq:fieldprojected} give
+\begin{equation}
+ \langle F_j^\sharp(Y),M_\varphi F_j^\sharp(X)\rangle
+ =\langle A_Y^\sharp\Psi,M_\varphi A_X^\sharp\Psi\rangle
+             +O_{C^1_{X,Y}}(\ell^{3j+4}Z^{-\beta_j}).
+ \label{eq:replace-field}
+\end{equation}
+For example in the $X$ derivative, first replace the differentiated column, leaving $M_\varphi$ on the undifferentiated physical column by self-adjointness. Then replace the latter column, with $M_\varphi$ acting on the projected derivative. The $Y$ derivative uses the opposite order. No weighted bound on a differentiated physical column is required.
+
+\head{Contraction and its sign.}
+Define $M^\varphi_{ik}=\langle p(X_i),\varphi p(Y_k)\rangle$. We claim
+\begin{align}
+ \langle A_Y^\sharp\Psi,M_\varphi A_X^\sharp\Psi\rangle
+ &=-e^{\phi_\infty(X)+\phi_\infty(Y)}
+                 \sum_{i,k} C_{ik}(M) M^\varphi_{ik}
+      +O_{C^1_{X,Y}}(\ell^4 Z^{-\beta_1}) .
+ \label{eq:cofactors}
+\end{align}
+Here the inner product is conjugate linear in the first variable and the hydrogen kernel is real in the position-spin basis. To verify the formula, commute the field to the right in $M_\varphi A_X^\sharp\Psi$. The first term is $A_X^\sharp M_\varphi\Psi$. Order $(A_Y^\sharp)^* A_X^\sharp$ with all annihilators to the left of all creators. The fully contracted term is a scalar times $\langle\Psi,M_\varphi\Psi\rangle=0$. In every remaining term the leftmost annihilator can be put on the bra as a creator in one of the vectors $p^\sharp(X_i)$. This costs $C Z^{-\beta_1}$ by \eqref{eq:holes}, with at most $C_j\ell^4$ for the remaining factors.
+
+Each commutator term has a minus sign and replaces exactly one $p^\sharp(X_i)$ by $\varphi p^\sharp(X_i)$. Fully contracting with the $Y$ string gives the determinant with row $i$ replaced, including the two scalar cusp factors. This is the cofactor sum in \eqref{eq:cofactors}, by expansion in that row. In this calculation an uncontracted term always has a rightmost creator from a $Y$ vector. Apply \eqref{eq:holes} there. This choice avoids requiring a small hole norm for the multiplied vector. Differentiating either string uses exactly the same reasoning since \eqref{eq:holes} includes the first derivatives. This proves \eqref{eq:cofactors}.
+
+\section{The Coulomb pole and the physical hole}\label{sec:assemble}
+
+Fix the position compact set in Theorem~\ref{thm:field}. Choose a smooth $0\le\zeta\le1$ of compact support equal to one on a ball containing all the points $s$ with a margin of one. On the outer part use the field
+\[
+ \varphi_s(z)=(1-\zeta(z))/|s-z|.
+\]
+It and its first $s$ derivatives satisfy \eqref{eq:class} up to fixed constants. The outer part of the corrected \eqref{eq:cov} is exactly the left side of \eqref{eq:replace-field} with this multiplier. Indeed, after the ordered annihilation string, $\mathrm d\Gamma(\varphi_s)$ counts the remaining electrons and the centering subtracts the unconditional integral against $n$. Thus \eqref{eq:replace-field} and \eqref{eq:cofactors} prove \eqref{eq:field} on the outer part with error $O_{C^1}(\ell^{3j+4} Z^{-\beta_j})$.
+
+On the compact part with numerator $\zeta$, apply the corrected kernel estimate of U, Theorem~2 and \S7, at orders $1,j,j+1$. In particular, removing the two additional cusp factors at the position $z$ in the $(j+1)$-particle term leaves the factor
+\[
+ \exp\left(-2|z|+\frac{1}{2Z}\sum_{i\le j}
+                        (|x_i-z|+|y_i-z|)\right).
+\]
+Its difference from $e^{-2|z|}$ is $O(Z^{-1})$ on the integration domain, including first $X,Y$ derivatives almost everywhere. In the limit the last row and column of the $(j+1)$-particle determinant contribute the product of $n_\Pi(z)$ with the $j$-particle determinant after spin summation, and the negative cofactor terms in \eqref{eq:limit}. The product cancels the subtracted density term.
+
+The singular factors to be integrated are bounded by $C(|s-z|^{-1}+|s-z|^{-2})$ for the value and first derivatives. Their integrals over small balls around the pole tend to zero uniformly in its position. The derivatives of the retained distance factors in $X,Y$ are continuous except at finitely many $z$ for each fixed configuration. Dominated convergence off the pole and the uniform small-ball bound therefore give continuous first derivatives for the integral, including all coincidences. Its error is $O(Z^{-\delta_j})$ by the exponent of U at order $j+1$. Since $\beta_j>\delta_j$, this proves Theorem~\ref{thm:field}. \hfill$\square$
+
+\head{Exchange and correlation at the nucleus.}
+For $j=1$ take $X=Y=(x,\sigma)$, $s=x$ and sum over $\sigma$ in \eqref{eq:cov}. The result is $-2X_{\rm pair}(x)$ and the limiting expression is $-2X_\Pi(x)$. This proves the first estimate in \eqref{eq:hole}. For the second, U, \S9, gives $\int_B|X_G-X_\Pi|\le C_B Z^{-1/12}$. As in S, \S7, the corrected functions $e^{2|x|}X_G,e^{2|x|}X_\Pi$ have bounded $C^{1,1/2}$ norms on fixed balls. Briefly, the corrected kernel rows are $C^{1,1/2}$ in $x$ with values in global $L_y^2$ by the column estimate and the Pauli bound on the Gram operator. They have the same $x$ control pointwise for bounded $y$. Differentiating the Coulomb weight in the bounded region gives a locally integrable kernel whose $L^1$ translation difference over a bounded set is $O(\rho(1+|\log\rho|))$ at separation $\rho$. The exterior weights have bounded derivatives there. These bounds justify the claimed regularity. On a smaller ball the $L^1$ error yields a supremum error $O(Z^{-1/48})$ by Lipschitz continuity and then a gradient error $O(Z^{-1/144})$ by first differences. Use fixed enlargements throughout. This proves Theorem~\ref{thm:pair}. The change to physical units in its last statement multiplies the density by $Z^4$ and the volume element by $Z^{-3}$. \hfill$\square$
+
+\head{Zero surfaces.}
+By U, Theorem~2 at $j=1$, $e^{2|x|}n$ converges on fixed balls in $C^1$ to $e^{2|x|}n_\Pi$ with an error $O(Z^{-1/288})$. The limiting density is bounded below on each such ball by the first shell. Thus the same bound applies to taking the $4/3$ power after correction. Consequently $d_{\rm pair}$ converges uniformly to the profile of S on $[0,4]$ in radius and all directions, with error $O(Z^{-1/504})$, and in $C^1$ on any annulus away from zero there. The four fixed-sign intervals of S, \S5, retain their signs on every ray. In the three remaining intervals the radial derivatives preserve strict signs and lower bounds in magnitude. There is exactly one zero on each such interval on each ray. The implicit function theorem and the vanishing of the limiting angular derivatives give Corollary~\ref{cor:zeros}. In particular the two negative masses on this range have power errors relative to the two values enclosed by S. \hfill$\square$
+
+\section{A first-order commutator at the nucleus}\label{sec:response}
+
+Use the potentials with the value at zero subtracted,
+\[
+ V_Z(x)=\int n(z)\left(\frac1{|x-z|}-\frac1{|z|}\right)\dd z,\qquad
+ V_\infty(x)=\int n_\Pi(z)\left(\frac1{|x-z|}-\frac1{|z|}\right)\dd z .
+\]
+Define a kernel on the two spin indices, written as a matrix in the next display, by
+\begin{equation}
+ \mathcal B(x,y)=(V_\infty(x)-V_\infty(y))\Pi(x,y)
+ -\int\left(\frac1{|x-z|}-\frac1{|y-z|}\right)\Pi(x,z)\Pi(z,y)\dd z .
+ \label{eq:response}
+\end{equation}
+All these expressions use ordinary integrals. In the notation of Hartree and exchange, $\mathcal B$ is the commutator of the renormalized direct minus exchange field with $\Pi$, defined here by its displayed kernel.
+
+\begin{theorem}[Proposed commutator limit]\label{thm:commutator}
+The distributional commutator $[H,G]$ has a continuous representative and on every fixed compact position range
+\begin{equation}
+ \left\| e^{|x|+|y|}\big(Z[H,G](x,y)+\mathcal B(x,y)\big)
+       \right\|_{C^1}\le C Z^{-1/504}.
+ \label{eq:commutator}
+\end{equation}
+For one spin let $P_0$ denote the hydrogenic negative projection and $p(s)=P_0(0,z)$ for $|z|=s$. For the same spin at both endpoints, as $r=|y|\downarrow0$,
+\begin{equation}
+ \mathcal B(0,y)=b_0 r^2+O(r^{5/2}),\qquad
+ b_0=\frac{4\pi}3\left(p(0)^2-\int_0^\infty p(s)^2\dd s\right)>0 .
+ \label{eq:b0}
+\end{equation}
+Consequently, for every fixed open ball $B$ about the origin of positive radius, the local Fock states of U satisfy
+\begin{equation}
+ \|\omega_\Psi^B-\omega_\Pi^B\|_1\ge c_B/Z
+ \qquad\text{for all sufficiently large }Z .
+ \label{eq:lower}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\head{The direct field.}
+Uniformly for $S\ge1$,
+\begin{equation}
+ \int_{S\le |x|\le2S}(n+n_\Pi)\dd x\le C S^{3/2}.
+ \label{eq:mass}
+\end{equation}
+For $\Pi$ use the proof of \eqref{eq:high} at level zero with pure Coulomb potential, which is valid on all these annuli. For the physical state the same local kinetic estimate follows by testing the ground equation with a one-particle cutoff squared, dropping the repulsion with that particle and using $\mathcal H_{\rm rest}\ge E$ in the remaining variables. In units of $S,1/S$ the potential of the specified particle in this lower bound is just $-1/r$ on the unit annulus. Summing over particles gives
+$\Tr(-\Delta)\eta G\eta\lesssim (\lambda^{-2}+\alpha^{-2})\int_{A'} n$ in those coordinates. The identical iteration proves \eqref{eq:mass}. In particular both potential differences converge absolutely.
+
+We claim on each fixed ball that
+\begin{equation}
+ \|V_Z-V_\infty\|_{C^1}\le C Z^{-1/288}.
+ \label{eq:potential}
+\end{equation}
+Use the density bound of U, Theorem~2, on a fixed enlargement, since the pole and its first derivatives are locally integrable. Outside, both the subtracted kernel and its first derivatives are $O(|z|^{-2})$. On dyadic annuli up to radius $Z^{2/15}$ the local defect of U and its cross-block estimate yield
+\[
+ \int_{S\le |z|\le2S}|n-n_\Pi|\dd z
+ \le C\big(Z^{-1/6}S^{5/4}+Z^{-1/12}S^{11/8}\big).
+\]
+Use the bound on the ball of radius $2S$ while $2S\le Z^{2/15}$, and \eqref{eq:mass} in the cross term. Both powers are summable after multiplication by $S^{-2}$. For larger radii use \eqref{eq:mass} directly, costing $O(Z^{-1/15})$. This proves \eqref{eq:potential}.
+
+\head{Stationarity.}
+Subtract the many-body wave equation and its conjugate in the first variable, integrating the remaining variables. With spin labels at $x,y$ suppressed this gives
+\[
+ Z[H,G](x,y)=-(V_Z(x)-V_Z(y))G(x,y)
+             -\mathcal C_Z(x,y;x)+\mathcal C_Z(x,y;y)
+\]
+at $j=1$. The identity holds in distributions by testing the one-body commutator against smooth finite-rank kernels, using the ordered pair normalization and Hardy for the interaction terms. The constant subtracted at zero cancels. The right side has the continuous representative given by the preceding estimates. Use \eqref{eq:potential}, U, Theorem~2, and \eqref{eq:field} for the two evaluation maps $s=x,y$. The resulting limit is $-\mathcal B$, which proves \eqref{eq:commutator}.
+
+\head{The coefficient at a pole.}
+By radial symmetry $n_\Pi(z)=2p(0)+O(|z|)$ near zero. Newton's formula therefore gives
+\[
+ V_\infty(0)-V_\infty(y)=\frac{4\pi}3 p(0)r^2+O(r^3).
+\]
+For $s=|z|>0$, $r=|y|$ and $c=\widehat z\cdot\widehat y$, expand the hydrogen row as
+\begin{equation}
+ P_0(z,y)=(1-r)p(s)+r c\,q(s)+O(r^{3/2}),
+ \qquad q(s)=-p(s)-p'(s).
+ \label{eq:row}
+\end{equation}
+The remainder bound holds pointwise for bounded $z$ and in global $L_z^2$ by the corrected column estimate of U. To identify $q$, use the two focal distances $u=s+r-|z-y|$, $v=s+r+|z-y|$ of S, \S2. The kernel there is $\pi P_0=K(u,v)$ with
+\[
+ K(0,2s)=\pi p(s),\quad
+ (K_u+K_v)(0,2s)=-K(0,2s),\quad
+ 2K_v(0,2s)=\pi p'(s) .
+\]
+Differentiate $u,v$ at $r=0$ for fixed $z\ne0$ to get $1+c,1-c$, respectively. This gives \eqref{eq:row}. The functions $p,q$ are bounded at zero and square integrable with measure $s^2\dd s$ by the column estimates.
+
+Put $D_y(z)=1/s-1/|z-y|$. The exchange part before subtraction in \eqref{eq:response} at $x=0$ is $\int D_y(z)p(s)P_0(z,y)\dd z$. The remainder in \eqref{eq:row} contributes $O(r^{5/2})$ since $\|D_y\|_{L^1(|z|\le1)}\le C r$ by translation and $|D_y|\le C r$ outside this ball for small $r$. The radial term gives
+\[
+ (1-r)\int D_y(z)p(s)^2\dd z
+ =(1-r)4\pi\int_0^r (s-s^2/r)p(s)^2\dd s
+ =\frac{2\pi}3 p(0)^2 r^2+O(r^3).
+\]
+For the angular term integrate
+$\int_{\mathbb S^2} c/|s\omega-y|\dd\omega
+ =\frac{4\pi}3\min(s,r)/\max(s,r)^2$, by the substitution $|s\omega-y|$ in the latitude integral. It follows that
+\[
+ \int D_y(z)p(s)\,r c\, q(s)\dd z
+ =-\frac{4\pi}3 r^2\int_0^\infty p(s)q(s)\dd s+O(r^3).
+\]
+Here the region $s<r$ costs $O(r^3)$ by boundedness at zero. We have
+$\int p q=p(0)^2/2-\int p^2$ by \eqref{eq:row} and integration by parts. Indeed $p,p'$ are in $L^2(\dd s)$ and $p$ tends to zero. Combining the direct and exchange terms proves the expression for $b_0$ in \eqref{eq:b0}.
+
+\head{Strict positivity.}
+The shell bound of S, \S2, and the first shell give $p(0)=\zeta(3)/\pi$ and
+\[
+ |p(s)|\le\pi^{-1}(e^{-s}+\zeta(3)-1)
+            \le p(0)(1-2s/5)\qquad(0\le s\le1).
+\]
+Use $1-e^{-s}\ge s/2$ there and $\zeta(3)<5/4$. The projection identity gives $4\pi\int_0^\infty s^2p(s)^2\dd s=p(0)$. Consequently
+\[
+ \frac{\int_0^\infty p(s)^2\dd s}{p(0)^2}
+ \le\int_0^1(1-2s/5)^2\dd s+\frac1{4\pi p(0)}
+ \le\frac{49}{75}+\frac14=\frac{271}{300}<1 .
+\]
+This proves nonvanishing without a decimal evaluation.
+
+\head{Local measurements.}
+By continuity and \eqref{eq:b0} take nonnegative smooth real functions $f,g$ in the same spin component with compact support in $B$ away from zero such that $\langle f,\mathcal B g\rangle>0$. Then
+\[
+ Z\big(\langle Hf,(G-\Pi)g\rangle-\langle f,(G-\Pi)Hg\rangle\big)
+ \longrightarrow-\langle f,\mathcal B g\rangle ,
+\]
+since $[H,\Pi]=0$. The difference in parentheses is the difference of expectations in the two local states of a fixed sum of two creation-annihilation products. Its operator norm is bounded by $\|Hf\|\|g\|+\|f\|\|Hg\|$ since $f,g,Hf,Hg$ are supported in the ball. Trace duality proves \eqref{eq:lower}.
+\end{proof}
+
+\head{Scope.}
+The power in \eqref{eq:hole} is an upper error bound. The commutator detects an order-$Z^{-1}$ correction in certain bounded measurements, without specifying the leading correction to the full local state. No estimate on the total correlation energy at order $Z\log Z$ or on the number of physical zero surfaces outside the specified ball follows here. The physical equation, in particular the weighted subsolution, is essential for these statements about the interacting ordered pairs.
+
+\head{Checks.}
+The accompanying \texttt{check\_hole.py} and \texttt{PhysicalHole.lean} test selected field, contraction, radial and scaling identities. The estimates uniform in $Z$, and the analytic inputs from U and S, remain subject to independent review.
+
+\end{document}

@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Occupation numbers in the transition region},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Occupation numbers in the transition region}{title}
+\noindent{\color{navy}\LARGE\bfseries Occupation numbers in the transition region\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries How the filled shells remove a region of phase space\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\scaleZ}{L_Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ddg}{\mathrm d\Gamma}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\newcommand{\sob}{\mathcal S}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\mom}{\mathsf q}
+\newcommand{\uu}{\mathsf u}
+
+\newcommand{\spinD}{\mathfrak d}
+\newcommand{\scount}{\mathcal N}
+\newcommand{\PiD}{P_{\mathrm{deep}}}
+\newcommand{\Rout}{\mathcal R_{\mathrm{out}}}
+\newcommand{\fracZ}{\mathsf J_{Z,d}}
+\newcommand{\DDM}{\mathsf L}
+\newcommand{\vv}{\mathsf V}
+\newcommand{\ppol}{\mathsf P}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\Hh}{\mathsf H}
+\newcommand{\Ww}{\mathsf W}
+\newcommand{\kk}{\mathsf K}
+\newcommand{\err}{\mathcal E}
+\newcommand{\Id}{\mathrm{Id}}
+
+\section{The spectrum just beyond the filled shells}\label{sec:main}
+Fix the nuclear ball $D=B_R(0)$ in coordinates $x=Z x_{\rm ph}$, with $0<R<\infty$. Use the point nucleus, two spins and the nonrelativistic neutral atom of \emph{Natural-Orbitals} [N]. In units of $Z^2$ Hartree,
+\[
+ H=-\Delta/2-1/|x|,\qquad
+ \HN_Z=\sum_{i=1}^Z H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+For a purification $\Psi$ of any ground-state ensemble, let $G_d$ denote its one-body density restricted to $D$ with $d=2$ spins, or compressed to any one spin for $d=1$. The eigenvalues $\lambda_j$ are in decreasing order with multiplicities. Write
+\begin{equation}
+ p(x)=\one_{\{H<0\}}(x,x)\quad\text{in one spin},\qquad
+ m=\floor{\frac{\log Z}{2\log\log Z}},\qquad
+ \fracZ=\frac d{48}\left(\frac{\log Z}{\log\log Z}\right)^3
+       \sim\frac{d m^3}6.
+ \label{eq:scales}
+\end{equation}
+The density $p$ is radial, continuous, nonincreasing and strictly positive on $\overline D$ by \emph{Nuclear-State} [U], Section 3, and the ground shell. We also write $p(r)$ for its radial value.
+
+Put
+\begin{align}
+ a(x,\xi)&= R^2|\xi|^2-(x\cdot\xi)^2,\qquad
+ b(x,\xi)=4\pi p(x)|\xi|^{-4},\nonumber\\
+ \scount_R(t)&=1+\frac6{(2\pi)^3}
+ \int_D\int_{\R^3}\one_{\{a(x,\xi)>1,\ b(x,\xi)>t\}}\dd\xi\dd x
+                    \qquad (t>0).
+ \label{eq:profile}
+\end{align}
+
+\begin{theorem}[Proposed transition law]\label{thm:main}
+Uniformly over the ground-state ensembles, for each $t>0$,
+\begin{equation}
+ \frac1{\fracZ}\#\{j: Z^2 m^8 \lambda_j(G_d)>t^2\}
+       \longrightarrow \scount_R(t).
+ \label{eq:count}
+\end{equation}
+For every $s>1$ there is a unique $t_R(s)>0$ satisfying $\scount_R(t_R(s))=s$. Whenever $j/\fracZ\to s>1$ is finite,
+\begin{equation}
+             Z^2 m^8\lambda_j(G_d)\longrightarrow t_R(s)^2.
+ \label{eq:main}
+\end{equation}
+The convergence with $s=j/\fracZ$ on the right is uniform on compact subintervals of $(1,\infty)$.
+\end{theorem}
+
+\noindent
+The factor $1$ in \eqref{eq:profile} counts the large occupied modes. Their directions also remove the region $a\le1$ from the smaller occupations. In particular, for
+\begin{equation}
+ A_R=\frac{(4\pi)^{3/4}}{\pi^2}\int_D p(x)^{3/4}\dd x
+ \label{eq:unrestricted}
+\end{equation}
+one has the strict bounds
+\begin{equation}
+          (A_R/s)^{4/3}< t_R(s)<(A_R/(s-1))^{4/3}
+          \qquad(1<s<\infty).
+ \label{eq:strict}
+\end{equation}
+These are the two values suggested by using the far-tail law of \emph{Contact-Weyl} [W] with the full index or subtracting the filled count first. Section~\ref{sec:shape} derives \eqref{eq:strict} and both endpoint expansions.
+
+\newpage
+\head{Plan of proof.}
+The two components of the local annihilation map act on the same input. We first separate their output spaces, using deep-shell occupation and the canonical anticommutation relations. On the input side we compare a determinant of radial solutions to an even-power Vandermonde by two interlacing integrations. The resulting bound controls the angles of whole subspaces, including those generated by extremely ill-conditioned columns. It permits replacing the occupied input by ordinary polynomials on the ball. Localized waves then give the count on its orthogonal complement.
+
+\head{Inputs.}
+We use [U], \emph{Spectral-Response} [S], [N] and [W] as companion drafts. We specify each analytic input below. The conclusions depend on those results. They do not assume rotation or spin invariance of the physical ensemble.
+
+\section{Large and small parts of the annihilation map}\label{sec:decomp}
+Write $D$ also for restriction or extension by zero, as indicated by the spaces. Let
+\[
+          u(x,\sigma)=a(x,\sigma)\Psi,\qquad
+          \AAA_u\overline f=a(f)\Psi.
+\]
+Here $a(f)$ is the annihilation operator. The map acts linearly on the conjugate one-particle space and is a contraction by the canonical anticommutation relations. The Gram operator of $\AAA_u D$ is $\overline{G_d}$. Use a spin basis adapted to the chosen compression. All scalar spatial operators below commute with complex conjugation and are tensored by the spin identity. We omit conjugation marks on these operators.
+
+\head{Error convention.}
+For families of compact operators depending on $Z$ and the ensemble write $A\simeq B$ when
+\begin{equation}
+ \#\{j:s_j(A-B)>\eps\}=o(m^3)\quad\text{for every fixed }\eps>0
+ \label{eq:negligible}
+\end{equation}
+uniformly, with $s_j$ the singular values. Equivalently one may delete a term of rank $o(m^3)$ leaving an operator of norm $o(1)$, by a diagonal choice of cutoffs. This comparison is stable under sums and bounded multipliers. It implies upper and lower comparisons of counts at $t$ by those at $t-\eps,t+\eps$ with an $o(m^3)$ count error for $0<\eps<t$. These facts follow by approximating each map by a finite-rank map with the indicated operator error, or by min--max on the common kernels of the deleted terms. For positive Gram operators we use the same comparison at the squared threshold.
+
+Fix a large constant $A$ to be chosen independently of $Z$, and set
+\begin{equation}
+       M=\ceil{e^{A m}},\qquad \delta=M^{-2},\qquad
+       \PiD=\text{projection onto all hydrogen shells }n\le M .
+ \label{eq:M}
+\end{equation}
+All shells in this proof include just the selected $d$ spins. Let $\chi$ be the smooth cutoff from [N], zero below one and one above two, taking values in $[0,1]$. Define
+\begin{align}
+ \DDM&=Zm^4\AAA_u\PiD D,
+ &\Hh&=Zm^4\AAA_u\chi(H)D,\nonumber\\
+ K_0&=1-\chi(H/\delta)-\PiD,
+ &\MM&= Zm^4\AAA_u\big(\chi(H/\delta)-\chi(H)\big)D.
+ \label{eq:maps}
+\end{align}
+In the definition of $K_0$, $1$ denotes the identity, so the first difference is the smooth cutoff to low energy. Its residual after removing $\PiD$ has magnitude at most one and is supported on $[-2\delta,2\delta]$. In particular
+\begin{equation}
+        Zm^4\AAA_uD=\DDM+\Hh+Zm^4\AAA_u K_0 D+\MM .
+ \label{eq:four}
+\end{equation}
+
+\head{The intermediate positive band.}
+We have $\MM\simeq0$. Indeed applying the intermediate-band estimate in the proof of [N], Section 10, with energy cutoff $M^{-2}$ gives an approximation of rank $O_R(k^3)$ with operator error
+\[
+          C_R m^4 M^{2q+2}\exp(-c_R k\log k)
+\]
+for some fixed $q$. It is obtained by weighted control of the positive-energy column followed by the fixed-band approximation of [N], Section 8, with no dependence of that approximation on $M$. Take $k=\ceil{C_A m/\log m}$ with $C_A$ sufficiently large.
+
+\head{Deep occupations.}
+The estimate in [N], Section 9, for creation on each normalized bound orbital in shell $n$ gives $\|a^*(g)\Psi\|\le C Z^{-1} n^{C_*}$ for $n\le Z^{1/4}$. Here $M=Z^{o(1)}$. Summing the squared bounds on an orthonormal basis with at most $O(M^3)$ elements gives
+\begin{equation}
+ (1-o(1))\|h\|\le\|\AAA_u h\|\le\|h\|
+                 \qquad(h\in\ran\PiD)
+ \label{eq:deep}
+\end{equation}
+by the anticommutation identity. Denote by $\Rout$ the orthogonal projection onto $\AAA_u\ran\PiD$.
+
+\begin{lemma}[Small window relative to the deep shells]\label{lem:small}
+For a sufficiently large fixed $A$ in \eqref{eq:M} and every input $f$ on $D$,
+\begin{equation}
+  Zm^4\|\AAA_u K_0 D f\|\le o(1)\|\DDM f\|+o(1)\|f\|.
+ \label{eq:relative}
+\end{equation}
+Both errors are uniform.
+\end{lemma}
+
+\begin{proof}
+We give the details since absolute smallness on this window alone would be insufficient. Put $P_0=\one_{[-2\delta,2\delta]}(H)$, and work in one angular channel $\ell$ with reduced radial measure $\dd r$. Let $u_\ell(r,z)$ be the regular solution
+\begin{equation}
+ \left(-\tfrac12\partial_r^2+\frac{\ell(\ell+1)}{2r^2}-\frac1r\right)
+ u_\ell=z u_\ell,\qquad
+ \lim_{r\downarrow0}r^{-\ell-1}u_\ell(r,z)=1 .
+ \label{eq:radial}
+\end{equation}
+As in [N], Section 8, the radial evaluation vector of the band equals $u_\ell(r,T_\ell)b_\ell$, with $T_\ell$ the radial Hamiltonian restricted to this band. There is an improved normalization estimate here. The diagonal bound of [U], Section 3, is $C M^{-2}$ uniformly on this window. Integration on a sphere therefore bounds the norm of the radial evaluation vector by $Cr/M$. In the comparison argument of [N], Section 8, take $a_0=\ell+1$, $L_*=\min(a_0,M)$ and $r_*=c a_0 L_*$. The lower bound $u_\ell(r_*,z)\ge r_*^{a_0}e^{-4r_*/L_*}$ on the band gives
+\begin{equation}
+      \|b_\ell\|\le M^{-1} e^{C a_0}(a_0 L_*)^{-\ell}.
+ \label{eq:window}
+\end{equation}
+Thus for $\ell>2m$ the full radial restriction has norm at most $e^{-4m\log m+C_Rm}$, by the bound $\|u_\ell(\cdot,z)\|_{L^2(0,R)}\le C_R^{\ell+1}$ on this band from the power series in [S], Section 2. Indeed $a_0,L_*\ge2m$ in this range.
+
+For $0\le\ell\le2m$, interpolate the solution as an $L^2(0,R)$ vector at the $m$ negative energies $E_n=-1/(2n^2)$ with $3m<n\le4m$. They are in $\PiD$ for large $Z$. On our window the Lagrange coefficients are bounded by $e^{Cm}$, since the numerator factors are at most $C/m^2$ and the denominator factors at node $n$ are bounded below by $c|n-n'|/m^3$. The product of the nonzero index distances equals $(i-1)!(m-i)!$ for $i=n-3m$. By [S], Section 2, the solution is entire and has norm at most $e^{C_Rm}$ on $|z|=4m^2$. The contour interpolation remainder is therefore at most $e^{-4m\log m+C_Rm}$, using a denominator at least $m^2$ per factor there.
+
+At each interpolating node the normalized bound state is $d_{\ell n}u_\ell(\cdot,E_n)$ with $d_{\ell n}\ge e^{-Cm}m^{-2\ell}$ by [S], Section 2. Also \eqref{eq:window} gives $\|b_\ell\|\le M^{-1}e^{Cm}m^{-2\ell}$ on these channels. Applying the radial spectral theorem to the pairing with $f$ thus gives
+\begin{equation}
+ \|P_0 D f\|\le M^{-1}e^{C_Rm}\|\PiD D f\|
+                      +e^{-4m\log m+C_Rm}\|f\|.
+ \label{eq:smallwindow}
+\end{equation}
+In detail each interpolated pairing is a sum of the normalized bound-state pairings divided by $d_{\ell n}$, multiplied by the Lagrange coefficients and applied to $b_\ell$. Cauchy--Schwarz costs at most a further $\sqrt m$ absorbed in the exponential. The estimates combine in orthogonal sum over channels, including the discarded ones. The constants in the exponents are independent of $A$ once $M>4m$ and the window is smaller than $m^{-2}$. Choose $A$ larger than the first exponent constant. Since $\log Z=(2+o(1))m\log m$, contraction, \eqref{eq:deep} and \eqref{eq:smallwindow} prove \eqref{eq:relative}.
+\end{proof}
+
+\section{Orthogonality on the output side}\label{sec:output}
+Use the fixed large torus in [W], Section 3, containing the ball and an open collar. Let $K$ denote convolution there with $k(x)=|x|\theta(x)/2$, using a smooth real radial cutoff equal to one near zero and supported in a small ball. Its Fourier multiplier at lattice frequency $\kappa$ has the form
+\begin{equation}
+           \widehat k(\kappa)=-4\pi|\kappa|^{-4}
+                       +O_N(|\kappa|^{-N})\qquad(|\kappa|\to\infty)
+ \label{eq:K}
+\end{equation}
+for each $N$. Use the ordinary unnormalized integral for convolution. Extend $p$ continuously on the torus, agreeing with the physical density on the support of $KD$, for instance by a smooth cutoff on the containing cube. Define
+\begin{equation}
+             \kk_m=m^4 M_p K D ,
+ \label{eq:principal}
+\end{equation}
+with $M_p$ multiplication by $p$. We will use
+\begin{equation}
+     \Hh^*\Hh\simeq\kk_m^*\kk_m,\qquad \Rout\Hh\simeq0.
+ \label{eq:two}
+\end{equation}
+
+\head{The information from the contact law.}
+For an unscaled family $B$ write $\nu_r(B)=\limsup_{j\to\infty}\sup_{Z,\Psi} j^r s_j(B)$ over all sufficiently large $Z$ and all their ensembles. If $\nu_r(B)=0$, then $m^{3r} B\simeq0$ by taking $j$ to be any fixed small fraction of $m^3$. Let
+\[
+          U=Z\AAA_u\chi(H)D,\qquad
+          b_Z(y)=\|a(y,\downarrow)a(y,\uparrow)\Psi\|^2 .
+\]
+We recall the operator estimates behind the asymptotic in [W], Sections 5--7. For $T\ge1$ there are frozen columns $U_T=\AAA_{D p_T}$, with
+\[
+ p_T(x,\sigma;Y)=\sum_{i=1}^{Z-1} k(x-y_i)\,l_T(y_i,\sigma;Y),
+ \qquad l_T=(1-\chi(H_x/T))u
+\]
+using the energy parameter of [W]. Here $Y$ contains the remaining variables with positions $y_i$. They satisfy
+\begin{equation}
+ \lim_{T\to\infty}\nu_{4/3}(U-U_T)=0,\qquad
+ \lim_{T\to\infty}\nu_{8/3}
+       (U_T^*U_T-D K^*M_{b_Z}K D)=0 .
+ \label{eq:contactinput}
+\end{equation}
+The multiplier $b_Z$ acts equally on all retained spins. Also $\nu_{4/3}(U)<\infty$ by [N], Section 7. The singular value inequalities
+\[
+     s_{i+j-1}(B+C)\le s_i(B)+s_j(C),\qquad
+     s_{i+j-1}(BC)\le s_i(B)s_j(C)
+\]
+show by \eqref{eq:contactinput} that $\nu_{8/3}(U^*U-D K^* M_{b_Z} K D)=0$. Indeed $\nu_{4/3}(U_T)$ stays bounded and the Gram difference splits into two products each containing the first difference. By [U], $b_Z\to p^2$ uniformly on the fixed support before extension. Since $s_j(K)=O(j^{-4/3})$ by \eqref{eq:K}, replacing $b_Z$ by $p^2$ after scaling the Gram by $m^8$ costs an error as in \eqref{eq:negligible}. This proves the first part of \eqref{eq:two}.
+
+\head{Projection onto occupied outputs.}
+For fixed $T$, define the two-field columns
+\[
+ B_{\sigma\tau,T}(y)=\left.
+      (1-\chi(H_x/T))\,a(y,\tau)a(x,\sigma)\Psi\right|_{x=y}.
+\]
+Their squared norms integrated on the torus cube are bounded uniformly for fixed $T$ by [W], Section 6. With inner products antilinear on the left, expanding the sum over remaining labels gives
+\begin{equation}
+ \ang{a(g)\Psi,U_T h}
+  =\sum_{\sigma,\tau}\int (K D h_\sigma)(y)
+       \ang{a(y,\tau)a(g)\Psi,B_{\sigma\tau,T}(y)}\dd y .
+ \label{eq:pairing}
+\end{equation}
+Here $h$ is the coordinate function of a conjugate input. The formula follows by moving each remaining label to the first residual position in both columns. The two signs cancel. There are $Z-1$ terms, accounting for the two factors $\sqrt{Z-1}$ in the residual annihilations. As in [W], one may obtain the diagonal pairing first with a smoothed position evaluation and then by local Sobolev control.
+
+For almost every $y$, the functional in $g$ in \eqref{eq:pairing} has norm bounded by
+\[
+       \sum_\tau\|a(y,\tau)\Psi\|\,\|B_{\sigma\tau,T}(y)\|
+\]
+since $a(y,\tau)a(g)\Psi=-a(g)a(y,\tau)\Psi$. The first factors are uniformly bounded on the fixed cube by [U], Section 7. The square of the displayed bound is integrable with a uniform estimate for fixed $T$. Thus $(\AAA_u\PiD)^* U_T$ is a Hilbert--Schmidt map of norm $O_{R,T}(1)$ composed on the right with $KD$. This uses Bessel's inequality for the functional at each $y$, with no dimension factor from the deep subspace. By \eqref{eq:deep}, $\Rout U_T$ admits the same factorization with a bounded additional left multiplier. It follows that
+\[
+                  s_j(\Rout U_T)\le C_{R,T} j^{-1/2-4/3}.
+\]
+Using \eqref{eq:contactinput} and letting $T$ grow gives $\nu_{4/3}(\Rout U)=0$, proving \eqref{eq:two}.
+
+\head{Using the relative bound.}
+It follows that the scaled annihilation map and the column
+\begin{equation}
+               \binom{\DDM}{\kk_m}
+ \label{eq:stack}
+\end{equation}
+have the same limiting counts divided by $m^3$ at continuity points, provided the latter limits exist. Indeed delete $\MM$ and $\Rout\Hh$ in \eqref{eq:four} using \eqref{eq:negligible}. The map $B=\DDM+(1-\Rout)\Hh$ then has orthogonal summands, so $\|Bf\|\ge\|\DDM f\|$. The remaining term $E_0=Zm^4\AAA_u K_0 D$ satisfies
+\[
+      \big|\|(B+E_0)f\|-\|Bf\|\big|
+                 \le o(1)\|Bf\|+o(1)\|f\|
+\]
+by Lemma~\ref{lem:small}. This changes any fixed positive threshold by $o(1)$ in the min--max comparison. Finally
+\[
+     B^*B=\DDM^*\DDM+\Hh^*\Hh-(\Rout\Hh)^*(\Rout\Hh)
+         \simeq\DDM^*\DDM+\kk_m^*\kk_m
+\]
+by \eqref{eq:two}, since the last subtracted term has singular values equal to squares of those of $\Rout\Hh$. This argument avoids multiplying an uncontrolled operator norm by a small absolute error.
+
+\section{Which input directions are occupied?}\label{sec:input}
+For an integer $k\ge1$ let $\vv_k$ be the orthogonal projection onto the restrictions of the bound states
+\begin{equation}
+ 0\le\ell\le k,\qquad
+          \ell<n\le \ell+\floor{(k-\ell)/2}+1 ,
+ \label{eq:occupied}
+\end{equation}
+with all magnetic components and $d$ spins. Their dimension is $d_k=d\binom{k+3}3$ by [S], Sections 3--4. Two estimates for $k\asymp m$ are
+\begin{align}
+ \|\PiD D f\|&\ge e^{-2k\log k-C_R k}\|f\|
+                       &&(f\in\ran\vv_k),\label{eq:large}\\
+ \|\PiD D(1-\vv_k)\|_{\op}&\le e^{-2k\log k+C_R k}.
+ \label{eq:small}
+\end{align}
+For \eqref{eq:large}, [S], Section 3, bounds the least singular value of the restricted columns \eqref{eq:occupied} from below by the displayed quantity in each channel. Apply the adjoint on their range and use that all the corresponding global states belong to $\PiD$. For \eqref{eq:small}, the interpolation in [N], Section 8, on the shrinking hydrogen band uses exactly the columns \eqref{eq:occupied} as approximating range. Its error bound applies to $\PiD$ by restriction.
+
+Take $w>1$ with $2w\log w=\log Z$, so $w/m\to1$. For a sufficiently large fixed $C$ let
+\[
+          k_\pm=\floor{w\pm C w/\log w}.
+\]
+Then $k_\pm/m\to1$, $d_{k_+}-d_{k_-}=o(m^3)$, and \eqref{eq:deep}, \eqref{eq:large} and \eqref{eq:small} give
+\begin{equation}
+ \inf_{\substack{f\in\ran\vv_{k_-}\\\|f\|=1}}\|\DDM f\|\ge e^{c_R m},
+       \qquad
+ \|\DDM(1-\vv_{k_+})\|_{\op}=o(1).
+ \label{eq:split}
+\end{equation}
+Indeed $2k_\pm\log k_\pm=\log Z\pm(2C+o(1))w$.
+
+\head{Eliminating the large directions.}
+We may replace $\DDM$ by $\DDM\vv_{k_-}$ in \eqref{eq:stack} by \eqref{eq:split}, since the projections are nested. The term $\kk_m\vv_{k_-}$ in the second row has norm $O_R(m^4)$, hence on each input $f$ its norm is $o(1)\|\DDM\vv_{k_-}f\|$. Deleting this term changes positive thresholds by a relative $o(1)$ as before. The remaining two rows have orthogonal input subspaces, so their singular values combine as a union. The first contributes exactly $d_{k_-}$ values above every fixed positive threshold for large $Z$. Replacing $\vv_{k_-}$ by $\vv_m$ in the second row costs rank $o(m^3)$. Thus it remains to find the limiting count of
+\begin{equation}
+                         \kk_m(1-\vv_m).
+ \label{eq:reduced}
+\end{equation}
+
+\section{A determinant comparison for the radial spaces}\label{sec:det}
+Write $\ppol_m$ for the orthogonal projection onto ordinary polynomials on $D$ of total degree at most $m$, in $d$ spins with Lebesgue measure. In a reduced radial channel $\ell\le m$ this is the span of $r^{\ell+1+2j}$ for $0\le j\le\floor{(m-\ell)/2}$. Indeed decomposing homogeneous polynomials into harmonic polynomials times powers of $|x|^2$ gives these functions, with the extra $r$ from the change of radial measure. This decomposition also follows by successively subtracting harmonic terms, using $\Delta(|x|^{2i}h_\ell)=2i(2\ell+2i+1)|x|^{2i-2}h_\ell$ for homogeneous harmonic $h_\ell$.
+
+\begin{lemma}[Whole subspaces from interlacing radii]\label{lem:det}
+There is a constant depending only on the ball such that
+\begin{equation}
+                     \|\vv_m-\ppol_m\|_{\HS}^2\le C_R m^2.
+ \label{eq:hs}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a channel, put $\alpha=\ell+1$ and consider any $k$ distinct ordered energies $-1/2\le z_1<\cdots<z_k\le0$. Write $u_j(r)=u_\ell(r,z_j)$ and $F_j(r)=r^{-\alpha}u_j(r)$. When $\ell$ is sufficiently large depending only on $R$, the functions $F_j$ are positive and satisfy
+\begin{equation}
+              \log F_j(0)=0,\qquad
+              \int_0^R|(\log F_j)'(r)|\dd r\le C_R/\alpha .
+ \label{eq:variation}
+\end{equation}
+In fact $(r^{2\alpha}F_j')'=-2r^{2\alpha}(1/r+z_j)F_j$, hence
+\[
+ |F_j'(r)|\le \left(\frac1\alpha+\frac{r}{2\alpha+1}\right)
+                         \sup_{[0,r]}|F_j|.
+\]
+Since $F_j(0)=1$, integration gives $\sup|F_j|\le2$ and then $\sup|F_j-1|\le C_R/\alpha$, proving \eqref{eq:variation}.
+
+For $0<r_1<\cdots<r_k<R$ divide the determinant $\det[u_j(r_i)]$ by $\prod_{i<j}[-2(z_j-z_i)]$ and call the quotient $D_k(r;z)$. The empty product is one. Divide every row of the original determinant by $u_1(r_i)$ and take successive row differences, keeping the first row. The first column becomes $(1,0,\ldots,0)^t$. The Wronskian identity is
+\begin{equation}
+ \left(\frac{u_j}{u_1}\right)'(s)
+       =\frac{-2(z_j-z_1)}{u_1(s)^2}\int_0^s u_1(t)u_j(t)\dd t ,
+ \label{eq:wronskian}
+\end{equation}
+since the Wronskian vanishes at zero by regularity. Integrate in $r_i<s_i<r_{i+1}$ for $1\le i<k$. After extracting the displayed scalar and row factors, the remaining determinant has rows given by the inner integrals up to $s_i$. Taking successive row differences once more replaces the lower endpoints by $s_{i-1}$, with $s_0=0$. Multilinearity now gives the exact recursion
+\begin{align}
+ D_k(r;z)
+ &=\left(\prod_{i=1}^k u_1(r_i)\right)
+   \int_{r_i<s_i<r_{i+1}}\int_{s_{i-1}<t_i<s_i}
+      \left(\prod_{i=1}^{k-1}\frac{u_1(t_i)}{u_1(s_i)^2}\right)
+      D_{k-1}(t;z_2,\ldots,z_k)\dd t\dd s .
+ \label{eq:interlace}
+\end{align}
+Each integration is over all $k-1$ indicated coordinates. For $k=1$ use $D_1=u_1(r_1)$. All weights are positive.
+
+Use the same recursion with $u_1(r)$ at every step replaced by $r^\alpha$, starting from $r_1^\alpha$, and call the result $D_k^0$. We have
+\begin{equation}
+ D_k^0(r)=c_{k,\alpha}\det[r_i^{\alpha+2(j-1)}]_{i,j=1}^k,
+ \qquad
+ \frac{c_{k,\alpha}}{c_{k-1,\alpha}}
+   =\prod_{j=1}^{k-1}\frac1{2j(2\alpha+2j-1)},\qquad c_{1,\alpha}=1 .
+ \label{eq:free}
+\end{equation}
+Indeed for an input monomial determinant the $t$ integrals give differences of $s_i^{2\alpha+2j-1}/(2\alpha+2j-1)$, which reduce by cumulative row sums to their upper endpoint values. Multiplication by $s_i^{-2\alpha}$ leaves powers $s_i^{2j-1}$. Integration in $s_i$ produces differences of $r_i^{2j}/(2j)$, giving \eqref{eq:free} by the first row operation in reverse.
+
+The logarithm of the ratio of the weights at one step is, with $g=\log F_1$,
+\[
+  \left(\sum_{i=1}^k g(r_i)-\sum_{i=1}^{k-1}g(s_i)\right)
+     +\sum_{i=1}^{k-1}(g(t_i)-g(s_i)).
+\]
+The first parentheses use the disjoint intervals $[0,r_1]$ and $[s_i,r_{i+1}]$, since $g(0)=0$. The second sum also uses disjoint intervals. Its absolute value and that of the parentheses are each at most the variation in \eqref{eq:variation}. By positivity and induction,
+\begin{equation}
+        e^{-C_R k/\alpha}D_k^0(r)\le D_k(r;z)
+                         \le e^{C_R k/\alpha}D_k^0(r).
+ \label{eq:det}
+\end{equation}
+
+Normalize both determinants in $L^2((0,R)^k)$ with the indicated signs. Their inner product is at least $e^{-2 C_R k/\alpha}$ by \eqref{eq:det} and antisymmetry. It is also the modulus of the determinant of the overlap matrix between any two orthonormal bases of the respective spans, by expanding the normalized exterior products. If $\beta_i$ denote the singular values of that matrix, then the squared Hilbert--Schmidt distance of the two projections is
+\[
+        2\sum_i(1-\beta_i^2)\le-4\log\prod_i\beta_i
+                                        \le 8 C_R k/\alpha .
+\]
+Apply this to \eqref{eq:occupied} with $k=\floor{(m-\ell)/2}+1$. Multiply by $d(2\ell+1)$ and sum. The bounded number of low angular momenta omitted from the variation argument cost only $O_R(m)$ by the dimension bound. This proves \eqref{eq:hs}.
+\end{proof}
+
+\section{Counting on the polynomial complement}\label{sec:phase}
+The operator $m^4 K$ has large norm at low frequencies. Separate first the lattice frequencies $|\kappa|<\delta_0 m$ for any fixed small $\delta_0>0$. They have rank $O_R(1+\delta_0^3m^3)$ including spins. On all other frequencies $m^4 K$ has bounded norm depending on $\delta_0$ by \eqref{eq:K}. Since \eqref{eq:hs} costs $O_R(m^2)$ in squared Hilbert--Schmidt norm, the count of the replacement error above any fixed threshold, divided by $m^3$, has upper limit $O_R(\delta_0^3)$. Letting $\delta_0\downarrow0$ yields
+\[
+              \kk_m(1-\vv_m)\simeq\kk_m(1-\ppol_m).
+\]
+
+\head{The polynomial operator.}
+We now work with one scalar copy. Extend the projection on the polynomial complement by zero outside $D$, writing $Q_m$ for that projection on the torus. On the ball introduce
+\begin{equation}
+       \mathcal B=-\operatorname{div}((R^2 I-xx^t)\nabla)
+         =-R^2\Delta+(x\cdot\nabla)^2+3x\cdot\nabla .
+ \label{eq:ball}
+\end{equation}
+The matrix in the divergence expression annihilates the normal on the sphere. Hence integration by parts on polynomials gives symmetry. The operator preserves polynomial degree and has top homogeneous term $n(n+3)$ times the input of degree $n$. It follows that the space of polynomials of degree at most $n$ orthogonal to all lower degrees consists of eigenfunctions with eigenvalue $n(n+3)$. Polynomials are dense, so the orthogonal sum of these spaces defines a self-adjoint diagonal realization. It acts by \eqref{eq:ball} on smooth compactly supported functions by integration against the polynomial eigenbasis and Parseval. Its spectral projection above $m(m+3)$ on $D$ is exactly the polynomial complement. This description avoids any boundary regularity assertion for its degenerate differential expression.
+
+\begin{lemma}[Truncated Fourier multiplier]\label{lem:packet}
+Let $0<\delta_0<L<\infty$ be fixed, and let $F_m$ have torus Fourier multiplier $f(\kappa/m)$, where
+\[
+          f(\xi)=-4\pi|\xi|^{-4}\one_{\{\delta_0\le|\xi|\le L\}} .
+\]
+For any $t>0$,
+\begin{equation}
+ \lim_{m\to\infty}m^{-3}\#\{j:s_j(M_p F_m Q_m)>t\}
+ =\frac1{(2\pi)^3}\int_D\int_{\R^3}
+       \one_{\{a(x,\xi)>1,\ p(x)|f(\xi)|>t\}}\dd\xi\dd x .
+ \label{eq:truncated}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $V$ for the volume of the torus and use its frequency lattice, with exponentials $V^{-1/2}e^{i\kappa\cdot y}$. Take a smooth function $g$ of $L^2$ norm one supported in the unit ball. Periodize $g_h(y)=h^{-3/2}g(y/h)$ with $h=m^{-1/2}$. The unit vectors
+\[
+             g_{x,\kappa}(y)=e^{i\kappa\cdot y}g_h(y-x)
+\]
+satisfy a resolution of the identity. For any positive finite-rank $B$,
+\begin{equation}
+          \Tr B=V^{-1}\int_{\TT^3}\sum_\kappa
+                         \ang{g_{x,\kappa},B g_{x,\kappa}}\dd x .
+ \label{eq:resolution}
+\end{equation}
+This follows from Fourier Parseval on each eigenvector followed by $\int|g_h(y-x)|^2\dd x=1$.
+
+If $x$ is in the interior of $D$ and $\kappa/m\to\xi$, these packets eventually have compact support inside $D$, and
+\[
+ \| (m^{-2}\mathcal B-a(x,\xi)) g_{x,\kappa}\|_2\longrightarrow0 .
+\]
+Indeed varying the principal coefficients on the support costs $O(h)$ when $\kappa/m$ is bounded. Terms involving derivatives of the cutoff cost $O((mh)^{-1}+(mh)^{-2})$, and lower order terms cost $O(m^{-1})$. The symbol at the centre converges to $a(x,\xi)$. By the spectral description above,
+\begin{equation}
+ \|Q_m g_{x,\kappa}-\one_{\{x\in D,\ a(x,\xi)>1\}}g_{x,\kappa}\|_2\to0
+ \label{eq:packet}
+\end{equation}
+for $x$ off the boundary and $a(x,\xi)\ne1$. For interior points this follows by the fixed limiting distance from the threshold $m(m+3)/m^2$. Outside the closed ball the packet is eventually disjoint. Torus coordinates in the formula are taken on the containing cube. Also $F_m$ acts on these packets up to $o(1)$ by $f(\xi)$ away from the two cutoff spheres. Indeed the Fourier mass at a distance exceeding $\eta m$ from $\kappa$ is $O((\eta m h)^{-2})$ by Parseval with one derivative on $g_h$. Multiplication by $p$ acts up to $o(1)$ by $p(x)$ by uniform continuity.
+
+Apply \eqref{eq:resolution} to positive integer powers of
+\[
+                      B_m=M_p F_m Q_m F_m^* M_p .
+\]
+All factors are uniformly bounded at fixed $\delta_0,L$. Thus for almost every $(x,\xi)$ and every sequence $\kappa/m\to\xi$, the integrand of the $q$-th moment converges to
+\[
+      \one_{\{x\in D,\ a(x,\xi)>1\}}(p(x)^2|f(\xi)|^2)^q .
+\]
+On bounded frequency regions the normalized sum converges to the integral divided by $(2\pi)^3$, by making the summand constant on each scaled lattice cell and using bounded convergence. The cell volume is $(2\pi)^3/(V m^3)$.
+
+To control the rest, $B_m^q\le C_q B_m$, and its first moment against a packet is bounded by $\|F_m^* M_p g_{x,\kappa}\|_2^2$. For fixed $x$ the sum of these last bounds over $|\kappa|>(L+1)m$ is at most
+\[
+    \sum_{|\kappa'|\le Lm}|f(\kappa'/m)|^2\,
+       \|\one_{\{|\mathrm{frequency}|>m\}}(p\, g_h(\cdot-x))\|_2^2.
+\]
+Here the inner frequency projection is in the torus Fourier basis, since $|\kappa'-\kappa|>m$. Its squared norm is $o(1)$ uniformly in $x$ by replacing $p$ with $p(x)$ on the support and applying the derivative estimate. The sum is $o(m^3)$.
+
+This proves convergence of all positive integer moments after division by $m^3$. The rank is $O_L(m^3)$ and the norms are bounded, so polynomial approximation, subtracting the constant at zero, gives the same formula for continuous functions vanishing at zero. Approximate the threshold indicator above $t^2$ from both sides. The limiting level has measure zero by integration in the radial frequency, since $t>0$. This proves \eqref{eq:truncated}.
+\end{proof}
+
+\head{Proof of the count in Theorem~\ref{thm:main}.}
+Above frequency $Lm$ the norm of $m^4 K$ is $O_R(L^{-4})$. Below $\delta_0m$ use the rank estimate at the start of this section. Between the cutoffs \eqref{eq:K} gives operator error $o(1)$ compared to $F_m$. Therefore Lemma~\ref{lem:packet}, with small changes of the threshold, applies to $\kk_m(1-\ppol_m)$ after multiplying by the spin multiplicity $d$. Let $L\to\infty$ and $\delta_0\downarrow0$. The limiting count is continuous at every positive threshold by radial integration and boundedness of $p$. Thus the count in \eqref{eq:reduced}, divided by $m^3$, tends to the integral in \eqref{eq:profile} times $d/(2\pi)^3$ with the integral taken without its prefactor. The $d_{k_-}$ large values from Section~\ref{sec:input} contribute $d/6$. The comparison in Section~\ref{sec:output} and \eqref{eq:scales} prove \eqref{eq:count}.
+
+\section{Shape of the transition and the discarded occupation}\label{sec:shape}
+For $\theta$ on the unit sphere set $c(x,\theta)=R^2-(x\cdot\theta)^2$ and $U_t(x)=(4\pi p(x)/t)^{1/4}$. Integrating in the radial frequency gives
+\begin{equation}
+    \scount_R(t)=1+\frac1{4\pi^3}\int_D\int_{\mathbb S^2}
+           [U_t(x)^3-c(x,\theta)^{-3/2}]_+\dd\theta\dd x .
+ \label{eq:radialprofile}
+\end{equation}
+The integral of $c^{-3/2}$ with this same prefactor equals one. Indeed for each $\theta$ the cross section at $z=x\cdot\theta$ has area $\pi(R^2-z^2)$, and $\int_{-R}^R(R^2-z^2)^{-1/2}\dd z=\pi$. Hence
+\begin{equation}
+ \scount_R(t)=A_R t^{-3/4}+\Delta_R(t),\qquad
+ \Delta_R(t)=\frac1{4\pi^3}\int_D\int_{\mathbb S^2}
+         [c(x,\theta)^{-3/2}-U_t(x)^3]_+\dd\theta\dd x .
+ \label{eq:delta}
+\end{equation}
+For each $t>0$, $0<\Delta_R(t)<1$, the first inequality by a neighbourhood of the two ends of each section and the second by $U_t>0$ in $D$.
+
+Write $t_*=4\pi R^4 p(0)$. The count $\scount_R$ equals one for $t\ge t_*$. It is strictly decreasing on $(0,t_*)$, since the positive part in \eqref{eq:radialprofile} has a region of strict positivity near $x=0$ and strictly increases there as $t$ decreases. The count diverges as $t\downarrow0$ by \eqref{eq:delta}. This proves existence and uniqueness of $t_R(s)$ and \eqref{eq:strict}. Bracketing the index between the counts at $t_R(s)\pm\eps$ gives \eqref{eq:main}. Compactness and continuity of the inverse give the uniform version, completing Theorem~\ref{thm:main}. \hfill$\square$
+
+\begin{prop}[Endpoint expansions of the limiting count]\label{prop:edges}
+For $e=1-t/t_*\downarrow0$,
+\begin{equation}
+    \scount_R(t)-1=\frac{e^4}{32\pi R^3}+O_R(e^5).
+ \label{eq:upperedge}
+\end{equation}
+As $t\downarrow0$,
+\begin{equation}
+   \scount_R(t)=A_R t^{-3/4}
+      +\frac3{2\pi R}\left(\frac{t}{4\pi p(R)}\right)^{1/4}
+      +O_R(t^{3/4}).
+ \label{eq:loweredge}
+\end{equation}
+\end{prop}
+\begin{proof}
+Near the nucleus,
+\[
+                    p(r)=p(0)(1-2r+O(r^2)).
+\]
+Indeed the reduced $\ell=0$ solution divided by $r$ equals $1-r+O(r^2)$ uniformly on the bound spectrum by [S], Section 2. The normalization there is $2n^{-3/2}$. All higher channels contribute $O(r^2)$ by the same power series and the normalization bound $d_{\ell n}\le 2^{\ell+1}n^{-3/2}/(2\ell+1)!$ summed with harmonic multiplicities. These estimates after one radial derivative also give bounded radial derivative on the full fixed ball. By monotonicity and the expansion at zero the positive part in \eqref{eq:radialprofile} is supported in $r=O_R(e)$ as $e\downarrow0$. Uniformly there,
+\[
+    U_t(x)^3-c(x,\theta)^{-3/2}
+       =R^{-3}\left(\tfrac34(e-2r)+O_R(e^2)\right).
+\]
+Taking positive parts costs at most the same error. Integration gives the leading term
+\[
+          \frac3{\pi R^3}\int_0^{e/2} r^2(e-2r)\dd r
+                        =\frac{e^4}{32\pi R^3}.
+\]
+
+For small $t$ put $u_*=(4\pi p(R)/t)^{1/4}$. In \eqref{eq:delta} we must have $c<u_*^{-2}$ by monotonicity. On these sections $R-|x|\le C_R c$, so $U_t(x)^3=u_*^3(1+O_R(c))$. Replacing this quantity by $u_*^3$ costs $O_R(u_*^{-3})$ after integration, since the section has area $\pi c$ and both signs of $z$ together give $\dd c/\sqrt{R^2-c}$. Thus
+\[
+ \Delta_R(t)=\frac1\pi\int_0^{u_*^{-2}}
+            \frac{c^{-1/2}-c u_*^3}{\sqrt{R^2-c}}\dd c
+            +O_R(u_*^{-3})
+          =\frac3{2\pi R u_*}+O_R(u_*^{-3}).
+\]
+This proves both formulas.
+\end{proof}
+
+In particular $t_R(s)=t_*(1-(32\pi R^3(s-1))^{1/4}+O_R((s-1)^{1/2}))$ as $s\downarrow1$, and $t_R(s)\sim (A_R/s)^{4/3}$ as $s\to\infty$. The latter coefficient agrees with [W] since $A_R=6B_{\infty,d}/d$ in its notation.
+
+\begin{cor}[Discarded occupations]\label{cor:tail}
+If $n/\fracZ\to s>1$ is finite then, uniformly over the ensembles,
+\begin{equation}
+     Z^2m^5\sum_{j>n}\lambda_j(G_d)
+                   \longrightarrow \frac d6\int_s^\infty t_R(v)^2\dd v .
+ \label{eq:tail}
+\end{equation}
+\end{cor}
+\begin{proof}
+Use \eqref{eq:main} in Riemann sums up to any fixed large multiple of $\fracZ$. Beyond $L\fracZ$ for $L$ sufficiently large, [N], Section 1, gives $\lambda_j(G_d)\le C_R Z^{-2} j^{-8/3}$, including a spin compression by min--max. Thus the remaining scaled sum is $O_R(L^{-5/3})$. The limiting integral has the same tail bound by \eqref{eq:strict}.
+\end{proof}
+
+\head{Powers and entropy.}
+More generally the same proof, writing $\lambda_j=\lambda_j(G_d)$, gives for each $q>3/8$
+\begin{equation}
+ \frac{(Z^2m^8)^q}{m^3}\sum_{j>n}\lambda_j^q
+               \longrightarrow \frac d6 \int_s^\infty t_R(v)^{2q}\dd v ,
+ \label{eq:powers}
+\end{equation}
+since $8q/3>1$. The threshold is sharp by the lower bound in [N], which makes the sum infinite when $0<q\le3/8$. For $H_2(x)=-x\log x-(1-x)\log(1-x)$, with endpoint values zero, one obtains
+\begin{equation}
+  \frac{Z^2m^5}{\log(Z^2m^8)}\sum_{j>n} H_2(\lambda_j)
+                        \longrightarrow \frac d6\int_s^\infty t_R(v)^2\dd v.
+ \label{eq:entropy}
+\end{equation}
+Indeed $x_j=Z^2m^8\lambda_j$ are bounded for $j>n$ by the theorem. On this bounded interval $|x\log x|+x\le C x^q$ for any fixed $3/8<q<1$. Use $0\le-(1-y)\log(1-y)\le y$ and \eqref{eq:powers} to see that all terms except the leading logarithm contribute $O(1/\log(Z^2m^8))$ after scaling. This is the discarded entropy of the matched quasi-free state, computed by independent occupations. No entropy identity for the interacting state is used.
+
+\section{What happens at index ratio one?}\label{sec:limits}
+The limiting shape in Proposition~\ref{prop:edges} describes the limit in $Z$ first and the limit of the ratio afterwards. The ratio alone does not specify the leading coefficient at one. In fact for any sequence $j/\fracZ\to1$,
+\begin{equation}
+                  \liminf Zm^4\sqrt{\lambda_j(G_d)}\ge t_* ,
+ \label{eq:edge}
+\end{equation}
+by monotonicity and Theorem~\ref{thm:main} at every fixed $s>1$, followed by $s\downarrow1$. A sequence attaining the limit $t_*$ exists by a diagonal choice of $s\downarrow1$ in the same theorem, uniformly in the ground-state ensemble.
+
+On the other hand $j=\floor{\fracZ}$ gives divergence to infinity. Indeed $d_m=d(m+1)(m+2)(m+3)/6>\fracZ$ and the min--max bound of [N], Section 9, with just the selected spin columns gives
+\[
+       Zm^4\sqrt{\lambda_{d_m}(G_d)}
+          \ge Zm^4 e^{-2m\log m-C_Rm}-C_R m^{4+C_*}.
+\]
+The right side diverges, since $(\log Z-2m\log m)/m\to\infty$ by \eqref{eq:scales}. Locating individual levels throughout the narrower transition at ratio one remains open here.
+
+\head{A sharp lower envelope for lost occupation.}
+For $n/\fracZ\to1$ the same monotonicity gives
+\begin{equation}
+ \liminf Z^2m^5\sum_{j>n}\lambda_j(G_d)
+ \ \ge\ \frac d6\int_1^\infty t_R(v)^2\dd v
+  =\frac{2d}{5\pi}\int_D p(x)^2\int_{\mathbb S^2}
+                 c(x,\theta)^{5/2}\dd\theta\dd x .
+ \label{eq:edgevolume}
+\end{equation}
+To evaluate the integral use the layer formula with $\scount_R(t)-1$ in \eqref{eq:profile}. Integrating $2t$ up to $b(x,\xi)$ leaves $b^2$ on $a>1$. Its radial integral contains $\int_{c^{-1/2}}^\infty r^{-6}\dd r=c^{5/2}/5$. The bound in \eqref{eq:edgevolume} is attained along a diagonal sequence using Corollary~\ref{cor:tail}. It diverges on the left at $n=\floor{\fracZ}$, because $d_m>n$ and the lower bound on $\lambda_{d_m}$ above grows on this scale faster than any power of $m$.
+
+\head{Checks.}
+The script \texttt{check\_transition.py} tests the determinant normalization, angular dimensions, polynomial eigenvalues and phase-volume constants. The file \texttt{TransitionWeyl.lean} checks selected algebraic steps. These checks do not establish the analytic estimates or the limiting theorem.
+\end{document}

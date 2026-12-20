@@ -1,0 +1,417 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Unconstrained mixtures of free fermions},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Unconstrained mixtures of free fermions}{title}
+\noindent{\color{navy}\LARGE\bfseries Unconstrained mixtures of free fermions\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Shifting the one-body occupations and the sharp Schatten exponents\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. This draft continues \emph{Slater-Mixtures} [A] on a fixed nuclear ball. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ang}[1]{\langle #1\rangle}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\br}[2]{|#1\rangle\langle #2|}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+
+\newcommand{\vz}{\rho_Z}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\tr}{\mathsf T}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sl}{\mathcal S}
+\newcommand{\rankone}[1]{|#1\rangle\langle #1|}
+
+
+\newcommand{\proj}[1]{\mathsf p_{#1}}
+\newcommand{\Xsp}{\mathcal X}
+\newcommand{\Cb}{\mathcal B}
+
+\section{How much freedom in the mean is useful?}
+Let $\vz$ be the reduced state on a ball $D=B_R(0)$ in the nuclear coordinates $Zx_{\rm ph}$ for a neutral point atom of charge $Z$, in any ground-state ensemble. Use the notation of [A]. The one-body space is $\KK=L^2(D;\CC^2)$, $G=M_1(\vz)$ is the measured one-body matrix and the state acts on the fermionic Fock space $\FF(\KK)$. Let $\Sl_r$ consist of probability mixtures of at most $r$ gauge-invariant quasi-free states $\rho(B)$ with trace-class $0\le B\le1$. For $\Sl_\infty$ take the trace-norm closure over finite $r$, equivalently the closed convex hull of Slater determinants of all finite particle counts. Define
+\[
+ L=\frac{\log Z}{\log\log Z},\qquad n=\lceil L^3\rceil,\qquad
+ d=\frac1Z,\qquad \delta=d n^{-5/6},\quad \eta=d n^{-1/3}.
+\]
+Schatten norms are taken on the indicated spaces. At $p=\infty$ use operator norm and $1/p=0$.
+\begin{theorem}[Proposed sharp orders]\label{th:main}
+Uniformly for all sufficiently large $Z$, all ensembles, $1\le r\le\infty$ and $1\le p\le\infty$,
+\begin{equation}
+ \boxed{\quad
+ \dist_p(\vz,\Sl_r)\asymp_R
+     d\max\{r^{-5/6},\, n^{-4/3+\min(1/p,1/2)}\}.
+ \quad}                                                       \label{eq:main}
+\end{equation}
+For $2\le p\le\infty$ the same mixture can give all the upper bounds, with $\|M_1(\sigma)-G\|_1\le C_R\eta$. Conversely if $\sigma\in\Sl_\infty$ and $\|\vz-\sigma\|_{\op}\le c_R\delta$ for a sufficiently small constant, then
+\begin{equation}
+              \|M_1(\sigma)-G\|_1\ge c'_R\eta.                 \label{eq:price}
+\end{equation}
+Count $r$ in mixed free components. The constants are independent of $p$ and $r$.
+\end{theorem}
+
+For example, in operator norm the floor is of order $Z^{-1}L^{-4}$, reached with order $L^{24/5}$ components. With the exact one-body constraint, [A] gives the larger floor $Z^{-1}L^{-5/2}$. To gain the difference one needs a total change of order at least $Z^{-1}L^{-1}$ in the one-body trace norm. The result for $p\le2$ is from [A]. No continuity of the unbounded mean count in trace norm is required. For states of infinite mean count the left side of \eqref{eq:price} is understood as infinite.
+\head{Proof plan.}
+The lower bound tests a matrix of transition amplitudes with two orbitals outside a low-dimensional space. A minor identity forces a mixture that reproduces many singular values of this matrix to put weight on configurations with just one of the two orbitals outside. For the converse we spread precisely such weight over many modes. To achieve the operator norm order we need a two-sided high-energy estimate for each response column. We give this estimate in Section~\ref{sec:op}.
+
+\section{A test in the Schatten norms}
+Use \emph{Measured-Modes} [D], Sections 2 and 3. Take $N=\lceil A n\rceil$ with $A$ sufficiently large depending on $R$, and let $P_N$ project onto the first $N$ natural orbitals of $G$ in decreasing order of occupation. A fixed finite projection $P_*$ contains the two orthonormal tests $f_1,f_2$ of [D]. Set
+\[
+ Q_0=1-\operatorname{proj}(\ran P_N+\ran P_*),\qquad
+ \zeta=f_1\wedge f_2,\qquad \widehat P_*=\bigoplus_j P_*^{[j]}.
+\]
+For a trace-class matrix $X$ let $\Theta(X)\in\wedge^2 Q_0\KK$ be defined by
+\[
+ \ang{w,\Theta(X)}=\Tr\big(X a^*(\zeta)\widehat P_*a(w)\big),
+ \qquad w\in\wedge^2 Q_0\KK .
+\]
+Let $U$ read the ordered opposite-spin entries of a wedge as a matrix from the conjugate scalar space, with $U v(x,y)=\sqrt2\,v(x,\uparrow;y,\downarrow)$. This is a contraction from vector norm to Hilbert--Schmidt norm.
+
+\head{The singular values needed for the test.}
+There are $c_0,c_1>0$ such that
+\begin{equation}
+ \Tr(Q_0G)\le C_R\delta^2,\qquad
+ \|\vz-\sigma\|_{\op}\le c_0\delta\quad\Longrightarrow\quad
+ s_n(U\Theta(\sigma))\ge c_1 d n^{-4/3}.                       \label{eq:large}
+\end{equation}
+Indeed, by [D] and \emph{Natural-Orbitals} [N], $v=M_2(\vz)\zeta$ has $s_j(Uv)\ge c_R d(j+2)^{-4/3}$ for all $j$, and the discarded mean count has the bound shown. Here $M_2$ is the unordered pair moment. Removing the two strips of the kernel with a leg outside $Q_0$ costs rank at most $2\rank(1-Q_0)\le4N$ for large $Z$. Thus $s_{2n}(U Q_0^{[2]}v)\ge c_2 d n^{-4/3}$ with $c_2$ independent of the eventual fixed size of $P_*$. The spectator estimate in [D] gives
+\[
+ \|Q_0^{[2]}v-\Theta(\vz)\|\le
+      \sqrt{\Tr((1-P_*)G)\Tr(Q_0G)}.
+\]
+Since $G$ converges in trace norm to a fixed matrix, we may first choose $P_*$ large enough to make this at most $c_2\delta/4$. Also $\|\Theta(\vz-\sigma)\|\le 2^{\rank P_*}\|\vz-\sigma\|_{\op}$ by the finite spectator expansion. Choose $c_0$ afterwards. The error has Hilbert--Schmidt norm at most $c_2\delta/2$, so its $n$th singular value is at most $c_2 d n^{-4/3}/2$. The singular value inequality for sums proves \eqref{eq:large}.
+
+\head{One outside particle.}
+For a subset $J$ of the other vectors of an orthonormal basis of $P_*$, write $\xi_J$ for its ordered wedge, allowing vacuum. Put
+\[
+ \begin{aligned}
+ \ang{w,V_J(X)}&=\ang{w\wedge\xi_J,X(\zeta\wedge\xi_J)},\\
+ \ang{u,D_{i,J}(X)v}&=\ang{f_i\wedge u\wedge\xi_J,X(f_i\wedge v\wedge\xi_J)}
+                \qquad(i=1,2).
+ \end{aligned}
+\]
+Here $u,v\in Q_0\KK$, $w\in\wedge^2 Q_0\KK$. Then $\Theta=\sum_J V_J$. Every $D_{i,J}$ is a compression by an isometry. For any positive state $\omega$,
+\begin{equation}
+ \sum_{i,J}\Tr D_{i,J}(\omega)\le \Tr(Q_0 M_1(\omega)) .           \label{eq:disjoint}
+\end{equation}
+These spaces are mutually orthogonal and each has exactly one particle in $Q_0$.
+
+\begin{lemma}\label{lem:pl}
+For every $\sigma\in\Sl_\infty$ and $1\le p\le\infty$,
+\begin{equation}
+      \|U\Theta(\sigma)\|_p\le\sum_{i,J}\|D_{i,J}(\sigma)\|_p .  \label{eq:pl}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a finite mixture of Slater vectors $\psi_k$ with weights $p_k$ and fixed $J$, take orthonormal coordinates $e_l$ in $Q_0\KK$. Put
+\[
+ \alpha_k=\ang{\zeta\wedge\xi_J,\psi_k},\qquad
+ x_{lk}=\sqrt{p_k}\ang{f_1\wedge e_l\wedge\xi_J,\psi_k},\quad
+ y_{lk}=\sqrt{p_k}\ang{f_2\wedge e_l\wedge\xi_J,\psi_k}.
+\]
+Let $X=(x_{lk}),Y=(y_{lk})$ and let $\chi$ be diagonal with entries $\overline\alpha_k/\alpha_k$ when $\alpha_k\ne0$ and zero otherwise. By the two-by-two minor identity in [A], Section 2, the skew coefficient matrix of $V_J$ is $T-T^{\tr}$ for $T=X\chi Y^{\tr}$, with $XX^*=D_{1,J}$ and $YY^*=D_{2,J}$. Indeed contraction with the spectator coordinates leaves a simple pair or zero, and
+\[
+ p_k\alpha_k\ang{e_l\wedge e_m\wedge\xi_J,\psi_k}
+       =x_{lk}y_{mk}-x_{mk}y_{lk}.
+\]
+Reading the opposite-spin block is a compression on both sides of the skew matrix, since the $\sqrt2$ compensates for the wedge normalization. By Schatten H\"older,
+\[
+ \|UV_J\|_p\le 2\|X\|_{2p}\|Y\|_{2p}
+ \le \|XX^*\|_p+\|YY^*\|_p .
+\]
+Sum over $J$. For the closure, trace-norm convergence gives convergence on the right and Hilbert--Schmidt convergence of the matrix on the left. Apply the bound first to finite singular value sums and increase their length, or use operator norm convergence at $p=\infty$.
+\end{proof}
+
+Under the error assumption of \eqref{eq:large}, \eqref{eq:pl} implies
+\[
+ c_R d n^{1/p-4/3}\le\sum_{i,J}\|D_{i,J}(\sigma)\|_p
+       \le C_R\|\vz-\sigma\|_p+C_R\delta^2.
+\]
+For $2\le p\le\infty$ this proves the floor in \eqref{eq:main}, as $\delta^2=o(d n^{-4/3})$. If the error assumption fails, the bound already follows from the operator norm. For \eqref{eq:price}, take $p=1$ on the column in \eqref{eq:pl} and use \eqref{eq:disjoint} directly. This gives $\Tr(Q_0 M_1(\sigma))\ge c_R\eta$ whereas $\Tr(Q_0G)=o(\eta)$. The finite-component lower bound $c_R d r^{-5/6}$ holds in operator norm by [D], Corollary 4, as in [A]. For $1\le p<2$ use monotonicity from $p=2$.
+
+\section{A two-sided estimate for the Coulomb column}\label{sec:op}
+Let $H=-\Delta/2-|x|^{-1}$ on $\R^3$, $\Pi=\one_{\{H<0\}}$,
+$\Gamma_0=\Pi D$, and $C=\Gamma_0^*\Gamma_0$, using $D$ also for restriction or extension by zero. We now use the spectral projection
+\[
+ b=Z^{-1/8},\qquad P=\one_{\{G\ge b\}},\qquad Q=1-P,\quad k=\rank P .
+\]
+These projections differ from the cutoff in Section 2. By [D], \emph{Spectral-Response} [S] and [N],
+\begin{equation}
+ \|G-C\|_1\le C_R Z^{-1/2},\quad 1-G\ge c_R>0,\quad
+       k\asymp_R n,\quad \Tr(QG)\le C_R n b,\quad
+       \|\Gamma_0 Q\|_{\op}\le C_R\sqrt b .                       \label{eq:choose}
+\end{equation}
+Indeed the reference eigenvalues have $-\log\lambda_j(C)\asymp_R j^{1/3}\log(1+j)$ for large $j$. The count follows by min--max since the perturbation is $o(b)$. Summing occupations below $b$ up to $\lceil A n\rceil$ costs at most $O_R(n b)$, and the rest is bounded by the estimate in Section 2. The last claim follows from $QCQ=QGQ+O_{\op}(Z^{-1/2})$.
+
+\head{Local operator estimate.}
+Use the outgoing column $\Cb(u,v)$ of \emph{Mode-Response} [M], Section 3. Suppress spin. For $u,v$ in $\Pi L^2$ put
+\[
+ \|u\|_{\Xsp}=\sup_{t\ge0}(1+t)^{1/2}\|e^{tH}u\|_2,\qquad W(x,y)=|x-y|^{-1}.
+\]
+Take both norms at most one. Setting $J=1-\Pi$, this column is
+\[
+ B=\int_0^\infty(e^{-tH}J)^{\otimes 2}W(e^{tH}u\otimes e^{tH}v)\dd t,
+ \qquad
+ (H_x+H_y)B=J^{\otimes2}W(u\otimes v)+\Cb(Hu,v)+\Cb(u,Hv).
+\]
+On fixed compact sets it is uniformly bounded in $H^2$ by [M], Lemma 4, as are the last two terms on the right. Use a larger ball $D'$ and let $A=1+H_{D'}$ with Dirichlet boundary. Then $A\ge 1/2$ and its form norm is equivalent to the $H^1_0$ norm, by Hardy and interpolation. In this section a kernel also denotes its operator from the conjugate space. The scalar Dirichlet operator has real coefficients. Let $E=\one_{\{A>m^2+1\}}$.
+
+\begin{lemma}\label{lem:double}
+For any fixed $\chi,\psi\in C_c^\infty(D')$, set $B_0(x,y)=\chi(x)\psi(y) B(x,y)$. For $m\ge2$,
+\begin{equation}
+             \|E B_0 E\|_{\op}\le C m^{-4}.                     \label{eq:double}
+\end{equation}
+The constant depends on the cutoffs and the ball. The same bound holds for the operator matrix of $(Q\otimes Q)B$ after restriction to $D^2$ and attachment of any fixed spins, with $m=\lfloor c_R L\rfloor$ for sufficiently small fixed $c_R>0$.
+\end{lemma}
+
+\begin{proof}
+Let $F=AB_0+B_0A$. We first verify
+\begin{equation}
+            \|A^{1/2}F\|_{\op}+\|FA^{1/2}\|_{\op}\le C .         \label{eq:half}
+\end{equation}
+The localized direct pole $\chi(x)u(x)|x-y|^{-1}\psi(y)v(y)$ even obeys the bound with $A^{1/2}$ on both sides. In fact for $a=\chi u$ and any test $f$ with $\|f\|_2=1$ in the domain of $A^{1/2}$,
+\[
+      \|a A^{1/2} f\|_{\dot H^{-1}(\R^3)}
+                   \le C\|a\|_{H^2(D')}.
+\]
+To prove it, pair with a smooth $\phi$ in the homogeneous gradient norm. Since $a$ has compact support, the $H^1_0$ norm of $\overline a\phi$ is bounded by $C\|a\|_{H^2}\|\nabla\phi\|_2$ using $H^2\subset L^\infty$, $\nabla a\in L^3$ and $\|\phi\|_6\le C\|\nabla\phi\|_2$. Apply the form norm equivalence and duality. The same holds on the other side. Convolution with the Coulomb kernel pairs two such functions with bound $4\pi$ times their $\dot H^{-1}$ norms by the Fourier transform. The estimates are uniform by the negative-band $H^2$ bound.
+
+The other three terms of $J^{\otimes2}W(u\otimes v)$ have global $H^1$ bounds by the projected-term argument in [M], Lemma 4. They also have mixed derivatives of one order in each coordinate in $L^2$. For instance $\partial_y\Pi_x W(u\otimes v)$ lies in the range of $\Pi_x$ so the further $x$ derivative is bounded there, and likewise in the other cases. Here the projections act on the whole product including the inputs. Thus after multiplication by the cutoffs the two-sided half-power bound holds in Hilbert--Schmidt norm, using the form equivalence in each variable. All localized $H^2$ terms have the same bound. Finally the commutators with $\chi,\psi$ are at most first derivatives of $B$ with smooth compactly supported multipliers. Their $H^1$ bound suffices for \eqref{eq:half}.
+
+\head{One exterior frequency at a time.}
+Use the exact inversion
+\[
+            B_0=\int_0^\infty e^{-t A} F e^{-t A}\dd t .
+\]
+It holds on matrix entries in the Dirichlet basis since $B_0$ is supported inside the ball in each variable and is $H^2$. By \eqref{eq:half}, $\|F E\|_{\op}\le C/m$. The spectral bound $\|A^{1/2}e^{-tA}\|_{\op}\le C t^{-1/2}$ gives
+\[
+ \|A^{1/2}B_0 E\|_{\op}\le (C/m)\int_0^\infty t^{-1/2}e^{-t m^2}\dd t
+                  \le C m^{-2},\qquad
+ \|E B_0 A^{1/2}\|_{\op}\le C m^{-2}.
+\]
+For the second estimate interchange the roles of the variables. The proof is valid for any fixed pair of cutoffs.
+
+Now consider $E F E$. All terms except the commutators cost $C m^{-2}$ by their two-sided half-power estimates. For $[A,\chi]_x(\psi B)$ take a larger cutoff $\widetilde\chi$ equal to one on a neighborhood of the support of $\chi$. The commutator applied to $\widetilde\chi\psi B$ is unchanged. Its composition with $A^{-1/2}$ on the right in the $x$ variable is bounded, as it is first order. Apply the preceding estimate to $A^{1/2}(\widetilde\chi\psi B) E$. For $[A,\psi]_y$ enlarge only the $y$ cutoff and use the transposed estimate. Consequently $\|E F E\|_{\op}\le C m^{-2}$. Invert again with the two semigroups, now restricted to $E$. The cost $1/(2m^2)$ proves \eqref{eq:double}.
+
+Choose cutoffs equal to one on a neighborhood of $\overline D$. Each normalized low Dirichlet mode of $1-E$, after restriction to $D$ and attachment of a spin, is within $C_R e^{-m}$ of the range of $P$ by [S], Lemma 5 and its use in Proposition 6. Indeed $\|\Gamma_0 Q\|_{\op}\le C_R Z^{-1/16}$ meets the criterion there for $m=\lfloor c_R L\rfloor$. There are $O_R(m^3)$ such modes, so the map $Q D (1-E)$ with either spin attached has norm $O_R(m^{3/2}e^{-m})$. In the product expansion, any term with at least one low factor is therefore negligible in operator norm since the full kernel is bounded in Hilbert--Schmidt norm. Restriction, spin attachment and $Q$ all contract on the two high factors. This proves the last assertion even for a spin-mixing $Q$.
+\end{proof}
+
+\section{Keeping only finitely many simple transitions}
+Write $S$ for the self-adjoint pair response of [M]. For a unit vector or a nonnormalized vector $x$ write $\proj x=\rankone x$.
+
+\begin{lemma}\label{lem:budget}
+For each integer $m\ge1$ the matrix $S$ can be approximated up to trace error
+\begin{equation}
+             C_R(m^{-5/6}+n^{-2})                              \label{eq:budget}
+\end{equation}
+by at most $3m$ terms of the form
+\begin{equation}
+     c\big(\br{u\wedge v}{f\wedge g}+\br{f\wedge g}{u\wedge v}\big)
+                    \qquad(c\ge0).                            \label{eq:atom}
+\end{equation}
+Here $f,g$ are orthonormal in $P\KK$. The orthonormal pair $u,v$ lies either in $P\KK$, one in each of $Q\KK,P\KK$ in this order, or both in $Q\KK$. The sum of the coefficients is at most $C_R$. The terms with both in $Q\KK$ can be grouped into lists indexed by $j$. Within each list $f,g$ are fixed and the outgoing pairs use mutually orthogonal orbitals. Their coefficients obey
+\begin{equation}
+        0\le c_{jl}\le C_R b_j\min(n^{-4/3},l^{-4/3}),\qquad
+                \sum_j b_j\le C_R .                           \label{eq:queue}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $S=-T-T^*$ in the notation of [M]. By the incoming-column part of [S], Proposition 6, and \eqref{eq:choose}, replacing $T$ by $T P^{[2]}$ costs $O_R(n^{-2})$ in trace norm. Indeed the input estimate there has arbitrary inverse powers of $\lfloor c_R L\rfloor$. Use the expansion in [A], Lemma 3, before outgoing projection. Its incoming vectors become simple wedges after $P^{[2]}$ and have norm at most one. Normalize them and absorb the factors and signs into the outputs. There are positive $b_j$ with $\sum b_j^{6/11}\le C_R$ controlling the columns $h_j$ as follows.
+\begin{itemize}
+\item Each $\|h_j\|\le b_j$ and it has approximations with at most $l$ simple wedges and error at most $b_j(1+l)^{-5/6}$ for $l\ge0$.
+\item The coefficient matrix of $Q^{[2]}h_j$ has operator norm at most $C_R b_j n^{-4/3}$.
+\end{itemize}
+In fact each column comes from $\Cb(u_\alpha,u_\beta)$ after spin attachment and antisymmetrization. Take $b_j$ as in [A], a fixed multiple of $\|u_\alpha\|_{\Xsp}\|g_\alpha\|_2\|u_\beta\|_{\Xsp}\|g_\beta\|_2$ in the separated expansion of [M]. The first assertion uses the output approximation in [M], Section 4. The second follows from Lemma~\ref{lem:double} and $L^{-4}\asymp n^{-4/3}$. The exchange of coordinates in the exterior projection only transposes the coefficient matrix. The summability follows from the expansion on a ball of twice the radius, as in [A].
+
+\head{Orthogonal output lists.}
+Split $h_j$ into its $PP$, mixed and $QQ$ parts. The first and last are sums of orthogonal pairs with decreasing nonnegative coefficients. To see this directly, maximize the absolute value of the pairing with a unit simple wedge. A nonzero maximum is attained by compactness of the contraction operator of the pair. Choose a maximizing unit vector $u$ for contraction, then normalize its contraction to obtain $v$ and fix the phase. The vectors are orthogonal by antisymmetry. Maximality for contraction by $v$ in turn shows that removing the multiple of $u\wedge v$ leaves both contractions zero. Iterate on their orthogonal complement. The coefficients are square summable so the remaining contraction norm tends to zero. This gives the full expansion by testing the residual against simple wedges. Each coefficient appears twice as a singular value of the skew coefficient matrix. In the mixed case use the ordinary singular value decomposition of the rectangular block with first leg in $Q$, which also gives orthogonal pairs.
+
+Each source approximation with $l$ wedges gives rank at most $2l$ in every projected coefficient block and Hilbert--Schmidt error at most $\sqrt2 b_j(1+l)^{-5/6}$. For example the skew coefficient matrix of a simple wedge is the difference of two rank-one matrices. The same estimates bound the optimal singular value tail. Summing over the next $l$ indices then gives coefficient bounds $C b_j i^{-4/3}$ at every index $i$, adjusting the constant for small indices. The $QQ$ list also has the second bound above, proving \eqref{eq:queue}. Truncation after $l$ terms in any of the three lists costs $C b_j(1+l)^{-5/6}$ in vector norm. A complex phase can always be incorporated into the first output vector.
+
+With $B_0=\sum_j b_j^{6/11}>0$, take $l_j=\lfloor m b_j^{6/11}/B_0\rfloor$ terms in each of the three lists for column $j$. The allocation in [A] gives $\sum l_j\le m$ and $\sum b_j(1+l_j)^{-5/6}\le B_0^{11/6}m^{-5/6}$. Sum the errors times the unit incoming norms and include adjoints. The sum of all coefficients is bounded by $C\sum b_j\le C_R$, proving the lemma. Zero columns may be dropped.
+\end{proof}
+
+For subsequent use, \eqref{eq:queue} yields
+\begin{equation}
+ \sum_j\sum_l c_{jl}\le C_R n^{-1/3},\qquad
+ \sum_j\|(c_{jl})_l\|_{\ell^p}\le C_R n^{-4/3+1/p}
+                         \quad(1\le p\le\infty).                  \label{eq:tails}
+\end{equation}
+Use the sum and maximum estimates in each list and interpolate. The coefficients here refer only to the $QQ$ lists.
+
+\section{Positive mixtures on the two sets of modes}
+Recall the first and second insertions $\Jet_G,\Lift_G$ of [M], Section 2. By \emph{Fock-Response} [F] and [M], with $d=Z^{-1}$,
+\begin{equation}
+  \|\vz-\rho(G)-d\Lift_G[S]\|_1\le C_R d Z^{-1/12}.             \label{eq:response}
+\end{equation}
+This uses $\|G-C\|_1=O_R(Z^{-1/2})$ and trace-norm Lipschitz continuity of the lift. Both insertions have trace norm bounded by $C_R$ times the trace norm of their argument, and are Lipschitz in the base covariance with the same factor, on any fixed trace ball. Their one-body moments are respectively their argument and zero. For any self-adjoint perturbation $D_0$ of rank at most two with admissible $G+D_0$,
+\begin{equation}
+ \rho(G+D_0)-\rho(G)=\Jet_G[D_0]+\Lift_G[D_0^{[2]}].          \label{eq:insert}
+\end{equation}
+Expand the factorial moments $(G+D_0)^{[l]}$ and use inversion as in [A], Section 4. Terms of degree three or higher vanish by antisymmetry. We use
+\[
+        (s\proj x+t\proj y)^{[2]}=st\,\proj{x\wedge y}
+\]
+even for nonorthogonal vectors.
+
+A contribution of weight $w\ge0$ below always means adding $w(\rho(G+D_0)-\rho(G))$ to $\rho(G)$. If the sum of all such weights is at most one this gives a probability mixture. We keep this convention also when averaging several perturbations.
+
+\head{Low corrections.}
+For a unit vector $f\in P\KK$ and any real $a$, the correction $a\Jet_G[\proj f]$ uses one contribution of weight $|a|/s$ with perturbation $\operatorname{sgn}(a)s\proj f$, $s=b/16$. For a unit simple wedge $f\wedge g$ in $P$, the correction $a\Lift_G[\proj{f\wedge g}]$ uses an equal average with perturbations $\pm s(\proj f+\operatorname{sgn}(a)\proj g)$ and total weight $|a|/s^2$. Choose the factors orthonormal. These formulas follow exactly from \eqref{eq:insert}. Admissibility follows from \eqref{eq:choose} and the lower bound $b$ on $P$. Zero-weight terms are omitted.
+
+\head{No exterior vector.}
+For \eqref{eq:atom} with $u,v\in P\KK$, use the complex polarization of [A], Section 3, with $\Omega=\{1,-1,i,-i\}$:
+\[
+       \br{u\wedge v}{f\wedge g}
+          =\tfrac1{16}\sum_{z,t\in\Omega} zt\,
+                    \proj{(u+zf)\wedge(v+tg)} .
+\]
+Expand in the two phases to check the identity. Include the adjoint and multiply by $dc$. After normalization realize the lift of this sum by the low corrections, with at most 32 contributions of total weight $O(dc b^{-2})$ and no change of the mean.
+
+\head{One exterior vector.}
+Let $u\in Q\KK$, $v,f,g\in P\KK$, and put $\epsilon=b^2$. For $z,t\in\Omega$ use the vectors
+\[
+         x_z=\epsilon u+zf,\qquad y_t=v+tg,\qquad
+         a_{zt}=\tfrac18\Re(zt).
+\]
+The same polarization now gives
+\begin{equation}
+ \sum_{z,t}a_{zt}\proj{x_z\wedge y_t}=
+       \epsilon(\br{u\wedge v}{f\wedge g}+\br{f\wedge g}{u\wedge v}).   \label{eq:onepol}
+\end{equation}
+Use perturbations $s(\proj{x_z}+\operatorname{sgn}(a_{zt})\proj{y_t})$ with weights $dc|a_{zt}|/(\epsilon s^2)$. They are admissible, as the negative part in the defining sum is supported on $P$ and costs at most $4s$, and the whole perturbation has norm at most $6s$. Their pair contribution is exactly the desired one. In the linear term the signed sum for $y_t$ vanishes for each $t$. The unsigned sum for $x_z$ cancels its cross terms by pairing $z,-z$. Since $\sum |a_{zt}|=1$, the remaining linear contribution is
+\[
+            \frac{dc}{\epsilon s}\Jet_G[\proj f+\epsilon^2\proj u].
+\]
+Cancel the $\proj f$ term by a low correction. The remaining error in trace norm and the resulting change of one-body matrix in trace norm are both $O_R(dc b)$ since $\epsilon/s=16 b$. The total weight used is $O(dc b^{-4})$, with at most 17 contributions.
+
+\head{Two exterior vectors.}
+This time let $u,v\in Q\KK$, $f,g\in P\KK$. Both pairs are orthonormal. Choose a constant $\lambda>0$ depending only on $R$ so small that $4\lambda\le c_R$ in the upper margin of \eqref{eq:choose}. For $z$ uniform on $\Omega$ put
+\[
+    x_z=f+b z u,\qquad y_z=g+b\overline z v,\qquad
+    D_z=\lambda(\proj{x_z}+\proj{y_z}).
+\]
+All $G+D_z$ are positive contractions. Average their contributions with total weight $dc/(\lambda^2 b^2)$. The pair being inserted has vector
+\[
+         x_z\wedge y_z=f\wedge g+b^2 u\wedge v+
+                  b z\,u\wedge g+b\overline z\, f\wedge v.
+\]
+Averaging its projector leaves the projector of the constant term and the two separate squared terms of degree one in $z,\overline z$. Thus the target transition has coefficient $dc$. Apart from it, and dividing the full contribution by $dc$, we have
+\begin{align}
+ &(\lambda b^2)^{-1}\Jet_G[\proj f+\proj g]
+             +b^{-2}\Lift_G[\proj{f\wedge g}]                         \nonumber\\
+ &\quad+\lambda^{-1}\Jet_G[\proj u+\proj v]
+             +\Lift_G[\proj{u\wedge g}+\proj{f\wedge v}]
+             +b^2\Lift_G[\proj{u\wedge v}] .                       \label{eq:residual}
+\end{align}
+Cancel the first line by low corrections. Add the two low corrections $dc\Jet_G[\proj f+\proj g]$. This last choice removes a vacuum block from each of the mixed insertions in the second line, as we now show. All contributions so far for this transition number at most ten and their total weight is $O_R(dc b^{-4})$.
+
+\section{Spreading the remaining error}\label{sec:spread}
+For a low unit vector $g$ and a high unit vector $u$ we claim that
+\begin{equation}
+ \Lift_G[\proj{u\wedge g}]+\Jet_G[\proj g]
+       =\Jet_{G_P}[\proj g]\otimes\proj u+O_1(C_R n b).             \label{eq:block}
+\end{equation}
+Here $G_P$ is the low block, $O_1$ refers to trace norm, and the last projector on the right belongs to the one-particle sector on $Q\KK$, extended by zero on all other sectors. Order the low orbitals first. By \eqref{eq:choose} and trace-norm continuity we may set the high covariance equal to zero at this cost. For a block diagonal covariance the free density is a tensor product, by the occupation basis. Differentiate in a low and a high rank-one direction. The cross coefficient is exactly the lift by \eqref{eq:insert}. In the high factor the derivative at zero is $\proj u-\proj{\vac}$ where $\vac$ is vacuum. The added low derivative times the high vacuum cancels this negative term. This proves \eqref{eq:block}. One-sided differentiation in the high factor suffices.
+
+For each list of \eqref{eq:queue} the low derivative in \eqref{eq:block} is fixed for every term with $g$ and likewise with $f$. The high projectors are orthogonal. Thus by \eqref{eq:tails} and tensor products of Schatten norms, all the mixed insertions together with their added low derivatives cost at most
+\begin{equation}
+                 C_R d\big(n^{-4/3+1/p}+n b\big)                 \label{eq:mixed}
+\end{equation}
+in Schatten $p$-norm. The last term in \eqref{eq:residual} costs at most $C_R d b^2$ in total trace norm.
+
+\head{The high linear term.}
+Define the positive matrix
+\[
+    W_Q=\lambda^{-1}\sum_{j,l} c_{jl}(\proj{u_{jl}}+\proj{v_{jl}}),
+     \qquad V=W_Q-\frac{\Tr W_Q}{k}P .
+\]
+By \eqref{eq:tails} and $k\asymp_R n$,
+\begin{equation}
+     \Tr V=0,\quad \|V\|_1\le C_R n^{-1/3},\qquad
+             \|V\|_p\le C_R n^{-4/3+1/p}.                        \label{eq:V}
+\end{equation}
+Make $k$ more low corrections in an orthonormal basis for $P$ with coefficient $-d\Tr W_Q/k$ each, using total weight at most $C_R d n^{-1/3}/b$. The combined remaining high and low linear term is now $d\Jet_G[V]$.
+
+\begin{lemma}\label{lem:linear}
+If $1-G\ge c_*>0$ and $\Tr G\le C_*$, then for self-adjoint trace-class $V$ of trace zero,
+\begin{equation}
+           \|\Jet_G[V]\|_p\le C_{c_*,C_*}\|V\|_p
+                     \qquad(1\le p\le\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $T=(1-G)^{-1}-1$. Differentiate
+$\rho(G)=\det(1-G)\bigoplus_{l\ge0}T^{[l]}$. The scalar derivative multiplies $\rho(G)$ by $-\Tr((1+T)V)=-\Tr(TV)$, bounded in modulus by $\|T\|_1\|V\|_p$. The term from the exterior power at degree $l\ge1$ is the antisymmetric compression of
+\[
+          \det(1-G)\,l\,((1+T)V(1+T))\otimes T^{[l-1]} .
+\]
+Its Schatten $p$-norm is at most $C l\,\|V\|_p\|T\|_1^{l-1}/(l-1)!$. Summation is uniform. One can first differentiate in finite dimension at an interior point, then extend by trace-norm continuity of the insertion. For example compress in an eigenbasis of $G$, correct the trace of the compressed $V$ on a single retained unit vector and pass to the limit. Approximating the finite base by a strictly positive one preserves a uniform upper margin.
+\end{proof}
+Consequently the linear term satisfies the same power bound as \eqref{eq:mixed}. Trace cancellation in \eqref{eq:V} is essential in this estimate.
+
+\head{Counting components and closing the estimate.}
+For $r< 400(k+1)$ use the exact-mean construction of [A], which gives the required order since $k\asymp_R n$. For larger $r$, including infinity, put
+\[
+       m=\left\lfloor\min\{r/200,n^{8/5}\}\right\rfloor .
+\]
+There are at most $1+96m+k\le r$ components by Lemma~\ref{lem:budget}, including the remaining mass on $\rho(G)$. Since the sum of the coefficients of \eqref{eq:atom} is bounded, the total weight spent is $O_R(d b^{-4})=O_R(Z^{-1/2})$. It is less than one for sufficiently large $Z$ uniformly over $r$. Thus every term belongs to a positive probability mixture.
+
+The only changes of the mean are the $O_R(d b)$ total error from the one-exterior-vector case, $dV$ and the added low directions in \eqref{eq:block}. The latter have total trace norm at most $2d\sum_{j,l}c_{jl}$. Equations \eqref{eq:tails} and \eqref{eq:V} give the asserted $O_R(\eta)$ bound. Using \eqref{eq:response}, \eqref{eq:budget}, the trace bound on the lift, \eqref{eq:mixed} and Lemma~\ref{lem:linear}, this single mixture $\sigma$ satisfies for all $p\ge2$
+\begin{align*}
+ \|\vz-\sigma\|_p
+ &\le C_R d\big(Z^{-1/12}+m^{-5/6}+n^{-2}
+                     + n b+n^{-4/3+1/p}\big)\\
+ &\le C'_R d\max\{r^{-5/6},n^{-4/3+1/p}\}.
+\end{align*}
+Indeed the cap on $m$ has $m^{-5/6}=O(n^{-4/3})$ when active. The upper bound in trace norm from [A] covers the remaining $p$. This completes Theorem~\ref{th:main}. \hfill$\square$
+
+\section{Interpretation and checks}
+At $p>2$ a number of mixed free components of order $n^{8/5-6/(5p)}$ is necessary and sufficient to reach the floor within a fixed factor, by solving $r^{-5/6}=n^{-4/3+1/p}$. The trace-norm change of the one-body matrix necessary to improve the exact-mean order is much larger than the state error in these norms. In particular if one allows only $o_R(\eta)$ displacement in the mean, the exact-mean order in [A] still holds for all $p$. For budgets at least $C_R\eta$, Theorem~\ref{th:main} gives the unrestricted order. The dependence on the constant at the intermediate budget is open.
+
+\head{Limits of the argument.}
+The proof uses [A] \emph{Slater-Mixtures}, [D] \emph{Measured-Modes}, [F] \emph{Fock-Response}, [M] \emph{Mode-Response}, [S] \emph{Spectral-Response} and [N] \emph{Natural-Orbitals}. These are research manuscripts in the same directory. All assertions about the atom are conditional on their indicated inputs. The radius is fixed. Pairing in a general fermionic Gaussian state and a count of pure determinants in place of mixed components are outside the theorem.
+
+\head{Finite verification.}
+The companion \texttt{check\_free.py} forms finite free density blocks from covariance odds. It compares both phase mixtures and their low corrections with independent factorial-moment inversion, including singular unoccupied blocks. It also tests the exterior vacuum cancellation and the trace correction. Selected algebraic and allocation statements appear in \texttt{FreeMixtures.lean}. Neither procedure certifies the atomic asymptotics, the PDE estimate of Lemma~\ref{lem:double} or infinite-dimensional norm limits.
+\end{document}

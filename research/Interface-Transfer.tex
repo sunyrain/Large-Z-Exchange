@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Response beyond the Fermi diameter},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Response beyond the Fermi diameter}{title}
+\noindent{\color{navy}\LARGE\bfseries Response beyond the Fermi diameter\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Recovering the scalar variation from the physical density\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\smallerr}{O(h^\infty)}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\gD}{\mathfrak D}
+
+\section{The high-transfer response}
+
+Work at TF scale in the notation of \emph{Local stability at a
+radial interface} (I). Let $G$ be the one-body matrix of a neutral
+interacting ground-state ensemble and $\gamma$ any kinetic minimum
+at its spin-summed density. Write
+\[
+ h=Z^{-1/3},\quad P=-h^2\Delta/2+V,\quad Q=\one_{P<0},\quad
+ k(r)=\sqrt{-2V(r)},\qquad k_0=k(r_0)
+\]
+at a fixed $r_0>0$, with $V$ the unit neutral TF potential. There
+are two spin states. The inputs are E and the fixed-annulus estimates
+of N, I and \texttt{Sharp-Exchange.tex} (S), as specified below.
+
+Let $\xi$ be the exceptional-set mask and $\mathcal V$ the scalar
+potential of I, \S2. Put $D=\mathcal V-V$ on the good set. Products
+with a mask are extended by zero. On the radial interval of interest
+define
+\[
+ \Lambda_h(r)=\frac1{4\pi}\int_{S^2}\xi(r\omega)^2D(r\omega)\dd\omega.
+\]
+For a smooth function $g$ on $\R$ use
+$\widehat g(K)=\int e^{-iKt}g(t)\dd t$.
+
+\begin{theorem}\label{thm:high}
+Suppose $\widehat g$ is smooth and compactly supported in
+$\{|K|>2k_0\}$. For a smooth compact radial cutoff $\chi$ equal to
+one near $r_0$ and supported in the fixed annulus, one has
+\begin{equation}
+ \left|\int \Lambda_h(r)\chi(r)g((r-r_0)/h)\dd r\right|
+       \lesssim_g h^{2+\delta}
+ \label{eq:high}
+\end{equation}
+for some $\delta>0$. The estimate is uniform in the choices of
+physical density and kinetic minimum, for the scalar and mask
+constructed from that minimum as in I. All finite families of
+minima at the same physical density can use a common construction.
+\end{theorem}
+
+\begin{cor}\label{cor:matrix}
+For the wavelength matrix functional of I, \S6, suppose the
+momentum kernel $B(p,q)$ obeys the fixed-gap assumptions there and
+has support in $|q-p|>2k_0$. Then
+\[
+   |\mathcal M_\gamma(B)|\lesssim_B h^{-1+\delta}.
+\]
+There is no condition of cancellation between transfers or spin
+directions.
+\end{cor}
+\begin{proof}
+Use the formula following Proposition~7 of I. The function of
+$K$ obtained by integrating $B(p,p+K)/((p+K)^2/2-p^2/2)$ in
+$p$ is smooth and compactly supported in the required region.
+The prefactor in I costs at most $C h^{-3}$ since $L=O(h^{-1})$.
+\end{proof}
+
+The proof of Theorem~\ref{thm:high} uses two observable identities.
+The physical state satisfies many-body stationarity. The kinetic
+minimum satisfies a local scalar equation with a pressure error.
+Their position densities are identical. At a momentum transfer
+larger than the diameter of the local Fermi ball, the density
+identity separates the whole occupied side from its translate.
+This allows inversion of a scalar response without taking a limit
+at two intersecting Fermi surfaces.
+
+
+\section{A local kernel estimate for kinetic minima}
+
+In this section all kernels are supported at both ends in a fixed
+compact annulus where the estimates of I hold on a neighbourhood.
+For a smooth kernel $B$ suppose that for $|\alpha|+|\beta|\le2$
+and every $N$,
+\begin{equation}
+ |(h\partial_x)^\alpha(h\partial_y)^\beta B(x,y)|
+       \lesssim_N h^{-3}\br{(x-y)/h}^{-N}.
+ \label{eq:local}
+\end{equation}
+A \emph{layer} kernel satisfies this estimate with the additional
+factor $\br{(|x|-r_0)/h}^{-N}$ on the right. We use
+$\br z=(1+|z|^2)^{1/2}$. Equivalent bounds use the other endpoint
+instead. Scalar kernels act identically on both spins.
+
+\begin{prop}\label{prop:general}
+For every kernel satisfying \eqref{eq:local},
+\begin{equation}
+ \Tr\gamma[P,B]=-\Tr Q[D,\xi B\xi]+O(h^{-1+\delta}) .
+ \label{eq:linear}
+\end{equation}
+There is no spectral support requirement. The commutators are
+understood as pairings with the differentiated kernels.
+\end{prop}
+
+We detail the bounds used to prove this assertion. Write
+$U=\gamma-Q$ or $U=G-Q$, $E_d=\one_{|P|\le d}$. For some small
+$\sigma>0$ the energy estimate of E and I gives
+\[
+ t=h^{-1/2+2\sigma},\qquad \||P|^{1/2}U\|_{\HS}\lesssim t,\qquad
+ \|U\|_{\op}\le1 .
+\]
+For the potential and mask of I we have, in the fixed annulus,
+\begin{align}
+ D&=c_0+R+T+\tfrac h2\dv a_1+\tfrac12|a_1|^2
+             \quad\text{near }\supp\xi,\notag\\
+ \|R\|_2+\|a_1\|_2&\lesssim h^{1+2\sigma},\quad
+ \|\nabla T\|_2\lesssim h^{2\sigma},\quad
+ \|T\|_1\lesssim h^{1+4\sigma},\notag\\
+ |\supp(1-\xi)|&\lesssim h^{2+4\sigma},\qquad
+ |(h\nabla)^j\xi|\lesssim1\quad (j\le2).
+ \label{eq:mask}
+\end{align}
+Here $a_1=h\nabla\log\sqrt{m/q}$ in the notation of I. We absorbed $(h\nabla\log q)\cdot a_1/2$ into $R$.
+The $T$ term is defined on the whole annulus and its
+$L^1$ bound is N, \S8. The constant $c_0$ is bounded there.
+The row of $U$ has norm at most $C h^{-3/2}$ on the support of
+$\xi$ by the density bounds there and the Pauli inequalities.
+
+Take a smooth cutoff $\zeta$ equal to one on the working annulus
+and supported in a fixed larger one. Use orthogonal spectral
+slices $F_d$ at $d=h,2h,4h,\dots$ up to a fixed scale comparable
+to one. The first slice is $E_h$, intermediate slices have
+$d/2<|P|\le d$, and the last includes the whole remaining spectrum.
+The following estimates hold:
+\begin{align}
+ \|\zeta U F_d\|_{\HS}+\|\zeta h\nabla U F_d\|_{\HS}
+ &\lesssim t d^{-1/2} \quad(d>h),\notag\\
+ \|\zeta U E_h\|_{\HS}+\|\zeta h\nabla U E_h\|_{\HS}
+ &\lesssim h^{-1}.
+ \label{eq:U}
+\end{align}
+For $d>h$ use the energy estimate on the right of $U$ by adjunction,
+and on the left for the $|P|^{1/2}$ norm. Apply the local form
+estimate of I, \S3. For the first slice split the output at
+$E_h$. The high output costs $C t/\sqrt h$ by the same argument,
+and the low output uses the local Weyl bounds of N and S,
+\begin{equation}
+ \|\delta_x^* F_d\|_2+\|\delta_x^*h\nabla F_d\|_2
+  \lesssim h^{-3/2}\sqrt d
+ \label{eq:weyl}
+\end{equation}
+for bounded slices. Here $\delta_x^*$ denotes row evaluation with
+the spin convention above. We make no assertion of \eqref{eq:weyl}
+for the last unbounded slice.
+
+\head{Projection before the row estimate.}
+For a kernel $B$ as in \eqref{eq:local}, the column at $y$ after
+applying $F_d$ has norm
+\begin{equation}
+ \|F_d B(\cdot,y)\|_2\lesssim h^{-3/2}\sqrt d .
+ \label{eq:column}
+\end{equation}
+For bounded slices integrate the norm of the column of $F_d$
+against $|B(x,y)|$ and use \eqref{eq:weyl}. On the last slice use
+the $L^2$ norm of the original column. The same proof applies to
+either scaled derivative of the kernel up to the stated orders.
+For layer kernels one retains arbitrary rapid decay in
+$(|y|-r_0)/h$. In particular \eqref{eq:U} gives
+\begin{equation}
+ |\Tr U B|\lesssim h^{-3/2}(1+|\log h|)
+ \qquad\text{for a layer kernel}.
+ \label{eq:layer-U}
+\end{equation}
+Indeed $\|F_d B\|_{\HS}\lesssim h^{-1}\sqrt d$ and the trace can
+be evaluated against $\zeta U F_d$.
+
+
+\begin{proof}[Proof of Proposition~\ref{prop:general}]
+First replace $B$ by $B^\circ=\xi B\xi$ in the left side of
+\eqref{eq:linear}. Since $[Q,P]=0$ the cost pairs $U$ with
+$[P,B-B^\circ]$. Every differentiated kernel in the latter is a
+finite sum of kernels obeying \eqref{eq:local} at order zero,
+with an extra bounded multiplier on one end supported on the
+exceptional set in \eqref{eq:mask}. Fixed smooth factors, including
+$V$, are harmless. By taking the adjoint if necessary put this
+multiplier on the right. The Hilbert--Schmidt bound after projection
+on the left is $C h^{-3/2}\sqrt d\, h^{1+2\sigma}=C t\sqrt d$
+by \eqref{eq:column}. Pair with \eqref{eq:U} and sum. The cost is
+$O(h^{-1+2\sigma}+t^2|\log h|)$.
+
+Lemma~2 of I gives
+$\Tr\gamma[P,B^\circ]=-\Tr\gamma[D,B^\circ]$.
+To pass from smooth finite-rank tests to the present smooth kernel
+at fixed $h$, expand $B$ in smooth finite sums on a compact
+rectangle, restoring the endpoint cutoffs before multiplying by
+$\xi$. Uniform convergence through two derivatives suffices in the
+Hilbert--Schmidt pairings since $D$ is locally $L^2$ there.
+It remains to bound $\Tr U[D,B^\circ]$.
+
+For $R$, by adjunction put the multiplier on the right.
+Use \eqref{eq:column} with the $L^2$ norm of $R$ to obtain the
+same $C t\sqrt d$ bound as above. For $h\dv a_1$ the integral
+of the diagonal pairing can be integrated by parts. The derivative
+in that variable hits either the output of $U F_d$ or the input
+of $F_d B^\circ$, giving the same estimate by \eqref{eq:U}
+and \eqref{eq:column}. These identities follow by local Sobolev
+approximation since $U F_d$ is locally $H^1$ in its output in
+the Hilbert--Schmidt sense, and $a_1$ is locally $H^1$ on the
+masked supports. For $|a_1|^2$ use the unprojected rows of $U$
+and columns of $B^\circ$, costing $O(h^{-3}\|a_1\|_2^2)=O(t^2)$.
+
+For $T$, extend it to a function on $\R^3$ with gradient bounded
+in $L^2$ by $C h^{2\sigma}$. One may subtract its mean, apply
+Poincar\'e on a fixed annulus and use a larger cutoff inside
+the domain of \eqref{eq:mask}. The kernel of the commutator
+contains the factor $T(x)-T(y)$. Thus, for bounded slices,
+\begin{align*}
+ \|F_d[T,B^\circ]\|_{\HS}
+ &\lesssim h^{-3/2}\sqrt d\int_{\R^3}\br{z}^{-6}
+                   \|T(\cdot+hz)-T\|_2\dd z\\
+ &\lesssim h^{-3/2}\sqrt d\,h\|\nabla T\|_2\lesssim t\sqrt d .
+\end{align*}
+The first line uses Minkowski on the column estimate with
+$x=y+hz$. For the last slice use the unprojected
+Hilbert--Schmidt norm and integrate the squared difference with the
+squared kernel. The same bound follows. The constant $c_0$ cancels
+exactly. This proves \eqref{eq:linear} with, for example,
+$\delta=\sigma$ after decreasing $\sigma$ if needed.
+\end{proof}
+
+\section{Stationarity of the physical matrix on a layer}
+
+\begin{lemma}\label{lem:G}
+If $B$ is a layer kernel then
+\[
+ |\Tr G[P,B]|\lesssim_\epsilon h^{-1/2-\epsilon}
+\]
+for every fixed $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+We use S, \S\S2--4 at fixed TF scale. Write
+$\mu=\sum_i\delta_{x_i}-\tau$ with $\tau$ the TF density of mass
+$Z$ in these coordinates, $v(x)=|x|^{-1}$. For cubes of side $h$
+in the enlarged annulus the second moments of the electron counts
+are uniformly bounded, and the ordered pair density there is at most
+$C h^{-6}$ by the fixed-scale count and marginal estimates of S.
+If $\eta_h$ is a smooth radial probability bump at scale $h$
+supported in the ball of radius $h$, put $b=h^3v*\eta_h*\mu$.
+The smoothed Coulomb energy estimate in the proof of the field
+bound in S gives
+\begin{equation}
+ \EE\|\nabla b\|_2^2\lesssim h^2(1+|\log h|).
+ \label{eq:field}
+\end{equation}
+Indeed the direct excess in S at this fixed scale costs at most
+$C h^{-4}$ before multiplication by $h^6$. The self terms cost
+$C Z/h$, and the error of smoothing the TF cross term is at most
+$C h^{-4}(1+|\log h|)$ by splitting the TF majorant at $|x|=4h$
+as there. The Dirichlet integral equals $4\pi$ times the Coulomb
+form without a factor of $1/2$.
+
+Write $\Psi(x,X)$ for the purified physical wave function with the
+factor $\sqrt Z$ and the other variables collected in $X$.
+Stationarity as in S, \S5, expresses the trace up to sign by
+\[
+ \int \Psi(x,X)^* B(x,y)\Psi(y,X)
+   \left[b_{\rm raw}^{(1)}(x,X)-b_{\rm raw}^{(1)}(y,X)\right]
+        \dd x\dd y\dd X ,
+\]
+where $b_{\rm raw}^{(1)}=h^3 v*(\sum_{j\ne 1}\delta_{x_j}-\tau)$.
+This follows by taking the commutator of the many-body Hamiltonian
+with the sum of $B$ over the particles, using real and imaginary
+parts if needed. One may use smooth separated sums first.
+The absolute estimates below also justify the kernel limit.
+Bound the product of the wave functions by half the sum of their
+squared norms and treat the term at $x$, the other by adjunction.
+
+
+For the singular remainder put $w=v-v*\eta_h*\eta_h$.
+By Newton's theorem $0\le w\le v\,\one_{|x|\le2h}$, so
+$\|w\|_1\lesssim h^2$. In the term with $|\Psi(x,X)|^2$, the
+field from $w$ at $x$ or $y$ costs at most
+\[
+ C h^3 h^{-6}\|w\|_1\iint |B(x,y)|\dd x\dd y\lesssim 1
+\]
+by the local pair bound and $\iint |B|\lesssim h$.
+The deterministic TF part has the same bound by the one-body
+density estimate. In the smooth field add back the distinguished
+electron at $x$ so that the field is $\eta_h*b$. The cost is
+$O(h^2)$ per electron tested since
+$h^3\|v*\eta_h*\eta_h\|_\infty\lesssim h^2$. After integration
+it is again $O(1)$.
+
+Tile the annulus by lattice cubes $C$ of side $h$, retaining the
+cubes meeting the kernel support. Write
+$w_C=\sup_{x\in C}\br{(|x|-r_0)/h}^{-4}$, so that
+$\sum_C w_C^2\lesssim h^{-2}$. For $x\in C$, $|x-y|\le mh$,
+$m\ge1$, the field difference has size at most
+\[
+ C m h^{-1/2} \|\nabla b\|_{L^2(C^{(m)})}
+\]
+by convolution, where $C^{(m)}$ is enlarged by $(m+1)h$.
+The integral of $|B(x,y)|$ over $(m-1)h\le|x-y|\le mh$
+is at most $C_N w_C m^{-N}$ for each $N$.
+Hence Cauchy--Schwarz over configurations and cubes bounds the
+remaining term by
+\[
+ C_N h^{-1/2}\sum_{m=1}^\infty m^{1-N}
+ \left(\sum_C w_C^2\EE N_C^2\right)^{1/2}
+ \left(C m^3\EE\|\nabla b\|_2^2\right)^{1/2}.
+\]
+Here $N_C$ is the physical particle count and $C m^3$ bounds
+the overlap. Apply \eqref{eq:field} and take $N=6$ to conclude.
+\end{proof}
+
+\section{Local inversion of the energy difference}
+
+We prove the estimate in a form that also permits a smooth angular
+weight. In fact one can replace the radial phase $|x|-r_0$ by a
+smooth real phase $s(x)$ with nonvanishing gradient in the test
+region. In the preceding layer estimates replace $|x|-r_0$ by
+$s(x)$. The proofs use only that the layer has volume $O(h)$
+on the compact working annulus and the phase is Lipschitz there.
+These properties follow in finitely many regular coordinate
+charts. In particular the cube weight sum follows by integrating
+$\br{s/h}^{-8}$, which is comparable at points of each cube.
+
+Let $a(x,K)$ be smooth, compactly supported on the annulus and in
+real frequency, with
+\begin{equation}
+ |K\nabla s(x)|>2k(|x|)\quad\text{on }\supp a .
+ \label{eq:phase}
+\end{equation}
+Use the multiplier
+\[
+ F_h[a](x)=\frac1{2\pi}\int e^{iKs(x)/h}a(x,K)\dd K .
+\]
+By a finite partition in $(x,K)$ it suffices to work where
+\begin{equation}
+ k(|x|)<p_0<p_1<|K\nabla s(x)|/2
+ \label{eq:aperture}
+\end{equation}
+with fixed positive margins. Pick $j(p)$ smooth, real and radial,
+one on $|p|\le p_0$ and zero on $|p|\ge p_1$.
+Write $J=j(-ih\nabla)$, $F=F_h[a]$. Below a spatial cutoff
+$\chi_0$ equals one on the $x$-support of $a$ with a fixed margin
+and is supported where $k<p_0$.
+
+\begin{lemma}\label{lem:aperture}
+For $U=G-Q$ or $U=\gamma-Q$ one has
+\begin{equation}
+ \Tr U F=\Tr U(FJ+JF)+O(h^{-1+4\sigma}).
+ \label{eq:split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the Fourier side with momentum $p$ and phase $p\cdot x/h$,
+the kernel of $JFJ$ is supported on the product of the two
+$p_1$-balls and is $\smallerr$ uniformly. Indeed the gradient
+in $x$ of $Ks(x)+(q-p)\cdot x$ is bounded away from zero.
+Integrate by parts to arbitrary order. Thus $JFJ$ contributes
+$\smallerr$ since $\|U\|_1=O(h^{-3})$ in trace norm by E.
+For $H=1-J$ we show
+\begin{equation}
+ \|\chi_0 H \one_{P\le\nu}\|_{\HS}=\smallerr
+ \label{eq:micro}
+\end{equation}
+with $\nu>0$ fixed sufficiently small.
+
+
+Take a larger spatial cutoff $\chi_1$ equal to one near
+$\supp\chi_0$ still with $k<p_0$. Inserting $\chi_1$ between
+$H$ and the projector costs $\smallerr$ in Hilbert--Schmidt
+norm by the rapid off-diagonal decay of $J$. The deep negative
+part below $-C_0$ is negligible by E applied to $\chi_1$.
+For $|p|\ge p_0$ and $E\in[-C_0,\nu]$,
+\[
+ D_E(x,p)=|p|^2/2+V(x)-E\gtrsim\br p^2
+ \quad\text{on }\supp\chi_1 .
+\]
+For every integer $M\ge2$ we can write
+\[
+ \chi_1 e^{ip\cdot x/h}
+    =(P-E)u_{E,p}+\rho_{E,p},\qquad
+ \|u_{E,p}\|_2\lesssim_M\br p^{-2},\quad
+ \|\rho_{E,p}\|_2\lesssim_M h^M\br p^{-2}.
+\]
+To see this, conjugate by the plane wave and start with
+$\chi_1/D_E$. Each correction divides the negative of the residual
+from $-ihp\cdot\nabla-h^2\Delta/2$ by $D_E$. A residual iteration
+gains $O_M(h/\br p)$ in all needed smooth norms.
+Partition the bounded energy interval into $O(h^{-M})$ disjoint
+slices of width at most $h^M$. On the slice at $E$ the projected
+plane wave with cutoff has norm at most $C_Mh^M\br p^{-2}$
+by the formula. Square and add over slices, then integrate
+in $p$ with measure $(2\pi h)^{-3}\dd p$ times $|1-j(p)|^2$.
+This gives $O_M(h^{M-3})$ for the squared Hilbert--Schmidt norm
+by adjunction and Plancherel. It proves \eqref{eq:micro}.
+
+For $\Gamma=G,\gamma$ the positive part above $\nu$ has
+$\Tr\one_{P>\nu}\Gamma\lesssim_\nu t^2$ by E. Consequently
+$\|\chi_0 H\sqrt\Gamma\|_{\HS}^2\lesssim t^2$ by
+\eqref{eq:micro}, and the corresponding term for $Q$ is negligible.
+Thus $\Tr U H F H=O(t^2)$ by positivity at the two ends.
+Expand $F=FJ+JF-JFJ+HFH$ to finish.
+\end{proof}
+
+Set $n=\nabla s(x)$ and
+$\Delta(x,K,p)=K n\cdot p+K^2|n|^2/2$.
+Define a scalar kernel
+\begin{equation}
+ B_a(x,y)=\frac{\chi_0(y)}{(2\pi h)^3\,2\pi}
+  \int e^{i[(x-y)\cdot p+Ks(x)]/h}
+         \frac{a(x,K)j(p)}{\Delta(x,K,p)}\dd p\dd K .
+ \label{eq:B}
+\end{equation}
+The denominator is uniformly positive on the support.
+Write $a^\sharp(x,K)=\overline{a(x,-K)}$, and
+$B=B_a-B_{a^\sharp}^*$. Repeated integration by parts in $p,K$
+shows that these are layer kernels. Direct differentiation gives
+\begin{equation}
+ [P,B]=FJ+JF+hB_1+\mathcal E,\qquad
+ \|\mathcal E\|_{\op}=\smallerr ,
+ \label{eq:inverse}
+\end{equation}
+where $B_1$ is a layer kernel. In fact the principal kinetic term
+for $B_a$ multiplies the integrand by $\Delta$, giving $FJ\chi_0$.
+All differentiated amplitudes and second derivatives of the phase
+carry a factor $h$ or $h^2$, and $V(x)-V(y)=O(|x-y|)$ on the
+support. Dropping $\chi_0$ from the principal term costs arbitrary
+powers by the rapid kernel decay of $J$ across a fixed distance.
+The adjoint part contributes $JF$ with the stated sign.
+
+Lemmas~\ref{lem:G} and \ref{lem:aperture}, \eqref{eq:layer-U}
+and \eqref{eq:inverse} give
+\[
+ \Tr(G-Q)F=O(h^{-1+\delta}).
+\]
+For the kinetic minimum they instead give
+\[
+ \Tr(\gamma-Q)F=-\Tr Q[D,\xi B\xi]+O(h^{-1+\delta})
+\]
+by Proposition~\ref{prop:general}. The left sides are identical
+because of the density constraint. We have proved
+\begin{equation}
+ \Tr Q[D,\xi B\xi]=O(h^{-1+\delta}).
+ \label{eq:common}
+\end{equation}
+
+
+\section{The coefficient of the scalar response}
+
+For $B$ from \eqref{eq:inverse} define
+\[
+ L_B(x)=\operatorname{tr}_{\rm spin}(BQ-QB)(x,x).
+\]
+We shall evaluate the two products by freezing the Fermi ball at
+$x$. The result is
+\begin{align}
+ L_B(x)&=h^{-3}F_h[a\mathfrak m](x)+R_B(x),
+ \label{eq:frozen}\\
+ \mathfrak m(x,K)&=\frac{4}{(2\pi)^3}
+       \int_{|p|\le k(|x|)}\frac{\dd p}{\Delta(x,K,p)},\notag\\
+ |R_B(x)|&\lesssim_N h^{-2}\br{s(x)/h}^{-N},
+ \qquad \|h\nabla R_B\|_2\lesssim h^{-2} .
+ \label{eq:remainder}
+\end{align}
+
+\head{Freezing and derivatives.}
+For $y=x+hz$ and one spin, the short-time kernel estimate of B1
+and L used for the filled determinant in S gives locally
+\[
+ Q(x,y)=\frac{1}{(2\pi h)^3}\int_{|p|\le k(|x|)}
+                 e^{-iz\cdot p}\dd p+O(h^{-2}\br z^2).
+\]
+Indeed the sharp to smoothed step costs $O(h^{-2})$ by spectral
+rows. In the short-time formula the change of smooth amplitudes
+costs $O(h^{-3}|x-y|)$ and the change of the scaled distance
+costs $O(h^{-4}|x-y|^2)$ by the bounded first derivative of the
+unit-ball Fourier transform. The remaining amplitude error is
+$O(h^{-2})$. Beyond fixed small distances use the local row bounds
+and rapid decay of $B$. The spin structure of $Q$ is the identity.
+
+For $B_a(x,y)$ the smooth cutoff on $y$ can be removed in the
+leading integral. For $B_a(y,x)$ replace $y$ by $x$ in all smooth
+amplitudes and replace $s(y)$ by $s(x)+h\nabla s(x)\cdot z$.
+The error in either layer kernel is at most
+$C_N h^{-2}\br z^{-N}\br{s(x)/h}^{-N}$.
+For this bound use the fundamental theorem of calculus in the
+amplitude and interpolate between the exact and linearized phase.
+Their difference divided by $h$ costs $O(h|z|^2)$.
+After integrations by parts in $K$, replacing the argument of
+the decay by $s(x)/h$ loses only fixed powers of $\br z$ by
+Lipschitz continuity. These powers are recovered by the smooth
+$p$ integral. All expansions are local on fixed small distances,
+beyond which both kernels have rapid decay. Consequently the
+total error in the diagonal has the first bound of
+\eqref{eq:remainder}.
+
+The integral of $B_aQ$ in the frozen variables inserts
+$\one_{|p|\le k}$ into \eqref{eq:B}, and that of $QB_a$ inserts
+$\one_{|p+K n|\le k}$. This is Fourier inversion in $z$ after
+integrating the smooth compact momentum amplitude. The first
+indicator sees $j=1$ and the second vanishes on the support by
+\eqref{eq:aperture}. Taking the negative adjoint from
+$-B_{a^\sharp}^*$ gives another copy of the first contribution,
+since the momentum integral over the ball is even in $K$.
+Each copy has spin factor two, giving \eqref{eq:frozen}.
+
+Local differentiated spectral rows of $Q$ to fixed order are
+bounded by $C h^{-3/2}$ with derivatives in $h\nabla$ units,
+by E and the local estimates of N, \S7. The layer estimates thus
+give $\|(h\nabla)^2 R_B\|_2\lesssim h^{-5/2}$ directly from both
+terms of \eqref{eq:frozen}. The pointwise bound gives
+$\|R_B\|_2\lesssim h^{-3/2}$. Integrating by parts interpolates
+the two estimates and yields the second bound of
+\eqref{eq:remainder}. No differentiated asymptotic formula for
+the sharp step has been used.
+
+\head{Mask in the scalar pairing.}
+We claim
+\begin{equation}
+ \Tr Q[D,\xi B\xi]=
+     h^{-3}\int \xi^2 D F_h[a\mathfrak m]\dd x+O(h^{-1+\delta}).
+ \label{eq:pair}
+\end{equation}
+First subtract $c_0$ from $D$. In the exact commutator it drops
+out. On the right its unmasked integral is $\smallerr$ by
+nonstationary phase in $x$, and the exceptional set costs
+$O(h^{-3}h^{2+4\sigma})$.
+
+By cyclicity the left side with the subtracted potential equals
+the integral of $D-c_0$ against the spin trace of
+$\xi B\xi Q-Q\xi B\xi$ on the diagonal. Replacing the inner
+$\xi(y)$ by $\xi(x)$ gives $\xi(x)^2 L_B(x)$ plus a mask error.
+If this error is $H(x)$ then
+\[
+ \|(h\nabla)^j H\|_p\lesssim
+ h^{-3}|\supp(1-\xi)|^{1/p},\qquad
+ j=0,1,\quad p=1,2,\infty .
+\]
+Indeed the difference of the masks costs the exceptional-set
+indicators at $x$ and $y$, with the same property for their scaled
+derivatives. Use the uniform $O(h^{-3})$ bounds for $Q$ and
+its scaled derivatives and the integrable majorant of $B$.
+The error is supported where the outer mask is supported.
+The part $U_m-U_q-c_0$ of $D-c_0$ is bounded there by N.
+Pair it with $\|H\|_1$. The terms linear in $a_1$ from
+\eqref{eq:mask} use $L^2$ after integration by parts if needed,
+and $|a_1|^2$ uses $\|H\|_\infty$. These costs are $O(t^2)$.
+
+Finally pair $R_B$ against $\xi^2(D-c_0)$. The $R$ term of
+\eqref{eq:mask} costs $O(h^{1+2\sigma} h^{-3/2})$ and $T$
+costs $O(h^{1+4\sigma}h^{-2})$. For the divergence term apply
+\eqref{eq:remainder} after integrating by parts, giving
+$O(h^{1+2\sigma}h^{-2})$. The squared term costs
+$O(h^{2+4\sigma}h^{-2})$. This proves \eqref{eq:pair}.
+
+
+\head{Inversion.}
+The function $\mathfrak m$ is smooth and strictly positive on
+\eqref{eq:phase}. To display its normalization put
+$r=|K\nabla s|$ and $z=r/(2k)>1$. Slicing the momentum ball normal
+to $K\nabla s$ gives
+\begin{equation}
+ \mathfrak m=\frac{1}{2\pi^2 r}
+     \int_{-k}^k\frac{k^2-u^2}{u+r/2}\dd u
+  =\frac{k}{2\pi^2}
+        \left(1+\frac{1-z^2}{2z}\log\frac{z+1}{z-1}\right).
+ \label{eq:lindhard}
+\end{equation}
+The integral gives positivity directly. Combining
+\eqref{eq:common} and \eqref{eq:pair}, and dividing the smooth
+amplitude by $\mathfrak m$, proves
+\begin{equation}
+ \left|\int \xi^2 D F_h[a]\dd x\right|
+       \lesssim_a h^{2+\delta}
+ \qquad \text{under \eqref{eq:phase}} .
+ \label{eq:general}
+\end{equation}
+This also proves Theorem~\ref{thm:high}. Indeed choose
+$s(x)=|x|-r_0$ and $a(x,K)=\chi(|x|)\widehat g(K)/(4\pi|x|^2)$
+after shrinking the cutoff support around $r_0$ so that
+\eqref{eq:phase} holds. The omitted part is negligible since
+$g$ and all its derivatives decay rapidly and the masked potential
+has the distributional bounds \eqref{eq:mask}. The angular integral
+is exactly the definition of $\Lambda_h$. \hfill$\square$
+
+\section{One-body observables with a momentum window}
+
+The scalar estimate also controls genuine phase-space tests with
+arbitrary momentum profiles on the same transfer region. Let
+$b(x,p,K)$ be a smooth compactly supported two by two spin matrix
+on the working annulus times $\R^3\times\R$, with its $(x,K)$
+projection satisfying \eqref{eq:phase}. With a smooth cutoff
+$\chi_0$ as in Section~4, define
+\begin{equation}
+ A_b(x,y)=\frac{\chi_0(y)}{(2\pi h)^3\,2\pi}
+  \int e^{i[(x-y)\cdot p+Ks(x)]/h}b(x,p,K)\dd p\dd K .
+ \label{eq:observable}
+\end{equation}
+Use finitely many pieces and corresponding cutoffs if necessary.
+Changing any such cutoff equal to one near the output support
+costs $\smallerr$ in operator norm.
+
+\begin{theorem}\label{thm:phase-space}
+For $\Gamma=G$ or $\Gamma=\gamma$ one has
+\[
+ |\Tr (\Gamma-Q)A_b|\lesssim_b h^{-1+\delta}.
+\]
+\end{theorem}
+\begin{proof}
+Use a partition such that \eqref{eq:aperture} holds with fixed
+margins on each piece. Shrink the differences of $p_0,p_1$
+if necessary to insert an intermediate radius
+$p_1<p_2<|K\nabla s|/2$. Split $b$ smoothly into pieces on which
+one of $|p|,|p+K\nabla s|$ is below $p_2$, and a remainder where
+both exceed $p_1$ by a fixed amount.
+
+On this remainder $A_bJ$ and $JA_b$ are negligible in operator
+norm. For the first assertion insert the Fourier integral of $J$
+and integrate by parts at the common endpoint. Its phase gradient
+is $q-p$, with $|q|\le p_1$. For the second the phase gradient
+is $p+K\nabla s-q$. In each case the gradient has a fixed lower
+bound, and Plancherel in the free Fourier variable gives a
+Hilbert--Schmidt bound to arbitrary order, since the remaining
+variables range over compact sets. Thus one may replace $A_b$ by
+$(1-J)A_b(1-J)$ there. Its trace against $\Gamma-Q$ costs $O(t^2)$
+by the argument following \eqref{eq:micro} at both ends and the
+uniform operator bound from the kernel estimate. Choose the
+spatial cutoff in \eqref{eq:micro} on a slightly larger support
+than both endpoints of \eqref{eq:observable}.
+
+On the other pieces $|\Delta|$ is bounded below since
+$2\Delta=|p+K\nabla s|^2-|p|^2$. Set $C=A_{b/\Delta}$.
+The calculation of \eqref{eq:inverse} gives
+$[P,C]=A_b+hB_1$ with $B_1$ a layer kernel.
+Equation~\eqref{eq:layer-U} and Lemma~\ref{lem:G} now prove the
+physical assertion. For $\gamma$ use \eqref{eq:linear}.
+The calculation of \eqref{eq:pair} with this single kernel gives
+the scalar amplitude
+\[
+ a_b(x,K)=\frac{1}{(2\pi)^3}
+   \int\frac{\operatorname{tr}_{\rm spin} b(x,p,K)}{\Delta(x,K,p)}
+ \left(\one_{|p|\le k}-\one_{|p+K\nabla s|\le k}\right)\dd p .
+\]
+There is no adjoint copy in this formula. The amplitude is smooth
+by translating and rescaling each ball to the fixed unit ball
+after extending the smooth quotient by zero. It has the same
+allowed transfer support. Apply \eqref{eq:general} to $a_b$ to
+complete the proof.
+\end{proof}
+
+\head{Range of the result.}
+
+Equation~\eqref{eq:general} holds for any fixed smooth interface
+with nonzero defining gradient on the working region. The compact
+support of the transfer amplitude stays strictly outside the local
+Fermi diameter. At smaller nonzero transfers, the translated ball
+meets the original one. A single cutoff $J$ separating the two
+low-momentum balls is then unavailable. In particular the two
+rotations of \emph{A fixed-density obstruction at a sharp ball}
+have transfer $k_0$, where the aligned estimate of I still applies.
+The present inversion does not handle that range. A closing gap,
+a sum over all sharp-ball frequencies and the constrained ordered
+pair correction require further estimates.
+
+\head{Inputs and checks.}
+E, B1 and L refer to the energy, local kernel and first-order
+estimates of the main preprint. N is \texttt{Nonradial-Exchange.tex},
+I is \texttt{Interface-Stability.tex}, and S is
+\texttt{Sharp-Exchange.tex}. The finite checks accompanying this
+draft examine the commutator algebra, the angular integral, the
+two spin factors and the powers. The regularity, spectral and
+many-body estimates remain analytic inputs or arguments for review.
+\end{document}

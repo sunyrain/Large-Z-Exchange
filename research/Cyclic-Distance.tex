@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A cyclic trace formula for the nuclear distance},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\FF}{\mathsf F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\pdfbookmark[0]{A cyclic trace formula for the nuclear distance}{title}
+\noindent{\color{navy}\LARGE\bfseries A cyclic trace formula for the nuclear distance\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A convergent expansion, the second exponential scale and unequal error costs\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The atomic input is the finite product reduction in \emph{Nuclear-Crossover} [C]. The matrix estimates in Sections 2--4 are independent of the atomic model. OpenAI Codex assisted with the derivation and checks.
+
+\section{The next term in the optimal error}\label{sec:intro}
+Consider a neutral nonrelativistic atom with a point nucleus and two electron spin states. In nuclear coordinates $x=Z x_{\rm ph}$ the observation ball has radius $R=A Z^{1/3}$ for fixed $A>0$. In units of $Z^2$ Hartree write $H=-\Delta/2-|x|^{-1}$. Compare the local density matrices $\rho_Z$ of the gauge-invariant quasi-free state with covariance $\one_{\{H<0\}}$ and $\sigma_Z$ of any ground-state ensemble for
+\[
+                  \sum_{i=1}^Z H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Use the parameters $c_{\rm TF}=\int \rho_{\rm TF}(x)|x|^{-1}\dd x$ for the neutral unit-mass Thomas--Fermi density of [C] and $s=c_{\rm TF} A^2/\sqrt6$. Define
+\begin{equation}
+ \cE(s,\ell)=\lim_{Z\to\infty}
+       \left(1+e^\ell-\|e^\ell \rho_Z-\sigma_Z\|_1\right),
+ \qquad \cD(s)=2-\cE(s,0).
+ \label{eq:risk}
+\end{equation}
+Thus $\cE/2$ is the limiting minimum of $e^\ell$ times the probability of rejecting the reference under the reference, plus the probability of accepting it under the atom. The limit will follow uniformly in the ensemble at each fixed $s,\ell$. All large-$s$ statements take this limit first.
+
+For $0<\re z<1$ write
+\begin{align}
+ I(z)&=-1-(1-2z)\pi\cot(\pi z)+z(1-z)\pi^2\csc^2(\pi z),\label{eq:I}\\
+ \cH_1(s,0)&=\int_\R\sech(\pi t)\exp[-4s^2 I(1/2+\ii t)/\pi^2]\dd t.
+ \label{eq:first}
+\end{align}
+The companion gives $0\le 2-\cD(s)-\cH_1(s,0)\le e^{-\kappa_2s^2}$ with $\kappa_2=4-8/\pi-8/\pi^2$. Put
+\[
+ a=24+12\pi-6\pi^2,\qquad b=12-\pi^2,\qquad
+ C_2=\frac{\pi^{3/2}}{4\sqrt a\,(a-b)}=2.5170433393\ldots .
+\]
+\begin{theorem}[The first missed exponential]\label{thm:second}
+Under the reduction in Section~\ref{sec:array}, as $s\to\infty$,
+\begin{equation}
+ \boxed{\quad 2-\cD(s)-\cH_1(s,0)
+         = C_2\,s^{-3}e^{-\kappa_2 s^2}(1+O(s^{-2})).\quad}
+ \label{eq:second}
+\end{equation}
+The subtraction uses the entire integral in \eqref{eq:first}. Its own leading term is
+$\sqrt{\pi/b}\,s^{-1}\exp[-(1-4/\pi^2)s^2]$.
+\end{theorem}
+
+\head{Further results.}
+Theorem~\ref{thm:series} gives the exact curve as a series of finite-dimensional integrals, with a uniform truncation bound. Each successive integral has a larger exponential rate at large $s$. Theorem~\ref{thm:rates} gives all these rates, the leading factors and the effect of unequal weights. Section~\ref{sec:edge} treats the transition to the cost of always declaring the reference. For example, for every fixed $u\in\R$,
+\[
+                  \tfrac12\cE(s,\tfrac83s^2+us)\longrightarrow
+                                        \Phi(u/\sqrt8)
+\]
+with $\Phi$ the standard normal distribution function.
+
+\section{An absolutely convergent matrix formula}\label{sec:finite}
+Let $A,B$ be positive definite finite matrices of the same dimension, with arbitrary traces. In this section $A$ is a matrix, unrelated to the radius parameter. Set
+\begin{align*}
+ E(A,B)&=\Tr(A+B)-\|A-B\|_1,\\
+ U_t&=A(A-\ii t)^{-1},\qquad V_t=B(B+\ii t)^{-1}\qquad(t>0),\\
+ h_k(A,B)&=\frac{2}{\pi k}\int_0^\infty\re\Tr[(U_t V_t)^k]\dd t .
+\end{align*}
+For an integer $m\ge1$ and $0<\alpha<1$ define
+\begin{align}
+ Q_{m,\alpha}(A,B)&=\Tr[(A^{\alpha/m} B^{(1-\alpha)/m})^m],\\
+ C_{m,\alpha}&=\int_0^\infty\frac{x^{-\alpha/m}}{\sqrt{1+x^2}}\dd x .
+\end{align}
+Both are positive. The trace is of a power, without taking a power of the trace.
+\begin{prop}[Finite matrix series]\label{prop:series}
+One has $E(A,B)=\sum_{k\ge1}h_k(A,B)$ and for all $k\ge m$,
+\begin{equation}
+ |h_k(A,B)|\le\frac{2 C_{m,\alpha}\sqrt m}{\pi k^{3/2}}\,
+                                    Q_{m,\alpha}(A,B).
+ \label{eq:term}
+\end{equation}
+The same bound holds with the absolute value moved inside the integral, omitting the real part.
+\end{prop}
+\begin{proof}
+Multiplying $1-U_tV_t$ on the left by $A-\ii t$ and on the right by $B+\ii t$ gives $t^2+\ii t(A-B)$. Therefore
+\begin{align*}
+ \log|\det(1-U_tV_t)|=\tfrac12\big(&\Tr\log(1+(A-B)^2/t^2)\\
+   &-\Tr\log(1+A^2/t^2)-\Tr\log(1+B^2/t^2)\big).
+\end{align*}
+The integral of $\log(1+c^2/t^2)$ from zero to infinity is $\pi|c|$ by integration by parts. Thus $E$ is $-2/\pi$ times the integral of the log determinant modulus. For $t>0$ the product has norm strictly below one. Its log series gives the asserted formula once we prove absolute integrability after summing.
+
+\head{A comparison for two positive factors.}
+Put $a_t=|U_t|$ and $b_t=|V_t|$. Split each modulus in two around its commuting unitary phase. Cyclicity and Schatten H\"older on the $2k$ copies of $a_t^{1/2}b_t^{1/2}$ or its adjoint, with the intervening unitaries, give
+\[
+ |\Tr[(U_tV_t)^k]|\le\|a_t^{1/2}b_t^{1/2}\|_{2k}^{2k}
+                                     =\Tr[(a_t b_t)^k].
+\]
+For $\lambda=k/m\ge1$, interpolation and the scalar Bernoulli inequality imply
+\begin{equation}
+ \Tr[(a_tb_t)^k]\le \Tr[(a_t^\lambda b_t^\lambda)^m]
+                 \le \Tr[(a_{\sqrt\lambda t} b_{\sqrt\lambda t})^m].
+ \label{eq:alt}
+\end{equation}
+Here are details of the trace comparison. For positive $a,b$ interpolate
+$F(z)=a^{\lambda z/2} b^{\lambda z/2}$ between norm $\infty$ at $\re z=0$ and norm $2m$ at $\re z=1$. These boundary norms are bounded by $1$ and $\|F(1)\|_{2m}$. At $z=1/\lambda$ this gives $\|F(1/\lambda)\|_{2k}\le\|F(1)\|_{2m}^{1/\lambda}$. Indeed in singular vector bases at $1/\lambda$ pair the matrix with diagonal entries $d_j^{1-z/(2m)}$ where the positive $d_j$ sum to one. On each boundary their dual norm is one. Use the scalar three-lines theorem and maximize the resulting sum over $d_j$. For the other inequality use $(1+t^2/x^2)^{-\lambda/2}\le(1+\lambda t^2/x^2)^{-1/2}$. The trace of $(ab)^m$ increases in either positive factor with the other fixed, by the eigenvalue comparison for $b^{1/2}a b^{1/2}$ or its counterpart.
+
+\head{The integrated bound.}
+For $0<\beta<1$ put $w_\beta(x)=x^{1-\beta}/\sqrt{1+x^2}\le1$. Let $X=A^{\alpha/(2m)} B^{(1-\alpha)/(2m)}$ and put
+$P=w_{\alpha/m}(A/t)$, $Q=w_{(1-\alpha)/m}(B/t)$. Then
+\begin{align}
+ \Tr[(a_t b_t)^m]
+    &= t^{-1}\|P^{1/2}X Q^{1/2}\|_{2m}^{2m}\nonumber\\
+    &\le t^{-1}\Tr[P(XX^*)^m].
+ \label{eq:integrate}
+\end{align}
+To see the last step discard the contraction $Q^{1/2}$, then use the first comparison in \eqref{eq:alt} for factors $P,XX^*$ and exponents $m,1$, followed by $P^m\le P$. Integrating $P\dd t/t$ gives $C_{m,\alpha}$ times the identity. Change variables in \eqref{eq:alt} and use $\Tr[(XX^*)^m]=Q_{m,\alpha}$. This proves \eqref{eq:term}, including absolute convergence by taking $m=1$.
+\end{proof}
+
+\section{A lower bound through the second term}\label{sec:positivity}
+For $C=A^{1/2}B^{1/2}$ let $M$ solve $AM+MB=C$. With eigenvalues $p_i,q_j$ and orthonormal eigenbases $e_i,f_j$ of $A,B$ respectively, let $u_{ij}=\langle e_i,f_j\rangle$. Then
+\[
+ M_{ij}=\frac{\sqrt{p_iq_j}}{p_i+q_j}u_{ij},\qquad \|M\|\le1/2.
+\]
+Indeed $M=\int_0^\infty e^{-tA}C e^{-tB}\dd t$. Use Cauchy--Schwarz with
+$\int_0^\infty\|A^{1/2}e^{-tA}v\|^2\dd t=\|v\|^2/2$ and likewise for $B$.
+
+\begin{prop}\label{prop:lower}
+Write $S=MM^*$ and $T=M^*M$. Then
+\begin{align}
+ h_1 &=2\Tr(AS+BT)=\sum_{i,j}\frac{2p_iq_j}{p_i+q_j}|u_{ij}|^2,\label{eq:h1}\\
+ h_2 &=2\Tr(AS^2+BT^2),\label{eq:h2}\\
+ E(A,B)&\ge 2\sum_{j\ge1}\Tr(AS^j+BT^j)\ge h_1+h_2 .
+ \label{eq:lower}
+\end{align}
+\end{prop}
+\begin{proof}
+The scalar integral of $[(p-\ii t)(q+\ii t)]^{-1}$ over the real line with measure $\dd t/(2\pi)$ equals $(p+q)^{-1}$ by partial fractions. Since $\Tr[(U_{-t}V_{-t})^k]$ is conjugate to $\Tr[(U_tV_t)^k]$ by cyclicity, this proves \eqref{eq:h1}. For $h_2$ use the same integral after separating the two denominators of each sign. With $p,p'$ from $A$ and $q,q'$ from $B$ the result, including the four numerator factors, is
+\begin{equation}
+  \frac{pp'qq'}{(p'-p)(q'-q)}
+  \left(\frac1{p+q}-\frac1{p'+q}-\frac1{p+q'}+\frac1{p'+q'}\right)
+  =\frac{pp'qq'(p+p'+q+q')}{(p+q)(p'+q)(p+q')(p'+q')}.
+\end{equation}
+Use continuity for repeated values. Multiplying by $u_{ij}\overline{u_{i'j}}u_{i'j'}\overline{u_{ij'}}$ and summing all four indices gives \eqref{eq:h2}. The $p$ and $p'$ contributions each give $\Tr(AS^2)$ and the other two each give $\Tr(BT^2)$.
+
+For the lower bound put $F=(A^{1/2},B^{1/2})$, $J=\diag(1,-1)$ in blocks and
+\[
+ W=\begin{pmatrix}1&-M\\-M^*&1\end{pmatrix}
+          \begin{pmatrix}(1-S)^{-1/2}&0\\0&(1-T)^{-1/2}\end{pmatrix}.
+\]
+The relation $SM=MT$ gives $WJW^*=J$. Thus
+$\|A-B\|_1=\|FWJW^*F^*\|_1\le\Tr(W^*F^*FW)$ by the triangle inequality for the two positive pieces. Expanding the latter trace gives
+\begin{align*}
+ E(A,B)&\ge 2\big(2\re\Tr[C^*M(1-T)^{-1}]\\
+       &\hspace{32mm}-\Tr[AS(1-S)^{-1}]-\Tr[BT(1-T)^{-1}]\big).
+\end{align*}
+Substitute $C=AM+MB$ to get \eqref{eq:lower} by geometric expansion.
+\end{proof}
+In particular the remainder after the first two terms is nonnegative. This argument does not assign a sign to the individual higher terms. The comparison of the first term with the optimal error is related to the harmonic overlap of Cheng--Liu and Nuradha et al., discussed in Section~\ref{sec:scope}.
+
+\section{Alternating powers without resolvents}\label{sec:mellin}
+Fix $k\ge1$, $n=2k$ and $0<\alpha<1$. For $j=1,\ldots,n$ set
+\begin{equation}
+ c_j=\begin{cases}\alpha/k & j\text{ odd},\\ (1-\alpha)/k&j\text{ even},\end{cases}
+ \quad z_j=c_j+\ii\tau_j,\quad
+ \tau_n=-\sum_{j<n}\tau_j,\quad \omega=\sum_{j\ \mathrm{odd}}\tau_j .
+ \label{eq:coords}
+\end{equation}
+Write $\dd\tau=\dd\tau_1\cdots\dd\tau_{n-1}$, and use
+\begin{align}
+ D(z)&=\prod_{j=1}^n\pi\exp\!\left[(-1)^{j+1}\ii\pi z_j/2\right]\csc(\pi z_j),\\
+ T_z(A,B)&=\Tr\!\left[A^{z_1}B^{z_2}\cdots A^{z_{n-1}}B^{z_n}\right].
+\end{align}
+We have the exact identity
+\begin{equation}
+ h_k(A,B)=\frac{2}{\pi k(2\pi)^{n-1}}
+                    \re\int_{\R^{n-1}} D(z)T_z(A,B)\dd\tau .
+ \label{eq:mellin}
+\end{equation}
+Indeed write the integration variable of $h_k$ as $t=e^u$ and distribute $\dd t=e^u\dd u$ by the weights $c_j$. With Fourier transform using $e^{\ii\tau u}$, each factor has transform
+\[
+ \int_\R e^{zu}\frac{p}{p\mp\ii e^u}\dd u
+       =p^z\pi e^{\pm\ii\pi z/2}\csc(\pi z),\qquad 0<\re z<1.
+\]
+Use the beta integral $\int_0^\infty x^{z-1}/(1+x)\dd x=\pi/\sin(\pi z)$ and continue the coefficient of $x$ in the denominator to $\mp\ii$ away from the negative axis. The transformed factors decay exponentially. Fourier inversion in the first $n-1$ factors and integration in the last gives \eqref{eq:mellin}, entrywise in finite dimension. In particular
+\begin{equation}
+ |D(z)|\le C'_{k,\alpha}e^{-\pi\sum_j|\tau_j|/2},\qquad
+ |T_z(A,B)|\le(\Tr A)^\alpha(\Tr B)^{1-\alpha}
+ \label{eq:integrable}
+\end{equation}
+by Schatten H\"older with powers $1/c_j$. The unspecified constant in \eqref{eq:integrable} need not be the integration constant in Section~\ref{sec:finite}.
+
+\section{The atomic input and the cyclic Hessian}\label{sec:array}
+For $i<j$ define $z_{ij}=\sum_{l=i}^{j-1}z_l$ and put
+\begin{equation}
+ K_k(z)=\frac4{\pi^2}
+          \sum_{1\le i<j\le n}(-1)^{i+j+1} I(z_{ij}),\qquad
+ \kappa_k(\alpha)=K_k(c).
+ \label{eq:K}
+\end{equation}
+The real parts of all the arguments lie strictly between zero and one. The notation $\kappa_2$ in Section 1 without an argument means $\kappa_2(1/2)$.
+
+\head{Precise inputs from [C].}
+We use the reduction of Sections 3--6 of [C] to a tensor product of active finite blocks. At a fixed occupation cutoff $\eps>0$ each block consists of gauge-invariant quasi-free density matrices with covariances $P$ and $P+\lambda H_1$, where in a basis diagonalizing $P$,
+\[
+ p_i\in[\eps,1-\eps],\quad H_1=-vv^*,\quad
+ |v_i|^2=g_\eps(p_i)^2 w_i,\quad \mu=\sum_i w_i\delta_{p_i}.
+\]
+Here weights are those of the finite radial vector, $g_\eps$ is continuous, $0\le g_\eps\le1$, vanishes outside the active interval and tends to one on its interior as $\eps\downarrow0$. Inactive identical factors can be suppressed. The total masses are uniformly bounded. As $Z\to\infty$ at fixed $s,\eps$ the maximum $|\lambda|$ tends to zero, $\sum_{\rm blocks}|\lambda|^3\to0$, and the array formula at the end of Section 6 of [C] gives, for continuous $f$ on the unit square,
+\begin{equation}
+ \sum_{\rm blocks}\lambda^2\iint f(x,y)\dd\mu(x)\dd\mu(y)
+       \longrightarrow \frac{8s^2}{\pi^2}\int_{(0,1)^2}f(x,y)\dd x\dd y .
+ \label{eq:array}
+\end{equation}
+Here use the full radial measures before applying $g_\eps$. The two physical laws can be replaced in norm comparisons by this pair of products, with errors in trace norm tending to zero in the successive limits $Z\to\infty$, $\eps\downarrow0$ after adjoining identical factors. In particular this holds for \eqref{eq:risk} since the two weights are fixed at this step. Only this product input is needed from the physical analysis. No optimization theorem for a limiting Gaussian algebra is used here.
+
+\head{One block.}
+For $0<x,y<1$ put $u=(1-x)y$, $v'=x(1-y)$ and write
+\begin{equation}
+ L_w(x,y)=\frac{(u^w-(v')^w)(u^{1-w}-(v')^{1-w})}{(u-v')^2}.
+ \label{eq:L}
+\end{equation}
+Take the value $w(1-w)/u$ on the diagonal. We claim that for the two block densities $A_0,B_0$ the expansion at fixed $z$ is
+\begin{equation}
+ \log T_z(A_0,B_0)
+  =-\frac{\lambda^2}2\sum_{i,j}|(H_1)_{ij}|^2
+      \sum_{l<r}(-1)^{l+r+1} L_{z_{lr}}(p_i,p_j)
+      +O_{\eps,z}(|\lambda|^3).
+ \label{eq:block}
+\end{equation}
+The error is uniform in dimension. Indeed put $T(P)=P(1-P)^{-1}$ and $Q=P+\lambda H_1$. The exterior-power formula for each density and multiplication on each exterior power give
+\[
+ T_z(A_0,B_0)=
+  \det(1-P)^{z_{\rm o}}\det(1-Q)^{1-z_{\rm o}}
+  \det\big(1+T(P)^{z_1}T(Q)^{z_2}\cdots T(P)^{z_{n-1}}T(Q)^{z_n}\big)
+\]
+where $z_{\rm o}=\alpha+\ii\omega$. Divide each determinant by its unperturbed value, whose product with the indicated powers is one. On a small complex disk in $\lambda$ the change in each matrix inside the determinants is $O_{\eps,z}(|\lambda|)$ in trace norm by the fixed contours for the powers, the resolvent identity and the bound on $\|H_1\|_1$. The inverses of the unperturbed matrices are bounded. The trace-log series and Cauchy estimates therefore give the uniform remainder.
+
+Diagonal phase invariance restricts the off-diagonal quadratic terms to individual $|(H_1)_{ij}|^2$ for unordered pairs and rules out linear off-diagonal terms. For diagonal directions the logarithm is a sum over individual Bernoulli pairs. The first derivative vanishes and the second derivative per unit change is $-z_{\rm o}(1-z_{\rm o})/(p_i(1-p_i))$. Here
+\[
+          \sum_{l<r}(-1)^{l+r+1} z_{lr}(1-z_{lr})
+                              =z_{\rm o}(1-z_{\rm o}).
+\]
+Indeed for $a<b$ the coefficient of $z_a z_b$ on expanding $1-z_{lr}$ as the complementary sum is the sum of signs over the cuts separating $a,b$. It is one if $b-a$ is odd and zero otherwise, by multiplying the alternating sums over the two arcs and changing sign.
+
+For $p_i\ne p_j$ vary just that pair by a unitary rotation of angle $\lambda |(H_1)_{ij}|/|p_i-p_j|$, choosing its phase for the required tangent. The covariance acceleration has zero first variation. Tensor out unchanged modes. In the two-mode experiment only the one-particle sector rotates, with unperturbed weights $u,v'$ in some order. In the trace of the alternating product there are $n$ changes of basis at the cuts immediately before factors $1,\ldots,n$, with alternating rotation signs. At second order in the angle, the $n$ cosine terms contribute $-k(u+v')$. Choosing two sine terms at cuts $l<r$ gives
+\[
+       (-1)^{l+r+1}
+       \big(u^{z_{lr}}(v')^{1-z_{lr}}+(v')^{z_{lr}}u^{1-z_{lr}}\big).
+\]
+The sum of the signs is $k$. Combining gives precisely the unordered-pair coefficient in \eqref{eq:block} since $|u-v'|=|p_i-p_j|$. Repeated values follow by continuity.
+
+\head{Multiplying and removing the cutoff.}
+Let $A_0,B_0$ now denote the full products. By \eqref{eq:array} and \eqref{eq:block},
+\begin{equation}
+ \lim_{\eps\downarrow0}\lim_{Z\to\infty} T_z(A_0,B_0)=
+                                  \exp[-s^2 K_k(z)] .
+ \label{eq:limit}
+\end{equation}
+Indeed the integral of $L_w$ is $I(w)$. As in [C], Section 12, the substitutions $x=r/(1+r)$, $y=rv/(1+rv)$ give
+\begin{equation}
+ I(w)=\int_0^\infty (1+v-v^w-v^{1-w})\frac{\log v}{(v-1)^3}\dd v .
+ \label{eq:integral}
+\end{equation}
+The same formula with the modulus on the parenthesis bounds the absolute integral, since $\log v/(v-1)^3>0$. The double zero at one and the endpoint powers prove integrability and justify removing $g_\eps$. Evaluation of this scalar integral in [C] gives \eqref{eq:I}. Taking all $\tau_j=0$ gives the limit $e^{-s^2\kappa_k(\alpha)}$ of $Q_{k,\alpha}$ on the normalized products.
+
+\section{The exact distance as a series}\label{sec:curve}
+With \eqref{eq:coords} set
+\begin{equation}
+ \cH_k(s,\ell)=\frac{2}{\pi k(2\pi)^{n-1}}
+       \re\int_{\R^{n-1}}D(z)
+          \exp\!\left[(\alpha+\ii\omega)\ell-s^2 K_k(z)\right]\dd\tau .
+ \label{eq:H}
+\end{equation}
+This integral is absolutely convergent for any $0<\alpha<1$, and the answer is independent of $\alpha$. Indeed it is the successive limit of $h_k(e^\ell A_0,B_0)$ by \eqref{eq:mellin}, \eqref{eq:limit} and \eqref{eq:integrable}. The real part of $K_k$ is nonnegative by \eqref{eq:limit} and H\"older. In particular \eqref{eq:H} refers to quantities calculated entirely on the limiting side.
+
+\begin{theorem}[Series and truncations]\label{thm:series}
+For every finite signal $s\ge0$ and real $\ell$,
+\begin{equation}
+ \boxed{\qquad \cE(s,\ell)=\sum_{k\ge1}\cH_k(s,\ell).\qquad}
+ \label{eq:full}
+\end{equation}
+For $N\ge m\ge1$ and $0<\alpha<1$,
+\begin{equation}
+ \sum_{k>N}|\cH_k(s,\ell)|\le
+       \frac{4 C_{m,\alpha}}{\pi}\sqrt{\frac mN}\,
+                e^{\alpha\ell-\kappa_m(\alpha)s^2}.
+ \label{eq:tail}
+\end{equation}
+Also $\cH_2\ge0$ and $\cE\ge\cH_1+\cH_2$.
+\end{theorem}
+\begin{proof}
+In the finite products \eqref{eq:term} with $m=1,\alpha=1/2$ bounds the whole series absolutely and uniformly in dimension at fixed $\ell$. For each fixed $m$ apply \eqref{eq:term} also with the chosen $\alpha$ and use the limit of $Q_{m,\alpha}$ in Section~\ref{sec:array}. The bound $\sum_{k>N}k^{-3/2}\le2/\sqrt N$ proves \eqref{eq:tail}. Proposition~\ref{prop:lower} gives the signs. The finite products at each fixed cutoff have limiting terms by \eqref{eq:block} and \eqref{eq:array}. The physical error of their norm comparison tends to zero when the cutoff is removed. This proves existence of \eqref{eq:risk} and the series formula. At $s=0$ use coincident states, giving $\cE(0,\ell)=2\min(e^\ell,1)$, or pass by continuity of the convergent series.
+\end{proof}
+For $k=1$ take $\alpha=1/2$ in \eqref{eq:H}. The scalar multiplier, including the prefactor, is $e^{-\pi\tau}\sech^2(\pi\tau)$. At $\ell=0$ even symmetrization gives \eqref{eq:first}. The same symmetrization works with a factor $\cos(\tau\ell)$ for general $\ell$, together with the prefactor $e^{\ell/2}$. For general $k$, cyclically shifting by one factor exchanges the two groups. The equality $I(z)=I(1-z)$ in \eqref{eq:K} shows that $K_k$ is unchanged, while changing $\tau$ to $-\tau$ conjugates $K_k$. Equivalently, first use this cyclic symmetry for the normalized trace limits of the exchanged products in Section~\ref{sec:array}. It follows that
+\begin{equation}
+                 \cE(s,\ell)=e^\ell\cE(s,-\ell).
+ \label{eq:sym}
+\end{equation}
+Indeed $E(e^\ell A_0,B_0)=e^\ell E(e^{-\ell}B_0,A_0)$ and the limits for the reversed pair are the same by \eqref{eq:limit} with the cyclically shifted exponents.
+
+\section{Real exponents and the unique minimum}\label{sec:rates}
+Let $0<\alpha<1$ be fixed. At $\tau=0$ in \eqref{eq:integral} sum the alternating terms explicitly. The result is
+\begin{align}
+ \kappa_k(\alpha)
+ &=\frac4{\pi^2}\int_\R\frac{r}{4\sinh^2(r/2)}
+                   F_{k,\alpha}(r)\dd r,\label{eq:kappa}\\
+ F_{k,\alpha}(r)&=k\frac{(e^{\alpha r/k}-1)(e^{(1-\alpha)r/k}-1)}
+                              {e^{r/k}-1} . \nonumber
+\end{align}
+To see this, replace the terms $v^{z_{ij}}+v^{1-z_{ij}}$ in the sum by the two oriented arcs of the circle of $n$ cuts. The positive odd-length arcs give
+$k(v^{\alpha/k}+v^{(1-\alpha)/k})\sum_{j=0}^{k-1}v^{j/k}$ in the sum of powers. The negative even-length arcs give $-2k\sum_{j=1}^{k-1}v^{j/k}$. Subtract the sum from $k(1+v)$ and use the geometric progression to obtain $(v-1)F_{k,\alpha}(\log v)$. The variable change $r=\log v$ proves \eqref{eq:kappa}.
+
+Each $\kappa_k$ is symmetric about $1/2$, strictly concave and smooth on $[0,1]$, with endpoint values zero and derivatives $8/3,-8/3$. Indeed on $r>0$ the numerator in $F$ before multiplication by $k$ is $1+e^{r/k}-e^{\alpha r/k}-e^{(1-\alpha)r/k}$, and $F$ is odd in $r$. Differentiating at zero in $\alpha$ gives $r$. Derivatives of any fixed order can be integrated, using exponential decay of the weight at infinity and the zero of $F$ at $r=0$. Use
+\[
+       \int_\R\frac{r^2}{4\sinh^2(r/2)}\dd r=4\sum_{j\ge1}j^{-2}
+                         =2\pi^2/3 .
+\]
+Moreover for every $0<\alpha<1$,
+\begin{equation}
+          \kappa_k(\alpha)\ \nearrow\ \tfrac83\alpha(1-\alpha)
+                    \quad\text{strictly as } k\to\infty .
+ \label{eq:increase}
+\end{equation}
+Indeed $2k/F_{k,\alpha}=\coth(\alpha r/(2k))+\coth((1-\alpha)r/(2k))$. For $r>0$, $x\coth x$ is strictly increasing for $x>0$, since $\sinh(2x)>2x$. Thus $F_{k,\alpha}$ increases to $\alpha(1-\alpha)r$, proving \eqref{eq:increase}.
+
+\begin{lemma}[Gap on the integration plane]\label{lem:gap}
+For fixed $k$ and $\alpha$ in any compact subinterval of $(0,1)$ there is $c>0$ such that
+\begin{equation}
+ \re K_k(z)-\kappa_k(\alpha)\ \ge\ c\sum_{j<n}\min(\tau_j^2,1).
+ \label{eq:gap}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $t_1=x_1=0$ and $t_j=\sum_{l<j}c_l$, $x_j=\sum_{l<j}\tau_l$. The $t_j$ are points on a unit circle, with successive gaps alternating between $\alpha/k$ and $(1-\alpha)/k$. At $r>0$ use
+\[
+ C_{ij}=\cosh(r(1/2-|t_i-t_j|)),\quad
+ W_{ij}=(-1)^{i+j}C_{ij},\qquad y_j=e^{\ii r x_j}.
+\]
+We claim the smallest eigenvalue $\mu$ of $W$ is simple and its eigenvector is the constant vector. In fact the inverse of $C$ can be written using the consecutive arc lengths $d_i=c_i$. The following matrix takes each column of $C$ to $2\sinh(r/2)$ times the corresponding coordinate vector,
+\begin{equation}
+ (Lf)_i=[\coth(rd_{i-1})+\coth(rd_i)]f_i
+      -\frac{f_{i-1}}{\sinh(rd_{i-1})}
+      -\frac{f_{i+1}}{\sinh(rd_i)} ,
+ \label{eq:inverse}
+\end{equation}
+with cyclic indices, including both arcs for $n=2$. Indeed the column interpolates on every open arc by $f''=r^2 f$. Its incoming derivative minus its outgoing derivative at $t_i$, divided by $r$, is the displayed expression by elementary hyperbolic interpolation. Only the diagonal cusp contributes. Strict diagonal dominance gives positivity. Conjugating $L$ by the alternating signs produces a matrix with positive neighbour entries and constant row sum. Subtracting it from the row sum times the identity gives the quadratic form $\sum_i|f_i-f_{i+1}|^2/\sinh(rd_i)$, which vanishes exactly on constants. Inverting proves the claim.
+
+Using \eqref{eq:integral} and taking real parts now gives
+\begin{equation}
+ \re K_k(z)-\kappa_k(\alpha)=
+   \frac4{\pi^2}\int_\R
+       \frac{r}{8\sinh^3(r/2)}\,y^*(W-\mu)y\dd r ,
+ \label{eq:gapform}
+\end{equation}
+extending $W,\mu$ evenly. Indeed each pair $i<j$ introduces $2(-1)^{i+j+1}C_{ij}(1-\cos(r(x_i-x_j)))$ after taking out the weight. The row sum is $\mu$. The integrand is nonnegative. On $1\le r\le2$ the spectral gap above the constants is bounded below by compactness, uniformly in the given $\alpha$ range. The squared distance of $y$ from constants controls $\sum_{j<n}|y_{j+1}-y_j|^2$ up to a factor four. The integral of $1-\cos(r\tau)$ from one to two is bounded below by a positive multiple of $\min(\tau^2,1)$ by its expansion at zero, positivity away from zero, and its limit at infinity. This proves \eqref{eq:gap}.
+\end{proof}
+
+\section{Asymptotics of each cyclic term}\label{sec:stationary}
+Write $Q_k^\circ(\alpha)$ for the real symmetric matrix of the quadratic term in $\re K_k(z)$ in the coordinates $\tau_1,\ldots,\tau_{n-1}$. In other words
+\begin{equation}
+ \tau^t Q_k^\circ(\alpha)\tau
+   =-\frac{2}{\pi^2}\sum_{i<j}(-1)^{i+j+1} I''(c_{ij})
+                                  (x_j-x_i)^2,\quad
+               c_{ij}=\sum_{l=i}^{j-1} c_l .
+ \label{eq:quadratic}
+\end{equation}
+The determinant is taken in these $n-1$ coordinates. One can also use $x_2,\ldots,x_n$ since the transformation has determinant one. Lemma~\ref{lem:gap} gives strict positivity. Define
+\begin{equation}
+ B_k(\alpha)=
+ \frac{2\,\pi^{(n-1)/2}\sin(\pi\alpha)}{\pi k (2\pi)^{n-1}
+                                      \sqrt{\det Q_k^\circ(\alpha)}}
+         \prod_{j=1}^n \frac{\pi}{\sin(\pi c_j)} .
+ \label{eq:factor}
+\end{equation}
+This is positive for the whole open interval.
+
+\begin{theorem}[Fixed order and varying error weights]\label{thm:rates}
+Let $\gamma=\ell/s^2$ range over a compact subinterval of $(-8/3,8/3)$. For each fixed $k\ge1$ take $\alpha=\alpha_k(\gamma)$ to be the unique solution of $\kappa_k'(\alpha)=\gamma$. As $s\to\infty$,
+\begin{equation}
+ \cE(s,\ell)-\sum_{j<k}\cH_j(s,\ell)
+ =B_k(\alpha)s^{-(2k-1)}
+        \exp\!\left[-s^2\big(\kappa_k(\alpha)-\alpha\gamma\big)\right]
+                       (1+O(s^{-2})).
+ \label{eq:rate}
+\end{equation}
+The estimate is uniform in the stated range and holds with $\cH_k$ alone on the left. In particular for $k=1$,
+\begin{equation}
+ \cE(s,\ell)=\frac{\sqrt{\pi}}{s\sin(\pi\alpha)
+                 \sqrt{-\kappa_1''(\alpha)/2}}
+              e^{-s^2\kappa_1(\alpha)+\alpha\ell}
+                          (1+O(s^{-2})).
+ \label{eq:cost}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Section~\ref{sec:rates} gives existence, uniqueness and a compact interior range of $\alpha$. The linear term in $K_k(c+\ii\tau)$ is $\ii\kappa_k'(\alpha)\omega$. In fact the derivative on the hyperplane of zero-sum changes is invariant under cyclic shift by two, by $I(1-z)=I(z)$. Averaging the changes over these shifts gives $\omega/k$ in each odd position and $-\omega/k$ in each even position. This is exactly the derivative in $\alpha$ multiplied by $\omega$. The linear imaginary term in the exponent in \eqref{eq:H} thus cancels.
+
+The real gap of Lemma~\ref{lem:gap} and the integrable weight in \eqref{eq:integrable} allow restriction to a fixed sufficiently small symmetric neighbourhood of zero with an exponentially smaller error. Use $\tau=y/s$ in it. After removing $\exp(\alpha\ell-s^2\kappa_k(\alpha))$ and the Jacobian $s^{1-n}$, the leading integrand is $D(c)\exp(-y^t Q_k^\circ y)$. On $|y|\le s^{1/8}$ Taylor expansion gives the next integrand as the same Gaussian times an odd polynomial of degrees one and three divided by $s$. The integral of this odd term is zero. After both terms the error is bounded by $C s^{-2}(1+|y|^8)e^{-c|y|^2}$ there by Taylor's formula on a common complex neighbourhood of the compact set of real arguments. The remainder of the neighbourhood has a Gaussian tail by \eqref{eq:gap}. Finally
+\[
+ \re D(c)=\cos(\pi(2\alpha-1)/2)
+                        \prod_{j=1}^n\frac{\pi}{\sin(\pi c_j)} .
+\]
+The Gaussian integral gives exactly \eqref{eq:factor}. The terms of order at least $k+1$ satisfy \eqref{eq:term} with $m=k+1$, the same $\alpha$, and the limiting $Q_{m,\alpha}$. By \eqref{eq:increase} there is a uniform strictly positive gap between the two rates on our compact interval. This proves \eqref{eq:rate}. For $k=1$, $K_1(z)=4I(z_1)/\pi^2$ and $Q_1^\circ=-\kappa_1''(\alpha)/2$, giving \eqref{eq:cost}.
+\end{proof}
+
+\head{Computing the first two constants.}
+For equal weights $\gamma=0$ all the minimizing frequencies have $\alpha=1/2$. In this case $\kappa_k(1/2)$ increases strictly to $2/3$ and the first three values are
+\begin{equation}
+ 1-\frac4{\pi^2},\qquad
+ 4-\frac8\pi-\frac8{\pi^2},\qquad
+ \frac{83}9-\frac{40\sqrt3}{3\pi}-\frac{12}{\pi^2}.
+ \label{eq:three}
+\end{equation}
+These follow by using $k\sum_{j=1}^{2k-1}(-1)^{j+1}I(j/(2k))$ in \eqref{eq:K} before the factor $4/\pi^2$. Differentiation of \eqref{eq:I} gives $-2I''(1/4)/\pi^2=a$ and $-2I''(1/2)/\pi^2=b$ with the notation of Section 1. For $k=1$ the resulting coefficient is $\sqrt{\pi/b}$. For $k=2$ the quadratic form with $x_1=0$, $x_5=x_1$ is
+\[
+ a\sum_{i=1}^4(x_{i+1}-x_i)^2
+                   -b\big((x_3-x_1)^2+(x_4-x_2)^2\big).
+\]
+The determinant of its three-variable matrix is $4a(a-b)^2$. Both $a$ and $a-b$ are positive by the gap lemma, or directly from their values. Substitution into \eqref{eq:factor} gives $C_2$. This proves Theorem~\ref{thm:second}.
+
+\head{Fixed prior odds.}
+For fixed $\ell$ the factor multiplying the equal-weight asymptotic at each fixed order is $e^{\ell/2}(1+O_\ell(s^{-2}))$. Indeed $\alpha_k(\ell/s^2)=1/2+O_\ell(s^{-2})$ and the derivative of $\kappa_k$ vanishes at $1/2$. For the usual prior probabilities $e^\ell/(1+e^\ell)$ and $1/(1+e^\ell)$, divide $\cE$ by $2(1+e^\ell)$ to obtain the minimum average error.
+
+\section{The boundary for strongly unequal costs}\label{sec:edge}
+To describe the regime $\ell/s^2$ near $8/3$ we use two one-sided tests and a single limiting distribution. This avoids a saddle calculation at an endpoint.
+
+\begin{lemma}\label{lem:likelihood}
+For each $s>0$ there is a real random variable $L_s$ with
+\begin{equation}
+       \mathbb E e^{z L_s}=\exp[-s^2\kappa_1(z)],
+      \qquad 0\le\re z\le1,\qquad \kappa_1(z)=4I(z)/\pi^2.
+ \label{eq:law}
+\end{equation}
+Use removable values at zero and one. The law has a continuous density. For every $\ell\in\R$ and $v>0$,
+\begin{equation}
+ \mathbb E\frac{1}{1+\exp(-\ell-L_s)}
+       \le\tfrac12\cE(s,\ell)
+       \le\mathbb P\{L_s+\ell>-v\}+e^{-v}.
+ \label{eq:edgeineq}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the unweighted product matrices $A_0,B_0$ of Section~\ref{sec:array}, use their eigenvalues $p_i,q_j$ and overlaps $u_{ij}$ as in Section~\ref{sec:positivity}. Give the value $\log(p_i/q_j)$ probability $q_j|u_{ij}|^2$ in the joint index space. The exponential transform is $\Tr A_0^z B_0^{1-z}$. The two-factor expansion and the integral \eqref{eq:integral} hold also on the closed strip for fixed $z$. The powers are taken on positive definite matrices and the absolute bound after the change of variables has integrable endpoints even on these lines. Thus the characteristic functions converge successively to the continuous function in \eqref{eq:law} on the imaginary axis. At fixed cutoff the limit is continuous at zero by \eqref{eq:block} and compactness of the active interval. The continuity theorem for characteristic functions gives the limiting law. For $0<\re z<1$, uniform integrability follows from the bound one for the first exponential moment in the finite laws. In the limit this moment is also one by letting real $z$ increase to one, using monotone convergence on the positive half-line and bounded convergence on the negative one. This justifies \eqref{eq:law} up to the remaining boundary. Formula \eqref{eq:I} gives $\re\kappa_1(\ii t)=8|t|/\pi+O(1)$ as $|t|\to\infty$. Fourier inversion supplies a continuous density.
+
+The lower bound in \eqref{eq:edgeineq} is \eqref{eq:h1} and \eqref{eq:lower}, applied to $e^\ell A_0,B_0$. For the upper bound put $\delta=e^{-\ell-v}$ and order the $q_j$ increasingly. Let $P_j$ project onto eigenvectors of $A_0$ with $p_i\le\delta q_j$. Accept $B_0$ on the span of $P_j f_j$ for all $j$. The miss probability under $B_0$ is bounded by $\sum_j q_j\|(1-P_j)f_j\|^2$, the indicated upper-tail probability for the finite law. Orthogonalizing the vectors in order, every new unit vector is in $\ran P_j$ since the projections are nested. Each contributes at most $\delta q_j$ under $A_0$ and skipped vectors cost nothing. Thus the weighted false alarm is at most $e^{-v}$. This is the ordered projection construction used in second-order quantum testing, cf.\ Ke Li in Section~\ref{sec:scope}. Weak convergence and the absence of atoms in the final law give \eqref{eq:edgeineq}. For the intermediate limit one may bound the upper probability by that of the closed half-line and apply the closed-set inequality twice.
+\end{proof}
+
+\begin{theorem}[Boundary profile]\label{thm:edge}
+With $\Phi$ the standard normal distribution function, as $s\to\infty$ one has uniformly for $\ell\in\R$,
+\begin{equation}
+ \left|\tfrac12\cE(s,\ell)-
+    \Phi\left(\frac{\ell-\frac83s^2}{\sqrt8\,s}\right)\right|
+                    \le C\frac{\log s}{s}.
+ \label{eq:boundary}
+\end{equation}
+For negative $\ell$ the relative scale of the smaller weight is obtained by \eqref{eq:sym} at $-\ell$. This estimate is additive. Theorem~\ref{thm:rates} gives the exponentially small scale in the interior.
+\end{theorem}
+\begin{proof}
+Taylor expansion gives $\kappa_1(z)=8z/3-4z^2+O(z^3)$. Thus the mean and variance of $L_s$ are $-8s^2/3$ and $8s^2$. To justify moment evaluation one can first use the analytic characteristic function at zero. The bounded symmetric second difference divided by the squared step and Fatou give a finite second moment. A fourth-order difference using $(1-\cos(t L_s))^2$ gives a finite fourth moment, with a uniform bound for $1\le s\le2$. Differentiation is now valid. By \eqref{eq:law}, for $N=\lfloor s^2\rfloor$ and $s\ge2$, $L_s$ is a sum in law of $N$ independent copies of $L_{s/\sqrt N}$. Their centered absolute third moments are uniformly bounded and the variances are bounded below. The Berry--Esseen inequality gives a uniform normal approximation with distribution function error $O(1/s)$. In \eqref{eq:edgeineq} take $v=\log s$. The left side is at least $(1-e^{-v})\mathbb P\{L_s+\ell\ge v\}$. Both normal thresholds move by at most $(\log s)/(\sqrt8\,s)$, proving the assertion.
+\end{proof}
+
+\section{A prescribed false alarm probability}\label{sec:test}
+Let $Y_s(x)$ be the large-$Z$ limit of the smallest miss probability under the atom among all local tests with false alarm probability under the reference at most $x$, $0<x<1$. Allow randomization, i.e.\ all effects $0\le T\le1$ with $\Tr(\rho_Z T)\le x$, where the miss probability is $\Tr(\sigma_Z(1-T))$. The limit exists, uniformly over ensembles, and satisfies
+\begin{equation}
+       Y_s(x)=\sup_{r>0}\left(\tfrac12\cE(s,\log r)-r x\right).
+ \label{eq:dual}
+\end{equation}
+Indeed in the finite-charge problem the two error coordinates of the effects form a compact convex set, using the weak-star topology from the trace class. The value as a function of $x$ is nonincreasing and convex. A supporting slope $-r$ at an interior point gives the finite-charge version of \eqref{eq:dual}, allowing the limit $r\downarrow0$ if the slope is zero. Explicitly the minimum of $r$ times the false alarm plus the miss is the trace expression divided by two, by taking the positive part of $\sigma_Z-r\rho_Z$. In the supremum we can restrict to $0\le r\le1/x$ since the minimum is at most one. These minima are Lipschitz in $r$ with constant one, and converge uniformly on compact intervals by a finite grid and Theorem~\ref{thm:series}. This proves \eqref{eq:dual}.
+
+\begin{cor}[The interior asymmetric cost]\label{cor:asym}
+Take $0<\alpha<1$, $\gamma=\kappa_1'(\alpha)$, and define
+\[
+ a_0=\kappa_1(\alpha)+(1-\alpha)\gamma,\quad
+ b_0=\kappa_1(\alpha)-\alpha\gamma,\quad
+ B=\tfrac12 B_1(\alpha).
+\]
+Both rates are positive. For any $c>0$, $p\in\R$ and $x_s=c\,s^{-p}e^{-a_0s^2}$,
+\begin{equation}
+ Y_s(x_s)=(1-\alpha)B
+  \left(\frac{\alpha B}{c}\right)^{\alpha/(1-\alpha)}
+    s^{(p\alpha-1)/(1-\alpha)} e^{-b_0s^2}
+                \left(1+O\left(\frac{\log^2 s}{s^2}\right)\right).
+ \label{eq:asym}
+\end{equation}
+As $\alpha$ decreases from one to zero, $a_0$ increases from zero to $8/3$.
+\end{cor}
+\begin{proof}
+The tangent line of the strictly concave function $\kappa_1$ at $\alpha$ has endpoint values $b_0$ and $a_0$. Its second derivative gives $a_0'=(1-\alpha)\kappa_1''<0$. In \eqref{eq:dual} put
+\[
+ r=e^{\gamma s^2} u_s w,\qquad
+             u_s=(\alpha B s^{p-1}/c)^{1/(1-\alpha)} .
+\]
+On each compact interval of $w>0$, expand \eqref{eq:cost} about $\gamma$ with a change $(\log u_s+\log w)/s^2$. The derivative of the optimized rate $\kappa_1(\alpha)-\alpha\gamma$ in $\gamma$ is $-\alpha$, and the second derivative is locally bounded. After dividing by $B s^{-1}e^{-b_0s^2}u_s^\alpha$, the objective is
+\[
+                   w^\alpha-\alpha w+O(s^{-2}\log^2 s).
+\]
+The leading function has a strict maximum at one. The original objective is concave in $w$. For large $s$ its values at $1/2$ and $2$ are smaller than at one, so its supremum is inside that compact interval. Maximization proves the formula.
+\end{proof}
+
+At the boundary take $x_s=\exp(-8s^2/3-us)$ for fixed $u$. For the lower bound in \eqref{eq:dual} take $r=1/(s x_s)$. For the upper bound, $r>1/x_s$ is unnecessary and $\cE(s,\log r)$ is increasing in $r$. By Theorem~\ref{thm:edge},
+\begin{equation}
+            Y_s(x_s)=\Phi(u/\sqrt8)+O(s^{-1}\log s).
+ \label{eq:ymiss}
+\end{equation}
+
+\section{Checks, context and limits of the result}\label{sec:scope}
+The scalar overlap $h_1/2$ and bounds on its difference from $E/2$ appear in H.-C. Cheng and P.-C. Liu, \href{https://arxiv.org/abs/2606.06246}{Theorem 4.2}, and T. Nuradha, S. Bhalerao, C. Hirche, M. M. Wilde and M. Xu, \href{https://arxiv.org/abs/2611.30038}{Theorem 4.18}. Section~\ref{sec:finite} gives an independent expansion relying on cyclic resolvent powers and a dimension-independent summable bound. Its first pair of coefficients has an explicit lower comparison in Section~\ref{sec:positivity}. The higher rates in \eqref{eq:rate} use the special array of [C]. The ordered test in Section~\ref{sec:edge} follows the Gram--Schmidt construction of K. Li, \href{https://arxiv.org/abs/1208.1400}{\emph{Second-order asymptotics for quantum hypothesis testing}}, Section 3.2. The profile here is for the varying radial array and a subsequent limit of its signal.
+
+The companion \texttt{check\_cyclic.py} compares 24 exact residue coefficients with independent algebra for the first two and with four small-overlap spectra for the partial sums. It also checks the two-mode expansion, 42 gap matrices, 21 rate integrals and the leading factors. Six-node Gauss--Hermite quadrature in each of the three scaled coordinates gives $s^3 e^{\kappa_2s^2}\cH_2(s,0)$ about $2.49770$ and $2.51216$ at $s=64,128$. Cancellation of a term of order $s^{-2}$ gives $2.51699$, a numerical diagnostic without a certified quadrature error. \texttt{CyclicDistance.lean} checks finite algebra and inequalities. The spectral reduction in [C], passage to the successive limits, interpolation, Fourier analysis and saddle estimates require mathematical review.
+
+The integral for order $k$ has dimension $2k-1$. The truncation estimate controls the discarded terms but does not provide a fast quadrature in growing dimension. The series proof gives no uniform rate for $Z\to\infty$ when $A$ or the cost ratio varies with $Z$. A signal growing simultaneously with the atomic limit would require further estimates.
+\end{document}

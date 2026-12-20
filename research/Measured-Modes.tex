@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Finite measurements of the interacting atom},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Finite measurements of the interacting atom}{title}
+\noindent{\color{navy}\LARGE\bfseries Finite measurements of the interacting atom\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Uniform orbital bounds at every resolution\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses \emph{Fock-Response} [F], \emph{Mode-Response} [M], \emph{Spectral-Response} [S] and \emph{Natural-Orbitals} [N]. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\br}[2]{|#1\rangle\langle #2|}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\Lag}{\mathsf L}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\Sch}{\mathfrak S}
+\newcommand{\diag}{\operatorname{diag}}
+
+\newcommand{\oo}{\mathrm o}
+\newcommand{\vz}{\rho_Z}
+\newcommand{\qp}{\mathcal Q}
+\newcommand{\Spin}{\mathcal U}
+\newcommand{\Ext}{\Gamma}
+\newcommand{\Proj}{\mathsf P}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tc}{\mathfrak S_1}
+\newcommand{\resid}{\mathfrak r}
+\newcommand{\la}{\lambda}
+\newcommand{\bC}{\mathcal C}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\spec}{\mathsf S}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\deltan}{\delta_n}
+
+\section{Two finite-charge questions}
+Use the two-spin, nonrelativistic, neutral point atom in [N], in coordinates $x=Zx_{\rm ph}$ and energy units $Z^2$ Hartree. Fix $D=B_R(0)$, $0<R<\infty$. On
+\[
+ \KK=L^2(D;\CC^2),\qquad
+ \FF=\bigoplus_{j=0}^\infty\wedge^j\KK
+\]
+let $\vz$ denote the local state of any ground-state ensemble and $G$ its one-body matrix. Write $\rho(B)$ for the gauge-invariant quasi-free state with trace-class covariance $0\le B\le1$. Use full trace norm. The two distances are
+\[
+ m_Z=\|\vz-\rho(G)\|_1,\qquad
+ d_Z=\inf_B\|\vz-\rho(B)\|_1 .
+\]
+For a one-body projection $P$, write $\Res_P$ for partial trace over discarded modes with vacuum extension. Set $m_Z(P),d_Z(P)$ by applying the same definitions on $P\KK$ to $\Res_P\vz$. Let $\widehat P=\bigoplus_j P^{[j]}$ be the projection onto the configurations supported on $P$, where $[j]$ denotes the normalized exterior power. Write $P_n$ for the first $n$ eigenmodes of $G$ in decreasing occupation order, with any choice at ties.
+
+\begin{theorem}[Proposed uniform bounds]\label{thm:uniform}
+For all sufficiently large $Z$, uniformly over the ground-state ensembles, and every $n\ge1$, set $\deltan=Z^{-1}n^{-5/6}$. For every $1\le p\le\infty$,
+\begin{equation}
+ c_R\deltan\le
+ \inf_{P,B,X}\|\vz-\rho(B)-X\|_p
+ \le \|(1-\Res_{P_n})(\vz-\rho(G))\|_p
+ \le C_R\deltan ,                                                     \label{eq:full}
+\end{equation}
+where $\rank P\le n$, $X=\widehat P X\widehat P$, and $B$ is unrestricted within the stated covariance class. The norm is the Schatten norm, with operator norm at infinity. For either $a=m$ or $a=d$,
+\begin{equation}
+ \boxed{\quad
+ c_R n^{-5/3}\le
+ Z\Big(a_Z-\sup_{\rank P\le n}a_Z(P)\Big)
+ \le Z\big(a_Z-a_Z(P_n)\big)\le C_R n^{-5/6}.
+ \quad}                                                               \label{eq:loss}
+\end{equation}
+\end{theorem}
+
+This extends the fixed-ball approximation problem of [M] to all resolutions with no additive finite-charge remainder. In particular $n$ can grow faster than any given power of $Z$. The lower bound in \eqref{eq:full} permits the subtraction of any one quasi-free state. The same proof permits a fixed sum of such states with arbitrary scalar coefficients, or first covariance derivatives. The lower constant can then depend on the number of terms. Equation \eqref{eq:loss} leaves a gap in the exponent for the scalar distances.
+
+\head{Where the finite-charge issue enters.}
+A $Z^{-1}$ expansion of the state gives sharp control for moderate $n$. Eventually even the full signal at the discarded resolution is smaller than the expansion error. We then use two features of the actual atom proved in [N]. The tail occupation of its natural orbitals is small, yet one pair column has many significant singular values. We show that a test involving only a fixed finite space for the spectator particles preserves this second effect. It gives a lower bound on a block of the density matrix itself.
+
+The optimal covariance in $d_Z$ poses an additional problem. Its total trace displacement is of order at most $Z^{-1}$, insufficient to control modes arbitrarily far out. We derive a separate bound for the mass it puts there. This uses a fixed two-particle test with positive expectation for the leading signed error in every bounded covariance direction.
+
+\section{Inputs and the range of moderate dimensions}\label{sec:input}
+All constants may depend on the fixed ball. Write
+\[
+ H=-\tfrac12\Delta-|x|^{-1},\quad
+ \Pi=\one_{\{H<0\}},\quad C=D\Pi D,\qquad
+ L_Z=\frac{\log Z}{\log\log Z},
+\]
+with $D$ also denoting restriction or extension by zero. The results from the companion notes used below are as follows.
+\begin{enumerate}
+\item By [F], Sections 2, 3 and 10, $C$ is trace class and injective with $\|C\|_{\op}<1$. Its quasi-free law is faithful. We have $\|G-C\|_1=O_R(Z^{-1/2})$, and the signed response $\Lambda$ satisfies
+\begin{equation}
+ \|Z(\vz-\rho(G))-\Lambda\|_1\le C_R Z^{-1/12}.
+                                                               \label{eq:taylor}
+\end{equation}
+We used fixed choices of the small exponent losses. Denote by $\Jet_A[K]$ the derivative of $\rho$ at $A$ in direction $K$. It has trace norm bounded by $C_R\|K\|_1$ and varies Lipschitz continuously in $A$ on a bounded trace ball of covariances, with the same factor $\|K\|_1$. For any fixed $M$, uniformly over feasible $G+K/Z$ with $\|K\|_1\le M$,
+\begin{equation}
+ Z(\vz-\rho(G+K/Z))=\Lambda-\Jet_C[K]+O_1(Z^{-1/12}).
+                                                                    \label{eq:tangent}
+\end{equation}
+Here $O_1$ refers to trace norm. A minimizer for $d_Z$ exists. Every quasi-free competitor with error $O_R(Z^{-1})$ satisfies $\|B-G\|_1\le C_R/Z$. This last estimate applies uniformly to compressions as well, by [M], Section 9. The argument uses the second count moment to get a small displacement, then absorbs the quadratic error using a lower bound for the derivative.
+\item The limiting signed matrix is $\Lambda=\Lift_C[S]$, where $S$ is the pair response of [F]. The facts from [M], Sections 5--7, about one column and the block with two outside particles will be specified when used. By [M], Corollary 8, the lower bound for either scalar loss holds with an additional error $-C_R Z^{-1/12}$ on the scaled right side of the lower estimate.
+\item By [S], Theorem 1, $\la_j(C)\le C_R e^{-c_R j^{1/3}\log(1+j)}$. By [S], Proposition 6, if $\|\Pi D(1-P)\|_{\op}\le e^{-A_R l\log l}$ for a sufficiently large fixed $A_R$ and $l\ge2$, then
+\begin{equation}
+ \|\Lambda-\Res_P\Lambda\|_1+\|C-PCP\|_1\le C_R l^{-5/2}.
+                                                                    \label{eq:restrict}
+\end{equation}
+\item By [N], Theorem 1 and Section 5, for a constant $A$ large enough
+\begin{equation}
+ \Tr((1-P_n)G)\le C_R\deltan^2\qquad(n\ge A L_Z^3).
+                                                                    \label{eq:tail}
+\end{equation}
+The other input from [N] will be the lower bound on all singular values of a pair column in Section~\ref{sec:cutoff} below.
+\end{enumerate}
+
+\head{First range, $n\le A L_Z^3$.}
+Here the scalar lower bound follows at once from item 2, since $Z^{-1/12}=o(n^{-5/3})$ uniformly in this range. For the upper bounds note that, with $Q_n=1-P_n$,
+\[
+ \|\Pi D Q_n\|_{\op}^2=\|Q_n C Q_n\|_{\op}
+ \le\la_{n+1}(C)+2\|G-C\|_{\op}.
+\]
+This uses min--max for $G$ and $C$. Thus \eqref{eq:restrict} applies with $l=\lfloor c_R n^{1/3}\rfloor$ for a sufficiently small fixed constant and all $n$ above a fixed threshold in this range. Indeed $n^{1/3}\log(n+1)\le C_A\log Z$. Consequently
+\[
+ \|\Lambda-\Res_{P_n}\Lambda\|_1+\|C-P_nCP_n\|_1\le C_R n^{-5/6}.
+\]
+Restriction contracts trace norm, so \eqref{eq:taylor} gives the upper bound of \eqref{eq:full} and the corresponding upper bound for $m_Z-m_Z(P_n)$.
+
+For $d_Z(P_n)$ choose a minimizing covariance $B_n$ on $P_n\KK$. By item 1 the direction $K=Z(B_n-P_nGP_n)$ extended by zero is uniformly bounded in trace norm. Since $G$ commutes with $P_n$, $G+K/Z$ is feasible on the full ball. Restriction takes $\Jet_C[K]$ to $\Jet_{P_nCP_n}[K]$ as the direction is supported on $P_n$. Thus \eqref{eq:tangent}, before and after restriction, and Lipschitz continuity in the base covariance show
+\[
+ Z(d_Z-d_Z(P_n))\le
+ \|\Lambda-\Res_{P_n}\Lambda\|_1+C_R\|C-P_nCP_n\|_1+C_R Z^{-1/12}
+ \le C'_R n^{-5/6}.
+\]
+For the finitely many smaller dimensions use $m_Z\le C_R/Z$ and contractivity.
+
+\head{Larger dimensions, $n\ge A L_Z^3$.}
+For any state $\omega$ whose mean count outside a projection $P$ is at most $p_*$,
+\begin{equation}
+ \|\omega-\Res_P\omega\|_1\le 2\sqrt{p_*}+2p_* .                      \label{eq:gentle}
+\end{equation}
+Indeed the nonvacuum block has mass at most $p_*$. Its partial trace costs the same, and the cross block has trace norm at most $\sqrt{p_*}$ by factoring $\omega$ through its square root and using Hilbert--Schmidt Cauchy--Schwarz. Apply this to $\vz$ and $\rho(G)$ using \eqref{eq:tail}. This proves the other upper bound in \eqref{eq:full} and the matched scalar bound. For the optimal scalar bound, pad a minimizer on $P_n$ by vacuum, a feasible quasi-free state, and apply \eqref{eq:gentle} to $\vz$ alone.
+
+\section{Finite tests of a pair column}\label{sec:cutoff}
+Use scalar products antilinear on the left. For $u\wedge v$ let $a(u\wedge v)=a(v)a(u)$ and extend antilinearly. In all tests below $\zeta=f_1\wedge f_2$ with $f_1,f_2$ orthonormal. Let $P_*$ be a fixed finite projection, and $Q$ a projection orthogonal to it. For a trace-class matrix $\omega$ on $\FF$, form the vector in $\wedge^2 Q\KK$ given by
+\begin{equation}
+ \ang{w,\Theta(\omega)}
+   =\Tr\big(\omega\,a^*(\zeta)\widehat P_* a(w)\big),
+                   \qquad w\in\wedge^2 Q\KK .
+                                                                    \label{eq:column}
+\end{equation}
+Here $a^*(\zeta)=a^*(f_1)a^*(f_2)$. Indeed $a^*(w)$ on $\widehat P_*$ adds the two particles to empty $Q$ modes, so its norm there is $\|w\|$. The operator in the trace has rank at most $2^{\rank P_*}$. Thus
+\begin{equation}
+ \|\Theta(\omega)\|_2\le 2^{\rank P_*}\|\omega\|_{\op}.
+                                                                    \label{eq:testop}
+\end{equation}
+
+\head{The rank of a quasi-free test.}
+For any $B$, $\Theta(\rho(B))$ is a decomposable wedge, allowing zero. For a first derivative $\Jet_B[K]$ it is a limit of sums of at most two wedges up to scalar factors. To prove this use the identity
+\begin{equation}
+ \Tr\big(\rho(B)\Ext(V)\big)=\det(1-B+BV),\qquad
+ \Ext(V)=\bigoplus_{j\ge0}V^{[j]} .
+                                                                    \label{eq:gen}
+\end{equation}
+For a bounded $V$ the left side is interpreted as the absolutely convergent sum of sector traces, even if $\Ext(V)$ is unbounded. For finite-dimensional $B$ the formula follows by expanding principal minors in an eigenbasis with the independent occupation weights. In an eigenbasis of trace-class $B$ the same series is absolutely convergent by the exponential count bound, or use the trace-norm continuity of the determinant and the occupation expansion. We take $V=P_*+s\br{f_1}u+t\br{f_2}v$ with $u,v\in Q\KK$. Its exterior powers above $\rank P_*+2$ vanish. The coefficient of $st$ in $\Ext(V)$ is
+\[
+                 a^*(\zeta)\widehat P_* a(u\wedge v).
+\]
+Indeed choose the two input slots assigned to the two rank-one summands and move their two images to the front of the wedge. The signs are exactly the two annihilation signs.
+
+For $\|B\|_{\op}<1$ put $D_*=1-B+BP_*$. It is invertible by the geometric series. Factoring it out of the determinant in \eqref{eq:gen} gives for \eqref{eq:column} the wedge
+\begin{equation}
+          \det(D_*)\, (Q D_*^{-1} B f_1)\wedge (Q D_*^{-1} B f_2).
+                                                                    \label{eq:wedge}
+\end{equation}
+This uses the ordinary two-by-two determinant on the two rank-one terms. For $\|B\|_{\op}=1$ approximate by $(1-\epsilon)B$. Limits preserve the rank bound by the minors of the resulting operator. For derivatives at arbitrary $B$ one can first restrict to finite eigenvector spaces and approximate the finite covariance by strict interior ones. There the derivative is a limit of difference quotients. Continuity in the base and in $K$ from [F] gives the general assertion for the rank bounds. In particular no norm bound on the coefficients or directions is needed.
+
+For any pair vector $v$ write
+\[
+      (\Spin v)(x,y)=\sqrt2\,v(x,\uparrow;y,\downarrow).
+\]
+This contracts into $L^2(D^2)$ by antisymmetry. Regard scalar kernels as Hilbert--Schmidt operators from the conjugate of the scalar space to the scalar space, so rank is the number of separated terms. Equation \eqref{eq:wedge} gives rank at most two after applying $\Spin$, or four for the derivative. Also for any $v$ the difference $\Spin v-\Spin Q^{[2]}v$ has rank at most $2\rank(1-Q)$ when $1-Q$ has finite rank. Indeed the omitted tensors have their first or second leg in its range. Spin mixing does not increase the dimension of a projected factor.
+
+\head{The true column at high resolution.}
+In this section take $n\ge A L_Z^3$ and $f_1=f_\uparrow,f_2=f_\downarrow$ for the real unit test function from [N], Section 4. Let $M_2$ denote the unordered factorial pair moment and put $v_Z=M_2(\vz)\zeta$. The estimate on $K_Z$ in [N], Section 5, and the rank-two term there give
+\begin{equation}
+          s_j(\Spin v_Z)\ge c_R Z^{-1}(j+2)^{-4/3},\qquad j\ge1.
+                                                                    \label{eq:atom}
+\end{equation}
+If $1-Q$ has rank at most $4n$ and includes $P_n$, then for all scalar kernels $U$ of rank at most $n$,
+\begin{equation}
+       \|\Spin Q^{[2]}v_Z-U\|_2\ge c_0\deltan                         \label{eq:ranktrue}
+\end{equation}
+with $c_0>0$ independent of $n,Z$. In fact $U$ plus the omitted scalar kernel has rank at most $9n$. Sum the squared singular values of \eqref{eq:atom} between $9n+1$ and $10n$.
+
+We may take a single fixed finite $P_*$ containing $f_1,f_2$ so that for every such $Q$ with $P_*\le1-Q$ and large $Z$,
+\begin{equation}
+           \|Q^{[2]}v_Z-\Theta(\vz)\|_2\le c_0\deltan/2 .
+                                                                    \label{eq:cutoff}
+\end{equation}
+Here is the uniformity argument. For a purification $\Psi$ of the local state and a unit wedge-space vector $w\in\wedge^2 Q\KK$, the difference against $w$ is
+\[
+ \ang{(1-\widehat P_*)a(\zeta)\Psi,\,a(w)\Psi}.
+\]
+The squared norm of the first vector is at most $\Tr((1-P_*)G)$, since annihilating in $P_*$ preserves the outside count. The second has squared norm at most $\Tr(QG)$. Indeed in an orthonormal basis $(e_i)$ of $Q\KK$ write $w=\sum_{i<j} w_{ij}e_i\wedge e_j$. Group by $i$ and use the single annihilator norm followed by Cauchy--Schwarz,
+\[
+ \|a(w)\Psi\|\le\sum_i\Big(\sum_{j>i}|w_{ij}|^2\Big)^{1/2}\|a(e_i)\Psi\|
+       \le\sqrt{\Tr(QG)} .
+\]
+Finite sums justify the formula and the bound gives convergence. Now \eqref{eq:tail} supplies $C_R\deltan^2$ for $\Tr(QG)$. Since $G\to C$ in trace norm, the first factor can be made arbitrarily small uniformly for all large $Z$ by enlarging $P_*$ once. This proves \eqref{eq:cutoff}.
+
+\begin{lemma}\label{lem:cross}
+Let $P$ have rank at most $n$. Enlarge $P$ to the span $P'$ of $P,P_n,P_*$, with $P_*$ as above. Put $Q=1-P'$ and
+\[
+      E=\one_{\{N_Q\ge2\}},\qquad F=1-E ,
+\]
+where $N_Q$ counts particles in $Q$. For $n\ge A L_Z^3$ and sufficiently large $Z$, uniformly in every quasi-free covariance $B$,
+\begin{equation}
+            \|E(\vz-\rho(B))F\|_{\op}\ge c_R\deltan .
+                                                                    \label{eq:cross}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The rank of $P'$ is at most $4n$ for large $Z$. The test operator in \eqref{eq:column} maps the sector with exactly two outside particles into the sector with none, vanishing on other outside counts. Hence $\Theta(X)=\Theta(E X F)$ for $X=\vz-\rho(B)$. Apply \eqref{eq:ranktrue} with $U=\Spin\Theta(\rho(B))$, then \eqref{eq:cutoff} and \eqref{eq:testop}. The fixed factor in \eqref{eq:testop} is independent of $n,Z$.
+\end{proof}
+The block in \eqref{eq:cross} ignores all matrices supported on $\widehat P$. This proves the lower bound in \eqref{eq:full} for these dimensions. For a fixed number of quasi-free terms and first derivatives the proof is unchanged, since the scalar rank cost is bounded and $n\ge A L_Z^3$ eventually exceeds that bound.
+
+\section{A positive test at fixed resolution}\label{sec:positive}
+We need two consequences of the limiting response column from [M]. In this section $f$ is the normalized constant on $D$ and $\zeta=f_\uparrow\wedge f_\downarrow$. Put
+\[
+ L=(1-C)^{-1},\quad O=L-1,\quad
+ a=(1-C)f_\uparrow,\quad b=(1-C)f_\downarrow,\quad
+ \xi=a\wedge b,\quad q=\det(1-C)>0.
+\]
+For any Fock matrix $X$ let $X_2$ denote its compression to the exactly two-particle sector and define
+\[
+           \mathcal D X=\Spin(1-C)^{[2]}X_2\xi .
+\]
+Thus $\|\mathcal D X\|_2\le\|X\|_{\op}$. By [M], Lemmas 5 and 6, with $S$ the pair response, for $Y_K=\Lambda-\Jet_C[K]$ we have
+\begin{align}
+ Y_{K,2}\xi-q L^{[2]} S\zeta
+  &\in Oa\wedge\KK+Ob\wedge\KK,                                     \label{eq:exception}\\
+ \inf_{\rank U\le j}\|\Spin S\zeta-U\|_2
+  &\ge c_R(1+j)^{-5/6}.                                             \label{eq:ranklimit}
+\end{align}
+The first formula retains only the term where different factors of an exterior square have both been differentiated. The second is a local Coulomb test on disjoint balls.
+
+\head{Completion of \eqref{eq:full} for $n\le A L_Z^3$.}
+By \eqref{eq:exception} with $K=0$, $\mathcal D\Lambda$ differs from $q\Spin S\zeta$ by rank at most four. For a quasi-free law the image under $\mathcal D$ has rank at most two. Indeed when $\|B\|_{\op}<1$ its two-particle block is
+\[
+        \rho(B)_2=\det(1-B)\big(B(1-B)^{-1}\big)^{[2]},
+\]
+which takes $\xi$ to a single wedge up to a scalar. Approximation handles eigenvalue one as in Section~\ref{sec:cutoff}. The image of a first derivative has rank at most four by difference quotients. If $X=\widehat P X\widehat P$, then $\mathcal D X$ has rank at most $n$, since both legs before taking spin components lie in $(1-C)P\KK$.
+
+Apply $\mathcal D$ to $Z(\vz-\rho(B)-X)$. By \eqref{eq:taylor} the result is $q\Spin S\zeta$ plus a scalar kernel of rank at most $n+8$ and an error of norm $O_R(Z^{-1/12})$. Equation \eqref{eq:ranklimit} proves the lower bound, since $Z^{-1/12}=o(n^{-5/6})$ uniformly in this range. Any fixed number of the indicated terms still gives rank $n+O(1)$. This finishes \eqref{eq:full} at every resolution.
+
+\begin{lemma}\label{lem:positive}
+For each $M<\infty$ there exist a fixed unit two-particle vector $w$ and constants $c_1,c_2>0$ depending on $M,R$ such that
+\begin{equation}
+  \ang{w,Y_K w}\ge c_1\quad(K=K^*,\ \|K\|_1\le M),\qquad
+  \rho(C)\ge c_2\br ww .
+                                                                    \label{eq:witness}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the incoming approximation in [M], Lemmas 3 and 7. For each large integer $r$ let $P'$ contain its incoming span of degrees at most $\lfloor r^{1/3}\rfloor$ and the four vectors $a,b,Oa,Ob$, with rank $O_R(r)$. For $Q'=1-P'$ and $E_2=(Q')^{[2]}$,
+\begin{equation}
+        \|E_2Y_{K,2}E_2\|_1\le C_{s,R,M} r^{-s}
+                  \qquad\text{for every fixed }s>0 .                 \label{eq:tiny}
+\end{equation}
+This is the two-particle part of the outside diagonal bound in [M]. In that proof the compressed covariance and the incoming legs of the pair operator are supported in $P'$, up to errors decaying faster than any inverse power. A single covariance derivative leaves at most one outside leg on each side. A pair insertion has all legs on at least one side in $P'$. These statements persist when tracing out other particles.
+
+By \eqref{eq:exception}, the vector
+\[
+       v=E_2 Y_{K,2}\xi=q E_2 L^{[2]}S\zeta
+\]
+is independent of $K$. Moreover $\|v\|\ge c_R r^{-5/6}$ by \eqref{eq:ranklimit}. Indeed after multiplying by $(1-C)^{[2]}$ and taking the opposite spin component, the omitted terms with at least one leg in $P'$ have rank at most $2\rank P'$. The two maps are contractions. Let $v_0=v/\|v\|$ and take $U\ge1$ bounding $\|Y_K\|_{\op}$ for all these $K$. The vector $v_0+\|v\|\xi/U$ has norm at most two and
+\[
+ \ang{v_0+\|v\|\xi/U,\,Y_K(v_0+\|v\|\xi/U)}
+       \ge \|v\|^2/U-C_{3,R,M}r^{-3}.
+\]
+Here $\|\xi\|\le1$ and the cross term is positive by the choice of $v_0$. Fix $r$ large enough for the right side to be positive. After normalization take a sufficiently close approximation by a unit vector $w$ in a finite span of occupation eigenvectors of $\rho(C)$ in the two-particle sector. The common norm bound $U$ preserves a positive expectation uniformly. All the corresponding eigenvalues are positive since $C$ is injective and $\|C\|_{\op}<1$. Their minimum gives the second inequality in \eqref{eq:witness}.
+\end{proof}
+
+\section{How much occupation can a minimizing covariance discard?}
+For the rest of the proof $n\ge A L_Z^3$. Let $P'$ be any finite projection containing $P_n$, and put $Q=1-P'$, $p=\Tr(QG)\le C_R\deltan^2$. Let $\sigma=\rho(B)$ attain $d_Z$. Set
+\[
+ \tau=\Res_{P'}\vz,\qquad
+ t=1-\Tr(\widehat P'\sigma),\qquad
+ \sigma_0=(1-t)^{-1}\widehat P'\sigma\widehat P' .
+\]
+We claim that, uniformly over such choices,
+\begin{equation}
+             t\le C_R\sqrt p,\qquad \Tr(QB)\le C'_R\sqrt p .
+                                                                    \label{eq:optail}
+\end{equation}
+The qualitative trace stability from [F] alone gives only $\Tr(QB)\le p+C_R/Z$.
+
+\head{Conditioning on the outside vacuum.}
+Since $\|B-G\|_1=O_R(1/Z)$, we have $\|B\|_{\op}<1$ uniformly away from one for large $Z$. Thus
+\[
+  \sigma=\det(1-B)\Ext(B(1-B)^{-1}),\qquad
+       1-t=\det(1-QBQ).
+\]
+The first formula follows by diagonalization, the second by the outside marginal. In particular $t<1$ and $t\le\Tr(QB)$. Compression of the exterior powers to $\widehat P'$ shows that $\sigma_0$ is a feasible quasi-free state padded by vacuum, with odds operator $P'B(1-B)^{-1}P'$ and covariance obtained by $s\mapsto s/(1+s)$. Moreover
+\begin{equation}
+ \|\tau-\sigma_0\|_1\le\|\vz-\sigma\|_1+2t=O_R(1/Z).
+                                                                    \label{eq:competitive}
+\end{equation}
+Indeed $\Res_{P'}\sigma$ is the sum of $(1-t)\sigma_0$ and a positive remainder of trace $t$. Equation \eqref{eq:gentle} and $p\le C_R\deltan^2$ show that $\sigma_0$ is competitive on the whole ball. Therefore it equals $\rho(G+K/Z)$ with $\|K\|_1\le M_R$ uniformly in the choices.
+
+\head{A strict cost for the missing mass.}
+Let $W=\tau-\sigma_0$ and $T=\one_{\{W>0\}}$. By \eqref{eq:tangent} and \eqref{eq:gentle},
+\[
+      ZW=Y_K+O_1(Z^{-1/12}+n^{-5/6}).
+\]
+Since $n\ge A L_Z^3$, this error tends to zero uniformly. Lemma~\ref{lem:positive} gives a fixed $w$ with $\ang{w,ZWw}\ge c_1/2$ for large $Z$. From $\|ZW\|_{\op}\le C_R$ we infer $\ang{w,Tw}\ge c_R>0$. Further $\|\sigma_0-\rho(C)\|_1=o(1)$ by the bounded displacement and the convergence of $G$. Hence by the second part of \eqref{eq:witness},
+\[
+       \Tr(T\sigma_0)\ge c_2\ang{w,Tw}-o(1)\ge c_3>0 .
+\]
+Testing against the contraction $2T-1$ yields
+\begin{equation}
+     \|W+t\sigma_0\|_1\ge\|W\|_1+(2c_3-1)t .                         \label{eq:strict}
+\end{equation}
+The fixed test is useful here because small trace error alone need not control which modes carry the positive part.
+
+Pinch $\vz-\sigma$ according to zero or at least one outside particle. The first diagonal block differs from $W+t\sigma_0$ by trace norm at most $p$, since the inside marginal of $\vz$ contains a contribution of at most this mass from outside excitations. The other diagonal block has norm at least $t-p$ by its trace. Therefore
+\[
+ d_Z\ge\|W\|_1+2c_3 t-2p .
+\]
+On the other hand the admissible state $\sigma_0$ gives
+\[
+ d_Z\le\|\vz-\sigma_0\|_1\le\|W\|_1+2\sqrt p+2p.
+\]
+This proves the first estimate in \eqref{eq:optail}. The second follows from $\Tr(QB)\le-\log(1-t)\le2t$ for small $t$, by the determinant formula. In particular every minimizing covariance puts at most $C_R\deltan$ expected particles outside the first $n$ measured modes. This estimate is uniform even for $n$ much larger than $Z$.
+
+\section{The scalar deficit at arbitrarily fine resolution}
+Take $P$ as in Lemma~\ref{lem:cross} and use $P',Q,E,F$ there. For $\sigma$ take either the matched state $\rho(G)$ or a minimizing state $\rho(B)$ and put $X=\vz-\sigma$. In either case
+\begin{equation}
+       \|X\|_1\le C_R/Z,\qquad \|E X E\|_1\le C_R\deltan^2 .
+                                                                    \label{eq:outside}
+\end{equation}
+Indeed the physical mass in $E$ is bounded by the outside mean $p\le C_R\deltan^2$. For a quasi-free state of covariance $B$ the same mass is bounded by
+\[
+ \tfrac12\Tr(\rho(B)N_Q(N_Q-1))
+    =\tfrac12\big((\Tr QB)^2-\Tr((QBQ)^2)\big)
+    \le \tfrac12(\Tr QB)^2
+\]
+by the Bernoulli count law on the outside marginal. For the minimizing state use \eqref{eq:optail}. For the matched state use the stronger bound $\Tr(QG)=p$.
+
+Set $A_0=F X F$ and $B_0=E X F$. By Lemma~\ref{lem:cross} we have $\|B_0\|_{\op}\ge c_R\deltan$. Taking the partial trace over $Q$ kills the cross block since it joins different outside counts. Moreover
+\begin{equation}
+ \|\Res_{P'}X\|_1\le\|A_0\|_1+\|E X E\|_1,\qquad
+ \|X\|_1^2\ge\|A_0\|_1^2+\|B_0\|_1^2.                                \label{eq:pinch}
+\end{equation}
+For the second inequality write $XF$ as the two-block column with entries $A_0,B_0$. Test it against a row with the adjoints of their polar factors multiplied by nonnegative $u,v$ with $u^2+v^2=1$. The row is a contraction. Maximize $u\|A_0\|_1+v\|B_0\|_1$ and use $\|XF\|_1\le\|X\|_1$.
+
+For either distance $a$ in \eqref{eq:loss}, restriction is monotone in the retained space and $a_Z(P')\le\|\Res_{P'}X\|_1$. The restricted competitor is automatically feasible, and it is the matched one when $B=G$. It follows that
+\begin{align*}
+ a_Z-a_Z(P)
+   &\ge\|X\|_1-\|\Res_{P'}X\|_1\\
+   &\ge\frac{\|B_0\|_1^2}{2\|X\|_1}-\|E X E\|_1\\
+   &\ge c_R Z\deltan^2-C_R\deltan^2\ge c'_R Z^{-1}n^{-5/3}.
+\end{align*}
+The threshold on $Z$ is independent of $n$. Together with Section~\ref{sec:input} this completes the proof of Theorem~\ref{thm:uniform}. \hfill$\square$
+
+\section{More than one quasi-free component}
+A scalar coupling of different quasi-free states may model extra correlations. The same test also bounds such approximations.
+
+\begin{cor}\label{cor:mixtures}
+Let $r\ge1$, $n\ge0$, $N=n+r$. Let $X$ be supported on the Fock space of $n$ orbitals, and let $V_i$ each be either a gauge-invariant quasi-free state or a first covariance derivative at such a state. For any coefficients $\alpha_i\in\CC$,
+\begin{equation}
+   \left\|\vz-X-\sum_{i=1}^r\alpha_i V_i\right\|_{\op}
+          \ge c_R Z^{-1}N^{-5/6}.
+                                                                    \label{eq:mixture}
+\end{equation}
+In particular no finite mixture of gauge-invariant quasi-free states is exact on the nuclear ball, for all sufficiently large $Z$. A mixture within trace norm $\epsilon/Z$ of the physical state needs at least $c_R\epsilon^{-6/5}$ terms.
+\end{cor}
+\begin{proof}
+In Section~\ref{sec:cutoff} replace $n$ by $N$. Enlarge the chosen modes by $P_N,P_*$ as before. For $N\ge A L_Z^3$ the rank cost of the $V_i$ in the test column is at most $4N$. Use a rank budget of $4N$ in \eqref{eq:ranktrue}, summing \eqref{eq:atom} from $12N+1$ through $13N$, and fix the spectator space for the resulting lower constant. This proves \eqref{eq:mixture} in the larger range, since $\Theta(X)=0$. For $N\le A L_Z^3$ use the small-dimension proof of \eqref{eq:full}, with a rank budget of $n+4r+6$ in \eqref{eq:ranklimit}. The additive error is still $o(N^{-5/6})$. The mixture assertion takes $n=0$ and $X=0$, and uses domination by the trace norm.
+\end{proof}
+
+\head{Limits of the conclusions.}
+The constants depend on the fixed nuclear ball. The companion note \emph{Slater-Mixtures} treats the optimal dependence on the number of components in trace norm. We do not address quasi-free states with pairing. Proving a sharp order for the scalar loss in \eqref{eq:loss} would require an additional estimate.
+
+\head{Checks.}
+The executable \texttt{check\_measured.py} checks the spectator column by independent occupation sums, the conditional covariance, and the loss inequalities in finite examples. The file \texttt{MeasuredModes.lean} verifies selected algebraic implications. Neither check addresses the analytic estimates on atomic states or replaces independent review of the companion notes.
+\end{document}

@@ -1,0 +1,520 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Three exchange sign changes on the nuclear scale},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\fint}{\mathop{\ooalign{\hfil$\int$\hfil\cr\hfil$-$\hfil\cr}}\nolimits}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\grad}{\nabla}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\langlei}[2]{\langle#1,#2\rangle}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.045}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Three exchange sign changes on the nuclear scale}{title}
+\noindent{\color{navy}\LARGE\bfseries Three exchange sign changes on the\\[3pt]nuclear scale\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries An interval calculation for all hydrogen shells and a local atomic limit\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The finite certificate uses integer and rational arithmetic. The analytic inputs and their application to atoms remain subject to review. OpenAI Codex assisted with the derivation and checks.
+
+\section{The sign pattern}\label{sec:statement}
+
+Use Hartree units and spin multiplicity two. For a one-body matrix $G$, put
+\[
+ X_G(x)=\frac12\int\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y,\quad
+ d_G(x)=X_G(x)-C_x\rho_G(x)^{4/3},\qquad
+ C_x=\tfrac34(3/\pi)^{1/3}.
+\]
+The exchange is assigned to the first position and taken with positive sign. Other spatial allocations can change the sign pattern. Let
+\[
+ P=\one_{\{-\Delta/2-1/|x|<0\}},\qquad
+ d(|x|)=d_{P\otimes I_2}(x),\qquad
+ M(r)=4\pi\int_0^r s^2d(s)\dd s.
+\]
+Here $P$ is the infinite hydrogen projection for a \emph{single} spin. Thus $X_{P\otimes I_2}(x)=\int |P(x,y)|^2/|x-y|\dd y$.
+
+\begin{theorem}[Nuclear profile]\label{thm:profile}
+On $0\le r\le4$ the defect $d(r)$ has exactly three zeros. They are simple and in the respective open intervals
+\begin{equation}
+ r_1\in(17,18)/32,\qquad
+ r_2\in(81,85)/32,\qquad
+ r_3\in(100,106)/32 .
+ \label{eq:roots}
+\end{equation}
+The signs starting at zero are $-,+,-,+$. Write $m_1,m_2$ for the integrals of $d_-$ over the first ball and the second negative shell, with the three-dimensional volume element. Then
+\begin{equation}
+ \begin{split}
+ 0.00616<m_1<0.00623,\qquad 0.00036<m_2<0.00103,\\
+ m_1+m_2>0.00653,\qquad 0.0417<M(4)<0.0435 .
+ \end{split}
+ \label{eq:masses}
+\end{equation}
+The cumulative function $M$ has just one zero on $(0,4]$. It belongs to $(27,29)/32$.
+\end{theorem}
+
+The two negative components have very different sizes. Even at $r=3$ the absolute difference is only about one part in $300$ of either term being subtracted. The proof uses an expansion in the two focal distances that sums the whole discrete spectrum before performing the spatial integrations. The tail of one integration is bounded using $P^2=P$ and a companion estimate for its derivative.
+
+\head{Physical and screened matrices.}
+For a neutral atom of nuclear charge $Z$ with a fixed point nucleus and $Z$ electrons, take the physical one-body matrix $G_{\rm ph}$ of any interacting ground-state ensemble. Set $h=Z^{-1/3}$, and use $G_Z$ for the matrix in nuclear coordinates,
+\[
+ G_Z(x,y)=Z^{-3}G_{\rm ph}(x/Z,y/Z),\qquad
+ d_{G_Z}(x)=Z^{-4} d_{G_{\rm ph}}(x/Z).
+\]
+For the neutral Thomas--Fermi (TF) comparison take $Q_Z$ given in these coordinates by
+\[
+ Q_Z=\one_{\{-\Delta/2-\chi(h^2|x|/a)/|x|<0\}}\otimes I_2,
+ \qquad a=\tfrac12(3\pi/4)^{2/3}.
+\]
+Here $\chi$ is the neutral screening function normalized as in the
+\href{https://github.com/sunyrain/Large-Z-Exchange/tree/74891cc}{17 December preprint}. Denote by U, N and L the companion drafts \textit{The local quantum state at a large atomic nucleus}, \textit{The ensemble correction without spherical averaging} and \textit{The linear term in exchange for the neutral Thomas--Fermi potential}.
+
+\begin{theorem}[Proposed atomic transfer]\label{thm:atom}
+Use the nuclear estimate \eqref{eq:input} proved in U, \S9. Section~\ref{sec:input} gives an alternative route via N and L. For $\Gamma_Z=G_Z$ or $Q_Z$, on every fixed compact nuclear ball the functions
+\[
+ e^{2|x|}\rho_{\Gamma_Z}(x),\qquad e^{2|x|}X_{\Gamma_Z}(x)
+\]
+converge in $C^1$ to their pure Coulomb counterparts with errors $O(Z^{-\delta})$ for some $\delta>0$. In particular $d_{\Gamma_Z}$ converges uniformly to $d$ there, with $C^1$ convergence away from the origin and uniform convergence of one-sided radial derivatives down to zero. These errors save a power as well.
+
+For all sufficiently large $Z$, the zero set of $d_{\Gamma_Z}$ in $|x|\le4$ consists of three disjoint surfaces
+\begin{equation}
+ x=r_{i,Z}(\omega)\omega,\qquad
+ \|r_{i,Z}-r_i\|_{C^1(\mathbb S^2)}=O(Z^{-\delta}),\qquad i=1,2,3 .
+ \label{eq:surfaces}
+\end{equation}
+The signs in Theorem~\ref{thm:profile} hold on every ray. The two negative masses converge with power errors to $m_1,m_2$. The positive-radius cumulative zero in this range is unique and has a power error relative to the limiting zero. No rotational averaging of the atom is used.
+\end{theorem}
+
+\noindent A nuclear radius $r$ here means physical radius $r/Z$, or radius $h^2 r$ in TF coordinates. Section~\ref{sec:further} describes the additional changes of sign at much larger radii under additional analytic inputs.
+
+\section{An infinite kernel in two focal distances}\label{sec:kernel}
+
+At $r=|x|$, $s=|y|$, $t=|x-y|$, define
+\[
+ R=2r,\qquad u=r+s-t,\qquad v=r+s+t,\qquad
+ \ell_{n,j}(u)=e^{-u/(2n)}L_j(u/n)
+\]
+with the ordinary Laguerre polynomials. We claim
+\begin{align}
+ \pi P(x,y)&=K(u,v)=\sum_{n\ge1}K_n(u,v),\notag\\
+ K_n(u,v)&=n^{-4}\sum_{j=0}^{n-1}\ell_{n,j}(u)\ell_{n,j}(v).
+ \label{eq:kernel}
+\end{align}
+In particular $q(R):=K(R,R)=\pi P(x,x)$ is positive. The shell formula in L, Appendix A, for $z=x\cdot y/r$ has in place of the sum of polynomial products
+\[
+ \sum_{j=0}^{n-1}L_j(A)L_j(B)L_{n-1-j}(C),
+ \qquad A=2r/n,\quad B=(s+z)/n,\quad C=(s-z)/n .
+\]
+Its equality to $\sum_{j<n}L_j(u/n)L_j(v/n)$ follows from
+\begin{equation}
+ \sum_{j\ge0}\xi^j L_j(A)L_j(B)
+ =\frac{\exp(-(A+B)\xi/(1-\xi))}{1-\xi}
+   \sum_{k\ge0}\frac{(AB\xi)^k}{(k!)^2(1-\xi)^{2k}} .
+ \label{eq:product}
+\end{equation}
+Indeed multiply \eqref{eq:product} by the generating function of $L_j(C)$ and use $A+B+C=(u+v)/n$, $AB=uv/n^2$. Then extract the coefficient of $\xi^{n-1}$ with $n$ fixed. To check \eqref{eq:product}, compare coefficients of $A^i B^j$, removing $(-1)^{i+j}/(i!j!)$. The needed identity
+\[
+ \sum_{m\ge0}\binom mi\binom mj \xi^m
+ =\frac1{(1-\xi)^{i+j+1}}
+     \sum_k\binom ik\binom jk \xi^{i+j-k}
+\]
+follows by generating in $i,j$ as well. Both sides sum to $1/(1-\xi(1+x)(1+y))$ for the respective formal variables $x,y$.
+
+By the Hermite calculation in L, Appendix A, $|\ell_{n,j}(u)|\le1$ on $u\ge0$. Also
+\[
+ \ell_{n,j}'=-\frac1{2n}\ell_{n,j}-\frac1n\sum_{i<j}\ell_{n,i}
+\]
+by the Laguerre equation or its generating function. Thus all fixed derivatives of $\ell_{n,j}$ are bounded by one on the positive axis when $j<n$. The series and all its derivatives converge uniformly there, with absolute bounds $\zeta(3)<5/4$ on the kernel and each derivative. Define
+\[
+ p_n(u)=\frac1n\sum_{j=0}^{n-1}\ell_{n,j}(u)
+       =\frac1n e^{-u/(2n)} L_{n-1}^1(u/n).
+\]
+Summing the differentiated terms gives two useful identities,
+\begin{equation}
+ K_n(0,v)=n^{-3}p_n(v),\qquad
+ (\partial_u+\partial_v)K_n(u,v)=-n^{-3}p_n(u)p_n(v).
+ \label{eq:shift}
+\end{equation}
+In particular $q'(R)<0$ by the contribution of $n=1$.
+
+\head{The rectangular domain.}
+For $R>0$, the region $s\ge0$, $|r-s|\le t\le r+s$ becomes $0\le u\le R\le v$, and $\dd s\dd t=\tfrac12\dd u\dd v$. In spherical integration about the direction of $x$ the measure of $y$ is $2\pi s t\,\dd s\dd t/r$. Consequently
+\begin{align}
+ \pi X_{P\otimes I_2}(x)&=\frac1R\int_0^R\int_R^\infty
+        (u+v-R)K(u,v)^2\dd v\dd u,\label{eq:X}\\
+ q(R)&=\frac1{2R}\int_0^R\int_R^\infty
+        (v-u)(u+v-R)K(u,v)^2\dd v\dd u .
+ \label{eq:mass}
+\end{align}
+The second formula uses $\int|P(x,y)|^2\dd y=P(x,x)$. Thus, with $g(q)^3=81q^4/(4\pi^2)$ and $g\ge0$, we have
+\[
+ D(R):=\pi d(R/2)=\pi X_{P\otimes I_2}(x)-g(q(R)).
+\]
+Both the diagonal and exchange are continuous at zero by the column estimate of L, Appendix C, or by Section~\ref{sec:regularity} below. Away from zero they are $C^1$. The formulas with $1/R$ in this note are used at $R=0$ by continuous limits.
+
+
+
+\section{An enclosure of the two tails}\label{sec:tails}
+
+Use $V=64$ throughout the certificate. Write $J(R)$ and $M_0(R)$ for the expressions on the right of \eqref{eq:X} and \eqref{eq:mass} restricted to $R\le v\le V$. Put
+\[
+ A(R)=q(R)-M_0(R),\qquad
+ T(R)=\pi X_{P\otimes I_2}(x)-J(R),\qquad b=V-R .
+\]
+For $0<R\le8$ we have
+\begin{align}
+ 0\le T&\le 2 A/b,\label{eq:tail}\\
+ -2A/(R b)-2 A/b^2\ \le\ T'&
+ \le\frac2b\big((1+R/b)A/R+A'\big).
+ \label{eq:tail-der}
+\end{align}
+Indeed the first follows by $v-u\ge b$ in \eqref{eq:mass}. For the second, all integrals without explicit $v$ limits in the next display use $V\le v<\infty$. Differentiate the moving boundary in $u$ to obtain
+\begin{align*}
+ (R T)'&=\int v K(R,v)^2\dd v
+         -\int_0^R\int K(u,v)^2\dd v\dd u,\\
+ (R A)'&=\frac12\int v(v-R)K(R,v)^2\dd v
+         -\frac12\int_0^R\int(v-u)K(u,v)^2\dd v\dd u .
+\end{align*}
+These formulas hold first almost everywhere. On each compact interval inside $0<R<V$, the integrals over $u,v$ are finite including the upper $R$ endpoint, by \eqref{eq:mass} and $u+v-R\ge V-R$. Thus Fubini and absolute continuity apply to the boundary terms. In the first line the last term is at most $2RA/b^2$ in magnitude. In the second line its analogue costs at most $RA/b$. Use the second identity to control the first nonnegative integral in the first line by $2((RA)'+RA/b)/b$. Applying \eqref{eq:tail} now proves \eqref{eq:tail-der}. The two inequalities extend by continuity to the indicated range.
+
+\head{A separate uniform shell bound.}
+The same representation also improves truncation by principal quantum number on unbounded domains. For $P^{(N)}$ keeping only $n\le N$,
+\begin{equation}
+ \sup_{r\ge0}|d_{P^{(N)}\otimes I_2}(r)-d(r)|
+ \lesssim N^{-2}(1+\log N).
+ \label{eq:shell-tail}
+\end{equation}
+To see this, any subprojection $P'$ formed from a subset of the full shells satisfies
+\[
+ \int_{|x-y|>s}|P'(x,y)|^2\dd y\le C/s,\qquad s\ge1 .
+\]
+Separate $n>\sqrt s/8$, whose diagonal is bounded by $C/s$ by the uniform shell bound. For smaller $n$, the diagonal at radius $r\ge s/2$ is at most $e^{-r/n}/(\pi n^3)$. In fact $|L_j(z)|\le e^{2\sqrt{jz}}$ follows by taking absolute values in its polynomial, bounding the result by $\sum_i (jz)^i/(i!)^2$, and comparing with the exponential. Here $z=2r/n\ge64j$ for $j<n$, giving $|\ell_{n,j}(2r)|\le e^{-z/4}$. The low diagonal beyond $s/2$ and its volume integral there are therefore $O(e^{-c\sqrt s})$. For $|x|\ge s/2$ use the diagonal at $x$. Otherwise use Cauchy--Schwarz between the low projection columns and integrate the diagonal in $|y|\ge s/2$. This proves the bound.
+
+The kernel $P-P^{(N)}$ has supremum norm $O(N^{-2})$ by its diagonal. For $1\le s\le N^2$, Cauchy--Schwarz and the last row estimate give
+\[
+ \int_{s\le|x-y|<2s}\frac{|(P+P^{(N)})(x,y)|}{|x-y|}\dd y\le C .
+\]
+Inside unit distance use boundedness. Outside $N^2$ use $1/|x-y|\le N^{-2}$ and the uniform row $L^2$ bounds. Summing the mixed term and using the bounded derivative of the LDA function on the diagonal range proves \eqref{eq:shell-tail}. This gives $O(T^3 N^{-2}(1+\log N))$ for a spatial cutoff of radius $T$ in L, Appendix A. The constant here is implicit. For the calculations below we use the full series instead.
+
+\section{Approximating the full kernel by a polynomial}\label{sec:series}
+
+We detail the exact algorithm of \texttt{check\_shell.py} so that the inequalities can be checked independently. All errors before the final rational comparisons are absolute. Write
+\[
+ p_n(u)=\sum_{j\ge0}\frac{(-u/2)^j}{j!}a_j(n^{-2}).
+\]
+The differential equation $u p_n''+2p_n'+(1-u/(4n^2))p_n=0$ from the Laguerre equation gives
+\[
+ a_0=a_1=1,\qquad
+ (j+2)a_{j+1}(s)=2a_j(s)+js a_{j-1}(s)\quad(j\ge1).
+\]
+Each polynomial has nonnegative coefficients summing to one. In the code use $(j+1)!a_j$, whose coefficients are integers. Expand
+\[
+ K(u,v)=\sum_{i,j\ge0} C_{ij}\frac{(-u/2)^i(-v/2)^j}{i!j!},\qquad
+ H_{ij}=\sum_{n\ge1}n^{-3}a_i(n^{-2})a_j(n^{-2}).
+\]
+By \eqref{eq:shift},
+\begin{equation}
+ C_{0j}=H_{0j},\qquad C_{i+1,j}=2H_{ij}-C_{i,j+1}.
+ \label{eq:rec}
+\end{equation}
+For absolute convergence observe that for fixed $n$ the normalized coefficients of each $\ell_{n,j}(u)$ in the powers $(-u/2)^k/k!$ are nonnegative. Their sum over $j<n$ is $n a_k(n^{-2})\le n$. Hence $0\le C_{ij}\le \sum n^{-2}<2$, by bounding the sum of products by the product of sums in \eqref{eq:kernel}. This proves the expansion, including termwise differentiation on compact sets.
+
+\head{Dyadic arithmetic.}
+Take $P_0=160$, $S=2^{P_0}$ and compute each $S\zeta(p)$ needed in $H_{ij}$ to absolute error at most $3(P_0+2)$ in integer units. Only odd integers $p\ge3$ occur. Use
+\[
+ (1-2^{1-p})\zeta(p)=\sum_{k\ge1}2^{-k}
+ \sum_{j=0}^{k-1}(-1)^j\binom{k-1}j (j+1)^{-p}.
+\]
+Indeed, writing $(j+1)^{-p}$ as the moment of $x^j$ against
+$(-\log x)^{p-1}\dd x/(p-1)!$ on $(0,1)$ gives $(1-x)^{k-1}$ inside the integral. The sum in $k$ is $1/(1+x)$. The truncation after $P_0$ terms thus costs at most one integer unit before the division by $1-2^{1-p}$. Round the input $S/(j+1)^p$ down. Its effect on the weighted inner sum for a given $k$ is at most $1/2$ by summing absolute coefficients. Round down again after each division by $2^k$. Divide the sum by $1-2^{1-p}$ with one final downward rounding. The stated bound follows since the multiplier is at most $4/3$.
+
+Every $H_{ij}$ is a convex combination of these zeta values by the polynomials $a_i a_j$. Hence the integer approximation to $S H_{ij}$ has error at most $L=3(P_0+2)+1$ after one more rounding. Applying \eqref{eq:rec} gives error at most $(1+2i)L$ in the scaled $C_{ij}$. Values through total degree $A_0+B_0$ suffice for the rectangle
+\[
+ 0\le i\le A_0=52,\qquad 0\le j\le B_0=128 .
+\]
+For each retained entry multiply this integer by $(-4)^i(-32)^j/(i!j!)$, rounding down. Use the resulting coefficient divided by $S$ as the coefficient of $(u/8)^i(v/64)^j$ in $\widetilde K$.
+
+\head{Uniform errors.}
+On $0\le u\le8$, $0\le v\le64$, the errors of $\widetilde K$ and of each physical first derivative in $u,v$ are at most $\epsilon=10^{-18}$. To verify, define
+\[
+ B(x,n)=\frac{x^n}{n!}\frac1{1-x/(n+1)} .
+\]
+For the series tail use $2[e^{32}B(4,A_0)+e^4B(32,B_0)]$, with indices lowered to include derivatives. The arithmetic error is at most
+\[
+ (1+2A_0)L e^{36}/S+
+        (A_0+1)(B_0+1)(A_0+B_0+1)/S.
+\]
+The sum is bounded by $\epsilon$ even with $e$ replaced by $11/4$.
+
+In $q,J,M_0$ replace $K$ by $\widetilde K$. The errors in these three functions and in their first derivatives in $R$ are at most $4 V^3\epsilon$. Indeed the error in the square is at most $3\epsilon$, and in its first derivatives at most $6\epsilon$ by the derivative bounds on $K$. Write $u=R y$, $0\le y\le1$ to avoid division by $R$. In $M_0$ the weight $(v-Ry)(Ry+v-R)/2$ is bounded by $V^2/2$, its derivative by $V$, and the moving endpoint also costs at most $3 V^2\epsilon/2$. Thus the total derivative error is bounded by $(3V^3+3V^2+3V^2/2)\epsilon$. The other bounds are smaller.
+
+
+
+\section{Rational sign and mass certificate}\label{sec:cert}
+
+With $x=R/8\in[0,1]$, the approximations to $q,J,M_0$ are polynomials in $x$ with rational coefficients. In fact each monomial in $\widetilde K^2$ multiplied by $u^a v^b$ contributes its coefficient times
+\[
+ \frac1R\int_0^R\int_R^V (u/8)^i(v/V)^j u^a v^b\dd v\dd u
+ =
+ \frac{8^a V^{b+1} x^{i+a}}{(i+a+1)(j+b+1)}
+       \big(1-(x/8)^{j+b+1}\big).
+\]
+This uses $V=64$. The three polynomials and their derivatives can thus be evaluated without numerical quadrature. In the following computations use total padding $E_0=10^{-11}$ on each of $q,J,M_0$ and their first $R$ derivatives.
+
+\head{Enclosing whole intervals.}
+For each polynomial the sum of $(1+j)$ times the absolute coefficient of $x^j$ over $j>96$ is checked to be less than $E_0/10$. Discard these terms. For a polynomial $\sum_{j=0}^N a_j x^j$, $N=96$, the Bernstein coefficients on the unit interval are
+\[
+ b_k=\sum_{j=0}^k a_j\binom kj/\binom Nj,\qquad 0\le k\le N .
+\]
+The representation in $\binom Nk x^k(1-x)^{N-k}$ follows by the binomial theorem, so the value lies between the extreme coefficients. On restriction to a physical $R$ interval $[\alpha,\beta]$, use the rescaled Bernstein basis. The derivative coefficients are $N(b_{k+1}-b_k)/(\beta-\alpha)$ by differentiation. To subdivide at the midpoint take repeated adjacent means down to one entry. The first entries from each row are the coefficients on the left half, and the last entries in reverse order are those on the right, by the binomial theorem.
+
+In the code the initial $b_k$ are rounded down in units $2^{-120}$, as is every intermediate mean. The maximal depth is set to $18$. Thus the error on a subdivided coefficient is bounded by $(1+18N)2^{-120}$. Even after taking differences and multiplying by $N2^{18}$, this is less than $E_0/10$. Together with $4V^3\epsilon<E_0/2$ this justifies the padding. Compute an interval for each of $q,J,M_0$ and its derivative using these bounds. For $T,T'$ use \eqref{eq:tail}--\eqref{eq:tail-der} with interval endpoints. One may replace $A'$ in the upper bound by the positive part of its upper endpoint.
+
+\head{Decisions.}
+We check the indicated sign of $D(R)$ or its derivative throughout the following closed intervals. Subdivision up to a fixed depth of at least eight for the mass calculation is followed by further bisection whenever necessary. The actual maximum depth was twelve. Slope decisions use $q'<0$ verified on the subinterval and
+\[
+ (g'(q))^3=48 q/\pi^2 .
+\]
+The comparisons use cubes, with $\pi$ bounded by the alternating series for $16\arctan(1/5)-4\arctan(1/239)$ as in L, Appendix C. All decimal endpoints are outward bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$32r$ & certified inequality & signed integral of $d$ over the shell & blocks\\
+\midrule
+$[0,17]$   & $D<0$ & $[-0.00618172,-0.00616572]$ & 62\\
+$[17,18]$  & $D'>10^{-6}$ & $[0.00001666,0.00001912]$ & 2\\
+$[18,81]$  & $D>0$ & $[0.04637140,0.04686615]$ &189\\
+$[81,85]$  & $D'<-10^{-6}$ & $[-0.00003782,0.00003383]$ & 8\\
+$[85,100]$ & $D<0$ & $[-0.00068904,-0.00036934]$ &197\\
+$[100,106]$& $D'>10^{-6}$ & $[-0.00008532,0.00006396]$ &12\\
+$[106,128]$& $D>0$ & $[0.00238436,0.00302318]$ &112\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $d(3)$ lies in $[-0.0000138545,-0.0000074740]$. The inequalities on the closed intervals prove \eqref{eq:roots}.
+
+\head{Integrated signs.}
+The volume integral on the shell $\alpha\le R\le\beta$ equals
+$\frac12\int_\alpha^\beta R^2 D(R)\dd R$. For a weighted mean with weight $R^2$, use the Bernstein coefficients with weights proportional to
+\[
+ \alpha^2 (N+2)(N+3)+2\alpha(\beta-\alpha)(k+1)(N+3)
+       +(\beta-\alpha)^2(k+1)(k+2).
+\]
+This follows by integrating each basis function against the quadratic. Let $\bar q,\bar J,\bar M_0$ be the computed means with the padding not yet added. Use $\bar J\pm E_0$ for the mean of $J$ and
+\[
+ 0\le \operatorname{mean}(T)\le
+             \frac{2(\bar q-\bar M_0+2E_0)}{V-\beta}.
+\]
+For $g(q)$ use Jensen's lower bound $g(\bar q-E_0)$, and the chord of $g$ on the full padded range of $q$ evaluated at $\bar q+E_0$ for the upper bound. The code checks positivity of the arguments and rounds the cube roots outwards by integer comparisons. It multiplies the resulting intervals by $(\beta^3-\alpha^3)/6$, rounding outwards to units $10^{-16}$ before summing.
+
+For the missing negative mass in each monotone interval use zero below and the value of $d_-$ at its larger negative endpoint times the volume above. This gives
+\[
+ m_1\in[0.00616572,0.00622302],\qquad
+ m_2\in[0.00036934,0.00100297].
+\]
+The same sums give
+\[
+ \begin{array}{c|c}
+ r & M(r)\\\hline
+ 27/32&[-0.00113137,-0.00108912]\\
+ 29/32&[0.00097425,0.00102356]\\
+ 1&[0.00455817,0.00461875]\\
+ 4&[0.04177855,0.04347115]
+ \end{array}
+\]
+By the signs, the cumulative integral decreases until the first root, then strictly increases up to $r_2$. Its value at $1$ exceeds the entire second negative mass. Thus it has exactly the claimed positive-radius zero on the specified range. This completes Theorem~\ref{thm:profile}. \hfill$\square$
+
+
+
+\section{Local inputs in nuclear units}\label{sec:input}
+
+Here is the precise integral input for the physical transfer. On each fixed ball $\mathcal K$ in nuclear coordinates, for some fixed $\delta>0$,
+\begin{equation}
+ \int_{\mathcal K}\big(
+ |\rho_{\Gamma_Z}-\rho_{P\otimes I_2}|+
+ |X_{\Gamma_Z}-X_{P\otimes I_2}|\big)\dd x
+ \le C_{\mathcal K} Z^{-\delta}.
+ \label{eq:input}
+\end{equation}
+The companion draft U, \S9, proves this with $\delta=1/12$ for $G_Z$ and $1/3$ for $Q_Z$ by a hydrogenic angular identity and bounded perturbation comparison. Its physical estimate uses a Hartree minimum with the Pauli constraint. Alternatively, for $\Gamma_Z=Q_Z$ use the compressed trace estimate and the exchange comparison in L, \S8.2. For $G_Z$ use in addition the absolute exchange and diagonal comparisons to $Q_Z$ on the nuclear ball in N, \S12.1. The factor in the exchange integral on changing to nuclear coordinates is $Z^{-1}$. Neither route uses long-time orbital expansion. We also use the physical mean count bound on fixed nuclear balls, already implied by \eqref{eq:input}.
+
+We now supply the regularity needed to pass from \eqref{eq:input} to a statement about individual rays. The bounds are independent of spin and orbital degeneracies. We first control the two-body density near the nucleus. Work in nuclear coordinates and energy $Z^2$ in the physical ground-state equation, with a purification of the ensemble. Write
+\[
+ \mathcal H=\sum_i(-\Delta_i/2-1/|x_i|)
+                 + Z^{-1}\sum_{i<j}|x_i-x_j|^{-1},
+ \qquad \mathcal H\Psi=\mathcal E\Psi .
+\]
+At fixed $Z$ the wave functions are $H^2$ by the translated Hardy inequality and infinitesimal relative boundedness of the Coulomb potentials. Denote by $n_j$ the spin-summed ordered $j$-particle densities for $j=1,2$.
+
+\begin{lemma}\label{lem:local}
+On fixed balls in $3j$ dimensions, $n_j\le C$ for $j=1,2$.
+\end{lemma}
+
+\begin{proof}
+The Hamiltonian of any remaining $Z-j$ electrons with the same nuclear charge is at least $\mathcal E$, since one can add $j$ distant electrons to a compactly supported trial and pass to the variational infimum. All statements are for functions antisymmetric in those remaining variables. In particular
+\[
+ \mathcal H-\mathcal E\ge -\Delta_i/2-1/|x_i|
+                      \ge -\Delta_i/4-C
+\]
+on that space for $j=1$. The second bound follows by Hardy and Cauchy--Schwarz. We use a local count argument as in the companion draft \textit{Sharp boundaries for physical Fock exchange}, allowing the nucleus in the cube.
+
+Let $\eta$ be a fixed smooth cutoff equal to one on a cube $D$, supported in a larger fixed cube $D'$, and bounded between zero and one. Denote the counts by $N_D,N_{D'}$. Put $S=1+\sum_i\eta(x_i)^2$, $g=S^{q/2}$, $f_i=\eta(x_i)g$ for $q\ge0$. Testing the equation with $f_i^2$ gives
+\[
+ \sum_i\|\nabla_i(f_i\Psi)\|^2
+ \lesssim_q \EE (1+N_{D'})^{q+1}.
+\]
+Indeed the localized expectation of $\mathcal H-\mathcal E$ is the kinetic cutoff cost, and $\sum_j|\nabla_j g|^2\le C_q S^{q-1}$. On the region where $x_i\in D$, $f_i\Psi=g\Psi$ with the latter fully antisymmetric. At fixed outside coordinates in each sector of specified particle labels in $D$, the Neumann kinetic energy there is bounded below by $c N_D^{5/3}-C N_D$ with spin included, by counting the lattice modes in the cube. Hence
+\[
+ \EE(1+N_D)^{q+5/3}\lesssim_q \EE(1+N_{D'})^{q+1}.
+\]
+Starting with the bounded first moment on fixed cubes use $q=0$ and then $q=1/3$ with nested enlargements to bound the second moment. This gives the local $L^1$ bound on $n_2$.
+
+For the pointwise step let $U_j=\sum_{i\le j}|x_i|^{-1}$. Differentiating squared Hilbert-space norms in the first $j$ variables gives
+\[
+ \Delta n_j\ge -4 U_j n_j
+\]
+weakly by the lower bound on the remaining Hamiltonian and positivity of every pair term with a specified particle. At fixed $Z$, $n_j\in H^1_{\rm loc}$ by $H^2$ of the wave functions. In six variables use $L^6$ for the wave function with values in the remaining space and $L^3$ for its first derivatives. Set $\phi=2\sum_{i\le j}|x_i|$, so that $\Delta\phi=4U_j$ and $|\nabla\phi|^2=4j$ almost everywhere. For $v=e^\phi n_j$, the weak inequality becomes
+\[
+ \dv(e^{-2\phi}\nabla v)\ge -4j e^{-2\phi}v .
+\]
+The identity follows by the product rule, or by first smoothing $|x_i|$ and using local integrability of its Laplacian. The coefficient is uniformly elliptic on each fixed ball.
+
+For clarity, extend to one more variable $s$ by $v_*=e^{2\sqrt j\,s}v$. Then $\dv(e^{-2\phi}\nabla v_*)\ge0$. The local supremum on inner balls is controlled by the $L^1$ norm on a fixed enlargement. Indeed test with $\eta^2 v_*^{p-1}$ for $p\ge2$, using truncations, to bound $\|\nabla(\eta v_*^{p/2})\|_2^2$ by $C p^2\int |\nabla\eta|^2 v_*^p$. A rigorous truncation uses the test $\eta^2 v_*\min(v_*,L)^{p-2}$ and the gradient of $\eta v_*\min(v_*,L)^{p/2-1}$, followed by monotone convergence in the Sobolev bound. Sobolev increases $p$ by the factor $(3j+1)/(3j-1)$. Iterating with geometrically decreasing gaps gives an $L^2$ to supremum bound with a fixed power of the reciprocal total gap, since $\sum_k (1+k)/p_k<\infty$. Interpolate the $L^2$ norm between the mean and the next supremum. A second iteration with halved gaps has summable logarithmic costs $\sum_k(1+k)2^{-k}$ and the final supremum is finite at fixed $Z$ on a slightly larger ball by the first bound. This gives the desired $L^1$ estimate and proves the lemma.
+\end{proof}
+
+\section{Uniform regularity and the three surfaces}\label{sec:regularity}
+
+\head{A ground-state column.}
+Collect $\sqrt Z\Psi(x,\sigma,X)$ for the two spins into a vector $F(x)$ in the Hilbert space of the remaining variables, the spin and the purifying space. Thus $\|F(x)\|^2=n_1(x)$. Put $H_0=\mathcal H_{\rm rest}-\mathcal E\ge0$ and $V_x=Z^{-1}\sum_{i>1}|x-x_i|^{-1}$. The equation is
+\[
+ (-\Delta_x/2+H_0)F(x)=(1/|x|-V_x)F(x).
+\]
+For bounded $x$, Cauchy--Schwarz gives
+\begin{equation}
+ \|V_x F(x)\|^2\le
+ \frac{Z-1}{Z^2}\int\frac{n_2(x,y)}{|x-y|^2}\dd y\le C .
+ \label{eq:field}
+\end{equation}
+Use Lemma~\ref{lem:local} for $|y-x|\le1$ and $\int n_2(x,y)\dd y=(Z-1)n_1(x)$ on the rest.
+
+On each fixed ball $F$ is uniformly bounded in $H^2_x$. Indeed the cutoff test above at $q=0$ controls its local $H^1$ norm. For a slightly smaller cutoff $\eta$ the right side of the equation for $\eta F$ is bounded in $L^2$ by \eqref{eq:field}, the bounded density and the cutoff commutator. The spectral theorem for the commuting positive operators $-\Delta_x/2$ and $H_0$ controls each term separately by the norm of their sum. These calculations hold first with the fixed-$Z$ domain bounds just noted.
+
+Let $F^\sharp=e^{|x|}F$. It too has a uniform local $H^2_x$ bound since the second derivatives of the exponential on bounded sets are $O(1+1/|x|)$ and $F$ is bounded. The equation now reads
+\[
+ (-\Delta_x/2+H_0+1)F^\sharp
+  =-\widehat x\cdot\nabla F^\sharp+\tfrac32 F^\sharp
+           -V_x F^\sharp,\qquad \widehat x=x/|x|.
+\]
+In particular the right side is locally bounded in $L^6$ by vector-valued Sobolev and \eqref{eq:field}. Apply a fixed cutoff equal to one on the target compact set. The additional commutator belongs to $L^6$ as well. The resolvent kernel is
+\[
+ \frac{\exp(-\sqrt{2(H_0+1)}\,|x-y|)}{2\pi|x-y|}.
+\]
+By spectral calculus its first two derivatives in $x$ have operator norms at most $C|x-y|^{-2}$ and $C|x-y|^{-3}$ respectively. Thus
+\begin{equation}
+ \|F^\sharp\|_{C^{1,1/2}(\mathcal K)}\le C_{\mathcal K}.
+ \label{eq:holder}
+\end{equation}
+For the gradient difference at two points separated by $\rho$, use the first derivative on their $2\rho$ neighbourhoods and $\rho$ times the second derivative outside. The $L^{6/5}$ norms of the bounds are $O(\rho^{1/2})$.
+
+\head{Reference columns.}
+The same argument applies to $F(x)=\Pi(\cdot,x)$ for either single-spin reference projection, with $H_0$ the negative of its own Hamiltonian on the negative subspace. This operator lies between zero and $1/2$ since the attraction is bounded by the unit Coulomb attraction. The residual multiplier $V_x$ now equals $(1-\chi(h^2 |x|/a))/|x|$ for the screened projection and zero for $P$. It is bounded independently of $h$ by the Lipschitz bound for $\chi$. The equation in $x$ holds by testing against each vector in the subspace. The initial column norm bound follows from the uniform $H^2$ bound for unit band vectors by Hardy, the spectral lower bound and Sobolev embedding. The local equation gives the local $H^2_x$ bound directly by interior estimates. Thus \eqref{eq:holder} also holds for these columns. Spin duplication has a fixed cost.
+
+
+
+\head{Cusp factors for the diagonal and exchange.}
+Use $\Gamma=G_Z,Q_Z$ or $P\otimes I_2$. Its kernel is the Gram kernel of the spin-labelled columns $F(x,\sigma)$ just discussed. The map sending a vector to its scalar products with all these columns, as a function of position and spin, is a contraction into $L^2$. For $G_Z$ this is the Pauli bound $0\le G_Z\le1$ on its Gram operator, and for either reference it follows from the projection identity. Consequently
+\[
+ e^{|x|}\Gamma(x,\cdot)\ \text{ is bounded in }\
+ C^{1,1/2}_{x,\loc}(L^2_y),
+\]
+and on each compact set of $y$ the same $x$ norm is bounded pointwise in $y$. These bounds and \eqref{eq:holder} imply
+\begin{equation}
+ \|e^{2|x|}\rho_\Gamma\|_{C^{1,1/2}(\mathcal K)}
+ +\|e^{2|x|}X_\Gamma\|_{C^{1,1/2}(\mathcal K)}\le C_{\mathcal K}.
+ \label{eq:sharp}
+\end{equation}
+For exchange, first restrict $y$ to a fixed enlargement of $\mathcal K$. Differentiating the weight $1/|x-y|$ gives a locally integrable bound $C|x-y|^{-2}$. At two points of separation $\rho<1/2$, the difference of this derivative on a bounded set has $L^1_y$ norm $O(\rho(1+|\log\rho|))$ by splitting at $2\rho$. Apply the pointwise bounds on the rows and their derivatives. For $y$ outside the enlargement all required derivatives of the weight are bounded, so use the global $L^2_y$ row estimates. This proves \eqref{eq:sharp} and in particular justifies the regularity used in Section~\ref{sec:tails}.
+
+The uniform local bounds and \eqref{eq:input} give the claimed $C^1$ convergence of the two cusp-corrected quantities. Indeed a uniformly Lipschitz function in three dimensions with sufficiently small $L^1$ norm on an enlarged ball has supremum on the smaller ball at most $C\|\cdot\|_1^{1/4}$ by a ball about each point. A difference quotient at distance $\|\cdot\|_\infty^{2/3}$ then bounds its gradient by $C\|\cdot\|_\infty^{1/3}$ using \eqref{eq:sharp}. The limiting diagonal is strictly positive on every fixed ball by the first shell, so taking the $4/3$ power preserves these local convergence bounds. Multiplication by the remaining radial factors $e^{-2r}$ and $e^{-8r/3}$ gives the asserted convergences for $d_\Gamma$, including radial derivatives at zero.
+
+\head{Zero surfaces.}
+On the four compact intervals of fixed sign in Section~\ref{sec:cert} uniform convergence retains that sign on every ray. On the three intervening intervals the radial derivatives retain their strict signs and uniform positive lower bounds in magnitude. This gives exactly three zeros on each ray and the implicit function theorem gives three $C^1$ radial graphs. Their displacements have power bounds by the mean value theorem. Tangential derivatives of $d_{\Gamma_Z}$ on the spheres have power bounds because the limiting function is radial. Implicit differentiation gives \eqref{eq:surfaces}. The negative masses converge by uniform convergence and the fixed separating intervals. The cumulative integral in nuclear units has the same sequence of monotonicity signs on the four fixed-sign intervals as $M$. Its unique positive-radius zero follows from strict decrease near zero, strict increase through the limiting crossing, and uniform separation from zero on the remaining compact subintervals. Its displacement again has a power bound. This proves Theorem~\ref{thm:atom}. \hfill$\square$
+
+\section{Further signs and the scope of the transfer}\label{sec:further}
+
+\head{The screened reference.}
+Under the additional spatial expansion and far-tail argument of L, \S10 and Appendix C, the screened reference has at least \emph{five} radial sign changes at sufficiently large $Z$. Three of them are as in Theorem~\ref{thm:atom}. A fourth occurs at TF radius asymptotic to
+\[
+ s_L=a(21/8)^{2/3} L^{-2/3},\qquad L=\log(1/h).
+\]
+Here $L$ in formulas is the logarithm. A fifth is beyond a TF radius $h^{-\theta}$ for some $\theta>0$, by the exponential far-tail argument there. This count is a lower bound outside the nuclear ball.
+
+\head{Most physical rays.}
+Assume in addition the full absolute comparison of \textit{Sharp boundaries for physical Fock exchange}, \S9. With the physical Fock density $F_Z(x)=Z^{-2}d_{G_{\rm ph}}(hx)$ in TF coordinates, there is a $\nu>0$ such that
+\begin{equation}
+ \int_{1/2<|y|<2}\left|
+ s_L^3 F_Z(s_L y)
+ -\frac7{96\pi^3}\big(|y|^{-3}-|y|^{-3/2}\big)
+ \right|\dd y\le C L^{-\nu}.
+ \label{eq:rescale}
+\end{equation}
+Indeed the full $L^1$ comparison is unchanged under the indicated dilation. Apply the signed expansion in L, \S10, on this annulus. The nuclear remainder has power decay at radius $s_L/h^2$, the regular finite part has power decay in integral at zero, and the TF factor in the Laplacian term is $1+O(s_L)$ there. These give the rate in \eqref{eq:rescale}.
+
+Put $\eta=L^{-\nu/4}$. For all directions outside a set of area $O(L^{-\nu/2})$ there is a strictly positive value on the ray at TF radius in $s_L[1-2\eta,1-\eta]$ and a strictly negative one at radius in $s_L[1+\eta,1+2\eta]$. Otherwise the error on one of the two intervals in radial measure is at least $c\eta^2$ since the limiting function crosses transversally. Integrate in the directions and apply \eqref{eq:rescale}. Continuity at each fixed $Z$ follows from the local column argument on any bounded ball, allowing constants depending on $Z$. Thus for these directions there is at least a fourth physical sign transition. This argument does not assert a physical zero surface at $s_L$ or a physical positive far tail.
+
+\head{Constrained and pair densities.}
+For the two constrained choices in \textit{Spatial exchange at fixed interacting density}, namely the Fock functional of a kinetic minimizer and the ordered pair density of a successive minimizer at zero coupling, its absolute nuclear comparison implies the same limiting negative masses in the corresponding fixed radial ranges. For example, split at nuclear radius one and use the negative parts on $[0,1]$ and $[1,4]$. Their errors are powers by the $L^1$ estimate. The pointwise proof above uses the physical equation or a reference projection, so it gives no three-surface conclusion for either of these constrained choices. The ordered pair statement here concerns zero coupling. The interacting pair density has its own correlation contribution.
+
+\head{Verification.}
+Run \texttt{python -B research/check\_shell.py} in the repository root for the complete dyadic subdivision, derivative and mass checks. It uses only integer and rational operations for its decisions, including the outward cube roots. The ten declarations of \texttt{ShellExchange.lean} check algebra for the change of variables, the two tail derivatives, coefficient and mass bounds, and the two cusp factors. The analytic inequalities linking the finite computation to all shells, and their transfer to atomic matrices, require independent review.
+
+\end{document}

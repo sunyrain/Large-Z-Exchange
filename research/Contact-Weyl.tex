@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=25mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The leading occupation coefficient on a nuclear ball},
+pdfsubject={Research draft for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Large neutral atoms\hfill\upshape Research draft for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\linespread{1.08}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{The leading occupation coefficient on a nuclear ball}{title}
+\noindent{\color{navy}\LARGE\bfseries The leading occupation coefficient on a nuclear ball\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries From the measured two-electron contact density to a uniform spectral limit\par}
+\medskip
+
+\noindent\textbf{Status.} Research draft for independent review. The argument uses the companion manuscripts listed below. OpenAI Codex assisted with the derivation and checks.
+
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\KK}{\mathfrak K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HN}{\mathcal H}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\Jet}{\mathcal J}
+\newcommand{\Lift}{\mathcal L}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\EEZ}{\omega_Z}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\llog}{\ell_Z}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\wt}[2]{\|#1\|_{1,#2}}
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\scaleZ}{L_Z}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ddg}{\mathrm d\Gamma}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\newcommand{\sob}{\mathcal S}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\mass}{\mathsf m}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\cc}{\mathsf c}
+\newcommand{\mom}{\mathsf q}
+\newcommand{\uu}{\mathsf u}
+
+\section{A local contact law for natural occupations}\label{sec:main}
+Use nuclear coordinates $x=Zx_{\rm ph}$. Fix $D=B_R(0)$, with $0<R<\infty$, and consider the nonrelativistic atom with two spins, a point nucleus of charge $Z$ and $Z$ electrons. Let $\Psi$ be a purification of any ground-state ensemble. In units of $Z^2$ Hartree write
+\[
+ H=-\Delta/2-|x|^{-1},\qquad
+ \HN_n=\sum_{i=1}^n H_i+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1},
+ \qquad E=\inf\sigma(\HN_Z).
+\]
+The measured contact density in this paper counts one specified opposite-spin order,
+\begin{equation}
+ b_Z(y)=\|a(y,\downarrow)a(y,\uparrow)\Psi\|^2 .
+ \label{eq:contact}
+\end{equation}
+Use the continuous position columns of \emph{Nuclear-State} [U], Section 7. Let $G_d$ be the true one-body density matrix on $D$ including both spins for $d=2$ or compressed to any one fixed spin for $d=1$. Eigenvalues are decreasing with multiplicities. Set
+\begin{equation}
+ c_d=\frac{d(4\pi)^{3/4}}{6\pi^2},\qquad
+ B_{Z,d}=c_d\int_D b_Z(y)^{3/8}\dd y,\qquad
+ B_{\infty,d}=c_d\int_D \Pi_{\rm sc}(y,y)^{3/4}\dd y ,
+ \label{eq:constants}
+\end{equation}
+where $\Pi_{\rm sc}=\one_{\{H<0\}}$ in a single spin. By [U], $b_Z\to\Pi_{\rm sc}(y,y)^2$ locally uniformly, including the diagonal. The positive limiting density is bounded below on the fixed ball by the ground hydrogen shell. Thus $B_{Z,d}\to B_{\infty,d}>0$ uniformly in the ensemble.
+
+\begin{theorem}[Proposed measured contact coefficient]\label{thm:main}
+Let $j\to\infty$ and allow any sufficiently large integer $Z$, fixed or varying, subject to
+\begin{equation}
+ \log Z=o\big(j^{1/3}\log(j+1)\big).
+ \label{eq:range}
+\end{equation}
+Then, uniformly in the ground-state ensemble and spin choice,
+\begin{equation}
+ \boxed{\quad Z^2j^{8/3}\lambda_j(G_d)=B_{Z,d}^{8/3}+o(1).\quad}
+ \label{eq:main}
+\end{equation}
+In particular, in the joint limit $Z\to\infty$ and $j/(\log Z/\log\log Z)^3\to\infty$, the right side tends to $B_{\infty,d}^{8/3}$.
+\end{theorem}
+
+\begin{cor}\label{cor:counts}
+For every fixed $\alpha>2$ the threshold count at finite charge satisfies
+\begin{equation}
+ \#\{j:\lambda_j(G_d)\ge Z^{-\alpha}\}
+   \sim B_{\infty,d} Z^{3(\alpha-2)/8}.
+ \label{eq:counts}
+\end{equation}
+If $n\to\infty$ with $\log Z=o(n^{1/3}\log(n+1))$, then
+\begin{equation}
+ Z^2 n^{5/3}\sum_{j>n}\lambda_j(G_d)
+       =\tfrac35 B_{Z,d}^{8/3}+o(1).
+ \label{eq:tail}
+\end{equation}
+\end{cor}
+Indeed \eqref{eq:counts} follows by applying Theorem~\ref{thm:main} at indices within one of $(1\pm\eta)B_{\infty,d} Z^{3(\alpha-2)/8}$ and letting $\eta\downarrow0$. For \eqref{eq:tail} the error in \eqref{eq:main} tends to zero uniformly on $j\ge n$ by the sequential form of \eqref{eq:range}. Sum and use integral comparison.
+
+\head{Range and method.}
+The companion \emph{Natural-Orbitals} [N] gives order bounds and the transition scale in the index. The present calculation determines the coefficient beyond that scale. It does not determine an equivalent when $j$ is a fixed multiple of the transition index. We work with a positive-energy cutoff which can be raised after the index tends to infinity. The cusp subtraction leaves a scalar convolution and the contact matrix of the remaining electrons. Localization and a Fourier lattice count give the spectral constant. Both the normalization of the cusp and the choice of a single opposite-spin order in \eqref{eq:contact} enter that constant.
+
+\section{Uniform singular value comparisons}\label{sec:singular}
+Write $s_j(A)$ for singular values in decreasing order. We consider families of compact maps indexed by $\omega$, which may specify $Z$, the ensemble, and the spin choice. The Hilbert spaces may vary. For $r>0$ set
+\[
+ \nu_r(A)=\limsup_{j\to\infty}\sup_\omega j^r s_j(A_\omega).
+\]
+An approximation parameter held fixed when taking this limit is not part of $\omega$. We use
+\begin{equation}
+ s_{i+j-1}(A+B)\le s_i(A)+s_j(B),\qquad
+ s_{i+j-1}(AB)\le s_i(A)s_j(B).
+ \label{eq:singular}
+\end{equation}
+For the first inequality approximate the two maps separately by ranks $i-1$ and $j-1$. For the second, if $A_0,B_0$ are the two approximations, remove $A_0 B+(A-A_0)B_0$ from $AB$. In particular $\nu_{r+t}(AB)\le2^{r+t}\nu_r(A)\nu_t(B)$ for finite right-hand factors, and a finite sum of errors going to zero in $\nu_r$ also tends to zero there.
+
+\begin{lemma}\label{lem:stability}
+Suppose $c_\omega$ are uniformly bounded nonnegative numbers. Let $A^{(l)}_\omega$ be approximations such that
+\begin{equation}
+ \lim_{l\to\infty}\nu_r(A-A^{(l)})=0,\qquad
+ \lim_{l\to\infty}\limsup_{j\to\infty}\sup_\omega
+        |j^r s_j(A^{(l)}_\omega)-c_\omega|=0 .
+ \label{eq:comparison}
+\end{equation}
+Then $j^r s_j(A_\omega)-c_\omega\to0$ uniformly in $\omega$. The same conclusion holds for a sequence of families $A^{(l)}$ in the second limit if they differ from a family of known uniform asymptotic coefficient by errors tending to zero in $\nu_r$.
+\end{lemma}
+\begin{proof}
+For fixed $0<\theta<1/2$ use \eqref{eq:singular} with an error index $k=\ceil{\theta j}$, once to bound $s_j(A)$ from above by $s_{j-k+1}(A^{(l)})+s_k(A-A^{(l)})$, and once from below by $s_{j+k-1}(A^{(l)})-s_k(A-A^{(l)})$. After multiplication by $j^r$ the error costs at most $\theta^{-r}\nu_r(A-A^{(l)})$ in the limit. The factors on the main terms tend to $(1\mp\theta)^{-r}$. Take the limits in $j$, then $l$, then let $\theta$ tend to zero. The proof for a sequence of families is identical with the known family in the main term.
+\end{proof}
+For maps into different spaces we apply this lemma on the common input space to their Gram operators with exponent $2r$. Since $s_j(A^*A)=s_j(A)^2$ and $|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}$ for $x,y\ge0$, this gives the corresponding conclusion for the maps.
+
+\head{An endpoint estimate from translations.}
+Let $f$ be a function of $x\in\R^3$ with values in any Hilbert space, allowing a fixed finite number of spins, supported strictly inside a cube of side $a$. The associated map $\AAA_f$ from the conjugate spinor space is
+\[
+ \AAA_f\bar g=\sum_\sigma\int\overline{g_\sigma(x)} f_\sigma(x)\dd x .
+\]
+The Hilbert--Schmidt norm equals the $L^2$ norm of the column. Suppose, uniformly in the family,
+\begin{equation}
+ \|\delta_h\nabla^2 f\|_2\le M|h|^{1/2}+M'|h|,\qquad
+ \delta_h f=f(\cdot+h)-f(\cdot)
+ \label{eq:translation}
+\end{equation}
+for sufficiently small $h$, with the support a fixed positive distance from the boundary. Then
+\begin{equation}
+ \nu_{4/3}(\AAA_f)\le C a^{5/2} M .
+ \label{eq:translationbound}
+\end{equation}
+The constant is independent of $a,M'$ and the distance from the boundary. To prove it periodize the cube and average the squared differences over translations in $[-a/(2m),a/(2m)]^3$. For Fourier indices with $|k|_\infty>m$ the squared difference multiplier averages to at least $2(1-1/\pi)$, as in [N], Section 7. The discarded Fourier coefficients therefore have sum of squared norms bounded by
+\[
+ C\left(M^2(a/m)^5+(M')^2(a/m)^6\right)
+\]
+by Parseval and the two derivatives. The retained index count is $O(m^3)$. For each large $j$ choose $m$ of order $j^{1/3}$ with that count at most $j/2$. The discarded Hilbert--Schmidt error divided by $\sqrt{j/2}$ bounds $s_j(\AAA_f)$, proving \eqref{eq:translationbound}. Restricting the input to a measurable subset cannot increase these bounds.
+
+\section{The scalar convolution constant}\label{sec:weyl}
+Take a smooth radial real cutoff $\theta$ of compact support on $\R^3$ equal to one near zero. Put
+\begin{equation}
+ k(x)=\tfrac12|x|\theta(x),\qquad
+ Kf(y)=\int k(y-x) f(x)\dd x .
+ \label{eq:K}
+\end{equation}
+Use a fixed large flat cubic torus containing the ball and all translates needed for the convolution without wrap on inputs from $D$. Work with periodic extension of $k$ there. Denote multiplication by a function $a$ by $M_a$ and the indicator of a set $U$ also by $1_U$.
+
+\begin{lemma}\label{lem:weyl}
+For a uniformly bounded equicontinuous family of scalar functions $a$ on the torus, bounded below in modulus by a positive constant on $D$, on $d$ copies of the scalar space one has uniformly
+\begin{equation}
+ j^{4/3}s_j(M_a K 1_D)
+ \ \longrightarrow\ \left(c_d\int_D |a(y)|^{3/4}\dd y\right)^{4/3}
+ \label{eq:weyl}
+\end{equation}
+in the sense that the difference tends to zero. The operator $K$ acts identically in all copies.
+\end{lemma}
+\begin{proof}
+In distributions $\Delta^2 k=-4\pi\delta_0+f_0$ with $f_0$ smooth of compact support, since $\Delta(|x|/2)=1/|x|$. Thus the Fourier multiplier of the convolution on a torus of side $a_0$ is
+\begin{equation}
+ \int k(x)e^{-i\xi\cdot x}\dd x
+       =-4\pi|\xi|^{-4}+O_N(|\xi|^{-N}),
+ \qquad \xi=2\pi n/a_0,\quad n\in\Z^3,\quad |\xi|\to\infty
+ \label{eq:symbol}
+\end{equation}
+for every $N$, with no volume factor in front of the integral. In particular $s_j(K)=O(j^{-4/3})$.
+
+\head{Small sets and weights.}
+For any matrix multiplier $b$ in $L^2$ with a fixed number of rows and columns,
+\begin{equation}
+ s_j(M_b K)\le C\|b\|_{L^2}j^{-4/3}.
+ \label{eq:small}
+\end{equation}
+Here the pointwise matrix norm in the integral is Hilbert--Schmidt. Retain Fourier indices $|n|_\infty\le m$, of count $O(m^3)$. Each omitted plane wave has constant modulus after normalization. Thus the squared Hilbert--Schmidt error is at most $C\|b\|_2^2 m^{-5}$ by \eqref{eq:symbol}. As in \eqref{eq:translationbound} divide by the remaining index count for the squared singular value, and cover small indices by the full Hilbert--Schmidt bound. The adjoint gives the analogous estimate for multiplication on the input side. In particular small sets on either side give a constant bounded by $C|U|^{1/2}$. These statements also hold for a row operator with a fixed finite-dimensional input fiber and a Hilbert-valued output multiplier, by the same proof.
+
+\head{Partition into cubes.}
+Divide the torus into finitely many congruent cubes of side $\ell$, keeping only the cubes with closure inside $D$. Let $D_\ell$ be their union. The difference when replacing $1_D$ by $1_{D_\ell}$ on the input has $\nu_{4/3}$ at most $C|D\setminus D_\ell|^{1/2}$ by \eqref{eq:small}. For this fixed partition, blocks between distinct cubes have zero $\nu_{4/3}$. Indeed remove boundary strips of width $\delta>0$ from each cube. Their contributions can be made arbitrarily small by \eqref{eq:small}. On separated compact subcubes the kernel is a restriction of a smooth periodic kernel by inserting smooth cutoffs near the subcubes. Such a map has singular values decreasing faster than every power by Fourier truncation in the input variable. The bounded output multiplier can be applied afterwards. Let $\delta$ decrease to zero at fixed partition, and use \eqref{eq:singular}. This removes all off-diagonal blocks, including those with output outside $D_\ell$.
+
+Within each retained cube replace the kernel by the periodic convolution on that cube constructed from $|x|/2$ times a smooth radial cutoff supported in $|x|<\ell/3$ and equal to one near zero. The replacement error again has zero $\nu_{4/3}$. The two kernels agree on the singularity at $x=y$, and their difference is smooth on the product of the two inner subcubes obtained after removing boundary strips. Apply \eqref{eq:small} also on the smaller torus, keeping $\ell$ fixed while taking $\delta\downarrow0$.
+
+First replace $a$ by its values $a_i$ at the cube centres on the whole partition. The resulting error in $\nu_{4/3}$ before removing any blocks is at most $C\sup_{|y-y'|\le\sqrt3\ell}|a(y)-a(y')|$ by the bound on $K$. On the resulting direct sum of periodic cubes, the number of singular values larger than $t$ has asymptotic
+\[
+ t^{-3/4}\frac{d(4\pi)^{3/4}}{6\pi^2}
+                     \sum_i \ell^3 |a_i|^{3/4}.
+\]
+Indeed \eqref{eq:symbol} on a single cube gives a lattice ball of radius
+$(\ell/(2\pi))(4\pi|a_i|/t)^{1/4}$, up to arbitrarily small relative errors and finitely many indices. The lattice count is asymptotic to its volume by comparison with unit cubes. At fixed partition the estimate is uniform in the retained values, since they stay in a compact range away from zero in modulus. Inverting this count gives the power $4/3$ of the coefficient in the singular value limit. The sums converge uniformly to the integral by equicontinuity and $|D\setminus D_\ell|\to0$. Lemma~\ref{lem:stability} proves \eqref{eq:weyl}.
+\end{proof}
+
+\section{Column estimates with a variable energy cutoff}\label{sec:columns}
+Let $x$ denote the distinguished position and $Y$ the remaining $Z-1$ spin-position coordinates, with their auxiliary purification understood. Suppress spin sums in norms. Use the vector-valued functions and operators of [N], Sections 2, 3 and 6,
+\begin{align}
+ u(x)&=a(x)\Psi,\qquad
+ L=\HN_{Z-1}-E+Z^{-1}\sum_i\av{y_i}^{-1}\ge0,\nonumber\\
+ R(x;Y)&=\sum_i\left(|x-y_i|^{-1}-\av{y_i}^{-1}\right),\qquad
+ F=R u,\qquad (H_x+L)u=-Z^{-1}F .
+ \label{eq:column}
+\end{align}
+Here $\av{x}=(1+|x|^2)^{1/2}$. Scalar products are antilinear on the left, so $a(g)$ is antilinear in the spinor $g$. With $\AAA$ of Section~\ref{sec:singular}, $\AAA_u\bar g=a(g)\Psi$ is a contraction. For the position projection $D$ on the selected spins, $\AAA_{D u}^*\AAA_{D u}=\overline{G_d}$.
+
+\head{Inputs used from the companion estimates.}
+The shell count estimate of [N], Lemma 3, gives all fixed moments of $1+\sum_i\av{y_i}^{-2}$ uniformly, and count moments of at most polynomial growth on balls. The position columns
+\[
+ F_j(x_1,\ldots,x_j)=a(x_j)\cdots a(x_1)\Psi
+\]
+for $1\le j\le3$ are bounded in norm uniformly at all points by [U] and its translated version in \emph{Pair-Trace} [P], Section 8. They are locally uniformly Lipschitz. Lemma 4 of [N] gives a uniform bound on $\|\av{x}^{-q_0}F\|_2$ for some $q_0$ and a local translation estimate $O(|h|^{1/2})$ for $F$ in $L^2$. We give the additional weighted estimates needed for a moving contact below.
+
+\head{Local count weights.}
+Take a nonnegative smooth compactly supported cutoff $\eta$ on the remaining positions, bounded by one, and write
+\[
+ A(Y)=1+\sum_i\eta(y_i).
+\]
+We may enlarge the support of the region where $\eta=1$ to cover any prescribed compact set. Given any integer $b\ge0$ and radius $S_0<\infty$, for some fixed $q$ depending on the weights and cutoffs,
+\begin{align}
+ &\|\av{x}^{-q} A^b u\|_2+\|\av{x}^{-q} A^b F\|_2
+ +\|\av{x}^{-q} A^b H_x u\|_2 \le C,\label{eq:weighted}\\
+ &\sum_i\|\av{x}^{-q} A^b\one_{\{|y_i|\le S_0\}}\nabla_{y_i} u\|_2^2
+ \le C .\label{eq:remaining}
+\end{align}
+All norms here include $x,Y$ and the auxiliary space.
+
+\begin{proof}[Proof of \eqref{eq:weighted}--\eqref{eq:remaining}]
+It suffices to prove polynomial bounds in $S\ge1$ on $|x|\le S$ before introducing the decaying weight. The first assertion for $u$ follows by counting the marked particle and the moments of the other particles. For the field $F$, the sum over $|y_i|>2S+2$ costs at most $C(1+S)\sum_i\av{y_i}^{-2}$ by [N], equation (3.5). The count moments prove the weighted estimate. For the near sum, expand the square into single-label and distinct-label terms. Before insertion of $A^{2b}$, the integrals of the absolute pole products raised to any fixed power $p\in(1,3/2)$ are polynomially bounded on this box, by the global bounds on $\|F_2\|^2,\|F_3\|^2$ and local integrability of $|x-y|^{-2p}$. To include the count weight, apply H\"older on the marked configuration measure, including the sum over the one or two near labels. The conjugate factor is bounded by moments of $A$ times at most the third power of the count in the enlarged box. These moments grow at most polynomially. This proves the assertion for $F$.
+
+The weighted gradient estimate for one or two marked particles follows by testing the column equation with a squared cutoff in the marked variables times a power of a count weight on the remaining variables. In detail, use the weight $1+\sum\eta(y_i)$ on those variables and a cutoff supported on a product of balls of radii $S+1$ or $S_0+1$ with derivatives bounded independently of $S$. The localization identity, positivity of the remaining Hamiltonian after subtracting $E$, and omission of repulsions give a bound on the marked kinetic energy. The nuclear attractions are absorbed by Hardy and the squared derivatives of the count weight are bounded by a constant times the count on a fixed enlargement of $\supp\eta$. All resulting norms are polynomially bounded by the count estimates. This is the proof of [N], equation (3.3), allowing the marked ball to grow. For the second marked particle the omitted contribution to $A$ is at most one, so the two-particle estimate gives exactly \eqref{eq:remaining} after summing its label. The one-particle case also bounds $A^b\nabla_x u$ on the box.
+
+Finally multiply \eqref{eq:column} by $A^b$ and a smooth cutoff in $x$ supported on $|x|\le S+1$, equal to one on $|x|\le S$. The $x$ commutator is controlled by the last gradient estimate, and the term from $|x|^{-1}$ by Hardy. In $[L,A^b]$ only kinetic derivatives occur. The first-derivative terms are bounded by Cauchy--Schwarz over the labels, \eqref{eq:remaining} with a larger compact count and a larger exponent, and the compact support of $\nabla\eta$. The zero-order terms cost only powers of these counts. The resulting equation for $-\Delta_x/2+L$ has polynomially bounded $L^2$ right side. Its summands strongly commute and are nonnegative. This gives the same bound for the distinguished Laplacian and hence for $A^b H_x u$. All localization steps are valid in the operator or form domain at fixed $Z$, with compact count weights bounded there. Summing on dyadic $x$ boxes with sufficiently large $q$ proves the claims.
+\end{proof}
+
+
+\head{Cutoff estimates.}
+Choose $\chi$ as in [N], smooth and real with $0\le\chi\le1$, zero below one and one above two. For $T\ge1$ write
+\begin{equation}
+ v_T=\chi(H/T)u,\qquad l_T=u-v_T=\psi_T(H)u ,
+ \label{eq:cutoff}
+\end{equation}
+where $\psi_T(s)=1-\chi(s/T)$ on the spectrum of $H$, extended smoothly with support in $[-2T,2T]$. The operations act on $x$ alone. By the weighted spectral calculus of [N], Lemma 6, including its proof at scale $T$, for every fixed nonnegative integer $q$,
+\begin{align}
+ \|\av{x}^{-q}\psi_T(H)\av{x}^q\|_{\op}&\le C_q,\nonumber\\
+ \left\|\av{x}^{-q}\frac{\chi(H/T)}{H+\mu}\av{x}^q\right\|_{\op}
+      &\le C_q T^{-1}\qquad(\mu\ge0).
+ \label{eq:largecut}
+\end{align}
+For clarity, that proof bounds a dyadic multiplier of scale $t$, with derivatives through order $q+2$ bounded by $C_j t^{-j}$ and support in $[-4t,4t]$, by $C_q(1+\sqrt{1+t}/t)^q$ on the weighted space. Apply it first with $t=T$ to the compact cutoff. For the second inequality sum the same bounds with an extra $1/t$ at $t=2^jT$, $j\ge0$. The denominator only occurs above $t$ on each piece and $\mu\ge0$. The same weighted bounds apply for positive weight by adjoints.
+
+\begin{lemma}\label{lem:cut}
+On every fixed ball $U$ of distinguished positions,
+\begin{equation}
+ \lim_{T\to\infty}\sup_{Z,\Psi}
+ \left(\|Z v_T\|_{H^2_x(U)}+\|A^b v_T\|_{H^2_x(U)}\right)=0
+ \label{eq:cut}
+\end{equation}
+for every compact count and fixed $b$. In the second norm the derivatives act only on $x$. For fixed $T$, on compact subsets away from $x=0$ all fixed orders of $x$ derivatives of $A^b l_T$ and of $A^b\psi_T(H)F$ are bounded in $L^2$ uniformly in $Z,\Psi$, allowing dependence on $T$. The same holds for the list
+\begin{equation}
+ \big(A^b\one_{\{|y_i|\le S_0\}}\nabla_{y_i} l_T\big)_i
+ \label{eq:grad-list}
+\end{equation}
+with the sum of the squared norms over $i$.
+\end{lemma}
+\begin{proof}
+The last assertions follow by applying $\psi_T(H)$ in \eqref{eq:weighted} and \eqref{eq:remaining}. The weights and derivatives on the other variables commute with this multiplier. All powers $H^j\psi_T(H)$ have the fixed-cutoff weighted bound at fixed $T$. Interior elliptic regularity away from the nucleus then supplies all fixed derivatives. On balls meeting zero the same argument up to order two uses the local $H^2$ graph estimate from Hardy. We recall that for $H f=g$ the $H^2$ norm on an inner ball is bounded by a constant times the $L^2$ norms of $f,g$ on a larger ball. First test with a squared cutoff and absorb the Coulomb form by Hardy to control one derivative. Then commute another cutoff, use Hardy in $L^2$ and the Laplacian graph estimate. This argument applies also to Hilbert-valued functions.
+
+In \eqref{eq:largecut} use the spectral theorem on $L$ and \eqref{eq:column} to get $\|\av{x}^{-q} Z v_T\|_2\le C_q/T$ for $q$ large enough. We claim
+\begin{equation}
+ \sup_{Z,\Psi}\|\av{x}^{-q}\chi(H/T)F\|_2\longrightarrow0
+ \label{eq:smallsource}
+\end{equation}
+for $q\ge q_0+1$. Indeed the input outside a ball of radius $S$ costs $O(1/S)$ by \eqref{eq:largecut} and the smaller weight exponent $q_0$. Use a smooth cutoff equal to one on this ball. For the remaining compact input $F_S$, the $L^2$ translation bound $C_S |h|^{1/2}$ allows mollification at length $T^{-1/2}$ with $L^2$ error $C_S T^{-1/4}$ and gradient at most $C_S T^{1/4}$. The latter follows by the zero mean of the differentiated mollifier. On the mollified input the form of $H+1$ gives the bound $C_S T^{-1/4}$ on the output of $\chi(H/T)$, by support in energies at least $T$. Let $T$ increase and then $S$ increase.
+
+Now $(H_x+L) Z v_T=-\chi(H/T)F$. The cutoff test and then the commuting estimate for $-\Delta_x/2+L$, as in \eqref{eq:weighted}, give local $H^2_x$ convergence to zero from the local $L^2$ bounds on the vector and its right side. For the count-weighted assertion, $A^{2b} v_T$ is bounded uniformly in local $H^2_x$ by \eqref{eq:weighted}, \eqref{eq:largecut} and the local $H$ graph estimate, since $\chi(H/T)$ commutes with $H_x$ and the count. Apply Cauchy--Schwarz to each derivative through order two between the unweighted and $A^{2b}$-weighted norms. This proves \eqref{eq:cut}.
+\end{proof}
+
+\section{Extracting the moving Coulomb singularity}\label{sec:cusp}
+For the kernel $k$ of \eqref{eq:K} put
+\begin{equation}
+ C(x;Y)=\sum_i k(x-y_i),\qquad
+ P(x;Y)=\sum_i \frac{\theta(x-y_i)}{|x-y_i|}.
+ \label{eq:CP}
+\end{equation}
+We will compare $Z v_T$ with the vector-valued function
+\begin{equation}
+ p_T(x;Y)=\sum_i k(x-y_i)\,l_T(y_i;Y).
+ \label{eq:frozen}
+\end{equation}
+The value $l_T(y_i;Y)$ means evaluation of its distinguished position at the position of particle $i$, keeping its distinguished spin index separate. The local $H^2_x$ bound with a compact count weight ensures evaluation for almost every $Y$ by scalar Sobolev embedding in $x$. All estimates below include the finite distinguished spin sum.
+
+\begin{lemma}\label{lem:freeze}
+For any fixed smooth function $\xi$ of compact support away from the nucleus,
+\begin{equation}
+ \lim_{T\to\infty}\nu_{4/3}
+       \big(\AAA_{\xi(Z v_T-p_T)}\big)=0 ,
+ \label{eq:freeze}
+\end{equation}
+where the family for $\nu_{4/3}$ contains all sufficiently large $Z$ and all ensembles.
+\end{lemma}
+\begin{proof}
+Work throughout on nested fixed bounded sets of $x$ away from the nucleus. Only a bounded region of $y_i$ can contribute to \eqref{eq:CP} there. Choose the compact count $A$ with $\eta=1$ on this region and its unit enlargement. Each occurrence of a sum over contributing labels costs at most this count when using sup bounds, or its square root in Cauchy--Schwarz. The following use of Sobolev estimates is important. For a function $g(x;Y)$, the $L^2_Y$ norm of $\sup_x|g(x;Y)|$ over a compact region is bounded by its $L^2_Y H^2_x$ norm on a slightly larger region. This follows by Sobolev embedding at each $Y$ followed by integration. It applies also to count-weighted functions and to the list in \eqref{eq:grad-list}. In particular, a translated pole $1/|x-y_i|$ multiplying such a function costs a bounded $L^2_x$ norm of the pole on that region times this supremum.
+
+\head{The cancellation in the equation.}
+The product rule gives
+\begin{equation}
+ (H_x+L)(C l_T)=-P l_T+E_T,
+ \qquad \|E_T\|_{H^1_x}\le C_{\xi,T}
+ \label{eq:product}
+\end{equation}
+locally. Indeed $-(\Delta_x+\Delta_{y_i}) k(x-y_i)/2$ is $-\theta(x-y_i)/|x-y_i|$ plus a smooth function supported away from the pole. The constant in $k$ is fixed by this identity. The product of $C$ with $(H_x+L)l_T=-Z^{-1}\psi_T(H)F$ is bounded in local $H^1_x$ by Lemma~\ref{lem:cut}, since $k$ and its first derivatives are bounded. The other terms are sums of gradients of $k$ times $\nabla_x l_T$ or $\nabla_{y_i}l_T$. One $x$ derivative of these terms introduces at most a simple pole from a second derivative of $k$. The preceding Sobolev estimate, the bounds in Lemma~\ref{lem:cut} for all fixed count weights and the list \eqref{eq:grad-list} control their $L^2$ norms uniformly in $Z$ at fixed $T$. This proves \eqref{eq:product}. The product identity holds distributionally, for example by smoothing $k$ near zero and passing to the limit using the locally square-integrable second derivatives. At fixed $Z$ one can also use that $l_T$ is in the domain of the remaining Hamiltonian by commutation in the spectral calculus.
+
+Set $w_T=Z v_T-C l_T$. By \eqref{eq:column} and \eqref{eq:product},
+\begin{equation}
+ (H_x+L)w_T=-P v_T+J_T,\qquad
+ J_T=-(R-P)u+\psi_T(H)F-E_T .
+ \label{eq:w}
+\end{equation}
+The field $R-P$ and its $x$ derivatives of order one are bounded by a constant times $1+\sum_i\av{y_i}^{-2}$ on the fixed region. In the near part the pole has been removed, and the far part uses [N], equation (3.5). Thus $(R-P)u$ is uniformly bounded in local $H^1_x$ by the weighted column estimate [N], equation (3.3), with that inverse-square count. Hence $J_T$ has local $H^1_x$ norm at most $C_{\xi,T}$.
+
+\head{The remaining pole is small.}
+On these sets, for small $h$,
+\begin{equation}
+ \|\delta_h(P v_T)\|_2\le \varepsilon_T |h|^{1/2},
+ \qquad \varepsilon_T\longrightarrow0
+ \label{eq:smallpole}
+\end{equation}
+uniformly over the family. For the difference of each cutoff pole use its $L^2_x$ translation bound $C |h|^{1/2}$ from the same scaling as in [N], Section 3. Multiply by the local sup norm in $x$ at fixed $Y$ and sum over at most $A$ labels. For the terms where the difference hits $v_T$, translated Hardy after a compact cutoff bounds the $L^2_x$ norm for each label by $C|h|\|v_T(\cdot;Y)\|_{H^2_x}$ on a fixed enlargement. Lemma~\ref{lem:cut} now gives \eqref{eq:smallpole}. The undifferenced product is bounded by the same sup argument.
+
+The vector $w_T$ has uniformly bounded local $H^2_x$ norm at fixed $T$ by the estimates for $Z v_T$, $l_T$, and at most simple poles on twice differentiating $C$. Multiply \eqref{eq:w} by $\xi$ and move the smooth nuclear potential and cutoff commutator to the right. The latter terms are bounded in $H^1_x$ at fixed $T$. Taking a translation difference of the resulting equation for $-\Delta_x/2+L$, and using the Fourier transform in $x$ and $L\ge0$, gives
+\[
+ \|\delta_h\nabla_x^2(\xi w_T)\|_2
+      \le C_\xi\varepsilon_T |h|^{1/2}+C_{\xi,T}|h|.
+\]
+Apply \eqref{eq:translationbound}. This shows that the part $\xi w_T$ contributes a quantity tending to zero in \eqref{eq:freeze}.
+
+
+\head{Freezing the smooth factor.}
+It remains to estimate
+\[
+ \xi(x)\sum_i k(x-y_i)\big(l_T(x;Y)-l_T(y_i;Y)\big).
+\]
+This function has uniformly bounded $H^3_x$ norm at fixed $T,\xi$. In a small tube around $x=y_i$ both positions are away from the nucleus. The third derivatives of $k$ cost at most $C|x-y_i|^{-2}$, while the factor in parentheses gains $|x-y_i|$ times a local sup norm of $\nabla_x l_T$. The other differentiated terms cost at most a simple pole times fixed derivatives of $l_T$. All are square integrable by the count-weighted Sobolev argument above. These are weak derivatives since the singularities in the lower derivatives are locally integrable and the flux through a shrinking transverse sphere tends to zero. Outside that tube derivatives of $k$ are bounded. At $y_i$ we need only bounded values of $l_T$, controlled by $H^2_x$ on a ball which may contain zero. This bound follows from \eqref{eq:weighted} and \eqref{eq:largecut} by the local graph estimate. Thus \eqref{eq:translationbound} with $M=0$ proves that this last difference is negligible in $\nu_{4/3}$. This completes the proof.
+\end{proof}
+
+\section{The Gram operator of the frozen column}\label{sec:gram}
+Work on the large torus of Section~\ref{sec:weyl}, extending the convolution output by zero off its geometric support as needed. For every fixed $T$ the Gram operator on input spinors supported in $D$ has the form
+\begin{equation}
+ \AAA_{D p_T}^*\AAA_{D p_T}
+  =1_D K^*(M_{\bb_T}+\OO_T)K1_D .
+ \label{eq:gram}
+\end{equation}
+The matrix $\bb_T$ has $d$ spin rows and columns and the integral operator $\OO_T$ acts on the intermediate position and spin. We identify the conjugate input with the space of its coordinate functions. All cutoffs in the scalar kernel are real. The needed estimates are
+\begin{align}
+ \sup_{Z,\Psi}\|\OO_T\|_{\HS}&\le C_{R,T},\label{eq:off}\\
+ \sup_{Z,\Psi}\int \|\bb_T(y)-b_Z(y)I_d\|_1\dd y&\longrightarrow0
+                                  \quad(T\to\infty).
+ \label{eq:diagonal}
+\end{align}
+In the second line the integration is over a fixed cube representing the torus. One can use any bounded extension of the contact coefficient outside the support of $K1_D$, provided the same extension is used for the diagonal multiplier. Below we keep the physical functions throughout this cube. A smooth cutoff equal to one on the support of $K1_D$ can be applied simultaneously to the contact amplitudes for periodicity.
+
+\head{Equal labels.}
+Expand the inner product of two sums in \eqref{eq:frozen}. For the same remaining label the sum over labels turns the corresponding expectation into a two-field column pairing. In detail let
+\[
+ B_{\sigma\tau,T}(y)=
+ \left.(\psi_T(H)_x F_2)(x,\sigma;y,\tau)\right|_{x=y},
+ \qquad
+ B_{\sigma\tau}(y)=F_2(y,\sigma;y,\tau).
+\]
+Then
+\begin{equation}
+ (\bb_T(y))_{\sigma\sigma'}
+      =\sum_{\tau=1}^2\ang{B_{\sigma\tau,T}(y),B_{\sigma'\tau,T}(y)} .
+ \label{eq:contactblock}
+\end{equation}
+Indeed $F_1$ already contains the normalization $\sqrt Z$ in wavefunction coordinates, and summation over the $Z-1$ remaining labels supplies the other factor in the squared norm of $F_2$. The measurement at $x=y$ is legitimate by the $H^2_x$ bounds above. More explicitly one can first evaluate against an approximate identity in $x$ at each $y$. For the smoothed column this converges in $L^2$ on the remaining variables by the count-weighted Sobolev bound. For the original one the same argument applies to $u$, and agrees with the continuous two-field representative by local continuity of $F_2$.
+
+For the difference of the two columns,
+\begin{align*}
+ \sum_{\sigma,\tau}\int\|B_{\sigma\tau,T}(y)-B_{\sigma\tau}(y)\|^2\dd y
+ &\le \sum_{\sigma,i}\int_{\{y_i\text{ in the cube}\}}
+                  |v_{T,\sigma}(y_i;Y)|^2\dd Y\\
+ &\le C_R\|A v_T\|_{H^2_x(U)}^2=o_T(1),
+\end{align*}
+with the cube inside a slightly larger ball $U$ and a compact count covering the cube. The first inequality permits a restriction of the distinguished spins on the left. The second uses Sobolev at fixed $Y$ followed by integration and Lemma~\ref{lem:cut}. Since the unfiltered columns are uniformly bounded on this cube, Cauchy--Schwarz gives convergence of their Gram matrices in $L^1$ trace norm. At a common position the equal-spin terms of $B_{\sigma\tau}$ vanish and $B_{\uparrow\downarrow}=-B_{\downarrow\uparrow}$ by antisymmetry and continuity. Thus its Gram matrix in \eqref{eq:contactblock} is $b_Z I_d$ for either choice of $d$. This proves \eqref{eq:diagonal}, and shows directly that $b_Z$ is unchanged by a spin basis change.
+
+
+\head{Distinct labels.}
+The terms with two different remaining labels give an integral kernel on the fixed cube. With the two remaining spins summed, its entries are inner products of the vectors
+\[
+ \left.(\psi_T(H)_x F_3)(x,\sigma;y,\tau;z,\tau')\right|_{x=y}
+ \quad\text{and}\quad
+ \left.(\psi_T(H)_x F_3)(x,\sigma';y,\tau;z,\tau')\right|_{x=z}.
+\]
+The two labels are kept in the same order on both sides. The number of ordered choices is $(Z-1)(Z-2)$, exactly the additional normalization in $F_3$ relative to $F_1$. This proves the representation of the remaining term by $\OO_T$ in \eqref{eq:gram}. For fixed $T$ both vectors are bounded uniformly in $Z,y,z$ on this cube. Indeed $F_3$ has a uniform bound on its norm at every position. For fixed $y,z$ it therefore has a uniform $L^2_x$ bound after multiplication by $\av{x}^{-q}$ with $q>3/2$. The fixed smooth multiplier $\psi_T(H)$ maps this weighted space boundedly to local $H^2_x$, by \eqref{eq:largecut} for the multiplier and its product with energy and the graph estimate. Apply Sobolev on the fixed cube. This proves \eqref{eq:off}.
+
+\head{The principal Gram term.}
+By \eqref{eq:small} and \eqref{eq:singular}, the contribution of $\OO_T$ has singular values $O_{R,T}(j^{-4/3-1/2-4/3})$, which are negligible at exponent $8/3$. For the difference $\Delta_T=\bb_T-b_Z I_d$, factor it pointwise as $|\Delta_T|^{1/2}\operatorname{sgn}(\Delta_T)|\Delta_T|^{1/2}$. The squared $L^2$ norm of the matrix $|\Delta_T|^{1/2}$ equals the $L^1$ trace norm in \eqref{eq:diagonal}. Thus \eqref{eq:small} and \eqref{eq:singular} give
+\begin{equation}
+ \lim_{T\to\infty}\nu_{8/3}\left(
+  \AAA_{D p_T}^*\AAA_{D p_T}
+    -1_D K^*M_{b_Z I_d}K1_D\right)=0 .
+ \label{eq:gramlimit}
+\end{equation}
+The continuous functions $\sqrt{b_Z}$ are uniformly bounded and equicontinuous on the fixed cube by the local column estimates. They are bounded below by a positive constant on the ball for all sufficiently large $Z$ by \eqref{eq:contact} and [U]. Multiply by a fixed smooth cutoff for a periodic representative equal to the original function on the convolution output support. By Lemma~\ref{lem:weyl}, the reference Gram operator in \eqref{eq:gramlimit} has uniform coefficient $B_{Z,d}^{8/3}$ at exponent $8/3$. The stability lemma and square roots prove
+\begin{equation}
+ \lim_{T\to\infty}\limsup_{j\to\infty}\sup_{Z,\Psi}
+  \left|j^{4/3}s_j(\AAA_{D p_T})-B_{Z,d}^{4/3}\right|=0 .
+ \label{eq:frozenlimit}
+\end{equation}
+
+\section{Removing the spatial and energy cutoffs}\label{sec:completion}
+First note that for fixed $T$, on every fixed ball $U$,
+\begin{equation}
+ \nu_{4/3}\big(\AAA_{1_U Z(v_1-v_T)}\big)=0 .
+ \label{eq:middle}
+\end{equation}
+Indeed $g=Z(v_1-v_T)$ belongs to a fixed bounded spectral band and $\|\av{x}^{-q}g\|_2\le C_T$ by \eqref{eq:largecut}, the spectral theorem on $L$, and \eqref{eq:column}. Choose a smooth energy cutoff $\psi$ equal to one on this band with compact support. By the bounded-band estimate [N], Lemma 8, there are projections $Q_m$ in $U$ of rank at most $C_T m^3$ with
+\[
+ \|\psi(H)1_U(1-Q_m)\|_{\op}\le C_{T,U}e^{-c_{T,U}m\log m}.
+\]
+Use a real cutoff and the identification of $1_U$ with extension by zero. With an additional factor $\av{x}^{2q}$ on the output the norm stays bounded by the weighted smooth calculus. Cauchy--Schwarz gives an exponential estimate with half the rate and weight $\av{x}^q$. By adjoints and tensor extension, $(1-Q_m)1_U g$ has exponentially small $L^2$ norm, uniformly in $Z,\Psi$. The rank estimate proves \eqref{eq:middle}.
+
+\head{A small region around the nucleus.}
+Choose a smooth scalar cutoff $\eta_\varepsilon$ equal to one on $B_\varepsilon$ and supported in $B_{2\varepsilon}$, with values in $[0,1]$. For $0<2\varepsilon<R$ the translated derivative estimate of [N], Section 7, gives
+\[
+ \|\delta_h\nabla_x^2(\eta_\varepsilon Z v_1)\|_2
+      \le C_R |h|^{1/2}+C_{R,\varepsilon}|h|.
+\]
+Only the term with both derivatives on $Z v_1$ and the translation difference on the second derivatives uses the first term. Every differentiated cutoff or difference of the cutoff costs a constant depending on $\varepsilon$ times $|h|$, using the uniform local $H^2_x$ bound on $Z v_1$. Apply \eqref{eq:translationbound} on a cube of side $6\varepsilon$. This gives
+\begin{equation}
+ \nu_{4/3}\big(\AAA_{D\eta_\varepsilon Z v_1}\big)
+ \le C_R\varepsilon^{5/2}.
+ \label{eq:nucleus}
+\end{equation}
+For the frozen column, insert the input multiplier $\eta_\varepsilon$ in \eqref{eq:gramlimit}. The reference term is the Gram operator of $M_{\sqrt{b_Z}}K1_D M_{\eta_\varepsilon}$. The adjoint of \eqref{eq:small} and boundedness of $b_Z$ show that this map has $\nu_{4/3}$ at most $C_R\varepsilon^{3/2}$. Taking square roots after the Gram comparison yields
+\begin{equation}
+ \limsup_{T\to\infty}\nu_{4/3}
+   \big(\AAA_{D\eta_\varepsilon p_T}\big)
+ \le C_R\varepsilon^{3/2}.
+ \label{eq:frozen-nucleus}
+\end{equation}
+
+\head{The full high-energy coefficient.}
+For fixed $\varepsilon$ apply Lemma~\ref{lem:freeze} with $\xi$ equal to $1-\eta_\varepsilon$ on a neighbourhood of $\overline D$, smoothly cut off on a larger set. Restrict the input to $D$. The difference between $Z v_T$ and $Z v_1$ costs zero in $\nu_{4/3}$ by \eqref{eq:middle}. The remaining region is bounded by \eqref{eq:nucleus} and \eqref{eq:frozen-nucleus}. Let $T\to\infty$ at fixed $\varepsilon$ and then $\varepsilon\downarrow0$. We obtain
+\[
+ \lim_{T\to\infty}
+   \nu_{4/3}\big(\AAA_{D Z v_1}-\AAA_{D p_T}\big)=0 .
+\]
+Together with \eqref{eq:frozenlimit} and Lemma~\ref{lem:stability} this proves the uniform high-energy limit
+\begin{equation}
+ \lim_{j\to\infty}\ \sup_{Z\ge Z_0,\Psi}
+   \left|j^{4/3}s_j(\AAA_{D Z v_1})-B_{Z,d}^{4/3}\right|=0
+ \label{eq:highlimit}
+\end{equation}
+with $Z_0$ a fixed sufficiently large integer. There is no relation between $j$ and $Z$ in \eqref{eq:highlimit}.
+
+\head{Proof of Theorem~\ref{thm:main}.}
+For the complementary part $l_1$ use [N], Lemma 8, and contraction of $\AAA_u$,
+\[
+ s_j(\AAA_{D Z l_1})\le C_R Z e^{-c_R j^{1/3}\log(j+1)}.
+\]
+Under \eqref{eq:range} its contribution at every index $\ceil{\theta j}$, $0<\theta<1$, is $o(j^{-4/3})$. Apply the two comparisons in the proof of Lemma~\ref{lem:stability} with this error and the main term in \eqref{eq:highlimit}. Letting $\theta$ decrease to zero gives
+\[
+ j^{4/3}s_j(\AAA_{D Z u})=B_{Z,d}^{4/3}+o(1).
+\]
+Squaring proves \eqref{eq:main}. \hfill$\square$
+
+\section{Scope and checks}
+For a fixed many-body eigenfunction, the occupation exponent $8/3$ is known. See A.\,V. Sobolev, \href{https://arxiv.org/abs/2103.11896}{arXiv:2103.11896}, and S. Fournais and A.\,V. Sobolev, \href{https://arxiv.org/abs/2608.09570}{arXiv:2608.09570}, Theorem 1.1, for a whole-space formula in terms of the coincidence values. Here we track the constants uniformly as the particle number and charge grow, in a local ball with a spin-resolved density matrix and arbitrary ground-state mixtures. In particular the uniform estimate \eqref{eq:highlimit} is used separately in the transition region.
+
+All statements refer to a fixed nuclear ball and the scaled Coulomb Hamiltonian of Section~\ref{sec:main}. The contact density is the true two-field norm in one specified opposite-spin order.
+\head{Finite ordered coordinates.}
+The script \texttt{check\_contact.py} constructs antisymmetric complex amplitudes on three or four spatial sites with two spins and two to four particles. It evaluates the frozen sum on ordered remaining labels. Separately it forms the equal-label Gram term from the two-field column and the other term from three-field columns. Eight exact tests, with and without spatial smoothing, check their sum and the normalization \eqref{eq:contactblock}. At zero smoothing the diagonal spin matrix equals one opposite-spin order times the identity. No numerical value for a physical contact density is inferred from these models.
+
+\head{A scalar count.}
+The same script verifies the distributional flux of $\Delta(|x|/2)$ through a sphere by computing its radial derivative. For a unit periodic cube it counts the nonzero lattice modes with $|n|\le m$ for the ideal scalar symbol $4\pi|2\pi n|^{-4}$. At $t_m=4\pi/(2\pi m)^4$ let $N_m$ denote the count including the outer sphere. The check gives
+\begin{center}
+\small
+\begin{tabular}{rrr}
+\toprule
+$m$ & $N_m$ & $t_m^{3/4}N_m/c_1$\\
+\midrule
+8 & 2\,108 & 0.982906113\\
+32 & 137\,064 & 0.998584585\\
+128 & 8\,782\,784 & 0.999801269\\
+512 & 562\,204\,448 & 0.999990295\\
+\bottomrule
+\end{tabular}
+\end{center}
+The supplement \texttt{ContactWeyl.lean} covers finite algebra and exponents. The infinite-dimensional estimates, uniform limits and companion proofs require independent review.
+\end{document}
