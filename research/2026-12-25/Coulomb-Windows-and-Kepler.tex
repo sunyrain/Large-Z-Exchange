@@ -1,0 +1,569 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,unicode]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+  pdftitle={Near-nuclear spectral windows and the Kepler finite part},
+  pdfauthor={Jiangjie Qiu},
+  pdfsubject={Addendum to the large-Z exchange preprint, 25 December 2026},
+  pdfkeywords={spectral projector, Coulomb potential, hydrogenic shell, Kepler orbit},
+  pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\enspace\textbar\enspace Addendum}
+\fancyhead[R]{\small\color{muted}Preprint for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad\textbar\quad 25 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.16em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\precite}{\href{https://doi.org/10.5281/zenodo.25314882}{version 2}}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\newcommand{\draft}[1]{\href{https://github.com/sunyrain/Large-Z-Exchange/blob/155a799aad88b35e7007dfba943cfa966a8d82a8/research/#1.tex}{\textit{#1}}}
+\linespread{1.075}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\pdfbookmark[0]{Near-nuclear spectral windows and the Kepler finite part}{title}
+\noindent{\color{navy}\LARGE\bfseries Near-nuclear spectral windows\\[2pt]and the Kepler finite part\par}
+\medskip
+\noindent{\large Jiangjie Qiu}\quad{\small\color{muted}Department of Chemical Engineering, Tsinghua University\par}
+\smallskip
+\noindent{\small\color{teal}25 December 2026 \enspace\textbar\enspace
+Addendum to \precite\ of the large-\(Z\) exchange preprint
+\enspace\textbar\enspace \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+
+\medskip
+\noindent\textbf{Abstract.}
+The mass of a narrow spectral window on a nuclear annulus is bounded by its phase-space scale under local Coulomb control. A radial multiplier gives the exponent \(3/2\) after summation over angular momenta. The negative hydrogenic spectrum alone attains this order. Its expansion separates the effect of rounding the first principal quantum number from the effect of the window width. We also compare local spectral projectors under bounded perturbations. A second calculation uses inversion in a sphere to distinguish two finite parts of the zero-energy Kepler integral and to compute their first cutoff corrections.
+
+\head{1. A local window estimate.}
+Let \(H=-\Delta/2-\Phi(|x|)\) on \(L^2(\R^3)\), with the Friedrichs realization and one spin state. Assume \(\Phi\) is real and measurable, \(Z,R>0\), \(|\Phi(r)|\le C_0Z/r\) globally, and \(\Phi\) is locally absolutely continuous on \(0<r<3R\) with
+\begin{equation}
+ |\Phi(r)-Z/r|+|r\Phi'(r)+Z/r|\le 10^{-4} Z/R
+ \quad\text{a.e. on }(0,3R). \tag{1}
+\end{equation}
+For \(0\le c<C\), write \(D_b=\{x: cb\le |x|\le Cb\}\). Constants may depend on the fixed ratios and on the constants in the hypotheses. We use \(\lesssim\) for inequalities up to such constants.
+
+\head{Theorem 1.}
+Fix \(C_1>0\). There exist \(K\) sufficiently large and \(\beta>0\) sufficiently small such that, for \(Zb\ge K\), \(b\le\beta R\), and \(0<a\le C_1\sqrt Z R^{-3/2}\),
+\begin{equation}
+ \boxed{\displaystyle
+ \Tr\!\left(\one_{D_b}\one_{[-a,a]}(H)\one_{D_b}\right)
+   \lesssim Zb\, (b/R)^{3/2}.} \tag{2}
+\end{equation}
+The implicit constant is uniform in \(Z,b,R,a\). One can choose \(\beta\) independently of \(C_1\) and then increase \(K\). The case \(c=0\) gives a ball estimate. The bound includes any continuous spectrum in the window. Section 4 shows that no larger power of \(b/R\) works with this prefactor.
+
+\head{Relation to the preprint.}
+Equation (2) improves the exponent \(1/4\) used in Chapter W, (V), of \precite\ on the stated class. Sections 7--9 concern Chapter B3 and Sections 10--11 give a local comparison of projectors. These estimates establish neither the proposed atomic exchange coefficient \(17/(108\pi^2)\) nor the accuracy of finite-charge Thomas--Fermi fits.
+
+\smallnote{This preprint awaits independent mathematical review. OpenAI Codex assisted with the derivations, verification code and typesetting.}
+
+\parttitle{radial}{2. A radial trace identity at the Coulomb singularity}
+\noindent Set \(J=\ell(\ell+1)\). Removing the radial volume factor gives operators on \(L^2(0,\infty;\dd r)\),
+\[
+ H_\ell=-\tfrac12\partial_r^2+J/(2r^2)-\Phi,\qquad
+ P_\ell=\one_{[-a,a]}(H_\ell).
+\]
+The boundary condition is the Friedrichs condition. Let \(u\) run over an orthonormal basis of \(\Ran P_\ell\) and put \(\rho_\ell=\sum_u|u|^2\). The local mass is \(\int\rho_\ell\dd r\) over the interval in question, by the definition of the squared Hilbert--Schmidt norm and monotone convergence.
+
+\head{Local trace bounds.}
+For a unit vector \(v\in\Ran P_\ell\), the half-line Hardy inequality gives
+\[
+ \tfrac12\|v'\|_2^2\le a+C_0 Z\|v/r\|_2
+  \le a+2 C_0 Z\|v'\|_2.
+\]
+Since \(a\lesssim Z^2\), we have \(\|v'\|_2\lesssim Z\).
+The bounds \(|v(r)|^2\le 2\|v\|_2\|v'\|_2\) and \(|v(r)|^2\le r\|v'\|_2^2\) show that point evaluation is a bounded functional on this range. Its squared norm is \(\rho_\ell(r)\). Composing with the bounded restriction of \(H_\ell\) gives
+\begin{equation}
+ \rho_\ell(r)\lesssim\min(Z,Z^2r),\qquad
+ \sum_u |(H_\ell u)(r)|^2\le a^2\rho_\ell(r). \tag{3}
+\end{equation}
+For a real compactly supported smooth cutoff \(\xi\), possibly nonzero at the origin, test against \(\xi^2 u\) and sum first over a finite subset. By (3) and Cauchy--Schwarz,
+\begin{equation}
+ \tfrac12\sum_u\|(\xi u)'\|_2^2+
+ \int_0^\infty \big(J/(2r^2)-\Phi-a\big)\xi^2\rho_\ell\dd r
+ \le \tfrac12\int_0^\infty|\xi'|^2\rho_\ell\dd r . \tag{4}
+\end{equation}
+Indeed the potentially negative terms have finite integrals by (3), so passage to all columns is justified. Applying Hardy to \(\xi u\) also gives local integrability of \(\rho_\ell/r^2\), including for \(\ell=0\).
+
+\head{The identity.}
+Take \(w=rG\) with \(G\) real, smooth up to zero and supported on \([0,2R]\). Put \(A=w\partial_r+w'/2\). The compression \(P_\ell A P_\ell\) is trace class. Insert a compact cutoff equal to one on the support of \(A\) and factor the compression into two Hilbert--Schmidt operators using (3)--(4). It is skew-adjoint on the spectral subspace. Cyclicity with the bounded self-adjoint restriction of \(H_\ell\) yields
+\(\sum_u 2\operatorname{Re}\langle H_\ell u,Au\rangle=0\).
+No eigenbasis for the window is required.
+
+Integrating by parts and subtracting the test with \(w'u\) eliminates the first derivative energy, giving
+\begin{equation}
+ 0=\sum_u 2\operatorname{Re}\langle H_\ell u,w'u\rangle
+  +\int_0^\infty\left(2\Phi w'+r\Phi'G-\frac{JG'}{r}+\frac{w'''}4\right)\rho_\ell\dd r .
+ \tag{5}
+\end{equation}
+In fact, for potential \(V=J/(2r^2)-\Phi\), the difference of the two tests is the integral of \(w'''/4-wV'-2w'V\). One may first cut \(w\) off at radius \(\epsilon\). The extra third derivatives are \(O(r^{-2})\) on the transition. The preceding integrability and (1) justify removing this cutoff. By (3) the first term in (5) is bounded below by \(-2a\int |w'|\rho_\ell\dd r\).
+
+\parttitle{window}{3. From the multiplier to the full spectral window}
+\noindent Choose smooth \(\zeta\) decreasing from one to zero on \([1,2]\), constant on either side. On \([0,2R]\) set
+\[
+ D=b+r-r^2/(8R),\qquad G=D^{-1/2}\zeta(r/R),\qquad w=rG,
+\]
+and extend by zero. Then \(G'\le0\), so the angular term in (5) is nonnegative. On \(r<R\), \(G/2\le w'\le G\) and the Coulomb part is
+\[
+ \frac Zr(2w'-G)=\frac Zr\,G\,\frac{b+r^2/(8R)}D
+ \ge \frac{G}{32}\left(\frac{Zb}{r(b+r)}+\frac ZR\right).
+\]
+For the inequality split at \(r=b\). The second positive term absorbs (1) and the spectral error since \(aR/Z\le C_1/\sqrt{ZR}\). Also \(|w'''|\lesssim G/(b+r)^2\), at most \(O((Zb)^{-1})\) times the first positive term. On \(R\le r\le2R\) the remaining integrand in (5), including the spectral error, is bounded below by \(-C ZR^{-3/2}\rho_\ell\). Hence for any fixed enlargement \(I_b\) of \([cb,Cb]\) inside \([0,R)\),
+\begin{equation}
+ \int_{I_b}\rho_\ell\dd r
+  \lesssim (b/R)^{3/2}\int_R^{2R}\rho_\ell\dd r. \tag{6}
+\end{equation}
+
+\head{Outer interval.}
+For \(\ell\le c_1\sqrt{ZR}\), with \(c_1\) small and fixed, take any unit \(u\in\Ran P_\ell\), \(v(s)=\sqrt R\,u(Rs)\), and \(h=(ZR)^{-1/2}\). On \(3/4<s<9/4\),
+\[
+ h^2v''+qv=f,\qquad q=2R\Phi(Rs)/Z-h^2J/s^2,\qquad
+ \|f\|_2\le2C_1h .
+\]
+By (1), \(q\) has a fixed positive lower bound and \(q, q'\) are bounded. A cutoff test gives \(\int(|hv'|^2+|v|^2)\lesssim1\) on a slightly smaller interval containing \([1,2]\). The energy \(E=|hv'|^2+q|v|^2\) satisfies \(|E'|\lesssim E+|f|^2/h^2\). Indeed \(E'=q'|v|^2+2\operatorname{Re}(\bar v'f)\). Apply Gronwall's inequality in both directions from a point with energy at most its mean. The resulting supremum bound for \(v\) is uniform over unit vectors, so \(\int_R^{2R}\rho_\ell\lesssim1\). For all other \(\ell\), (3) gives \(O(ZR)\).
+
+\head{Counting channels.}
+Take two nested enlargements of \([cb,Cb]\), keeping zero fixed if \(c=0\). For \(\ell>A\sqrt{Zb}\), \(A\) large and fixed, \(J/(2r^2)-\Phi-a\gtrsim J/b^2\) on the largest one. Apply (4) twice with \(|\xi'|\lesssim b^{-1}\), gaining \(O(J^{-2})\) in the mass, before using (6) on that enlargement. Choose \(\beta\) small so \(A\sqrt{Zb}\le c_1\sqrt{ZR}\). With multiplicities \(2\ell+1\), after removing the factor \((b/R)^{3/2}\), the three ranges cost at most
+\[
+ C Zb,\qquad C\sum_{\ell>A\sqrt{Zb}}\ell^{-3}\lesssim (Zb)^{-1},
+ \qquad C ZR\sum_{\ell>c_1\sqrt{ZR}}\ell^{-3}\lesssim1 .
+\]
+This proves (2), including the ball case. In that case the cutoffs for (4) equal one near zero.
+
+
+\parttitle{shells}{4. Hydrogenic shells and the sharpness statement}
+\noindent Take \(\Phi=Z/r\), \(D_b=\{b\le |x|\le 2b\}\), \(X=Zb,\ Y=ZR\), \(a=\sqrt Z R^{-3/2}\) and \(P^-=\one_{[-a,0)}(H)\). Define
+\[
+ N_*=\frac{Y^{3/4}}{\sqrt2},\quad N=\lceil N_*\rceil,\quad
+ \theta=N-N_*,\quad
+ C_{\rm ann}=\frac{4\sqrt2(2^{5/2}-1)}{5\pi},\quad
+ \mu=\frac{5(2^{7/2}-1)}{7(2^{5/2}-1)}.
+\]
+\head{Theorem 2.}
+Uniformly for \(Y\ge X\to\infty\),
+\begin{align}
+ \rho_{P^-}(r)&=\frac{a\sqrt{2Z/r}}{2\pi^2}\,[1+O(X^{-1/2})],
+     \qquad b\le r\le2b, \tag{7}\\
+ \Tr(\one_{D_b}P^-\one_{D_b})
+   &= C_{\rm ann} Zb (b/R)^{3/2}
+   \left[1+\frac{1-2\theta}{N_*}
+       -\frac{\mu X}{8N_*^2}+O(X^{-1})\right]. \tag{8}
+\end{align}
+The lower energy endpoint is included, so \(\theta=0\) at a level. The two corrections may have different sizes. Either can fall below the displayed error for very large \(Y/X\). Since \(P^-\le\one_{[-a,a]}(H)\), taking \(Y/X\to\infty\) proves sharpness of the power in (2).
+
+\head{The bound-state spectrum.}
+For completeness, the negative spectrum is discrete away from zero. On an \(H^1\)-bounded set the potential form has uniformly small tails at zero and infinity by Hardy and \(1/r\le 1/M\) for \(r\ge M\). On the intervening compact annulus use Rellich compactness. An infinite orthonormal sequence in a spectral subspace below a fixed negative threshold would have bounded kinetic energies and potential forms tending to zero, a contradiction.
+
+At energy \(-\kappa^2/2\), put \(x=2\kappa r\) and write the reduced radial function as \(x^{\ell+1}e^{-x/2}v(x)\). The regular solution of
+\(xv''+(2\ell+2-x)v'+(Z/\kappa-\ell-1)v=0\)
+has coefficients
+\[
+ c_{j+1}=\frac{j+\ell+1-Z/\kappa}{(j+1)(j+2\ell+2)}c_j .
+\]
+The other radial solution violates the Friedrichs condition at zero. A nonterminating tail has constant sign and eventually \(|c_{j+1}/c_j|\ge3/[4(j+1)]\), precluding decay. Thus \(\kappa=Z/n\), \(0\le\ell<n\). Precisely the shells \(n\ge N\) contribute to \(P^-\).
+
+\head{Diagonal of a full shell.}
+Take the observation point on the positive third axis. Only the \(n\) states of magnetic quantum number zero can contribute. In parabolic coordinates \(\xi=r+x_3,\ \eta=r-x_3\), an orthonormal basis of this subspace is
+\[
+ \frac{Z^{3/2}}{\sqrt{\pi}\,n^2}\,
+ e^{-\kappa(\xi+\eta)/2} L_p(\kappa\xi)L_{n-1-p}(\kappa\eta),
+ \qquad 0\le p<n.
+\]
+Indeed the axisymmetric Laplacian is
+\(4(\partial_\xi \xi\partial_\xi+\partial_\eta \eta\partial_\eta)/(\xi+\eta)\).
+The Laguerre equation verifies the eigenvalue. The volume element is
+\((\xi+\eta)\dd \xi\dd\eta\dd\varphi/4\). Orthogonality with weight \(e^{-x}\) and
+\(\int_0^\infty x e^{-x}L_p(x)^2\dd x=2p+1\)
+give the normalization. These identities follow by integration by parts in Rodrigues' formula and the three-term recurrence.
+
+\parttitle{action}{5. Uniform amplitude away from the turning point}
+\noindent At \(\eta=0\), put \(x=2Zr/n\), \(z=2\sqrt{nx}=\sqrt{8Zr}\). Denote the diagonal of shell \(n\) by \(d_n\) and set \(g=e^{-x/2}L_n(x)\). The preceding basis gives
+\begin{equation}
+ D_n(z)=\frac{\pi n^3}{Z^3}d_n(r)
+  =\frac{e^{-x}}{n}\sum_{p=0}^{n-1}L_p(x)^2
+  =\left(1-\frac{z^2}{16n^2}\right)g^2+(g')^2 . \tag{9}
+\end{equation}
+For the last equality, Christoffel--Darboux and \(x\partial_x L_n=n(L_n-L_{n-1})\) give
+\[
+ n^{-1}\sum_{p<n} L_p^2=L_n\partial_x L_{n-1}-L_{n-1}\partial_x L_n
+  =L_nL_{n-1}+(x/n)(\partial_x L_n)^2.
+\]
+Primes denote \(z\)-derivatives below and in (9). Set \(W=\sqrt z\,g\),
+\(\kappa_n^2=1+1/(2n)\), \(q_0=\kappa_n^2+1/(4z^2)\), \(q=q_0-z^2/(16n^2)\)
+and \(E=(W')^2+qW^2\). The Laguerre equation and (9) give
+\begin{equation}
+ W''+qW=0,\qquad zD_n=E-\frac{W^2}{2n}-\frac{WW'}z . \tag{10}
+\end{equation}
+
+\head{Energy estimate.}
+Fix \(0<\varepsilon<4\). Uniformly on \(1\le z\le(4-\varepsilon)n\), we claim
+\begin{equation}
+ E=\frac2\pi\sqrt q-\frac{q'}{2q}WW'+O_\varepsilon(z^{-4}+n^{-2}).
+ \tag{11}
+\end{equation}
+Compare \(W\) with \(U=\sqrt z\,J_0(\kappa_n z)\), which solves \(U''+q_0 U=0\).
+For \(0\le z\le1\), integrate the equation for \(g\) twice to obtain
+\[
+ g(z)=1-\int_0^z t\log(z/t)
+           \big(\kappa_n^2-t^2/(16n^2)\big)g(t)\dd t.
+\]
+The kernel has absolute integral at most \(3/8\). Subtract the equation with \(t^2/(16n^2)\) removed, then differentiate once, to get
+\(|W-U|+|W'-U'|\lesssim n^{-2}\) at 1. Since \(q\) is bounded below and \(E'=q'W^2\le0\), both solutions and their first derivatives stay bounded. Apply the \(q_0\) energy to \(W-U\), with source \(z^2 W/(16n^2)\), to find
+\[
+ |W-U|+|W'-U'|\lesssim_\varepsilon z^3/n^2 .
+\]
+
+Put \(A=q'/(2q^{3/2})\) and
+\(I=E/\sqrt q+AWW'-A'W^2/2\).
+Direct differentiation gives \(I'=-A''W^2/2\). For the comparison quantities carrying subscript zero,
+\[
+ |A_0''|\lesssim z^{-5},\quad |A'|\lesssim_\varepsilon z^{-4}+n^{-2},\quad
+ |A''-A_0''|\lesssim_\varepsilon z^{-3}n^{-2}+z n^{-4}+z^3n^{-6}.
+\]
+The last bound integrates to \(O_\varepsilon(n^{-2})\). So does
+\(|A_0''||W^2-U^2|\), by the difference estimate. Thus \(I=I_0+O_\varepsilon(n^{-2})\).
+With \(v=\kappa_n z-\pi/4\), the leading Bessel formulas for \(J_0\) and \(J_1\) give
+\[
+ (U,U')=\sqrt{\frac2{\pi\kappa_n}}\,(\cos v,-\kappa_n\sin v)+O(z^{-1}).
+\]
+Consequently \(I_0(\infty)=2/\pi\).
+Integrating \(|I_0'|\lesssim z^{-5}\) yields \(I_0=2/\pi+O(z^{-4})\), which proves (11).
+
+\parttitle{sum}{6. The two corrections in a hard annulus}
+\noindent Use \((WW')'=E-2qW^2\) in (10), then insert (11). This gives
+\begin{align}
+ z D_n
+ &=\frac2\pi\sqrt{1-z^2/(16n^2)}
+   -\left[\frac1z+\left(1-\frac1{4nq}\right)\frac{q'}{2q}\right] WW'
+ \notag\\
+ &\hspace{1em}+\frac{(WW')'}{4nq}+O_\varepsilon(z^{-2}+n^{-2}). \tag{12}
+\end{align}
+Here \(\sqrt q-1/(4n\sqrt q)=\sqrt{1-z^2/(16n^2)}+O_\varepsilon(z^{-2}+n^{-2})\).
+This cancellation removes a smooth term of order \(1/n\) that would otherwise obscure the first-level rounding effect.
+
+Set \(z_0=\sqrt{8X}\), \(z_1=\sqrt2 z_0\) and assume \(1\le z_0<z_1\le(4-\varepsilon)n\). Multiply (12) by \(z^4\) and integrate. The coefficient in brackets and its derivative are \(O_\varepsilon(z^{-1})\) and \(O_\varepsilon(z^{-2})\). Since \(WW'=(W^2)'/2\), integration by parts bounds the bracketed term by \(O_\varepsilon(z_0^3)\), including both endpoints. The derivative term is \(O_\varepsilon(z_0^4/n)=O_\varepsilon(z_0^3)\) by another integration by parts. In view of \(4\pi r^2 \dd r=\pi z^5\dd z/(64Z^3)\), this yields
+\begin{equation}
+ \int_{D_b}d_n\dd x
+ =\frac1{32\pi n^3}\int_{z_0}^{z_1} z^4\sqrt{1-\frac{z^2}{16n^2}}\dd z
+   +O_\varepsilon(z_0^3/n^3). \tag{13}
+\end{equation}
+
+\head{Summation.}
+For \(Y\ge X\) and \(n\ge N\), we have \(z_1^2/n^2\lesssim X^{-1/2}\). The pointwise form of (12) thus gives \(zD_n=2/\pi+O(X^{-1/2})\). Since
+\(\sum_{n\ge N}n^{-3}=Y^{-3/2}[1+O(Y^{-3/4})]\), (9) proves (7).
+
+Write \(S_j=\sum_{n\ge N}n^{-j}\) and \(I_j=\int_{z_0}^{z_1} z^j\dd z\).
+Expanding the square root in (13) costs a relative error \(O(X^{-1})\) after the linear term. Thus the annular mass is
+\[
+ \frac{I_4}{32\pi}\left[S_3-\frac{I_6}{32I_4}S_5+O(X^{-1}S_3)\right].
+\]
+The trapezoid formula applied on each unit interval has total error bounded by a constant times \(\int_N^\infty |(x^{-j})''|\dd x=O(N^{-j-1})\). Expanding \(N=N_*+\theta\) gives
+\[
+ S_3=\frac1{2N_*^2}\left[1+\frac{1-2\theta}{N_*}+O(N_*^{-2})\right],
+ \qquad S_5=\frac1{4N_*^4}[1+O(N_*^{-1})].
+\]
+The normalizations are
+\[
+ \frac{I_4}{64\pi N_*^2}=C_{\rm ann}X^{5/2}Y^{-3/2},\qquad
+ \frac{I_6}{I_4}=8X\mu.
+\]
+Inserting these identities gives (8). The relative error in the \(S_5\) contribution costs \(O(X/N_*^3)=O(X^{-5/4})\) in the final bracket. All error estimates used here are uniform in the relative size of \(X\) and \(Y\) subject to \(Y\ge X\).
+
+\head{Finite-level test.}
+Section 12 evaluates (9) before the summation approximation, using the same endpoints in both expressions. This avoids interpreting a missing high-level tail as a measured correction.
+
+
+\parttitle{kepler}{7. Two cutoffs for one Kepler orbit}
+\noindent The following calculation is entirely classical. Fix a unit vector \(e\), average the unit vector \(\omega\) uniformly on \(S^2\), and put \(m=e\cdot\omega\). An overbar denotes this average, or equivalently \(\tfrac12\int_{-1}^1\dd m\) for functions of \(m\). The parabolic trajectory with initial position \(e\) and velocity \(\omega\) is
+\begin{align}
+ Y &= e+2u\omega+u^2(2m\omega-e),\qquad
+ t=2u(1+mu+u^2/3),\notag\\
+ D &= |Y-e|=2u\sqrt{1+mu+u^2/4},\qquad u\ge0. \tag{14}
+\end{align}
+Indeed \(|Y|=1+2mu+u^2\), \(\dd t/\dd u=2|Y|\), and differentiation gives
+\(\dd^2Y/\dd t^2=-Y/(2|Y|^3)\). The radial collision direction is a null set for the average. For \(\epsilon>0\), define the two positive integrals
+\[
+ I_\epsilon^{(u)}=\overline{\int_{\{u>\epsilon\}}\frac{\dd t}{t^2D}},
+ \qquad
+ I_\epsilon^{(D)}=\overline{\int_{\{D>\epsilon\}}\frac{\dd t}{t^2D}} .
+\]
+All branches satisfying the distance constraint are included. The two integrals use positive time only.
+
+\head{Theorem 3.}
+As \(\epsilon\downarrow0\),
+\begin{align}
+ I_\epsilon^{(u)}-\frac{1}{8\epsilon^2}
+     &=\frac7{96}-\frac{\epsilon^2}{144}+O(\epsilon^4),\notag\\
+ I_\epsilon^{(D)}-\frac{1}{2\epsilon^2}
+     &=\frac1{16}-\frac{71\epsilon^2}{3840}+O(\epsilon^4). \tag{15}
+\end{align}
+The constants agree with the earlier Coulomb calculations after matching conventions. We derive both expansions by a common inversion and compute the first cutoff-dependent errors.
+
+\head{Smooth distance cutoff.}
+Let \(\zeta\) decrease smoothly from one to zero on \([1,2]\), constant elsewhere, and \(M_2=\int_1^2 s^2(-\zeta'(s))\dd s\). Averaging the second line of (15) at \(\epsilon=s\delta\) against \(-\zeta'(s)\dd s\) gives the dimensionless difference in Chapter B3,
+\[
+ \overline{\int_0^\infty
+ \left(\frac{1-\zeta(D/\delta)}D-\frac{1-\zeta(t/\delta)}t\right)
+ \frac{\dd t}{t^2}}
+ =\frac1{16}-\frac{71 M_2}{3840}\delta^2+O(\delta^4).
+\]
+Both terms are integrable for fixed \(\delta>0\), and the remainder is uniform on the averaging interval.
+
+\head{Inversion.}
+Put \(p=u\omega/2,\ A=|e+p|^2,\ B=|p|^2\). Then
+\(t=4|p|(A+B/3)\), \(D=4|p|\sqrt A\), and the radial derivative of \(t\) is \(4|e+2p|^2\). The angular average, including the radial differential, becomes
+\[
+ \frac{1}{64\pi}\frac{|e+2p|^2}{|p|^5|e+p|(A+B/3)^2}\dd^3p .
+\]
+Use \(q=e+p/|p|^2\). We have \(B=|q-e|^{-2}\), \(A=B|q|^2\), \(|e+2p|^2=B|q+e|^2\), and \(\dd^3 p=B^3\dd^3q\). Thus the common measure is
+\begin{equation}
+ \frac{H(q)}{64\pi}\dd^3q,\qquad
+ H(q)=\frac{|q-e|^2|q+e|^2}{|q|(|q|^2+1/3)^2}. \tag{16}
+\end{equation}
+\parttitle{inversion}{8. The translated ball and the two moving radii}
+\noindent The parameter cutoff gives the ball \(|q-e|<2/\epsilon\). The distance cutoff gives \(4|q|>\epsilon |q-e|^2\). Both sets are bounded for fixed \(\epsilon\), and the singularity at \(q=0\) is locally integrable. Tonelli's theorem applies to the positive integrals before the leading subtractions.
+
+Put \(v=|q|\), \(z=e\cdot q/v\) and \(G(q)=H(q)-1/v\). On a sphere of radius \(v\) the numerator in (16) is \((1+v^2)^2-4v^2 z^2\). Its average is \((v^2+1/3)^2+8/9\). Consequently
+\begin{equation}
+ \frac1{64\pi}\int_{|q|<W}G(q)\dd^3q
+   =\frac1{16}\int_0^W\frac{8v\dd v}{9(v^2+1/3)^2}
+   =\frac1{12}\left(1-\frac1{1+3W^2}\right). \tag{17}
+\end{equation}
+
+\head{Parameter cutoff.}
+Let \(W=2/\epsilon>2\). The angular mean of \(1/|e+s\omega|\) is \(1/\max(1,s)\) by direct integration. Hence
+\[
+ \frac1{64\pi}\int_{|q-e|<W}\frac{\dd^3q}{|q|}
+      =\frac{W^2}{32}-\frac1{96}.
+\]
+The shift of the \(G\) integral costs \(O(W^{-4})\). To see this put
+\(J(s)=\int_{|q-se|<W}G(q)\dd^3q\) for \(|s|\le1\). Differentiation acts on the boundary since a fixed ball around the singularity stays inside. For \(k\ge1\),
+\[
+ J^{(k)}(s)=W^2\int_{S^2} (e\cdot\omega)
+       \,\partial_e^{\,k-1}G(se+W\omega)\dd\omega .
+\]
+The even function \(J\) has \(J'(0)=J'''(0)=0\).
+The expansion \(G=(4/3-4z^2)v^{-3}+O(v^{-5})\) can be differentiated termwise at infinity by the rational formula (16). In particular,
+\[
+ \partial_e G=(20z^3-12z)v^{-4}+O(v^{-6}),\qquad
+ \int_{-1}^1 z(20z^3-12z)\dd z=0 .
+\]
+Thus \(J''(0)=O(W^{-4})\), and the third spatial derivative gives \(J^{(4)}(s)=O(W^{-4})\) uniformly. Taylor's formula proves the shift estimate. Adding (17) gives \(W^2/32+7/96-1/(36W^2)+O(W^{-4})\), the first line of (15).
+
+\head{Distance cutoff.}
+Now \(W=4/\epsilon\). For large \(W\), \(v\) ranges over \((v_-,v_+)\), where \(v_\pm\) are the two positive roots of \(v+1/v=W+2z\), with \(v_-v_+=1\). The density in \(\dd v\,\dd z\) is
+\[
+ F(v,z)=\frac v{32}\frac{(1+v^2)^2-4v^2 z^2}{(v^2+1/3)^2}.
+\]
+The reference rectangle \(0<v<W,\ -1<z<1\) contributes
+\(W^2/32+1/12-1/(36W^2)+O(W^{-4})\) by (17).
+At the lower end \(F=9v/32+O(v^3)\) and \(v_-=(W+2z)^{-1}+O(W^{-3})\). Integration from zero to \(v_-\) therefore removes
+\(9/(32W^2)+O(W^{-4})\), with the cubic term integrating to zero by oddness.
+
+\parttitle{finite}{9. The upper boundary and the time finite part}
+\noindent For the signed strip from \(W\) to \(v_+\), expand
+\[
+ F(v,z)=\tfrac1{32}\big(v+(4/3-4z^2)/v+O(v^{-3})\big).
+\]
+The \(v\) term contributes, using \(v_+^2=(W+2z)^2-2-v_-^2\),
+\[
+ \frac1{64}\int_{-1}^1(v_+^2-W^2)\dd z
+     =-\frac1{48}-\frac1{32W^2}+O(W^{-4}).
+\]
+The second term contributes
+\[
+ \frac1{32}\int_{-1}^1(4/3-4z^2)\log(v_+/W)\dd z
+     =\frac{2}{45W^2}+O(W^{-4}).
+\]
+Indeed \(\log(v_+/W)=2z/W-(1+2z^2)/W^2+O(W^{-3})\). In its uniform expansion the cubic coefficient is odd in \(z\), as seen from the explicit larger root. The \(O(v^{-3})\) remainder has an even leading coefficient in \(z\), multiplied by \(v_+-W=2z+O(W^{-1})\) in the strip. Its integral is also \(O(W^{-4})\). The combined \(W^{-2}\) coefficient is
+\(-1/36-10/32+2/45=-71/240\). This proves the second line of (15).
+
+\head{Positive physical time.}
+From (14), uniformly in \(m\),
+\[
+ \frac{t}{D}=1+\alpha t+\gamma t^2+O(t^3),\qquad
+ \alpha=m/4,\qquad \gamma=5(1-3m^2)/96 .
+\]
+Both coefficients have zero angular mean. Consider
+\begin{equation}
+ \mathcal F=\overline{\int_0^\infty
+    \left(\frac tD-1-\alpha t-\gamma t^2\one_{\{t<1\}}\right)
+        \frac{\dd t}{t^3}}. \tag{18}
+\end{equation}
+The difference is integrable at zero by the uniform expansion. Away from zero, the positive trajectory term has finite average by (16) with a sufficiently small fixed parameter cutoff. The remaining terms are absolutely integrable there.
+
+At \(t_\epsilon=2\epsilon(1+m\epsilon+\epsilon^2/3)\), integrating the subtractions from \(t_\epsilon\) to infinity gives
+\[
+ \mathcal F= I_\epsilon^{(u)}
+  -\overline{\frac1{2t_\epsilon^2}+\frac{\alpha}{t_\epsilon}
+                     -\gamma\log t_\epsilon}+O(\epsilon).
+\]
+The first two averaged terms are \(1/(8\epsilon^2)+1/24+O(\epsilon^2)\) and
+\(-1/24+O(\epsilon^2)\). The logarithmic term is \(O(\epsilon^2)\) by parity and \(\overline\gamma=0\). Hence \(\mathcal F=7/96\).
+
+For the distance cutoff the first crossing occurs at
+\(t_*=\epsilon+\alpha\epsilon^2+(\alpha^2+\gamma)\epsilon^3+O(\epsilon^4)\).
+The same primitive at \(t_*\) has averaged constant
+\(-\overline{\gamma+\alpha^2/2}=-1/96\) after its leading \(1/(2\epsilon^2)\).
+All later exclusions contribute \(o(1)\) by dominated convergence away from zero. This explains the difference of the constants in (15), without identifying the rate at later crossings. The second line of (15) accounts for those crossings explicitly.
+
+
+\parttitle{bands}{10. From a single window to a range of widths}
+\noindent Return to (1) in nuclear units \(Z=1\). Let \(R\) be sufficiently large, \(1\le L\le\beta R\), \(\chi_L=\one_{\{|x|\le L\}}\), and \(P_J=\one_J(H)\). Decrease \(\beta\) by a fixed factor if needed.
+
+\head{Proposition 4.}
+For \(R^{-3/2}\le s\le 1/L\) we have
+\begin{equation}
+  \|P_{[-s,s]}\chi_L\|_2^2\lesssim L^{5/2}s. \tag{19}
+\end{equation}
+For every \(s\ge0\),
+\begin{equation}
+  \|P_{(-\infty,s]}\chi_L\|_2^2\lesssim L^3(s+1/L)^{3/2}. \tag{20}
+\end{equation}
+Here and below the subscript on an operator norm denotes the Schatten index, and no subscript denotes the operator norm.
+
+\head{The coarse bound.}
+Set \(P=P_{(-\infty,s]}\) and \(\mu(B)=\|\one_B P\|_2^2\).
+The Hardy inequality and \(|\Phi|\le C_0/r\) give \(H\ge-C\), and for unit vectors \(f\in\Ran P\),
+\(\|\nabla f\|_2\lesssim(1+s)^{1/2}\), \(\|\Delta f\|_2\lesssim1+s\).
+The last bound follows from the equation in distributions. Splitting the Fourier inversion integral at \(T>0\) and using Cauchy--Schwarz gives
+\[
+ \|f\|_\infty\lesssim T^{3/2}\|f\|_2+T^{-1/2}\|\Delta f\|_2.
+\]
+With \(T=\sqrt{1+s}\), this yields
+\(\|f\|_\infty\lesssim(1+s)^{3/4}\). Thus \(\mu(B)\lesssim(1+s)^{3/2}|B|\) by point evaluation.
+
+For \(d=2^j,\ j\ge0\), let \(A_d=\{d\le |x|<2d\}\) and take a smooth cutoff \(\xi=1\) there, supported on \(A_d^*=\{d/2\le|x|\le4d\}\) with \(|\nabla\xi|\lesssim1/d\). As in (4), test columnwise, using that \(H\) restricted to \(\Ran P\) is bounded above by \(s\) on the evaluation vector. This gives
+\(\|\nabla(\xi P)\|_2^2\lesssim(s+1/d)\mu(A_d^*)\).
+Split \(\xi P\) at Fourier frequency \(k\). Below \(k\), dropping \(P\) bounds the squared Hilbert--Schmidt norm by \(C k^3 d^3\) by Plancherel. Above \(k\) use the gradient bound. Therefore
+\[
+ \mu(A_d)\le C k^3 d^3+C k^{-2}(s+1/d)\mu(A_d^*).
+\]
+Choose \(k=M\sqrt{s+1/d}\). After division by \(d^3(s+1/d)^{3/2}\), the ratios \(a_j\) satisfy
+\(a_j\le C_M+\tfrac14\max_{|i-j|\le1}a_i\)
+for large fixed \(M\). Here \(a_{-1}\lesssim1\) and \(a_j\lesssim2^{3j/2}\) by point evaluation. Iteration gives \(a_j\lesssim1\), since \(2^{3/2}/4<1\). Sum over the shells and the unit ball to prove (20).
+
+\head{The narrow bound.}
+Use the ball case of Theorem 1 with \(C_1=1\), enlarging \(K\) if necessary. At any smaller radius \(R'\le R\), (1) holds with \(R'\) in place of \(R\). Assume \(L\ge K\) first. For \(s\le(\beta/L)^{3/2}\) use (2) with radius \(s^{-2/3}\le R\). For \((\beta/L)^{3/2}<s\le c_*/L\), partition into intervals of half-width at most \((\beta/L)^{3/2}\) and use radius \(L/\beta\). The shifted-window justification follows on the next page. All remaining \(s\) follow from (20). If \(L<K\), enlarge to \(K\) for \(s\le1/K\), losing a fixed factor, and use (20) otherwise.
+
+\parttitle{comparison}{11. A bounded perturbation on a growing ball}
+\noindent To complete (19), at radius \(R'=L/\beta\) centre each interval at \(\lambda\), with
+\(|\lambda|R'\le c_*/\beta\). In (3)--(5) take the spectral range of \(H_\ell\) in the shifted interval. Replace \(a\) in the estimates by \(a+|\lambda|\). The inner positive term in Section 3 still absorbs the spectral contribution for sufficiently small \(c_*/\beta\). In the outer equation use \(H_\ell-\lambda\) for the source and add \(2R'\lambda\) to \(q\), preserving its lower bound. All constants are uniform. There are \(O(s(L/\beta)^{3/2})\) intervals, each of mass \(O(L)\). This finishes the proof of (19).
+
+\head{Corollary 5.}
+Let \(V\) be any bounded self-adjoint operator of norm at most \(\delta\), with
+\(R^{-3/2}\le\delta\le1/L\). Put
+\(\Pi=\one_{\{H<0\}}\) and \(G=\one_{\{H+V<0\}}\). Then
+\begin{align}
+ \|(G-\Pi)\chi_L\|_2^2&\lesssim\delta L^{5/2},\notag\\
+ \|\chi_L(G-\Pi)\chi_L\|_1
+   &\lesssim\delta L^{5/2}\big(1+\log(1/(\delta L))\big). \tag{21}
+\end{align}
+The radial assumption applies only to the reference potential. We adapt the dyadic block argument of \emph{Nuclear-Windows} to (19)--(20).
+
+\head{Separated signs.}
+Label the positive and negative bands of \(|H|\le\delta\) by \(t=\delta\), assigning zero to the positive band. Continue with \(t<|H|\le2t\), \(t=2^j\delta,\ j\ge0\), allowing the first label twice. Write their projections as \(P_t^\pm\). Then
+\[
+ \|G P_t^+\|+\|(1-G)P_t^-\|\lesssim\delta/t .
+\]
+On a separated positive band, integrate the derivative of \(e^{v(H+V)}G P_t^+e^{-vH}\) from \(v=0\) to infinity. The derivative is \(e^{v(H+V)}GV P_t^+e^{-vH}\), of norm at most \(\delta e^{-tv}\). Reverse signs on the compressed spectral spaces for the other estimate. Use contraction on the initial bands.
+
+By (19)--(20), \(\|P_t^\pm \chi_L\|_2\lesssim A(t)\) with
+\(A(t)=L^{5/4}t^{1/2}\) for \(t\le1/L\), and \(A(t)=L^{3/2}t^{3/4}\) otherwise. A band straddling \(1/L\) uses (20). Summing \((\delta/t)A(t)\) gives \(O(\sqrt\delta L^{5/4})\). Apply this to \(G(1-\Pi)\chi_L\) and \((1-G)\Pi \chi_L\) to obtain the first bound of (21). Indeed
+\[
+ (G-\Pi)^2=\Pi(1-G)\Pi+(1-\Pi)G(1-\Pi).
+\]
+The sum of the trace norms of these two terms compressed by \(\chi_L\) is precisely \(\|(G-\Pi)\chi_L\|_2^2\). This controls both diagonal blocks.
+
+For the mixed block, \(\|P_t^+ G P_s^-\|\lesssim\delta/\max(t,s)\) by using \(G\) or \(G-1\). If \(s,t\le1/L\), compression costs at most \(C\delta L^{5/2}\sqrt{\min(s,t)/\max(s,t)}\) in trace norm. Sum the smaller scale first. For \(t>1/L\) group the whole negative side, with \(\|\Pi \chi_L\|_2\lesssim L^{3/4}\) by (20). The cost is bounded by \(C\sum_{t>1/L}(\delta/t)A(t)L^{3/4}\lesssim\delta L^{5/2}\). For \(s>1/L\) group all low positive bands, of the same Hilbert--Schmidt order, and sum in \(s\). This proves the second bound.
+
+
+\parttitle{checks}{12. Finite checks in the original variables}
+\noindent The accompanying \texttt{check\_addendum.py} uses the Python standard library. It recomputes the tables without the parent repository. These checks test normalizations and finite examples. The uniform errors in the theorems come from the proofs.
+
+\head{A finite group of shells.}
+Take \(N\le n<U=2N\), put \(t=N-\theta\),
+\(X=(\sqrt 2\,t)^{4/3}/2\), and use \(Y=2X\). Write \(M\) for \(32\pi/I_4\) times the mass of these shells in the annulus. Subtracting the upper tail at the integer \(U\) in Section 6 gives \(M=A+B+C+O(A/X)\), where
+\[
+ A=\frac{t^{-2}-U^{-2}}2,\quad
+ B=-\frac{\mu X}{16}(t^{-4}-U^{-4}),\quad
+ C=\frac{(1-2\theta)t^{-3}-U^{-3}}2 .
+\]
+The quantity \(2t^3(M-A-B)+(t/U)^3\) should approach \(1-2\theta\) with error \(O(t/X)\). This separates the rounding effect from the larger smooth correction.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(\theta\)& Target & \(N=32\) & \(N=256\)& \(X(M-A-B-C)/A\) at \(256\)\\
+\midrule
+0    & 1   & 0.959104 & 1.008796 & 0.059106\\
+0.25 & 0.5 & 0.451330 & 0.508841 & 0.059351\\
+0.50 & 0   & \(-0.040937\) & 0.009949 & 0.066725\\
+0.75 & \(-0.5\) & \(-0.517683\) & \(-0.487807\) & 0.081695\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program integrates the positive Laguerre sum (9) using 64 and 96 Gauss--Legendre nodes. The largest absolute scaled residual over 16 cases was \(0.162252\) rounded up. A separate check compares the sum against the derivative formula and normalized spherical orbitals at 520 pairs \((n,z)\).
+
+\head{Positive-time trajectories.}
+Use (14) with the angular variable \(y=\sqrt{1+mu+u^2/4}\). Before subtraction the integral is
+\[
+ \iint \frac{2y^2-1+u^2/2}{4u^4(y^2+u^2/12)^2}\dd y\dd u,\qquad
+ |1-u/2|\le y\le 1+u/2 .
+\]
+Impose either \(u>\epsilon\) or \(y>\epsilon/(2u)\). The program splits at all changes of the active endpoints, uses reciprocal \(u\) on the final interval, and evaluates with 44 decimal digits. The following entries are the residuals after subtracting the divergent, constant and quadratic terms in (15).
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(\epsilon\) & Parameter cutoff & Distance cutoff\\
+\midrule
+\(1/64\)  & \(-1.93172\times10^{-10}\)& \(-2.39457\times10^{-10}\)\\
+\(1/128\) & \(-1.20728\times10^{-11}\)& \(-1.49658\times10^{-11}\)\\
+\(1/256\) & \(-7.54546\times10^{-13}\)& \(-9.35361\times10^{-13}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest change from order 24 to order 40 in the two-dimensional rule was below \(2\times10^{-18}\) in the integrals. This refinement measures numerical agreement only.
+
+\parttitle{scope}{13. Relation to earlier work and scope}
+\noindent The parent preprint is J. Qiu, \emph{Spherically symmetric ground-state densities and the exchange correction in large neutral atoms}, version 2 (17 December 2026).\par
+\noindent \href{https://doi.org/10.5281/zenodo.25314882}{DOI 10.5281/zenodo.25314882}. The companion papers are the
+\href{https://github.com/sunyrain/Large-Z-Exchange/tree/155a799aad88b35e7007dfba943cfa966a8d82a8/research}{20 December research drafts} at revision \texttt{155a799}. They have their own assumptions and review status.
+
+\head{Near the nucleus.}
+Chapter W, (V), uses a radial multiplier and an outer short-time spectral estimate. Theorem 1 gives the \(3/2\) power under (1) by a channel argument with a one-dimensional energy bound on the outer interval. For example, at the choice \(R=bB^{-1/4}\) of Chapter W, the normalized mass in (2) is \(O(B^{3/8})\) wherever its hypotheses hold. The power window of \draft{Nonradial-Exchange} concerns a different range of Thomas--Fermi radii and a screening dilation.
+
+The pure hydrogenic case has stronger pointwise estimates in \draft{Nuclear-State}. These are used in \draft{Nuclear-Windows}, which also gives a single-channel bound at scale \(aL^{3/2}\) and a dyadic comparison of local matrices. Sections 10--11 supply a direct argument for a broader radial reference subject to (1), with a bounded perturbation that may break radial symmetry.
+
+\head{One application to a prior comparison.}
+In the growing-ball comparison of \draft{Linear-Exchange}, take \(H=-\Delta/2-1/r\) and
+\(V_h=(1-\chi(h^2r/a_0))/r\), with \(a_0>0\), \(\chi(0)=1\) and \(\chi\) Lipschitz. Then \(\|V_h\|\le C h^2\). Here the reference allows arbitrarily large \(R\). Taking \(\delta=C'h^2\) in (21) gives, for \(|\psi|\le1\) supported in \(|x|\le2L\) and \(L=h^{-1/128}\),
+\[
+ \|\psi(G-\Pi)\psi\|_1\lesssim h^{507/256}(1+|\log h|).
+\]
+This sharpens the \(O(h^{1/16})\) estimate used at that step. It gives no such improvement automatically in the full exchange remainder.
+
+\head{Shell and orbit calculations.}
+The shell kernels and Laguerre recurrences appear in \draft{Shell-Exchange}, \draft{Linear-Exchange} and \draft{Finite-Exchange}. Theorem 2 isolates the width and endpoint corrections for a shrinking energy window on a hard annulus. We use the standard identities in the NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/18.2}{\S18.2}, \href{https://dlmf.nist.gov/18.9}{\S18.9}, and the Bessel expansion in \href{https://dlmf.nist.gov/10.17}{\S10.17}.
+
+Chapter B3 already derives the \(1/16\) distance constant and the total \(7/96\) in the Coulomb calculation. Its transformed distance coordinates coincide with \(v,-z\) in Section 8. \draft{Finite-Exchange} uses the time subtraction with both time directions, giving \(7/48\) after averaging. Equation (15) adds the two quadratic corrections and an \(O(\epsilon^4)\) remainder. Neither this calculation nor the local spectral bounds prove a quantum propagation estimate, a many-body transfer, or a fit of a finite atomic coefficient.
+\smallnote{Jiangjie Qiu, 25 December 2026. This addendum is a preprint awaiting independent review. OpenAI Codex assisted with derivations, code, numerical checks and typesetting.}
+\end{document}

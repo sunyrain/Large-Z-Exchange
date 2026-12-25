@@ -7,6 +7,10 @@ Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
+**25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
+
+The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.
+
 How large is the first correction to the local density approximation (LDA) for exchange in a neutral atom? This preprint proposes a coefficient of **$-17/(108\pi^2)$** for the $Z\ln Z$ term. Both exchange energies are evaluated at the **same** ground-state density.
 
 $$

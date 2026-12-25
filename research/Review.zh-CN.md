@@ -1,5 +1,9 @@
 # 大中性原子交换能，系数 17 从何而来
 
+**2026 年 12 月 25 日增补**　[13 页英文证明](2026-12-25/Coulomb-Windows-and-Kepler.pdf) · [复算说明](2026-12-25/README.md) · [高精度 Kepler 表](2026-12-25/kepler.csv)
+
+新稿把近核窄窗的 $3/2$ 次幂估计扩展到满足局部条件的径向近库仑势，分离氢样硬窗中的整数阈值与有限宽度修正，并分别算出参数截止和距离截止的二阶项。实际计算用 44 位十进制精度避免相减损失。局部投影比较仍有扰动尺度限制，全原子的交换系数及有限原子拟合尚待核实。以下保留早期审读。
+
 [项目首页](../README.md) · [研究笔记](README.md) · [原稿入口](../source/en/opening.md) · [证明索引](../supplement/README.md) · [前一轮占据分块](Occupation-Blocks.tex) · [验证记录](verification/README.md)
 
 2026 年 12 月 18 日 · [原稿版本 aba81e5](https://github.com/sunyrain/Large-Z-Exchange/tree/aba81e5d856e60ee17e1955f6eb0857705eee640) · 本次审读和补充稿由 OpenAI Codex 协助整理，新增论证尚待独立审阅。

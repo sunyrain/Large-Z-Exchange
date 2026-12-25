@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Near-nuclear spectral windows and the Kepler finite part
+
+**Jiangjie Qiu · 25 December 2026** · [Addendum](2026-12-25/Coulomb-Windows-and-Kepler.pdf) · [TeX](2026-12-25/Coulomb-Windows-and-Kepler.tex) · [Proof scope and checks](2026-12-25/README.md)
+
+The radial multiplier argument covers the continuous spectrum under explicit near-Coulomb control. The first correction from a sharp hydrogenic shell threshold is distinguished from the finite-width correction. The two classical cutoffs yield different second-order terms. The last sections treat a bounded, possibly nonradial perturbation. These results do not settle the many-electron transfer.
+
 ## The local state beyond its one-body matrix
 
 [20 December 2026 draft](output/pdf/Fock-Response.pdf) · [TeX](Fock-Response.tex) · [中文审读路线](Fock-Review.zh-CN.md) · [Finite tests](check_fock.py) · [Lean](FockResponse.lean)
