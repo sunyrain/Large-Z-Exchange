@@ -1,0 +1,12 @@
+Lemma 1 coefficients 4 24 32 55
+Ball measures times R, containing family and touching tail 65/3888 5
+Lemma 5 coefficients 4 36 56 54 1
+Four spectral scale corners, ordered energy loss and the coefficient 7/108
+Whole-group mixtures: 15 exact examples through group size 4096
+Band pairs 7168 nonzero two-hole tests 556 nonzero reversed mixed blocks 1944
+Lemma 5 (19), maximum nontrivial ratio 0.027778
+Exterior-state tests 56 ensembles, 896 compression and test choices
+Identities through tolerance 4e-10: 5096
+Active and full bounds (3), maximum nontrivial ratio 0.041667
+Mixed estimate (6), sampled ratio for b<=1 0.331950 (diagnostic only)
+PASS. The continuum estimates are assumptions of the conditional result.

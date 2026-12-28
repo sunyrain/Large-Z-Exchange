@@ -1,0 +1,649 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{sea}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Local exchange at the successive constrained minimum},pdfauthor={Jiangjie Qiu},pdfsubject={Conditional comparison for ordered pairs in a neutral atom},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Local exchange at the successive minimum}
+\fancyhead[R]{\small\color{muted}Large neutral atoms}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.4pt plus .4pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.238}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.65em\hbox{$\square$}\parfillskip=0pt\par\parfillskip=0pt plus 1fil}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bB}{\mathfrak b}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ttt}{\mathsf T}
+\newcommand{\de}{\mathsf D}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\dP}{d_{\Gamma}^{\rm pair}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Statement}{title}
+{\color{navy}\LARGE\bfseries Local exchange at the successive\\constrained minimum\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Conditional working supplement, awaiting independent mathematical review. OpenAI Codex assisted with proofs, programming, checks and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+\head{Question}
+Fix a neutral nonrelativistic atom of nuclear charge $Z$, with a fixed nucleus and two spins. Take the spatial density $n$ of any interacting ground-state ensemble. At this density minimize the kinetic energy over $Z$-electron ensembles. Among its minimizers minimize the Coulomb repulsion. Let $\Gamma$ be \emph{any} ensemble attaining both successive minima, and let $p_\Gamma$ be its spin-summed ordered pair density, of mass $Z(Z-1)$. We ask where its exchange correction is located.
+
+Use nuclear coordinates, in units of $1/Z$ Bohr. With $c_x=\frac34(3/\pi)^{1/3}$ put
+\begin{align*}
+ \dP(x)&=\half\int_{\R^3}\frac{n(x)n(y)-p_\Gamma(x,y)}{|x-y|}\dd y-c_x n(x)^{4/3},\\
+ d_G(x)&=\half\int_{\R^3}\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y-c_x n_G(x)^{4/3}.
+\end{align*}
+Here $G$ is a one-body matrix, $n_G$ its density and the norm sums both spin indices. We use the positive sign for exchange magnitude. Multiply the integrals by $Z$ to restore Hartree. Put $\Pi=\one_{\{-\Delta/2-1/|x|<0\}}$ including both spins.
+
+\head{Conditional theorem}
+Under the estimates of Sections 6, 7 and 9, with $\sigma>0$ in (16), there is $\delta>0$ such that, uniformly in the choices above,
+\[
+ \boxed{\displaystyle\int_{|x|<Z^{2/9}}|\dP(x)-d_\Pi(x)|\dd x
+                         \ \lesssim\ Z^{-\delta}.}\tag{1}
+\]
+The second coordinate has no cutoff. No spherical averaging of the density or pair law is used. This conclusion uses earlier, unrefereed estimates on the space of fractional occupations. It makes no assertion about the entire atomic coefficient.
+
+\head{Method}
+We measure particles in low-occupation orbitals and holes in high-occupation orbitals. A pair of holes can be counted in either order. After a spectral decomposition we assign the lower energy band to a local trace and the higher one to the excitation budget. The same exchange of roles works for a particle and a hole. This avoids losing a factor equal to the mass of all fractionally occupied orbitals in the core.
+\topic{results}{1. Rates and assumptions}
+Use nuclear coordinates and write $B_R=\{|x|<R\}$, $L=1+\log Z$. Put
+\[
+ e=Z^{-1/3-\sigma},\quad 0\le\sigma\le 1/18,\qquad
+ R_*=e^{-2/3}=Z^{2/9+2\sigma/3}.
+\]
+Here $e$ bounds a particle and hole energy in units of $Z^2$ Hartree. The specific estimates assumed below are from research drafts. All positive power savings may depend on their exponents.
+
+\head{What is compared}
+Apply the averaging in \cite[\S5]{N} to the chosen state. This averages constant spin rotations, conjugation and orbital signs on connected components of the positive density. The two minima and all spin-summed position probabilities are preserved. Denote its one-body matrix by $\gamma$. The pair density remains the original $p_\Gamma$. We show, conditionally,
+\[
+        \int_{B_{R_*}}|\dP-d_\gamma|\lesssim Z^{-\delta}.           \tag{2}
+\]
+Here and below $\delta>0$ may decrease. The sharp radial \emph{integral} also transfers to $\Pi$ at $R_*$. The absolute comparison with $d_\Pi$ holds on each $B_{Z^p}$ for fixed $0\le p<2/9+2\sigma/3$. Thus (1) uses a fixed $\sigma>0$ in the energy estimate. At $\sigma=0$ the last absolute comparison holds for $p<2/9$.
+
+\head{Three distinct inputs}
+Sections 2--5 give general inequalities. Section 6 uses the good region and discarded sets of \cite{N}. Those estimates require their own positive spectral saving even if $\sigma=0$ is used here. Section 7 requires only a bounded screening shift, a particle and hole budget, and two hydrogenic diagonal bounds. Section 8 proves the new estimate for the pair correction. Section 9 gives a direct one-body proof for absolute errors. Section 10 collects the conclusions and uses an earlier sharp-ball comparison.
+
+\head{Earlier results}
+The local estimate of \cite[\S3]{D} for arbitrary bounded weights reaches nuclear radius $K^2=Z^{1/1500}$. Its global estimate uses smoother weights. The explicit mixture of \cite[Theorem 5]{B} gives pair results farther out for a selected kinetic minimizer. That mixture may miss the second minimum. Here the pair law is that of the given successive minimizer.
+\topic{variance}{2. A variance bound on part of a ball}
+For a real bounded multiplier $X$ and a ball $B$ write $F=\one_B$. Use a fixed-particle ensemble on an orbital space $A$, denoting the orthogonal projection onto it by the same letter. Its one-body matrix is $\eta$, $0\le\eta\le A$, and $\Psi$ denotes a purification. Let $\dG(M)$ be the sum of $M$ over these particles. Put
+\[
+ \ttt_X=(\dG(AXA)-\ee\dG(AXA))\Psi,\qquad
+ q(X)=\|(A-\eta)^{1/2}X\sqrt\eta\|_{\HS}^2 .
+\]
+We use either the full one-particle space with $\eta=\gamma$ or
+$A=\one_{(0,1)}(\gamma)$ with $\eta=A\gamma$. In the latter case the full orbitals are occupied with certainty, and the fixed determinant on them is removed. Their number is finite and that of the remaining particles is fixed. Empty orbitals are omitted as well.
+
+\head{Lemma 1}
+Let $H$ project onto the occupations in $[1/2,1]$ in $A$, and $J=A-H$. Define two positive trace class operators and their local masses
+\[
+ M=H+J\eta,\qquad \beta=H(A-\eta)+J\eta,\qquad
+ m_B=\Tr FM,\qquad b_B=\Tr F\beta .
+\]
+For $0\le X\le F$ we have
+\[
+  \boxed{\displaystyle
+  \|\ttt_X\|^2\le 4\|\ttt_F\|^2+24q(X)+32q(F)+55m_B b_B.}         \tag{3}
+\]
+In particular the right side uses no total orbital rank factor. The high occupations in the definition of $M$ depend on whether full orbitals have been removed. Always $M\le2\eta$, $\beta\le 2\eta(A-\eta)$.
+
+\head{Proof}
+Let $P_X$ be the centered vector for $\dG(JXJ)$ and $C_X=\dG(JXH)$. The hole number measured by $X$ is
+\[
+       \Tr(HXH)-\dG(HXH).
+\]
+Its spectrum is in $[0,m_B]$ by exclusion, and its mean is at most $b_B$. Its variance is at most $m_B b_B$. This also bounds the variance for $\dG(HXH)$.
+
+Write $X=\sum_i |u_i\rangle\langle u_i|$ with $u_i$ the columns of $\sqrt X$. Then by the fermionic operator norm and Cauchy--Schwarz
+\[
+ \|C_X^*\Psi\|\le\sum_i\|Hu_i\|\,\|a(Ju_i)\Psi\|
+ \le(\Tr HX)^{1/2}(\Tr J\eta X)^{1/2}\le\sqrt{m_B b_B}.
+\]
+All formulas hold on a fixed particle sector. Truncate the columns first and use bounded strong convergence. In particular $H$ has finite rank.
+\topic{lower}{3. The role of the lower occupations}
+Both $C_X$ and $C_X^*$ have zero mean. Commuting the one-body sums,
+\[
+ \|C_X\Psi\|^2-\|C_X^*\Psi\|^2
+ =\Tr\eta(HXJXH-JXHXJ)\le2 q(X).
+\]
+The inequality uses $A-\eta\ge J/2$. With $d=m_B b_B$ the two off-diagonal vectors and the high-occupation vector give
+\[
+          \|\ttt_X-P_X\|^2\le 9d+6q(X).                         \tag{4}
+\]
+We cannot simply compare the squares of two noncommuting positive number operators by order. Put $Y=F-X$. The mixed expectation for $\dG(JXJ),\dG(JYJ)$ is the sum of a single-particle term and a nonnegative term from distinct particles. Indeed operators acting on different factors commute and their product is positive on the tensor space before compression. The single-particle term obeys
+\[
+ \big|\Tr\eta(JXJ)(JYJ)\big|
+ \le\big(\Tr\eta(JXJ)^2\,\Tr\eta(JYJ)^2\big)^{1/2}
+ \le 2\sqrt{q(X)q(Y)}.
+\]
+The product of the means is at most $(\Tr FJ\eta)^2/4\le d/4$. Hence
+\begin{align*}
+ \|P_X\|^2
+ &\le\|P_F\|^2+2q(X)+2q(Y)+d/2\\
+ &\le\|P_F\|^2+6q(X)+4q(F)+d/2 .
+\end{align*}
+Use (4) first to bound $\|P_F\|^2$ and then to return to $\|\ttt_X\|^2$, in each case with the squared triangle bound of factor two. This gives (3). \sq
+
+\head{Why the product occurs}
+Take two groups of $N$ orthonormal spatial orbitals of disjoint supports inside one ball. Choose one whole group or the other with probabilities $1-p,p$, $0<p<1/2$. All orbitals are active. For $X$ the indicator of the first group and $F$ the ball indicator,
+\[
+ \|\ttt_F\|^2=0,\quad
+ q(F)=2Np(1-p),\quad q(X)=Np(1-p),\quad
+ \|\ttt_X\|^2=N^2p(1-p).
+\]
+Here $d=2N^2p(1+p)$. Thus even with $Np$ bounded, a bound by the first three terms of (3) alone with universal coefficients fails for general states. This example makes no assertion about the atom.
+\topic{mixed}{4. A mixed estimate for small defects}
+For bounded real tests $X,Y$ define in the averaged full state
+\[
+ \de(X,Y)=\iint X(x)Y(y)
+ \big[n(x)n(y)-\|\gamma(x,y)\|_{\HS}^2-p_\Gamma(x,y)\big]\dd x\dd y .
+\]
+For both choices of $A$ in Section 2,
+\[
+ \de(X,Y)=q(X,Y)-\re\ip{\ttt_X}{\ttt_Y},\quad D_B=\de(F,F),      \tag{5}
+\]
+where $q(X,Y)$ is the real polarization of $q$. Indeed the full formula follows by separating equal particle indices. Compressing the pair observable removes the direct and exchange terms of the fully occupied determinant, including the cross terms. This gives the active formula as in \cite[\S5]{N} by polarization.
+
+\head{Lemma 2}
+If $b_B\le1$ and $0\le X\le F$, set $n_B=\Tr F\gamma$. Then
+\[
+ |\de(X,F)|\lesssim |D_B|+\min\{n_B^2,n_B\sqrt{b_B}\}.            \tag{6}
+\]
+The value of $b_B$ is unchanged by removing full and empty orbitals.
+
+\head{Proof}
+Use the full space and $0\le X,Y\le F$. Then $q(X)\le n_B$, $m_B\le2n_B$, and (3)--(5) give $\|P_X\|^2\lesssim n_B+|D_B|$. Write $W_X=(C_X-C_X^*)\Psi$. In the occupation basis with occupations $p_i$ the commutator gives
+\[
+ \re\ip{\ttt_X}{W_Y}
+ =\re\ee[\dG(X),C_Y]
+ =\sum_{i\in H,j\in J}(p_i-p_j)\re(X_{ij}Y_{ji})=:\omega(X,Y).
+\]
+Here $[\cdot,\cdot]$ is the commutator. The form $q-\omega$ is positive and $(q-\omega)(X,X)\le 2 b_B$. For high--high entries charge the target hole and for low--low the source particle. The two mixed orders leave $2p_j(1-p_i)$ for $i\in H,j\in J$. Use $X^2\le F$ when summing.
+
+The real pairing of $C_X\Psi,C_Y\Psi$ minus that of $C_X^*\Psi,C_Y^*\Psi$ also equals $\omega(X,Y)$. Thus
+\[
+ |\re\ip{W_X}{W_Y}-\omega(X,Y)|\lesssim m_B\sqrt{b_B}
+\]
+by Section 2 and $\|C_X\Psi\|^2\le m_B(1+b_B)$. The latter follows from the same commutator and $\Tr\eta HXJXH\le m_B$.
+\topic{criterion}{5. A criterion for arbitrary spatial weights}
+To finish Lemma 2 write $\ttt_X-W_X=P_X+E_X$. The hole variance and the bound on $C_X^*$ give $\|E_X\|\le3\sqrt{m_B b_B}$. The lower bound on the mixed particle covariance in Section 3 now gives
+\[
+ \re\ip{P_X}{P_Y}\ge -b_B-b_B^2 .
+\]
+Indeed for arbitrary $0\le X,Y\le F$ use $(JXJ)^2\le JFJ$, and both means are at most $b_B$. In detail the deficit is
+\[
+ (q-\omega)(X,Y)+\re\ip{W_X}{W_Y}-\omega(X,Y)
+        -\re\ip{\ttt_X-W_X}{\ttt_Y-W_Y}.
+\]
+Thus one has the upper bounds
+\begin{align*}
+ \de(X,Y)
+ &\lesssim b_B+n_B\sqrt{b_B}+\sqrt{m_B b_B(n_B+|D_B|)}\\
+ &\lesssim b_B+n_B\sqrt{b_B}+|D_B|.
+\end{align*}
+Since $\de(X,Y)\le n_B^2$ by positivity of both subtracted terms, use $\min(n_B^2,b_B)\le n_B\sqrt{b_B}$. Apply the resulting upper bound to $(X,F)$ and $(F-X,F)$, whose sum gives $D_B$. This proves (6). \sq
+
+\head{Ball integrals}
+For $B=B(z,t)$ use the measure
+\[
+ \dd\bB=\pi^{-1}t^{-5}\dd z\dd t,\quad
+ \int\one_B(x)\one_B(y)\dd\bB=|x-y|^{-1}.
+\]
+It follows by integrating the overlap volume of two balls. For the rest of the paper work on the \emph{active space}. Let $\RR$ be a measurable family of balls. Suppose that uniformly for all $0\le w\le1$,
+\begin{align}
+ \int_{\RR}\big(q(wF)+q(F)+\|\ttt_F\|^2\big)\dd\bB&\le E, \notag\\
+ \int_{\RR^c}|\de(wF,F)|\dd\bB&\le E .                            \tag{7}
+\end{align}
+Here $w$ is fixed across the balls. For a given radius $R$ assume that $\RR$ contains every ball with $|z|<R$ and $2R<t<3R$. Suppose that there is a nonnegative measurable cost $g_B$ such that
+\[
+ \|\ttt_X\|^2\lesssim\|\ttt_F\|^2+q(F)+q(X)+g_B
+ \quad(0\le X\le F),\qquad
+ \int_{B\subset B_{4R}}g_B\dd\bB\le J_R .                           \tag{7a}
+\]
+\head{Proposition 3}
+Under (7) and (7a) one has
+\[
+           \int_{B_R}|\dP-d_\gamma|\lesssim E+\sqrt{E J_R}.         \tag{8}
+\]
+\topic{proof}{Proof of the criterion}
+We first bound the missing variance
+\[
+  \int_{\RR}\|\ttt_{w F}\|^2\dd\bB
+         \lesssim E+J_R,\qquad 0\le w\le\one_{B_R}.               \tag{9}
+\]
+For $t<R$ only balls meeting $B_R$ matter. They lie in $B_{3R}$. Apply (7a) to $X=wF$ and integrate, using (7). A basic choice in (7a) by (3) is $g_B=m_B b_B$, with the integral
+\[
+ \int_{B\subset B_{4R}}m_B b_B\dd\bB
+   \le \iint_{B_{4R}\times B_{4R}}\frac{n_M(x)n_\beta(y)}{|x-y|}\dd x\dd y .
+                                                                     \tag{10}
+\]
+Section 8 gives a sharper cost. Both choices use the same localization.
+\head{Controlling the remote endpoint}
+A ball of radius greater than $R$ can extend well beyond $B_{4R}$. Charging its whole cost in (7a) would lose the localization. Use instead the family
+\[
+       \Cc_R=\{ B(z,t): |z|<R,\ 2R<t<3R\}.
+\]
+Its members contain $B_R$, lie inside $B_{4R}$ and are in $\RR$. Their $\bB$-measure is $c/R$ with $c>0$. For \emph{any fixed} $0\le X\le\one_{B_R}$ integrate (7a) over this family. Since $X=X F$ on each of its balls, (7) applies with $w=X$. This gives the uniform bound
+\[
+                   \|\ttt_X\|^2\lesssim R(E+J_R).
+\]
+For each of the original large balls put $X=wF$ in this bound. The total measure of all those meeting $B_R$ is at most
+\[
+          \frac43\int_R^\infty (R+t)^3\,\frac{\dd t}{t^5}\lesssim R^{-1}.
+\]
+This proves (9). No ball-dependent choice of $w$ was made inside (7).
+
+\head{Duality}
+Use (5) and Cauchy--Schwarz separately in the two terms on $\RR$. By (7) and (9) their absolute integrals are at most $C(E+\sqrt{E J_R})$. Add the complementary estimate of (7). The ball identity and Fubini give
+\[
+       2\int w(\dP-d_\gamma)=\int\de(wF,F)\dd\bB.
+\]
+Each original positive term is integrable by finite kinetic energy and Hardy's inequality at fixed particle number. Apply the estimate to indicators of the two sign sets in $B_R$. This proves (8). \sq
+\topic{assume}{6. Conditional input from the active orbitals}
+For transparency we list the precise local estimates used from \cite{N} and the consequences for (7). As in \cite[\S2]{D}, the argument is conditional on these estimates, including the variations and localization for fractional orbitals. We do not deduce them from the sign of a single integrated exchange term.
+
+\head{Units and sets}
+Use the partition in \cite[\S13]{N}. Its physical radii and ball radii are multiplied by $Z$ here. A Coulomb integral and the ball measure in these coordinates are each the physical quantity divided by $Z$. Take $K=Z^{1/3000}$. The complement of a good region $\mathcal G$ consists of a nuclear region in $B_{C K}$ and sets $L_j$ with associated lengths $s_j$. Write $L'_j$ for their $2s_j$ neighbourhoods. The exterior starts at radius comparable to $K Z^{4/5}$ and uses a fixed small fraction of that radius. Every other $L_j$ is on an annulus at radius $r_j$ with $s_j\lesssim r_j$. In the inner range $r_j\ll Z^{2/3}$, $s_j\asymp\sqrt{r_j}$.
+
+\head{The active-space input}
+With $I(D)=\iint\|D(x,y)\|_{\HS}^2/|x-y|\dd x\dd y$, assume for some $\delta_0>0$
+\[
+ I(\one_\mathcal G A\one_\mathcal G)
+   +\sum_j\left(s_j^{-1}\int_{L_j}n+\int_{L'_j}n^{4/3}\right)
+      \lesssim Z^{-\delta_0}.                                    \tag{11}
+\]
+These are the principal, secondary, smallest-scale and exterior estimates summed in \cite[\S13]{N}. They involve a power gain in the energy and spectral window estimates of that paper. The spectral parameter $\sigma$ used below to state a range of radii can be chosen smaller, even zero. That choice does not remove the earlier hypotheses. No unweighted local trace estimate for $A$ will be needed in addition to (11).
+
+\head{Two elementary consequences of Section 7}
+For $K=Z^{1/3000}$ we use
+\[
+ \int_{B_{C K}}n\lesssim K^{3/2},\qquad
+ \int_{B_{C K^2}} n^{4/3}\lesssim K^{9/2}.                       \tag{12}
+\]
+These also appear in \cite[\S12]{N}. We include the estimates from the full particle and hole bound in Section 7. Use fixed enlargements in all these statements. The application of Proposition 3 will have $R=R_*$. Every $L_j$ meeting $B_{4R}$ lies on an inner annulus with $r_j\lesssim R$, and $s_j\lesssim\sqrt R$. Thus every ball in $\Cc_R$ has radius larger than $K^2$ and all $s_j$ it encounters.
+\topic{balls}{6.1. Discarded balls}
+Write $n_B=\int_B n$. Discard all balls satisfying at least one condition
+\[
+ \begin{array}{ll}
+ B\text{ meets the nuclear region}&\quad t<K^2,\\
+ B\text{ meets an }L_j&\quad t<s_j,\ n_B<1 .
+ \end{array}                                                       \tag{13}
+\]
+Take $\RR$ to consist of all other balls. We first estimate the positive part of $D_B$ on the discarded balls. We use the defect bound
+\[
+                    \int_{B_{C K^2}}n_\beta\lesssim Z^{-1/6}K^{5/2},
+                                                                    \tag{14}
+\]
+proved independently in Section 7. For any nonnegative $f\in L^{4/3}$ and $\alpha>0$,
+\[
+ \int\min\left\{\left(\int_B f\right)^2,\ \alpha\int_B f\right\}\dd\bB
+           \lesssim \alpha^{2/3}\int f^{4/3}.                     \tag{15}
+\]
+Bound the ball mass by $Ct^3\mathcal M f(z)$ with the centred maximal function. Split at $t^3\mathcal M f(z)=\alpha$ and use its strong $L^{4/3}$ bound.
+
+On the first family every ball lies in $B_{C K^2}$. By (14), $b_B\le1$ there for large $Z$. At $X=F$ the identity on page 6 gives
+\[
+ -\|\ttt_F-W_F\|^2\le0,\qquad
+ D_B\le 2 b_B+C m_B\sqrt{b_B},
+\]
+by the commutator calculation with $W_F$. Also $D_B\le n_B^2$. With $m_B\le2 n_B$ and $\min(n_B^2,b_B)\le n_B\sqrt{b_B}$, this yields
+\[
+            (D_B)_+\lesssim\min\{ n_B^2,n_B\sqrt{b_B}\}.
+\]
+Thus (15) applies with $f=n\one_{B_{C K^2}}$ and $\alpha=C Z^{-1/12} K^{5/4}$. The cost is
+\[
+            C Z^{-1/18} K^{5/6+9/2}= C Z^{-1/18}K^{16/3}.
+\]
+On the other family use $D_B\le n_B^2\le n_B$ and (15) with $f=n\one_{L'_j}$, $\alpha=1$, then sum (11). Both costs save a power.
+\topic{retain}{6.2. Retained balls and the sign of the integral}
+For any retained ball split $w F$ into the good and complementary spatial sets. The first contribution to $q(wF)$, before the squared triangle factor, is at most
+\[
+             \|A wF\one_{\mathcal G} A\|_{\HS}^2
+              \le\|A F\one_{\mathcal G} A\|_{\HS}^2 .
+\]
+Indeed $0\le w\le1$ and compression preserves order. Use finite positive truncations or the two-position kernel integral. Integration gives at most the first term in (11). For the complement use the bound $\int_{B\setminus\mathcal G}n$ since $A-\eta\le1$ and $\eta\le\gamma$.
+
+On the retained balls the contribution of the nuclear region integrates to at most $C K^{-2}\int_{B_{C K}}n\lesssim K^{-1/2}$ by integration over $t\ge K^2$. On each $L_j$ the cost with $t\ge s_j$ is at most $C s_j^{-1}\int_{L_j}n$. When $t<s_j$ and the ball meets $L_j$ it lies in $L'_j$ and $n_B\ge1$, so (15) with $\alpha=1$ again applies. This proves
+\[
+         \int_\RR q(wF)\dd\bB\lesssim Z^{-\delta_1}
+\]
+for some $\delta_1>0$. It applies to $w=1$. Equation (5) now bounds the integral of the positive part of $D_B$ on $\RR$ by the same quantity.
+
+\head{Use of the second minimum}
+The signed integral $\int D_B\dd\bB$ is nonnegative. At the given $\gamma$ one can round its natural occupations to a fixed-count determinant mixture with unchanged means and all distinct joint occupations at most the products of their means, by \cite[\S11]{B}. This mixture still minimizes kinetic energy. Its repulsion is at most the direct term less Fock exchange by positivity of each antisymmetric pair integral. The given state has no higher repulsion. Thus the positive-part bound controls $\int |D_B|\dd\bB$ up to a factor two.
+
+By (5) this also controls the integral of $\|\ttt_F\|^2$ on $\RR$ together with $q(F)$. On the discarded nuclear balls use (6) and the same small-defect bound (15). On the remaining discarded balls use
+$|\de(wF,F)|\le 2 n_B^2+|D_B|$ by positivity and apply (15). This proves (7) with $E=C Z^{-\delta_2}$ for some $\delta_2>0$.
+\topic{spectral}{7. Particle and hole energy}
+Let $H_1=-\Delta/2-1/|x|$, $u$ a bounded real multiplication operator and
+\[
+ K_1=H_1+u,\quad Q=\one_{\{K_1<0\}},\quad
+ S_G=Q(1-G)Q+(1-Q)G(1-Q)=(G-Q)^2+G(1-G).
+\]
+Assume for $G=\gamma$ the following bounds, using form traces,
+\[
+ \|u\|_\infty\lesssim v=Z^{-2/3},\qquad
+                  \Tr |K_1| S_G\lesssim e.                        \tag{16}
+\]
+For $\sigma=0$ these are the Hartree estimates of \cite[\S3]{B}. For a positive $\sigma$ use the Thomas--Fermi estimates of \cite[\S12]{N} after dividing by $Z^2$, including the neutral screening bound there. Both options apply to any one-body kinetic minimizer at $n$ and to the physical matrix $G_0$. The defect satisfies $\beta\le2S_\gamma$ and $0\le S_G\le1$.
+
+We use the two hydrogenic estimates of \cite[\S13]{P},
+\begin{align}
+ n_\Pi(y)&\lesssim (1+|y|)^{-3/2},\notag\\
+ n_{\one_{\{|H_1|\le s\}}}(y)&\lesssim s(1+|y|)^{-1/2}+s^{3/2},
+                         \qquad s>0 .                              \tag{17}
+\end{align}
+The second estimate also holds for $E_s=\one_{\{|K_1|\le s\}}$ if $s\gtrsim v$. For a signed dyadic $H_1$ band $P_d$ at $d\le |H_1|\le2d$, $d\ge2s$, one has $\|P_d E_s\|\lesssim v/d$. On a positive band integrate
+$e^{-tH_1}P_d(H_1-K_1)E_s e^{tK_1}$ over $0<t<\infty$ and use the gap. Reverse signs on a negative band. The norm of evaluation on $E_s$ is therefore bounded by a constant times
+\[
+ \sqrt s(1+|y|)^{-1/4}+s^{3/4}+
+ \sum_{d\ge 2s}\frac v d\left(\sqrt d(1+|y|)^{-1/4}+d^{3/4}\right).
+\]
+The sum is geometric. Use a countable dense set for pointwise evaluation, using convergence of these series and strong convergence in $L^2$. The same proof on signed bands with $d\ge v$ gives
+\[
+ \|(Q-\Pi)\delta_y\|^2\lesssim v(1+|y|)^{-1/2}+v^{3/2}.
+\]
+Indeed use $Q$ on positive and $1-Q$ on negative input bands, with contraction on $|H_1|\le v$. Hence $n_Q(y)\lesssim(1+|y|)^{-3/2}$ for $|y|\lesssim v^{-1}$.
+\topic{tails}{7.1. The potential at an arbitrary centre}
+For a nonnegative density $\rho$ put
+\[
+ \mathcal V_R(\rho)=\sup_x\int_{B_{4R}}\rho(y)|x-y|^{-1}\dd y .
+\]
+In particular $\int_{B_{4R}}\rho\le4R\mathcal V_R(\rho)$. For $1\le R\le C R_*$ set
+\[
+ a=\sqrt e\,R^{-5/4},\qquad \tau_R=\sqrt e\,R^{1/4}.
+\]
+Then $aR^{3/2}=\tau_R$, $aR\le1$ and $a\gtrsim e^{4/3}\gtrsim v$.
+
+\head{Lemma 4}
+In this range one has
+\[
+ \mathcal V_R(n_{S_G})+\mathcal V_R(n_\beta)\lesssim\tau_R,\qquad
+ \mathcal V_R(n)\lesssim\sqrt R.                                  \tag{18}
+\]
+In particular the first estimate with $R$ comparable to $K^2$ proves (14).
+
+\head{Proof}
+For $x\in\R^3$ write $W_x(y)=\one_{B_{4R}}(y)/|x-y|$. Insert spectral projections of $K_1$ between the factors in $\sqrt{W_x}\sqrt{S_G}$ and use the triangle inequality in Hilbert--Schmidt norm. The squared norm for $E_a$ is bounded by
+\[
+         C(aR^{3/2}+a^{3/2}R^2)\lesssim\tau_R
+\]
+by $S_G\le1$ and (17) for $K_1$. Products of two radial decreasing functions integrate to their maximum when their centres coincide, by decomposition into balls.
+
+For a dyadic band $P$ with $s\le|K_1|\le2s,\ s\ge a$, its compressed density $\rho=n_{P S_G P}$ has both bounds
+\[
+       \int\rho\lesssim e/s,\qquad
+       \rho(y)\lesssim s |y|^{-1/2}+s^{3/2}.
+\]
+Split at distance $\ell$ from $x$ and use the same ball comparison. Then
+\[
+ \int W_x\rho\lesssim s\ell^{3/2}+s^{3/2}\ell^2+\frac e{s\ell}.
+\]
+Taking $\ell=\min((e/s^2)^{2/5},(e/s^{5/2})^{1/3})$ gives
+\[
+ \int W_x\rho\lesssim
+    e^{3/5}s^{-1/5}+e^{2/3}s^{-1/6}
+ \le \tau_R\left((a/s)^{1/5}+(a/s)^{1/6}\right).
+\]
+At $s=a$ the first term equals $\tau_R$, and the second is $\tau_R(aR)^{1/6}$. Here $aR\le1$. The sum of the square roots converges uniformly. Use bounded truncations of $W_x$ first, then monotone convergence. Finally use $\beta\le2 S_\gamma$, $\gamma\le2Q+2 S_\gamma$ and the bound on $n_Q$. \sq
+\topic{nuclear}{7.2. Nuclear bounds and the new cost}
+For $1\le D\le C K^2$, (18) gives $\int_{B_D}n\lesssim D^{3/2}$. For a smooth $f$ equal to one on $B_D$, supported on $B_{2D}$ with bounded first derivatives, one also has
+\[
+                  \Tr(-\Delta) f\gamma f\lesssim D^3.
+\]
+Indeed split the columns of $\sqrt\gamma$ at $K_1=1$. Above one, $-\Delta\lesssim K_1+C$ by Hardy and the cost including the cutoff error is $O(e)$ by (16). Below one, let $P=\one_{\{K_1\le1\}}$. By the lower bound on $K_1$ and (17), $n_P\lesssim1$ and $K_1 P K_1\le C P$. Bound the low density matrix by $P$. Testing each column $g$ of $P$ against $f^2g$ gives
+\[
+ \half\|\nabla(fg)\|^2
+ \le \re\langle f^2g,K_1 g\rangle
+  +C\int_{B_{2D}}(1+|x|^{-1})|g|^2\dd x .
+\]
+Sum using Cauchy--Schwarz on the first term. The kinetic Lieb--Thirring estimate as in \cite[\S3]{B} and interpolation give $\int_{B_D} n^{4/3}\lesssim D^{9/4}$. This proves (12).
+
+\head{8. An ordered sum over energy bands}
+Use the active space of Section 2. Take any finite resolution of the identity on the full orbital space by orthogonal projections $U_i$, labelled in increasing order, last label $k$. There is no requirement that they commute with $H,J$ or $\gamma$. For a ball $B$ put
+\begin{align*}
+ b_i&=\Tr F U_i\beta U_i,\quad
+ d_i=\Tr F U_i F\quad(i<k),\qquad d_k=\Tr F U_k H U_k F,\\
+ D_*&=\sum_{i,j}\sqrt{d_{\min(i,j)}\,b_{\max(i,j)}}.
+\end{align*}
+We assume $d_i<\infty$ on the balls in use. In the last band only the compression of the high occupations $H$ is charged. In particular an infinite trace of the unrestricted last projection causes no difficulty.
+
+\head{Lemma 5}
+For $0\le X\le F$ one has
+\[
+ \|\ttt_X\|^2\le4\|\ttt_F\|^2+36q(X)+56q(F)+54D_*^2+b_B^2.          \tag{19}
+\]
+\topic{hole}{Proof of Lemma 5}
+Let $u_\alpha$ be the columns of $\sqrt X$. On $H$ a hole annihilation operator is the particle creation operator $a^*(H u_\alpha)$. Its adjoint creates a hole. With $N_X=\Tr HX-\dG(HXH)$, normal ordering in holes gives
+\begin{align*}
+ \|N_X\Psi\|^2
+ &=\Tr (H-\eta H)(HXH)^2\\
+ &\quad+\sum_{\alpha,\lambda}
+       \|a^*(H u_\alpha)a^*(H u_\lambda)\Psi\|^2 .
+\end{align*}
+This follows also by diagonalizing $HXH$ and using exclusion in each mode. The first term is at most $2q(X)$ by $\eta\ge H/2$. The square of the mean can be dropped for a variance upper bound.
+
+\head{Two holes}
+Insert $U_i$ before projecting each column onto $H$, so the argument is $H U_i u_\alpha$. For fixed labels $i\le j$ the sum of squared norms is at most
+\[
+ \sum_\alpha\|H U_i u_\alpha\|^2
+ \sum_\lambda\|a^*(H U_j u_\lambda)\Psi\|^2\le d_i b_j .
+\]
+For $i>j$ anticommute the factors. The triangle inequality on the array of vectors bounds its norm by $D_*$. Thus the variance is at most $2q(X)+D_*^2$.
+
+\head{One particle and one hole}
+In $C_X^*\Psi$ the term at $i,j$ is
+\[
+ \sum_\alpha a^*(H U_i u_\alpha)\,a(J U_j u_\alpha)\Psi .
+\]
+For $i\le j$ its norm is at most $\sqrt{d_i b_j}$ by Cauchy--Schwarz. For $i>j$ anticommute using $HJ=0$. The cost is now $\sqrt{d_j b_i}$ because $j<k$ and $d_j$ covers $J$ as well. In a tie we always pay the trace on $H$. Consequently $\|C_X^*\Psi\|\le D_*$. Finite column truncations suffice, followed by strong convergence on the fixed sector.
+
+Using the commutator of Section 3 gives $\|C_X\Psi\|^2\le D_*^2+2q(X)$. Hence $\|\ttt_X-P_X\|^2\le12q(X)+9D_*^2$. In the proof of Section 3 keep $b_B^2/4$ for the product of the means and replace (4) with this last estimate. This yields (19). \sq
+\topic{integrated}{8.1. Paying each excitation energy once}
+Take $R=R_*$ and $a$ from Section 7. Use the initial projection $U_0=E_a$, dyadic bands in $a<|K_1|\le R^{-1}$, then $U_k=\one_{\{|K_1|>R^{-1}\}}$. Let $s_i$ be the lower scale of each band, with $s_0=a$ and $s_k=1/R$. Use half-open intervals so every endpoint belongs to one band. A shortened final interval is allowed. There are $O(L)$ labels. Put
+\[
+ e_0=e,\qquad e_j=s_j\Tr U_j\beta U_j\quad(j>0).
+\]
+Then $\sum e_j\lesssim e$ by (16). The masses $b_j$ are integrals of $n_{U_j\beta U_j}$. On $B_{4R}$ each such density has mass at most $C e_j/s_j$. For label zero this follows from (17) for $K_1$ since
+\[
+                 aR^{5/2}+a^{3/2}R^3\lesssim a R^{5/2}=e/a.
+\]
+
+\head{The other factor}
+For $i<k$, (17) for $K_1$ gives
+$\mathcal V_R(n_{U_i})\lesssim s_iR^{3/2}+s_i^{3/2}R^2\lesssim s_iR^{3/2}$.
+In the last band use $U_k=1-E_{1/R}$, so
+\[
+  U_k H U_k\le 2H+2E_{1/R}\le4\gamma+2E_{1/R}.
+\]
+By (18) the potential is at most $C\sqrt R=C s_k R^{3/2}$. Thus for $i\le j$ the argument of (10) gives
+\[
+ \int_{B\subset B_{4R}}d_i b_j\dd\bB\lesssim R^{3/2}(s_i/s_j)e_j .
+\]
+Minkowski's inequality and $\sum_{i\le j}\sqrt{s_i/s_j}\lesssim1$ give
+\[
+ \int_{B\subset B_{4R}}D_*^2\dd\bB
+       \lesssim R^{3/2}\Big(\sum_j\sqrt{e_j}\Big)^2\lesssim L eR^{3/2}.
+\]
+Also $\int_{B\subset B_{4R}}b_B^2\dd\bB\lesssim R\tau_R^2=eR^{3/2}$ by (18).
+
+\head{Conclusion for pairs}
+Take $g_B=D_*^2+b_B^2$. Then $J_R\lesssim L eR^{3/2}=L$. Section 6 gives (7) with a power saving, so (8) proves (2). The argument includes the full second endpoint even for weights confined to $B_R$. \sq
+\topic{orbital}{9. A direct comparison for one-body matrices}
+For any Pauli contraction $G$ satisfying (16), work on $A_R=\{R/2<|x|<2R\}$ for $1\le R\le R_*$. We prove
+\[
+     \int_{A_R}|d_G-d_\Pi|\lesssim L^2\sqrt{\lambda_R},\qquad
+       \lambda_R=\sqrt e\,R^{3/4}\le1 .                            \tag{20}
+\]
+The same estimate includes $B_2$ at $R=1$. No regularity of $u$ or comparison with another matrix at the same density is needed. We give details so the use of a positive $\sigma$ at $Z^{2/9}$ is explicit.
+
+\head{Rescale by $R$}
+Apply the unitary dilation $x\mapsto Rx$ and multiply the operators $H_1,K_1$ by $R$. Write $\mathcal H=-h^2\Delta/2-1/|x|$ and $\mathcal K=\mathcal H+R u(Rx)$, leaving names of zero-threshold matrices unchanged. Thus $Q=\one_{\{\mathcal K<0\}}$ and $\Pi=\one_{\{\mathcal H<0\}}$. Write $\chi=\one_{A_1}$ or $\one_{B_2}$ as appropriate. The integrated defect in these coordinates has a prefactor $h^2$. Put
+\[
+ h=R^{-1/2},\quad w=Rv,\quad \alpha=Ra=h^2\lambda_R,\quad
+ \mathcal E=eR=h\lambda_R^2 .
+\]
+We have $w\lesssim\alpha$, $\Tr|\mathcal K| S_G\lesssim\mathcal E$. With $F=G-Q$, $D=Q-\Pi$, (17) and the end of Section 7 before Lemma 4 give on fixed enlargements of the chart
+\begin{align}
+ n_Q+n_\Pi&\lesssim h^{-3},\qquad
+ \|D\delta_x\|^2\lesssim h^{-3}w, \notag\\
+ n_{\one_{\{|\mathcal K|\le s\}}}&\lesssim h^{-3}s
+                         \quad(\alpha\le s\le1).                   \tag{21}
+\end{align}
+Use spin-summed evaluation throughout. For the matrix difference we have
+\[
+ \|F\chi\|_2^2\le \Tr\chi S_G\chi\lesssim h^{-3}\alpha+\mathcal E/\alpha
+ \lesssim h^{-3}\alpha,\qquad
+ \|\one_{\{|\mathcal K|>s\}} F\|_2^2\lesssim\mathcal E/s .
+\]
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm. For the first bound split $\sqrt{S_G}\chi$ at $\alpha$. For the second use $F^2\le S_G$ and the energy trace. These bounds make no assertion that $F$ commutes with a spectral band.
+
+For later use, $h^{-2}\alpha=\lambda_R$ and $h\sqrt{h^{-3}\mathcal E}=\lambda_R$. These represent the same cost for the innermost spectral window and each of the larger windows.
+\topic{density}{9.1. The density term}
+For $x,y$ in the chart,
+\[
+                       |D(x,y)|\lesssim h^{-3} w L .               \tag{22}
+\]
+Indeed split in signed dyadic bands of $\mathcal H$ beginning at $w$, including the two intervals between zero and $w$ with this label. On such an input $P_s$, $\|D P_s\|\lesssim w/s$ by the gap argument of Section 7. For two bands of the same sign $\|P_s D P_t\|\lesssim w^2/(st)$ by factoring through $Q$ or $1-Q$. The squared evaluation bounds of $P_s$ are $C h^{-3}$ times $s$ below one, $s^{3/2}$ above one on the positive side, and $1$ above one on the negative side by (17). For $t\le s\le1$ the product with the block bound is $O(h^{-3}w\sqrt{t/s})$. Above one use the product bound for equal signs. For opposite signs the large scale costs at most $s^{-1/4}$, with at most a logarithmic loss from smaller labels. This proves (22) by absolute summation. For the diagonal take finite partial band sums $E_N$ increasing to $1$. For fixed $h$, $\chi E_N Q\to\chi Q$ in Hilbert--Schmidt norm. In fact the negative spectrum has a lower bound, and on high positive bands $\|\chi P_s Q\|_2\lesssim h^{-3/2}s^{3/4}w/s$ is summable. The corresponding diagonal densities thus converge in local $L^1$, identifying the diagonal difference in (22).
+
+\head{Density}
+Let $P=\one_{\{\mathcal K\le1\}}$ and $Y=(1-P)G(1-P)$. On the chart $n_P\lesssim h^{-3}$ by (21). We claim
+\[
+ h\int\chi|n_{PGP}-n_Q|\lesssim L\lambda_R .
+\]
+In $P F P$ split the left projection into the initial band $|\mathcal K|\le\alpha$, dyadic bands up to one and the whole negative tail. Bound the absolute diagonal integral for each left band $U$ by
+$\|\chi U\|_2\|U F P\chi\|_2$. For the initial band use $\|F P\chi\|_2\le\|F\chi\|_2+C\sqrt{\mathcal E}$ since $1-P$ has energy above one. The cost including $h$ is $O(h^{-2}\alpha)$. Each dyadic band costs $O(h\sqrt{h^{-3}s}\sqrt{\mathcal E/s})$, also $O(\lambda_R)$. The negative tail uses the same estimate at $s=1$.
+
+The cross density between $P$ and $1-P$ is bounded by $2\sqrt{n_{PGP}n_Y}$. Here $\Tr Y\lesssim\mathcal E$, $\Tr(-\Delta)Y\lesssim h^{-4}\mathcal E$ by Hardy. Thus $\int n_Y^{4/3}\lesssim h^{-2}\mathcal E$ by kinetic Lieb--Thirring and interpolation. On $n_Y\le h^{-3}$ both densities are $O(h^{-3})$, with derivative of the $4/3$ power bounded by $C/h$ between them. Else both are $O(n_Y)$. Using (22) for $n_Q-n_\Pi$ gives
+\[
+ h^2\int\chi|n_G^{4/3}-n_\Pi^{4/3}|
+ \lesssim L\lambda_R+h^{-2}wL+h\sqrt{h^{-3}\mathcal E}
+              +\mathcal E\lesssim L\lambda_R .
+\]
+\topic{exchange}{9.2. The free coordinate}
+Write $t=|x-y|$. For $x$ on the chart and fixed small $b>0$,
+\[
+ \int\frac{|f(y)|^2}{t}\dd y\lesssim h^{-1}
+     \big(\|f\|^2+\langle f,|\mathcal K|f\rangle\big).
+\]
+Beyond $b$ use the norm. For $t<b$ apply translated Hardy and Cauchy--Schwarz to a fixed cutoff of $f$. On $|\mathcal K|\le1$ its $h\nabla$ norm is bounded by $C\|f\|$ by the cutoff kinetic identity. On dyadic bands of size $s>1$ use $C\sqrt s\|f\|$. Indeed the cutoff kinetic identity involves only the spectral upper bound on $\|\mathcal K f\|$, bounded potentials on the chart and the cutoff derivatives. At $h=1$ the global Hardy form bound also handles the origin. Sum the weighted norms by Cauchy--Schwarz. A high band costs $C h^{-1/2}s^{1/4}$ times its norm in the weighted estimate before squaring, and $\sum_{s>1}s^{-1/2}<\infty$ on dyadics.
+Consequently
+\[
+ h^2\int\chi(x)\int \frac{|F(y,x)|^2+|D(y,x)|^2}{t}\dd y\dd x
+ \lesssim h(h^{-3}\alpha+\mathcal E)+h^{-2}(w+w^2 L^2)
+ \lesssim L^2\lambda_R .
+\]
+For $F$ apply the form estimate to columns, using $F^2\le S_G$. For $D$ use (22) within $h$ and the column norm (21) farther away. Enlarge the chart for bounded radii if necessary. Kernel norms include spin.
+
+\head{The linear term}
+For $t\ge b$, the corresponding squared integral for $\Pi$ costs $O(h^{-1})$, that for $F,D$ together costs $O(h^{-1}\alpha)$. Thus the mixed term is $O(\sqrt{\lambda_R})$. On $t<b$, \cite[\S4]{P} gives
+$|\Pi(x,y)|\lesssim h^{-3}(1+t/h)^{-2}$ from the direct and returning amplitudes. For bounded $R$ use (17). Hence $T(x,y)=h\Pi(x,y)\one_{\{t<b\}}/t$ has row $L^1$ norm at most $CL$ and row $L^2$ norm at most $Ch^{-3/2}$ on the chart. The mixed term with $D$ costs $C h^{-2}w L^2$ by (22).
+
+Use duality with any multiplier $|\varphi|\le\chi$. To bound $h|\Tr\varphi T F|$, split between $T,F$ at the initial and dyadic bands of $|\mathcal K|$ through one. By (21) and the row bound, for a band $U$ of label $s$ one has
+\[
+ \|\chi T U\|_2\lesssim\sup_{x\in\supp\chi}\int |T(x,y)|\,\|U\delta_y\|\dd y
+       \lesssim L\sqrt{h^{-3}s} .
+\] For the initial band pair with $\|F\chi\|_2$, for each dyadic band with $\sqrt{C\mathcal E/s}$. Above one use the row $L^2$ bound and $\sqrt{C\mathcal E}$. With the factor $h$, each band costs $O(L\lambda_R)$. Summing proves (20). \sq
+\topic{apply}{10. Consequences for successive minimizers}
+Put $p_*=2/9+2\sigma/3$. Sum (20) on dyadic charts through $Z^p$, $0\le p\le p_*$. The bound is $C L^2 Z^{-3(p_*-p)/8}$. Together with (2) this proves
+\[
+ \int_{B_{Z^p}}|\dP-d_\Pi|\lesssim Z^{-\delta}
+                 \qquad (0\le p<p_*\text{ fixed}).
+\]
+The estimate holds also with $d_\Pi$ replaced by $d_G$ for any one-body kinetic minimizer at $n$. In particular (1) follows if the Thomas--Fermi budget in (16) has any fixed positive saving. For $\sigma=0$ the absolute bound (2) reaches $Z^{2/9}$ with $d_\gamma$ on the right.
+
+\head{Sharp radial integrals at the endpoint}
+Here one can use the weaker energy bound from \cite{B}. By Theorem 1 there in class II and \cite[Theorem 1]{F} for the physical $G_0$, uniformly through $R_*$,
+\begin{align*}
+ \left|\int_{B_R}(d_\gamma-d_\Pi)\right|
+ &\lesssim L^3\left(Z^{-1/12}R^{1/8}
+       +Z^{-1/6}R^{1/2}+ Z^{-2/3}R^{3/2}\right).
+\end{align*}
+Since $p_*\le7/27$ every term saves a power. By (2) and the pure Coulomb integral of \cite{P}, for $1\le R\le R_*$,
+\[
+ \int_{B_R}\dP=\frac7{24\pi^2}\log R+C_{\rm H}
+        + O(R^{-1/2}+Z^{-\delta}).
+\]
+Thus already with $\sigma=0$ in (16) the inner contribution is
+\[
+ \boxed{\displaystyle
+ \int_{B_{Z^{2/9}}}\dP=\frac7{108\pi^2}\log Z+C_{\rm H}+O(Z^{-\delta}).}
+\]
+
+\head{Limits}
+The coefficient above belongs to the indicated ball for the positive exchange magnitude. The exterior, the full coefficient and pointwise pair behavior are not addressed. A particle and hole energy bound alone has not been shown to imply (11). Neither has the minimizing pair law been identified with the interacting pair law at physical coupling.
+\topic{tests}{11. Verification}
+Run \texttt{python -I -B check\_successive.py} with NumPy installed. The exact checks use rational arithmetic for the exponents, the constants of Lemmas 1 and 5, the two groups of Section 3 and the two ball integrals in (9). A second test constructs finite number-conserving many-fermion states, including coherent superpositions with complex coefficients. It computes one- and two-position data independently of the variance identity, changes the one-body basis and compares the full and active formulas. It uses indicators and fractional weights.
+
+\head{Independent exterior-power calculation}
+The state is sampled in a basis with optional full and empty orbitals. The position amplitudes are evaluated by minors of a complex unitary and give the ordered pair counts directly. Independently, annihilation gives the one-body matrix, its natural orbitals and the compressed observables. For (19) the program applies two creation operators successively in the full exterior space before passing to the Gram matrix of the resulting array. This permits verification of normal ordering even when the active projection is smaller than the initial space.
+
+The test includes a single energy group and three groups in random complex bases. In the latter case the energy projections and occupation projections need not commute. All runs check the bounds for the individual ordered terms as well as their sums.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity checked & Count\\
+\midrule
+Fixed-particle ensembles & 56\\
+Spatial weights with choice of compression & 896\\
+Ordered pairs of energy groups & 7,168\\
+Nonzero mixed blocks requiring the reversed order & 1,944\\
+Nonzero two-hole contributions & 556\\
+Scalar or array identities at absolute tolerance $4\cdot10^{-10}$ & 5,096\\
+Exact group examples through group size 4,096 & 15\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite examples test identities. They cannot certify the continuum hypotheses or justify taking an atomic limit. The quantitative active-space bound (11) is the principal remaining dependency. The budget (16) for a positive exponent requires separate review.
+\topic{refs}{Sources and reading guide}
+The cited works are unrefereed research manuscripts. Source links use fixed Git revisions. The analytic estimates from these sources are inputs to the conditional theorem.
+\head{How to audit the proof}
+Start with Lemma 5 on pages 13--14. Its two uses of anticommutation explain why the highest band can be assigned a trace only on $H$. Check the product integral and the endpoint identity $eR_*^{3/2}=1$ on page 15. Proposition 3 then transfers a bound for whole balls to a spatially localized comparison. For the actual minimizing ensemble the sign argument on page 10 is needed in addition to the ball estimates.
+
+For the absolute estimate (1), check the energy exponent for the chosen screening potential before applying (20). For the sharp integral on page 19 the earlier class II estimate suffices. The difference is relevant if only the coarse energy bound has been established.
+
+\begingroup\small
+\begin{thebibliography}{B}
+\setlength\itemsep{4pt}
+\bibitem[N]{N} J.~Qiu, \emph{The ensemble correction without spherical averaging}, 20 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Nonradial-Exchange.tex}{Working source}, especially \S\S5, 9--13. Its analytic inputs include the energy and local spectral estimates of the \href{https://doi.org/10.5281/zenodo.25314882}{17 December preprint}.
+\bibitem[D]{D} J.~Qiu, \emph{Spatial exchange at fixed interacting density}, 20 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Local-Exchange.tex}{Working source}, \S\S2--3 for the previous core comparison.
+\bibitem[P]{P} J.~Qiu, \emph{Pointwise exchange of the filled Coulomb spectrum}, 28 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/95bb68678a484bccb645479eed8073e21f8a9c98/research/2026-12-28/Pointwise-Coulomb-Exchange.tex}{Working source}, \S\S1, 4 and 13.
+\bibitem[F]{F} J.~Qiu, \emph{Fermi-surface cancellation on growing nuclear shells}, 28 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/95bb68678a484bccb645479eed8073e21f8a9c98/research/2026-12-28/Fermi-Surface-Transfer.tex}{Working source}, Theorem 1 and \S3.
+\bibitem[B]{B} J.~Qiu, \emph{Fixed-density exchange on growing nuclear balls}, 28 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/b78fd46454a958038a37f6981db47534bcb64565/research/2026-12-28/bridge/Constrained-Nuclear-Bridge.tex}{Working source}, \S\S1--3 and 11. The Coulomb range suffices throughout.
+\end{thebibliography}
+\endgroup
+\end{document}

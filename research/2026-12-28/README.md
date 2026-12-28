@@ -6,6 +6,8 @@
 
 **第五篇增补**　[移动库仑阈值](shifted-edges/Shifted-Coulomb-Shells.pdf) · [中文导读](shifted-edges/移动阈值-中文导读.md) · [复算说明](shifted-edges/README.md)。通过主量子数的半整数截断，把纯库仑对数项的适用范围推进到 $Z^{1/2}(1+\log Z)^{-9}$。固定密度的动能极小矩阵适用 Lipschitz 权重和半径平均。满足文中正则条件的标量屏蔽投影还可控制球内绝对误差积分。
 
+**两次极小值下的有序电子对**　[条件性增补](successive-pairs/Successive-Pair-Transfer.pdf) · [中文导读](successive-pairs/有序对与两次极小值.md) · [前提与复算](successive-pairs/README.md)。在先极小化动能、再极小化排斥能的任意系综上，核半径 $Z^{2/9}$ 内的正交换缺陷积分给出 $7\log Z/(108\pi^2)+C_{\rm H}+O(Z^{-\delta})$。此结论依赖此前非径向稿的分数占据轨道估计。在同一半径先取绝对值再积分的比较还用到改进的粒子与空穴能量界。
+
 ## 先读什么
 
 | 文件 | 用途 |

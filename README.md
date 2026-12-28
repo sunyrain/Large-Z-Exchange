@@ -19,6 +19,10 @@ The fourth supplement compares Fock defects throughout a kinetic energy allowanc
 
 The fifth supplement extends the explicit pure Coulomb logarithm to $R_\circ=Z^{1/2}(1+\log Z)^{-9}$. For constrained one-body matrices the estimate controls Lipschitz profiles and a mean absolute error over sharp radii. The stronger absolute integral is proved for scalar spectral projectors with the stated field bounds.
 
+**[Local exchange at the successive constrained minimum](research/2026-12-28/successive-pairs/Successive-Pair-Transfer.pdf)** · [中文导读](research/2026-12-28/successive-pairs/有序对与两次极小值.md) · [Assumptions and checks](research/2026-12-28/successive-pairs/README.md)
+
+This conditional comparison treats the ordered pairs of any ensemble minimizing first kinetic energy and then repulsion at the prescribed density. It gives an inner contribution $7\log Z/(108\pi^2)+C_{\rm H}+O(Z^{-\delta})$ at nuclear radius $Z^{2/9}$. The active-orbital estimates from the December nonradial draft remain essential. The absolute comparison with the hydrogen projector at the same radius also uses its improved particle and hole energy bound.
+
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 
 The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.
