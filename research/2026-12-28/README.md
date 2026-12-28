@@ -28,6 +28,8 @@
 
 **非凸检验**　[有序对与粗糙区域](rough/Rough-Ordered-Pairs.pdf) · [中文导读](rough/README.md)。约化模型密度下，凸集比较误差改进为 $O(Z^{53/54}(1+\log Z)^{5/6})$，同时允许多项式区域和临界平移条件。第 12 节将真实密度下一体比较另推到非凸区域。
 
+**中性原子关联能上界**　[15 页英文工作稿](correlation/Correlation-in-Neutral-Atoms.pdf) · [中文导读与复算](correlation/README.md)。把两次跃迁按能量排序，在球半径积分前保留较窄的谱范围，提出 $0\le E_{\rm HF}-E_Z\lesssim Z(1+\log Z)$。该上界不使用早期下界工作稿。关联能首项常数与真实密度二步有序对的系数 17 仍未确定。
+
 ## 先读什么
 
 | 文件 | 用途 |

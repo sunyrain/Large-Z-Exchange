@@ -1,0 +1,13 @@
+Checks for Correlation-in-Neutral-Atoms.tex
+Fermionic sectors and count tests  24
+Maximum discrepancy in all identities  2.222987e-16
+Maximum filled-core identity discrepancy  2.222987e-16
+Maximum variance discrepancy  2.220446e-16
+Maximum ordering discrepancy  2.080529e-17
+Largest norm of the omitted vector without reordering commutators  3.367580e-02
+Largest absolute real expectation of these commutators  2.092759e-03
+Largest absolute coherence through the middle space  3.305962e-03
+Largest commutator of the matrix and the filled projection  5.324978e-01
+Rational scaling checks  11
+Dyadic time-integral tests  7
+The finite tests do not measure an atomic asymptotic coefficient.

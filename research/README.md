@@ -56,6 +56,10 @@ The proposed one-body comparison with the neutral reference now covers every phy
 
 For the two successive minima at the reduced Hartree–Fock density, the comparison of pairs with their own matrix costs $O(m^{2/3} Z^{53/54}(1+\log Z)^{5/6})$ for measurable sets cut in at most $m$ intervals along almost every line parallel to each coordinate axis. The new bound includes moving convex sets. Section 12 also extends the separate interacting-density one-body estimate. These manuscripts await independent mathematical review.
 
+**[A logarithmic-order upper bound on correlation](2026-12-28/correlation/Correlation-in-Neutral-Atoms.pdf)** · [中文导读与复算](2026-12-28/correlation/README.md)
+
+For a neutral nonrelativistic atom the proposed bound is $0\le E_{\rm HF}-E_Z\le C Z(1+\log Z)$. The proof orders the two transitions by energy before integrating the local count. It also bounds the direct-energy excess of an interacting ground state. The separate lower-bound draft is not an input here. The leading correlation constant and the transfer of $17$ to actual successive pairs at the interacting density remain open. Independent mathematical review is pending.
+
 ## Near-nuclear spectral windows and the Kepler finite part
 
 **Jiangjie Qiu · 25 December 2026** · [Addendum](2026-12-25/Coulomb-Windows-and-Kepler.pdf) · [TeX](2026-12-25/Coulomb-Windows-and-Kepler.tex) · [Proof scope and checks](2026-12-25/README.md)
