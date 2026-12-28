@@ -1,0 +1,1008 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Pointwise exchange of the filled Coulomb spectrum},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={A continuum calculation of the Coulomb contribution to large-Z exchange},
+pdfkeywords={Coulomb projector, exchange, Kepler flow, semiclassical asymptotics},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\quad\textbar\quad Coulomb projector}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.055}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ave}[1]{\left\langle #1\right\rangle}
+\newcommand{\mcal}{\mathcal M}
+\newcommand{\LDA}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cm}{\mathcal C}
+\newcommand{\gi}{\mathfrak g}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ddt}{\partial_t}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ch}{\chi}
+\newcommand{\Om}{\Omega}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\noindent{\LARGE\bfseries\color{navy} Pointwise exchange of the filled Coulomb spectrum\par}
+\smallskip
+\noindent{\large\color{teal} A continuum proof of the Kepler limit and the first oscillatory term\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working addendum for independent review\par}
+\medskip
+\noindent\textbf{Abstract.}
+We evaluate the negative spectral projector of the Coulomb Hamiltonian through its positive-energy complement. The squared kernel gives the positive-time Kepler integral at separated points. Comparing exchange with the local density approximation at the same density removes the diagonal oscillation. A mixed term survives at order \(h\log(1/h)\) after normalization. We transfer the integrated defect on growing balls to screened projectors and to the one-body Fock functional of exact neutral ground-state ensembles. An independent numerical check sums negative-energy shells.
+
+\section{The pointwise statement}
+Let \(H_h=-h^2\Delta/2-1/|x|\) on \(L^2(\R^3)\), with the Friedrichs realization. Use the one-spin projector \(P_h=\one_{\{H_h<0\}}\), \(r=|x|>0\) and
+\begin{equation}\label{defX}
+ X_h(x)=\int_{\R^3}\frac{|P_h(x,y)|^2}{|x-y|}\dd y,\qquad
+ \LDA(q)=\frac34(3/\pi)^{1/3}(2q)^{4/3}.
+\end{equation}
+Thus \(X_h\) is the positive exchange magnitude for two equally filled spins. Both terms in the difference below refer to the same local density \(2P_h(x,x)\).
+
+\begin{theorem}\label{th:main}
+Uniformly for \(r\) in any compact subinterval of \((0,\infty)\), as \(h\downarrow0\),
+\begin{align}
+ h^2[X_h(x)-\LDA(P_h(x,x))]
+ &=\frac{7}{96\pi^3r^3}+o(1),\label{main0}\\
+ &=\frac{7}{96\pi^3r^3}
+ +\frac{3h\log(1/h)}{2\pi^3(2r)^{7/2}}
+       \cos\!\left(\frac{4\sqrt{2r}}h\right)+O(h).\label{main1}
+\end{align}
+\end{theorem}
+
+The first line implies the weighted Coulomb annulus limit (K1) of Chapter B3 in \cite{parent} by integration. Its two summands are \(1/96\) from short distances and \(1/16\) from the two Kepler branches, in units of \(1/(\pi^3r^3)\). For the nuclear Hamiltonian \(H_1\), dilation gives
+\begin{equation}\label{nuclear}
+ X_1(r)-\LDA(P_1(x,x))
+ =\frac{7}{96\pi^3r^3}
+ +\frac{3\log r}{4\pi^3(2r)^{7/2}}\cos(4\sqrt{2r})+O(r^{-7/2})
+ \quad(r\to\infty).
+\end{equation}
+In particular the defect is eventually positive. No effective last zero is given.
+
+\head{Signed radial tail}
+There exists a real \(C_{\rm H}\) such that
+\begin{equation}\label{core}
+ \int_{|x|<B}[X_1(x)-\LDA(P_1(x,x))]\dd x
+  =\frac{7}{24\pi^2}\log B+C_{\rm H}+O(B^{-1/2}).
+\end{equation}
+Indeed the oscillatory tail in \eqref{nuclear} is \(O(B^{-1}\log B)\) by integration by parts in \(\sqrt r\). The remaining tail is absolutely \(O(B^{-1/2})\). At bounded radii \(P_1\) maps into \(H^2\) by Hardy's inequality and the equation on its bounded spectral range. Point evaluation, the kernel Cauchy--Schwarz inequality and the projection identity then bound \(X_1\) uniformly. Taking \(B=R/h^2\) and \(h=Z^{-1/3}\) in \eqref{core} gives the pure Coulomb logarithmic coefficient \(21/(108\pi^2)\) in the normalized magnitude at fixed \(R>0\). The screened contribution is separate.
+
+\smallnote{This working draft is separate from the December 17 manuscript and December 25 addendum. Mathematical review is pending. OpenAI Codex assisted with derivations, code, numerical checks and typesetting. The comparison in Sections 13--15 concerns one-body functionals. The full atomic coefficient \(17/(108\pi^2)\) is outside the claims.}
+
+\head{Proof structure}
+Sections 2--5 establish the exact spectral formula, its two phases and the separated-point measure on compact sets. Sections 6--8 prove \eqref{main0} by a mass comparison, without a uniform approximation at the angular focus. Sections 9--12 refine the argument to \eqref{main1}. The proof uses local smooth functional calculus and stationary phase. It does not assume propagation of the sharp projector in the parent manuscript. Sections 13--15 prove the growing-ball comparison. The last section tests the result against a sum over the other side of the spectrum.
+
+\head{Scaling}
+Dilation \(x=h^2 x'\) gives \(P_h(x,y)=h^{-6}P_1(x',y')\). It suffices throughout to use \(r\) in a fixed compact interval. In \eqref{nuclear} apply \eqref{main1} at unit radius and \(h=r^{-1/2}\). The logarithmic radial integral of the leading term over a factor of two is \(7\log 2/(24\pi^2)\). The pointwise remainder after the leading term is integrable at infinity in the nuclear volume element.
+
+\section{A positive-energy formula for the negative projector}\label{sec:stone}
+Fix \(x\ne0\) and put
+\[
+ s=|y|,\quad t=|x-y|,\quad u=r+s-t,\quad v=r+s+t .
+\]
+The range is \(0\le u\le 2r\le v\). After integrating the azimuth, the measure is
+\begin{equation}\label{geom}
+ \dd y=\frac{\pi s t}{r}\dd u\dd v.
+\end{equation}
+Indeed the spherical polar angle about \(x\) gives \(2\pi s t\dd s\dd t/r\), and the Jacobian from \(u,v\) to \(s,t\) is \(1/2\).
+
+\begin{lemma}[Continuum density]\label{lem:stone}
+For \(E>0\), let \(k_E=\sqrt{2E}\). Define \(A_E\) by the regular solution of
+\begin{equation}\label{ode}
+ h^2 A_E''(w)+(1/w+E/2)A_E(w)=0,\qquad A_E(0)=0,\quad A_E'(0)=1 .
+\end{equation}
+Write \(B_E=A_E'\). The density with respect to energy of the one-spin spectral measure has kernel
+\begin{equation}\label{rho}
+ \rho_h(E;x,y)=
+ \frac{ B_E(u) A_E(v)-A_E(u) B_E(v)}
+      {2\pi h^4 t\, (1-\exp[-2\pi/(hk_E)])}.
+\end{equation}
+The quotient extends to \(t=0\). For fixed \(h\) it has a continuous limit at \(E=0\) on compact sets with \(r>0\).
+\end{lemma}
+
+\begin{proof}
+We check the normalization in the two focal distances of Hostler and Pratt \cite{hostler}. For \(\im z>0\) near the positive real axis set \(k=\sqrt{2z}\) with positive imaginary part and \(\nu=1/(hk)\). Take the outgoing solution
+\[
+ W_z(w)=\Gamma(1-i\nu) W_{i\nu,1/2}(-ikw/h).
+\]
+The Whittaker equation, Wronskian and large-argument expansion in \cite{dlmf} give
+\(B_z W_z-A_z W_z'=1\) and
+\(W_z\sim\Gamma(1-i\nu)e^{ikw/(2h)}(-ikw/h)^{i\nu}\).
+Indeed \(A_z\) is \(M_{i\nu,1/2}(-ikw/h)/(-ik/h)\), with slope one at zero. In particular \(W_z(0)=1\) and \(W'_z=O_z(1+|\log w|)\) near zero.
+
+The resolvent of \(H_h-z\) is
+\begin{equation}\label{resolvent}
+ G_z(x,y)=\frac{N(u,v)}{2\pi h^2 t},\qquad
+ N=B_z(u)W_z(v)-A_z(u)W_z'(v).
+\end{equation}
+For details, with \(b=(r^2+t^2-s^2)/(2rt)\), the Laplacian in \(x\) applied to \(N/t\), then multiplied by \(t\), is
+\[
+ 2(1-b)N_{uu}+2(1+b)N_{vv}+(2/r-2b/t)(N_u+N_v).
+\]
+For \(Q(w)=(1/w+z/2)/h^2\), equation \eqref{ode} gives
+\[
+ N_{uu}=-Q(u)N-Q'(u)A_z(u)W_z(v),\quad
+ N_{vv}=-Q(v)N+Q'(v)A_z(u)W_z(v),
+\]
+and \(N_u+N_v=(Q(v)-Q(u))A_z(u)W_z(v)\). The coefficient of \(A_z W_z\) cancels, and the result is \(-2(z+1/r)N/h^2\). At \(x=y\ne0\) the Wronskian gives the unit source. For \(y\ne0\) the kernel is bounded with bounded first derivatives at the nucleus, so the flux there tends to zero. It decays at infinity for \(\im k>0\). Testing against smooth sources away from zero gives the resolvent by uniqueness. These checks also justify the distributional identity at the polar axes.
+
+At the upper boundary value \(z=E+i0\), the imaginary part of \(W_z\) is a real multiple of \(A_E\), since it vanishes at zero. The multiplier is the conserved flux \(\im(\overline W W')\). At infinity this is
+\[
+ \frac{k_E}{2h}e^{\pi\nu}|\Gamma(1-i\nu)|^2
+     =\frac{\pi}{h^2(1-e^{-2\pi\nu})}.
+\]
+Here \(\nu=1/(hk_E)\). Taking \(\pi^{-1}\im G_{E+i0}\) gives \eqref{rho}. Stone's formula applies first on positive compact energy intervals by the continuous boundary values against compact tests. The regular solution depends smoothly on \(E\) through zero by its power series. Antisymmetry in \(u,v\) removes the apparent singularity in \eqref{rho}. Finally zero is not an eigenvalue. In each spherical channel the regular reduced radial solution at zero is proportional to \(\sqrt r J_{2\ell+1}(\sqrt{8r}/h)\), which is not square integrable at infinity. Exhaustion of the positive axis now gives the stated density up to threshold.
+\end{proof}
+
+\head{Spectral cutoff and order of operations}
+Fix \(0<r_0\le r\le r_1\). Let \(f\in C_c^\infty(\R)\) equal one on \([-M,\epsilon_0]\) and vanish for \(E\ge 2\epsilon_0\), where \(M\) is large and \(\epsilon_0\) small. Locally at the first endpoint,
+\begin{equation}\label{split}
+ P_h(x,y)=f(H_h)(x,y)-\int_0^\infty f(E)\rho_h(E;x,y)\dd E+O(h^\infty).
+\end{equation}
+The remainder has this order in the row \(L^2_y\) norm and pointwise on the annulus near \(x=y\). Formula \eqref{split} is used at fixed \(h\) before any asymptotic expansion of the integral. The omitted negative spectrum lies below \(-M\). The hydrogenic levels \(-1/(2h^2 n^2)\), of multiplicity \(n^2\), give \(O(h^{-3})\) such states. For any normalized one of them, test the equation against a squared cutoff supported where \(M-1/r\ge1\). Each nested cutoff gains a factor \(h\) in local norm, by the gradient error in the test. Interior elliptic estimates then give arbitrary-order decay on our annulus in supremum norm. We use the elementary separation and level calculation in \cite{windows}, Section 4.
+
+\section{Smooth local calculus and a uniform saddle formula}\label{sec:saddle}
+\head{Smooth multipliers}
+Let \(V=-1/|x|\), \(p=|\xi|^2/2+V\). For any fixed smooth compactly supported spectral function \(g\), the kernel of \(g(H_h)\) near our annulus has the local Weyl expansion. Its symbol through order two is
+\begin{equation}\label{weyl}
+ g(p)-\frac{h^2}{8}\Delta V\,g''(p)
+ -\frac{h^2}{24}\left(|\nabla V|^2+\sum V_{ij}\xi_i\xi_j\right)g'''(p).
+\end{equation}
+We use Weyl midpoint quantization with factor \((2\pi h)^{-3}\). In the smooth local extension the unlisted terms after any chosen order are bounded in rapidly decreasing momentum symbol norms to the corresponding power of \(h\). This is the smooth functional calculus of \cite{zworski}. For the coefficients, write \(q=(z-p)^{-1}\). The second resolvent correction in the Weyl product inverse is
+\(-(\Delta V\,q^3+(|\nabla V|^2+\sum V_{ij}\xi_i\xi_j)q^4)/4\).
+Integrating the powers of \(q\) gives \eqref{weyl}. Here \(\Delta V=0\).
+
+We record the localization details needed below. The potential can be extended smoothly with bounded derivatives outside a neighborhood of the annulus. For a nonreal spectral parameter with bounded real part and \(0<|\im z|\le1\), a resolvent has norm at most \(|\im z|^{-1}\). Local interior estimates on a smooth chart give the same bound from \(L^2\) to \(H_h^2\) on smaller charts, where \(H_h^j\) counts derivatives \(h\partial\). The adjoint estimate handles localized inputs in \(H_h^{-2}\). Between separated supports one can insert arbitrarily many nested cutoffs in the chart at the initial point. Each resolvent commutation inserts
+\([H_h,\psi]=-h^2(\nabla\psi\cdot\nabla+\Delta\psi/2)\)
+and another resolvent. Thus for every \(N\) the separated bound \(L^2\to H_h^2\) at that point is \(C_N h^N|\im z|^{-N-1}\). The support at the other end may be unbounded. The extra loss for point evaluation is \(O(h^{-3/2})\).
+
+For near endpoints the geometric resolvent identity with a cutoff equal to one near both points puts a commutator away from both. The smooth and original resolvents on its sides have the preceding separated bounds. For distributional point inputs one first uses the dual bound into \(L^2\) and interior regularity of the homogeneous equation on the commutator support. This gives arbitrary powers of \(h\) between local point evaluations, at a cost polynomial in \(|\im z|^{-1}\). Almost analytic integration gives the asserted local replacement for fixed \(g\), and \(O(h^\infty)\) separated rows. It also gives \(O(h^\infty)\) separated rows for compactly supported \(g_h\) with
+\(\|g_h^{(j)}\|_\infty\le C_j h^{-\alpha j}\), \(0<\alpha<1\).
+Indeed a Taylor extension cut at \(|\im z|\asymp h^\alpha\) has \(\bar\partial\) bounded by \(C_N h^{-\alpha(N+2)}|\im z|^{N+1}\). Integration costs at most \(C_N h^{N-\alpha(N+1)-3/2}\) in row norm. We use this last estimate only at a fixed positive separation.
+
+\head{The critical points}
+Write \(p_E(w)=\sqrt{1/w+E/2}\) and \(S_E(w)=\int_0^w p_E(q)\dd q\).
+Set \(g=h/\sqrt w\) and \(\lambda=Ew\). For \(0\le\lambda\le1/32\) and \(0<g\le1\), the following expansion is uniform,
+\begin{align}
+ A_E(w)&=\frac{h^{3/2}}{\sqrt\pi}\,p_E(w)^{-1/2}
+   \im\!\left[e^{i(S_E(w)/h-\pi/4)}a(g,\lambda)\right],\notag\\
+ B_E(w)&=\frac{h^{1/2}}{\sqrt\pi}\,p_E(w)^{1/2}
+   \re\!\left[e^{i(S_E(w)/h-\pi/4)}b(g,\lambda)\right]. \label{saddle}
+\end{align}
+Both amplitudes have expansions \(1+\sum_{j\ge1}(ig)^j a_j(\lambda)\), with their own smooth real coefficients. After truncation before order \(J\) the error is \(O(g^J)\) with any prescribed finite number of \(\lambda\) derivatives. On compact positive \(w\)-intervals one can take fixed spatial derivatives of the original expansions with a loss of one inverse power of \(h\) per derivative.
+
+To verify this, rescale the regular solution as \(A_E(wq)=w F(q)\). The Laplace transform \(\widehat F(z)=\int_0^\infty e^{-zq/g}F(q)\dd q\) satisfies
+\[
+ g\,\partial_z[(z^2+\lambda/2)\widehat F]=\widehat F,\qquad
+ \widehat F(z)\sim g^2/z^2\quad(z\to+\infty).
+\]
+This follows by multiplying the differential equation by \(q\). For \(\re z>0\) the transform exists, since the real positive energy solutions grow at most polynomially by the decreasing radial energy. Solving the first-order equation and inverting with \(z=i\xi\) gives
+\begin{equation}\label{contour}
+ F(1)=-\frac{g}{2\pi}\int_\Gamma
+ \frac{e^{i\varphi(\xi)/g}}{\xi^2-\lambda/2}\dd\xi,\quad
+ \varphi(\xi)=\xi+\int_{-1/2}^{1/2}\frac{\dd q}{\xi+\sqrt{2\lambda}\,q}.
+\end{equation}
+For \(F'(1)\) multiply the integrand by \(i\xi/g\). The contour runs from left to right on the real line, detouring below the origin on \(|\xi|=1/4\). This is the deformation from a horizontal line in the lower half plane. The differentiated integral at infinity is taken as an oscillatory limit. The vertical ends vanish since the differentiated amplitude is \(O(1/|\xi|)\). All branch points stay inside the detour. On the arc,
+\(\im\varphi=\im\xi(1-\int|\xi+\sqrt{2\lambda}q|^{-2}\dd q)\ge0\).
+The dependence on \(\lambda\) through zero is smooth on this contour by symmetry.
+
+The only critical points are \(\pm p_*=\pm\sqrt{1+\lambda/2}\) with second derivatives \(\pm2p_*\). The positive critical value equals \(S_E(w)/\sqrt w\), by integrating \(p_E\), including at \(\lambda=0\). Away from the two critical regions \(\varphi'=1-(\xi^2-\lambda/2)^{-1}\) is uniformly nonzero. Repeated integration by parts gives arbitrary powers, with cancellation of endpoint terms at the arc junctions. Differentiation in the parameter costs at most one inverse power per derivative before further integrations. Ordinary real stationary phase at the critical points now gives \eqref{saddle}. In particular the positive contribution to \(F(1)\) is
+\(-g^{3/2} e^{i\pi/4}e^{i\varphi(p_*)/g}/(2\sqrt{\pi p_*})\)
+to leading order. The negative one is its conjugate. For exact amplitude representations with finitely many derivatives one may carry the expansion farther and absorb the final real error into the demodulated amplitude. Each parameter derivative in this last step costs at most one further inverse power. This proves the stated uniform remainder convention.
+
+
+\section{Two branches and the local kernel}\label{sec:local}
+Write \(m=r+s\), \(m_0=2r\), \(k=2/\sqrt{m_0}\). The following signs distinguish the short path from the returning path,
+\[
+ \Phi_-(E)=S_E(v)-S_E(u),\qquad
+ \Phi_+(E)=S_E(v)+S_E(u),\qquad
+ T_\pm=\partial_E\Phi_\pm(0)=\frac{v^{3/2}\pm u^{3/2}}6 .
+\]
+In particular \(\Phi_\pm(0)=2(\sqrt v\pm\sqrt u)\). Put
+\[
+ c_-=\tfrac12[(v/u)^{1/4}+(u/v)^{1/4}],\qquad
+ c_+=\tfrac12[(v/u)^{1/4}-(u/v)^{1/4}].
+\]
+At positive energy let \(c_\pm(E)\) denote the replacements with \((v/u)^{1/4}\) changed to \(\sqrt{p_E(u)/p_E(v)}\) and its inverse changed accordingly.
+
+\head{At positive separation}
+On compact subsets of \(u>0,\ v<\infty,\ t>0\), choose \(\epsilon_0\) in \eqref{split} sufficiently small for \eqref{saddle}. The leading pair in \eqref{rho} is
+\begin{equation}\label{dleading}
+ \frac{c_-(E)\sin(\Phi_-(E)/h)-c_+(E)\cos(\Phi_+(E)/h)}
+ {2\pi^2 h^2 t}.
+\end{equation}
+The omitted multiplier \((1-e^{-2\pi/(hk_E)})^{-1}\) differs from one by \(O(h^\infty)\), including fixed derivatives in \(E\) on the indicated interval. Both energy derivatives \(\partial_E\Phi_\pm\) are bounded below on the compact sets. Thus integration by parts at the lower endpoint gives
+\begin{equation}\label{far}
+ h P_h(x,y)=-\frac{1}{2\pi^2 t}
+ \left[\frac{c_-}{T_-}\cos(\Phi_-(0)/h)
+       +\frac{c_+}{T_+}\sin(\Phi_+(0)/h)\right]+O(h).
+\end{equation}
+For the smooth term in \eqref{split} this statement is needed only in local \(L^2_y\). It also holds pointwise if \(s\) stays away from zero. The sign of the second branch uses both the \(-\pi/4\) shift in \eqref{saddle} and the subtraction in \eqref{split}.
+
+\head{Near the diagonal}
+Fix a sufficiently small \(d>0\), with \(2d<r_0/2\). For \(0<t\le2d\), use the variables
+\begin{equation}\label{nearvars}
+ a=(s-r)/t\in[-1,1],\quad m=m_0+at,\quad
+ W=1+at/r,\qquad \dd y=4\pi t^2 W\,\dd t\,\frac{\dd a}2 .
+\end{equation}
+Write \(\ave{\cdot}\) for the mean in \(a\). The azimuth is integrated out. The variable for a physical direction \(n=(y-x)/t\) satisfies
+\(n\cdot x/r=a+(a^2-1)t/(2r)\).
+We use the decomposition
+\begin{equation}\label{DR}
+ h^3 P_h=D+h^2 R+O(h^J)
+\end{equation}
+to any fixed finite order \(J\). The smooth term of \eqref{split} and the difference phase are placed in \(D\). The sum phase gives \(R\). In particular
+\begin{align}
+ R&=-\frac{C_R(t,a)}{2\pi^2}\sin(\Phi_+(0)/h)
+           +h\,b_1(t,a)\cos(\Phi_+(0)/h)+O(h^2),\notag\\
+ C_R&=\frac{c_+}{tT_+}=\frac{3}{2m^{5/2}}+O(t^2),\qquad
+ C_D=\frac{t c_-}{T_-}=\frac{2}{\sqrt m}
+            \left(1+\frac{t^2}{6m^2}+O(t^4)\right). \label{CD}
+\end{align}
+The functions on the right extend smoothly in \(t,a\). In the expansions here \(m=m_0+at\) is left unexpanded. One cancellation used repeatedly below is
+\begin{equation}\label{harmonic}
+ \ave{W C_D^2}=k^2+O(t^4).
+\end{equation}
+Indeed \(W C_D^2/k^2=1+at/m_0+(1/3-a^2)t^2/m_0^2+O(t^3)\), and its average is even.
+
+\begin{lemma}[Direct term at both scales]\label{lem:direct}
+For \(z=t/h\ge1\), and to arbitrary finite order, \(D\) has the representation
+\begin{equation}\label{Dlarge}
+ D=-\frac{1}{2\pi^2 z^2}\re\left\{
+  e^{iz\phi(t,a)}\left[C_D+\sum_{j=1}^{N-1}(i/z)^j A_j(t,a)\right]\right\}
+       +O_N(z^{-2-N}),\qquad \phi=\Phi_-(0)/t .
+\end{equation}
+The \(A_j\) are smooth real functions, \(A_1(0,a)=1\) and \(A_j(0,a)=0\) for \(j\ge2\). After the phase is removed, the amplitude remainder of order \(-N\) has the same order under fixed \(t,a\) derivatives at fixed \(z\), with each \(z\)-derivative improving the order by one. Rapidly decreasing terms can be included in that remainder. These statements concern finite-order approximants to \eqref{DR}, with the independent error \(O(h^J)\) in that formula.
+
+For \(Z=(y-x)/h=zn\), \(z\) bounded, let \(X=(x+y)/2\), \(k_X=\sqrt{-2V(X)}\), and
+\[
+ J_E(X,Z)=\frac{\sin(\sqrt{2(E-V(X))}\,z)}{2\pi^2 z},\quad
+ F(X,z)=\frac{\sin(k_X z)-k_X z\cos(k_X z)}{2\pi^2 z^3}.
+\]
+Define \(Q_X=|\nabla V(X)|^2-\sum V_{ij}(X)\partial_{Z_i}\partial_{Z_j}\).
+Then
+\begin{equation}\label{Dsmall}
+ D= F(X,z)+\frac{h^2}{24}Q_X\,\partial_E^2 J_0(X,Z)+O(h^3),
+\end{equation}
+where \(\partial_E^j J_0\) means evaluation at \(E=0\) after differentiation. The formula extends through \(z=0\).
+\end{lemma}
+
+\begin{proof}
+First truncate \eqref{saddle} to a sufficiently high order, using the same expansions for both arguments. The divided determinant in \eqref{rho} loses at most one additional power of \(h\) at \(t=0\) by the mean value theorem. Before division, its partial sums have difference-phase amplitudes multiplying
+\(\im[e^{i\Phi_-/h}\sum_j (ih)^j d_j(E,m,t)]\).
+Here \(d_0=c_-(E)\), and \(d_j(E,m,-t)=(-1)^j d_j(E,m,t)\) by interchanging \(u,v\). The sum-phase amplitudes are odd in \(t\) at fixed \(m\), hence divisible by \(t\) with smooth quotient. This proves \eqref{CD} by ordinary lower-end integration in \(E\) for the sum phase. The factor \(h\) gained at that endpoint is essential.
+
+For the difference phase let
+\(\psi(E,m,t)=\Phi_-(E)/t\).
+It is smooth and even in \(t\) at fixed \(m\), and \(\partial_E\psi\) is bounded below. Use \(\psi(E)-\psi(0)\) as integration variable and write \(h=t/z\) in the amplitudes. Repeated integration by parts in this new variable proves \eqref{Dlarge}. With the phase at the endpoint factored out the remaining integrals are half-line Fourier transforms of smooth functions of compact support. Differentiating in \(z\) inserts powers of the new variable, proving the stated derivative estimates. At \(t=0\) the only surviving input is \(d_0=1\), \(\psi(E)=\sqrt{k^2+2E}\). The Jacobian in the new variable \(\eta\) is \(k+\eta\) near zero. This gives the asserted values of the coefficients. The smooth multiplier of \eqref{split} has a local Fourier expansion with Schwartz decay in \(z\) to arbitrary finite order. Each coefficient is smooth in \(t,a\). For the last assertion, spherical invariance makes the coefficient a smooth function of \(r,s,n\cdot x/r\). Equivalently, at each order for the radial extension the momentum integral is a finite combination of derivatives of radial Fourier transforms. This avoids a polar-coordinate derivative at \(a=\pm1\).
+
+For the small scale, the direct part of \(h^3\rho_h\) admits a Taylor expansion for \(t=hz\), with smooth coefficients in \(E\) down to zero. This follows directly from the preceding \(d_j\) representation. The prefactor \(1/z\) is harmless since the sine vanishes at zero and each odd coefficient has a factor \(t\). To identify the first coefficients, test in \(E\) against any smooth function supported strictly inside \((0,2\epsilon_0)\). The sum phase has no stationary energy, so its integral is \(O(h^\infty)\). Formula \eqref{weyl} gives the tested direct density through order two. Equivalently its expansion, written at the midpoint, is
+\[
+ J_E(X,Z)+\frac{h^2}{24} Q_X\partial_E^3 J_E(X,Z).
+\]
+Indeed \(J_E\) is the Fourier transform of \(\delta(E-p)\) with factor \((2\pi)^{-3}\). The third energy derivative follows by integration by parts and the minus sign in \eqref{weyl}. Equality of the Taylor coefficients follows by testing all such functions and then continuity at \(E=0\). One can keep \(X,Z\) fixed in this comparison by taking endpoints \(X\pm hZ/2\).
+
+Insert the result in \eqref{split}. The leading integral over negative classical energies is \(F\). The smooth order-two term from \(f(H_h)\) cancels the bulk term from integrating \(f\,\partial_E^3 J_E\) by parts three times. At the lower endpoint \(f(0)=1\), \(f'(0)=f''(0)=0\), leaving \eqref{Dsmall}. The part where \(f\) changes at large negative energies has empty local classical support. This comparison identifies only the direct branch, so no approximation of a discontinuous spectral function by an unproved sharp symbol expansion has entered.
+\end{proof}
+
+\section{The separated-point measure}\label{sec:measure}
+For a radial test of the separation define
+\[
+ \mcal_h[b]=h^2\int |P_h(x,y)|^2 b(t)\dd y .
+\]
+We allow extra restrictions in \(u,v\) where indicated. On compact sets away from \(u=0\) and \(t=0\), with \(v\) bounded, \eqref{far} and \eqref{geom} give the limiting measure
+\begin{equation}\label{class}
+ \mcal[b]=\frac{1}{8\pi^3 r}\int_0^{2r}\!\int_{2r}^\infty
+ \frac{s}{t}\left(\frac{c_-^2}{T_-^2}+\frac{c_+^2}{T_+^2}\right)b(t)
+             \dd v\dd u .
+\end{equation}
+Indeed the squares of the trigonometric functions average to \(1/2\), and the mixed phases are \(4\sqrt v\) and \(4\sqrt u\). Integration by parts in one of the two variables works even with rectangular boundaries. The argument fixes \(x\) throughout.
+
+For the conversion to the original trajectories let \(p=\sqrt{v/(2r)}\), \(q=\pm\sqrt{u/(2r)}\). Use \(q>0\) for the minus phase and \(q<0\) for the plus phase. Then \(p\ge1,\ -1\le q\le1\). With
+\[
+ \tau=p-q,\qquad y_0=(p+q)/2,\qquad
+ D=2\tau y_0,\quad T=2\tau(y_0^2+\tau^2/12)
+\]
+one has \(t=rD,\ s/r=p^2+q^2-1=2y_0^2+\tau^2/2-1\),
+\(T_\pm=r^{3/2} T/\sqrt2\) on the corresponding branch. In \eqref{class} the combined Jacobian is \(16r^2 p|q|\), and the squared amplitude on the signed rectangle is \((p+q)^2/(4p|q|)\). Thus
+\begin{align}
+ \mcal[b]&=\frac1{\pi^3 r^2}
+  \int_0^\infty\int_{|1-\tau/2|}^{1+\tau/2}
+ \frac{(2y_0^2+\tau^2/2-1)D\,b(rD)}
+      {4\tau^4(y_0^2+\tau^2/12)^2}\dd y_0\dd\tau\notag\\
+ &=\frac1{\pi^3 r^2}\,\overline{\int_0^\infty b(rD)\frac{\dd T}{T^2}} .
+ \label{measure}
+\end{align}
+In the last line put \(y_0=\sqrt{1+\mu\tau+\tau^2/4}\). The bar denotes \(\frac12\int_{-1}^1\dd\mu\), and
+\[
+ T=2\tau(1+\mu\tau+\tau^2/3),\quad
+ D=2\tau\sqrt{1+\mu\tau+\tau^2/4},\quad
+ \frac{\dd T}{\dd\tau}=2(1+2\mu\tau+\tau^2).
+\]
+These are precisely positive time and distance on the dimensionless parabolic orbit. The sum over the two quantum phases has already accounted for both signs of \(q\). No further doubling of the time integral is made.
+
+\head{Free normalization}
+Use \(P_h^0(x,y)=h^{-3}F(x,t/h)\). It has diagonal \(h^{-3} k^3/(6\pi^2)\), and polarization of the Fermi ball or direct integration gives
+\[
+ \int |P_h^0(x,y)|^2/t\dd y=\LDA(P_h^0(x,x)).
+\]
+For example, the radial integral uses
+\(\int_0^\infty(\sin x-x\cos x)^2 x^{-5}\dd x=1/4\),
+by integration by parts. Its separated limiting mass is
+\begin{equation}\label{free}
+ \mcal^0[b]=\frac{k^2}{2\pi^3}\int_0^\infty b(t)\frac{\dd t}{t^2}
+ =\frac1{\pi^3 r^2}\int_0^\infty b(rT)\frac{\dd T}{T^2}.
+\end{equation}
+We write \(\mcal_h^0\) for the corresponding quantum mass.
+
+
+\section{The two classical subtractions}\label{sec:kepler}
+For a smooth function \(\ch_d(t)=\ch(t/d)\), let \(\ch\) be one through 1 and decrease to zero by 2. The following difference integrals at the origin mean that the same lower distance cutoff is applied to the two measures before subtraction.
+\begin{lemma}\label{lem:classical}
+The total finite differences are
+\begin{equation}\label{fdiff}
+ (\mcal-\mcal^0)[1]=0,\qquad
+ (\mcal-\mcal^0)[1/t]=\frac{1}{16\pi^3r^3}.
+\end{equation}
+The omitted region \(t<2d\) costs \(O(d^3)\) and \(O(d^2)\), respectively, after angular averaging. The assertions hold also with smooth lower cutoffs.
+\end{lemma}
+
+\begin{proof}
+Near zero, direct substitution of \eqref{nearvars} into \eqref{class} gives
+\begin{equation}\label{cdiff}
+ (\mcal-\mcal^0)[b]=\frac1{2\pi^3}\int b(t)
+ \left[\frac{\ave{W C_D^2}-k^2}{t^2}+t^2\ave{W C_R^2}\right]\dd t
+\end{equation}
+when \(b\) is supported there. This proves the local bounds by \eqref{harmonic}. To evaluate the first total difference in \eqref{fdiff}, impose \(D>\epsilon\). On the first branch the crossing time is \(T_*=\epsilon+\mu\epsilon^2/4+O(\epsilon^3)\) uniformly in \(\mu\). Its averaged inverse is \(1/\epsilon+O(\epsilon)\). On every interval away from zero, the excluded mass tends to zero by domination by \(T^{-2}\), since collisions are negligible in the angular average. This proves the first assertion.
+
+For completeness we recall the distance calculation of \cite{parent,windows}. With \(\omega,e\) unit vectors and \(e\cdot\omega=\mu\), put \(P=\tau\omega/2,\ Q=e+P/|P|^2\), and \(w=|Q|,\ z=e\cdot Q/w\). Before the last inversion,
+\[
+ T=4|P|(|e+P|^2+|P|^2/3),\quad
+ D=4|P|\,|e+P|,\quad T_{|P|}=4|e+2P|^2 .
+\]
+The inverse Jacobian is \(|P|^6\) and \(D=4w/|Q-e|^2\). Thus with \(L=4/\epsilon\),
+\[
+ \overline{\int_{D>\epsilon}\frac{\dd T}{D T^2}}
+ =\int_{-1}^1\int_{w_-}^{w_+}
+ \frac{w}{32}\frac{(1+w^2)^2-4w^2z^2}{(w^2+1/3)^2}\dd w\dd z ,
+ \qquad w_\pm+1/w_\pm=L+2z.
+\]
+Use the smaller and larger roots in that order. On the reference rectangle \(0<w<L\), angular integration gives \(w/16+w/(2(1+3w^2)^2)\), hence the integral is \(L^2/32+1/12+O(L^{-2})\). The lower strip is \(O(L^{-2})\). The upper strip has width \(O(1)\) and integrand \(w/32+O(1/w)\). Its correction tends to
+\[
+ \frac1{64}\int_{-1}^1(4z^2-2)\dd z=-1/48,
+\]
+since \(w_+^2=(L+2z)^2-2-w_-^2\). Subtract \(L^2/32=1/(2\epsilon^2)\) to obtain \(1/16\). Equations \eqref{measure} and \eqref{free} restore the units.
+\end{proof}
+
+\section{Local cancellation at the observation point}\label{sec:contact}
+Let \(G=\nabla V(x)\), \(J=J_0(x,Z)\), \(F=F(x,z)\), and put
+\[
+ \theta=\frac{4\sqrt{m_0}}h,\qquad
+ R_0=-\frac{3}{4\pi^2 m_0^{5/2}} .
+\]
+At \(t=hz\), with \(z\) bounded, \eqref{CD} and \eqref{Dsmall} give
+\begin{align}
+ h^3 P_h(x,x+hzn)
+ &= F+\frac{hz}{2}\partial_n F
+   +h^2\left[\frac{z^2}{8}\partial_n^2F+\frac1{24}Q_x\partial_E^2 J
+       +R_0\sin(\theta+kz\,n\cdot x/r)\right]+O(h^3).
+ \label{contact}
+\end{align}
+Spatial derivatives on \(F\) keep \(z\) fixed. Here \(Q_x\partial_E^2 J\) is evaluated at \(Z=zn\). In particular the diagonal \(q_h=h^3P_h(x,x)\) satisfies
+\begin{equation}\label{diag}
+ q_h=\frac{k^3}{6\pi^2}
+  +h^2\left[-\frac{|G|^2}{48\pi^2k^3}+R_0\sin\theta\right]+O(h^3).
+\end{equation}
+The Hessian part vanishes on angular averaging since \(\Delta V=0\), including at \(Z=0\).
+
+\head{Smooth microscopic cutoff}
+Insert \(\ch(t/(hL))\) in \(h^2(X_h-X_h^0)\), with \(L\) fixed for now. Average over \(n\) with uniform spherical probability. The linear term vanishes. The direct square has second coefficient
+\[
+ \frac{z^2}{24}\Delta_x F^2+\frac{|G|^2}{12}F\,\partial_E^2 J
+ =\frac{|G|^2}{12}\big[z^2(J^2+F\partial_E J)+F\partial_E^2 J\big].
+\]
+In the last step use \(\nabla_x F=-J\nabla V\) and \(\Delta V=0\). The radial weight is \(4\pi z\dd z\) after the \(h^2\) coefficient is selected. Put \(x_0=kz\). The direct limit as \(L\to\infty\) is
+\begin{align}
+ I_{\rm dir}
+ &=\frac{|G|^2}{12\pi^3 k^2}\lim_{L\to\infty}\int_0^\infty
+ \ch(x_0/(kL))\left[-x_0\cos(2x_0)+\sin(2x_0)
+    +\left(\frac{\sin(2x_0)}{2x_0}\right)'\right]\dd x_0\notag\\
+ &=-\frac{|G|^2}{48\pi^3 k^2}.\label{Dloc}
+\end{align}
+The three smoothed integrals tend to \(1/4,1/2,-1\), by integrating by parts. A sharp upper limit on the first integral would fail. The mixed term from \eqref{contact} has angular average proportional to \(\sin(\theta)\sin(kz)/(kz)\). Its multiplier of \(R_0\sin\theta\) tends to
+\begin{equation}\label{mixedlocal}
+ 8\pi\int_0^\infty z F(x,z)\frac{\sin(kz)}{kz}\dd z
+ =\frac{4k}{\pi}\int_0^\infty
+   \frac{(\sin p-p\cos p)\sin p}{p^3}\dd p=\frac{2k}{\pi}.
+\end{equation}
+The last integrand is \(-\tfrac12\,\partial_p((\sin p)/p)^2\), with the derivative acting on the entire square. These limits are uniform in the bounded phase factors.
+
+Since \(\LDA'(k^3/(6\pi^2))=2k/\pi\), \eqref{diag} and \eqref{mixedlocal} cancel the whole returning term at order one. The remaining local difference after subtraction of the LDA change is
+\begin{equation}\label{contactvalue}
+ -\frac{|G|^2}{48\pi^3k^2}+\frac{|G|^2}{24\pi^3k^2}
+   =\frac{1}{96\pi^3r^3}.
+\end{equation}
+For the unweighted row mass the analogous microscopic difference tends to zero due to one extra power of \(h\).
+
+\section{A proof of the leading limit without uniform focal estimates}\label{sec:weak}
+We now justify the intermediate distances and the passage from compact sets to all \(y\). This proof of \eqref{main0} is independent of the sharper estimates in Sections 9--12.
+
+\head{Microscopic range}
+Use \(L=h^{-\sigma}\) for a sufficiently small fixed \(\sigma>0\), and \(b=hL\). The error in \eqref{contact} is \(O(h^3(1+z)^C)\) for \(z\le2L\) with some fixed finite \(C\). Indeed in the direct part the only phase to expand is \(z\psi(E,m,t)\), with uniformly bounded derivatives of \(\psi\). Each fixed derivative costs at most a fixed power of \(1+z\). In the returning term expand \(\Phi_+(0)\) once, with divided remainder \(O(hz^2)\). The smooth multiplier is a finite sum of scaled Fourier transforms and a uniform kernel error. Thus \(h^{-2}\int_0^{2L}z\,O(h^3(1+z)^{C'})\dd z=o(1)\) after fixing \(\sigma\) sufficiently small, including all discarded products. The analogous mass error also vanishes. We may consequently use the limits in Section 7 on this growing range.
+
+\head{Intermediate distances}
+In the weight \(\ch_d-\ch_b\) use \eqref{Dlarge} with \(N\) so large that \(b^{-2}L^{-N}=o(1)\). The oscillatory part of the direct square integrates to \(o(1)\). At fixed \(a\), \(\partial_t\Phi_-(0)\) stays positive for small \(d\), and the amplitudes have bounded derivatives under \(t\partial_t\) after removing \(t^{-3}\) from the normalized exchange integral. Integration by parts on dyadic \(t\)-intervals gives \(O_N(b^{-2} L^{-N})\). The same estimate holds for the free oscillation.
+
+For the nonoscillatory part only even powers of \(h/t\) survive. The constant coefficient differs after averaging from its free value by \(O(t^4)\) by \eqref{harmonic}. All higher coefficients differ by \(O(t^2)\). Indeed each \(A_j\) in \eqref{Dlarge} is even in \(t\) at fixed \(m\), since the factor \(t^\ell d_\ell\) is even there. Averaging with \(W\) preserves evenness after \(m=m_0+at\), and at zero the free coefficients agree. Thus the direct difference costs at most
+\[
+ C\int_b^{2d} t^{-3}\big(t^4+(h/t)^2t^2\big)\dd t+o(1)
+       \lesssim d^2+L^{-2}+o(1).
+\]
+The returning square costs \(O(d^2)\). In the mixed term the phases are \(4\sqrt v\) and \(4\sqrt u\), each with \(a\)-derivative comparable to \(t\). Integration once in \(a\), retaining the two endpoints, costs \(O(h/t)\) times the absolute estimate \(C\,\dd t/t\). The error \(O(h)\) after the first returning term costs \(O(h|\log b|)\). Hence the mixed term is \(o(1)\). For row mass all these bounds gain an extra factor \(t\) in the integrals.
+
+\head{No defect at the focus or at infinity}
+Work first at any fixed small \(d\). Projection gives \(\mcal_h[1]=h^{-1}q_h\), with the same formula for the frozen ball. Consequently their full mass difference is \(O(h)\). The preceding near estimates, together with \eqref{free}, show
+\begin{equation}\label{tight}
+ \limsup_{h\to0}\left|
+      \mcal_h[1-\ch_d]-\mcal[1-\ch_d]\right|\le C d^3 ,
+\end{equation}
+using \eqref{fdiff} and \eqref{cdiff}. To see that no mass is lost on any fixed separated region, take a nonnegative compact cutoff in \(u>0,\ v<\infty\) multiplying \(1-\ch_d\). There is convergence on that compact set by \eqref{far}. Subtract this compact part from \eqref{tight} and exhaust the rectangle. The remaining quantum mass has upper limit at most \(C d^3\) plus the remaining classical mass. The latter tends to zero by \eqref{measure}. These exhaustions can be uniform in \(r\) by the signed rectangle in Section 5. For a bounded weight supported on \(t\ge d_0>0\), choose \(2d<d_0\), apply this estimate and let \(d\) decrease to zero. This proves convergence for the separated weights used here, in particular \((1-\ch_{d_0})/t\).
+
+Finally subtract the entire frozen exchange and its identical LDA. The microscopic and intermediate estimates give \eqref{contactvalue} up to \(O(d_0^2)+o(1)\), and the separated difference converges. Let \(d_0\downarrow0\) and use \eqref{fdiff}. The sum \(1/96+1/16=7/96\) proves \eqref{main0}.
+
+
+\section{A fixed near region to first order}\label{sec:optical}
+We now prove the finer expansion. In all that follows \(d\) is fixed and small. The classical difference in \eqref{cdiff} is kept in full. The weights below are exchange for \(\ell=0\) and row mass for \(\ell=1\).
+
+\begin{lemma}\label{lem:fixed}
+Write \(D^0=F(x,t/h)\). Then
+\begin{align}
+ &4\pi h^{-4}\int_0^\infty \ch_d(t)t^{1+\ell}
+       \left[\ave{W D^2}-(D^0)^2\right]\dd t \notag\\
+ &\qquad =\frac{1}{2\pi^3}\int_0^\infty\ch_d(t)t^{\ell-3}
+     \left(\ave{W C_D^2}-k^2\right)\dd t
+      +\one_{\{\ell=0\}} I_{\rm dir}+O_d(h),\label{reg}
+\end{align}
+where \(I_{\rm dir}\) is \eqref{Dloc}. For the returning square,
+\begin{equation}\label{regR}
+ 4\pi\int_0^\infty \ch_d(t)t^{1+\ell}\ave{W R^2}\dd t
+ =\frac{1}{2\pi^3}\int_0^\infty \ch_d(t)t^{1+\ell}\ave{W C_R^2}\dd t+O_d(h).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Formula \eqref{regR} follows from \eqref{CD}. For its oscillatory term use \(\partial_a\Phi_+(0)\asymp t\), gaining \(\min(1,h/t)\).
+
+For \eqref{reg} let \(\rho(z)\) be smooth, zero near zero and one for \(z\ge2\). Subtract from the direct square its leading nonoscillatory term
+\[
+ N(t,a)=\rho(t/h)\frac{C_D^2}{8\pi^4(t/h)^4}
+\]
+and likewise from the free square with \(C_D\) replaced by \(k\). Their contribution is exactly the first integral on the right of \eqref{reg} up to \(O(h^{2+\ell})\) by \eqref{harmonic}. We may use arbitrarily accurate finite-order approximants throughout. For example an \(O(h^8)\) uniform error in \eqref{DR} costs \(O(h^4)\) in \eqref{reg} since the scaled terms are bounded.
+
+\head{Straightening the phase}
+Make the change of variable
+\[
+ l=\frac{\Phi_-(0)}k=\sqrt{m_0}\,(\sqrt v-\sqrt u),\qquad z=l/h.
+\]
+It is smooth in \(t,a\), with derivative 1 at \(t=0\) and positive derivative throughout the chosen neighborhood. Write \(t=t(l,a)\), \(\sigma=t/l\), and extend cut-off amplitudes by zero. The free integral keeps \(l=t\). The residual left side after subtracting \(N\) and its free analogue is
+\[
+ 4\pi h^{\ell-2}\int_0^\infty z^{1+\ell} U_\ell(hz,z)\dd z,
+\]
+where
+\[
+ U_\ell(l,z)=\ave{\ch_d(t)\,W\sigma^{1+\ell} t_l(D^2-N)}
+   -\ch_d(l)\left[F(x,z)^2-\rho(z)\frac{k^2}{8\pi^4 z^4}\right].
+\]
+In the first term \(h=l/z,\ t/h=\sigma z\). At \(l=0\) the direct kernel is \(F(x,z)\) and its first variation after averaging is zero. Indeed \eqref{Dsmall} at every fixed \(z\) shows that the first change in \(F\) is odd in \(a\). The first changes of \(\sigma,t_l,W,C_D\) are also odd. Thus
+\(U_\ell(0,z)=\partial_l U_\ell(0,z)=0\).
+For bounded \(z\) all Taylor estimates in \(h\) follow from \eqref{contact} and the smooth coordinate change, using only the direct branch.
+
+For \(z\ge1\) we have the decomposition
+\begin{equation}\label{symbol}
+ U_\ell(l,z)=z^{-6} B(l,z)
+       +z^{-4}\re\left(e^{2ikz} A(l,z)\right),\qquad
+ |\partial_l^j\partial_z^q(A,B)|\le C_{j,q}z^{-q}.
+\end{equation}
+Only \(j\le5,\ q\le2\) are needed. The phase in \eqref{Dlarge} is now \(kz\). After removal of \(N\) the nonoscillatory square gains two powers because the first correction to a real amplitude is imaginary. The compact range where \(\rho\ne1\) causes no change in these estimates. More precisely, first make the finite stationary phase and smooth calculus approximations before integrating in energy. The difference-phase amplitudes are finite polynomials in \(h=t/(t/h)\) multiplying smooth energy functions. Their demodulated Fourier integrals obey all the displayed estimates by the argument following \eqref{Dlarge}. No differentiated bound for a bare uniform \(O(h^8)\) error is needed.
+
+\head{Controlling the Taylor remainder}
+For exchange keep the Taylor terms through degree two in \(l\) at zero. Only the quadratic term of \(U_0\) contributes. For mass keep through degree one, both terms being zero. In either case Taylor's integral remainder in \eqref{symbol} has the factor \(l^{3-\ell}\). The nonoscillatory remainder in the normalized integral is bounded by \(C h\int_1^\infty z^{-2}\dd z\). The oscillatory remainder has the form
+\[
+ h\int_1^\infty e^{2ikz} B_h(z)\dd z,\qquad
+ |\partial_z^j B_h(z)|\le C z^{-j},\quad 0\le j\le2 .
+\]
+Indeed \(B_h\) is an average of \(l\)-derivatives evaluated at \(\lambda h z\), \(0\le\lambda\le1\), with bounded Taylor weights. On their support \(\lambda h\lesssim1/z\). For each fixed \(h\), \(B_h(z)\to0\) at infinity by dominated convergence in \(\lambda\). Two integrations by parts give \(O(h)\). The bounded range gives the same order. The retained quadratic integral converges with nonoscillatory order \(z^{-3}\) and oscillatory order \(z^{-1}\) after multiplication by the radial weight.
+
+\head{Identifying the coefficient in physical variables}
+Insert a test cutoff \(\ch(t/(hL))\) in both original residual integrals and take \(h\downarrow0\) first with \(L\) fixed. In optical variables this cutoff becomes \(\ch(\sigma z/L)\) or \(\ch(z/L)\) for the free term. Derivatives falling on it in the quadratic coefficient have support \(z\asymp L\), are bounded, and have \(z\)-derivatives of order \(O(L^{-1})\). In \eqref{symbol} their integrated contributions are \(O(L^{-2})\) for the nonoscillatory terms and \(O(L^{-1})\) for the oscillatory ones, by one integration by parts. The same bounds apply to the discarded tails. These estimates hold for each separate residual square because its leading nonoscillatory term has already been removed. Consequently the coefficient is the \(L\to\infty\) limit of the microscopic physical-variable calculation. The difference of the two \(N\) terms there tends to zero by \eqref{harmonic}. The answer is exactly \eqref{Dloc}. This proves \eqref{reg}.
+\end{proof}
+
+
+\section{The angular endpoints of the mixed term}\label{sec:mixed}
+\begin{lemma}\label{lem:mixed}
+The mixed contribution to normalized exchange on the fixed near region is
+\begin{align}
+ 8\pi h^{-2}\int_0^\infty t\ch_d(t)\ave{W D R}\dd t
+  &=\frac{2k}{\pi}R_0\sin\theta
+  +\frac{3 h\log(1/h)}{2\pi^3 m_0^{7/2}}\cos\theta+O_d(h).
+ \label{log}
+\end{align}
+With one additional \(t\) in the integrand the bound is \(O_d(h\log(1/h))\).
+\end{lemma}
+\begin{proof}
+Return to \(z=t/h\). The model obtained by freezing the coefficients at zero is \(F(x,z)R_0\sin(\theta+kza)\), with \(W\) frozen at one. Its integral without the cutoff is \eqref{mixedlocal} times \(R_0\sin\theta\). Inserting \(\ch_d(hz)\) costs \(O(h)\), since angular averaging supplies another inverse power of \(z\). At bounded \(z\) the actual and frozen integrals differ by \(O(h)\).
+
+On \(z\ge1\) keep the first two returning terms of \eqref{CD}. The error costs \(O(h^2\log(1/h))\) by \eqref{Dlarge}. Set
+\[
+ g_\pm(t,a)=4\,\frac{\sqrt{m_0+(a\pm1)t}-\sqrt{m_0}}{t},
+ \qquad g_\pm(0,a)=k(a\pm1).
+\]
+By multiplying the difference and sum phases, the actual integral on \(z\ge1\) is, up to \(O(h)\),
+\begin{equation}\label{angular}
+ \frac{1}{2\pi^3}\im\!\left[
+ e^{i\theta}\sum_{\pm}\int_1^\infty\frac{\ch_d(hz)}z
+   \int_{-1}^1 e^{iz g_\pm(hz,a)} B_\pm(hz,a,z)\dd a\,\dd z
+ \right],
+\end{equation}
+where
+\[
+ B_\pm(t,a,z)=B(t,a)+O(z^{-1}),\qquad B=W C_D C_R .
+\]
+The errors have the same order under the fixed \(t,a\) derivatives below and gain \(z^{-1}\) per \(z\)-derivative at fixed \(t\). Indeed \(h=t/z\) in the second returning term. Formula \eqref{Dlarge} gives such amplitudes by multiplying its complex exponential with each returning exponential and using conjugacy. The leading sign follows from \(\cos\alpha\sin\beta=(\sin(\beta+\alpha)+\sin(\beta-\alpha))/2\). At \(t=0\) these same amplitudes and phases give the full frozen integrand, since the unexpanded direct term there is \(F(x,z)\). Rapidly decreasing terms from the smooth kernel may be retained in the amplitudes.
+
+For the plus phase the fixed endpoint of zero phase is \(a=-1\). For the minus phase it is \(a=1\). At both, \(\partial_a g_\pm=k\). Separate a small neighborhood of zero in the phase variable \(b=g_\pm\), using a common smooth cutoff equal to one near zero. On each such interval change the inner integral from \(a\) to \(b\). Subtract the frozen integral in these same coordinates. The resulting amplitude difference has two \(b\)-derivatives bounded by \(Ct\) by smoothness. The endpoint amplitudes include the inverse Jacobian \(1/k\). Two integrations by parts in \(b\) therefore give the sum of the two inner differences in the form
+\begin{equation}\label{boundary}
+ \frac{i}{kz}\big[B(t,-1)-B(t,1)\big]+O(t/z^2).
+\end{equation}
+The frozen leading terms cancel between the two endpoints. The \(O(z^{-1})\) part of the symbol changes by \(O(t/z)\), which explains the order of the remainder in \eqref{boundary}. The change in the angular measure \(W\) has been retained.
+
+On the complement of these neighborhoods, interpolate between \(t=0\) and \(t=hz\) by \(t=\lambda hz\), \(0\le\lambda\le1\). The derivative in \(\lambda\), including the factor \(1/z\) in \eqref{angular}, has amplitude \(O(h(1+z))\), with \(j\)-th \(z\)-derivative \(O(h z^{1-j})\) for \(z\ge1\). This uses the symbol estimates at fixed \(t\) and the support of \(\ch_d(hz)\). The derivative in \(z\) of \(z g_\pm(\lambda hz,a)\) is \(g_\pm+t\partial_tg_\pm\), bounded away from zero here for \(d\) small. Derivatives of its reciprocal are \(O_j(z^{-j})\). Three integrations by parts in \(z\), with the boundary terms at 1 retained, give \(O_d(h)\). This controls the moving endpoints.
+
+Finally \eqref{CD} gives
+\[
+ B(t,a)=\frac{3}{m_0^3}\left(1-\frac{at}{m_0}\right)+O(t^2).
+\]
+Thus the leading term of \eqref{boundary} is \(6it/(kz m_0^4)\) up to \(O(t^2/z+t/z^2)\). These errors integrate to \(O(h)\) in \eqref{angular}. The leading integral uses
+\(\int_1^\infty\ch_d(hz)\dd z/z=\log(1/h)+O_d(1)\).
+Since \(k=2/\sqrt{m_0}\), this gives \eqref{log}. The mass estimate follows by one angular integration by parts in \eqref{angular} with the extra factor \(hz\), including both endpoints.
+\end{proof}
+
+Combining \eqref{reg}, \eqref{regR}, \eqref{log} and \eqref{diag} proves
+\begin{align}
+ &(\mcal_h-\mcal_h^0)[\ch_d/t]
+  -h^{-2}\big(\LDA(q_h)-\LDA(k^3/(6\pi^2))\big)
+  \notag\\
+ &\qquad=(\mcal-\mcal^0)[\ch_d/t]+\frac1{96\pi^3r^3}
+ +\frac{3h\log(1/h)}{2\pi^3m_0^{7/2}}\cos\theta+O_d(h),\label{fixednear}\\
+ &(\mcal_h-\mcal_h^0)[\ch_d]
+ =(\mcal-\mcal^0)[\ch_d]+O_d(h\log(1/h)).\label{fixedmass}
+\end{align}
+The mass identity for the full projector and \eqref{fdiff} now imply
+\begin{equation}\label{farbudget}
+ \mcal_h[1-\ch_d]=\mcal[1-\ch_d]+O_d(h\log(1/h)).
+\end{equation}
+The free separated row differs from its limiting value by \(O_d(h)\), directly from the sine and cosine formula for \(F\).
+
+
+\section{Uniform separated estimates at two moving scales}\label{sec:uniform}
+Set
+\[
+ e_h=h^{9/20},\qquad V_h=h^{-5/12}.
+\]
+The choice ensures \(e_h V_h\to0\), while \(V_h^{-5/2}=o(h)\). We work with the fixed cutoff \(1-\ch_d\). We will need estimates uniform for \(0\le u\le 2r\), \(2r\le v\le V_h\), \(t\ge d\).
+
+In the positive integral of \eqref{split} replace \(f(E)\) by \(\ch(E/e_h)\). Their difference extended by zero to negative energies is smooth, supported in a fixed compact interval and has derivatives \(O_j(e_h^{-j})\). The separated-row estimate of Section 3 with \(\alpha=9/20\) makes this replacement an \(O(h^\infty)\) error in \(L^2_y\). The entire smooth term of \eqref{split} may also be discarded there. Squaring against either bounded weight below still costs \(O(h^\infty)\), since the full row has norm \(O(h^{-3/2})\) by \eqref{diag}. In the next estimates \(P_h^*\) denotes only the negative of this shortened continuum integral. Thus the ensuing pointwise bounds are on an explicitly defined kernel.
+
+Put \(w=\sqrt u\), \(p=\sqrt v\) in this section, and let
+\[
+ A_*=\frac{1}{t v^{3/2}}\left(\frac vu\right)^{1/4},\qquad
+ \delta=\frac{2(p-w)}h,\quad \sigma=\frac{2(p+w)}h .
+\]
+Here \(\delta\) denotes a phase. We claim that on \(h\le w\le\sqrt{2r}\),
+\begin{align}
+ h P_h^*&=-\frac{1}{2\pi^2t}
+   \left(\frac{c_-}{T_-}\cos\delta+\frac{c_+}{T_+}\sin\sigma\right)
+  \notag\\
+ &\hspace{1em}+A_*\,\frac h w
+       \left(b_-(w,p)\sin\delta+b_+(w,p)\cos\sigma\right)
+       +O_d\!\left(A_*\,\frac{h^2}{w^2}\right).\label{uniform}
+\end{align}
+After division by \(A_*\) the two leading coefficients are smooth bounded functions of \(w/p\) with bounded derivatives in that variable, as are \(b_\pm\). The constant in these assertions may depend on \(d,r_0,r_1\). In particular the first correction to each branch is in phase quadrature with that branch. On \(0\le w<h\),
+\begin{equation}\label{focus}
+ |hP_h^*|\lesssim_d t^{-1}v^{-3/2}(v/h^2)^{1/4}.
+\end{equation}
+
+\begin{proof}
+We spell out the two parameter estimates. In \eqref{saddle}, throughout the shortened integration, \(Ev\le2e_hV_h\le1/32\) for sufficiently small \(h\). On \(u\ge h^2\) the two small parameters are \(h/p,h/w\le1\). With \(\xi=Ev\), the leading amplitudes of the determinant, after taking out \(h^2(v/u)^{1/4}/\pi\), are smooth functions of \(w/p,\xi\). Their next terms have a factor \(ih/w\) times real smooth functions, by \eqref{saddle} and \(h/p=(h/w)(w/p)\). Their errors and any fixed number of \(\xi\)-derivatives are bounded by \(C(h/w)^2\). This uses the differentiable remainder convention of that formula, even at \(w=h\). The exponentially small normalizing correction in \eqref{rho} may be absorbed.
+
+The phase divided by \(h\) is \((p/h)\varphi_\pm(\xi,w/p)\), with
+\[
+ \varphi_\pm(\xi,z)=s_0(\xi)\pm z s_0(z^2\xi),
+ \qquad s_0(\xi)=\int_0^1\sqrt{1/q+\xi/2}\dd q .
+\]
+The parameter \(z=w/p\) satisfies \(z\le z_d<1\) since \(t\ge d\) and \(u\le2r_1\). Both derivatives \(\partial_\xi\varphi_\pm\) have positive lower bounds since \(s_0'(0)=1/6\). All fixed derivatives are bounded. After the phase change \(\eta=\varphi_\pm(\xi,z)-\varphi_\pm(0,z)\), let \(L=p/h,\ c=e_h v\). The transformed amplitudes \(F(\eta)\) have uniformly bounded jets at zero, since the cutoff is constant there. Their order-\(j\) derivatives have \(L^1\) norm \(O_d(c^{1-j})\) for any required finite \(j\). Five integrations by parts give
+\[
+ \int_0^\infty e^{iL\eta}F(\eta)\dd\eta
+ =\frac{i}{L}\left(F(0)+\frac iL F'(0)
+    +O_d\big(L^{-2}+(Lc)^{-4}\big)\right).
+\]
+Indeed the retained boundary terms after the first two are \(O_d(L^{-3})\) and the integral remainder is \(O_d(L^{-5}c^{-4})\). Here \(L c\gtrsim h^{-11/20}\), so the relative error is \(O_d(h^2)\), also \(O_d((h/w)^2)\). This integration uses \(\dd E=\dd\xi/v\), giving the factor \(h/v^{3/2}\). The endpoint coefficients recover \eqref{far}. The first correction from the integration also has a relative factor \(i h/p\). This proves the quadrature and coefficient statements of \eqref{uniform}. Terms where a first-order amplitude enters the differentiated endpoint correction cost \(O_d((h/w)^2)\).
+
+For \(u\le h^2\), the Volterra form of \eqref{ode} after scaling by \(u\) gives \(|A_E(u)|\lesssim u,\ |B_E(u)|\lesssim1\) with the same bounds after fixed \(\xi\)-derivatives. In fact the rescaled regular solution \(F(q)=A_E(uq)/u\) satisfies
+\[
+ F(q)=q-\frac u{h^2}\int_0^q(q-b)(1/b+Eu/2)F(b)\dd b .
+\]
+On \(0\le q\le1\) iteration on \(F(q)/q\) has a bounded triangular kernel, and \(Eu=\xi u/v\). Keep only the larger argument in \eqref{saddle}. Before energy integration the determinant is bounded by \(C h^{3/2}v^{1/4}\) after factoring out the oscillations of that argument, with corresponding derivative bounds. The same endpoint estimate for the large phase gives \eqref{focus}.
+\end{proof}
+
+\section{The focus, large distances and the sharp remainder}\label{sec:tail}
+For \(b=1-\ch_d\) or \(b=(1-\ch_d)/t\) write \([b;v\le V_h]\) for restriction to the indicated rectangle. We show
+\begin{equation}\label{rectangle}
+ \mcal_h[b;v\le V_h]=\mcal[b;v\le V_h]+O_d(h).
+\end{equation}
+In the region \(u<h^2\), \eqref{focus} and \eqref{geom} bound the normalized integrand in \(\dd u\dd v\) by \(C_d h^{-1}v^{-5/2}\). The classical bound there is \(C_d u^{-1/2}v^{-5/2}\). Each integrates to \(O_d(h)\).
+
+For \(u\ge h^2\), after \(u=w^2\) the squared factor \(A_*^2\) including the measure in \eqref{geom} is exactly
+\[
+ \frac{2\pi}{r}\,\frac{s}{t}\,v^{-5/2}\dd w\dd v.
+\]
+On \(t\ge d\), \(s/t\) is bounded. The coefficients from \eqref{uniform}, the cutoff weights and \(s/t\) have bounded first \(w\)-derivatives. In \(p=\sqrt v\) their derivatives are \(O_d(1/p)\). Indeed \(v-u\gtrsim_d v\), and the ratios are smooth in \(w/p\) with \(r/v\) bounded. Consequently every squared or remainder term with relative factor \(O((h/w)^2)\) contributes \(O_d(h)\), by integration in \(w\).
+
+In the leading square the nonoscillatory part is precisely \eqref{class}. All other phases are \(4(p\pm w)/h,\ 4w/h,\ 4p/h\) up to sign. The first two groups cost \(O_d(h)\) by one integration in \(w\) and the last by one integration in \(p\), including boundary terms. For the first-order correction the phase quadrature in \eqref{uniform} leaves only these oscillating phases. If the phase involves \(w\), the extra \(h/w\) is bounded and has uniformly bounded total variation on \([h,\sqrt{2r}]\). Thus one integration still costs \(O_d(h)\). For phase \(4p/h\) the bound is \(O_d(h^2\log(1/h))\) after integration in \(p\) first. This is where a mere absolute bound \(O(h/w)\) would allow an unwanted logarithm. We have proved \eqref{rectangle}.
+
+The classical mass outside the rectangle is \(O_d(V_h^{-3/2})\) by the same integrable majorant. Apply \eqref{farbudget} and \eqref{rectangle} first for the mass. By positivity, the quantum mass at \(v>V_h\) is at most
+\[
+ C_d\left(V_h^{-3/2}+h\log(1/h)\right).
+\]
+Since \(t\gtrsim V_h\) there, the two exchange tails cost at most
+\(C_d(V_h^{-5/2}+h\log(1/h)/V_h)=o(h)\).
+Applying \eqref{rectangle} for exchange now yields
+\[
+ (\mcal_h-\mcal_h^0)[(1-\ch_d)/t]
+   =(\mcal-\mcal^0)[(1-\ch_d)/t]+O_d(h).
+\]
+The fixed \(d\) drops out of the classical answer by \eqref{fdiff}. Add \eqref{fixednear} and use the exact free cancellation. This proves \eqref{main1}. All constants can be fixed on the initial compact range of \(r\). \hfill\(\square\)
+
+
+\section{Comparison with a one-body matrix on growing balls}\label{sec:transfer}
+We next transfer the result on a mesoscopic range of radii. We use nuclear coordinates, \(h=1\) and two spin states. Let \(H=H_1\otimes I_2\), \(\Pi=P_1\otimes I_2\), and let \(0\le G\le1\) on \(L^2(\R^3;\C^2)\). Define the one-body Fock defect
+\begin{equation}\label{Fock}
+ d_G(x)=\frac12\int\frac{\|G(x,y)\|_{\rm HS}^2}{|x-y|}\dd y
+     -\frac34(3/\pi)^{1/3} n_G(x)^{4/3},\qquad
+ n_G(x)=\operatorname{tr}_{\C^2}G(x,x).
+\end{equation}
+In particular \(d_\Pi=X_1-\LDA(P_1(x,x))\). The hypothesis is the following two-sided spectral bound for some \(0<\eta<1/8\),
+\begin{equation}\label{band}
+ \|G^{1/2}\one_{\{H>s\}}\|
+   +\|(1-G)^{1/2}\one_{\{H<-s\}}\|
+ \le C\min(1,\eta/s)\qquad(s>0).
+\end{equation}
+The unmarked norm is the operator norm. In this part \(\|\cdot\|_j\) on operators is the Schatten norm of index \(j\).
+
+\begin{theorem}\label{th:transfer}
+Assume \eqref{band}. For \(1\le R\le 1/(8\eta)\),
+\begin{equation}\label{comparison}
+ \boxed{\displaystyle\int_{|x|<R}|d_G-d_\Pi|\dd x
+ \lesssim \eta R^2(1+\log(1/(\eta R)))+\sqrt\eta\, R^{3/4}.}
+\end{equation}
+The constants depend only on that in \eqref{band}. Section 14 supplies \eqref{band} for the screened projector and for exact neutral ground-state ensembles. The latter application concerns the functional \eqref{Fock}, with no assumption of a determinantal many-electron state.
+\end{theorem}
+
+The spectral splitting below is adapted from the local state estimates of \cite{states}. The comparison uses two more facts. A Gaussian integral bounds the short-distance Coulomb operator on the scale \(R^{-1/2}\). At the distant endpoint, the separated row mass of Section 8 saves a factor \(R^{1/4}\) in the mixed term. The local spectral and commutator arguments are included so these deductions can be checked independently.
+
+\head{Input from the full Coulomb spectrum}
+Put \(D_L=\one_{\{|x|<L\}}\). For the one-spin Hamiltonian write \(\rho_I(x)\) for the diagonal of the spectral projection on an interval \(I\). We will use
+\begin{equation}\label{pointbands}
+ \rho_{(-\infty,0)}(x)\lesssim(1+r)^{-3/2},\qquad
+ \rho_{[-s,s]}(x)\lesssim s(1+r)^{-1/2}+s^{3/2}.
+\end{equation}
+The first bound follows from \eqref{diag} and dilation at large \(r\), and the \(H^2\) bound on the negative subspace elsewhere. Here is a direct proof of the second bound. With \(w=2r,\ h=1\), the continuum diagonal in \eqref{rho} equals
+\[
+ \frac{B_E(w)^2+(1/w+E/2)A_E(w)^2}
+      {\pi(1-e^{-2\pi/\sqrt{2E}})} .
+\]
+At \(E_n=-1/(2n^2)\) the shell diagonal is the same numerator times \(1/(\pi n^3)\). Indeed the continuation of \eqref{resolvent} to \(z=E_n\) has \(W_z\) with residue \(-A_{E_n}/n^3\). For the gamma pole use \(\partial_z(i\nu)=n^3\) there. The decaying Whittaker solution satisfies \(W_{n,1/2}(w/n)=(-1)^{n-1}(n-1)!\,A_{E_n}(w)\) by the terminating Laguerre polynomial, or by comparing the leading power at infinity. The sign of the spectral projection is the negative of the resolvent residue.
+
+For \(|E|(1+w)\le c\) with small \(c\), the numerator is \(O((1+w)^{-1/2})\). At \(w\le1\) use the regular equation. Above 1 set \(t=2\sqrt w,\ Y=w^{-1/4}A_E(w)\). Then
+\[
+ Y''+\left(1+Et^2/8-3/(4t^2)\right)Y=0 .
+\]
+The coefficient is bounded below on the indicated interval from 2 to \(2\sqrt w\). The integral of the absolute value of its derivative is uniformly bounded. The energy of this equation bounds \(Y,Y'\), giving \(A_E=O(w^{1/4})\), \(B_E=O(w^{-1/4})\). Integrate the positive density and use \(\sum_{-s\le E_n<0}n^{-3}\lesssim s\) for the negative levels.
+
+When \(s\ge c/(1+2r)\) use the full negative bound. For positive energies at \(r\ge1\), rescale a ball of radius \(c_1s^{-1/2}\) at \(x\), taking \(c_1\) small so the ball stays in \(|y|\ge r/2\). For any unit vector of the band \([0,s]\) the rescaled function, with the unitary \(L^2\) normalization, and its Laplacian are bounded in \(L^2\) on that ball in scaled variables. This uses \(\|Hf\|\le s\) and \(|y|^{-1}\lesssim s\). Interior regularity gives a pointwise bound \(C s^{3/4}\) before rescaling. On \(r\le1\), Hardy and the equation give \(\|\Delta f\|\lesssim1+s\). Splitting Fourier inversion at \((1+s)^{1/2}\) gives the same pointwise bound in this range. Squaring the evaluation norm proves \eqref{pointbands}.
+
+\head{Local trace, density and row estimates}
+Take \(1\le L\le1/\eta\). Denote by \(P_s^\pm\) the \(H\) bands of each sign with \(s<|H|\le2s\), for \(s=2^j\eta,\ j\ge0\). Include initial bands \(0<|H|\le\eta\) also labelled \(\eta\). By \eqref{pointbands},
+\[
+ \|P_s^\pm D_L\|_2\lesssim A_L(s)
+       :=\sqrt{s}\,L^{5/4}+s^{3/4}L^{3/2}.
+\]
+Let \(\Delta=G-\Pi\) in this section only. The sum of the squared norms of
+\(G^{1/2}(1-\Pi)D_L\) and \((1-G)^{1/2}\Pi D_L\) in the Hilbert--Schmidt class is bounded by
+\[
+ C\left(\sum_{s\ge\eta}\frac\eta s A_L(s)\right)^2
+   \lesssim\eta L^{5/2}.
+\]
+This sum of squares equals the sum of the compressed diagonal block trace norms. It also bounds \(\|\Delta D_L\|_2^2\), since
+\[
+ \Pi(1-G)\Pi+(1-\Pi)G(1-\Pi)=\Delta^2+G(1-G).
+\]
+Taking the same dyadic sum for evaluation at each \(x\) instead of the localized Hilbert--Schmidt norm gives
+\[
+ n_G(x)^{1/2}\lesssim(1+r)^{-3/4}
+       +\sqrt\eta(1+r)^{-1/4}+\eta^{3/4}.
+\]
+Indeed split \(G^{1/2}\) on its left into the full negative part and the positive bands, using \eqref{band} on the adjoint for each positive band. The series converges in the norm of the evaluation functional, giving a representative of the density and the Gram kernel of \(G\).
+
+For the mixed block, \(P_t^+ G P_s^-=P_t^+(G-1)P_s^-\) has norm bounded by \(C\eta/\max(s,t)\). If both scales are at most \(1/L\), the compressed trace norm is consequently bounded by
+\(C\eta L^{5/2}\sqrt{\min(s,t)/\max(s,t)}\).
+Summing the smaller scale first gives one logarithm. For \(t>1/L\) group the whole negative side, of localized Hilbert--Schmidt norm \(O(L^{3/4})\), and sum \((\eta/t)A_L(t)L^{3/4}\). This costs \(O(\eta L^{5/2})\). Group all low positive bands when \(s>1/L\) and \(t\le1/L\) and argue in the same way. Thus
+\begin{equation}\label{trace}
+ \|\Delta D_L\|_2^2\lesssim\eta L^{5/2},\qquad
+ \|D_L\Delta D_L\|_1\lesssim\eta L^{5/2}(1+\log(1/(\eta L))).
+\end{equation}
+
+\head{Exchange and the second endpoint}
+Initially integrate over \(A=\{R\le|x|\le2R\}\), and split the second endpoint at \(B=\{R/2\le|y|\le4R\}\). On \(B\), \(n_G+n_\Pi\lesssim R^{-3/2}\) by the pointwise bounds. Trace duality against bounded multiplication operators and \eqref{trace} control the LDA difference by \(C R^{-1/2}\|D_{4R}\Delta D_{4R}\|_1\).
+
+For the exchange term on \(A\times B\), the operator with kernel
+\[
+ K(x,y)=\one_B(x)\frac{(G+\Pi)(x,y)}{|x-y|}\one_B(y)
+\]
+has norm \(O(R^{-1/2})\). To see this use
+\(
+ |x-y|^{-1}=2\pi^{-1/2}\int_0^\infty e^{-s^2|x-y|^2}\dd s.
+\)
+For \(0<s<R^{-1/2}\) multiplication of the kernel by a Gaussian is an average of unitary conjugations by plane waves with a probability measure. For larger \(s\) the Gram bound on the kernel and the Schur test give \(C R^{-3/2}s^{-3}\) in operator norm. Both integrals are \(O(R^{-1/2})\). Polarizing the two squares, testing with an arbitrary \(|\varphi|\le1\) supported on \(A\), and taking the real part of the trace pairing of \(\varphi K\) with \(\one_B\Delta\one_B\) gives the same bound as for LDA, up to a constant. One may first truncate the Gaussian integral. The integrable norm estimates and local Gram bounds justify passage to the limit.
+
+For \(y\notin B\) we have \(|x-y|\ge R/2\). By Section 8 and scaling,
+\begin{equation}\label{escaping}
+ \int_A\int_{|x-y|\ge R/2}\|\Pi(x,y)\|_{\rm HS}^2\dd y\dd x\lesssim R .
+\end{equation}
+In fact take \(h=R^{-1/2}\) and \(x=R x'\), \(y=R y'\). The volume factors cancel those in \(|P_h|^2\), and the separated normalized mass is bounded on \(1\le |x'|\le2\). Bounded \(R\) uses \eqref{pointbands}. Now write \(G=\Pi+\Delta\) and apply Cauchy--Schwarz. The cost of the exterior part is bounded by
+\[
+ \frac C R\left(\|\Delta D_{2R}\|_2\sqrt R+\|\Delta D_{2R}\|_2^2\right)
+       \lesssim\sqrt\eta\,R^{3/4}+\eta R^{3/2}.
+\]
+For the central unit ball take its double as \(B\) and use the bounded density and row estimates. Summing the positive powers and the logarithm over dyadic radii up to \(R\) proves \eqref{comparison}. \hfill\(\square\)
+
+\section{Which one-body matrices satisfy the hypothesis?}\label{sec:ground}
+\begin{proposition}\label{prop:ground}
+The following operators satisfy \eqref{band}.
+\begin{itemize}
+\item The projector \(G=\one_{\{H+V<0\}}\) for any bounded self-adjoint \(V\) with \(\|V\|\le C\eta\). In particular this includes the neutral screened reference in nuclear units with
+\[
+ V(x)=\frac{1-\chi(Z^{-2/3}|x|/a)}{|x|},\quad
+ a>0,\quad\chi(0)=1,\quad \chi\text{ real and Lipschitz},\qquad \eta=Z^{-2/3}.
+\]
+\item The one-body matrix \(G\) of any exact ground-state ensemble for the neutral nonrelativistic atom with fixed point nucleus, \(Z\) electrons and two spin states. Here also \(\eta=Z^{-2/3}\).
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+For the first assertion integrate the derivative of
+\(e^{v(H+V)}G\one_{\{H>s\}}e^{-vH}\)
+from zero to infinity. Its norm is bounded by \(\|V\|e^{-sv}\) since the derivative inserts \(V\) between the projections onto the two spectral spaces. A finite upper spectral cutoff justifies the calculation before taking limits. Reversing signs on the complementary spaces gives the other half of \eqref{band}.
+
+For the second assertion we give the argument of \cite{states} with a finite Sobolev iteration for small cubes. Use nuclear length \(Z^{-1}\) and energy \(Z^2\) Hartree. On antisymmetric \(N\)-electron states the Hamiltonian is
+\[
+ \HH_N=\sum_{i=1}^N H_i + Z^{-1}\mathbb W_N,\qquad
+ \mathbb W_N=\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Write \(E_N=\inf\operatorname{spec}\HH_N\), \(E=E_Z\) and take a normalized ground vector \(\Psi\). It suffices to prove the two squared inequalities for pure states, since the quadratic-form bounds are affine in \(G\). Sending an added electron far away in compactly supported trials proves \(E_{N+1}\le E_N\).
+
+\head{Local counts at sides \(s\ge1\)}
+For a cube \(C\) let \(N_C\) count its electrons. Choose a smooth \(0\le\zeta\le1\) equal to one on \(C\), supported in its concentric double \(C'\), with \(|\nabla\zeta|\le C_*/s\). Write \(S=1+\sum_i\zeta_i^2,\ g=S^{1/6},\ f_i=\zeta_i g\). Each \(f_i\) preserves antisymmetry in the other labels. The spectator Hamiltonian on those labels is bounded below by \(E\). Testing against \(f_i^2\Psi\) and summing gives, for \(K=\sum_i\|\nabla_i(f_i\Psi)\|^2\),
+\begin{equation}\label{ims}
+ \frac K2-\mathbb E g^2\sum_i\zeta_i^2/|x_i|
+ \le\frac12\mathbb E\sum_{i,j}|\nabla_j f_i|^2
+ \lesssim s^{-2}\mathbb E(1+N_{C'})^{4/3}.
+\end{equation}
+The last bound follows from \(\sum_j|\nabla_j g|^2\lesssim s^{-2}S^{-2/3}\). All expectations refer to \(\Psi\).
+
+The localized one-body matrix of \(g\Psi\), multiplied by \(\zeta\) on each side, has norm at most \(b=\mathbb E g^2\) by Pauli, density \(m\) and kinetic trace \(K\) for \(-\Delta\). Hence \(\int m^{5/3}\lesssim b^{2/3}K\). To recall a short proof, restrict the momentum of that matrix first to \(|p|^2\le t\). The restricted density is at most \(C b t^{3/2}\) by Fourier inversion. The complementary density is at least \((\sqrt m-\sqrt{C b t^{3/2}})_+^2\) by the triangle inequality for evaluation columns. Integrate in \(t>0\) and space using the layer integral for \(K\). H\"older's inequality and \(\int_{C'}|x|^{-5/2}\dd x\lesssim s^{1/2}\) now give
+\[
+ \int m(x)/|x|\dd x\lesssim b^{2/5}K^{3/5}s^{1/5}
+     \le K/4+C b s^{1/2}.
+\]
+With \(b=1\) and the entire state, splitting at radius \(Z^{2/3}\) with exterior cost \(Z^{1/3}\) also gives \(E\ge-C Z^{1/3}\).
+
+On the sector with \(n\) electrons in \(C\), fix the outside coordinates and the inside labels. The derivatives of \(f_i\Psi\) for the inside labels agree there with those of \(g\Psi\). The Neumann kinetic cost of \(n\) fermions in a cube is at least \(s^{-2}(c n^{5/3}-C_*n)\) by filling the spin-counted eigenvalues. Indeed the number below \(\lambda\) is at most \(C_*(1+s^3\lambda^{3/2})\). Combining this lower bound with \(g^2\ge(1+N_C)^{1/3}\) and \eqref{ims} gives
+\[
+ \mathbb E(1+N_C)^2\lesssim
+ \mathbb E(1+N_{C'})^{4/3}+s^{5/2}\mathbb E(1+N_{C'})^{1/3}.
+\]
+The linear term in the Neumann bound was estimated with \(g^2\le(1+N_{C'})^{1/3}\). Let \(M_s=\sup_C\|1+N_C\|_{L^2(\Psi)}\) over centres at fixed side \(s\). It is finite since \(N_C\le Z\). Tiling \(C'\) by eight such cubes yields
+\(M_s^2\lesssim M_s^{4/3}+s^{5/2}M_s^{1/3}\), so \(M_s\lesssim s^{3/2}\).
+
+\head{Small cubes}
+For \(j=1,2\) let \(u_j\) be the square root of the spin-summed ordered \(j\)-particle density, zero if \(Z<j\). Its \(L^2\) norm on every unit ball in \(\R^{3j}\) is uniformly bounded by the count bound, using Cauchy--Schwarz for two distinct centres. Taking the regularized Hilbert norm of the wavefunction column in the spectator variables gives the weak inequality
+\[
+ -\Delta u_j\le 2\left(\sum_{i=1}^j |x_i|^{-1}\right) u_j.
+\]
+Indeed the spectator Hamiltonian is at least \(E\), and the discarded interactions are nonnegative. In the regularized norm \((\|F\|^2+\epsilon^2)^{1/2}\) the second-derivative term from the norm is nonnegative for the Laplacian. This justifies the inequality on letting \(\epsilon\) decrease to zero. The fixed-particle Coulomb equation has \(H^2\) regularity by Hardy and relative boundedness.
+
+For clarity, put \(d=3j\), \(U=\sum_i |x_i|^{-1}\). The form inequality \(\int U|v|^2\le\epsilon\|\nabla v\|^2+C_\epsilon\|v\|^2\) follows by Hardy in each coordinate. Test the subsolution with \(\varphi^2 u_j\min(u_j,M)^{p-2}\), \(p\ge2\), for nested smooth unit-scale cutoffs. For \(v=u_j\min(u_j,M)^{p/2-1}\), the gradient terms give
+\[
+ \|\nabla(\varphi v)\|^2\le
+ C_p\left(\int v^2|\nabla\varphi|^2+\int U|\varphi v|^2\right).
+\]
+This follows by the product rule on each of \(u_j<M\) and \(u_j>M\) and Young's inequality. Absorb the form term, apply Sobolev, and let \(M\to\infty\). On the smaller ball this raises the exponent from \(p\) to \(pd/(d-2)\). Two steps from \(p=2\) give \(u_1\) locally in \(L^{18}\) and \(u_2\) locally in \(L^{9/2}\), uniformly in translation. Consequently at \(s\le1\),
+\[
+ \mathbb E N_C^2=\int_C u_1^2+\int_{C^2}u_2^2
+   \lesssim s^{8/3}+s^{10/3}.
+\]
+Only a power strictly greater than two is needed.
+
+\head{The commutators}
+Use creation and annihilation operators \(a^*,a\), with \(a\) antilinear, and put \(B(f)=[a(f),\mathbb W]\) on finite number sectors. For \(\zeta=\one_{B(x,t)}\), \(N=N_{B(x,t)}\) the overlap of two balls gives
+\[
+ |y-z|^{-1}=\int\zeta(y)\zeta(z)\dd\nu,\qquad
+ \dd\nu=\frac{\dd x\dd t}{\pi t^5}.
+\]
+Indeed the overlap volume is \(\pi(4t+l)(2t-l)^2/12\) for \(l=|y-z|\le2t\), and zero otherwise. Commuting the pair count \(N(N-1)/2\) gives the integrands \(Na(\zeta f)\) and \(a^*(\zeta f)N\) for \(B(f)\) and \(B(f)^*\). Both norms on \(\Psi\) are at most \(\|\zeta f\|\|N\Psi\|\), since annihilation kills the sector \(N=0\).
+
+Restrict \(s\le t<2s\) and split compactly supported \(f\) among cubes of side \(s\). For the contribution \(B_C\) from one cube the integration region has \(\nu\)-measure \(O(s^{-1})\). The preceding count bounds applied to containing cubes give
+\[
+ \|B_C\Psi\|+\|B_C^*\Psi\|\lesssim \|\one_C f\|
+  \begin{cases}
+   s^{1/3},&s\le1,\\
+   \min(\sqrt{s},Z/s),&s\ge1 .
+  \end{cases}
+\]
+Colour cubes by their indices modulo 12 in each coordinate. The odd operators from different cubes of one colour have disjoint supports, since each is supported within \(4s\) of its cube. Hence their mutual adjoint anticommutators vanish by the canonical anticommutation relations. The sum of the squared norms of the operator and its adjoint acting on \(\Psi\) therefore adds over that colour. Sum over the fixed number of colours and then over dyadic \(s\), splitting at \(Z^{2/3}\). This gives
+\begin{equation}\label{comm}
+ \|B(f)\Psi\|+\|B(f)^*\Psi\|\lesssim Z^{1/3}\|f\| .
+\end{equation}
+Truncated ball integrals agree with the finite-sector commutators for their truncated pair potentials. For smooth compact tests they converge in norm by domination by the Coulomb potential on \(H^2\) vectors, including after creation and annihilation. The estimate passes by density to \(H^2\) tests.
+
+\head{Separation of spectral signs}
+A uniformly deleted electron of a \((Z+1)\)-particle trial leaves a neutral ensemble. Its one-particle energy is multiplied by \(Z/(Z+1)\), and its nonnegative repulsion by \((Z-1)/(Z+1)\). Thus \(E_{Z+1}\ge(1+1/Z)E\ge E-C\eta\). Define linear maps \(T_- f=a(\bar f)\Psi,\ T_+f=a^*(f)\Psi\). The commutation identities are
+\begin{align*}
+ (\HH_{Z-1}-E)T_- f+T_-Hf&=-Z^{-1}B(\bar f)\Psi,\\
+ (\HH_{Z+1}-E)T_+ f-T_+Hf&= Z^{-1}B(f)^*\Psi .
+\end{align*}
+Both right sides have norm \(O(\eta)\|f\|\) by \eqref{comm}. On bounded positive bands above \(s>0\), integrate the derivative of \(e^{-v(\HH_{Z-1}-E)}T_- e^{-vH}\) to obtain a bound \(C\eta/s\), and remove the upper cutoff. On negative bands below \(-s\) use \(e^{-v(\HH_{Z+1}-E)}T_+e^{vH}\) for \(s\ge2C\eta\), and contraction otherwise. The two squared norms of \(T_\pm f\) are given by \(G\) on \(\bar f\) for removal and \(1-G\) on \(f\) for addition. Since complex conjugation preserves each \(H\) band, this proves \eqref{band}.
+\end{proof}
+
+\section{What reaches the neutral core?}\label{sec:core}
+Let \(G_Z\) be either matrix from Proposition \ref{prop:ground} with \(\eta=Z^{-2/3}\).
+Put \(A=7/(96\pi^3)\), \(B=3/(4\pi^3\,2^{7/2})\). All spatial statements in this section use nuclear coordinates and Lebesgue measure.
+
+\begin{theorem}\label{th:core}
+With the same \(C_{\rm H}\) as in \eqref{core}, at \(R_Z=Z^{1/3}/\log Z\),
+\begin{equation}\label{balltransfer}
+ \int_{|x|<R_Z}d_{G_Z}(x)\dd x
+ =\frac7{72\pi^2}\log Z-\frac7{24\pi^2}\log\log Z+C_{\rm H}
+    +O(1/\log Z).
+\end{equation}
+For any \(R\to\infty\) with \(R\le Z^{4/15}/\sqrt{\log Z}\) and \(A_R=\{R\le|x|\le2R\}\),
+\begin{align}
+ &\int_{A_R}\left|d_{G_Z}(x)-\frac A{r^3}
+       -B\frac{\log r}{r^{7/2}}\cos(4\sqrt{2r})\right|\dd x=O(R^{-1/2}),\label{shelltransfer}\\
+ &\int_{A_R}\left|d_{G_Z}(x)-\frac A{r^3}\right|\dd x
+  =\frac{3(\sqrt2-1)}{4\pi^3}R^{-1/2}\log R+O(R^{-1/2}).\label{shellabs}
+\end{align}
+No rotational averaging of \(G_Z\) is required.
+\end{theorem}
+
+\begin{proof}
+At \(R_Z\) the terms in \eqref{comparison} are \(O(1/\log Z)\) and \(O(Z^{-1/12})\), respectively. Insert \eqref{core} to obtain \eqref{balltransfer}. Only the leading pointwise limit \eqref{main0} is needed to get the coefficient of \(\log Z\) with \(o(\log Z)\) error.
+
+At radius \(2R\), multiply the error in \eqref{comparison} by \(R^{1/2}\). It is bounded by \(C(\eta R^{5/2}\log Z+\sqrt{\eta}R^{5/4})=O((\log Z)^{-1/4})\) on the prescribed range. Integrating \eqref{nuclear} on \(A_R\) gives \eqref{shelltransfer}. Use the reverse triangle inequality for the absolute value. In the integral of the oscillatory envelope replace \(|\cos(4\sqrt{2r})|\) by \(2/\pi\). The cost is \(O(R^{-1}\log R)\), by the bounded primitive of the zero-mean periodic difference and integration by parts in \(\sqrt r\). The resulting leading constant is \(16B(1-1/\sqrt2)\), as in \eqref{shellabs}.
+\end{proof}
+
+\head{Units and limits of the conclusion}
+The physical radius of \eqref{balltransfer} is \(Z^{-2/3}/\log Z\) in Bohr units. Dilation multiplies each integrated defect by \(Z\) in Hartree. The coefficient in \eqref{balltransfer} is half the pure Coulomb coefficient \(21/(108\pi^2)\) for a fixed scaled outer radius. This factor comes solely from the endpoint of the logarithmic integral. There is no deduction of additivity or a sign for the omitted region. For a ground-state ensemble we use the Fock functional of its one-body matrix, with the unpolarized density reference in \eqref{Fock}. This quadratic functional is distinct from an ensemble average of pair energies, and no pair-density or constrained-search exchange asymptotic is asserted. The full screened coefficient \(17/(108\pi^2)\) remains outside these conclusions.
+
+\section{Independent checks from discrete shells}\label{sec:check}
+\noindent The numerical test uses the discrete spectrum only. In nuclear coordinates at \(h=1\) let \(K(U,V)=\pi P_1\) in the two focal distances. The full-shell Laguerre kernel in \cite{shells} and its differentiated recurrence give
+\begin{align}
+ K(U,V)&=\sum_{n=1}^\infty n^{-3}\,
+   \frac{B_n(U)A_n(V)-A_n(U)B_n(V)}{V-U},\label{laguerre}\\
+ A_n(U)&=(U/n)e^{-U/(2n)}L_{n-1}^1(U/n),\quad
+ B_n(U)=e^{-U/(2n)}L_{n-1}(U/n)-A_n(U)/(2n).\notag
+\end{align}
+The numerator at coinciding arguments is replaced after division by
+\(B_n(U)^2+(1/U-1/(4n^2))A_n(U)^2\). In fact \(A_n'=B_n\) and \(A_n''=(1/(4n^2)-1/U)A_n\).
+With \(M=1/h\) and \(r=1\), \(hP_h=M^5K(M^2u,M^2v)/\pi\). The largest discrepancies over three fixed separated pairs in the table compare this computed value with the two-phase formula \eqref{far} and with just its first term. Also shown is the absolute error in the \(h^2\) coefficient of \eqref{diag}, including the sine term.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\(M\) & Diagonal & Two phases & First phase only\\
+\midrule
+15.756 & \(3.31\times10^{-4}\)& \(2.77\times10^{-3}\)& \(1.63\times10^{-2}\)\\
+31.861 & \(1.51\times10^{-4}\)& \(1.37\times10^{-3}\)& \(1.27\times10^{-2}\)\\
+62.406 & \(7.43\times10^{-5}\)& \(1.11\times10^{-3}\)& \(9.77\times10^{-3}\)\\
+125.162 & \(3.62\times10^{-5}\)& \(8.44\times10^{-4}\)& \(2.38\times10^{-2}\)\\
+249.007 & \(1.80\times10^{-5}\)& \(4.06\times10^{-4}\)& \(1.38\times10^{-2}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Exchange without fitting}
+For \(u=2p^2,\ v=2q^2,\ 0<p<1,\ 1<q<Q\), integrate
+\[
+ h^2 X_h^{(Q)}=\frac{16M^{10}}{\pi}
+ \int_0^1\int_1^Q p q(p^2+q^2-1)\,K(2M^2p^2,2M^2q^2)^2\dd q\dd p .
+\]
+For the row mass \(M_Q\) insert \(q^2-p^2\) in this integral. The exact inequality
+\[
+ 0\le h^2(X_h-X_h^{(Q)})\le\frac{M q_h-M_Q}{Q^2-1}
+\]
+uses only the projection identity. The LDA subtraction is \(M^2\LDA(q_h)\).
+
+We chose \(4\sqrt2 M=j\pi\) to reverse the predicted oscillation between successive values of \(j\). Here \(Q=5\). The last two columns give the truncated numerical difference and the full two-term prediction, without an adjusted constant.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(j\) & \(M\)& Estimated tail bound & Truncated defect & Two terms\\
+\midrule
+24 & 13.32865 & \(1.60\times10^{-5}\)&0.00329353&0.00318255\\
+25 & 13.88401 & \(1.62\times10^{-5}\)&0.00140828&0.00154146\\
+48 & 26.65730 & \(1.61\times10^{-5}\)&0.00293179&0.00287830\\
+49 & 27.21266 & \(1.62\times10^{-5}\)&0.00175948&0.00183256\\
+96 & 53.31460 & \(1.61\times10^{-5}\)&0.00269322&0.00267058\\
+97 & 53.86996 & \(1.62\times10^{-5}\)&0.00199362&0.00203524\\
+120 & 66.64324 & \(1.61\times10^{-5}\)&0.00263743&0.00262112\\
+121 & 67.19860 & \(1.62\times10^{-5}\)&0.00204871&0.00208393\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two-term contrast underpredicts the finite-\(M\) contrast in all four pairs. For the last pair their ratio, computed over the possible tails using the numerical mass values, is between \(1.066\) and \(1.126\) with the observed contrast in the numerator. This is consistent with a remaining order \(h\) term. The estimate in \eqref{main1} gives no effective remainder constant.
+
+\head{Numerical scope}
+The code retains \(n\le N\) exactly as a list of shells. It compresses the positive tail measure \(N^2\sum_{n>N}n^{-3}\delta_{(N/n)^2}\) by matching shifted Chebyshev moments on a subset of the actual integer levels, following \cite{shells}. The moments use a scaled Euler--Maclaurin formula before conversion to floating point. Refinement changes \(N\) from \(128+\lceil7M\rceil\) to \(130+\lceil9M\rceil\), the number of moments from 24 to 32 and the Gauss--Legendre order per panel from 10 to 14. The largest change in the truncated exchange defect was below \(3\cdot10^{-11}\) on this run. The numerical tail values and changes under refinement are diagnostics. They are not certified intervals for the exchange integral.
+
+The files \texttt{kernel.csv} and \texttt{exchange.csv} can be recomputed with \texttt{check\_quantum.py}. The separate \texttt{check\_formulas.py} checks the elementary signs and coefficients and compares eight complex Whittaker Green functions with the spectral formula. No finite comparison establishes the uniform estimates of Sections 9--12.
+
+\head{Relation to the project}
+The distance constant and leading weighted formula were already given in Chapter B3 of \cite{parent}. The 25 December addendum \cite{windows} sharpened the classical cutoff errors, and the 27 December series calculations further analyzed those classical integrals. The companion work on the linear exchange term \cite{linear} considers absolute spatial errors using propagation and comparison estimates. The argument here supplies a direct continuum derivation at each Coulomb observation point and isolates the mixed angular oscillation. Sections 13--15 use the spectral separation approach of \cite{states} to compare the one-body functionals, including the distant exchange endpoint. Their radius ranges are explicit.
+
+\begin{thebibliography}{9}
+\bibitem{parent} J. Qiu, \emph{Spherically symmetric ground-state densities and the exchange correction in large neutral atoms}, version 2, 17 December 2026. \href{https://doi.org/10.5281/zenodo.25314882}{DOI 10.5281/zenodo.25314882}.
+\bibitem{windows} J. Qiu, \emph{Near-nuclear spectral windows and the Kepler finite part}, \href{https://github.com/sunyrain/Large-Z-Exchange/tree/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/2026-12-25}{25 December 2026 addendum}, Sections 4 and 7--9.
+\bibitem{hostler} L. Hostler and R. H. Pratt, \emph{Coulomb Green's function in closed form}, Phys. Rev. Lett. 10 (1963), 469--470. \href{https://doi.org/10.1103/PhysRevLett.10.469}{DOI 10.1103/PhysRevLett.10.469}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/13.14}{Section 13.14} (Whittaker equation, asymptotics and Wronskians), \href{https://dlmf.nist.gov/5.4}{Section 5.4} (gamma function) and \href{https://dlmf.nist.gov/10.17}{Section 10.17} (Bessel asymptotics).
+\bibitem{shells} J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Shell-Exchange.tex}{\emph{Three exchange sign changes on the nuclear scale}}, Section 2, and \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Finite-Exchange.tex}{\emph{The finite exchange coefficient}}, 20 December 2026 working papers.
+\bibitem{linear} J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Linear-Exchange.tex}{\emph{The linear term in exchange for the neutral Thomas--Fermi potential}}, 20 December 2026 working paper.
+\bibitem{zworski} M. Zworski, \emph{Semiclassical Analysis}, Graduate Studies in Mathematics 138, AMS, 2012. Chapters 3, 4 and 14.
+\bibitem{states} J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Nuclear-State.tex}{\emph{The local quantum state at a large atomic nucleus}}, and \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Nuclear-Windows.tex}{\emph{Growing nuclear windows in neutral atoms}}, 20 December 2026 working papers.
+\end{thebibliography}
+\end{document}

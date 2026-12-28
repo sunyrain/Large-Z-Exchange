@@ -1,0 +1,25 @@
+Python 3.12.10, NumPy 1.26.4, SciPy 1.13.1, mpmath 1.3.0
+Leading normalized defect 0.002351674385754
+Logarithmic amplitude 0.00427598975651
+PASS kernel.csv, 15 rows
+  1/h 15.75557, diagonal residual +0.000331, max |hP - both| 0.00277, max |hP - direct| 0.0163
+  1/h 31.86102, diagonal residual -0.000151, max |hP - both| 0.00137, max |hP - direct| 0.0127
+  1/h 62.40584, diagonal residual +7.43e-05, max |hP - both| 0.00111, max |hP - direct| 0.00977
+  1/h 125.16157, diagonal residual -3.62e-05, max |hP - both| 0.000844, max |hP - direct| 0.0238
+  1/h 249.00693, diagonal residual +1.8e-05, max |hP - both| 0.000406, max |hP - direct| 0.0138
+Paired phases chosen before summation. The upper focal radius is q=5.
+  phase  24 pi    1/h  13.32865    Xcut-L 0.0032935258    tail <= 1.6e-05*    two terms 0.0031825503    refinement 1.1e-12
+  phase  25 pi    1/h  13.88401    Xcut-L 0.0014082798    tail <= 1.62e-05*    two terms 0.0015414612    refinement 7e-13
+  phase  48 pi    1/h  26.65730    Xcut-L 0.0029317871    tail <= 1.61e-05*    two terms 0.0028782973    refinement 2.7e-12
+  phase  49 pi    1/h  27.21266    Xcut-L 0.0017594838    tail <= 1.62e-05*    two terms 0.0018325589    refinement 3.6e-12
+  phase  96 pi    1/h  53.31460    Xcut-L 0.0026932163    tail <= 1.61e-05*    two terms 0.0026705783    refinement 1.6e-11
+  phase  97 pi    1/h  53.86996    Xcut-L 0.0019936234    tail <= 1.62e-05*    two terms 0.0020352356    refinement 1.8e-11
+  phase 120 pi    1/h  66.64324    Xcut-L 0.0026374296    tail <= 1.61e-05*    two terms 0.0026211150    refinement 2.6e-11
+  phase 121 pi    1/h  67.19860    Xcut-L 0.0020487148    tail <= 1.62e-05*    two terms 0.0020839325    refinement 2.7e-11
+PASS exchange.csv, 8 rows
+  phases 24/25    contrast / predicted contrast    1.138893 to 1.158556*
+  phases 48/49    contrast / predicted contrast    1.105557 to 1.136417*
+  phases 96/97    contrast / predicted contrast    1.075694 to 1.126490*
+  phases 120/121    contrast / predicted contrast    1.065859 to 1.125937*
+* Tail inequalities are exact for exact integrals. These are numerical substitutions.
+No interval certification of the quadrature or of the large-radius asymptotics.

@@ -1,0 +1,74 @@
+# 大 Z 交换，2026 年 12 月 28 日工作稿
+
+**Jiangjie Qiu** · 数学审读待定 · OpenAI Codex 协助推导、程序、核算与排版
+
+## 先读什么
+
+| 文件 | 用途 |
+|---|---|
+| [中文增补与审读 PDF](中文增补与审读.pdf) · [中文原稿](中文增补与审读.md) | 11 页，按结论、证明层次、数值和未解问题组织 |
+| [甲，纯库仑核 PDF](Pointwise-Coulomb-Exchange.pdf) · [TeX](Pointwise-Coulomb-Exchange.tex) | 23 页，正连续谱、两支、同密度消去、首个振荡余项和基本单体比较 |
+| [乙，核内单体比较 PDF](Fermi-Surface-Transfer.pdf) · [TeX](Fermi-Surface-Transfer.tex) | 16 页，一阶变分因子分解、任意球心谱窗、精确中性原子和屏蔽投影的共同范围 |
+| [代数日志](formulas.log) · [纯库仑日志](quantum.log) · [阈值日志](transfer.log) | 对应下列三个脚本的实际复算输出 |
+| [分离点核](kernel.csv) · [交换积分](exchange.csv) · [阈值平移](transfer.csv) | 分别 15、8、10 行数据。表头标识各项 |
+
+## 主要结果和边界
+
+核坐标为物理坐标乘 $Z$，交换取正的大小。$G$ 的缺陷 $d_G$ 为其双自旋单体 Fock 密度减去同密度无极化局域参考。第二端点未截断。$\Pi$ 表示两自旋填满氢型负谱。
+
+* 甲从精确连续谱推出纯库仑点态公式
+$$
+ d_\Pi(r)=\frac7{96\pi^3 r^3}
+ +\frac{3\log r}{4\pi^3(2r)^{7/2}}\cos(4\sqrt{2r})+O(r^{-7/2}).
+$$
+* 乙对精确中性原子任意基态系综的单体矩阵及给定势界内的负谱投影证明
+$$
+ \int_{|x|\le R}|d_G-d_\Pi|\,dx
+ \lesssim Z^{-2/3} R^{3/2}(1+\log Z)^3,\qquad 1\le R\le Z^{4/9}.
+$$
+  屏蔽势需满足 $\|V\|_\infty\lesssim Z^{-2/3}$、$|V(x)-V(y)|\lesssim Z^{-1}|x-y|^{1/2}$。乙 §7 检查了中性 Thomas–Fermi 参考。
+* 在 $R_*=Z^{4/9}/(\log Z)^3$，积分主项是 $7\log Z/(54\pi^2)-7\log\log Z/(8\pi^2)+C_{\rm H}$，余项 $O((\log Z)^{-3/2})$。在 $R\le Z^{1/3}/(\log Z)^{3/2}$ 且 $R\to\infty$ 的环带上，第二项的振荡律以 $L^1$ 形式转移。
+* 这些系数仅针对指定内球。物理半径为 $R_*/Z$，积分恢复 Hartree 需乘 $Z$。从 $Z^{4/9}$ 到 $Z^{2/3}$ 的外层没有被这条比较覆盖。未把关联态的单体泛函等同于多体对能，未验证全局 $17/(108\pi^2)$。
+
+审读可分开进行。甲 §§2–8 的主项不依赖 §§9–12 的振荡余项。乙 (2) 不需要先接受振荡公式。乙 §7 已给出精确原子 $Z^{5/12}/(\log Z)^2$ 的较小核球，§8 的高能端估计将范围推进到 $R_*$。最值得逐项复查的是甲 §§9–12 的两参数余项和乙 (17)、(34)、(39)–(49) 的谱带与局部二阶计数。
+
+[原主稿 v2](https://doi.org/10.5281/zenodo.25314882) 的加权常数和 [12 月 25 日增补](https://github.com/sunyrain/Large-Z-Exchange/tree/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/2026-12-25) 的经典有限部均为前期工作。此次新增了纯库仑的逐点连续谱证明与混合振荡、变分算子的极点分解，以及不调用此前全局屏蔽比较定理的内球估计。相邻旧稿与此次范围的区别见中文 §七和乙第 16 页。
+
+## Reproduce the checks
+
+The two English notes and the Chinese guide form a single review package. Each numerical check uses the supplied scripts and standard Python packages. No private data, previous source tree or online service is needed after installing the dependencies. Python 3.12.10 and the versions in [requirements.txt](requirements.txt) were used. The scripts limit numerical library threads to one for shell integration.
+
+Run from this folder in a Python environment with the listed dependencies installed.
+
+~~~
+python -m pip install -r requirements.txt
+python -B check_formulas.py
+python -B check_quantum.py
+python -B check_transfer.py
+~~~
+
+The default runs recompute all rows and compare them with the CSV files using floating-point tolerances. For a quick check use `check_quantum.py --branches-only` and `check_transfer.py --algebra-only`. The optional `--write` flag on the two numerical scripts replaces their own CSV files. Keep `check_quantum.py` and `check_transfer.py` in the same folder.
+
+- [check_formulas.py](check_formulas.py) verifies the focal geometry, direct and returning amplitudes, microscopic identities, cutoff constants and eight outgoing Whittaker comparisons. The largest scaled density or absolute Wronskian discrepancy was $2.37\times10^{-66}$.
+- [check_quantum.py](check_quantum.py) sums negative shells independently of the continuum proof. At $1/h=249.00693$ the maximum error of $hP_h$ on the three test points was $4.06\times10^{-4}$ with two phases, compared with $1.38\times10^{-2}$ using the first alone. At the last paired phases the observed contrast divided by the two-term prediction was approximately 1.066 to 1.126 after accounting for numerical outer-tail estimates.
+- [check_transfer.py](check_transfer.py) checks the pole, eikonal, endpoint powers and smooth-count algebra. It also moves the Fermi threshold to ten gaps between negative shells. At the largest $1/h$ the relative linear mismatches including estimated tails were about 2.38% and 0.473% for the two shift sequences.
+
+The outer inequalities are analytic consequences of projection identities. Their numerical substitutions and quadratures are not interval certified. The constant-shift test does not simulate a correlated atom. No fixed numerical test proves a uniform remainder.
+
+## Rebuild the documents
+
+The English sources use XeLaTeX. Run each command until references and labels stabilize. Three passes are recommended on a clean build. A temporary build directory is optional.
+
+~~~
+xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error Pointwise-Coulomb-Exchange.tex
+xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error Fermi-Surface-Transfer.tex
+~~~
+
+The Chinese PDF is generated from the Markdown source with Pandoc, [zh-layout.tex](zh-layout.tex), XeLaTeX and ctex. Run the last command twice.
+
+~~~
+pandoc --from=markdown+tex_math_dollars --to=latex --standalone --template=zh-layout.tex --wrap=none "中文增补与审读.md" -o "中文增补与审读.tex"
+xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error "中文增补与审读.tex"
+~~~
+
+The local ctex and xeCJK packages requested a newer LaTeX format than the installed 2025-11-01 format. The Chinese PDF built successfully. All 50 pages were rendered and reviewed. The final logs show no overfull or underfull boxes, unresolved references or missing characters. Formatting can vary with CJK fonts.

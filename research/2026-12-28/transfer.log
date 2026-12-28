@@ -1,0 +1,27 @@
+Python 3.12.10 SymPy 1.14.0 NumPy 1.26.4 SciPy 1.13.1 mpmath 1.3.0
+PASS direct eikonal at the second endpoint
+PASS free factor away from the pole
+PASS Coulomb delta coefficient
+PASS unpolarized density derivative
+PASS screened radius
+PASS atomic radius
+PASS screened oscillatory shell
+PASS atomic oscillatory shell
+PASS atomic inner logarithm
+PASS screened inner logarithm
+PASS log log coefficient at the common endpoint
+PASS localized commutator exponents for both endpoints
+PASS smooth pair-count commutator on an occupation vector
+  M= 13.3286  alpha=1.0  n=  34  dXlin=-0.90331273  dLlin=-0.82889333  relative<=0.089820*  defect=-0.00022214  tail<=1.6e-05*  refinement=2.03e-12
+  M= 13.3286  alpha=1.5  n=  66  dXlin=-0.23377299  dLlin=-0.22597290  relative<=0.034702*  defect=+0.00000255  tail<=1.6e-05*  refinement=7.38e-13
+  M= 26.6573  alpha=1.0  n=  97  dXlin=-1.77354653  dLlin=-1.68716708  relative<=0.051220*  defect=-0.00016994  tail<=1.61e-05*  refinement=2.48e-12
+  M= 26.6573  alpha=1.5  n= 221  dXlin=-0.33404576  dLlin=-0.32915259  relative<=0.014997*  defect=+0.00000213  tail<=1.61e-05*  refinement=5.72e-13
+  M= 39.9859  alpha=1.0  n= 179  dXlin=-2.62552129  dLlin=-2.53312144  relative<=0.036493*  defect=-0.00013367  tail<=1.61e-05*  refinement=5.73e-12
+  M= 39.9859  alpha=1.5  n= 450  dXlin=-0.40765485  dLlin=-0.40405688  relative<=0.009018*  defect=+0.00000177  tail<=1.61e-05*  refinement=1.04e-12
+  M= 53.3146  alpha=1.0  n= 275  dXlin=-3.50534145  dLlin=-3.40717702  relative<=0.028824*  defect=-0.00011145  tail<=1.61e-05*  refinement=6.02e-12
+  M= 53.3146  alpha=1.5  n= 744  dXlin=-0.47115254  dLlin=-0.46826045  relative<=0.006278*  defect=+0.00000150  tail<=1.61e-05*  refinement=9.09e-13
+  M= 66.6432  alpha=1.0  n= 385  dXlin=-4.35634462  dLlin=-4.25496934  relative<=0.023835*  defect=-0.00009465  tail<=1.61e-05*  refinement=6.53e-12
+  M= 66.6432  alpha=1.5  n=1099  dXlin=-0.52704256  dLlin=-0.52460627  relative<=0.004734*  defect=+0.00000123  tail<=1.61e-05*  refinement=8.81e-13
+PASS transfer.csv, 10 rows
+* The outer bounds use numerical row masses. Integration is not interval certified.
+A constant scalar shift tests cancellation; this is not a many-body simulation.

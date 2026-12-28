@@ -1,0 +1,23 @@
+Python 3.12.10 SymPy 1.14.0 mpmath 1.3.0
+PASS resolvent Coulomb coefficient
+PASS resolvent product cancellation
+PASS difference-phase amplitude through second order
+PASS sum-phase amplitude at zero
+PASS vanishing cubic-order angular average of the direct defect
+PASS returning mixed amplitude including Jacobian
+PASS mixed fixed-endpoint difference
+PASS microscopic exchange integrand
+PASS returning term and LDA cancellation
+PASS squared kernel to positive-time Kepler measure
+PASS both branches in signed coordinates
+PASS contact and distance constants
+PASS ordering of the two moving cutoffs
+PASS ball coefficient at R=Z**(1/3)/log Z
+PASS absolute oscillatory integral on a dyadic shell
+PASS annular trace error at the power threshold
+PASS distant mixed error at the power threshold
+PASS ball integral for the interaction commutator
+PASS example of the Pauli block identity
+PASS 8 complex outgoing Green function and Wronskian comparisons
+Largest absolute Wronskian or scaled density residual: 2.37389e-66
+These are algebra and normalization checks, not uniform asymptotic bounds.
