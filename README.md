@@ -11,6 +11,10 @@ Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
 Three working supplements by Jiangjie Qiu give the first oscillatory correction to the positive Fock exchange magnitude minus its local approximation at the same density. For one-body matrices of neutral ground states, the defect is eventually positive in every direction on the nuclear annulus $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ for some fixed $r_0$. The outer region and the passage to the full constrained-search exchange coefficient remain open. Independent mathematical review is pending.
 
+**[Fixed-density exchange on growing nuclear balls](research/2026-12-28/bridge/Constrained-Nuclear-Bridge.pdf)** · [中文导读](research/2026-12-28/bridge/固定密度交换-中文导读.md) · [Reproduction](research/2026-12-28/bridge/README.md)
+
+The fourth supplement compares Fock defects throughout a kinetic energy allowance, including every kinetic minimizer at the physical density. For $R=Z^p$ in nuclear units the matrix comparison is absolute for $p<2/9$, holds at sharp radii for $p<1/3$ and against Lipschitz profiles for $p<2/3$. The latter interval compares with a screened reference. An explicit determinant mixture transfers the result to its ordered pairs. It need not minimize repulsion on the kinetic face.
+
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 
 The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.

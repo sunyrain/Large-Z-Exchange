@@ -8,6 +8,10 @@
 
 The first note derives both phases and a local exchange correction for the pure Coulomb projector. The second transfers its integral to a growing inner ball for one-body matrices of neutral ground-state ensembles and a class of screened projectors. The third gives a pointwise bound uniform in direction and transfers the first oscillation to a smaller annulus. The target coefficient for the whole atom remains under study.
 
+**[Fixed-density exchange on growing nuclear balls](2026-12-28/bridge/Constrained-Nuclear-Bridge.pdf)** · [中文导读](2026-12-28/bridge/固定密度交换-中文导读.md) · [Reproduction](2026-12-28/bridge/README.md)
+
+The fourth supplement compares Fock defects throughout a kinetic energy allowance, including every kinetic minimizer at the physical density. For $R=Z^p$ in nuclear units the matrix comparison is absolute for $p<2/9$, holds at sharp radii for $p<1/3$ and against Lipschitz profiles for $p<2/3$. The latter interval compares with a screened reference. An explicit determinant mixture transfers the result to its ordered pairs. It need not minimize repulsion on the kinetic face.
+
 ## Near-nuclear spectral windows and the Kepler finite part
 
 **Jiangjie Qiu · 25 December 2026** · [Addendum](2026-12-25/Coulomb-Windows-and-Kepler.pdf) · [TeX](2026-12-25/Coulomb-Windows-and-Kepler.tex) · [Proof scope and checks](2026-12-25/README.md)

@@ -1,0 +1,13 @@
+Finite-box radial Hartree diagnostic at R=sqrt(Z), x in [0.60,1.80].
+Z    trace       constant/h   harmonic/h    ode/h       grid_delta   box_delta
+18     18.00000  2.553968e-01 7.396118e-02 1.481665e-02 2.05745e-06  1.83058e-06
+54     54.00000  2.772525e-01 8.252725e-02 6.325748e-03 2.48296e-06  9.01209e-07
+118   118.00000  3.002046e-01 8.775742e-02 2.555957e-03 3.79680e-06  6.34909e-07
+248   247.56316  3.151111e-01 9.332036e-02 1.036499e-03 2.38688e-06  1.03385e-06
+500   499.61733  3.314372e-01 1.008211e-01 1.225116e-03 2.91652e-06  1.50188e-06
+900   898.82962  3.440537e-01 1.030840e-01 8.632620e-04 5.25624e-06  1.58584e-06
+2000 1997.96100  3.612242e-01 1.095331e-01 2.773559e-04 7.64649e-06  1.74155e-06
+Maximum absolute discrete linearized gap = 2.5452e-10
+Trace cap is Z. A smaller discrete trace is allowed in the Hartree reference.
+Checked 28 rows against hartree.csv.
+PASS. Floating-point diagnostics, not interval bounds or an asymptotic test.

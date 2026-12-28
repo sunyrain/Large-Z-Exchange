@@ -1,0 +1,798 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Fixed-density exchange on growing nuclear balls},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={One-body transfer, determinant mixtures and a pair obstruction},
+pdfkeywords={exchange, Coulomb projector, one-body matrix, neutral atom},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\quad\textbar\quad Fixed density}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.055}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ave}[1]{\left\langle #1\right\rangle}
+\newcommand{\mcal}{\mathcal M}
+\newcommand{\LDA}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cm}{\mathcal C}
+\newcommand{\gi}{\mathfrak g}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ddt}{\partial_t}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ch}{\chi}
+\newcommand{\Om}{\Omega}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathbb W}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\br}{\mathcal B}
+
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rig}{\mathscr R}
+\newcommand{\kk}{\kappa}
+\newcommand{\U}{\mathcal U}
+\newcommand{\pp}{\mathsf P}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\V}{\mathcal V}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\ds}{\displaystyle}
+\noindent{\LARGE\bfseries\color{navy}Fixed-density exchange on growing nuclear balls\par}
+\smallskip
+\noindent{\large\color{teal}Kinetic minimizers, determinant mixtures and a two-body obstruction\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Fourth working addendum\par}
+\medskip
+\noindent\textbf{Abstract.}
+We compare the Fock expressions of two one-body matrices of the same neutral ground-state density using only a coarse energy allowance. One may be the physical matrix and the other any constrained kinetic minimizer. Three types of spatial tests give different powers of the nuclear radius. In the larger range a radial Hartree field is replaced locally, to accuracy \(O(h)\), by the solution of a smooth initial-value problem. A second argument transfers the defect of a self-consistent projection even to approximate ground states at different densities. We construct fixed-number kinetic minimizers whose actual ordered pairs satisfy the comparison. A family of other densities illustrates why reaching the minimum of the pair repulsion is an extra question.
+
+\section{The assertion and the units}\label{sec:main}
+Use nuclear coordinates, with length \(Z^{-1}\) Bohr and energy \(Z^2\) Hartree. The neutral Hamiltonian on antisymmetric spin-\(\half\) states is
+\[
+ \cH_Z=\sum_{j=1}^Z H_{1,j}+Z^{-1}W,\qquad
+ H_1=-\Delta/2-1/|x|,\qquad W=\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Write \(G_0\) for the one-body matrix of any ground-state ensemble, \(n=n_{G_0}\) for its spin-summed density and \(T_G=\T(-\Delta/2)G\). Use
+\begin{equation}\label{class}
+ 0\le G\le 1,\qquad n_G=n,\qquad T_G\le T_{G_0}+C_0 Z^{-1/3}.
+\end{equation}
+The density constraint fixes \(\T G=Z\). The last allowance is \(C_0 Z^{5/3}\) in physical energy. In particular \eqref{class} includes \emph{every} one-body matrix of a kinetic minimizer at this density. It includes minimizers of \(T+\lambda W\) at fixed \(n\) for \(0\le\lambda\le Z^{-1}\) in these units, by comparing the minima at \(\lambda\) and \(Z^{-1}\). The corresponding dimensionless physical coupling runs from zero to one.
+
+For the positive exchange magnitude define the defect
+\begin{equation}\label{def}
+ d_G(x)=\frac12\int_{\R^3}\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y
+  -c_x n_G(x)^{4/3},\qquad
+ c_x=\frac34(3/\pi)^{1/3},\quad n_G(x)=\tr_{\C^2}G(x,x).
+\end{equation}
+The entire second endpoint is retained. An integral of this defect acquires a factor of \(Z\) in Hartree. Neither radial symmetry nor time reversal is imposed on \(G_0\) or \(G\).
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with mathematical derivations, verification code and typesetting. The Coulomb and extended arguments below have separate inputs. This note does not establish the atomic coefficient \(17/(108\pi^2)\).}
+
+\clearpage
+Write \(A_R=\{R/2<|x|<4R\}\), \(B_R=\{|x|<R\}\) and
+\begin{equation}\label{units}
+ L=1+\log Z,\qquad h=R^{-1/2},\qquad
+ \eps=Z^{-2/3}R,\qquad \tau=\eps^{1/4},\qquad a=h\tau.
+\end{equation}
+Use a real test \(\varphi\) supported in the fixed annulus \(A_1\) with \(\|\varphi\|_\infty\le1\). Define three classes and a loss \(D_\varphi\).
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Class&Condition in the scaled coordinate& \(D_\varphi\)\\
+\midrule
+I & Lipschitz with constant at most one & \(1\)\\
+II & A class I test times \(\one_{\{|x|<s\}}\), any \(s>0\) & \(h^{-1/2}\)\\
+III & Measurable & \(h^{-1}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Fixed changes of the annulus or bounds only affect the constants.
+\begin{theorem}[Fixed-density comparison]\label{th:bridge}
+For \eqref{class} and sufficiently large \(Z\),
+\begin{equation}\label{bridge}
+ \boxed{\displaystyle
+ \left|\int \varphi(x/R)(d_G-d_{G_0})(x)\dd x\right|
+ \lesssim L^3\left(\sqrt{\tau}+D_\varphi\tau\right).}
+\end{equation}
+Two proofs give the following ranges.
+\begin{enumerate}
+\item The Coulomb proof uses \(1\le R\le Z^{4/9}\). It uses the concentric spectral estimate in \cite{windows} and the local Coulomb estimates of \cite{point,transfer}.
+\item The extended proof allows \(1\le R\le Z^{2/3}L^{-32}\). It uses the same concentric estimate and the \emph{short-time, smooth} estimates in Chapter B1 of \cite{v2}. No long-time propagation or asymptotic exchange coefficient is used.
+\end{enumerate}
+The same bounds hold on balls for the following tests, respectively: bounded Lipschitz profiles \(w(x/R)\) supported in \(B_{2R}\) with unit Lipschitz constant in the scaled variable, the indicator of \(B_R\), and all measurable tests of magnitude at most one on \(B_R\).
+\end{theorem}
+A stronger comparison of each matrix with a Hartree projection, allowing unequal densities, is given in Section~\ref{sec:rough}. The larger range is useful for class I. The two other bounds become large there. For clarity the small parameters in \eqref{bridge} are
+\[
+ \sqrt\tau=Z^{-1/12}R^{1/8},\qquad
+ \tau/\sqrt h=Z^{-1/6}R^{1/2},\qquad
+ \tau/h=Z^{-1/6}R^{3/4}.
+\]
+Thus absolute \(L^1\) comparison holds through every power \(R=Z^p,\ p<2/9\), sharp balls through \(p<1/3\), and Lipschitz comparison through \(p<2/3\). These are sufficient ranges. No optimality is asserted.
+
+\head{What the second proof buys}
+At \(R=Z^{2/3}L^{-32}\) the class I error is \(O(L^{-1})\). This is a comparison of two matrices at the \emph{same physical density}. It does not replace the physical matrix by the unscreened hydrogen projector on this larger interval.
+
+
+\section{Consequences for sharp and averaged radii}\label{sec:conseq}
+Let \(F_G(r)=\int_{B_r} d_G\). On an interval of radii we have the stronger conclusion
+\begin{equation}\label{mean}
+ \int_1^2 |F_G(sR)-F_{G_0}(sR)|\dd s\lesssim L^3\sqrt{\tau}
+\end{equation}
+on the class I range. Indeed test by an arbitrary real function \(g\) on \([1,2]\) with \(|g|\le1\). Interchanging integrals gives the class I ball weight \(w(x)=\int_1^2g(s)\one_{\{|x|<s\}}\dd s\). Taking the sign proves \eqref{mean}. Consequently even the fraction of bad sharp radii is bounded, by the right side divided by the error threshold. This is uniform in the selected matrix. It does not give a single good radius for a simultaneous supremum over all matrices.
+
+\head{Using the Coulomb coefficient}
+Let \(\Pi=\one_{\{H_1<0\}}\) with both spins. Only for the following consequences invoke the ground-state comparison of \cite{transfer} and the pure Coulomb calculation of \cite{point},
+\begin{align}
+ \int_{B_R}|d_{G_0}-d_\Pi|&\lesssim Z^{-2/3}R^{3/2}L^3,\qquad R\le Z^{4/9},\label{old1}\\
+ F_\Pi(R)&=c_{\rm H}\log R+C_{\rm H}+O(R^{-1/2}),\qquad
+ c_{\rm H}=\frac{7}{24\pi^2}.\label{old2}
+\end{align}
+Both are working-paper inputs. Three illustrative choices are
+\[
+ R_1=Z^{4/9}L^{-3},\qquad R_2=Z^{1/3}L^{-8},\qquad
+ R_3=Z^{2/9}L^{-6}.
+\]
+For these choices Theorem~\ref{th:bridge} gives
+\begin{align}
+ \int_1^2 |F_G(sR_1)-c_{\rm H}\log(sR_1)-C_{\rm H}|\dd s
+   &\lesssim L^{-3/2},\label{one}\\
+ F_G(R_2)&=c_{\rm H}\log R_2+C_{\rm H}+O(L^{-1}),\label{two}\\
+ \int_{B_{R_3}}|d_G-d_\Pi|&\lesssim L^{-3/2}.\label{three}
+\end{align}
+In \eqref{one} the coefficient of \(\log Z\) is \(7/(54\pi^2)\). The term \(c_{\rm H}\log s\) inside the absolute value is essential. For a fixed compactly supported Lipschitz cutoff \(f\), equal to one on \([0,1]\) and zero on \([2,\infty)\), the class I formula is
+\[
+ \int f(|x|/R_1)d_G(x)\dd x
+   =c_{\rm H}\log R_1+C_{\rm H}
+     +c_{\rm H}\int_1^2 f(s)\frac{\dd s}{s}+O_f(L^{-3/2}).
+\]
+This follows by integrating the sharp expression against \(-f'(s)\). The error in \eqref{one} can be used directly. None of these formulas includes a claim about the remaining outer radius or the ordered pair density of an arbitrary constrained minimum.
+
+\section{An energy budget requiring no spectral fit}\label{sec:energy}
+We give the argument to fix the allowance, following the comparison in \cite{state}. For densities let
+\[
+ D(m)=\frac12\iint\frac{m(x)m(y)}{|x-y|}\dd x\dd y,\qquad
+ \A(F)=\T H_1F+Z^{-1}D(n_F).
+\]
+Minimize \(\A\) over \(0\le F\le1,\ \T F\le Z\). A minimizer \(G_*\) can be chosen rotation invariant. Define
+\[
+ v_*=Z^{-1}n_{G_*}*|\cdot|^{-1},\qquad K_1=H_1+v_*-\mu,\qquad
+ Q_1=\one_{\{K_1<0\}}.
+\]
+\begin{lemma}\label{lem:budget}
+There is a choice \(\mu\le0\) for which
+\begin{align}
+ Q_1\le G_*\le \one_{\{K_1\le0\}},\qquad
+ \|v_*\|_\infty+|\mu|&\lesssim Z^{-2/3},\label{pot}\\
+ \T |K_1|\{Q_1(1-G)Q_1+(1-Q_1)G(1-Q_1)\}&\lesssim Z^{-1/3}\label{budget}
+\end{align}
+for every matrix in \eqref{class}, including \(G_0\). The trace with a positive energy weight denotes a quadratic-form trace.
+\end{lemma}
+\begin{proof}
+For a Pauli contraction one has
+\begin{equation}\label{kin}
+ \int n_F^{5/3}\lesssim T_F,\qquad
+ \sup_x\int\frac{n_F(y)}{|x-y|}\dd y
+ \lesssim T_F^{3/5}M^{1/5}+Z/M.
+\end{equation}
+Indeed split the columns of \(\sqrt F\) at free kinetic energy \(t\). The low part has squared evaluation norm at most \(C t^{3/2}\) from the plane-wave integral. The high part has squared norm at least \((\sqrt{n_F}-Ct^{3/4})_+^2\). Integrate first in \(t\) and then in space. The second estimate follows by H\"older inside \(M\) and the mass bound outside. At \(M=Z^{2/3}\) Young's inequality gives \(\T H_1F\ge T_F/2-C Z^{1/3}\).
+
+The zero trial gives a kinetic bound \(O(Z^{1/3})\) for a minimizing sequence. Take a weak-* limit of \((1-\Delta)^{1/2}F(1-\Delta)^{1/2}\) in trace class as the dual of compact operators. Conjugate back to get a positive contraction with lower semicontinuous trace and kinetic energy. Densities converge on compactly supported bounded tests by local compactness. Truncating the two ends of the attractive potential in \eqref{kin} gives convergence there, while compact nonnegative continuous truncations of the Coulomb kernel give lower semicontinuity of \(D\). This proves existence. The ball representation below gives convexity and permits averaging over rotations. In particular \(\|v_*\|_\infty\lesssim Z^{-2/3}\). Newton's formula yields \(0\le-rv_*'(r)\le v_*(r)\).
+
+Let \(E_Z\) be the ground energy in nuclear units. Then \(E_Z\le\A(G_*)\). To see this, truncate the natural occupation list and round fractional entries in pairs, keeping the sum fixed. Select the two endpoints of the feasible line segment with probabilities preserving conditional means. The selected pair product decreases in conditional expectation by the variance of the increment. All other distinct pair products keep their conditional means. Round a final fraction by a Bernoulli choice. There are at most \(Z\) particles and each joint occupation is at most the product of its means. In a determinant the repulsion of a pair is a nonnegative direct integral minus a nonnegative exchange integral. Thus the expected energy is at most the truncated Hartree energy. Approximate by compact orbitals and add any missing particles in diffuse packets arbitrarily far away. Remove the truncation using the finite kinetic energy and increasing densities.
+
+For the physical state the repulsion is nonnegative, so \(T_{G_0}\lesssim Z^{1/3}\). For its count \(N\) in \(B(x,t)\), put \(m=\mathbb E N\). Then
+\[
+ m^2-\mathbb E N(N-1)\le\min(m,m^2),\qquad
+ \frac1{|u-v|}
+ =\frac1\pi\int_0^\infty\int
+   \one_{B(x,t)}(u)\one_{B(x,t)}(v)\dd x\frac{\dd t}{t^5}.
+\]
+The identity follows by integrating the overlap volume. For \(t\le Z^{1/3}\) use \(\int m^{5/3}\dd x\lesssim t^5 Z^{1/3}\) by convolution and \eqref{kin}. Above this threshold use \(\int m\dd x\lesssim t^3 Z\). This gives \(D(n)-\langle W\rangle_0\lesssim Z^{2/3}\) and hence \(\A(G)-\A(G_*)\lesssim Z^{-1/3}\) by the common density.
+
+Variation on line segments minimizes \(\T(H_1+v_*)F\) at \(G_*\). Fill the spectrum below its \(Z\)-th negative level \(\mu\), allowing partial occupancy on the level itself. Use \(\mu=0\) if there are fewer than \(Z\) negative eigenvalues. Finite rank below any strictly negative level follows by comparison with \(H_1\). The nonnegative costs of particles and holes force the bounds on \(G_*\) in \eqref{pot} and \(\mu(\T G_*-Z)=0\). For \(\mu<0\), \(-CZ^{1/3}\le\T(H_1+v_*)G_*\le\mu Z\). Finally, the trace on the left in \eqref{budget} equals
+\[
+ \T K_1(G-G_*)=\A(G)-\A(G_*)-Z^{-1}D(n-n_{G_*}).
+\]
+This proves the claim.
+\end{proof}
+
+
+\section{Local estimates and the common proof}\label{sec:setup}
+Scale \(x=R X\) unitarily, multiply \(K_1\) by \(R\), and relabel \(X\) as \(x\). In this section and the following ones use scaled matrices \(G,G_0,G_*\) and
+\begin{align}
+ K&=-h^2\Delta/2-1/|x|+v(x),&
+ v(x)&=R(v_*(Rx)-\mu),\qquad Q=\one_{\{K<0\}},\label{K}\\
+ 0&\le v\lesssim\eps,\quad |r v'(r)|\lesssim\eps,&
+ e&=C R Z^{-1/3}=C\tau^2/h .\label{e}
+\end{align}
+Write \(S_G=Q(1-G)Q+(1-Q)G(1-Q)\) and \(F_G^\circ=G-Q\). We have
+\begin{equation}\label{sg}
+ \T |K| S_G\le e,\qquad
+ S_G=(F_G^\circ)^2+G(1-G),\qquad 0\le S_G\le1
+\end{equation}
+and likewise for \(G_0\). In particular for any spectral set \(J\subset\{|K|\ge m\}\), with projection \(Q_J\), \(\|Q_J F_G^\circ\|_2^2\le e/m\). Unmarked norms are operator norms and subscripts 1 and 2 are Schatten norms.
+
+Here are the local properties used in the comparison. They hold on fixed enlargements of \(A_1\) in the punctured space. We use \(\chi\) for their indicators and fixed smooth cutoffs. Spatial localization of an operator at both endpoints means \(\chi B\chi=B\) for a suitable cutoff.
+
+\head{Spectral estimates}
+For \(E_m=\one_{\{|K|\le m\}}\), the needed estimates are
+\begin{align}
+ \|\chi E_m\|_2^2&\lesssim h^{-3}m,\qquad a\le m\le1,\label{fine}\\
+ \sup_x \|E_m\delta_x\|^2
+ &\lesssim h^{-3}\begin{cases}m,& h\le m\le1,\\m^{3/2},&m\ge1,\end{cases}
+ \qquad \sup_x\|Q\delta_x\|^2\lesssim h^{-3},\label{coarse}\\
+ \|\one_{B(x,t)}E_m\|^2&\lesssim mt/h,\qquad h\le m\le1,\quad h\le t\le b.\label{small}
+\end{align}
+Here and below \(b\) is a sufficiently small fixed number, and the spatial suprema or centres are in the indicated annuli. A spin evaluation norm includes both columns. No pointwise estimate of order \(m\) is requested below \(h\).
+
+\head{A kernel with the same linearization}
+We use a Hermitian kernel \(M\) and a real multiplier \(c\) supported locally, satisfying
+\begin{align}
+ h^2\int_{A_1}\!\int\frac{\|Q(y,x)-M(y,x)\|_{\HS}^2}{|x-y|}\dd y\dd x
+   &\lesssim L^3,\label{resid}\\
+ T(x,y)&=\frac{hM(x,y)}{|x-y|}-c(x)\delta_x(y) I_2,\notag\\
+ \|T\|&\lesssim1,\qquad
+ \sup_x\left(|c(x)|+\int\frac{h\|M(x,y)\|_{\HS}}{|x-y|}\dd y\right)\lesssim L,\label{row}\\
+ T&=-\calB K+\calE,\qquad \calB=\calB^*,\qquad
+ \|\calB\|+h^{-1}\|\calE\|\lesssim L.\label{fac}
+\end{align}
+The factors have both endpoints localized. The identity is on \(\operatorname{Dom}K\). Since \(T=T^*\), \(K\calB\) extends boundedly, \([K,\calB]=\calE^*-\calE\), and
+\begin{equation}\label{CB}
+ \|[K,\calB]\|\lesssim hL,\qquad \|h\nabla\calB\|\lesssim L .
+\end{equation}
+Indeed \(\calB\) maps into the domain of \(K\) by taking adjoints. Test \(K\) against \(\calB u\) on its compact support. The equation for the commutator uses both symmetries.
+
+\head{Getting the small width from a large radius}
+For \(m\) a fixed small fraction of \(h\) or larger, \eqref{fine} follows from \eqref{coarse}, increasing \(m\) to \(h\) when needed. For \(a\le m\le c_1 h\) take
+\[
+ S=R(h/m)^{2/3},\qquad m/R=S^{-3/2},\qquad
+ S Z^{-2/3}\le\eps\tau^{-2/3}=\eps^{5/6}.
+\]
+Use Theorem 1 of \cite{windows} at nuclear charge one, observation radius \(R\), outer radius \(S\) and half-width \(m/R\). Choose \(c_1\) small so that the observation annulus fits. By \eqref{pot} and Newton's formula the potential \(\Phi=1/r-v_*+\mu\) differs from \(1/r\), also under \(r\partial_r\), by \(O(Z^{-2/3})=o(1/S)\). The window bound is
+\[
+ C R(R/S)^{3/2}=C h^{-3}m.
+\]
+There is one qualification. The global assumption \(|\Phi|\le C/r\) in \cite{windows} may fail because of \(\mu\). Its proof needs only \(\Phi\le C/r\) globally here. Indeed the initial bound for a radial window vector is \(\|u'\|^2/2\le S^{-3/2}+C\|u/r\|\) for \(\|u\|=1\), which uses that upper bound. The cutoff estimate (4) there uses the same sign. The multiplier identity, the outer-interval equation and the angular cutoffs use only \(r<3S\). The bounded constant shift preserves the form domain. Thus the proof applies without altering the centre of the window. This argument is for \(R\) above a fixed large constant. Fixed balls are treated below.
+
+\section{Energy cost of the free endpoint}\label{sec:free}
+\begin{lemma}\label{lem:hardy}
+For \(x\in A_1\) the following inequality of forms holds:
+\begin{equation}\label{hardy}
+ \int\frac{|u(y)|^2}{|x-y|}\dd y
+ \lesssim L^2\big(\|u\|^2+h^{-1}\langle u,|K|u\rangle\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(u=E_m u,\ h\le m\le1\), use \eqref{coarse} inside distance \(h\), \eqref{small} on dyadic balls between \(h\) and \(b\), and the unweighted norm farther out. The result is \(C L(m/h)\|u\|^2\). If \(h\ge b\) one can use the diagonal up to \(b\). For a band \(m\le|K|\le2m,\ m\ge1\), a cutoff \(\xi\) equal to one in the small ball gives \(\|h\nabla(\xi u)\|\lesssim\sqrt m\|u\|\) by testing with \(\xi^2u\). Here the potential is bounded on its support. Translated Hardy and Cauchy--Schwarz bound the integral by \(C\sqrt m\|u\|^2/h\). Apply the triangle inequality in the weighted space to the band \(E_h\) and disjoint dyadic bands above \(h\). Below one Cauchy--Schwarz costs one additional logarithm in the square. Above one use \(\sum_{m\ge1}m^{-1/2}<\infty\) over dyadic \(m\). Truncation and lower semicontinuity give \eqref{hardy}.
+\end{proof}
+At \(a=h\tau\) we have
+\begin{equation}\label{mass}
+ \T\chi S_G\chi \lesssim \|\chi E_a\|_2^2+e/a
+ \lesssim h^{-2}\tau
+\end{equation}
+by splitting \(S_G^{1/2}\chi\) at that width. Apply \eqref{hardy} to columns of \(F_G^\circ\) indexed by \(x\in A_1\), using \eqref{sg}, \eqref{mass} and both spin indices. This gives
+\begin{equation}\label{quad}
+ h^2\int_{A_1}\!\int\frac{\|F_G^\circ(y,x)\|_{\HS}^2}{|x-y|}\dd y\dd x
+ \lesssim L^2(\tau+h e)\lesssim L^2\tau .
+\end{equation}
+The second endpoint is unrestricted. No density upper bound on the tested matrix was used.
+
+Set \(F=G-G_0\) in scaled coordinates. The LDA terms cancel exactly. The polarization about \(Q\) has a quadratic error bounded by \eqref{quad}. Replacing the mixed kernel \(Q\) by \(M\) costs \(O(L^{5/2}\sqrt\tau)\) by \eqref{resid} and Cauchy--Schwarz. The multiplier \(c\) pairs to zero because \(n_F=0\). Hence the integral on the left of \eqref{bridge}, before taking absolute value, is
+\begin{equation}\label{lin}
+ h\,\re\T\varphi T F+O(L^{5/2}\sqrt\tau).
+\end{equation}
+The factor \(h^2=R^{-1}\) comes from the exchange denominator and is split between the operator and the trace. For fixed \(h\) our two kernels \(hM(x,y)/|x-y|\) are Hilbert--Schmidt on their compact supports. This justifies the pairing in \eqref{lin} directly. Density equality is used a second time here, after cancellation of the LDA terms.
+
+
+\section{Why sharp and smooth tests have different costs}\label{sec:linear}
+We prove
+\begin{equation}\label{linearest}
+ h|\T\varphi T F|\lesssim L^3 D_\varphi\tau .
+\end{equation}
+The proof keeps both orders of a high and a low spectral factor.
+
+\head{Removing very negative energies}
+For a fixed sufficiently large \(M_0\), let \(Q_-=\one_{\{K<-M_0\}}\). Then
+\begin{equation}\label{deep}
+ \|\chi Q_-\|_2\lesssim h\,h^{-3/2}.
+\end{equation}
+Use a cutoff \(\xi\) on a slightly enlarged annulus. In the local kinetic identity on negative eigenvectors below \(-M_0\) one absorbs the bounded potential on the support. This gives \(M_0\|\xi Q_-\|_2^2\lesssim h^2\||\nabla\xi|Q_-\|_2^2\). Use \eqref{coarse}. The spectrum this far down has finite dimension by the Coulomb lower comparison. Pair \eqref{deep} with \(\|Q_-F\|_2\lesssim\sqrt e\). Both terms with at least one deep endpoint in \eqref{linearest} then cost \(O(\sqrt{he})=O(\tau)\), inserting the cutoffs on \(T\) and counting the overlap just once.
+
+\head{The three tests}
+Mollify a class I test at length \(h\). The error has supremum \(O(h)\), and the smooth part \(\phi\) satisfies
+\[
+ |\phi|\lesssim1,\qquad |\nabla\phi|+h|\Delta\phi|\lesssim1 .
+\]
+For class II apply the same procedure to the Lipschitz factor and mollify the ball indicator separately at length \(h\). The latter error has size \(O(1)\) on a strip \(\Sigma\) of volume at most \(C h\) in the fixed chart. The product satisfies the preceding derivative bound with \(C(1+h^{-1}\one_\Sigma)\) on the right. A fixed small multiple of \(h\) keeps supports within enlarged charts. Class III needs no mollification.
+
+\head{Bounded bands}
+Partition \([-M_0,M_0]\) into an initial interval \([-a,a]\) and disjoint dyadic intervals of both signs, with \(s\le|K|\le2s\). Shorten the last intervals if needed. Let \(U,V\) denote any two of the resulting projections, with respective labels \(u,v\) and \(m=\max(u,v)\), using \(a\) for the initial label. Write \(Y\) for a multiplier. Each trace pairing is estimated using
+\[
+ \T[(UY T V)(V F U)],\qquad
+ \|V F U\|_2\lesssim\sqrt{e/m}
+\]
+when at least one band is noninitial, taking a noninitial band at the maximum in a tie. The two initial bands together cost
+\[
+ Ch\,\|\chi E_a\|_2 \|T E_a\|_2
+ \lesssim h^2 L h^{-3}a=L\tau .
+\]
+Here and below \(\|T V\|_2\lesssim L(v+h)\|\chi V\|_2\) by \eqref{fac} and \(KV=VKV\); also \(\|TV\|\lesssim L(v+h)\).
+
+For \(m\le h\) and any bounded test, \(\|U YT V\|_2\lesssim hL h^{-3/2}\sqrt m\) by \eqref{fine}. This gives \(O(L\tau)\) per pair after multiplying by \(h\sqrt{e/m}\). For \(m>h\), \(\|U YT V\|_2\lesssim h^{-3/2}\sqrt m\) suffices for class III. A multiplier of size \(O(h)\) gains \(h\). On \(\Sigma\) a bounded multiplier gains \(\sqrt h\) by \(\|U\one_\Sigma\|_2\lesssim h^{-3/2}\sqrt{hm}\) from \eqref{coarse}. In this use even a very narrow band may be enlarged to width \(2m\).
+
+For the remaining smooth part and \(m>h\), if the signs agree, neither band is initial and the labels are within a factor four, then \(\|V F U\|_1\lesssim e/m\). Indeed for positive energies use \(G,G_0\), for negative energies \(1-G,1-G_0\), and factor through their positive square roots. The trace bound follows from \eqref{sg}. Since \(\|T V\|\lesssim mL\), the cost is \(O(heL)\). If an initial band with \(m>h\) is comparable to the other band, then \(m\le 4a\le4h\) and the earlier small-band bound with \(4h\) applies.
+
+All other pairs have an ordered gap \(\gtrsim m\). For such intervals the Sylvester equation, or the exponential integral between ordered spectra, gives
+\begin{equation}\label{sep}
+ \|U\phi\calB V\|_2
+   \lesssim m^{-1}\|U[K,\phi\calB]V\|_2 .
+\end{equation}
+For example if the left interval lies above the right one, integrate \(Ue^{-tK}[K,\phi\calB]e^{tK}V\) from zero to infinity on the indicated ranges. The gap gives exponential decay. In applying \eqref{fac} the right energy contributes at most \(2v\). The term \(\phi[K,\calB]\) costs \(C h L h^{-3/2}\sqrt m\) in Hilbert--Schmidt norm by \eqref{CB} and localization. The same estimate holds for the \(\phi\calE\) term without \eqref{sep}. For the remaining commutator use
+\[
+ [K,\phi]\calB=-h^2(\nabla\phi\cdot\nabla\calB+\tfrac12\Delta\phi\,\calB).
+\]
+The bulk costs the same by \eqref{CB}. For class II the strip costs an extra factor at most \(h^{-1}\sqrt h\), putting the Hilbert--Schmidt norm on \(U\one_\Sigma\). Thus \(\|U\phi T V\|_2\lesssim hL h^{-3/2}\sqrt m\,D_\varphi\). This gives \(O(L D_\varphi\tau)\) per pair. There are \(O(L^2)\) bounded pairs.
+
+\head{The positive tail in both orders}
+The compression of \(F\) to \(K\ge M_0/2\) has trace norm \(O(e)\). Thus high--high pairs cost \(O(he)\). When pairing the tail \(K>M_0\) with the bounded sector, first separate off the bounded positive interval \([M_0/2,M_0]\), using the same trace bound. It remains to pair a dyadic positive interval \([m,2m]\), \(m\ge M_0\), with the entire bounded interval \([-M_0,M_0/2]\). Denote the latter projection by \(V_b\). The gap is comparable to \(m\), and the pairing with \(F\) gains \(\sqrt{e/m}\).
+
+For class III put the Hilbert--Schmidt factor on the bounded end. This costs \(C h^{-3/2}\) before multiplying by \(h\sqrt{e/m}\). The \(O(h)\) mollification error gains \(h\). A bounded error supported on \(\Sigma\) gains \(\sqrt h\) when \(V_b\) is on the left. When \(V_b\) is on the right use
+\begin{equation}\label{rowedge}
+ \|\one_\Sigma T V_b\|_2\lesssim L h^{-3/2}\sqrt h .
+\end{equation}
+Indeed \eqref{row} and the uniform evaluation bound for \(V_b\) in \eqref{coarse} bound each row norm by \(C L h^{-3/2}\). This is where an operator norm alone would lose the thin layer.
+
+For the smooth part put the Hilbert--Schmidt factor on the bounded end in \(\phi\calE\) and \(\phi[K,\calB]\). If \(V_b\) is on the left, take \(m\) out on the right of \eqref{sep} and argue exactly as above for \([K,\phi]\calB\) with the bounded left projection. If \(V_b\) is on the right, the energy on the right is bounded. Thus \eqref{sep} retains \(m^{-1}\). The local or strip Hilbert--Schmidt estimate on the left now loses \(m^{3/4}\) by \eqref{coarse}. The product is still bounded. Both orders therefore give \(C h L h^{-3/2}D_\varphi\), followed by \(h\sqrt{e/m}\). The geometric series converges. This proves \eqref{linearest}. All spectral sums may first be truncated. For fixed \(Z\) the difference \(F\) is trace class, so strong exhaustion by the spectral intervals gives the original trace.
+
+
+\section{Coulomb proof through \texorpdfstring{\(Z^{4/9}\)}{Z to the power 4/9}}\label{sec:coul}
+Here \(\eps\le h\). Put \(H=-h^2\Delta/2-1/|x|\) and \(P=\one_{\{H<0\}}\). We give the inputs from \cite{point,transfer} explicitly. For dyadic bands of \(H\) of either sign with label \(s\), the local evaluation norm is at most \(C h^{-3/2}\sqrt s\) for \(s\le1\), \(C h^{-3/2}s^{3/4}\) for higher positive energies and \(C h^{-3/2}\) for the whole negative side. The estimates for \(s\le1\) also hold for \(|H|\le s\). On this window the ball bound is \(\|\one_{B(x,t)}\one_{\{|H|\le s\}}\|^2\lesssim st/h\) for \(h\le t\le b\). These are the diagonal and off-centre estimates of \cite{transfer}, Section 3.
+
+\head{Passing to \(K\)}
+For \(P_s\) a band of \(H\) with \(s\ge 4m\),
+\[
+ \|P_s E_m\|\lesssim\eps/s.
+\]
+Use the ordered spectral integral of \eqref{sep} with the two operators \(H,K\) and right side \(P_s(H-K)E_m\). The same proof works for the operator norm. For \(m\ge h\), sum the estimates for the enlarged initial band \(|H|\le4m\) and the higher bands. On the part below one the evaluation sum is bounded by \(C h^{-3/2}(\sqrt m+\eps/\sqrt m)\), and the higher tail contributes \(O(h^{-3/2}\eps)\) when \(m\le1\). For \(m>1\) the analogous estimate is \(C h^{-3/2}m^{3/4}\). With the entire negative half included and only positive bands above one remaining, the same argument bounds \(Q\) locally. For \eqref{small}, the initial contribution is \(C\sqrt{mt/h}\), the intermediate one is \(C\eps\sqrt{t/(hm)}\), and the high tail \(O(\eps)\). This proves \eqref{coarse}--\eqref{small}. Equation \eqref{fine} now follows as above.
+
+\head{The comparison kernel}
+Take \(M(x,y)=\theta(x)\theta(y)\zeta(|x-y|)P(x,y)\), where \(\theta\) is smooth and one on the required enlarged annulus, and \(\zeta\) is one near zero and vanishes beyond \(b\). The separated row of \(P\) has squared mass \(O(h^{-2})\) by \cite{point}, Section 8. Also
+\[
+ \|Q\one_{\{H>s\}}\|+\|(1-Q)\one_{\{H<-s\}}\|
+ \lesssim\min(1,\eps/s)
+\]
+by the same ordered integral. The quadratic estimate of \cite{transfer}, Section 5, uses just this bound and gives
+\[
+ \sup_{x\in A_1} h^2\int\frac{\|(Q-P)(y,x)\|_{\HS}^2}{|x-y|}\dd y
+ \lesssim (\eps/h)^2 L^3+\eps/h .
+\]
+These two bounds imply \eqref{resid}. Section 4 there gives \eqref{row}--\eqref{fac} first for \(H\), with \(c(x)=\theta(x)^2\sqrt{2/|x|}/\pi\). The absolute row bound follows also from \(\|P(x,y)\|_{\HS}\lesssim h^{-3}(1+|x-y|/h)^{-2}\) in the small chart, by radial integration.
+
+For precision, in that factorization the local kernel before multiplication by the two \(\theta\)'s is
+\[
+ \calB_0(x,y)=\frac{\zeta(t)}{2\pi^2h^3}
+       \frac{\sin(S/h)}{(t/h)^2},\quad
+ S=2\left(\sqrt{|x|+|y|+t}-\sqrt{|x|+|y|-t}\right),\quad t=|x-y|.
+\]
+It is symmetric on the chart. Multiplying at the right endpoint introduces \(\theta\calB_0[H,\theta]\), of norm \(O(h L)\). Indeed \(\theta\calB_0 H\) is bounded by the local identity before the right cutoff, so the adjoint maps into the domain of \(H\) on a compact annulus with \(h\nabla\) norm \(O(L)\). This proves the assertion by adjunction and gives a symmetric \(\calB\). Replacing \(H\) by \(K\) adds at most \(C\eps L\le C hL\) to the error.
+
+\head{A version without the improved narrow window}
+In just this Coulomb range one may bypass \cite{windows}. When \(m\ge\eps\) the evaluation proof of \eqref{coarse} still works down to \(m\), even below \(h\). Use \(a'=h\tau'\) with \(\tau'=\max(\tau,\eps/h)\). Then \eqref{fine} holds with \(a'\) and \(e\lesssim(\tau')^2/h\). All conclusions of \eqref{bridge} and the pair bounds below hold with \(\tau'\) in place of \(\tau\). This gives the same three strict powers up to \(4/9\), with a larger endpoint loss. The separate proof with the improved window keeps \(\sqrt\tau\) small even at \(R=Z^{4/9}\).
+
+
+\section{Extended proof: smoothing a Hartree field locally}\label{sec:extend}
+Only this and the next section are needed in place of Section~\ref{sec:coul} when \(\eps>h\). Take \(R\le Z^{2/3}L^{-32}\). The field \(v\) need not be smooth on the semiclassical scale. On a fixed enlarged radial interval \(I_0\Subset(0,\infty)\) containing 1 we construct a smooth \(\bar v\) such that, on a smaller interval containing all needed cutoffs,
+\begin{equation}\label{smoothV}
+ \|v-\bar v\|_\infty\lesssim h,\qquad
+ \|\partial_r^j\bar v\|_\infty\le C_j\quad(j\ge0).
+\end{equation}
+All intervals here can be chosen in advance. Work on larger ones if the test requires it.
+
+\head{The smooth estimates used}
+For a smooth comparison Hamiltonian
+\(\bar K=-h^2\Delta/2-\bar U\), where \(\bar U\) is bounded above and below by positive constants and has uniform smooth bounds, let \(\bar P=\one_{\{\bar K<0\}}\), \(\kk=(2\bar U)^{1/2}\). The extension of \(\bar U\) may be constant off a fixed compact set. We use only the following small-time consequences of \cite{v2}, Chapter B1, Sections 2--4, on compact charts.
+\begin{enumerate}
+ \item The evaluation bound \eqref{coarse} for \(\bar K\), and
+ \(n_{\bar P}=h^{-3}\kk^3/(3\pi^2)+O(h^{-2})\). The same width-\(h\) bound \(O(h^{-2})\) for the diagonal holds uniformly at energies in a small neighbourhood of zero. For high energies \(\|\one_{\{|\bar K|\le m\}}\delta_x\|\lesssim h^{-3/2}m^{3/4}\), \(m\ge1\), also follows by free Fourier splitting and \(\|h^2\Delta u\|\lesssim m\|u\|\) on the range.
+ \item For an interval of width \(h\) about any such small energy, the squared restriction norm on a ball of radius \(t\in[h,b]\) is at most \(Ct\). This is the local quasimode bound (6) of B1 applied at the translated energy. Splitting a larger interval into width-\(h\) pieces and using Cauchy--Schwarz gives \eqref{small} for \(\bar K\). At energies bounded away from zero in the enlarged symmetric interval contraction suffices.
+ \item With \(s=s(x,y)\) the distance in the smooth metric \(\kk^2\dd x^2\), put \(f(z)=(\sin z-z\cos z)/z^3\). For the short-time smoothing \(\bar P_{\rm sm}\) of B1, uniformly when \(|x-y|\le b\),
+ \begin{align}
+ \left\|\bar P_{\rm sm}(x,y)-\frac{\kk(x)^3}{2\pi^2h^3}f(s/h)I_2\right\|_{\HS}
+ &\lesssim h^{-3}(s+h)(1+s/h)^{-2},\label{short}\\
+ h^2\int_{A_1}\!\int
+ \frac{\|(\bar P-\bar P_{\rm sm})(y,x)\|_{\HS}^2}{|x-y|}\dd y\dd x
+ &\lesssim L.\label{sharp}
+ \end{align}
+ Here \eqref{short} uses (8) of B1 with the first \(s\)-derivative at fixed \(s/h\), and the small-\(s/h\) formula. Equation \eqref{sharp} is the bounded version of (7), obtained from a width-\(h\) majorant, the preceding ball estimate and dyadic summation. We use none of the little-\(o\) assertions requiring a no-return condition.
+\end{enumerate}
+These are analytic inputs to the second proof. They are used only for a globally smooth model with a short-time cutoff. In particular no smooth propagation theorem has been applied directly to the self-consistent potential.
+
+\head{A comparison at two nearby endpoints}
+Let \(P_s\) be the projections for \(\bar K\) on dyadic intervals of either sign, with an initial interval of width \(d\) on each side, \(h\le d\le1\). Let \(Q'\) be a spectral half-space of \(K\) below zero, with or without its kernel, or the contraction \(G_*\) between them. For a smooth real \(\xi\) bounded by one on the annulus, vanishing outside it, suppose
+\begin{equation}\label{cutd}
+ \sup_{\supp\xi}|v-(1/r-\bar U)|
+   +h\|\nabla\xi\|_\infty+h^2\|\Delta\xi\|_\infty\lesssim d .
+\end{equation}
+For either choice \(Q'\) or \(\bar P\), called \(P'\), we have, outside the initial bands,
+\begin{equation}\label{right}
+ \|(P')^{1/2}\xi P_s^+\|
+       +\|(1-P')^{1/2}\xi P_s^-\|\lesssim d/s.
+\end{equation}
+In the negative comparison for high positive energies put the derivative in \(K\xi-\xi\bar K\) on the negative side. On the negative side of \(\bar K\) the kinetic bound is immediate from its bounded potential. On the nonpositive side of \(K\) the local estimate
+\begin{equation}\label{kinQ}
+ \|\xi_0 h\nabla\one_{\{K\le0\}}\|\lesssim1
+\end{equation}
+holds for any fixed chart cutoff \(\xi_0\). For bounded energies the cutoff quadratic identity proves it. For a band \(J=[-2m,-m]\), \(m\) large, a unit vector \(u\) in the band satisfies
+\[
+ \re\langle \xi_0^2 u,Ku\rangle
+ \le-\tfrac32 m\|\xi_0u\|^2+\tfrac12m\|\xi_0u\|\|\xi_0 Q_J\|.
+\]
+Use near-maximizers for \(\|\xi_0 Q_J\|\) in the cutoff identity. This gives
+\(\|\xi_0 Q_J\|\lesssim h m^{-1/2}\|\xi_1 Q_J\|\) for a larger cutoff. Iterating twice gives \(O(h^2/m)\). Applying the kinetic identity once more on a smaller support bounds the local \(h\nabla\) norm by \(C h^2/\sqrt m\) after using nested cutoffs. This is summable. Thus \eqref{kinQ} follows with no use of \eqref{coarse} for \(K\). The two-operator version of \eqref{sep} now proves \eqref{right}, using \eqref{cutd} and \eqref{kinQ}. For a contraction in the zero space use its two spectral upper bounds. For \(\bar P\) the field difference is zero.
+
+Let \(U=\xi(Q'-\bar P)\xi\). For labels \(s,q\ge d\), including the initial bands, \eqref{right} gives
+\begin{equation}\label{blocks}
+ \|P_s U P_q\|\lesssim d/\max(s,q),\qquad
+ \|P_s^\pm U P_q^\pm\|\lesssim d^2/(sq).
+\end{equation}
+For a negative input use the difference of the two hole terms. For a positive input use particles. The second estimate factors both ends through the same square root. For local diagonal evaluation of \(U\) each pair additionally costs \(C h^{-3} b_s b_q\) with
+\[
+ b_s=\sqrt s\quad(s\le1),\qquad b_s=s^{3/4}\quad(s>1).
+\]
+There are only boundedly many negative labels above one, since \(\bar K\) is bounded below. Below one sum first over the smaller label using the first estimate. Above one use the second for two positive signs, obtaining summable powers \(s^{-1/4} q^{-1/4}\) when both exceed one. The mixed high and bounded sum converges by the first estimate. Thus on \(\xi=1\),
+\begin{equation}\label{diagdiff}
+ |n_{Q'}-n_{\bar P}|\lesssim h^{-3}d(1+\log(1/d)).
+\end{equation}
+These sums converge in the local kernel bound and also after compression in trace norm, using the corresponding Hilbert--Schmidt estimates. The diagonal identity may equivalently be taken almost everywhere by local trace duality.
+
+\head{The short initial-value problem}
+Use \(v(1)\), \(v'(1)\) as initial data for
+\begin{equation}\label{ode}
+ \bar v''+2\bar v'/r=-\frac{4}{3\pi}\eps^{3/2}
+      [2(1/r-\bar v)]^{3/2}.
+\end{equation}
+On \(I_0\) the two initial data are \(O(\eps)\). Integrating \((r^2\bar v')'\) on the fixed interval first gives \(\bar v=O(\eps)\) and \(\bar v'=O(\eps)\) as long as \(1/r-\bar v\) stays positive and bounded there. Continuation and differentiation give uniform smooth bounds, with \(1/r-\bar v\) bounded below. Extend \(\bar U=1/r-\bar v\) smoothly to positive constants at both ends. In contrast, Poisson's equation for the actual field is
+\begin{equation}\label{poisson}
+ v''+2v'/r=-4\pi Z^{-1}n_{G_*}(x),\qquad
+ (Z h^3)^{-1}=\eps^{3/2}.
+\end{equation}
+The density here is the scaled one. The radial derivative exists by Newton's formula. The equation is initially weak and can be integrated twice on each compact interval.
+
+Take \(N=\lceil 2L\rceil\) nested closed intervals from \(I_0\) down to the desired fixed interval, all containing the initial point 1. The consecutive end gaps are comparable to \(1/N\). Let \(\delta_j\) be the supremum difference on interval \(j\). From now on we only need \(\eps>h\), which implies that \(hL\) tends to zero. A cutoff from interval \(j-1\) to \(j\) satisfies \eqref{cutd} with \(d=\delta_{j-1}+C h L\); here \(h^2 L^2\lesssim hL\). The a priori estimate \(O(\eps)\) for both fields ensures \(d<1\) for large \(Z\). Use \eqref{diagdiff} for \(Q'=G_*\), the smooth diagonal estimate, and \eqref{poisson}--\eqref{ode} integrated from 1. This yields
+\begin{equation}\label{iteration}
+ \delta_j\le C\eps^{3/2}L(\delta_{j-1}+C h L).
+\end{equation}
+No field error at either moving boundary appears, since the two initial data agree. In our range \(\eps^{3/2}L^2=o(1)\). The coefficient of \(\delta_{j-1}\) is at most \(1/2\), and \(2^{-N}\lesssim h\). Summation proves \eqref{smoothV}. This step is independent of asymptotic neutral Thomas--Fermi data at the origin or at infinity.
+
+
+\section{Extended proof: the model kernel and its error}\label{sec:model}
+\head{Transferring the coarse estimates}
+For \(m\ge h\) and a fixed annular cutoff \(\xi\), apply \(\bar K\) to \(\xi E_m\). The cutoff identity for \(K\) gives \(\|\xi_0 h\nabla E_m\|\lesssim1+\sqrt m\) on a larger chart. Consequently
+\begin{equation}\label{proj}
+ \|P_s\xi E_m\|\lesssim h(1+\sqrt m)/s,\qquad s\ge4m
+\end{equation}
+by the ordered integral and \eqref{smoothV}. Use \(\bar K\)'s estimates from Section~\ref{sec:extend} on the initial band \(|\bar K|\le4m\) and sum the tails in \eqref{proj}. This gives \eqref{coarse} for \(E_m\) and \eqref{small} as in Section~\ref{sec:coul}, taking \(\xi=1\) on the required balls. At \(m>1\) the high tail in the evaluation norm costs \(C h^{-3/2}h(1+\sqrt m)m^{-1/4}\), which fits. For \(Q\) use \eqref{diagdiff} with \(d=C h\). This establishes all spectral inputs, including \eqref{fine} by the concentric estimate.
+
+\head{The unrestricted endpoint}
+We first show
+\begin{equation}\label{nearproj}
+ h^2\int_{A_1}\!\int
+ \frac{\|(Q-\bar P)(y,x)\|_{\HS}^2}{|x-y|}\dd y\dd x\lesssim L^3 .
+\end{equation}
+Use \(Q'=Q\), \(d=C h\) in \eqref{right}--\eqref{blocks} with a fixed cutoff \(\xi\) equal to one on the enlarged chart. Use \(\chi=\one_{A_1}\) and \(U=\xi(Q-\bar P)\xi\). Summing over the input band \(q\) with the factor \(\|P_q\chi\|_2\lesssim h^{-3/2}b_q\) gives
+\begin{equation}\label{fixeds}
+ \|P_s U\chi\|_2\lesssim h^{-3/2}
+ \begin{cases}
+ h/\sqrt s,& h\lesssim s\le1,\\
+ h/s,&s>1 .
+ \end{cases}
+\end{equation}
+For \(s\le1\) sum \(\sqrt q/\max(s,q)\) below one and \(q^{-1/4}\) above. For unbounded positive \(s\) use the same-sign product bound on the positive tail, while the entire bounded part contributes \(O(h/s)\) before \(h^{-3/2}\). Any negative \(s>1\) is bounded.
+
+On the output side, \(\||\,\cdot-x|^{-1/2}P_s\|\lesssim\sqrt{L s/h}\) for \(h\lesssim s\le1\), and \(C s^{1/4}/\sqrt h\) for \(s>1\), by the single-band proof of Lemma~\ref{lem:hardy} for \(\bar K\). The uniform estimate acts on each column of \(P_s U\chi\) separately. With \eqref{fixeds} the low sum of the weighted norms is \(O(h^{-1}L^{3/2})\) and the high sum converges. This proves \eqref{nearproj} wherever \(\xi(y)=1\).
+
+For the omitted part, \(\|(Q\xi-\xi\bar P)\chi\|_2\lesssim h^{-1}\): sum \eqref{right} over the input projections with the evaluation factor \(h^{-3/2} b_q\). The rest is \((\xi-1)\bar P\chi\), and its norm is \(O(h^{-1})\) as well. Here is one direct proof of that separated-mass bound. For a smooth fixed cutoff \(\xi_1=1\) on \(A_1\), supported where \(\xi=1\), it suffices to bound \(\|[\xi_1,\bar P]\|_2\). Pair the negative bands of \(\bar K\) with its whole nonnegative range. The initial width \(h\) costs \(C h^{-1}\) by the local diagonal estimate. For a negative band of size \(s\ge h\) the gap gives \(s^{-1}\|[\bar K,\xi_1]P_s^-\|_2\lesssim s^{-1}h h^{-3/2}\sqrt s\). Use the local kinetic identity summed over a basis of that band; the potential and its negative energies are bounded. The sum is \(O(h^{-1})\), and the other order follows by adjunction. As the omitted distances are bounded below this proves \eqref{nearproj}.
+
+\head{Choosing \(M\)}
+With \(t=|x-y|\) use the symmetric short-range kernel
+\begin{equation}\label{M}
+ M(x,y)=\theta(x)\theta(y)\zeta(t)
+ \frac{(\kk(x)\kk(y))^{3/2}}{2\pi^2 h^3} f(s/h) I_2 ,
+ \qquad c(x)=\theta(x)^2\kk(x)/\pi .
+\end{equation}
+Use the same cutoff conventions as in Section~\ref{sec:coul}. Replacing \(\kk(x)^3\) by the symmetric factor costs \(O(t)\) in the amplitude. Square the error in \eqref{short} and integrate against \(h^2/t\). Since \(s\asymp t\), this costs \(O(1)\) up to \(h\) and \(O(L)\) above it, by integration of \(1/t\) in the radius. Combine \eqref{sharp}, \eqref{nearproj} and the separated-mass bound for \(\bar P\) for the region where \(\zeta\ne1\). This gives \eqref{resid}. The row estimate follows by absolute integration of \(C h^{-3}(1+t/h)^{-2}\) for \(M\).
+
+\head{The local factorization}
+For completeness we use a symmetric differential construction. Suppress the spin identity, put \(z=s/h\), \(g(z)=\sin z/z^2\), and set
+\[
+ B_0(x,y)=
+ \frac{\theta(x)\theta(y)\zeta(t)\kk(x)\kk(y)}{2\pi^2 h^3},
+ \qquad \calB(x,y)= B_0(x,y)g(z).
+\]
+We record the short oscillatory estimate. For \(t\asymp u\ge h\) an amplitude of size \(A\), with fixed-order derivatives bounded by \(C_j A u^{-j}\), times \(e^{\pm i s/h}\) has operator norm \(O(Au^3 h/u)\). Cover each endpoint by boxes of side \(c u\), with a bounded number of partners. Since \(s=\kk(x)t+O(t^2)\) smoothly in \(x,t,(y-x)/t\), the mixed Hessian restricted to the two directions normal to the separation is \(-\kk(x)I_2/t+O(1)\). After scaling the boxes to unit size with small fixed constant and dividing the phase by \(u\), this minor is uniformly invertible. Freeze the unused coordinates, compose with the transverse adjoint and integrate by parts. The gradient of the phase difference is bounded below by a constant times the distance of the two transverse output points, by the small boxes. The resulting kernel is bounded by \(C_N(1+(u/h)|x_\perp-x'_\perp|)^{-N}\) after normalization. Schur's estimate and a square root give \(O(h/u)\); integrate the remaining bounded coordinates and restore the volume. Thus \(\calB\) costs \(O(1)\) per dyadic interval (\(A\lesssim h^{-1}u^{-2}\)), and the kernel \(hM/t\) costs \(O(h/u)\) there. On \(t\le h\) use Schur directly. This proves the operator bound in \eqref{row} and \(\|\calB\|\lesssim L\).
+
+Off the diagonal the endpoint eikonal equation is \(|\nabla_y s|^2=\kk(y)^2\), and \(\Delta_y s=2\kk(y)^2/s+O(1)\) with the residual smooth in the polar variables. Thus
+\begin{align}
+ -\bar K_y\calB
+ &=B_0\kk(y)^2\left(\frac{\sin z}{z^4}-\frac{\cos z}{z^3}\right)
+   + h B_1(x,y)g'(z)+h^2 B_2(x,y)g(z),\label{ebe}\\
+ \tfrac12\big(g''+g+2g'/z\big)&=\sin z/z^4-\cos z/z^3.\notag
+\end{align}
+Here \(h^3B_j\) are smooth bounded amplitudes in those variables, including cutoff derivatives. The coefficient of the parentheses for \(h M/t\) is instead \(B_0(\kk(x)\kk(y))^{1/2}(s/t)\). The difference of the two factors multiplying \(B_0\) vanishes to order \(t\). On \(t\le h\), \(g=O(1/z)\), \(g'=O(1/z^2)\), and the parentheses are \(O(1/z)\), so the difference has Schur norm \(O(h)\). On \(t\asymp u\ge h\) each oscillatory amplitude in the difference has size at most \(C u^{-2}\), with scaled derivatives as above. The cost is \(O(h)\) per interval. Distributionally the pole of \(\calB\) is \(\theta(x)^2\kk(x)/(2\pi^2 h^2 t)\). The bounded polar remainder has no point mass in its Laplacian. The contribution of the pole to \(-\bar K_y\calB\) is exactly \(-c(x)\delta_x(y)\). This proves \eqref{fac} with \(\bar K\) first. On the support of \(\calB\), \eqref{smoothV} makes the replacement by \(K\) cost \(O(hL)\). This completes the extended estimates.
+
+\head{Fixed balls and the sum}
+On a fixed ball in the original nuclear coordinates use \(h=1\), \(\tau=Z^{-1/6}\), \(a=\tau\) up to fixed factors. The Coulomb diagonal bound of \cite{point}, Section 13, is \(C(s+s^{3/2})\) for \(|H_1|\le s\), including at the centre. The ordered spectral comparison of Section~\ref{sec:coul} gives \eqref{fine} for \(K_1\) there since \(Z^{-2/3}\le a\). The full nonpositive diagonal stays bounded. Translated Hardy and \( -\Delta\le C(K_1+C)\) in forms give \eqref{hardy} with a constant independent of \(Z\), also at the nucleus. Use \eqref{mass}--\eqref{quad}. For \(M=0\), \eqref{resid} follows by applying that Hardy bound to columns of \(Q_1\) and using its bounded negative spectrum and local trace. There is no linear term with \(M=0\). This proves the fixed-ball bound for arbitrary tests.
+
+Partition a ball into smooth dyadic annular cutoffs and a fixed core. On each annulus use its own \(R\) and the scaled test. A sharp boundary needs class II only where it intersects a cutoff. All the powers of \(R\) in the bounds are positive, so summation is geometric. For weights supported in \(B_{2R}\) take the top annulus at scale \(R\), with the same fixed enlargements. This proves Theorem~\ref{th:bridge}.
+
+
+\section{Comparison with the Hartree projection itself}\label{sec:rough}
+The common-density proof can be strengthened. This also provides a second way to use the Coulomb calculation, bypassing the exact ground-state removal and addition estimates altogether.
+
+\begin{theorem}[An energy-only comparison]\label{th:rough}
+In Theorem~\ref{th:bridge} replace the left side by
+\[
+ \left|\int\varphi(x/R)\big(d_G(x)-d_{Q_1}(x)\big)\dd x\right|.
+\]
+The same bound holds for any finite-kinetic-energy Pauli contraction of finite trace satisfying \eqref{budget}, without equality of densities. Both defects use their \emph{own} densities. This applies, in particular, to any \(Z\)-electron ensemble with energy at most \(E_Z+C_0 Z^{-1/3}\) in nuclear units. The same conclusions on balls and for mean sharp radii hold.
+\end{theorem}
+\begin{proof}
+For the last class, repeat the lower bound in Lemma~\ref{lem:budget} with its own density. The kinetic bound follows by dropping repulsion; the integrated count inequalities and the allowed excess give \(\A(G)-\A(G_*)\lesssim Z^{-1/3}\). The same linearization proves \eqref{budget}. In what follows this spectral budget is the only condition in addition to positivity, the Pauli bound and finiteness of trace and kinetic energy.
+
+Take \(F=G-Q\) in scaled coordinates. The proof of \eqref{linearest} is unchanged. All same-sign bounds now use the positive particle or hole terms of \(G\) alone. Since \(Q_1\le G_*\), the projection has finite trace. The proof with class III and the identity operator in place of \(T\) also gives
+\begin{equation}\label{ntrace}
+ \int_{A_1}|n_F|\lesssim h^{-2}\tau L^2 .
+\end{equation}
+Indeed in that proof only localization and operator norm are needed for this rough version. Take the two initial bands at cost \(C h^{-3}a\). For every other bounded pair use \(C h^{-3/2}\sqrt m\) for the localized Hilbert--Schmidt norm, then \(\sqrt{e/m}\) on \(F\). Take high positive pairs in trace norm and use the bounded end for a high--bounded pair. There is no exchange prefactor \(h\) in \eqref{ntrace}.
+
+On the tested annulus let \(q=n_Q\). For all sufficiently small \(h\),
+\begin{equation}\label{qweyl}
+ q\asymp h^{-3},\qquad
+ \big|h(3/\pi)^{1/3}q^{1/3}-c\big|\lesssim h(1+\log(1/h)).
+\end{equation}
+In Section~\ref{sec:coul} use the Coulomb diagonal and the local bound for \(Q-P\) in \cite{transfer}, Section 5, of size \(C h^{-3}\eps(1+\log(1/\eps))\). In the extended proof use \eqref{diagdiff} at \(d=C h\) and the smooth diagonal. Thus the difference of the exact density derivative from the subtracted multiplier in \eqref{lin} costs \(O(\tau L^3)\) by \eqref{ntrace}.
+
+We detail the nonlinear term to avoid assuming any pointwise bound for \(n_G\). Split \(n_F=b_0+b_1\), where \(b_1=n_{\one_{\{K>1\}}G\one_{\{K>1\}}}\). Then
+\begin{equation}\label{dens2}
+ h^4\int_{A_1}|b_0|^2\lesssim \tau+he L^2,\qquad
+ h^2\int_{A_1}b_1^{4/3}\lesssim h e.
+\end{equation}
+For the first bound the two cross terms between \(K>1\) and \(K\le1\) have \(L^2\) norm at most \(C h^{-3/2}\sqrt e\), using the evaluation vector on the latter side and the Hilbert--Schmidt norm on the former. The same argument treats any term inside \(K\le1\) with an endpoint in \(K<-1\), since the entire \(K\le1\) evaluation norm is bounded by \(C h^{-3/2}\). For the interval \(|K|\le1\), start at \(E_h\) and group dyadically by the larger band \(m\ge h\). Each noninitial group has one end in a band of scale \(m\), the other in \(|K|\le2m\). Use \(C h^{-3/2}\sqrt m\) on the latter evaluation and \(\sqrt{e/m}\) on the former Hilbert--Schmidt factor. For example, the diagonal of \(U F V\) is bounded by \(\|U\delta_x\|\,\|U F V\delta_x\|\) with \(U,V\) spectral projections, up to the spin constant. Grouping equal labels once costs only \(O(L)\) groups. On \(E_h F E_h\) the evaluation bound is \(C h^{-1}\) while
+\[
+ \|F E_h\chi\|_2\le \|F\chi\|_2+\|F(1-E_h)\|_2
+       \lesssim h^{-1}\sqrt\tau+\sqrt{e/h}
+\]
+by \eqref{mass}. This proves the first estimate.
+
+For the second let \(J_m=\one_{\{m<K\le 2m\}}\), \(m=1,2,4,\ldots\), and \(\rho_m=n_{J_mGJ_m}\). Its total mass is at most \(e/m\). A fixed smooth cutoff on the annulus, applied on both sides of the contraction \(J_mGJ_m\), gives kinetic energy at most \(C h^{-2}m(e/m)\) by the local kinetic identity for vectors on this band. Apply \eqref{kin} and Cauchy--Schwarz to obtain
+\[
+ \int_{A_1}\rho_m^{4/3}
+ \le \left(\int \rho_m\int_{A_1}\rho_m^{5/3}\right)^{1/2}
+ \lesssim e/(h\sqrt m).
+\]
+The pointwise triangle inequality for the columns gives \(\sqrt{b_1}\le\sum_m\sqrt{\rho_m}\). Sum in \(L^{8/3}(A_1)\) using the geometric decay. Equivalently take finite truncations and then pass to the limit in local \(L^1\) for the densities. This proves \eqref{dens2}.
+
+For \(q>0\), \(q+b_0+b_1\ge0\), the Taylor error of the power \(4/3\) after its linear term is bounded by \(C(q^{-2/3}|b_0|^2+|b_1|^{4/3})\). Indeed use the quadratic bound or the \(4/3\)-power bound for the full increment according to which summand is larger in modulus. Equations \eqref{qweyl}--\eqref{dens2} control its scaled integral by \(O(\tau L^2)\). Together with \eqref{quad}, \eqref{resid} and \eqref{linearest} this proves the comparison. On a fixed ball use \(h=1\) and \eqref{ntrace} with the fixed-ball estimates, taking \(c=0\). There \(q\) is uniformly bounded above and below by the pure Coulomb comparison including the first shell. In detail, for a perturbation \(O(Z^{-2/3})\) use the two-sided particle and hole bounds of Section~\ref{sec:coul} on the spectral bands of \(H_1\), whose negative spectrum is bounded. The sum in \eqref{blocks} with \(d\asymp Z^{-2/3}\) gives a uniform diagonal difference \(O(d(1+\log(1/d)))\) on that ball. The kinetic bound needed on high bands follows there from Hardy. The other steps are unchanged.
+\end{proof}
+
+\head{A second route to the Coulomb consequences}
+In this argument \(n_{G_*}\lesssim(1+r)^{-3/2}\) for \(r\le Z^{2/3}\). To see this even on the remaining outer scales, use the Coulomb spectral comparison of Section~\ref{sec:coul} only for the whole nonpositive subspace of \(K\). At scale \(R\le Z^{2/3}\), take the whole negative side of \(H\) and its positive energies up to one. Higher positive bands cost at most \(C h^{-3/2}\eps s^{-1/4}\) in evaluation norm after projection onto \(\one_{\{K\le0\}}\); the gap is \(s\) regardless of the size of \(\eps\le1\). Square and undo the dilation. The fixed ball is covered as above. Thus the enclosed charge is at most \(C r^{3/2}\) at every radius, using total mass \(Z\) beyond \(Z^{2/3}\). Newton's formula gives
+\[
+ |v_*'(r)|\lesssim Z^{-1}r^{-1/2},\qquad
+ |v_*(x)-v_*(y)|\lesssim Z^{-1}|x-y|^{1/2}.
+\]
+Consequently the screened case of \cite{transfer}, Theorem 1, gives \eqref{old1} with \(Q_1\) in place of \(G_0\). Theorem~\ref{th:rough} proves \eqref{one}--\eqref{three} on the larger class of energy-approximate ensembles. This route uses no interacting particle-addition equation. A different-density comparison always subtracts the local functional at each matrix's own density.
+
+
+\head{What a stronger global estimate would change}
+There is a direct substitution for a different radial reference \(K_1=H_1+u\) satisfying \(\|u\|_\infty+\|r u'\|_\infty\lesssim Z^{-2/3}\), with finite-rank negative-energy projection and the same global Coulomb upper comparison for the attractive potential. Suppose \eqref{budget} holds for that operator with \(C Z^{-1/3-\sigma}\), \(0\le\sigma\le1/18\). On \(R\le Z^{4/9}\), the comparison with its own projection uses
+\[
+ \tau_\sigma=\tau Z^{-\sigma/2},\qquad a_\sigma=h\tau_\sigma,\qquad
+ e_\sigma=C\tau_\sigma^2/h.
+\]
+Indeed the only change to the direct proof beyond these substitutions is the largest outer window radius. Its ratio to \(Z^{2/3}\) is at most \(\eps^{5/6}Z^{\sigma/3}=o(1)\) in this range. The field and the coarse estimates are unchanged. Thus absolute comparison holds at powers \(p<2/9+2\sigma/3\) and sharp balls at \(p<1/3+\sigma\). If \(u\) also satisfies the H\"older bound of the screened case of \cite{transfer}, the same strict ranges hold relative to \(\Pi\). In particular the stronger spectral estimate (E) of \cite{v2}, when used for the neutral Thomas--Fermi projection with its field bounds, can be inserted here. We have not proved that stronger estimate anew. Neither a power saving in the global budget nor spectral counting at the Thomas--Fermi radius is an input to Theorems~\ref{th:bridge} and~\ref{th:rough}.
+
+\section{Which pair ensembles are reached?}\label{sec:pair}
+For an ensemble \(\Gamma\) with one-body matrix \(G\), let \(\gamma_\Gamma^{(2)}\) have trace \(Z(Z-1)\), and let \(p_\Gamma(x,y)\) be its ordered, spin-summed diagonal. Use
+\begin{align}
+ d_\Gamma^{\rm pair}(x)
+   &=\frac12\int\frac{n(x)n(y)-p_\Gamma(x,y)}{|x-y|}\dd y
+                       -c_x n(x)^{4/3},\label{pair}\\
+ C_\Gamma&=(G\otimes G)(1-\mathsf S)-\gamma_\Gamma^{(2)},&
+ N_\Gamma&=\T_2(C_\Gamma)_- .\label{C}
+\end{align}
+Here \(\mathsf S\) swaps both space and spin, and the negative part is positive. In particular
+\begin{equation}\label{partial}
+ \T_2 C_\Gamma=G(1-G),\qquad
+ \T_2 |C_\Gamma|=G(1-G)+2N_\Gamma .
+\end{equation}
+Indeed the two partial traces before subtraction are \(ZG-G^2\) and \((Z-1)G\). The signed kernel in \eqref{C} is invariant under simultaneous exchange of its two factors. The same holds for its absolute value.
+
+\begin{theorem}[A pair criterion and a realizing ensemble]\label{th:pair}
+In the ranges of Theorem~\ref{th:bridge}, let \(G\) satisfy \eqref{class}. In the following estimate scale \(N_\Gamma\) unitarily in the same way as \(G\), and use \(K\) of \eqref{K}. Then
+\begin{equation}\label{paircriterion}
+ \int_{A_R}|d_\Gamma^{\rm pair}-d_G|
+ \lesssim L^2\left(\tau+h^2\T\one_{A_1}N_\Gamma\one_{A_1}
+                        +h\T |K|N_\Gamma\right).
+\end{equation}
+In particular there exists a fixed-\(Z\) mixture of determinants with the prescribed \(G\), independent of the test and the radius, for which \(C_\Gamma\ge0\). For this mixture
+\begin{equation}\label{realize}
+ 0\le d_\Gamma^{\rm pair}-d_G\quad\text{a.e.},\qquad
+ \int_{B_R}|d_\Gamma^{\rm pair}-d_G|\lesssim L^2\tau .
+\end{equation}
+If \(G\) is a constrained kinetic minimizer then this mixture is itself a constrained kinetic minimizer. Equations \eqref{bridge}, \eqref{mean} and \eqref{one}--\eqref{three} consequently hold with \(d_G\) replaced by its \emph{actual pair defect}.
+\end{theorem}
+\begin{proof}
+If the right side of \eqref{paircriterion} is infinite there is nothing to prove. The absolute value of the spin-summed diagonal of \(C_\Gamma\) is bounded by the diagonal of \(|C_\Gamma|\). Apply \eqref{hardy} in the second variable, column by column to the square root of this positive matrix, and integrate the first variable over \(A_1\). This gives a constant times
+\[
+ L^2\left(h^2\T\one_{A_1}(\T_2|C_\Gamma|)\one_{A_1}
+          +h\T |K|(\T_1|C_\Gamma|)\right).
+\]
+The first coordinate restriction was dropped only in the nonnegative energy term. The two reduced matrices agree after relabelling. Use \eqref{partial}, \eqref{sg} and \eqref{mass}; in particular \(G(1-G)\le S_G\) and \(he\lesssim\tau^2\). The same argument on a fixed ball uses its form bound from the preceding section.
+
+For the existence assertion apply the pairwise rounding of Section~\ref{sec:energy} to the occupations \(p_i\) in a natural orbital basis. For an infinite list, retain the first \(m\) and combine the remaining mass, eventually less than one, into a final entry. After rounding discard this entry and take a weak subsequential limit in the compact product of binary sequences. Finite marginals have the correct means and each joint occupation \(p_{ij}\le p_i p_j\). The total number is at most \(Z\) almost surely and has mean \(Z\), so is exactly \(Z\). The determinant mixture has the prescribed one-body matrix, density and kinetic energy. For the normalized wedges \(u_i\wedge u_j\) its \(C_\Gamma\) is diagonal with entries \(2(p_ip_j-p_{ij})\), all nonnegative. Thus \(N_\Gamma=0\), and summing \eqref{paircriterion} geometrically gives \eqref{realize}.
+\end{proof}
+
+\head{A directly testable version}
+For any mixture diagonal in these occupations set \(c_{ij}=p_i p_j-p_{ij}\), \(i\ne j\). The row sum \(\sum_{j\ne i}c_{ij}=p_i(1-p_i)\) follows from fixed particle number. The eigenvalues of \(\T_2|C_\Gamma|\) are \(\sum_{j\ne i}|c_{ij}|\). Thus it suffices that these sums be bounded by a fixed multiple of \(p_i(1-p_i)\), even allowing some positive correlations. More generally \eqref{paircriterion} asks only for the local trace and a weighted energy of the negative part. An operator inequality on the entire one-body space is unnecessary.
+
+\head{Two global tests suffice}
+In original nuclear coordinates one convenient sufficient pair of bounds is
+\begin{equation}\label{twochecks}
+ \|P_0 N_\Gamma P_0\|\lesssim1,\qquad
+ \T |K_1|N_\Gamma\lesssim Z^{-1/3},\qquad
+ P_0=\one_{\{|K_1|\le Z^{-1/6}\}}.
+\end{equation}
+Indeed \(a/R=Z^{-1/6}R^{-5/4}\le Z^{-1/6}\). Split \(N_\Gamma^{1/2}\chi\) at this energy, using the first bound for its low part and the second for the complement. Exactly the argument of \eqref{mass} yields the required local trace, and \(hR Z^{-1/3}=\tau^2\). Thus \eqref{twochecks} gives the absolute bound in \eqref{realize}, without its sign, simultaneously for all the stated radii. Neither bound is asserted for the second minimum.
+
+\head{Relation to the zero-coupling derivative}
+At fixed density let \(\calF_\lambda(n)=\inf_{\Gamma\mapsto n}\langle T+\lambda W\rangle_\Gamma\). The right derivative at zero is \(W_*(n)\), the minimum of \(\langle W\rangle\) on the kinetic face, as in Chapter S of \cite{v2}. Indeed a confining nonnegative multiplier tending to infinity can be chosen integrable against \(n\), by increasing it in successive tail regions. Its sum with the kinetic operator has compact resolvent. Bounded kinetic energy at fixed density gives trace-norm compactness by low-energy truncations, the density condition is closed and both energies are lower semicontinuous. Comparing the right quotient first with a minimizer on the face, then with minimizers at \(\lambda\downarrow0\), proves the identity.
+
+For a kinetic minimizer \(G\) the rounded trial therefore shows
+\[
+ D(n)-W_*(n)\ \ge\ D(n)-\langle W\rangle_{\rm round}\
+ \ge\ \frac12\iint \frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd x\dd y .
+\]
+This is the existing global variational direction. The new estimate \eqref{realize} controls the shortfall from the rounded pair expression to its Fock expression on growing balls, in absolute value. Global minimality does not localize the first inequality to any one ball. No argument here bounds \(N_\Gamma\) for a minimizing ordered pair at the second step.
+
+\section{A quantitative obstruction on other densities}\label{sec:obstruct}
+The row condition just stated can fail by an unbounded factor even when both constrained minima are attained. The following example uses disconnected model densities. No property of a neutral atomic density is inferred from it.
+
+\begin{proposition}\label{prop:polygon}
+For each integer \(N\ge2\) and \(0<p<1\) there exists an \(N\)-electron density and a mixture attaining both minima at this density for which
+\begin{equation}\label{factorN}
+ \T_2|C_\Gamma|=(2N-1)G(1-G).
+\end{equation}
+Every ensemble attaining both minima at this density is supported on the two alternating spatial occupations described below.
+\end{proposition}
+\begin{proof}
+Put \(2N\) sites at the vertices of a regular polygon of circumradius one in \(\R^3\). Put a real normalized smooth bump \(u_j\) at each site. Choose identical radial bumps of radius \(\rho\), positive inside their respective balls, with disjoint supports. Set
+\[
+ n=p\sum_{j\ {\rm even}} |u_j|^2+(1-p)\sum_{j\ {\rm odd}} |u_j|^2 .
+\]
+Use the two determinants occupying all even or all odd sites, with spin up, with probabilities \(p\) and \(1-p\). Their kinetic energy attains \(\frac12\int|\nabla\sqrt n|^2\) by disjointness.
+
+To see what other kinetic minima can do, regard the wave function with a distinguished coordinate as a vector including spin, all other variables and an ensemble label with square-root weights. Multiply by \(\sqrt N\) and denote this vector by \(U(x)\). Its norm is \(\sqrt{n(x)}\). In each open ball,
+\[
+ \|\nabla U\|^2=|\nabla\sqrt n|^2+n\|\nabla(U/\sqrt n)\|^2 .
+\]
+The identity holds weakly by restriction to compact subsets of the positive region. Equality in the kinetic lower bound forces the normalized vector to be constant on each connected ball. Antisymmetry then restricts every coordinate to the span of the site orbitals with spin. The repulsion compressed to this space is diagonal in the site occupations. Distinct sites interact by the reciprocal of the distance of their centres by Newton's formula applied twice. A double occupancy costs at least \(1/(2\rho)\); choose \(\rho\) small enough that this exceeds the total repulsion of one alternating determinant.
+
+For \(N\) distinct sites in cyclic order, a gap of \(d\) steps contributes
+\[
+ b(d)=\big[2\sin(\pi d/(2N))\big]^{-1},\qquad 0<d<2N.
+\]
+This function is strictly convex. For each \(k=1,\ldots,N-1\), the \(N\) forward gaps between a site and its \(k\)-th successor have mean \(2k\). Sum Jensen's inequalities and divide by two for unordered pairs. The minimum is attained by the alternating occupations. Equality for \(k=1\) forces all gaps equal to two. Thus the proposed mixture attains the second minimum, and every minimizing ensemble is supported in the stated spatial sectors, with spins arbitrary.
+
+In the displayed mixture set \(d=p(1-p)\). Within the same parity two distinct occupations have \(c_{ij}=-d\). Opposite parities have \(c_{ij}=d\). Each row has \(N-1\) negative entries and \(N\) positive entries of this magnitude, which proves \eqref{factorN}. In particular this law has positive same-parity correlations, while any rounded law from Theorem~\ref{th:pair} forbids them. For this \(G\) no such rounded law can attain the second minimum.
+\end{proof}
+
+There is a separate coherent effect already at \(N=2\). Superpose the two alternating spin-up determinants with amplitudes \(\sqrt p\) and \(\sqrt{1-p}\). The one-body matrix is unchanged, since the determinants differ in two orbitals. This is again a second minimizer. In their two-dimensional wedge space the ordered \(C_\Gamma\) has matrix
+\[
+ 2\begin{pmatrix}-d&-\sqrt d\\-\sqrt d&-d\end{pmatrix}.
+\]
+The other four wedges each have eigenvalue \(2d\). Thus \(\T |C_\Gamma|/\T G(1-G)=2+1/\sqrt d\), even though the diagonal spatial repulsion is unchanged by the coherence. This illustrates a limitation of absolute operator estimates. Neither example refutes the weaker, energy-weighted criterion for an atom.
+
+
+\section{A finite radial test and an occupation test}\label{sec:check}
+\head{Testing the smoothing mechanism}
+The local ordinary equation \eqref{ode} keeps the constant shift, the radial slope and the response of the enclosed charge. We compare these three levels of approximation in a finite radial calculation of the Pauli--Hartree model itself. This test does not use the density of a physical atom. The charges and grids test the mechanism at finite parameters. They do not meet the large-\(Z\) logarithmic cutoff used to prove uniformity.
+
+Take \(R=\sqrt Z\), so that \(\eps/h=Z^{1/12}>1\). In the scaled coordinate \(s\) use 121 equally spaced points from \(0.60\) to \(1.80\). For a field \(v\) computed on a finite radial grid we compare
+\[
+ v(1),\qquad v(1)+v'(1)(1-1/s),\qquad \bar v(s)
+\]
+with an identical central value and, for the latter two, identical central derivative. The second function is the radial harmonic solution. The third solves \eqref{ode}. Each error in the first three data columns is the sampled supremum difference divided by \(h\).
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ \(Z\)&Constant&Harmonic&Local equation&Grid change&Box change\\
+\midrule
+ 18&0.25540&0.07396&0.014817&\(2.06\times10^{-6}\)&\(1.83\times10^{-6}\)\\
+ 54&0.27725&0.08253&0.006326&\(2.48\times10^{-6}\)&\(9.01\times10^{-7}\)\\
+ 118&0.30020&0.08776&0.002556&\(3.80\times10^{-6}\)&\(6.35\times10^{-7}\)\\
+ 248&0.31511&0.09332&0.001036&\(2.39\times10^{-6}\)&\(1.03\times10^{-6}\)\\
+ 500&0.33144&0.10082&0.001225&\(2.92\times10^{-6}\)&\(1.50\times10^{-6}\)\\
+ 900&0.34405&0.10308&0.000863&\(5.26\times10^{-6}\)&\(1.59\times10^{-6}\)\\
+ 2000&0.36122&0.10953&0.000277&\(7.65\times10^{-6}\)&\(1.74\times10^{-6}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The reference calculation uses 2880 interior nodes and outer radius \(60 Z^{2/3}\). The last two columns show how much the \emph{signed residual profile} \((v-\bar v)/h\) changes in supremum norm when the node count is halved or the box radius is doubled with the same node count. The local-equation error is not monotone in \(Z\).
+
+\head{Discretization}
+Use a mesh uniform in \(\log(1+r)\), with Dirichlet endpoints. For each reduced radial function the kinetic form is \(\tfrac12\sum_j|u_{j+1}-u_j|^2/(r_{j+1}-r_j)\). The mass weight at an interior node is \((r_{j+1}-r_{j-1})/2\). A linearized step fills negative tridiagonal levels with spin multiplicities \(2(2\ell+1)\), up to trace \(Z\). A channel with \(\ell(\ell+1)\ge\max_j 2r_j(1-r_j v_*(r_j))\) is nonnegative. For node masses \(p_i\) the discrete field is \(\sum_i p_i/(Z\max(r,r_i))\). Reoptimize the quadratic functional over convex combinations of retained profiles, storing their one-body energies as well. At the current field the drop in the linearized objective to its spectral minimum is the discrete variational gap. Its largest observed absolute value across 28 runs was \(2.55\times10^{-10}\) or less. Computed traces below \(Z\) are allowed here. For example at \(Z=2000\) the reference trace is about \(1997.96\).
+
+The radial slope at \(s=1\) uses interpolation of the cumulative charge with half of the mass at the current node. The local equation is integrated separately in the two directions. The script \texttt{check\_hartree.py} reproduces \texttt{hartree.csv} and includes a coarser 720-node run at every charge. Optimization gaps and mesh differences have distinct meanings. Neither is an interval enclosure of the continuum problem.
+
+\head{Testing the pair distinction}
+The program \texttt{check\_bridge.py} also enumerates all 66,194 distinct-site configurations for \(2\le N\le9\) in Proposition~\ref{prop:polygon}. It uses \(p=2/5\) and rounds consecutive even--odd pairs independently. At \(N=9\) the alternating law has absolute row ratio 17. The rounded law has the very same marginals but increases the pair energy by about \(2.37452\) in the model units. In fact its excess over the alternating law is
+\[
+ p(1-p)\sum_{0\le i<j<N}
+ \big[b(2j-2i-1)+b(2j-2i+1)-2b(2j-2i)\big]>0 .
+\]
+Each adjacent pair contributes a single occupied vertex. For two such pairs the two mixed choices give the displaced gaps and the equal choices give the central gap. This also checks the normalization of the ordered diagonal.
+
+\section{Dependencies and remaining issues}\label{sec:end}
+\head{Earlier work and dependencies}
+The negative-correlation rounding, its variational direction and the derivative formula are from Chapter S of \cite{v2}. The elementary Hartree budget comes from \cite{state}. The smooth spatial comparison in \cite{local} has a wider global aim, including the pair minimum under substantial additional inputs. The sharp-boundary comparison in \cite{local} concerns physical matrices. The present argument gives explicit powers for three test classes throughout the energy allowance \eqref{class}. It includes an energy-only argument for unequal densities and separates the realizing pair law from the second minimization. It does not assume the global reduction in those drafts.
+
+The range in Sections~\ref{sec:extend}--\ref{sec:model} leaves an outer interval of order \(\log\log Z\) in the logarithm of nuclear radius before \(Z^{2/3}\). Even within the range, comparison with \(Q_1\) does not itself calculate the signed defect of that projection. The far endpoint in \eqref{quad} is controlled for a difference. Its leading contribution for a single screened projection remains a different problem.
+
+\head{Verification}
+The companion program \texttt{check\_bridge.py} checks the scale identities, dyadic summations, the differential factorization and finite-dimensional identities underlying the proof. It compares the polygon example with exact fixed-number rounding. Its log and tables give the test ranges. Numerical tests do not validate the semiclassical estimates, the uniformity in \(Z\), the weighted pair criterion for a neutral atom or the original logarithmic coefficient.
+
+\begin{thebibliography}{9}
+\bibitem{v2} J. Qiu, \href{https://doi.org/10.5281/zenodo.25314882}{\emph{Large-\(Z\) exchange}, version 2}, 17 December 2026. Chapters S and B1, especially the short-time forms of (2), (6), (7) and (8).
+\bibitem{windows} J. Qiu, \emph{Near-nuclear spectral windows and the Kepler finite part}, \href{https://github.com/sunyrain/Large-Z-Exchange/tree/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/2026-12-25}{25 December 2026 addendum}, Sections 1--3.
+\bibitem{state} J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Nuclear-State.tex}{\emph{The local quantum state at a large atomic nucleus}}, working paper, Section 5.
+\bibitem{point} J. Qiu, \emph{Pointwise exchange of the filled Coulomb spectrum}, first working addendum, 28 December 2026. Sections 4, 8 and 13, and the large-radius expansion.
+\bibitem{transfer} J. Qiu, \emph{Fermi-surface cancellation on growing nuclear shells}, second working addendum, 28 December 2026. Sections 3--5 and Theorem 1.
+\bibitem{local} J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Local-Exchange.tex}{\emph{Spatial exchange at fixed interacting density}} and \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Sharp-Exchange.tex}{\emph{Sharp boundaries for physical Fock exchange}}, working papers, December 2026.
+\end{thebibliography}
+\end{document}

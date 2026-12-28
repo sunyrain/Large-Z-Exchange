@@ -1,0 +1,18 @@
+Exact algebra: 12 scale identities, 2 radial identities, 4 cutoff powers.
+Scalar dyadic sums, 6 initial widths and positive tail to 2^160:
+  diagonal/(d*(1+n)) <= 18.7855, fixed-output ratio <= 8.7867, one-sided ratio <= 6.98993
+Complex finite spectra: 96 tests, max residual 2.2255e-14, elementary gap ratio 1.8775e-03.
+Exact rational rounding: 32 asymmetric inputs, correct marginals, count and pair rows.
+Polygon: 66194 distinct-site configurations. Exactly two minimizers at each N=2,...,9.
+  N    abs row/d     rounded minus minimum
+  2            3     0.099411255
+  3            5     0.248615612
+  4            7     0.455751939
+  5            9     0.721605750
+  6           11     1.046362834
+  7           13     1.430085884
+  8           15     1.872800897
+  9           17     2.374520240
+Coherent two-particle example: 4 occupation tails, maximum trace ratio 1002.00050.
+Checked all entries of polygon.csv.
+PASS. None of these finite checks certifies a uniform analytic estimate.
