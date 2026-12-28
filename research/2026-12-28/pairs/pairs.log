@@ -1,0 +1,15 @@
+All exact checks passed
+10 spin modes, closed 1s pair, 56 determinants
+Paired-block matrix entries = 144
+Spin-resolved transition entries = 216
+Four exact degree-eight characteristic polynomials checked
+ground_repulsion in (2.32752650321000, 2.32752650321001)
+population_gamma in (0.02715833831870, 0.02715833831871)
+hydrogen_CI_gap in (0.06201848802608, 0.06201848802609)
+Slater_overlap_gap in (0.00168431907982, 0.00168431907983)
+Slater_gap_lower_coefficient in (0.00832388008616, 0.00832388008617)
+Slater_gap_upper_coefficient in (0.00991518897202, 0.00991518897203)
+endpoint_tilt in (0.12208555286274, 0.12208555286275)
+exchange_mean in (-0.96931854095456, -0.96931854095455)
+exchange_rank_one in (-0.97597306289856, -0.97597306289855)
+exchange_purity_slope in (-0.00998178291601, -0.00998178291600)

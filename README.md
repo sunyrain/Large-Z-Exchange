@@ -47,6 +47,10 @@ At fixed sufficiently large $Z$, write $s\le a\le b$ for the eigenvalues of the 
 
 Uniformly in the full high-charge five-electron family, the spatial scalar operator has one negative line and four zero modes. In scaled units it has a uniform positive gap above this whole shell. The real spin average at the kinetic minimum is unique. Repulsion minimization at this same density reduces exactly to a matrix problem on 56 dimensions. Both the kinetic and repulsion differences from the physical ensemble are bounded in physical energy units under this prescription. Working paper for mathematical review.
 
+**[The successive pair density of five-electron atoms](research/2026-12-28/pairs/The-Successive-Pair-Density-of-Five-Electron-Atoms.pdf)** · [中文与复算](research/2026-12-28/pairs/README.md)
+
+For the entire five-electron ground term at high charge, all successive minimizers have a common spin-summed spatial law, attainable by a pure state. Its scaled Coulomb-weighted distance from the physical law is O(1/Z). The optimal restriction to determinant mixtures costs between 0.00832388008 Z − C and 0.00991518898 Z + C in physical energy units, even allowing arbitrary spinors. Working paper for mathematical review.
+
 **28 December 2026 · [Coulomb exchange](research/2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Integrated transfer](research/2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer](research/2026-12-28/Pointwise-Nuclear-Transfer.pdf)** · [中文审读稿](research/2026-12-28/中文增补与审读.pdf) · [Source and tests](research/2026-12-28/README.md)
 
 Three working supplements by Jiangjie Qiu give the first oscillatory correction to the positive Fock exchange magnitude minus its local approximation at the same density. For one-body matrices of neutral ground states, the defect is eventually positive in every direction on the nuclear annulus $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ for some fixed $r_0$. These three papers concern the nuclear range. See the fractional-occupation paper above for the integrated exchange correction. Independent mathematical review is pending.

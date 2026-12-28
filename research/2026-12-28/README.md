@@ -50,6 +50,8 @@
 
 **增补**　[五电子占据谱与同密度约束搜索](spectrum/README.md) · [13 页论文](spectrum/The-Occupied-Kohn-Sham-Spectrum-of-Five-Electron-Atoms.pdf)。同一标量空间算子具有一条负能线与四个零模，零能层以上有统一正隙。第二步极小化精确化为 56 维问题。
 
+**两步极小化的空间分布**　[导读与复算](pairs/README.md) · [13 页论文](pairs/The-Successive-Pair-Density-of-Five-Electron-Atoms.pdf)。高核电荷五电子基态全族的两步极小态可取纯态，求和自旋后的空间分布唯一。只允许行列式混合会增加至少 0.00832388008 Z − C 的物理能量。
+
 ## 先读什么
 
 | 文件 | 用途 |

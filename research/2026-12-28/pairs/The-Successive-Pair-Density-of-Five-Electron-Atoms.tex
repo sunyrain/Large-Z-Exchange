@@ -1,0 +1,605 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The successive pair density of five-electron atoms},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={Uniqueness of the spatial probability law in the successive search},
+pdfkeywords={Coulomb atoms, Kohn--Sham, pair density, constrained search},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Atomic ground states\quad\textbar\quad Successive search}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\noindent{\LARGE\bfseries\color{navy}The successive pair density\\[2pt]of five-electron atoms\par}
+\medskip
+\noindent{\large\color{teal}Spin, spatial uniqueness and a determinant energy gap\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working preprint\par}
+\medskip
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cL}{\mathcal L}
+
+\newcommand{\eig}{\mathsf D}
+\newcommand{\wx}{e_{\mathrm x}}
+
+\newcommand{\cN}{\mathcal N}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hyd}{\mathrm H}
+\newcommand{\grad}{\nabla_\omega}
+\newcommand{\lap}{\Delta_\omega}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\uC}{u_{\rm c}}
+\newcommand{\uf}{u_{\rm s}}
+\newcommand{\thf}{\theta_{\rm s}}
+\newcommand{\hc}{\phi_{\rm c}}
+\newcommand{\hf}{\phi_{\rm s}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\en}{\epsilon_{\rm c}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ws}{W_{\rm s}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\sg}{\mathrm{spin}}
+\newcommand{\ph}{\mathrm{ph}}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\ee}{e_*}
+\newcommand{\nuu}{\nu_*}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Rea}{\operatorname{Re}}
+
+\noindent\textbf{Abstract.}
+Take the spin-summed density of any ground ensemble of a sufficiently highly charged five-electron atom. At that density, minimize kinetic energy first and electron repulsion second. We show that all resulting ensembles have the same full spin-summed spatial probability law. It can be attained by a pure spin doublet state. Ensembles consisting of Slater determinants have a positive energy penalty proportional to the nuclear charge, even allowing arbitrary spinors. In scaled variables the common law differs from the physical ground-state law by \(O(Z^{-1})\) in \(L^1\) with a Coulomb weight. We obtain an explicit exchange coefficient depending on the purity of a real \(3\times3\) matrix. The proof uses an isolated four-orbital space and a finite minimization with three diagonal constraints. We determine also the limiting dual segment at a rank-one density.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, finite checks and typesetting. The spectral input from a companion working preprint is stated in Section~\ref{sec:input}.}
+
+\section{The two searches}\label{sec:main}
+
+Use coordinates \(x=Zx_{\rm phys}\), divide the energy by \(Z^2\) and put \(\lambda=Z^{-1}\). With \(X=(x_1,\ldots,x_5)\) the spatial variables, define
+\[
+ T=\sum_{a=1}^5-\Delta_a/2,\qquad
+ W(X)=\sum_{a<b}\frac1{|x_a-x_b|},\qquad
+ H_\lambda=T-\sum_{a=1}^5\frac1{|x_a|}+\lambda W .
+\]
+The Hilbert space is antisymmetric with two spin states. An ensemble is a positive operator of trace one. Let \(\PP_\Gamma(X)\) be the probability density in the five ordered positions after summing spins. Its first marginal times five is \(n_\Gamma\). Its two-position marginal times twenty is the ordered pair density \(p_\Gamma\). Expectations are written \(T_\Gamma,W_\Gamma\).
+
+For any ground ensemble \(\Gamma_{\ph}\) of \(H_\lambda\) let \(n=n_{\Gamma_{\ph}}\). At that density put
+\begin{equation}\label{eq:search}
+    T_{\rm s}[n]=\min_{\Gamma\mapsto n}T_\Gamma,\qquad
+    \ws[n]=\min_{\substack{\Gamma\mapsto n\\ T_\Gamma=T_{\rm s}[n]}} W_\Gamma .
+\end{equation}
+A \emph{successive minimizer} attains the second minimum. In the same coordinates the exchange convention is
+\[
+     E_{\rm x}^{\rm sc}[n]=\ws[n]-U[n],\qquad
+     U[n]=\frac12\iint \frac{n(x)n(y)}{|x-y|}\dd x\dd y .
+\]
+The physical exchange energy for the undilated density is \(Z E_{\rm x}^{\rm sc}[n]\).
+
+By \cite{fg,rank}, for sufficiently large \(Z\) the physical ground term is \(^{2}P^{\rm o}\) and the densities in question are given, in principal axes, by
+\begin{equation}\label{eq:D}
+      n(r\omega)=B(r)+(A(r)-B(r))\omega^T D\omega,\qquad
+      D=\operatorname{diag}(d_1,d_2,d_3),\quad
+              d_i\ge0,\quad\sum_i d_i=1 .
+\end{equation}
+Here \(D\) is the real part of the orbital matrix on the ground term after tracing spin. The coefficients \(A,B>0\) depend on the charge. We allow all ranks and eigenvalue coincidences.
+
+\newpage
+\begin{theorem}[Spatial law]\label{thm:law}
+For all sufficiently large \(Z\) and every \(D\) in \eqref{eq:D}, all successive minimizers have the same probability density \(\PP_{\rm s}\). A pure state of total spin \(1/2\) attains it as a successive minimizer. If all \(d_i\) are bounded below by a fixed positive constant, a pure successive minimizer cannot have definite spin projection along any axis once \(Z\) is large enough depending on that lower bound.
+
+Uniformly over the full family, for any physical ground ensemble with the specified density,
+\begin{equation}\label{eq:law}
+      \int_{\R^{15}}(1+W(X))|\PP_{\rm s}(X)-\PP_{\Gamma_{\ph}}(X)|\dd X
+                                                  \le C/Z .
+\end{equation}
+In particular the common ordered pair density \(p_{\rm s}\) satisfies
+\begin{equation}\label{eq:pair}
+       \iint (1+|x-y|^{-1})|p_{\rm s}-p_{\Gamma_{\ph}}|(x,y)
+                                          \dd x\dd y\le C/Z .
+\end{equation}
+\end{theorem}
+
+Equality of spatial laws in this theorem concerns scalar position measurements after summing all spins. We do not claim uniqueness of the many-body density matrix or its full spin-resolved one-body matrix. The comparison with the physical law is a quantitative limit, with no equality assumed at finite \(Z\).
+
+Define
+\begin{align}
+  \ee&=\frac{16493659-\sqrt{733174301809}}{6718464},
+         &\Delta_*&=\frac{2006759}{839808}-\ee,\notag\\
+  c_5&=-\frac{\sqrt2}{393660}\big(\sqrt{733174301809}-809747\big),
+         &\gamma&=\frac{c_5^2}{1+c_5^2}.
+ \label{eq:fg}
+\end{align}
+Thus \(\gamma\) is approximately \(0.0271583383\). Write \(\phi_{\rm c},\phi_0,\phi_i\), \(1\le i\le3\), for real unit-charge hydrogen orbitals \(1s,2s,2p_i\) respectively, with positive radial prefactors in the usual Cartesian expressions. Put
+\begin{equation}\label{eq:n0}
+ n_0(D)=2\phi_{\rm c}^2+2(1-\gamma)\phi_0^2+
+                       \sum_i\big(\gamma+(1-\gamma)d_i\big)\phi_i^2 .
+\end{equation}
+
+\begin{theorem}[Energy and the cost of determinants]\label{thm:energy}
+Let \(D_{\rm m}=I_3/3\). Uniformly in \eqref{eq:D},
+\begin{align}
+      \ws[n]&=\ee+O(1/Z),\notag\\
+      Z E_{\rm x}^{\rm sc}[n]
+       &=Z\left[c_{\rm m}-\frac{27}{2560}(1-\gamma)^2
+                           \left(\tr D^2-\frac13\right)\right]+O(1),
+                     \qquad c_{\rm m}=\ee-U[n_0(D_{\rm m})].
+ \label{eq:exchange}
+\end{align}
+In particular \(-0.969318541<c_{\rm m}<-0.969318540\). At rank one the coefficient of \(Z\) is between \(-0.975973063\) and \(-0.975973062\).
+
+Let \(W_{\rm det}[n]\) impose the additional restriction in the second search to mixtures of Slater determinants, with arbitrary complex spinors. Such mixtures exist. Then
+\begin{equation}\label{eq:penalty}
+  0.00832388008\, Z-C'\le Z(W_{\rm det}[n]-\ws[n])
+                                       \le 0.00991518898\, Z+C'.
+\end{equation}
+\end{theorem}
+
+First-order configuration mixing for the interacting atom is explicit in Friesecke and Goddard \cite{fg}. Kaplan et al.\ \cite[Appendix A]{kaplan} consider the fixed-electron-number correlation term with a pure-state prescription. Here we use \eqref{eq:search}, which allows all fixed-number ensembles and preserves only the specified total spatial density. The successive value is also the right derivative at zero coupling by \cite[Corollary 8]{spectrum}. A more precise expansion of that value in terms of the actual one-electron orbitals and occupations appears in Proposition~\ref{prop:expansion} below.
+
+\section{The exact finite reduction}\label{sec:input}
+
+We use \cite[Theorems 1--2 and Section 9]{spectrum}. For clarity we list the precise input, including all uniformity needed here. There are five real orthonormal spatial orbitals \(u_{\rm c},u_0,u_i\), \(1\le i\le3\), satisfying
+\begin{equation}\label{eq:orbit}
+       \|u_j-\phi_j\|_{H^1(\R^3)}\le C\lambda .
+\end{equation}
+The core and \(u_0\) are even in each coordinate. The orbital \(u_i\) is odd just in coordinate \(i\). The four orbitals other than the core span the isolated zero-energy space in the fractional-level gauge. The result includes singular \(D\), via the Friedrichs realization of the scalar potential. Every kinetic minimizer fills both spins of the core, with three remaining electrons in those four spatial orbitals and their two spin copies.
+
+More precisely, set
+\[
+           \cH=\bigwedge\nolimits^3(\mathbb C^4\otimes\mathbb C^2),
+                          \qquad\dim\cH=56.
+\]
+Let \(J\) embed this space into the five-electron space using the above orbitals and adjoining the filled core. Let \(J_0\) do so using the hydrogen orbitals. For an ensemble \(R\) on \(\cH\), form the four-by-four real symmetric matrix
+\[
+       M(R)=\Rea\tr_{\sg} G_R ,
+\]
+where \(G_R\) is its three-electron one-particle matrix and the real part is entrywise. The kinetic minimizing ensembles are precisely \(J R J^*\) with
+\begin{align}
+        M(R)&=\operatorname{diag}(m_0,m_1,m_2,m_3),
+                \qquad\sum_{i=0}^3m_i=3,\notag\\
+        m_0&=2(1-\gamma)+O(\lambda),\qquad
+        m_i=\gamma+(1-\gamma)d_i+O(\lambda),\quad i=1,2,3 .
+ \label{eq:target}
+\end{align}
+All bounds in \eqref{eq:orbit}--\eqref{eq:target} are uniform. The allowed diagonal entries of \(M\), before prescribing the density, range over the entire polytope
+\begin{equation}\label{eq:poly}
+                0\le m_i\le2,\qquad \sum_{i=0}^3m_i=3 .
+\end{equation}
+In fact each such diagonal matrix is attainable by determinant mixtures, by assigning half of each entry to each spin and decomposing into triples as in \cite[Eq.~(36)]{spectrum}. Our target stays in a fixed compact subset of the relative interior.
+
+On \(\cH\) set
+\begin{equation}\label{eq:C}
+    C=J^*WJ,\qquad C_0=J_0^*WJ_0,\qquad L=C-C_0,\qquad
+                 \|L\|_{\op}\le C'\lambda .
+\end{equation}
+The last estimate follows from \(\|J-J_0\|_{\cH\to H^1}\le C'\lambda\), by expanding each determinant in its five orbitals and using \eqref{eq:orbit}. Hardy's inequality in one variable bounds \(W\) from \(H^1\) to \(L^2\). Thus \(\ws[n]\) is the minimum of \(\tr(CR)\) subject to \eqref{eq:target}. In inequalities below we use \(C'\) for unspecified constants to distinguish them from the matrix.
+
+The physical density also satisfies \(\|n-n_0(D)\|_{H^2}+\|n-n_0(D)\|_1=O(\lambda)\) by \cite[Eq.~(11)]{spectrum}. By \cite[Theorems 3.1 and 7.1, Tables 2 and 15]{fg}, \(C_0\) has lowest energy \(\ee\), multiplicity six, and gap \(\Delta_*\). We include an independent arithmetic check of this spectrum.
+
+\section{Three diagonal multipliers}\label{sec:dual}
+
+Let \(a^\dagger_{i\alpha}\) create the spin mode \(i\alpha\) in the active space, \(\alpha=\uparrow,\downarrow\), and put
+\[
+     N_i=\sum_\alpha a^\dagger_{i\alpha}a_{i\alpha},\qquad
+     X_{ik}=\sum_\alpha(a^\dagger_{i\alpha}a_{k\alpha}
+                         +a^\dagger_{k\alpha}a_{i\alpha})\quad(i\ne k).
+\]
+Their expectations are respectively \(M(R)_{ii}\) and \(2M(R)_{ik}\). The three coordinate reflections act by independent changes of sign on orbitals \(1,2,3\), with orbital \(0\) fixed. They preserve \(C\). Therefore the minimum with the off-diagonal constraints dropped is the same as the full minimum, by averaging under those reflections. This statement concerns the value. For an arbitrary minimizing \(R\) we will still impose the off-diagonal constraints.
+
+Use multipliers \(\xi=(\xi_1,\xi_2,\xi_3)\) with \(\xi_0=0\) and write
+\[
+  C(\xi)=C-\sum_{i=1}^3\xi_i N_i,\qquad
+             C_0(\xi)=C_0-\sum_{i=1}^3\xi_i N_i .
+\]
+Then
+\begin{equation}\label{eq:dual}
+       \ws[n]=\max_{\xi\in\R^3}\left[
+             \min\sigma(C(\xi))+\sum_{i=1}^3\xi_i m_i\right].
+\end{equation}
+All maximizers are uniformly bounded. For every such maximizer, an ensemble satisfying \eqref{eq:target} is successive exactly when supported on the lowest space of \(C(\xi)\).
+
+Indeed the minimum with specified diagonal is convex in \(m_1,m_2,m_3\), finite on \eqref{eq:poly} and attained by compactness. Its epigraph is closed by the same compactness. A supporting plane at an interior point gives \eqref{eq:dual}, by minimizing the shifted cost over all \(R\). The cost is bounded by \(\|C\|_{\op}\) in absolute value. Testing a fixed-radius ball about the prescribed diagonal thus bounds the slopes uniformly. For any maximizing \(\xi\), equality of the expectation of \(C(\xi)\) with its minimum gives precisely the support condition.
+
+\section{Reflection blocks and the hydrogenic numbers}\label{sec:blocks}
+
+\head{Paired blocks}
+We label each paired block by the single orbital \(i\in\{0,1,2,3\}\). Its orthonormal basis consists of
+\begin{equation}\label{eq:basis}
+    |i,m;\alpha\rangle=
+       a^\dagger_{m\uparrow}a^\dagger_{m\downarrow}a^\dagger_{i\alpha}
+                                    |{\rm vac}\rangle,\qquad m\ne i .
+\end{equation}
+Its reflection character is that of \(u_i\). Each of the four remaining blocks has three distinct singly occupied spatial orbitals, with eight possible spin assignments. Their reflection characters involve two or three odd coordinates, distinct for the four blocks. These eight blocks account for all \(4\cdot6+4\cdot8=56\) states. All are invariant under \(C(\xi)\). In \eqref{eq:basis}, the pair is a spin singlet and the remaining spin is the fundamental doublet. Each paired block of \(C(\xi)\) is consequently a real symmetric three-by-three matrix tensored with the identity in spin.
+
+With lower-case indices including the core, let \(J_{ij}\) be the direct integral of \(u_i^2,u_j^2\) with Coulomb kernel, and \(K_{ij}\) the corresponding integral of \(u_i u_j\) against itself. Write \(l_i=2J_{{\rm c}i}-K_{{\rm c}i}\). In block \(i\) the entries of \(C\) are
+\begin{align}
+   c_{i,m}&=J_{{\rm c}{\rm c}}+l_i+2l_m+J_{mm}+2J_{im}-K_{im},
+                                 &&m\ne i,\notag\\
+   c_{i,mn}&=K_{mn},&&m\ne n,\quad m,n\ne i .
+ \label{eq:entries}
+\end{align}
+This follows by summing direct terms for each occupied pair, subtracting exchange for equal spins. The only off-diagonal transition between pair labels replaces both spins of \(n\) by both spins of \(m\), giving \(+K_{mn}\) in the convention \eqref{eq:basis}. The diagonal in \(C(\xi)\) subtracts \(\xi_i+2\xi_m\).
+
+\head{Hydrogenic integrals}
+Use a superscript \(0\) for integrals with \(\phi\) in place of \(u\). The distinct entries, with \(i,k\in\{1,2,3\},\ i\ne k\), are
+\begin{center}
+\begin{tabular}{c@{\qquad}cc@{\qquad}c@{\qquad}cc}
+\toprule
+pair&\(J^0\)&\(K^0\)&pair&\(J^0\)&\(K^0\)\\
+\midrule
+\({\rm c},{\rm c}\)&\(5/8\)&\(5/8\)&\(0,i\)&\(83/512\)&\(15/512\)\\
+\({\rm c},0\)&\(17/81\)&\(16/729\)&\(i,i\)&\(501/2560\)&\(501/2560\)\\
+\({\rm c},i\)&\(59/243\)&\(112/6561\)&\(i,k\)&\(447/2560\)&\(27/2560\)\\
+\(0,0\)&\(77/512\)&\(77/512\)&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+One derivation is given in Section~\ref{sec:checks}. Inserting them in \eqref{eq:entries}, put
+\begin{equation}\label{eq:abc}
+ a=\frac{1960489}{839808},\quad b=\frac{1795057}{699840},\quad
+ c=\frac{5144837}{2099520},\qquad u=\frac{15}{512},\quad v=\frac{27}{2560}.
+\end{equation}
+Omitting the spin identity, the blocks of \(C_0\) are
+\begin{equation}\label{eq:blocks}
+     B_i=\begin{pmatrix}a&u&u\\ u&b&v\\u&v&b\end{pmatrix}\quad(i>0),
+                 \qquad B_0=\begin{pmatrix}c&v&v\\ v&c&v\\ v&v&c\end{pmatrix},
+\end{equation}
+with label 0 first among the pair labels for \(i>0\). In the three \(i>0\) blocks the normalized ground vector \(f_i\) in the pair labels is
+\begin{equation}\label{eq:fi}
+     f_{i0}=\sqrt{1-\gamma},\qquad
+     f_{ik}=-\sqrt{\gamma/2}\quad(k\ne0,i).
+\end{equation}
+Indeed on symmetric last entries this is the lower eigenvector of the two-by-two matrix with diagonal \(a,b+v\) and off-diagonal \(\sqrt2 u\). Its energy is \(\ee\) from \eqref{eq:fg}. Use \(f_{i\alpha}\) to denote the corresponding vector including the unpaired spin in \eqref{eq:basis}, with Greek subscripts reserved for spin. Its three expected \(p\)-populations are
+\begin{equation}\label{eq:pop}
+      m_k(f_i)=\gamma+(1-\gamma)\delta_{ik},\qquad k=1,2,3 .
+\end{equation}
+The spin-up mixtures of the three vectors with weights \(d_i\) give exactly the limiting target of \eqref{eq:target}.
+
+\section{The limiting supporting segments}\label{sec:segments}
+
+Let \(e_j\) be the \(j\)-th coordinate vector in the multiplier space, \(j>0\). Define
+\begin{align}
+     \nuu&=\frac{\sqrt{(2(c-\ee)+v)^2-8v^2}-v}{2},\notag\\
+       0.12208555286274&<\nuu<0.12208555286275 .
+ \label{eq:nu}
+\end{align}
+The numerical enclosures throughout use the rational checks of Section~\ref{sec:checks}.
+
+\begin{lemma}[All limiting multipliers]\label{lem:segments}
+For \(C_0\) and the limiting target, if at least two \(d_i\) are positive, the sole dual maximum is \(\xi=0\). When \(d_j=1\) the maximizers form the segment \(t e_j,\ 0\le t\le\nuu\). At zero the lowest space consists of the three \(f_i\) doublets. In the relative interior of the segment it consists of \(f_j\) alone with both spins. At \(\nuu e_j\) a doublet \(z^{(j)}\) in block \(0\) joins \(f_j\). In the pair labels its normalized real vector is specified by
+\begin{equation}\label{eq:z}
+     z_j>0,\qquad z_k=-\frac{v}{c+\nuu+v-\ee}\, z_j\quad(k\ne j).
+\end{equation}
+In particular its expectation of \(N_j\) is \(2z_j^2>1\).
+\end{lemma}
+\begin{proof}
+The mixture after \eqref{eq:pop} shows that the constrained minimum is \(\ee\), with equality in \eqref{eq:dual} at \(\xi=0\). Every \(f_i\) with \(d_i>0\) must lie in the lowest space at any maximizing multiplier. Since all three entries in \eqref{eq:fi} are nonzero, subtracting the eigenvector equations for \(C_0\) and \(C_0(\xi)\) forces the three \(\xi_m,\ m\ne i\) to be equal. They include \(\xi_0=0\). Two positive weights thus force \(\xi=0\). At \(d_j=1\) we have \(\xi=t e_j\). Testing another \(f_i\) with \(\langle N_j\rangle=\gamma<1\) shows \(t\ge0\).
+
+The question now is exactly when
+\begin{equation}\label{eq:tilt}
+        C_0-\ee-t(N_j-1)\ge0 .
+\end{equation}
+In block \(j\), \(N_j=1\) identically. On the three-single blocks, \(N_j\le1\) and \(C_0-\ee\) is strictly positive. On the other \(i>0\) blocks the matrix of \eqref{eq:tilt} with pair \(j\) second is
+\[
+           \begin{pmatrix}
+            a+t-\ee&u&u\\
+            u&b-t-\ee&v\\
+            u&v&b+t-\ee
+           \end{pmatrix}.
+\]
+At \(t=13/100\) each diagonal entry exceeds the sum of the other absolute entries in its row by more than \(0.06\), by \eqref{eq:fg} and \eqref{eq:abc}. At zero it is positive semidefinite. Interpolation gives strict positivity for all \(0<t\le13/100\).
+
+In block \(0\), using pair \(j\) first, the last antisymmetric line has positive energy \(c+t-v-\ee\) relative to the test level. On the remaining two-dimensional space the determinant in \eqref{eq:tilt} equals
+\[
+              (c-t-\ee)(c+t+v-\ee)-2v^2 .
+\]
+It decreases strictly for \(t\ge0\) and vanishes exactly at \(\nuu\). The second diagonal entry is positive, so this block establishes the last possible value of \(t\) and excludes every larger value. Its extra kernel there gives \eqref{eq:z}. The magnitude of the displayed ratio is less than \(1/20\), proving the last assertion.
+\end{proof}
+
+\head{A consequence for the moving problem}
+For any sequence \(\lambda\to0\), extract a convergent subsequence of the \(D\)'s and of dual maximizers in \eqref{eq:dual}. Every limiting multiplier maximizes the limiting problem by \eqref{eq:target}, \eqref{eq:C} and continuity of the minimum eigenvalue in finite dimension. All limiting lowest blocks are specified in Lemma~\ref{lem:segments}. Each has a simple lowest eigenvalue apart from spin, separated within that block from all other eigenvalues. Blocks outside the limiting list have strictly larger energy.
+
+Consequently for all sufficiently large \(Z\), uniformly in \(D\) and the choice of maximizer, the lowest space of \(C(\xi)\) is a sum of at most three paired doublets. Write \(\cI\subset\{0,1,2,3\}\) for its unpaired indices. Its orthonormal basis is
+\begin{equation}\label{eq:actual}
+       F_{i\alpha}=\sum_{m\ne i}y_{im}|i,m;\alpha\rangle,
+                       \qquad i\in\cI,\quad y_i\in\R^3,\quad |y_i|=1 .
+\end{equation}
+Along each extracted subsequence one may fix the list \(\cI\), which is a subset of the limiting list, and choose signs so that \(y_i\) converge to their listed real vectors. These conclusions are uniform in the sense used above, since a sequence of failures would admit the same extraction. One need not assume a uniform separation between different lowest blocks as a multiplier approaches an endpoint.
+
+\section{What the prescribed density fixes}\label{sec:unique}
+
+\begin{lemma}[Independent diagonal and transition data]\label{lem:trans}
+The four-component expected populations of the doublets in \eqref{eq:actual} are linearly independent. For any distinct \(i,k\in\cI\), the compression of \(X_{ik}\) to the lowest space connects just doublets \(i,k\) and has matrix element
+\begin{equation}\label{eq:transition}
+ \langle F_{i\alpha},X_{ik} F_{k\beta}\rangle
+    =\delta_{\alpha\beta} b_{ik},\qquad
+          b_{ik}=\sum_{m\ne i,k}y_{im}y_{km}-y_{ik}y_{ki}\ne0 .
+\end{equation}
+The assertions hold uniformly for sufficiently large \(Z\).
+\end{lemma}
+\begin{proof}
+Independence follows by the limiting lists. At zero multiplier take the three \(p\)-components in \eqref{eq:pop}, which give an invertible three-by-three matrix. At the outer endpoint, the two population vectors have sum three in their entries and different \(j\)-components. In the interior there is just one vector.
+
+Each \(X_{ik}\) has a nontrivial reflection character, distinct for the six unordered pairs. It connects only doublets with this relative character. For \eqref{eq:transition}, a common pair label \(m\) contributes \(+1\) for moving the unpaired electron from \(k\) to \(i\). If the initial pair is \(i\) and single is \(k\), the transition to pair \(k\) and single \(i\) moves the opposite spin and has sign \(-1\) in the convention \eqref{eq:basis}. For example for spin up, annihilating \(i\downarrow\) passes \(i\uparrow\) once, and inserting \(k\downarrow\) leaves \(i\uparrow,k\uparrow,k\downarrow\) after two further interchanges. The spin identity follows also by spin invariance.
+
+For two \(p\)-doublets at the limiting zero multiplier, \(b_{ik}=1-\gamma\). For the list \(j,0\) at the outer endpoint it is
+\[
+          -\sqrt{1-\gamma}\,z_j
+                     -\sqrt{\gamma/2}\sum_{k\ne j} z_k .
+\]
+This is nonzero by \eqref{eq:z}, since \(\gamma<1/32\) and \(|z_k|\le z_j/20\). Compactness as in the previous section proves the result.
+\end{proof}
+
+\head{The complete set of successive minimizers}
+Fix one maximizing multiplier. In the basis \eqref{eq:actual}, an ensemble on the lowest space has a block matrix \(\widehat R\) indexed by doublet and spin. Define the real matrix on the doublet labels
+\[
+     D'_{ik}=\Rea\sum_\alpha\widehat R_{i\alpha,k\alpha} .
+\]
+This spin trace concerns the \emph{three-electron doublets}. It is distinct from the one-particle operation \(M(R)\) in \eqref{eq:target}. Each \(N_l\) is diagonal in the paired basis, with entries \(\delta_{il}+2\delta_{ml}\) on \eqref{eq:basis}. Lemma~\ref{lem:trans} and the diagonal constraints uniquely determine the weights \(w_i=D'_{ii}\). The six off-diagonal constraints and \eqref{eq:transition} force \(D'_{ik}=0\) for \(i\ne k\). Conversely these conditions imply all of \eqref{eq:target}. Thus within the lowest space the complete condition on a positive trace-one matrix is
+\begin{equation}\label{eq:real}
+                    D'=\operatorname{diag}(w_i)_{i\in\cI}.
+\end{equation}
+In particular we may use the representative
+\begin{equation}\label{eq:diag}
+          R_{\rm d}=\sum_{i\in\cI}w_i
+                          |F_{i\uparrow}\rangle\langle F_{i\uparrow}| .
+\end{equation}
+
+Take any real bounded test function of all five positions. For expectations on antisymmetric states one can first permute and average the test over all position labels. The compressed multiplication operator in the states \(JF_{i\alpha}\) is a real symmetric matrix on the doublet indices times the spin identity. Indeed multiplication commutes with common spin rotations, the pair and core are singlets and the remaining spin transforms by the same irreducible doublet in each block. Reality follows from the real orbitals, coefficients and spin basis. Its expectation thus depends only on \(D'\). All successive minimizers for the given density have the same spatial law by \eqref{eq:real}. This uses the fact that any one maximizing multiplier works simultaneously for all minimizers.
+
+\head{Pure representatives and spin}
+Write a normalized pure vector as \(\sum_{i,\alpha}T_{i\alpha} F_{i\alpha}\) with two complex columns in \(T\). Its real spin trace is \(\Rea(TT^*)\), a sum of four real rank-one matrices from the two real and two imaginary column parts. Conversely every positive real matrix of trace one and rank at most four has such a factorization, by splitting an orthogonal square root into these four columns, allowing zero columns. Therefore \eqref{eq:real} is attainable by a pure vector since there are at most three doublets. For instance one may assign the nonzero rows the spinors \((1,0),(\mathrm i,0),(0,1)\), each multiplied by the square root of the desired weight. These are orthonormal for the real part of the spin inner product. The total spin is \(1/2\).
+
+Definite spin projection along some axis is possible exactly when at most two \(w_i\) are positive. Indeed rotate the spin basis to that axis. Only one complex column remains and its real Gram matrix has rank at most two. The converse uses the corresponding real and imaginary parts in one column. When \(d_i\ge c_0>0\) for all \(i\), the only limiting multiplier is zero. The limiting doublet weights, padded by zeros on absent \(p\)-blocks, are the \(d_i\) by \eqref{eq:pop}. All three weights must thus be positive for sufficiently large \(Z\), uniformly under this lower bound. This proves the structural assertions of Theorem~\ref{thm:law}.
+
+\section{An expansion uniform up to a pure orbital density}\label{sec:expand}
+
+The spectral description just proved yields an exact law at each sufficiently large \(Z\). We now estimate that law. A small error in the repulsion alone would give only a square root rate from the gap of \(C_0\). The following comparison improves the rate by allowing for a component of the prescribed occupation above one.
+
+Let \(m_{\max}=\max_{1\le i\le3}m_i\) and define
+\[
+   l_i^*=\langle f_{i\uparrow}, L f_{i\uparrow}\rangle,\qquad
+            R_0(D)=\sum_{i=1}^3 d_i
+                         |f_{i\uparrow}\rangle\langle f_{i\uparrow}|.
+\]
+The \(l_i^*\) are \(O(\lambda)\) by \eqref{eq:C}. The same identification of active spin modes is used in all matrices.
+
+\begin{proposition}[Occupation correction and rate]\label{prop:expansion}
+Uniformly in \(D\),
+\begin{align}
+ \ws[n]&=\ee+\sum_{i=1}^3d_i l_i^*
+                  +\nuu (m_{\max}-1)_+ +O(\lambda^2),\label{eq:expansion}\\
+ \|R_{\rm d}-R_0(D)\|_1&\le C'\lambda .
+ \label{eq:tr}
+\end{align}
+Here \(\|\cdot\|_1\) is the trace norm. No sign of \(m_{\max}-1\) for actual finite-charge ions is assumed. The expansion retains the actual inputs \(m_i,C\) and does not evaluate their first derivatives in \(\lambda\).
+\end{proposition}
+
+\begin{proof}
+In both cases use the elementary observation that in a fixed \(j>0\) paired block with spin up, the \(j\)-population is identically one. For \(k\ne j\) the population is \(2|y_{jk}|^2\), including \(k=0\). At \(f_j\) all three pair probabilities are strictly positive. A change of size \(O(\lambda)\) in these three populations, preserving their sum two, thus costs \(O(\lambda)\) in the vector norm by keeping the signs and taking square roots. Such vectors have diagonal \(M\) by reflections.
+
+\head{Upper bound for \(m_{\max}\le1\)}
+Choose \(j\) with \(d_j\ge1/3\). Start with a mixture of the spin-up \(f_i\) with weights \(t_i\). Set \(t_j=(m_j-\gamma)/(1-\gamma)\). It belongs to \([1/4,1]\) for small \(\lambda\), and \(t_j=d_j+O(\lambda)\). Distribute the remaining weight between the other two indices with \(t_i=d_i+O(\lambda)\). This is possible by rescaling their sum when it is positive, and by an arbitrary split of the \(O(\lambda)\) remainder when both are zero. Equation \eqref{eq:pop} gives the exact \(j\)-population. Change only the vector in block \(j\) to correct the other three populations. Their errors are \(O(\lambda)\) with zero sum and \(t_j\ge1/4\), so the opening observation applies with the errors divided by \(t_j\).
+
+The trial ensemble is feasible. The \(C_0\) expectation rises above \(\ee\) by only \(O(\lambda^2)\), since the original vectors are ground vectors. The \(L\) expectation differs from \(\sum d_i l_i^*\) by \(O(\lambda^2)\) by \eqref{eq:C}. This gives the upper bound in \eqref{eq:expansion} in this case.
+
+\head{Lower bound and rate in the same case}
+Take \(R=R_{\rm d}\), let \(P\) project on the six lowest vectors of \(C_0\), and set \(r=\tr((1-P)R)\). In the compression \(P R P\), only the spin-up vectors occur, with no cross terms between different unpaired indices. This follows from \eqref{eq:diag} and the block decomposition. Write \(\alpha_i\) for these three weights. We have
+\[
+        \|R-P R P\|_1\le r+2\sqrt r,\qquad
+             \alpha_i=d_i+O(\lambda+\sqrt r).
+\]
+The first estimate uses positivity and Hilbert--Schmidt Cauchy--Schwarz between the two projected parts. The second follows from \eqref{eq:target}, \eqref{eq:pop} and the first estimate, since \(\sum\alpha_i=1-r\). Therefore
+\[
+   \tr(CR)\ge \ee+\Delta_* r+\sum_i d_i l_i^*
+                                     -C'(\lambda^2+\lambda\sqrt r).
+\]
+Comparison with the upper bound gives \(r=O(\lambda^2)\), proving both \eqref{eq:expansion} and \eqref{eq:tr}.
+
+\head{Upper bound for \(m_{\max}>1\)}
+Write \(m_{\max}=m_j\). Equation \eqref{eq:target} forces \(d_j=1-O(\lambda)\) and \(b_*=m_j-1=O(\lambda)\), with \(j\) unique when \(\lambda\) is small. Let \(z=z^{(j)}\) have spin up, with \(\zeta=\langle N_j-1\rangle_z=2z_j^2-1>0\) by \eqref{eq:z}. The matrix
+\[
+             H_*=C_0-\ee-\nuu(N_j-1)
+\]
+is positive semidefinite and has precisely the two doublets \(f_j,z\) for kernel by Lemma~\ref{lem:segments}. Mix \(z\) with weight \(b_*/\zeta=O(\lambda)\) and \(f_j\) with the remaining weight. This fixes the \(j\)-population exactly. Change the vector in block \(j\) as before to correct the other three populations by \(O(\lambda)\). The \(H_*\) cost is \(O(\lambda^2)\), and the \(L\) expectation differs from \(l_j^*=\sum d_i l_i^*+O(\lambda^2)\) by \(O(\lambda^2)\). Restoring the shift gives the asserted upper bound.
+
+\head{Lower bound and rate above one}
+Now use \(R=R_{\rm d}\) with \(P\) the projection onto \(\ker H_*\), and \(r=\tr((1-P)R)\). The compression is a mixture of the spin-up \(f_j,z\), with weights \(1-r-\alpha,\alpha\) respectively, by the same absence of cross terms. Since \((N_j-1)f_j=0\), Cauchy--Schwarz gives
+\[
+       |b_*-\zeta\alpha|\le C'(r+\sqrt{r\alpha}),\qquad
+                                  \alpha\le C'(\lambda+r).
+\]
+Indeed in the cross block of \(N_j-1\) only \(z\) contributes, and the corresponding off-diagonal trace norm of \(R\) is at most \(\sqrt{r\alpha}\). Absorb half of \(\zeta\alpha\) using the arithmetic-geometric mean inequality. The strictly positive eigenvalues of \(H_*\) have a common positive lower bound \(\Delta'\) since there are only three choices of \(j\). Thus
+\[
+   \tr(CR)\ge\ee+\nuu b_*+\Delta' r+\sum_i d_i l_i^*
+                               -C'(\lambda^2+\lambda\sqrt r).
+\]
+Here the \(L\) error is bounded by \(C'\lambda(r+\sqrt r+\alpha+\lambda)\), using \(\|R-P R P\|_1\le r+2\sqrt r\). Again \(r=O(\lambda^2)\), hence \(\alpha=O(\lambda)\). As \(d_j=1-O(\lambda)\), this gives \eqref{eq:tr} and finishes the proof.
+\end{proof}
+
+The absence of a cross entry between \(z\) and \(f_j\) in the chosen representative is essential for the trace estimate above one. The exact uniqueness of spatial laws proved earlier allows us to use this representative for all spin-summed position measurements. No trace-norm uniqueness of the original minimizing ensembles is inferred.
+
+\section{The physical spatial law and the energy}\label{sec:physical}
+
+For a signed spatial density \(g\) on the five positions write
+\[
+                \|g\|_{W,1}=\int_{\R^{15}}(1+W)|g|.
+\]
+For vectors \(\psi,\chi\) in the five-electron space, denote their spin-summed squared amplitudes by \(\PP_\psi,\PP_\chi\). Then
+\begin{equation}\label{eq:Hardy}
+       \|\PP_\psi-\PP_\chi\|_{W,1}\le
+            C'\|\psi-\chi\|_2(\|\psi\|_{H^1}+\|\chi\|_{H^1}) .
+\end{equation}
+Use the difference of squares with the weight on the sum of absolute values and apply Hardy's inequality in one electron variable for each pair. Similarly the spatial density of \(J_0 S J_0^*\) for any self-adjoint matrix \(S\) has weighted norm at most \(C'\|S\|_1\) by spectral decomposition and uniform \(H^1\) bounds on that fixed finite space. Consequently \eqref{eq:tr}, \eqref{eq:orbit} and the determinant expansion following \eqref{eq:C} give
+\begin{equation}\label{eq:common}
+       \|\PP_{\rm s}-\PP_{J_0R_0(D)J_0^*}\|_{W,1}\le C'\lambda .
+\end{equation}
+First use \eqref{eq:Hardy} on the same spin-up mixture with \(J\) and \(J_0\), then apply the matrix estimate.
+
+We explain why the physical comparison uses this very \(D\). In the ground term at each charge, choose the real Cartesian orbital basis and the spin constants as in \cite[Section 2]{rank}. The compression of any real bounded test of the five positions is again a real symmetric orbital matrix times the spin identity, by the spin argument after \eqref{eq:diag}. Hence the physical spatial law depends only on the real orbital trace \(D\). In principal axes it equals the mixture with weights \(d_i\) of the three physical real Cartesian components with spin up. These components converge, after fixing signs, to \(J_0 f_{i\uparrow}\) at rate \(O(\lambda)\) in \(H^2\). Indeed the estimate preceding \cite[Eq.~(11)]{spectrum} follows by projecting the physical equation off the lowest hydrogenic shell configurations and then onto the gapped complement of the lowest space of \(C_0\) within that shell. In the \(L_3=0,S_3=1/2\) component the limiting line is unique, and rotations give the other two lines. Equivalently the three reflection characters identify the lines. Apply \eqref{eq:Hardy} to the three terms and combine with \eqref{eq:common}. This proves \eqref{eq:law}. Taking marginals and using \(1+|x_1-x_2|^{-1}\le1+W\) proves \eqref{eq:pair} and finishes Theorem~\ref{thm:law}.
+
+\head{Exchange coefficient}
+By \eqref{eq:expansion}, \(\ws[n]=\ee+O(\lambda)\). The \(L^1\) estimate for \(n-n_0(D)\) and uniform bounds on the densities in \(L^1\cap L^\infty\) imply \(U[n]=U[n_0(D)]+O(\lambda)\), by splitting the Coulomb kernel at one. Write \(h_{\rm c}=2,\ h_0=2(1-\gamma)\) and \(h_i=\gamma+(1-\gamma)d_i\). Then
+\[
+           U[n_0(D)]=\tfrac12\sum_{i,j} h_i h_j J^0_{ij},
+\]
+including the core and all four active orbitals. Only \(\sum_{i=1}^3 h_i^2\) among symmetric quadratic expressions in the three \(p\)-populations varies with \(D\), up to addition of a constant and multiplication by a scalar. Indeed
+\[
+  \sum_{i=1}^3h_i=1+2\gamma,\qquad
+  \sum_{i=1}^3h_i^2=3\gamma^2+2\gamma(1-\gamma)+(1-\gamma)^2\tr D^2 .
+\]
+The coefficient of this second sum in \(U\) is \((J^0_{11}-J^0_{12})/2=v=27/2560\). This proves \eqref{eq:exchange}.
+
+\head{A gap for every determinant mixture}
+Let \(P\) be the projection in \(\cH\) onto the ground space of \(C_0\). Any unit vector in that space has probability \(1-\gamma\) of a pair in spatial mode \(0\), probability \(\gamma\) of no electron there, and no probability of exactly one. This holds for all spin and orbital superpositions because the two number projections leave the projected \(f_{i\alpha}\)'s mutually orthogonal with the respective squared norms.
+
+For an arbitrary unit determinant \(s\) on the active space, let the two eigenvalues of its one-body compression to the spin copies of mode \(0\) be \(r_1,r_2\in[0,1]\). The probabilities of two and zero electrons there are
+\[
+          p_2=r_1 r_2,\qquad p_0=(1-r_1)(1-r_2).
+\]
+The first equality follows by expanding the determinant for the two occupations in a basis diagonalizing the compression. The second follows by subtraction using their total expectation. Thus \(\sqrt{p_2}+\sqrt{p_0}\le1\) by Cauchy--Schwarz. The overlap with any unit ground vector of \(C_0\) is bounded in absolute value by
+\[
+        \sqrt{(1-\gamma)p_2}+\sqrt{\gamma p_0}
+                                                     \le\sqrt{1-\gamma}.
+\]
+Consequently
+\begin{equation}\label{eq:slater}
+       \|Ps\|^2\le1-\gamma,\qquad
+       \langle s,C_0 s\rangle\ge\ee+\Delta_*\gamma .
+\end{equation}
+
+The determinant mixtures with the required density and kinetic energy exist by \eqref{eq:poly}. Conversely any such mixture is supported on the filled-core space \(J\cH\) by the exact reduction. Its individual determinants belong there almost surely by positivity. Their occupied one-body subspaces contain both core spin modes and no modes outside the five spatial orbitals. Choosing an adapted orthonormal basis of each occupied space therefore reduces it to a core pair and a three-electron determinant on the active space. The feasible determinant mixtures form a compact set in this finite problem by compactness of the determinant projections and their convex hull. Equation \eqref{eq:slater} already gives a strictly positive limiting cost of at least \(\gamma\Delta_*\) in scaled repulsion.
+
+\head{Using the prescribed mean population}
+For a stronger estimate, put \(h=\ee+\Delta_*\) and \(h_3=706213/279936\). In the configurations with \(N_0=2,1,0\), the respective diagonal compressions of \(C_0\) have minima \(a,h,h_3\). This follows from \eqref{eq:blocks} and the three-single spectra in Section~\ref{sec:checks}. The only couplings between these spaces are pair transfers between \(N_0=2\) and \(N_0=0\). In the direction from two to zero the operator is
+\[
+        u\sum_{i=1}^3 a^\dagger_{i\uparrow}a^\dagger_{i\downarrow}
+                                      a_{0\downarrow}a_{0\uparrow}.
+\]
+For the determinant \(s\), the absolute cross contribution to its energy is at most \(2u\sqrt{p_0p_2}\). To verify this bound, choose a basis of its occupied space diagonalizing the compression of the projection onto mode \(0\) with both spins. Its three vectors have the form
+\[
+  \sqrt{r_1}\,\chi_1+\sqrt{1-r_1}\,b_1,\quad
+  \sqrt{r_2}\,\chi_2+\sqrt{1-r_2}\,b_2,\quad b_3 ,
+\]
+where the \(\chi_i\) are orthonormal in mode \(0\), and the \(b_i\) are orthonormal in the six remaining spin modes. Zero coefficients allow arbitrary orthonormal completion. Removing the mode-\(0\) pair leaves \(b_3\) up to a scalar of modulus \(\sqrt{p_2}\). In the overlap with \(b_1\wedge b_2\wedge b_3\), the common \(b_3\) cancels by orthogonality. The pair coefficient has modulus
+\[
+ \left|\sum_{i=1}^3
+   \big(b_{1,i\uparrow} b_{2,i\downarrow}
+          - b_{1,i\downarrow} b_{2,i\uparrow}\big)\right|\le1
+\]
+by Cauchy--Schwarz, also for complex spinors.
+
+Now \(p_1=1-p_0-p_2\ge2\sqrt{p_0p_2}\). Since \(h_3-a>2(h-a-u)>0\), we obtain
+\[
+  \langle s,C_0s\rangle\ge a p_2+(h-u)p_1+h_3 p_0
+                      \ge a+(h-a-u)(2-\langle N_0\rangle_s).
+\]
+The average in any feasible mixture has \(2-m_0=2\gamma+O(\lambda)\). This proves a lower coefficient \(a-\ee+2\gamma(h-a-u)\) for the penalty using \eqref{eq:C} and \eqref{eq:exchange}.
+
+For the upper bound first take the limiting target corresponding to \(d_j=1\). Mix the determinant with a pair in \(0\) and a single in \(j\) with weight \(1-2\gamma\), and the two determinants with all active spins up in \(0,j,k\), for \(k\ne j\) among \(1,2,3\), each with weight \(\gamma\). The latter determinants have energy \(h\) for \(C_0\) by the direct and exchange sum. The diagonal target is exact at the limit and all off-diagonal entries vanish. Mix these constructions with weights \(d_j\) for general \(D\). The prescribed diagonal at finite \(Z\) differs by \(O(\lambda)\), and can be corrected by mixing in a further \(O(\lambda)\) weight of determinants. Indeed if the current diagonal vector is \(m^0\), use weight \(t=C'\lambda\) and correcting vector \(m^0+(m-m^0)/t\). For a large fixed \(C'\) it belongs to \eqref{eq:poly} by the uniform interior property and is realized by determinant mixtures with diagonal real spin trace. The cost change is \(O(\lambda)\).
+
+The upper coefficient is therefore \(a-\ee+2\gamma(h-a)\). Rounding the two coefficients outwards and multiplying by \(Z\) proves \eqref{eq:penalty}, completing Theorem~\ref{thm:energy}. We make no claim of optimality of either endpoint.
+
+\section{Independent finite checks}\label{sec:checks}
+
+The file \texttt{check\_pairs.py} runs with Python 3.10 or later, using only the standard library. It writes \texttt{pairs.csv} and \texttt{pairs.log} in the current directory. All checked equalities and inequalities use exact integers or rational numbers.
+
+\head{Coulomb integrals}
+Normalize the angular functions in the probability measure \(\dd\omega/(4\pi)\), so they are \(1\) and \(\sqrt3\,\omega_i\). The radial functions in \(r^2\dd r\) are
+\[
+               2e^{-r},\qquad \frac{(2-r)e^{-r/2}}{2\sqrt2},
+                       \qquad\frac{r e^{-r/2}}{2\sqrt6}.
+\]
+The usual wavefunctions with Cartesian volume then include the common factor \(1/\sqrt{4\pi}\). In the Coulomb expansion at \(r>s\), degree \(k\) contributes \(s^k r^{-k-1}\) times the Legendre polynomial of the angle cosine. Products of the angular functions have degrees at most two. The degree-zero factor in a direct integral is one. For two \(p\)-squares the degree-two factors are \(4/25\) for equal labels and \(-2/25\) otherwise. In exchange, an \(s,p\) product gives degree one with factor \(1/3\), and two distinct \(p\)'s give degree two with factor \(3/25\). These identities follow by using
+\[
+        \int\omega_i^2=\tfrac13,\qquad
+        \int\omega_i^4=\tfrac15,\qquad
+        \int\omega_i^2\omega_j^2=\tfrac1{15}\quad(i\ne j)
+\]
+in the normalized angular measure, first in one direction and then the other. For two \(s\) labels only degree zero contributes, also with factor one.
+
+After expansion in the two radii, split the integration into its two ordered regions. On \(0<s<r\) the substitution \(r=s+t\) yields
+\[
+  \int_{0<s<r} r^m s^n e^{-\alpha r-\beta s}\dd s\dd r
+       =\sum_{j=0}^m
+          \binom mj\frac{(m-j)!(j+n)!}
+               {\alpha^{m-j+1}(\alpha+\beta)^{j+n+1}} .
+\]
+Every nonzero term here uses nonnegative \(m,n\). Products of normalization factors in direct and exchange integrals are rational. The script computes all 15 unordered entries of each table, including the core.
+
+\head{Full determinant calculation}
+The program represents all ten one-particle spin modes by bits, first the core pair then the four active pairs. Creation and annihilation at a mode have sign \((-1)^k\), with \(k\) the number of occupied lower modes. Let \((ij|kl)\) denote the Coulomb pairing of \(\phi_i\phi_j\) with \(\phi_k\phi_l\). The program forms the compression of
+\begin{equation}\label{eq:second}
+     \tfrac12\sum_{i,j,k,l,\alpha,\beta} (ij|kl)
+       a^\dagger_{i\alpha}a^\dagger_{k\beta}a_{l\beta}a_{j\alpha}
+\end{equation}
+to the 56 determinants including the core. Each \(p\)-label appears an even number of times in a nonzero integral by reflection symmetry. In a contributing term the core must also occur evenly to preserve its count. Thus all needed patterns in \eqref{eq:second} are of direct or exchange type. The program compares all 144 spin-resolved entries in the paired blocks with \eqref{eq:entries} and the 216 transition entries between different paired blocks with the signed rule in \eqref{eq:transition}.
+
+\head{Remaining eigenvalues}
+For three distinct active labels \(S=\{i,j,k\}\) all singly occupied, put
+\[
+ D_S=J^0_{{\rm c}{\rm c}}+\sum_{i\in S}(2J^0_{{\rm c}i}-K^0_{{\rm c}i})
+                         +\sum_{\{i,j\}\subset S}J^0_{ij},\qquad
+                 t_S=(u-v)\one_{\{0\in S\}} .
+\]
+The characteristic polynomial on this block has roots
+\[
+       D_S-\sum_{\{i,j\}\subset S}K^0_{ij}\quad(4),\qquad
+                   D_S+t_S\quad(2),\qquad D_S-t_S\quad(2),
+\]
+with multiplicities displayed, adding the last two when the values coincide. The program verifies each degree-eight characteristic polynomial directly by the trace recursion. Together with \eqref{eq:blocks} this confirms the ground energy and first gap in \eqref{eq:fg}. In particular the second distinct energy is \(2006759/839808\).
+
+\head{Enclosures}
+For a positive rational \(x\) the program encloses \(\sqrt x\) between consecutive multiples of \(10^{-26}\) by integer square root. Direct substitution gives the bounds in Theorem~\ref{thm:energy} and \eqref{eq:nu}. For the mixing probability use the equivalent formula
+\[
+       \gamma=\tfrac12\left(1-\frac{b+v-a}{\sqrt{(b+v-a)^2+8u^2}}\right)
+\]
+from the two-by-two eigenvector. The program also verifies the diagonal dominance at \(t=13/100\) and the ratio bound in \eqref{eq:z}. The table and log concern hydrogenic numbers and finite matrix identities. They give no finite charge threshold or numerical sign for \(m_{\max}-1\) in the physical family.
+
+The claims in this paper are for sufficiently highly charged ions with exactly five electrons. They give no conclusion for neutral boron or for a sequence with electron number growing with \(Z\).
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{fg} G. Friesecke and B. D. Goddard, \emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}. \href{https://arxiv.org/abs/0807.0628}{arXiv:0807.0628}, Theorems 3.1 and 7.1, Tables 2 and 15. \href{https://doi.org/10.1137/080729050}{Journal version}.
+\bibitem{rank} J. Qiu, \emph{The full five-electron ground term}, working preprint, 28 December 2026, Sections 1--3. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/2b01be4fb62c17b6e639444107bec003580bd437/research/2026-12-28/rank}{Pinned source and verification materials}.
+\bibitem{spectrum} J. Qiu, \emph{The occupied Kohn--Sham spectrum of five-electron atoms}, working preprint, 28 December 2026, Theorems 1--2, Section 9 and Corollary 8. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/573924558405179b2631cb4ba64e0ef037d73adf/research/2026-12-28/spectrum}{Pinned source and verification materials}.
+\bibitem{kaplan} A. D. Kaplan et al., \emph{Simple hydrogenic estimates for the exchange and correlation energies of atoms and atomic ions, with implications for density functional theory}. \href{https://arxiv.org/abs/2007.01917}{arXiv:2007.01917}, Appendix A.
+\end{thebibliography}
+\endgroup
+\end{document}

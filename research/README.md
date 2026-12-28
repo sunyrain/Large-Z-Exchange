@@ -44,6 +44,10 @@ At fixed sufficiently large $Z$, write $s\le a\le b$ for the eigenvalues of the 
 
 Uniformly in the full high-charge five-electron family, the spatial scalar operator has one negative line and four zero modes. In scaled units it has a uniform positive gap above this whole shell. The real spin average at the kinetic minimum is unique. Repulsion minimization at this same density reduces exactly to a matrix problem on 56 dimensions. Both the kinetic and repulsion differences from the physical ensemble are bounded in physical energy units under this prescription. Working paper for mathematical review.
 
+**[The successive pair density of five-electron atoms](2026-12-28/pairs/The-Successive-Pair-Density-of-Five-Electron-Atoms.pdf)** · [中文与复算](2026-12-28/pairs/README.md)
+
+For the entire five-electron ground term at high charge, all successive minimizers have a common spin-summed spatial law, attainable by a pure state. Its scaled Coulomb-weighted distance from the physical law is O(1/Z). The optimal restriction to determinant mixtures costs between 0.00832388008 Z − C and 0.00991518898 Z + C in physical energy units, even allowing arbitrary spinors. Working paper for mathematical review.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)
