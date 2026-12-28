@@ -1,0 +1,644 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A one-centre obstruction to Kohn--Sham ensemble representation},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={A five-electron Coulomb atom with a nonrepresentable ground-state density},
+pdfkeywords={Coulomb atoms, Kohn--Sham, ensemble representation, angular nodes},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Atomic ground states\quad\textbar\quad One-centre obstruction}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\noindent{\LARGE\bfseries\color{navy}A one-centre obstruction to\\[2pt]Kohn--Sham ensemble representation\par}
+\medskip
+\noindent{\large\color{teal}A five-electron Coulomb atom with a fixed nucleus\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working preprint\par}
+\medskip
+
+\newcommand{\D}{\mathsf D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ts}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pM}{\mathsf M}
+\newcommand{\pN}{\mathsf N}
+\newcommand{\Ts}{T_{\mathrm{s}}}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\Rot}{\operatorname{SO}(3)}
+\newcommand{\sm}{\sqrt{m}}
+\newcommand{\om}{\overline{m}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\UP}{\uparrow}
+\newcommand{\lam}{\lambda}
+\newcommand{\XiP}{\Xi}
+\newcommand{\hatx}{\widehat x}
+\newcommand{\podd}{P_{\mathrm o}}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\pion}{\Pi}
+\newcommand{\pcomp}{\Pi^\perp}
+
+\noindent\textbf{Abstract.}
+Consider the five-electron Coulomb atom in its \(^{2}P^{\rm o}\) ground term at sufficiently large nuclear charge. Select the real \(p_z\) component and spin projection \(1/2\). We prove that its spin-summed density admits no noninteracting ground-state ensemble representation in a common real scalar potential in \(L^{3/2}(\R^3)+L^\infty(\R^3)\). The obstruction has two parts. Configuration mixing forces a partially occupied orbital odd under reflection in a transverse coordinate. Its absolute value on a half-space, divided by the square root of the density, is a nonnegative supersolution. A comparison in an exterior cone prevents this ratio from vanishing above the equatorial plane. The interacting ion channel, on the other hand, forces a dip of the density at the plane. A logarithmic energy estimate excludes a potential with uniformly bounded local absolute integrals in the resulting orbital equation. No assumption on the degeneracy of the proposed noninteracting ground space is made.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, numerical checks and typesetting. The charge threshold is existential. This paper does not identify the neutral boron atom as an example.}
+
+\section{Result and scope}\label{sec:intro}
+
+On \(\bigwedge^5 L^2(\R^3;\mathbb C^2)\) let
+\[
+       H_{5,Z}=\sum_{j=1}^5\left(-\frac12\Delta_j-\frac{Z}{|r_j|}\right)
+                   +\sum_{i<j}\frac1{|r_i-r_j|}.
+\]
+Use atomic units and a fixed point nucleus. Denote spatial coordinates of one electron by \((x_1,x_2,z)\), where \(x_1,x_2\) are Cartesian components. The equatorial plane is \(z=0\).
+
+\begin{theorem}[One nucleus]\label{thm:main}
+There is a finite \(Z_0\) such that for every integer \(Z\ge Z_0\) the absolute ground space of \(H_{5,Z}\) contains a normalized vector with
+\[
+             L=1,\qquad L_z=0,\qquad S=1/2,\qquad S_z=1/2 .
+\]
+Its spin-summed density is not the density of any ground-state ensemble of
+\begin{equation}\label{eq:target}
+           \sum_{j=1}^5\left(-\ts\Delta_j+V(r_j)\right),\qquad
+           V\in\cV=L^{3/2}(\R^3;\R)+L^\infty(\R^3;\R).
+\end{equation}
+The potential acts identically on both spin states. A ground-state ensemble is any positive trace-one operator supported on the many-body ground space. Complex states, degeneracy and arbitrary mixtures are allowed.
+\end{theorem}
+
+The operator in \eqref{eq:target} is defined by its \(H^1\) quadratic form with fermionic symmetry. The theorem concerns five electrons as \(Z\) grows. It does not settle a sequence of neutral atoms, spin-dependent potentials, nonlocal one-body operators or a larger class of local potentials. The chosen component matters. Its spherical mean is a different density.
+
+\head{Relation to earlier work}
+Numerical inversions of open \(p\)-shell atoms indicated possible failures of ground-state representation \cite{teg,etg}. Gori-Giorgi, G\'al and Baerends \cite{ggb,gb} analyzed the effect of angular nodes in the leading removal amplitude. A recent preprint \cite{openai} gives a three-electron, two-centre obstruction to ensemble representation in precisely \(\cV\). We use the distinction between the density of one orbital ansatz and the full ensemble question, and acknowledge the role of that preprint in motivating this investigation. We use no conclusions from its proof.
+
+Our one-centre argument uses the high-charge ground spaces calculated by Friesecke and Goddard \cite{fg}. The ion has orbital angular momentum zero. The parent has orbital angular momentum one and a nonzero admixture that is essential to the obstruction. We obtain a lower bound for a transverse orbital from a weighted scalar inequality using the density itself. An upper estimate on the equatorial density suffices, without determining the first nonzero subleading term. We reproduce the needed radial energy argument from the companion draft \cite{represent}. The existence theorem in that draft is not used.
+
+\head{Order of limits}
+Make the unitary one-electron change \(x=Zr\) and divide the Hamiltonian by \(Z^2\). With \(\lambda=1/Z\), write
+\begin{equation}\label{eq:scaled}
+ H_n(\lambda)=\sum_{j=1}^n(-\Delta_j/2-1/|x_j|)
+                +\lambda\sum_{i<j}|x_i-x_j|^{-1},\qquad
+ E_n(\lambda)=\inf\sigma(H_n(\lambda)).
+\end{equation}
+Here \(x_j\) inside the particle sum denotes a three-vector. When studying a single position we write \(x=(x_1,x_2,z)\), \(r=|x|\) and \(\omega=x/r\). The transformation sends a candidate potential to \(Z^{-2}V(x/Z)\) and preserves membership in \(\cV\) in both directions. We work in scaled variables. A fixed large radius is used first to detect a nonzero removal amplitude uniformly for small \(\lambda\). The final exterior comparison then takes \(r\to\infty\) at fixed \(\lambda>0\). No uniform positive gap between the lowest two distinct ionic energies as \(\lambda\downarrow0\) is assumed.
+
+\section{The interacting ground vectors}\label{sec:vectors}
+
+\head{High-charge input}
+Use \cite[Theorem 3.1, Tables 1--2]{fg} in the coordinates \eqref{eq:scaled}. For all sufficiently small positive \(\lambda\) the four-electron ground space is a one-dimensional \(^{1}S\) space, and the five-electron ground space is a single \(^{2}P^{\rm o}\) multiplet of dimension six. Denote a normalized ionic ground vector by \(\Phi_\lambda\) and the normalized five-electron vector in Theorem~\ref{thm:main} by \(\Psi_\lambda\). We take real representatives in the standard spin basis. The specified orbital and spin projections select a line. Reality is possible since complex conjugation preserves the spin projection and the orbital projection zero. Write
+\[
+                   k=\sqrt{2(E_4(\lambda)-E_5(\lambda))},
+                         \qquad Q=1-4\lambda .
+\]
+Then \(k\to1/2\) by the independent hydrogen levels and energy continuity at zero. The latter also follows by positivity of the interaction and a trial ground determinant at zero coupling.
+
+Use real hydrogen orbitals \(a=1s,\ b=2s,\ X=2p_1,\ Y=2p_2,\ T=2p_z\) of unit charge. In determinant notation \(a^2\) denotes a spin pair and \(T^\UP\) a single spin-up orbital. The ground-space limits of \cite{fg}, with phases chosen consistently, have the form
+\begin{align}
+ \Phi_0&=\frac{a^2 b^2+c_4 U_4}{\sqrt{1+c_4^2}},
+       &U_4&\in\operatorname{span}\{a^2X^2,a^2Y^2,a^2T^2\},\notag\\
+ \Psi_0&=\frac{a^2 b^2 T^\UP+c_5 U_5}{\sqrt{1+c_5^2}},
+       &U_5&\in\operatorname{span}\{a^2X^2T^\UP,a^2Y^2T^\UP\}.
+ \label{eq:fg}
+\end{align}
+The \(U_j\) are unit vectors with equal absolute coefficients in the displayed determinant lists. Only
+\[
+                     0<|c_4|<1/4,\qquad 0<|c_5|<1/5
+\]
+will be needed. These bounds follow from the exact constants in \cite[Table 2]{fg}. In particular the two correlated components in \(U_5\) both occur.
+
+The projection convergence in \cite{fg} gives convergence of the selected vectors in \(L^2\). Indeed the spectral projections commute with the fixed angular and spin projections, and the corresponding limiting subspaces are lines. The convergence also holds in \(H^2\). By the three-dimensional Hardy inequality in one particle coordinate, every Coulomb multiplication term maps \(H^1\) boundedly to \(L^2\). Interpolation therefore gives a uniform estimate of the \(H^2\) norm by the graph norm of \(H_n(\lambda)\) for \(0\le\lambda\le1\). Apply it to the vector difference, using convergence of the eigenvalues and the fixed limiting vector in \(H^2\).
+
+\head{Density and its angular form}
+Let \(m=\rho_\lambda\) be the spin-summed density of \(\Psi_\lambda\). The norm square of the wavefunction as a function of a single position with values in the remaining Hilbert space is locally \(H^2\) in three dimensions. In fact the Hilbert-valued wavefunction is \(H^2\) in that position, hence bounded and continuous, and its first derivatives are locally in \(L^4\). Thus \(m\) is continuous, \(m\in H^2_{\loc}\), and \(\sm\in H^1\) by the norm derivative inequality. Vector convergence gives \(\rho_\lambda\to m_{\mathrm{lim}}\) in \(L^1\) and uniformly. By \eqref{eq:fg} the limiting density is
+\begin{equation}\label{eq:m0}
+      m_{\mathrm{lim}}=2a^2+\frac{2}{1+c_5^2}b^2+T^2+
+                    \gamma(X^2+Y^2),\qquad
+                     \gamma=\frac{c_5^2}{1+c_5^2}>0 ,
+\end{equation}
+where here the squares are ordinary pointwise orbital squares. The contributing determinants differ by at least two spin orbitals.
+
+There are nonnegative coefficients \(A(r),B(r)\) with
+\begin{equation}\label{eq:angular}
+       m(r\omega)=A(r)\omega_z^2+B(r)(1-\omega_z^2).
+\end{equation}
+Indeed at spin projection \(1/2\) the three ground components transform as a vector under spatial rotations. At the position \(r\omega\) their density matrix, obtained by polarizing the spatial densities on this three-dimensional space, is real symmetric and commutes with rotations about \(\omega\). Its longitudinal and transverse eigenvalues depend only on \(r\). Evaluating it on the Cartesian \(z\) vector gives \eqref{eq:angular}. In particular \(m\) is even in \(x_1\). One obtains the same angular form after projecting the other four electrons onto the ionic ground space or its orthogonal complement, since both projections commute with rotations.
+
+\section{An occupied transverse orbital in every candidate}\label{sec:odd}
+
+Write \(J\) for reflection in \(x_1=0\), also acting on spatial functions by pullback, and \(\podd=(1-J)/2\). Let \(h_0=-\Delta/2-1/r\).
+
+\begin{lemma}[Transverse weight]\label{lem:odd}
+Let \(G=P\oplus P\) be any spin-balanced noninteracting ground-state one-body matrix at density \(\rho_\lambda\) for a potential as in \eqref{eq:target}. Then, along any sequence of such representations with \(\lambda\downarrow0\),
+\begin{equation}\label{eq:odd}
+                         \tr(\podd P)\longrightarrow\gamma/2.
+\end{equation}
+In particular for every sufficiently small positive \(\lambda\), any such matrix has transverse weight strictly between zero and one in one spin copy.
+\end{lemma}
+\begin{proof}
+Any representing state minimizes kinetic energy at the given density because the external energy is the same for all competitors there. The interacting state itself is a competitor. The nuclear term of \(h_0\) is also fixed by the density. Consequently
+\[
+ E_5(0)\le\T h_0 G\le\ip{\Psi_\lambda}{H_5(0)\Psi_\lambda}
+                         \longrightarrow E_5(0),
+\]
+where the trace includes both spins. All matrix occupations lie in \([0,1]\) by the Pauli principle and the trace is five.
+
+For each spin, compare the energy with the hydrogen level \(-1/8\). The cost of a hole at \(1s\) is \(3/8\), and the cost of every particle outside the \(1s\) and second shells is at least \(1/8-1/18\). The energy difference therefore forces the \(1s\) orbital to be full in the limit and the particle trace outside these two shells to tend to zero. Positivity bounds the trace norm of the off-diagonal block by the geometric mean of the two traces. After a subsequence \(P\) converges in trace norm to the full \(1s\) projection plus a matrix on \(\operatorname{span}\{b,X,Y,T\}\). Indeed the limiting full column has no cross block since \(1-P\) is positive.
+
+The limiting density is \(m_{\mathrm{lim}}\) by bounded multiplication tests. Equality holds pointwise by continuity. At the origin \(b(0)\ne0\) and all \(p\) orbitals vanish, so the diagonal weight on \(b\) is fixed by \eqref{eq:m0}. Average the density at \(x\) and \(-x\) along the \(x_1\) axis. This removes the cross term with \(b\), and \(Y,T\) vanish there. The two-spin weight of \(X\) is therefore \(\gamma\). It is the only odd spatial mode in this limiting space. This proves \eqref{eq:odd} for every subsequential limit.
+\end{proof}
+
+\head{Reflection and spin averaging}
+Suppose a representation exists at a sufficiently small fixed \(\lambda>0\). One can assume that \(V\) is \(J\)-invariant and that \(G=P\oplus P\) is real and commutes with \(J\). Indeed reflecting both the potential and the ensemble gives the same density. Both ensembles have the same kinetic energy and hence minimize for either potential. By linearity they also minimize for the averaged potential. Averaging the ensemble with its reflection, its complex conjugate and its global spin rotations preserves the density and ground property and gives the stated matrix. This step does not assume uniqueness of a potential or of a ground ensemble.
+
+\head{The filling rule}
+For \(h=-\Delta/2+V\) let \(\mu\) be the fifth min--max level counting both spins. The infimum of the five-body energy equals \(5\mu-\T(h-\mu)_-\). The spectral space below \(\mu\) has dimension at most four. Fill it and complete a trial determinant with orthonormal vectors at energies in \([\mu,\mu+\eps)\) in the spectral sense. This gives the upper bound, and the lower one follows by writing the two signed parts against a positive contraction. Equality forces full occupation below \(\mu\), zero above and possible fractional occupation at \(\mu\). This argument permits \(\mu\) at essential spectrum. It gives the same rule in each spatial spin copy.
+
+By Lemma~\ref{lem:odd} the odd space has no spectrum below \(\mu\), since a nonzero subspace there would be fully occupied and contribute at least one to \(\tr(\podd P)\). It has a positively occupied eigenvector at energy \(\mu\). Take a real normalized odd eigenvector of \(P\) there with weight \(\theta>0\). On the half-space \(D_+=\{x_1>0\}\) take its absolute value \(g\). The odd restriction is equivalent to the Dirichlet form on this half-space. Taking the absolute value preserves its norm and kinetic energy and hence the lowest Rayleigh quotient. Thus
+\begin{equation}\label{eq:g}
+                  g\ge0,\qquad -\Delta g/2+Vg=\mu g
+                  \quad\text{in }D_+,\qquad 2\theta g^2\le m .
+\end{equation}
+The last inequality uses the original occupied eigenvector, whose modulus on \(D_+\) is \(g\).
+
+\begin{lemma}[Weighted supersolution]\label{lem:supersolution}
+The function \(g\) is positive almost everywhere in \(D_+\). On \(D_+\cap\{m>0\}\),
+\begin{equation}\label{eq:super}
+          v=\frac{g}{\sm},\qquad 0\le v\le (2\theta)^{-1/2},
+                 \qquad -\dv(m\nabla v)\ge0
+\end{equation}
+weakly. In particular \(v\) has a strictly positive essential lower bound on every compact subset of this open set.
+\end{lemma}
+\begin{proof}
+For \(\eta\in C_c^\infty(D_+)\) and \(a>0\), test \eqref{eq:g} against \(\eta^2/(g+a)\). The product and chain rules and Cauchy--Schwarz give
+\begin{equation}\label{eq:log}
+           \int \eta^2|\nabla\log(g+a)|^2
+               \le 4\int|\nabla\eta|^2+4\int |V-\mu|\eta^2 .
+\end{equation}
+These tests are bounded \(H^1\) functions of compact support. On any ball compactly inside \(D_+\), the right side is finite for a cutoff equal to one there. If both the zero set and the set of positive values of \(g\) had positive measure in the ball, the variance of \(\log(g+a)\) there would diverge as \(a\downarrow0\). This follows by pairing the zero set with a set where \(g\) exceeds a fixed positive number. It contradicts Poincar\'e and \eqref{eq:log}. Since \(g\) is nonzero and \(D_+\) connected, overlapping balls give positivity a.e.
+
+Write the occupied spatial eigenvectors of \(P\), chosen jointly with \(h\), as \(u_j\) with occupations \(\theta_j\) and energies \(\epsilon_j\le\mu\). Such a basis exists by the filling rule. Then in distributions
+\[
+       \Delta m=4\sum_j\theta_j|\nabla u_j|^2+
+                       8\sum_j\theta_j(V-\epsilon_j)|u_j|^2 .
+\]
+The series converge locally in \(L^1\) by finite kinetic energy, \(m=2\sum_j\theta_j|u_j|^2\), local boundedness of \(m\) and the common lower spectral bound. The equation follows by applying the product rule weakly to each eigenvector. Since \(|\nabla\sm|^2\le2\sum_j\theta_j|\nabla u_j|^2\),
+\[
+                     \Delta\sm\ge2(V-\mu)\sm
+                                      \quad\text{where }m>0.
+\]
+On compact subsets of that set \(\sm\) is \(H^2\) and bounded away from zero. Therefore
+\[
+                   -\dv(m\nabla v)=g\Delta\sm-\sm\,\Delta g\ge0 .
+\]
+The local weak Harnack inequality for nonnegative supersolutions of a uniformly elliptic divergence-form equation \cite[Chapter 8]{gt} gives the last assertion, since \(m\) has positive lower and finite upper bounds on each compact neighborhood and \(v>0\) a.e.
+\end{proof}
+
+\section{A uniform radial comparison}\label{sec:radial}
+
+We now use only the interacting wavefunction. Keep the first electron as the distinguished one, and set
+\[
+ u(r,\omega,\hatx)=\sqrt5\,r\,\Psi_\lambda(r\omega,\hatx),\qquad
+ f(r)=\|u(r)\|,\qquad q(r)=-f'(r)/f(r).
+\]
+Here \(\hatx\) comprises the other four electrons. The Hilbert norm includes their positions, all spins and \(\omega\in\Sph\) with surface measure. Thus \(f^2=r^2\int_{\Sph}m(r\omega)\dd\omega\). For positive \(\lambda\), \(f>0\) on \(r>0\) by \cite[Theorem 1.2]{fournais}, applied before scaling. The spin decomposition into fixed counts gives ground states antisymmetric within each group. Exponential localization in that theorem holds since the ground energy lies below the ionization threshold \cite{agmon}. The estimate at \(\lambda=0\) is immediate from \eqref{eq:m0}.
+
+Write \(L_\omega^2=-\Delta_{\Sph}\). The radial equation is
+\begin{align}
+  u''&=\mathsf A(r)u,\notag\\
+  \mathsf A(r)&=2(H_4(\lambda)-E_5(\lambda))
+       +\frac{L_\omega^2}{r^2}-\frac2r
+                  +2\lambda\sum_{j=2}^5 |r\omega-x_j|^{-1}.
+ \label{eq:radial}
+\end{align}
+The ion acts on the four remaining fermionic variables. In differentiating norm squares we take real parts of inner products.
+
+\begin{lemma}\label{lem:comparison}
+Take \(c=2/5\). Uniformly for sufficiently small \(\lambda>0\) there is a fixed \(R_0\) such that
+\begin{align}
+       f(s)&\le f(r)e^{-c(s-r)},\qquad q(r)\ge k-1/(cr),
+                                      &&s\ge r\ge R_0,\label{eq:f1}\\
+       F(s)&\le F(r)(s/r)^\sigma,\qquad
+                   F(r)=e^{kr}r^{-Q/k}f(r),
+                                      &&s\ge r\ge R_0,\label{eq:f2}
+\end{align}
+where one can take \(\sigma=3/4\).
+\end{lemma}
+
+\begin{proof}
+Since the angular and repulsive terms are nonnegative,
+\[
+             f f''=\|u'\|^2-(f')^2+\ip{u}{\mathsf A u}
+                    \ge (k^2-2/r)f^2 .
+\]
+Here the inequality is valid in the one-dimensional weak sense on compact positive intervals. As \(k\to1/2\), \(f''\ge c^2 f\) beyond a fixed \(R_0\). Positivity and square integrability give \(f'+cf\le0\) there. Indeed a positive value would grow at least exponentially by \((f'+cf)'\ge c(f'+cf)\), contradicting \(f\in L^2\). In particular the first bound in \eqref{eq:f1} holds. For each fixed \(\lambda\) one may take any \(c'<k\) sufficiently far out, so \(\liminf q\ge k\).
+
+To obtain the other bound put \(D(r)=\|u'(r)\|^2-\ip{u(r)}{\mathsf A(r)u(r)}\). Then
+\begin{equation}\label{eq:D}
+               D'=-\ip{u}{\mathsf A'u},\qquad
+               D(r)\le 2\int_r^\infty f(s)^2 s^{-2}\dd s .
+\end{equation}
+We justify both the differentiation and the sign. On compact positive intervals the \(H^2\) regularity of the full wavefunction gives \(u\in H^2_r(L^2)\cap H^1_r(H^1)\), where the inner spaces use angular and remaining variables. For each repulsion the radial derivative has absolute value at most \(|r\omega-x_j|^{-2}\), bounded as a form by \(4\|\nabla_{x_j}\cdot\|_2^2\) uniformly in \(r,\omega\) by Hardy. In particular these forms are locally Lipschitz in \(r\). The product rule follows by smooth approximation in \(H^1_r(H^1)\), differentiating the Coulomb kernel first on smooth tests using its locally integrable derivative. The cross terms with \(u'\) cancel by \eqref{eq:radial}. Both \(D\) and \(D'\) are integrable on the exterior half-line by finite kinetic energy and the same Hardy bound. Hence \(D(\infty)=0\).
+
+Integrate \(D'\) from \(r\) to infinity. Differentiating the angular coefficient \(s^{-2}\) contributes a nonpositive term to \(D(r)\), and the nuclear derivative gives the displayed integral. For the pair terms use permutation symmetry of the spin-summed modulus squared. The factor five in \(\|u\|^2\) permits summing over the five possible distinguished electrons. With \(b_r(x)=\one_{|x|>r}x/|x|\), defined as zero at the origin, the contribution becomes
+\[
+ -2\lambda\sum_{i<j}\int |\Psi_\lambda|^2
+          \frac{(b_r(x_i)-b_r(x_j))\cdot(x_i-x_j)}
+                                   {|x_i-x_j|^3}\dd x\le0 .
+\]
+Indeed \(b_r\) is a subgradient of the convex function \((|x|-r)_+\). This proves \eqref{eq:D}.
+
+Differentiating \(q\) and using \eqref{eq:D} yields
+\[
+        q'=\frac{D-2\|u'+qu\|^2}{f^2}
+            \le\frac{2}{f(r)^2}\int_r^\infty f(s)^2s^{-2}\dd s
+            \le\frac1{cr^2}.
+\]
+Thus \(q+1/(cr)\) is nonincreasing and its limit is at least \(k\). This proves \eqref{eq:f1}. Finally \((\log F)'=k-q-Q/(kr)\le(1/c-Q/k)/r\). The numerator tends to \(1/2\) at zero coupling, which proves \eqref{eq:f2}.
+\end{proof}
+
+\section{The ionic ground channel survives}\label{sec:ion}
+
+Let \(\pion\) project onto \(\Phi_\lambda\) in the four ionic variables, acting as the identity on \(\omega\) and the distinguished spin. Put \(\pcomp=1-\pion\). Since the ion has orbital angular momentum and spin zero, and the selected parent has orbital projection zero and spin projection \(1/2\),
+\begin{equation}\label{eq:p}
+    \pion u=p(r)\sqrt{3/(4\pi)}\,\omega_z\,|\UP\rangle\Phi_\lambda .
+\end{equation}
+Indeed the contraction maps the spatial vector representation into the first spherical harmonic space and preserves the indicated magnetic component. The spin of the removed electron must account for the full spin projection. The coefficient \(p\) is real.
+
+\begin{lemma}[A uniform projection estimate]\label{lem:forcing}
+For small positive \(\lambda\) and \(r\ge R_0\), increasing \(R_0\) if necessary, put
+\[
+             \mathsf B(r)=2\lambda\sum_{j=2}^5
+                            \big(|r\omega-x_j|^{-1}-1/r\big).
+\]
+Then \(\|\mathsf B(r)\pion\|_{\op}+\|\pion\mathsf B(r)\|_{\op}\le C/r^2\), with the second product interpreted by bounded extension. Consequently
+\begin{equation}\label{eq:pode}
+              \left|p''-(k^2-2Q/r)p\right|\le C f(r)/r^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ionic vectors have a common exponential \(H^1\) bound. Here is a direct argument to avoid using a uniform gap within the ionic ground cluster. At \(\lambda=0\) the entire ground space of \(H_4(0)\) is finite dimensional and separated from its complement by a positive gap. A normalized test vector supported outside a sufficiently large configuration ball has arbitrarily small projection onto this entire space, by its finite dimension. Positivity of the interaction and \(E_4(\lambda)\to E_4(0)\) therefore give a uniform positive lower form bound on \(H_4(\lambda)-E_4(\lambda)\) for such tests.
+
+Choose a smooth radial exterior cutoff \(\chi\) vanishing in that ball and equal to one beyond a slightly larger ball. For \(b=\chi e^{\alpha\min(|\hatx|,M)}\) the eigenvector identity is
+\[
+ \ip{b\Phi_\lambda}{(H_4(\lambda)-E_4(\lambda)) b\Phi_\lambda}
+                           =\ts\int|\nabla b|^2|\Phi_\lambda|^2 .
+\]
+The right side is at most \(C+\alpha^2\|b\Phi_\lambda\|^2\). Take \(\alpha>0\) small and then \(M\to\infty\). The positive exterior bound controls the weighted norm and the kinetic form is controlled by the same identity and the infinitesimal form bound of the Coulomb attractions. This proves the uniform weighted \(H^1\) estimate, including the bounded interior by Section~\ref{sec:vectors}.
+
+On \(|x_j|\le r/2\) the absolute difference of kernels in \(\mathsf B\) is at most \(2|x_j|/r^2\). On the remaining set apply Hardy's inequality in \(x_j\), centred at \(r\omega\), to \(\Phi_\lambda\) times a cutoff equal to one for \(|x_j|\ge r/2\) and zero for \(|x_j|\le r/3\). This part costs \(O(e^{-c_1 r})\) in norm for some \(c_1>0\). The estimates are uniform in \(\omega\). Taking adjoints gives the second bound. Projecting \eqref{eq:radial} now gives \eqref{eq:pode}, since \(L_\omega^2\) contributes \(2p/r^2\) and the four monopoles combine with the nuclear term to give \(-2Q/r\).
+\end{proof}
+
+\begin{lemma}[Nonzero leading coefficient]\label{lem:leading}
+There is a common \(\lambda_0>0\) such that for every \(0<\lambda<\lambda_0\),
+\begin{equation}\label{eq:coefficient}
+             \lim_{r\to\infty} e^{kr} r^{-Q/k} p(r)=P_\lambda\ne0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(\mu_0(r)=k-Q/(kr)\), \(h=p'+\mu_0 p\), and \(b=e^{kr}r^{-Q/k}p\). Equation \eqref{eq:pode} gives
+\[
+                  |h'-\mu_0 h|\le C f(r)/r^2 .
+\]
+The coefficient \(\mu_0\) has a common positive lower bound on the exterior after increasing \(R_0\). Since \(h\) is square integrable there, integrate the first-order equation backwards from infinity using the decaying integrating factor. By \eqref{eq:f1} this gives \(|h(r)|\le C f(r)/r^2\). Hence \(|b'|\le C F/r^2\). The crucial uniform estimate is
+\begin{equation}\label{eq:persist}
+         \int_R^\infty |b'(s)|\dd s
+            \le C F(R)\int_R^\infty (s/R)^\sigma s^{-2}\dd s
+            \le C_0 F(R)/R
+            \quad (R\ge R_0),
+\end{equation}
+by \eqref{eq:f2} with \(\sigma<1\). In particular \(b\) has a limit.
+
+It remains to exclude zero. At \(\lambda=0\) use the particular limits \(\Phi_0,\Psi_0\) in \eqref{eq:fg}, irrespective of the larger eigenspaces of the unperturbed Hamiltonians. Removing the \(T^\UP\) electron gives a contraction with \(\Phi_0\) of absolute value at least
+\[
+                     \frac{1-|c_4 c_5|}
+                            {\sqrt{(1+c_4^2)(1+c_5^2)}}>0 .
+\]
+The main determinants give overlap of modulus one before the normalization. The cross terms between a main and a correlated component vanish. The remaining overlap costs at most \(|c_4 c_5|\). The factor \(\sqrt5\) in \(u\) is precisely the determinant removal factor. The contraction in this spin and angular component is a scalar multiple of the radial \(2p\) function \(r^2e^{-r/2}/\sqrt{24}\), including the radial Jacobian factor. By \eqref{eq:m0},
+\[
+          \lim_{R\to\infty}\frac{|p_0(R)|}{f_0(R)}>0,
+\]
+where subscripts zero here use the indicated limiting states. Both have order \(R^2e^{-R/2}\) in absolute value at infinity.
+
+Choose a single \(R\ge R_0\) so large that \(|p_0(R)|/f_0(R)>3C_0/R\). At this fixed radius the projected amplitudes converge by the \(H^2\) convergence from Section~\ref{sec:vectors} and the trace theorem, and \(f_0(R)>0\). For all sufficiently small positive \(\lambda\),
+\[
+                         |b(R)|> 2 C_0 F(R)/R .
+\]
+Together with \eqref{eq:persist} this proves \eqref{eq:coefficient}. No expansion over infinitely many ionic eigenvectors was used.
+\end{proof}
+
+\section{The angular dip in the interacting density}\label{sec:dip}
+
+All subsequent tail estimates are at fixed sufficiently small \(\lambda>0\). Constants and the starting radius may depend on it.
+
+\begin{proposition}[Two angular coefficients]\label{prop:dip}
+With \(A,B\) as in \eqref{eq:angular}, as \(r\to\infty\) we have for some \(C_*>0\)
+\begin{align}
+  A(r)&=C_* e^{-2kr}r^{2Q/k-2}(1+O(r^{-1})),&
+           A'(r)/A(r)&=-2k+O(r^{-1}),\notag\\
+  0\le B(r)&\le C A(r)r^{-4},&
+           |B'(r)|&\le C A(r)r^{-4}.
+ \label{eq:dip}
+\end{align}
+In particular \(A>0\) sufficiently far out.
+\end{proposition}
+
+\begin{proof}
+Let \(u_\perp=\pcomp u\), \(d=\|u_\perp\|\) and \(G_0(r)=e^{-kr}r^{Q/k}\). The four-electron ground state is isolated and simple at the fixed positive coupling. Thus on the complementary ionic space \(2(H_4(\lambda)-E_5(\lambda))\ge k^2+2\eta\) for some \(\eta>0\). The remaining terms of \(\mathsf A\) are bounded below by \(-2/r\). By Lemma~\ref{lem:forcing}, \(\|\pcomp\mathsf A\pion u\|\le C f/r^2\) since the ionic and angular parts commute with \(\pion\). Taking the norm in the projected equation gives on a tail
+\begin{equation}\label{eq:perp}
+                  d''\ge(k^2+\eta)d-C f(r)/r^2 .
+\end{equation}
+One can first differentiate \((d^2+\eps^2)^{1/2}\) and let \(\eps\downarrow0\) to obtain the distributional inequality also at the zeros of \(d\).
+
+By \eqref{eq:f2}, \(f\le C G_0 r^\sigma\) there. Compare \eqref{eq:perp} to \(D_0=C_1G_0 r^{\sigma-2}\). For sufficiently large \(r\) one has \(D_0''\le(k^2+\eta/2)D_0\), independently of \(C_1\). Choose \(C_1\) large to dominate the forcing and the left endpoint. The one-dimensional maximum principle gives \(d\le D_0\), as both functions tend to zero. By \eqref{eq:coefficient} and \(f^2=p^2+d^2\), it follows that \(f/G_0\to|P_\lambda|>0\). Repeating the comparison with \(D_0=C_1G_0/r^2\) gives
+\begin{equation}\label{eq:perp2}
+             d\le C G_0/r^2,\quad
+             p=G_0(P_\lambda+O(r^{-1})),\quad
+             p'=(-k+Q/(kr))p+O(G_0/r^2).
+\end{equation}
+For \(p\) we used \eqref{eq:persist} and the estimate on \(h\) in its proof.
+
+For the derivative of \(u_\perp\), return to Cartesian coordinates in the distinguished slot. Let \(\psi_\perp=\pcomp\Psi_\lambda\). It obeys a forced Schr\"odinger equation on the full configuration space,
+\[
+          (H_5(\lambda)-E_5(\lambda))\psi_\perp
+                  =[H_5(\lambda),\pcomp]\Psi_\lambda .
+\]
+The projection commutes with all terms except the interactions of the distinguished electron with the ion. Lemma~\ref{lem:forcing} bounds the commutator on every sphere by \(C/r^2\) times the norm of the original slice. On \(S_R(b)=\{||x|-R|<b\}\) with all ionic variables unrestricted, the two \(L^2\) norms of \(\psi_\perp\) and the source, for \(b=3\), are both at most \(C G_0(R)/R^2\) by \eqref{eq:perp2}. The projection also preserves the full \(H^2\) domain, since the ionic vector is \(H^2\) and derivatives of the first position commute with the projection.
+
+The same bound holds for the \(H^2(S_R(1))\) norm of \(\psi_\perp\). Indeed test the forced equation by the function times a cutoff squared on \(S_R(3)\), equal to one on \(S_R(2)\). The infinitesimal form bound of the Coulomb terms gives the first derivative bound. Applying the full Laplacian to a second cutoff supported in \(S_R(2)\) now costs the same in \(L^2\) by Hardy's inequality for the potentials and the first derivative bound for the commutator. The full-space Fourier estimate gives the asserted interior bound. One-dimensional Sobolev evaluation in \(r\) for the differentiated radial function, including the Jacobian factor \(r\), consequently gives
+\begin{equation}\label{eq:derivative}
+                            \|u_\perp'(R)\|\le C G_0(R)/R^2 .
+\end{equation}
+
+Finally, \(r^2 m(r\omega)\) is the sum of the angular slice norms squared of \(\pion u\) and \(u_\perp\). Orthogonality holds at each \(\omega\). The former contributes exactly \(3p^2\omega_z^2/(4\pi)\). The latter is in the two-dimensional span of \(\omega_z^2,1-\omega_z^2\) by the covariance argument in Section~\ref{sec:vectors}. The absolute values of its coefficients are bounded by a constant times its angular \(L^1\) norm, which is \(d^2\). The derivatives of those coefficients are bounded by \(C d\|u_\perp'\|\) by the same norm equivalence and Cauchy--Schwarz. Now \eqref{eq:perp2} and \eqref{eq:derivative} yield \eqref{eq:dip}, with \(C_*=3P_\lambda^2/(4\pi)\). This step uses a fixed angular space, so no pointwise evaluation of a general high-frequency angular remainder is involved.
+\end{proof}
+
+\section{A weighted exterior comparison}\label{sec:barrier}
+
+We give an explicit comparison down to heights of order \(1/r\). A finite outer boundary will permit using only bounded domains in the weak maximum principle. Denote by \(e_1,e_3\) the Cartesian directions for \(x_1,z\), respectively.
+
+\begin{lemma}[Comparison in a truncated cone]\label{lem:cone}
+Let a density of the form \eqref{eq:angular} have \(A>0\) and, on \(R_0<r<T\),
+\begin{equation}\label{eq:assume}
+     -C\le A'/A\le-c<0,\qquad
+                   0\le B/A\le Cr^{-4},\qquad |B'|/A\le Cr^{-4}.
+\end{equation}
+The coefficients may be locally absolutely continuous. There exist fixed large \(M,R\), depending only on these bounds and \(R_0\), with the following property for every \(T>R+2\). Put
+\[
+       \alpha=x_1/r,\qquad \xi=z/r,\qquad
+       \cD_T=\{R<r<T,\ \alpha>1/2,\ rz>M\}.
+\]
+Suppose \(v\ge0\) is an \(H^1\) supersolution of \(-\dv(m\nabla v)\ge0\) on \(\cD_T\), with trace at least \(b_0>0\) on its inner spherical face. Then
+\begin{equation}\label{eq:inside}
+         v\ge c_0 b_0
+       \quad\text{a.e.\ where }\ R<r<T-1,\ \alpha\ge3/4,\ rz\ge8M ,
+\end{equation}
+with \(c_0>0\) independent of \(T,b_0\).
+\end{lemma}
+
+\begin{proof}
+We increase \(M\) first and \(R\) next. Write \(e_r=x/r\),
+\[
+       d_r=\partial_r\log m\big|_{\omega},\qquad
+       \eta=\frac{(A-B)\xi^2}{m}=1-\frac Bm,\qquad
+       \cL=\Delta+\nabla\log m\cdot\nabla .
+\]
+Since \(\xi^2>M^2/r^4\) and \(m\ge A\xi^2\), \eqref{eq:assume} gives, with possibly new constants,
+\begin{equation}\label{eq:drift}
+     -C\le d_r\le-c<0,\qquad 7/8\le\eta\le1,\qquad
+     \nabla\log m=d_r e_r+\frac{2\eta}{z}(e_3-\xi e_r).
+\end{equation}
+All coefficient estimates below hold almost everywhere. We seek a nonnegative function of bounded size with \(\cL W\ge0\), vanishing on the sides and the outer sphere.
+
+\head{The two sides}
+Set
+\[
+             p_*=1/3,\qquad t=(M/(rz))^{p_*},\quad h=1-t,\quad
+             H=h^2,\qquad J=(\alpha-1/2)^2 .
+\]
+Direct computation gives
+\begin{align}
+      \cL\alpha&=-2(1+\eta)\alpha/r^2,\qquad
+      \nabla\alpha\cdot\nabla h=-p_*\alpha t/r^2,\notag\\
+      \cL h&=p_*t\left(\frac{2\eta-1-p_*}{z^2}
+                  +\frac{2d_r}{r}
+                  +\frac{1-2\eta-3p_*}{r^2}\right).
+ \label{eq:h}
+\end{align}
+For example \(\nabla h=p_*t(e_r/r+e_3/z)\) and the squared norm of the vector in parentheses is \(3/r^2+1/z^2\). Using \(h+t=1\) we get
+\[
+     \cL H=2h\cL h+2|\nabla h|^2\ge c\, t/z^2-Ct/r .
+\]
+Further \(r^2\cL J=2(1-\alpha^2)-4(1+\eta)\alpha(\alpha-1/2)\ge c-CJ\). This follows by positivity near \(\alpha=1/2\) and boundedness elsewhere. The mixed gradient term \(2\nabla J\cdot\nabla H\) is bounded below by \(-C\sqrt J\,h t/r^2\). Absorb it by half the positive term \(cH/r^2\) from \(H\cL J\), at a cost \(CJt^2/r^2\). Thus, including the corner where both factors vanish,
+\begin{equation}\label{eq:sides}
+             \cL(JH)\ge J\left(c\, t/z^2-Ct/r-CH/r^2\right).
+\end{equation}
+
+\head{The two radial factors}
+Take \(F_1=1+D r^{-1/2}\), where \(D\) will be a large fixed constant, and increase \(R\) so that \(D r^{-1/2}\le1\). By \eqref{eq:drift},
+\[
+                 \cL F_1\ge c D r^{-3/2},\qquad
+                 \partial_r H=4p_* h t/r.
+\]
+For the outer cutoff take \(e=\exp(a(r-T))\), \(K=(1-e)^2\) with a small fixed \(a>0\). We have
+\begin{align*}
+  K'&=-2ae(1-e),\\
+  \cL K&=2ae\left[(-d_r-2/r-a)(1-e)+a e\right]\ge c_1 e
+\end{align*}
+for a fixed \(c_1>0\). Set \(W=K F_1 JH\). The mixed term with \(K'F_1'\) is nonnegative. The term \(2K F_1' J\partial_r H\) costs at most \(C K J t/r^2\). The remaining mixed term from \(K'\) costs at most \(C e\sqrt K J h t/r\). By Cauchy--Schwarz it can be absorbed by \(c_1 eF_1 JH\) at cost \(C K J t^2/r^2\). Since \(1\le F_1\le2\), \eqref{eq:sides} yields
+\begin{equation}\label{eq:combined}
+       \cL W\ge K J\left[c\, t/z^2-Ct/r+
+                         H\big(c D r^{-3/2}-C/r^2\big)\right].
+\end{equation}
+The constants in the bracket are independent of \(D,T\) once \(R\ge D^2\) and the stated lower bounds on \(R\) hold.
+
+If \(z^2\le c r/(2C)\), the first two terms in the bracket have nonnegative sum. Otherwise \(t\le C_M r^{-1/2}\), and \(H\ge1/4\) for large \(r\). Choose \(D\) large enough in terms of \(C_M\) and the constants in \eqref{eq:combined}, then \(R\) sufficiently large. This proves \(\cL W\ge0\).
+
+Finally \(W\le2\) and it vanishes on all faces except the inner sphere. The domain is Lipschitz for large \(R\), since the two angular boundary curves on each sphere meet transversely and their thresholds satisfy \(1/4+M^2/r^4<1\). The weight is positive and bounded above and below on each fixed closed truncation. Testing the two inequalities with \((b_0 W/2-v)_+\in H^1_0(\cD_T)\) gives \(v\ge b_0 W/2\). In the smaller region of \eqref{eq:inside}, \(J\ge1/16,\ H\ge1/4,\ K\ge(1-e^{-a})^2\). This proves the claim.
+\end{proof}
+
+\section{The obstruction and its size}\label{sec:obstruction}
+
+The same argument gives a quantitative lower bound for nearby physical densities. Use the spherical mean \(\om=(A+2B)/3\) and write
+\begin{equation}\label{eq:mt}
+            m_t=(1-t)m+t\om,\qquad 0\le t\le1 .
+\end{equation}
+Every \(m_t\) is a density of a ground ensemble of the same interacting atom, obtained by mixing the selected state with its rotational average. For the sum space use the norm
+\[
+           \|V\|_{\cV}=\inf_{V=V_1+V_2}
+                    \left(\|V_1\|_{3/2}+\|V_2\|_\infty\right).
+\]
+
+\begin{theorem}[Cost of approaching the selected density]\label{thm:cost}
+For each sufficiently large fixed \(Z\) there are \(c_Z,t_Z>0\) such that for \(0<t<t_Z\) every standard representing potential \(V_t\) for \(m_t\) satisfies
+\begin{equation}\label{eq:cost}
+                      \inf_{b\in\R}\|V_t-b\|_{\cV}\ge c_Z t^{-1/2}.
+\end{equation}
+This is a necessary estimate. Existence for \(t>0\) is treated separately in \cite{represent}. The proof below applies also at \(t=0\), giving Theorem~\ref{thm:main}.
+\end{theorem}
+
+\begin{proof}[Proof of both theorems]
+We first make explicit the uniformity in \(t\) required for the quantitative statement. Only the case \(t=0\) is needed for Theorem~\ref{thm:main}.
+
+\head{Uniform transverse occupation}
+If simultaneously \(\lambda\downarrow0\) and \(t\to0\), the argument of Lemma~\ref{lem:odd} applies unchanged to \(m_t\). The new interacting competitor has exactly the same expectation of \(H_5(0)\) by rotational invariance, and the densities converge to \(m_{\mathrm{lim}}\) of \eqref{eq:m0}. Here \(m_{\mathrm{lim}}\) in \eqref{eq:m0} refers to the zero-coupling limit, while \eqref{eq:mt} varies only the ensemble at fixed coupling. Therefore for all sufficiently small \(\lambda>0\) and \(t\ge0\) sufficiently small,
+\begin{equation}\label{eq:uniformodd}
+                  \gamma/4\le\tr(\podd P_t)\le3\gamma/4<1
+\end{equation}
+for every candidate matrix in the averaged form of Section~\ref{sec:odd}. Otherwise a joint sequence would contradict the limit. From now on fix such a \(\lambda\).
+
+Average any proposed potential over the reflections of \(x_1\) and \(z\), as in Section~\ref{sec:odd}. The averaged potential \(\widetilde V_t\) has \(\|\widetilde V_t-b\|_{\cV}\le\|V_t-b\|_{\cV}\) for every real \(b\), by convexity. Let \(\mu_t\) be its occupied edge. The lowest eigenvalue in the \(x_1\)-odd subspace is simple on a spatial copy. Indeed on \(D_+\) the absolute value of any real lowest eigenfunction is a nonnegative lowest eigenfunction, positive a.e.\ by the logarithmic estimate \eqref{eq:log}. If the eigenspace had dimension at least two there would be a real sign-changing lowest eigenfunction orthogonal to a positive one. Both positive and negative parts would separately minimize the form by additivity on their disjoint supports. This contradicts positivity a.e.
+
+Take \(g_t\) positive on \(D_+\), normalized by odd extension to norm one on all of \(\R^3\). Its restriction to the half-space is even in \(z\) by simplicity, symmetry and positivity. Its weight in \(P_t\) equals \(\tr(\podd P_t)\). Hence \eqref{eq:g}--\eqref{eq:super} give
+\begin{equation}\label{eq:vt}
+   g_t^2\le C m_t,\qquad v_t=g_t/\sqrt{m_t}\le C,\qquad
+                   -\dv(m_t\nabla v_t)\ge0
+                 \quad\text{in }D_+\cap\{m_t>0\}.
+\end{equation}
+The constants are uniform in the candidate and in small \(t\).
+
+\head{An inner boundary independent of the candidate}
+For all the sufficiently small positive \(\lambda\) under consideration, reducing the common upper bound once if needed, \(m>0\) throughout \(z>0\). In fact \eqref{eq:persist} and the strict lower bound on \(|b(R)|\) in Lemma~\ref{lem:leading} show that \(p\) never vanishes beyond its fixed detection radius. Equation \eqref{eq:p} then gives strict positivity off the equator there. On the remaining closed ball use uniform convergence to the strictly positive limiting density \eqref{eq:m0}. In particular the quadrant \(\{x_1>0,z>0\}\) is a connected domain on whose compact subsets all \(m_t\), for \(0\le t\le1/2\), have common positive lower and finite upper bounds.
+
+The mass of \(g_t^2\) in this quadrant is \(1/4\) by the two reflection symmetries. By \eqref{eq:vt} and \(m_t\le m+\om\) one fixed compact subset there has \(g_t^2\) mass at least \(1/8\). Since \(v_t\) is uniformly bounded, it has a common positive \(L^1\) lower bound on that subset. The weak Harnack inequality in dimension three with exponent one, followed by a finite chain of overlapping balls, gives a uniform positive essential lower bound on each prescribed compact subset of the quadrant. More explicitly, cover the initial compact set by finitely many interior balls with their fourfold dilates still in the quadrant. At least one ball has a uniform positive integral of \(v_t\). The weak Harnack estimate on that ball starts the propagation, and each positive-volume overlap provides the next integral lower bound. One may connect every initial ball to a finite cover of the target compact set, so the constants are uniform. Applying this on a neighborhood of a compact inner face also gives the required lower bound on its Sobolev trace.
+
+\head{Uniform comparison up to a growing radius}
+Let \(S\) be large and require
+\begin{equation}\label{eq:scale}
+                         t(4S)^4\le1 .
+\end{equation}
+For \(r<4S\) the two angular coefficients
+\[
+              A_t=(1-t)A+t\om,\qquad B_t=(1-t)B+t\om
+\]
+satisfy \eqref{eq:assume} on a common tail by \eqref{eq:dip} and \(t\le r^{-4}\). Thus Lemma~\ref{lem:cone} applies with \(T=4S\) and fixed \(M,R\), independent of \(S,t\). The inner face at \(r=R\) lies in a fixed compact subset of the quadrant. Use the preceding lower bound there in \eqref{eq:inside}. We get
+\begin{equation}\label{eq:vtlower}
+   g_t(x)\ge c\sqrt{m_t(x)}
+   \quad\text{for a.e. } R<r<4S-1,\quad x_1/r\ge3/4,\quad rz\ge8M .
+\end{equation}
+
+\head{The logarithmic cost on a thin region}
+Write \(x'=(x_1,x_2)\), \(\rho=|x'|\), and set
+\[
+               P_S=\{S<\rho<2S,\ x_1/\rho>7/8\}.
+\]
+This set has area comparable to \(S^2\). For \(x'\in P_S\) and \(0<z<1\), \(A_t(r)\) is comparable to \(A_t(\rho)\) by \eqref{eq:assume}. Let \(B_0\) be a large constant, independent of \(S,t\), to be specified. Equations \eqref{eq:vt}, \eqref{eq:dip} and \eqref{eq:vtlower} give
+\begin{align}
+      g_t(x',z)&\le C\, \sqrt{A_t(\rho)}/S^2
+                                      &&(0<z<1/S),\notag\\
+      g_t(x',z)&\ge c B_0\, \sqrt{A_t(\rho)}/S^2
+                                      &&(B_0/S<z<(B_0+1)/S).
+ \label{eq:twolayers}
+\end{align}
+Indeed in the lower layer \(z/r\le S^{-2}\) and \(B_t/A_t\le C r^{-4}\). In the higher layer \(rz\ge B_0\) and \(z/r\ge B_0/(3S^2)\). Take \(B_0\ge8M\) sufficiently large, and then \(S\) sufficiently large. The constants \(c,C\) in the two bounds may be fixed before choosing \(B_0\), since the comparison is valid for all \(0<z<1\).
+
+Take \(a_S=S^{-2}\min_{[S,2S]}\sqrt{A_t}>0\) in \eqref{eq:log}. On almost every vertical line in \(P_S\), the two layers differ in \(\log(g_t+a_S)\) by at least one after this choice of \(B_0\). One-dimensional Cauchy--Schwarz along the lines yields
+\begin{equation}\label{eq:cost1}
+      \int_{P_S\times(0,(B_0+1)/S)}
+                    |\nabla\log(g_t+a_S)|^2\dd x\ge c_2 S^3 .
+\end{equation}
+Use a smooth cutoff \(\eta\) equal to one there, supported in a horizontal dilate \(S P'\) of a fixed bounded region \(P'\Subset\{x_1>0\}\) times \((-2D_0/S,2D_0/S)\). Take a product of a fixed horizontal cutoff rescaled by \(S\) and a vertical one rescaled by \(D_0/S\), where \(D_0>B_0+1\). Then
+\[
+          \int|\nabla\eta|^2\le C(S^3/D_0+D_0/S),\qquad
+          |\supp\eta|\le C D_0 S.
+\]
+Choose \(D_0\) sufficiently large in terms of \(c_2\), then take \(S\) large. By \eqref{eq:log} for \(\widetilde V_t,\mu_t\),
+\begin{equation}\label{eq:cost2}
+               \int_{\supp\eta}|\widetilde V_t-\mu_t|\dd x\ge c_3 S^3,
+                  \qquad \|\widetilde V_t-\mu_t\|_{\cV}\ge c_4' S^2 .
+\end{equation}
+For the norm bound use H\"older on any decomposition into its \(L^{3/2}\) and \(L^\infty\) parts. An integral over volume \(O(S)\) costs at most \(C(S^{1/3}\|V_1\|_{3/2}+S\|V_2\|_\infty)\).
+
+At \(t=0\) condition \eqref{eq:scale} permits arbitrarily large \(S\) for the same fixed candidate. This is impossible in \(\cV\) and proves Theorem~\ref{thm:main}. In fact covering the indicated region by unit boxes also shows that uniform local absolute integrals would contradict the estimate under the orbital hypotheses used here.
+
+For \(t>0\) take \(S=t^{-1/4}/4\). The kinetic trace of the candidate matrix is at most the kinetic energy of the interacting ensemble, fixed by rotations. Since its odd orbital has occupation bounded below by \eqref{eq:uniformodd}, \(\|\nabla g_t\|_2^2\le C\). Using its normalized odd extension in the eigenvalue equation and \(g_t^2\le C m_t\) with \(\|m_t\|_1+\|m_t\|_3\le C\) gives
+\[
+           |\mu_t-b|\le C(1+\|\widetilde V_t-b\|_{\cV})
+                       \quad \text{for every }b\in\R .
+\]
+The triangle inequality, contraction under reflection averaging and \eqref{eq:cost2} imply \eqref{eq:cost}, after decreasing \(t_Z\). Changing back to the original units affects only the constant for fixed \(Z\).
+\end{proof}
+
+\section{Independent finite checks}\label{sec:checks}
+
+The supplied \texttt{check\_boron.py} runs in Python 3.10 or later with the standard library. It writes \texttt{boron.csv} and \texttt{boron.log} in the current directory. Neither a measured density nor an external data file is required.
+
+\head{The shell calculation}
+Using the exact coefficients in \cite[Table 2]{fg}, integer square-root bounds first check the two strict inequalities after \eqref{eq:fg}. The script then occupies the ten spin modes for \(a,b,T,X,Y\) by bit masks. Removing a mode contributes the sign given by the parity of occupied earlier modes. The one-body weights and removal amplitude are calculated independently of the spherical formulas. With 65-digit decimal arithmetic the following values are obtained.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value\\
+\midrule
+\(c_4\)&\(-0.231099572646380\)\\
+\(c_5\)&\(-0.167082327563410\)\\
+Odd occupation per spin \(\gamma/2\)&\(0.013579169159351\)\\
+Phase-independent lower bound on the contraction&\(0.923892367271816\)\\
+Lower bound on \(\lim_{R\to\infty}|p_0(R)|/f_0(R)\)&\(0.351940057687710\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last line the leading coefficients of the squared \(2s\) and \(2p\) radial functions, after dividing out \(r^4 e^{-r}\), are respectively \(1/8\) and \(1/24\). Thus the preceding line is divided by \(\sqrt{6/(1+c_5^2)+1+2\gamma}\). These tests concern the limiting shell. No numerical threshold for finite \(Z\) follows.
+
+\head{Mixed derivatives in the comparison}
+Use the model \(A(r)=e^{-r}\), \(B(r)=e^{-r}/r^4\) with the two mixtures \(t=0,T^{-4}\) at each truncation radius \(T\). The values \(M=8,\ D=200,\ a=1/8\) in Lemma~\ref{lem:cone} are test parameters for this model only. Each of four evaluation radii is combined with four angular locations, six heights down to \(8.0008/r\), three distances to the outer sphere and the two mixture choices.
+
+One implementation takes Cartesian derivatives by carrying the value, gradient and Laplacian of each elementary expression through the product and chain rules. The second expands the drift operator in \eqref{eq:h} and its radial product terms. For all 576 tests \(\cL W>0\). The largest observed relative discrepancy between the two expressions was below \(7\cdot10^{-59}\). This is a check of signs, coefficients and scale dependence. The model does not enter the proof of \eqref{eq:dip}. Neither the finite checks nor the prior high-charge calculation replace the exterior comparison or the independent mathematical review of this manuscript.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{teg} E. Trushin, J. Erhard and A. G\"orling, \emph{Violations of the \(v\)-representability condition underlying Kohn--Sham density-functional theory}, Phys. Rev. A \textbf{110} (2024), L020802. \href{https://doi.org/10.1103/PhysRevA.110.L020802}{DOI}.
+\bibitem{etg} J. Erhard, E. Trushin and A. G\"orling, \emph{Kohn--Sham inversion for open-shell systems}, J. Chem. Phys. \textbf{162} (2025). \href{https://doi.org/10.1063/5.0239422}{DOI}.
+\bibitem{ggb} P. Gori-Giorgi, T. G\'al and E. J. Baerends, \emph{Asymptotic behavior of the electron density and the Kohn--Sham potential in case of a Kohn--Sham HOMO nodal plane}. \href{https://arxiv.org/abs/1109.2204}{arXiv:1109.2204}.
+\bibitem{gb} P. Gori-Giorgi and E. J. Baerends, \emph{Asymptotic nodal planes in the electron density and the potential in the effective equation for the square root of the density}. \href{https://arxiv.org/abs/1804.00475}{arXiv:1804.00475}.
+\bibitem{openai} OpenAI, \emph{A Coulomb ground-state density without Kohn--Sham ensemble representation}, preprint, 25 September 2026. \href{https://github.com/openai/math/tree/main/preprints/A-Coulomb-Ground-State-Density-without-Kohn-Sham-Ensemble-Representation-September-25-2026}{Manuscript}.
+\bibitem{fg} G. Friesecke and B. D. Goddard, \emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}. \href{https://arxiv.org/abs/0807.0628}{arXiv:0807.0628}, Theorem 3.1 and Tables 1--2. \href{https://doi.org/10.1137/080729050}{Journal version}.
+\bibitem{represent} J. Qiu, \emph{Kohn--Sham potentials for atomic ground-state densities}, working preprint, 28 December 2026, Theorem 1 and Section 6. File \texttt{Atomic-Kohn-Sham-Potentials.tex}.
+\bibitem{fournais} S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof and T. {\O}. S{\o}rensen, \emph{Positivity and lower bounds to the decay of the atomic one-electron density}, Theorem 1.2. \href{https://arxiv.org/abs/math-ph/0608022}{arXiv:math-ph/0608022}.
+\bibitem{agmon} S. Agmon, \emph{Lectures on exponential decay of solutions of second-order elliptic equations}, Mathematical Notes 29, Princeton University Press, 1982. \href{https://www.jstor.org/stable/j.ctt13x1d8z}{Book}.
+\bibitem{gt} D. Gilbarg and N. S. Trudinger, \emph{Elliptic partial differential equations of second order}, Springer, 2001, Chapter 8, weak Harnack inequality.
+\end{thebibliography}
+\endgroup
+\end{document}

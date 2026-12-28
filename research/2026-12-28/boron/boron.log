@@ -1,0 +1,11 @@
+c4 = -0.231099572646380, c5 = -0.167082327563410
+transverse occupation per spin = 0.013579169159351
+spin-summed weights 1s, 2s, 2p_z, 2p_x, 2p_y = 2.000000000000, 1.945683323363, 1.000000000000, 0.027158338319, 0.027158338319
+ground-ion contraction, consistent phases = 0.991296608104876
+phase-independent lower bound = 0.923892367271816
+lower bound on limiting |p_0|/f_0 = 0.351940057687710
+model radius 1e5, tests 144, min L(W) = 4.70075E-12, max relative error = 6.18511E-61
+model radius 1e6, tests 144, min L(W) = 1.78765E-12, max relative error = 6.18499E-60
+model radius 1e7, tests 144, min L(W) = 1.59140E-14, max relative error = 6.18489E-59
+model radius 1e8, tests 144, min L(W) = 1.52903E-16, max relative error = 5.68775E-61
+PASS. Model drift and finite orbital tests do not certify the theorem or a charge threshold.
