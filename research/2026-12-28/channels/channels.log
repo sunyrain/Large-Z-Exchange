@@ -1,0 +1,20 @@
+Two ionic channels at the equator
+Rational arithmetic with outward rounding
+PASS  28 x 28 ionic matrix, all six group slopes
+PASS  56 x 3 atomic columns, paired ground vector
+PASS  dipole spin singlet, relative signs, radial integral -3
+PASS  six angular intensities at all 90 interpolation nodes
+PASS  algebraic coefficient and logarithmic crossover shift
+Certified numerical enclosures
+e_g             [1.5592742084012564, 1.5592742084012565]
+e_e             [1.6241438519280597, 1.6241438519280598]
+e_s             [1.6827376019280597, 1.6827376019280598]
+t4              [0.1334254004769949, 0.1334254004769950]
+t5              [0.1181450468365192, 0.1181450468365193]
+d               [0.1297392870536065, 0.1297392870536066]
+d_s             [0.2469267870536065, 0.2469267870536066]
+C_B             [1.4849990628992757, 1.4849990628992758]
+C_s             [55224.9550208744400339, 55224.9550208744400340]
+C_s*(d/3)^8     [0.0000006756742830, 0.0000006756742831]
+t_equal         [7.3014844239916872, 7.3014844239916873]
+These finite checks do not replace the asymptotic analysis.

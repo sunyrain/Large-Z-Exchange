@@ -1,0 +1,14 @@
+Rydberg counting for five-electron atoms
+Exact rational and integer enclosures at tau=1/20
+Uniform grid in u and the absolute polar cosine: 2048 by 256
+PASS  six ordered groups and both signs for monotonicity in q
+PASS  Taylor step, product and integral enclosures
+PASS  three disjoint physical intervals and two auxiliary bounds
+numerator_slope_s0   [-0.002175539, -0.002175538]
+q_min                [0.265717811, 0.267674922]
+rank_one             [0.531582060, 0.536769135]
+rank_two             [0.586795061, 0.591851463]
+sphere               [0.617502713, 0.621025528]
+q_max                [0.814684389, 0.818056750]
+q_min and q_max use fixed q = 0 and 1 as pointwise bounds.
+No error for actual finite-Z counts is inferred.

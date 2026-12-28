@@ -1,0 +1,551 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Rydberg counting for five-electron atoms},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={Joint high-charge and near-threshold asymptotics for the scalar Kohn--Sham operator},
+pdfkeywords={Coulomb atoms, Kohn--Sham, Rydberg states, eigenvalue counting},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Atomic ground states\quad\textbar\quad Rydberg counting}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\noindent{\LARGE\bfseries\color{navy}Rydberg counting for\\[2pt]five-electron atoms\par}
+\medskip
+\noindent{\large\color{teal}Two iterated limits and a different joint law\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working preprint\par}
+\medskip
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cL}{\mathcal L}
+
+
+\newcommand{\grad}{\nabla_\omega}
+\newcommand{\lap}{\Delta_\omega}
+
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ID}{I_Z}
+\newcommand{\NN}{N_{Z,D}}
+\newcommand{\RZ}{\mathcal R_{Z,D}}
+\newcommand{\eig}{\mathsf D}
+\newcommand{\del}{\bar\delta}
+\newcommand{\wh}{\widehat}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eev}{\mathbf e}
+\newcommand{\uc}{U_{\rm c}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\ga}{\gamma}
+
+\noindent\textbf{Abstract.}
+We count the bound levels of the scalar Kohn--Sham operator for any ground-ensemble density of a sufficiently highly charged five-electron atom. For fixed nuclear charge \(Z\), the leading Rydberg law is Coulombic with charge \(1-4/Z\) in nuclear coordinates, uniformly over the entire ground term. The two iterated limits of the normalized count, high charge and small distance \(\eps\) below ionization, both give one. If instead \(Z\eps\) tends to a strictly positive finite value, the limit is strictly smaller and depends on the angular density. We give its phase-space formula and certify separated intervals for three ensembles. The proof controls the occupied-orbital contribution by differentiated equations and a positive coordinate, including near angular minima where the scalar potential may be unbounded.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, finite checks and typesetting. The proof uses the atomic and scalar inversion results from the companion research papers listed in Section~\ref{sec:inputs}.}
+
+\section{Which states are counted?}\label{sec:main}
+
+Use a fixed point nucleus and two spin states in atomic units. Multiply all electronic positions by \(Z\) and divide energies by \(Z^2\). Write
+\begin{align}
+ H_j&=\sum_{i=1}^j(-\Delta_i/2-1/|x_i|)+Z^{-1}\sum_{i<l}|x_i-x_l|^{-1},
+                    \qquad E_j=\inf\sigma(H_j),\notag\\
+ \ID&=E_4-E_5,\qquad k=\sqrt{2\ID},\qquad Q=1-4/Z .
+ \label{eq:H}
+\end{align}
+The Hamiltonians are antisymmetric in positions and spins jointly. Throughout \(Z\) is an integer above a sufficiently large fixed threshold. We take the spin-summed density of any ground ensemble of \(H_5\). By \cite{fg,rank} these densities of mass five are parametrized in principal axes by
+\begin{align}
+ n&=A(r)q(\omega)+B(r)(1-q(\omega)),\quad q(\omega)=\omega^T D\omega,\notag\\
+ D&=\operatorname{diag}(d_1,d_2,d_3),\qquad d_i\ge0,\quad\tr D=1 ,
+ \quad x=r\omega .
+ \label{eq:n}
+\end{align}
+Here \(D\) is the real part of the orbital matrix after tracing spin in the physical \(^{2}P^{\rm o}\) term. The functions \(A,B>0\) are the axial and equatorial densities of its real \(p_3\) component. We allow every rank of \(D\).
+
+Consider the noninteracting kinetic minimum at this density over all five-electron ensembles. Use the supporting real scalar potential \(V_{Z,D}=V\) with fractional energy zero, as in \cite{represent,spectrum}. Its spatial operator and form are
+\[
+              h=h_{Z,D}=-\Delta/2+V,\qquad \cQ=\cQ_{Z,D}.
+\]
+We use the Friedrichs realization from \(C_c^\infty(\R^3)\) on \(L^2(\R^3)\). This includes singular \(D\) where \(V\notin L^{3/2}+L^\infty\) \cite{rank}. The essential spectrum is \([\ID,\infty)\) by \cite[Theorem 1]{essential}. For \(\eps>0\) put
+\begin{equation}\label{eq:count}
+    \NN(\eps)=\tr\one_{(-\infty,\ID-\eps)}(h),\qquad
+          \RZ(\eps)=3(2\eps)^{3/2}\NN(\eps).
+\end{equation}
+Multiplicity is spatial. We count even the low levels, which contribute a vanishing fraction in this normalization. The distance below ionization in physical units is \(Z^2\eps\).
+
+\begin{theorem}[Uniform Rydberg law]\label{thm:main}
+For some \(Z_0<\infty\), uniformly over all \(Z\ge Z_0\) and \(D\) as in \eqref{eq:n},
+\begin{equation}\label{eq:main}
+        \RZ(\eps)=Q^3\cF(Z\eps,D)+o(1)\qquad(\eps\downarrow0).
+\end{equation}
+The function \(\cF\) is continuous on \([0,\infty]\) times the compact matrix parameter space. Its endpoint values are
+\[
+                   \cF(0,D)=\cF(\infty,D)=1 .
+\]
+For \(0<\tau<\infty\) it is given by
+\begin{equation}\label{eq:F}
+ \boxed{\displaystyle
+ \cF(\tau,D)=\frac4{\pi^2}\int_{\R^3}
+       \left(\frac1{|y|}-1-\frac{\W(|y|/\tau,q(\wh y))}{2\tau}
+                        \right)_+^{3/2}\dd y \ \in(0,1),}
+\end{equation}
+where \(\wh y=y/|y|\), and \(\W\) is the positive six-term mean in Section~\ref{sec:mean}.
+\end{theorem}
+
+For fixed \(Z\), this gives \(\NN(\eps)\sim Q^3/(3(2\eps)^{3/2})\) uniformly in \(D\). In particular the sharp continuum threshold is approached by infinitely many eigenvalues even at ranks one and two. For \(Z\to\infty,\ \eps\downarrow0\) the normalized count approaches one if \(Z\eps\to0\) or \(\infty\). The strictly different limit for \(Z\eps\to\tau\in(0,\infty)\) reflects the surviving ionic excitations at radius \(r\asymp Z\). We discuss both orders of iteration and the hydrogenic shell convention in Section~\ref{sec:orders}.
+
+\begin{corollary}[Three paths]\label{cor:three}
+For \(\eps=1/(20Z)\) the limiting values of \(\RZ(\eps)\) satisfy
+\[
+\begin{array}{c|c}
+  D & \cF(1/20,D)\\ \hline
+  \operatorname{diag}(0,0,1)       &(0.5315,\,0.5368)\\
+  \operatorname{diag}(1/2,1/2,0)   &(0.5867,\,0.5919)\\
+  I_3/3                           &(0.6175,\,0.6211)
+\end{array}
+\]
+where the entries on the right are enclosing intervals.
+\end{corollary}
+Section~\ref{sec:finite} gives the interval proof. These bounds concern limiting counts. We give no numerical threshold for the charge at which the ordering can be observed directly.
+
+\section{The six-term mean}\label{sec:mean}
+
+Use the constants of the first-order Coulomb problem \cite{fg,channels},
+\begin{align}
+ t_4&=\frac{2\sqrt{1509308377}-69821}{59049},
+ &t_5&=\frac{\sqrt{733174301809}-809747}{393660},\notag\\
+ e_0&=\frac{2813231-5\sqrt{1509308377}}{1679616},
+ & e_1&=\frac{1363969}{839808}.
+ \label{eq:constants}
+\end{align}
+For the six groups of the lowest ionic cluster, consisting of 28 states before the splitting, let \(b_j=2(e_j-e_0)\) and use
+\begin{equation}\label{eq:table}
+ \begin{array}{c|c|c|c}
+ j & \text{ion} & e_j & a_j(q)\\ \hline
+ 0& ^1S\ \text{lower} & e_0& (1+2t_4t_5)^2 q/(1+3t_4^2)\\
+ 1& ^3P^{\rm o} & e_1&3/2\\
+ 2& ^1P^{\rm o} &e_1+15/256&1/2\\
+ 3& ^3P &1449605/839808&3t_5^2(1-q)/2\\
+ 4& ^1D &14673197/8398080&t_5^2((1-q)/2+2q/3)\\
+ 5& ^1S\ \text{upper} &2813231/839808-e_0&
+                      (3t_4-2t_5)^2 q/(3(1+3t_4^2))
+ \end{array}
+\end{equation}
+The \(e_j\) are the energy slopes at zero coupling and the \(a_j\) are leading angular removal intensities with a common factor suppressed. In particular,
+\begin{equation}\label{eq:mean}
+       \W(s,q)=\frac{\sum_{j=0}^5 b_j a_j(q)e^{-2b_j s}}
+                         {\sum_{j=0}^5 a_j(q)e^{-2b_j s}} ,
+         \qquad \sum_{j=0}^5 a_j(q)=2+2t_5^2+q .
+\end{equation}
+The smallest \(b_j\) is zero and \(b_1>0\). The group \(j=1\) makes \(\W\) positive at all finite \(s\ge0\), even for \(q=0\).
+
+For later use note that \(\W\le b_5\) and
+\begin{equation}\label{eq:decay}
+       \W(s,q)\le C\min(1,e^{-2 b_1 s}/q)
+                    \quad(q>0).
+\end{equation}
+Indeed the \(j=0\) term in the denominator is a fixed positive multiple of \(q\). For every \(D\) the set \(q=0\) has zero angular measure. Thus \(\W(|y|/\tau,q(\wh y))/\tau\to0\) a.e. as \(\tau\downarrow0\) even if \(D\) varies along a convergent sequence. The same holds as \(\tau\to\infty\) by boundedness. The Coulomb integrand dominates, and
+\begin{equation}\label{eq:Coul}
+ \frac4{\pi^2}\int_{\R^3}\left(\frac{p}{|y|}-a\right)_+^{3/2}\dd y
+                =p^3 a^{-3/2}\qquad (p,a>0)
+\end{equation}
+by radial integration and \(\int_0^1 t^{1/2}(1-t)^{3/2}\dd t=\pi/16\). This proves continuity of \(\cF\) including the endpoints. The strict upper bound in \eqref{eq:F} follows from \(\W>0\), the lower bound from boundedness of \(\W\) and the singular term near \(y=0\).
+
+\section{Atomic and scalar inputs}\label{sec:inputs}
+
+We specify the estimates from the companion preprints so that the issue of uniformity in the two limits is explicit. All exterior constants below are common to \(Z\ge Z_0\) and all \(D\), increasing the fixed threshold if needed. Put
+\begin{equation}\label{eq:notations}
+   L=\log r,\quad \rho=L/r,\quad
+   \beta=B/A,\quad F=q+\beta(1-q),\quad l=r\sqrt F .
+\end{equation}
+Thus \(n=AF\). The symbols \(L,\rho,l\) in exterior estimates are used only for \(r\) large. In particular \(l\) is a position-dependent length.
+
+\head{Interacting estimates}
+By \cite[Theorem 1 and Proposition 6]{channels} and its proof,
+\begin{align}
+ c r^{-8}\le\beta\le C,\qquad
+     |\beta'|\le C\rho\beta,\qquad
+     \partial_r\log(r^2 A)&=-2k+O(1/r),\notag\\
+ b=\partial_r\log(r^2 n)&=-2k+O(\rho),\qquad
+                        k=1/2+O(1/Z) .
+ \label{eq:beta}
+\end{align}
+We have \(A,B\in W^{2,\infty}_{\loc}\) on the exterior by the intensity estimates in \cite[Sections 5--7]{essential}. In particular first derivatives are continuous there. For \(q>0\),
+\begin{equation}\label{eq:curv}
+  \frac{\Delta\sqrt n}{2\sqrt n}
+     =\ID-\frac Qr+k\del+O\left(\frac1{r^2 q}\right),
+               \qquad 0\le\del\le C/Z .
+\end{equation}
+The function \(\del(r,\omega)\) is the ionic average of \(\sqrt{2(E_{4,i}-E_5)}-k\) with the low-level intensities divided by the full density, as defined in \cite[Eq.~(31)]{channels}. Its two limiting properties are
+
+\begin{align}
+      Z\del-\W(r/Z,q)&\to0
+           &&(Z,r\to\infty,\quad r/Z\text{ bounded}),\notag\\
+               r\del&\to0
+           &&(r/Z\to\infty,\quad q\ge q_0>0).
+ \label{eq:overlap}
+\end{align}
+The first is uniform in all angles and \(D\). The second allows fixed or varying \(Z\).
+
+For the fixed-charge result alone the input can be shortened. The fixed-\(Z\) differentiated expansions of \cite[Theorem 1]{equator} give \(\beta\sim \sigma_Z r^{-8}\), \(\sigma_Z>0\), and \(A\sim A_*e^{-2kr}r^{2Q/k-2}\) with differentiable inverse-power remainders. Thus \eqref{eq:beta} holds with constants depending on \(Z\). On \(q>0\) these expansions give \eqref{eq:curv} with \(\del=0\) and a charge-dependent error constant. In fact \(|\partial_r\log F|\le C_Z\beta/(r F)\), \(|F''|\le C_Z\beta/r^2\), \(|\grad q|^2\le4q\), and \(|\lap q|\le C\). These bounds give the stated error by the radial and angular product rules. This argument suffices for the fixed-\(Z\) limit without any uniform expansion through the ionic splitting.
+
+\head{Occupied orbitals}
+By \cite[Theorems 1--2 and Lemma 4]{spectrum}, the real spin average of a kinetic minimizer has five real spatial orbitals, a core and four fractional lines at zero. For the one-spin occupations \(\theta_j\) and real orthonormal orbitals \(u_j\) use
+\begin{align}
+ U&=(\sqrt{2\theta_j}\,u_j/\sqrt n)_j,\quad |U|=1,\quad
+     \eig=\operatorname{diag}(d_{\rm c},0,0,0,0),\quad d_{\rm c}=3/4+O(1/Z),\notag\\
+ g&=|\nabla U|^2+U\cdot\eig U,\qquad
+             \cL=\Delta+\nabla\log n\cdot\nabla,\notag\\
+ \cL U&=\eig U-gU,\qquad
+              V=\frac{\Delta\sqrt n}{2\sqrt n}-\frac g2 .
+ \label{eq:system}
+\end{align}
+For the three components \(v_i\) of \(U\) odd in coordinate \(i\), with signs fixed as in \cite{spectrum}, on the common exterior we have
+\begin{equation}\label{eq:cone}
+       \pm v_i\ge c_1>0\qquad\text{when }\pm\omega_i\ge1/4.
+\end{equation}
+On each fixed ball \(V\) is uniformly bounded in \(L^2\) by \cite{spectrum}. Finally \cite[Lemma 6]{represent} bounds \(a^2 g\) on a ball of radius \(a\) if \(a^2\|\eig\|_{\op}\le1\) and \(a^{1/2}\|\nabla\log n\|_{L^6(B_{4a})}\le1\) on the concentric enlargement for the second condition.
+
+\section{One positive coordinate throughout the exterior}\label{sec:positive}
+
+We will prove estimates for the derivatives of \(U\) by scalar comparison. The angular operator is
+\[
+      \cA=\lap+\grad\log F\cdot\grad,\qquad
+      \cL=\partial_r^2+b\partial_r+r^{-2}\cA .
+\]
+Since \(|\grad\log F|\le C/\sqrt F\), \eqref{eq:beta} gives \(|\nabla\log n|\le C(1+l^{-1})\le C r^3\). Taking \(a=c r^{-3}\) with small fixed \(c\) at each centre in the local estimate of Section~\ref{sec:inputs} yields
+\begin{equation}\label{eq:rough}
+                   \sqrt g\le C r^3 .
+\end{equation}
+This preliminary bound is used to justify comparison at infinity. On compact exterior sets \eqref{eq:system} now gives \(U\in W^{2,p}_{\loc}\) for every finite \(p>1\) by interior elliptic estimates. Since \(\nabla\log n\in W^{1,\infty}_{\loc}\) there, a further differentiation gives \(U\in W^{3,p}_{\loc}\). The differentiated equations below are weak identities.
+
+Choose a smooth odd function \(\chi\), zero on \([-1/4,1/4]\), with \(0\le\chi\le1\) on the positive interval and \(\chi=1\) for arguments at least \(1/2\). Put
+\[
+ v=\tfrac13\sum_{i=1}^3 \chi(\omega_i)v_i,\qquad
+       v\ge c_1/3,\quad \zeta=v-c_1/6\ge c_1/6
+\]
+by \eqref{eq:cone}. We have
+\begin{equation}\label{eq:zeta}
+ \cL\zeta=-gv+O(r^{-2}+r^{-1}\sqrt g),\quad
+ |\nabla\zeta|\le C(r^{-1}+\sqrt g),\qquad |\zeta_r|\le C\sqrt g .
+\end{equation}
+For the first bound the angular drift on a cutoff is uniformly controlled, since
+\[
+      \cA\omega_i=-2\omega_i+
+                  2\omega_i(d_i-q)(1-\beta)/F
+\]
+and \(d_i\le16q\) on \(|\omega_i|\ge1/4\). The mixed terms cost at most \(C\sqrt g/r\).
+
+For \(j=0,1\) set
+\[
+      \cL_j=\cL+\frac{2j}{r}\partial_r,\qquad
+      \cB_j=\cL_j+2\nabla\log\zeta\cdot\nabla .
+\]
+Both \(\cB_j\) are weighted divergence operators with weights \(n r^{2j}\zeta^2\). For some common \(\eta>0\), by \eqref{eq:zeta} and Young's inequality,
+\begin{equation}\label{eq:surplus}
+               -\cL_j\zeta/\zeta\ge(1+2\eta)g-C/r^2.
+\end{equation}
+
+\head{Comparison convention}
+For a vector \(Y\), with \(H=|Y|/\zeta\), the quotient rule on \(|Y|>0\) gives
+\begin{equation}\label{eq:quot}
+    \cB_j H\ge\frac{Y\cdot\cL_jY}{\zeta|Y|}
+                                    -\frac{\cL_j\zeta}{\zeta}H .
+\end{equation}
+We compare \(H\) with a positive barrier \(S\). If \(\cB_j H>(\cB_j S/S)H\) on \(\{H>S\}\) and the positive excess has compact support in the comparison region, the set is empty. In fact the ratio \(H/S\) is subharmonic there for the weight \(nr^{2j}\zeta^2 S^2\). Test by \((H/S-1)_+\). One may use slightly larger levels first to stay in the open set. This justification allows a.e. second derivatives and arbitrary signs in a common zeroth-order term.
+
+\begin{lemma}[Exponential decay of the core component]\label{lem:core}
+There is a fixed \(a_*>0\) such that \(|\uc|\le C e^{-a_* r}\) in the exterior.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:system}, \eqref{eq:surplus} and \eqref{eq:quot}, \(H=|\uc|/\zeta\) satisfies
+\[
+                \cB_0 H\ge(d_{\rm c}+\eta g-C/r^2)H
+\]
+where positive. For sufficiently small \(a_*>0\) both \(e^{\pm a_*r}\) have \(\cB_0\) quotient bounded above by \(d_{\rm c}/2+\eta g/2\), using bounded \(b\) and \(a_*|\partial_r\log\zeta|\le C a_*\sqrt g\). On a fixed large exterior compare with \(C e^{-a_*r}+\epsilon e^{a_*r}\). The first term covers the fixed initial sphere and the second covers infinity since \(H\) is bounded. Let \(\epsilon\downarrow0\).
+\end{proof}
+
+\section{A radial derivative estimate without a uniform second log derivative}\label{sec:radial}
+
+In the equation for \(U_r\) the term \(b'\) need not be estimated pointwise in the shrinking angular region. We first construct a positive factor whose equation has exactly the same term. Primes denote radial differentiation.
+
+\begin{lemma}[Two scalar factors]\label{lem:factors}
+There are positive functions \(p,\phi\), both bounded above and below by uniform constants on a common exterior, with the following properties. First
+\begin{align}
+ p=1+O(\rho),\qquad |p'|&\le C\rho,\qquad p''+bp'=-b'p,\notag\\
+ |r^{-1}\grad p|&\le C\rho/l,\qquad |r^{-2}\cA p|\le C\rho/l^2 .
+ \label{eq:p}
+\end{align}
+For \(0<a\le a_0\) sufficiently small put \(\alpha=a/L\). We can choose \(\phi=\phi_a\) satisfying
+
+\begin{align}
+ |\phi'/\phi|&\le C a/r,\qquad |\phi''/\phi|\le C L/r^2,\notag\\
+ |r^{-1}\grad\log\phi|&\le C\alpha/l,\qquad
+       r^{-2}\cA\phi/\phi\le-c\alpha/l^2+C/r^2 .
+ \label{eq:phi}
+\end{align}
+The constants are independent of \(a\).
+\end{lemma}
+\begin{proof}
+Put \(p=2k\int_r^\infty s^2n(s,\omega)/(r^2 n(r,\omega))\dd s\). Then \(p'=-2k-bp\). With \(t=s-r\), the ratio of \(s^2 A(s)\) to \(r^2 A(r)\) is \(e^{-2kt+O(\rho(r)t)}\). The angular factor is
+\[
+ \frac{F(s,\omega)}{F(r,\omega)}
+   =1+H_0(r,\omega)\left(\frac{\beta(s)}{\beta(r)}-1\right),
+                      \qquad H_0=\frac{\beta(1-q)}F .
+\]
+Here \(0\le H_0\le1\) and \(\beta(s)/\beta(r)=e^{O(\rho(r)t)}\) by \eqref{eq:beta}. Thus \(p=1+O(\rho)\), giving the radial bounds in \eqref{eq:p}. The coefficient of \(H_0\) after integration is \(O(\rho)\). Since \(\partial_q H_0=-\beta/F^2\), \(\beta\le C F\), and \(|\grad q|^2\le4q\le4F\), we have \(|\grad H_0|\le C/\sqrt F\), \(|\cA H_0|\le C/F\), proving \eqref{eq:p}.
+
+Use a regular majorant satisfying
+\[
+       2\beta\le\beta_*\le C\beta,\qquad
+       |(\log\beta_*)'|\le C\rho,\quad |(\log\beta_*)''|\le C\rho^2 .
+\]
+Set \(w=1/\rho=r/L\), average \(\log\beta(r+w t)\) against a fixed smooth probability density compactly supported in \((-1,1)\), and add a large constant before exponentiating. The variation on this interval is bounded by \eqref{eq:beta}. Use \(w'=O(1/L)\), \(w''=O(1/(rL^2))\). In the second derivative replace \((\log\beta)''(r+wt)\) by \(w^{-1}\partial_t[(\log\beta)'(r+wt)]\) and integrate by parts, giving the bounds.
+
+Set \(F_*=q+\beta_*\asymp F\), \(\phi=F_*^{-\alpha}\). Since \(|\log F_*|\le CL\), the bounds on \(\phi\), its radial derivatives and angular gradient follow by differentiation. Finally
+\[
+ \frac{\cA\phi}{\alpha\phi}
+ =-\frac{2-6q}{F_*}+
+   \frac{|\grad q|^2}{F_*}\left(\frac{1+\alpha}{F_*}
+                                      -\frac{1-\beta}{F}\right).
+\]
+When \(q\le1/8,\ \beta\le1/2\), we have \((1-\beta)/F\ge1/F_*\) and \(|\grad q|^2\le4F_*\), giving an upper bound \(-1/F_*\) for small \(\alpha\). Else \(F\) stays bounded below. This proves \eqref{eq:phi}.
+\end{proof}
+
+\begin{proposition}\label{prop:r}
+On a uniform exterior \(|U_r|\le C L^2/r\).
+\end{proposition}
+\begin{proof}
+Differentiating the equation in radius and substituting for \(r^{-2}\cA U\) gives, for \(Y=U_r\),
+\[
+ \cL_1 Y=(\eig-g)Y-(b'+2b/r)Y+
+       2(\eig-g)U/r-g'U-r^{-2}(\partial_r\cA)U .
+\]
+The last term is bounded by \(C\rho\sqrt g/l\) since
+\(\partial_r\grad\log F=-\beta'\grad q/F^2\). By \(Y\perp U\), Lemma~\ref{lem:core}, \eqref{eq:surplus} and \eqref{eq:quot}, \(H=|Y|/\zeta\) satisfies
+\begin{align}
+ \cB_1 H&\ge JH-C(e^{-a_*r}/r+\rho\sqrt g/l),\notag\\
+ J&=\eta g-b'-2b/r-C/r^2 .
+ \label{eq:J}
+\end{align}
+
+Let \(s=L^2/r+\epsilon r^6,\ S=s p\phi\) with \(\epsilon>0\). Since \(-1/r\le s'/s\le6/r\) and \(s''/s=O(r^{-2})\), the product rule gives
+\[
+ \frac{\cB_1 S}S
+ \le -b'+\frac{2k+Ca}{r}+C\rho^2+
+       \frac{-c\alpha+C(\rho+\alpha^2)}{l^2}+\frac{\eta}2g .
+\]
+Indeed \(p''+bp'\) cancels the derivative of the drift, \(b s'/s\le2k/r+O(\rho/r)\), and \(b\phi'/\phi\le Ca/r\). The angular mixed term costs \(C\rho\alpha/l^2\). The additional drift \(2\nabla\log\zeta\) costs at most \(\eta g/2+C(\rho^2+(\rho+\alpha)^2/l^2)\) by \eqref{eq:zeta}.
+
+Take \(a>0\) small first, then the initial radius large. Since \(\rho=o(\alpha)\) and \(-2b/r=(4k+o(1))/r\), we get
+\[
+             J-\cB_1 S/S\ge c'(g+1/r+\alpha/l^2).
+\]
+The right side times \(S\) dominates the errors of \eqref{eq:J} up to a constant, using \(\rho/\sqrt\alpha\le C L^2/r\) and \(g+\alpha/l^2\ge2\sqrt{\alpha g}/l\). Thus on \(H>MS\) for sufficiently large fixed \(M\), the comparison inequality of Section~\ref{sec:positive} holds. Increase \(M\) to cover the initial sphere by \eqref{eq:rough}. The term \(\epsilon r^6\) covers infinity. Comparing and letting \(\epsilon\downarrow0\) proves the assertion.
+\end{proof}
+
+\section{Rotations and the potential in the bulk}\label{sec:bulk}
+
+Let \(X=x_i\partial_j-x_j\partial_i\) be a rotation generator. For \(q>0\),
+\[
+             |\nabla(X\log n)|\le C\rho/q .
+\]
+Indeed \(X\log n=(1-\beta)Xq/F\), with \(|Xq|\le C\sqrt q\) and bounded angular derivative of \(Xq\). Use \eqref{eq:beta} for the radial derivative. Differentiating by \(X\), which preserves the Euclidean metric, gives
+\[
+ \cL(XU)=(\eig-g)XU-(Xg)U-\nabla(X\log n)\cdot\nabla U .
+\]
+Consequently \(H=|XU|/\zeta\) satisfies
+\[
+   \cB_0 H\ge(\eta g-C/r^2)H-C\rho\sqrt g/q
+\]
+where positive. For \(S=(L+\epsilon r^6)/q\) we have
+\[
+              \cB_0 S/S\le\eta g/4+C/(r^2 q).
+\]
+Here the radial drift \(b<0\) acts on an increasing function, \(|\cA(1/q)|\le C/q^2\), and \(|\nabla\log S|\le C/(r\sqrt q)\). On \(H>MS\), \(\sqrt g\ge c H/r\ge cM\rho/q\). Thus for large fixed \(M\) all errors are absorbed and comparison applies. By \eqref{eq:rough} the ratio tends to zero at infinity for \(\epsilon>0\), and at \(q=0\) on bounded radial intervals. Cover the initial sphere and let \(\epsilon\downarrow0\).
+
+Summing over the rotations and using the radial and core estimates proves
+\begin{equation}\label{eq:bulk}
+ g\le\frac{CL^4}{r^2q^2},\qquad
+ V-\ID=-Q/r+k\del+O\left(\frac{L^4}{r^2 q^2}\right)\qquad(q>0)
+\end{equation}
+by \eqref{eq:system} and \eqref{eq:curv}.
+
+\section{A uniform lower bound including the angular minimum}\label{sec:lower}
+
+\begin{lemma}\label{lem:lower}
+For smooth tests supported on a common exterior,
+\begin{equation}\label{eq:global}
+   \cQ[\psi]-\ID\|\psi\|^2
+      \ge c\int|\nabla\psi|^2-C\int (L^2/r)|\psi|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set \(a=e^{kr}r^{-Q/k}\), \(m=a'/a=k-Q/(kr)\), \(n_*=a^2 n\), \(f=\psi/\sqrt{n_*}\). From \eqref{eq:system}, first factoring out \(\sqrt n\) by integration by parts, then expanding \(\nabla(af)\), we obtain
+\begin{align*}
+  2\cQ[\psi]-k^2\|\psi\|^2
+   &=\int n_* (|\nabla f|^2-g|f|^2)\\
+   &\quad+\int (m^2-k^2-m'-m(b+2m))|\psi|^2 .
+\end{align*}
+The last coefficient is \(O(\rho)\) by \eqref{eq:beta}. For the drift of \(n_*\), \eqref{eq:surplus} and Proposition~\ref{prop:r} give
+\[
+ -(\cL+2m\partial_r)\zeta/\zeta\ge(1+\eta)g-CL^2/r .
+\]
+Testing in divergence form by \(|f|^2/\zeta\) and completing a square gives
+\[
+ (1+\eta)\int n_*g|f|^2\le\int n_*|\nabla f|^2+C\int(L^2/r)|\psi|^2 .
+\]
+All quotients are legitimate on the compact support by strict positivity.
+
+It remains to compare gradients. The radial contribution to \(\int n_*|\nabla f|^2\) is at least \(\int|\partial_r\psi|^2/2-C\int\rho^2|\psi|^2\) since \(\partial_r\log n_*=O(\rho)\). The angular contribution equals
+\[
+       \int r^{-2}\left(|\grad\psi|^2+
+                          \frac{\lap\sqrt F}{\sqrt F}|\psi|^2\right).
+\]
+On each sphere \(\lap\sqrt F\ge-2\sqrt F\), since its degree-one homogeneous extension is the convex function \(|(D+\beta(I-D))^{1/2}x|\), with \(\beta\) frozen on that sphere. This proves \eqref{eq:global}.
+\end{proof}
+
+\section{Counting in the narrow band}\label{sec:band}
+
+Rotate so that \(d_3\ge1/3\), whence \(q\ge\omega_3^2/3\). Use a smooth radial partition of squares into a fixed interior ball and the exterior of Lemma~\ref{lem:lower}. On the exterior use a second smooth partition of squares, into the band and bulk, subordinate respectively to
+\[
+                |\omega_3|\le 2 L^{-9},\qquad |\omega_3|\ge L^{-9}.
+\]
+Use cutoffs in \(\omega_3 L^9\). The kinetic localization cost is bounded by a fixed constant on the interior transition and by \(CL^{18}/r^2\) beyond. Subtract the same error function from each localized form, since the cutoff squares sum to one. By the product rule and min--max, the count below \(-\eps\) for \(h-\ID\) is bounded above by the sum of the counts for lower comparison forms on the three pieces. Indeed localization is an isometry into their direct sum. One may argue first on the smooth form core, since a finite-dimensional subspace strictly below the cutoff can be approximated there with its strict bound preserved.
+
+The interior count is uniformly bounded by the local \(L^2\) bound on \(V\), interpolation and Dirichlet comparison on a fixed larger ball. For the band \eqref{eq:global} bounds the count above by that for
+\begin{equation}\label{eq:band}
+       -c\Delta-C(L^2/r)\one_{\{r>R,\ |\omega_3|\le2L^{-9}\}}
+\end{equation}
+on all of space, with the localization cost absorbed into \(C\), \(R\) the fixed initial radius. For the bulk \eqref{eq:bulk} gives the all-space comparison
+\begin{equation}\label{eq:good}
+    -\Delta/2+U_{\rm b},\qquad
+    U_{\rm b}=-Q/r+k\del-o(1/r)\quad(r>R),\qquad
+                        U_{\rm b}\ge-C/r .
+\end{equation}
+Use a nonnegative subtracted error \(C L^{40}/r^2\) at large radii, increased on the fixed transition. The formula extends over the full exterior since \(\del\ge0\) is defined everywhere there, even though comparison is used only on bulk supports. Set \(U_{\rm b}=0\) inside \(R\).
+
+For \eqref{eq:band}, use Neumann bracketing on dyadic cubical shells \(T<|x|_\infty<2T\), \(T=2^j\) large. The fixed initial cube costs \(O(1)\). On each shell the potential is supported on \(|x_3|\le C T(\log T)^{-9}\) and bounded below by \(-M_T=-C(\log T)^2/T\). Tile by cubes of side \(T\) and cut at the two faces of this slab. Only a bounded number of rectangular boxes of side lengths at most \(T,T,CT(\log T)^{-9}\) contribute. The Neumann eigenvalues on a rectangle are sums of squared nonnegative integer frequencies times \(\pi^2\) divided by the respective squared side lengths. The count is bounded by
+\[
+ C(1+T\sqrt{M_T})^2(1+T(\log T)^{-9}\sqrt{M_T})
+   \le C\big(T(\log T)^2+T^{3/2}(\log T)^{-6}\big).
+\]
+Only \(M_T>\eps\) contributes, hence \(T\le C\eps^{-1}|\log\eps|^2\). Summing the geometric powers with their logarithmic factors gives
+\[
+ O(\eps^{-1}|\log\eps|^4+\eps^{-3/2}|\log\eps|^{-3})
+                                          =o(\eps^{-3/2}).
+\]
+Thus the band is negligible for the count, independently of the behaviour of the potential on its centre.
+
+\section{Phase space on the remaining directions}\label{sec:phase}
+
+Consider any sequence \(\eps\downarrow0\). Pass to a subsequence on which \(D\to D_*\) in principal axes, and either \(Z\) is fixed or \(Z\to\infty\). Let \(Q\to Q_*\) and \(Z\eps\to\tau\in[0,\infty]\). Set \(y=\eps x\) and \(q_*=\wh y^TD_*\wh y\). On any compact annulus away from the plane \(y_3=0\), both \((V(y/\eps)-\ID)/\eps\) and \(U_{\rm b}(y/\eps)/\eps\) converge uniformly in essential supremum to
+\[
+ U_*(y)=-Q_*/|y|+
+  \begin{cases}
+     \W(|y|/\tau,q_*)/(2\tau),&0<\tau<\infty,\\
+     0,&\tau=0\text{ or }\infty .
+  \end{cases}
+\]
+Indeed use \eqref{eq:bulk} and \eqref{eq:overlap}. At zero use \(r/Z\to\infty\), at infinity use \(\del\le C/Z\), and in the finite positive case \(k\to1/2\). The angular lower bound keeps \(q\) uniformly positive on these sets.
+
+For the upper bound on \eqref{eq:good}, the region \(|y|_\infty>M\) gives no contribution by Neumann bracketing for fixed \(M>C\). The central cube \(|y|_\infty<\delta\) contributes at most \(C(1+(\delta/\eps)^{3/2})\). Indeed in \(x\) coordinates subdivide inward in dyadic shells starting at \(\delta/\eps\) down to bounded size. The comparison \(-C/r\) gives at most \(C T^{3/2}\) per shell for \(T\ge1\) by the same cube estimate. The remaining bounded cube costs \(O(1)\) since the comparison potential is bounded below there.
+
+On \(\delta<|y|_\infty<M\) take a grid of small fixed cubes fitted to both faces, using dyadic parameters. The scaled kinetic operator after dividing by \(\eps\) is \(-\eps\Delta_y/2\). On each fixed cube \(K\) with constant scaled potential \(U_0\), Dirichlet and Neumann counts below \(-1\) both have limit after multiplication by \(\eps^{3/2}\)
+\[
+           \frac{|K|}{(2\pi)^3}\frac{4\pi}{3}
+                           \big(2(-1-U_0)_+\big)^{3/2}.
+\]
+This is the lattice Riemann sum in the positive octant for the explicit cube frequencies, and holds also for constants tending to \(U_0\) by monotonicity.
+
+Away from a slab \(|y_3|\le\gamma\), apply the Neumann upper count to the infimum of the bulk comparison potential on each cube and the Dirichlet lower count to the supremum of the actual shifted potential, both in scaled units. The latter tests lie in the Friedrichs form domain by compact support after zero extension and local approximation. On the missing slab use only the Neumann upper bound with potential \(-C/\delta\), giving a limiting cost \(O_{\delta,M}(\gamma)\). Take the sequence limit first, then send the mesh to zero, then \(\gamma\) and \(\delta\) to zero. By continuity away from the plane and the integrable Coulomb majorant the result is
+\[
+       \lim\RZ(\eps)=\frac4{\pi^2}\int_{\R^3}
+                                          (-1-U_*(y))_+^{3/2}\dd y .
+\]
+For \(0<\tau<\infty\) one has \(Q_*=1\). At either endpoint use \eqref{eq:Coul}. Thus the limit always equals \(Q_*^3\cF(\tau,D_*)\). Compactness and continuity now prove the uniform assertion of Theorem~\ref{thm:main}.
+
+\section{Order of limits}\label{sec:orders}
+
+Taking \(\eps\downarrow0\) first gives \(Q^3\) in \eqref{eq:count}, then \(Z\to\infty\) gives one. In the other order use the fixed-shell convergence from \cite[Theorem 2]{essential}. Since \(\ID\to1/8\), for every fixed \(\eps>0\) outside the set \(\{1/(2m^2):m=1,2,\ldots\}\), the limiting count is
+\[
+               \lim_{Z\to\infty}\NN(\eps)
+                          =\sum_{1/(2m^2)>\eps}m^2 .
+\]
+One can squeeze the moving cutoff between two fixed cutoffs in the same hydrogenic spectral gap. This works for any choices of \(D\). At an exceptional cutoff we claim only the liminf and limsup bounds from omitting and including the shell on the cutoff, respectively. After normalization their difference is at most \(3/m\). Thus both upper and lower iterated limits are one as \(\eps\downarrow0\), by the elementary sum of squares. In contrast the joint value is strictly less than one for every finite positive \(\tau\).
+
+The two ends of the limiting function itself also have different rates. With angular brackets denoting normalized spherical average, uniformly in \(D\),
+\begin{align*}
+ \cF(\tau,D)&=1-\frac{3}{4\tau}\langle\W(0,q)\rangle+O(\tau^{-2})
+                                                 &&(\tau\to\infty),\\
+ 1-\cF(\tau,D)&=\tau^{3/2}\big(J(D)+o(1)\big)
+                                                 &&(\tau\downarrow0),\\
+ J(D)&=\frac{16}\pi\int_0^\infty s^2
+  \left\langle s^{-3/2}-(1/s-\W(s,q)/2)_+^{3/2}\right\rangle\dd s>0 .
+\end{align*}
+For the first assertion \(\partial_s\W\) is minus twice the variance of the \(b_j\) with their normalized weights. Thus on \(|y|\le1\) replacing \(\W(|y|/\tau,q)\) by \(\W(0,q)\) costs \(O(\tau^{-2})\) in the integral by the power rule. Apply \eqref{eq:Coul} on each ray. For the second use \(|y|=\tau s\) in the difference from \eqref{eq:Coul}. The integrand for \(J\) then has \(1/s\) replaced in both positive parts by \(1/s-\tau\). After angular averaging it is dominated including the measure factor by \(Cs^{3/2}e^{-b_1s}\) by \eqref{eq:decay}, since
+\(\int_0^1\min(1,3e^{-2b_1s}/z^2)\dd z\le C e^{-b_1s}\) and \(q\ge\omega_3^2/3\). On compact \(s\)-intervals away from zero convergence is uniform. This proves both assertions about the limiting function, without a remainder estimate for finite counts.
+
+\section{A finite interval check}\label{sec:finite}
+
+For the three matrices of Corollary~\ref{cor:three}, take \(z\) to be the absolute cosine to the distinguished axis. Respectively \(q=z^2,(1-z^2)/2,1/3\). The integral is
+\[
+ \cF(1/20,D)=\frac{16}\pi\int_0^1\int_0^1
+        \sqrt u\big(1-u(1+10\W(20u,q))\big)_+^{3/2}\dd u\dd z .
+\]
+The mean decreases in both variables \(s,q\). For \(s\) use the variance identity. In \(q\), the denominator in \eqref{eq:mean} has positive slope since \(a_0'>|a_3'|\). The numerator has slope between \(-0.00218\) and \(-0.00217\) at \(s=0\). Its only negative summand comes from index 3, which decays more slowly than the positive terms from indices 4 and 5. Thus its slope remains negative.
+
+The script \texttt{check\_rydberg.py} verifies these signs with rational intervals and uses 2048 radial cells and 256 cosine cells. It bounds \(\sqrt u\), \(u\) and \(\W\) separately by their cell extrema before applying the positive part. Square roots use integer bounds. Each radial exponential step is enclosed by alternating Taylor polynomials of degrees 13 and 12, then propagated with outward rounding. The bounds on \(\pi\) use the alternating arctangent series in \(16\arctan(1/5)-4\arctan(1/239)\). The resulting intervals prove the corollary. This finite calculation concerns the explicit integral only. The asymptotic count relies on the exterior and localization arguments above.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{fg} G. Friesecke and B. D. Goddard, \emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}. \href{https://arxiv.org/abs/0807.0628}{arXiv:0807.0628}, Theorems 3.1 and 7.1, Tables 2 and 15. \href{https://doi.org/10.1137/080729050}{Journal version}.
+\bibitem{rank} J. Qiu, \emph{The full five-electron ground term}, working preprint, 28 December 2026, Sections 1--3. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/2b01be4fb62c17b6e639444107bec003580bd437/research/2026-12-28/rank}{Pinned source and verification materials}.
+\bibitem{spectrum} J. Qiu, \emph{The occupied Kohn--Sham spectrum of five-electron atoms}, working preprint, 28 December 2026, Theorems 1--2, Lemma 4 and Eqs.\ (12) and (28). \href{https://github.com/sunyrain/Large-Z-Exchange/tree/573924558405179b2631cb4ba64e0ef037d73adf/research/2026-12-28/spectrum}{Pinned source and verification materials}.
+\bibitem{represent} J. Qiu, \emph{Kohn--Sham potentials for atomic ground-state densities}, working preprint, 28 December 2026, Theorem 3 and Lemma 6. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/5d7dce3145416e1a2fa444ffe6e78e40bbba8686/research/2026-12-28}{Pinned collection of papers and verification materials}.
+\bibitem{equator} J. Qiu, \emph{Kohn--Sham potentials near an atomic nodal plane}, working preprint, 28 December 2026, Theorem 1. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/5d7dce3145416e1a2fa444ffe6e78e40bbba8686/research/2026-12-28}{Pinned collection of papers and verification materials}.
+\bibitem{essential} J. Qiu, \emph{Ionization thresholds and the hydrogenic limit}, working preprint, 28 December 2026. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/a6cf1b783e7a22f6596a40e84810db98dc5e9f69/research/2026-12-28/essential}{Pinned source and verification materials}.
+\bibitem{channels} J. Qiu, \emph{Two ionic channels at the equator}, working preprint, 28 December 2026, Theorem 1 and Proposition 6. File \texttt{Two-Ionic-Channels-at-the-Equator.tex}.
+\end{thebibliography}
+\endgroup
+\end{document}

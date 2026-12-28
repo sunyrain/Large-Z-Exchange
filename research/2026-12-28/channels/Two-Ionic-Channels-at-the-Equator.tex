@@ -1,0 +1,562 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Two ionic channels at the equator},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={A joint high-charge and large-radius asymptotic for the five-electron atom},
+pdfkeywords={Coulomb atoms, ionic spin, angular nodes, density decay},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Atomic ground states\quad\textbar\quad Ionic channels}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\noindent{\LARGE\bfseries\color{navy}Two ionic channels at the equator\par}
+\medskip
+\noindent{\large\color{teal}A uniform tail estimate for the five-electron atom\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working preprint\par}
+\medskip
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cL}{\mathcal L}
+
+
+\newcommand{\grad}{\nabla_\omega}
+\newcommand{\lap}{\Delta_\omega}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\eg}{e_{\rm g}}
+\newcommand{\ee}{e_{\rm e}}
+\newcommand{\ke}{k_{\rm e}}
+\newcommand{\de}{\delta_{\rm e}}
+\newcommand{\Ge}{G_{\rm e}}
+\newcommand{\Pe}{\Pi_{\rm e}}
+\newcommand{\Pg}{\Pi_{\rm g}}
+\newcommand{\Ps}{\Pi_{\rm s}}
+\newcommand{\Pt}{\Pi_{\rm t}}
+\newcommand{\Dh}{\mathbf D}
+\newcommand{\ellp}{\Pi_+}
+\newcommand{\lo}{\Pi}
+\newcommand{\we}{w_{\rm e}}
+\newcommand{\etap}{\eta_+}
+\newcommand{\E}{\mathcal E}
+\newcommand{\fF}{\mathcal F}
+\newcommand{\sC}{C_{\rm s}}
+\newcommand{\sD}{d_{\rm s}}
+\newcommand{\T}{\mathsf T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eev}{\mathbf e}
+
+\noindent\textbf{Abstract.}
+We study the ground-state density of a five-electron Coulomb atom selected by the real \(p_3\) component. Two orthogonal channels contribute at the equator. The ionic triplet gives an exponentially small ratio to the axial density. The ionic singlet, through transverse coupling to the leading removal amplitude, gives an algebraic ratio. We compute their sum with a relative error tending to zero whenever the charge \(Z\) and the physical radius tend to infinity together. The terms become comparable near physical radius \((3\log Z+4\log\log Z)/d\), where the positive constant \(d\) comes from the lowest ionic splitting. We also prove a uniform logarithmic derivative bound through this change of scale and an explicit first-order formula for the radial density curvature in the region of overlapping ionic states.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, finite checks and typesetting. The inputs from earlier work are stated in Section~\ref{sec:input}. This paper only concerns the interacting atom.}
+
+\section{The second change of scale}\label{sec:main}
+
+Use atomic units, positions multiplied by the nuclear charge \(Z\), and energies divided by \(Z^2\). Set \(\lambda=1/Z\). The antisymmetric Hamiltonians with two spin states and a fixed point nucleus are
+\begin{equation}\label{eq:H}
+ H_j=\sum_{i=1}^j(-\Delta_i/2-1/|x_i|)+
+                 \lambda\sum_{i<l}|x_i-x_l|^{-1},\qquad E_j=\inf\sigma(H_j).
+\end{equation}
+For all sufficiently large integer \(Z\), the five-electron ground term is \(^{2}P^{\rm o}\), and the four-electron ground term is \(^{1}S\) \cite{fg}. Take the normalized real five-electron component with \(L_3=0,\ S_3=1/2\). For \(x=r\omega\), its spin-summed density is
+\begin{equation}\label{eq:AB}
+ n(r\omega)=A(r)\omega_3^2+B(r)(1-\omega_3^2),\qquad
+          A,B>0,\qquad \beta=B/A .
+\end{equation}
+The angular form and positivity are from \cite{boron,rank}. We suppress the charge dependence.
+
+Let \(E_{4,\rm e}\) be the first distinct excited energy of the ion, belonging to \(^{3}P^{\rm o}\). Define
+\begin{align}
+ k&=\sqrt{2(E_4-E_5)},\qquad \ke=\sqrt{2(E_{4,\rm e}-E_5)},
+          \qquad Q=1-4\lambda,\notag\\
+ G&=e^{-kr}r^{Q/k},\qquad \Ge=e^{-\ke r}r^{Q/\ke},\qquad
+       \E=\Ge/G=e^{-\de r}r^{-\sigma},\notag\\
+ \de&=\ke-k,\qquad \sigma=Q/k-Q/\ke .
+ \label{eq:defs}
+\end{align}
+Both \(k,\ke\) tend to \(1/2\). The small difference \(\de=d\lambda+O(\lambda^2)\) must be retained through radii of order \(Z\log Z\).
+
+Use the positive paired amplitude ratios \(t_4,t_5\) and the first-order data
+\begin{align}
+ t_4&=\frac{2\sqrt{1509308377}-69821}{59049},
+ &t_5&=\frac{\sqrt{733174301809}-809747}{393660},\notag\\
+ \eg&=\frac{2813231-5\sqrt{1509308377}}{1679616},
+ &\ee&=\frac{1363969}{839808},\notag\\
+ d&=2(\ee-\eg), &\sD&=d+15/128,\notag\\
+ C_B&=\frac{3(1+3t_4^2)}{2(1+2t_4t_5)^2},
+ &\sC&=\frac{288(1-t_4)^2}{(1+3t_4^2)\sD^4}.
+ \label{eq:constants}
+\end{align}
+The subscripts \({\rm g},{\rm e}\) refer to the lowest two distinct ionic levels. The singlet in the definition of \(\sD\) is the lowest odd singlet of the ion.
+
+\begin{theorem}[Two tails]\label{thm:tail}
+As \(Z\to\infty\) and \(r/Z\to\infty\) jointly,
+\begin{equation}\label{eq:sum}
+       \beta(r)=\left(C_B\E(r)^2+\frac{\sC}{\lambda^2 r^8}\right)(1+o(1)).
+\end{equation}
+On a common exterior, uniformly for all sufficiently large \(Z\), one has
+\begin{equation}\label{eq:all}
+  \beta(r)\asymp \E(r)^2+\frac{1}{r^6(1+\lambda r)^2},
+     \qquad |(\log\beta)'(r)|\le C\frac{\log r}{r}.
+\end{equation}
+In particular \(c r^{-8}\le\beta(r)\le C\) there.
+\end{theorem}
+
+\begin{corollary}[Crossover]\label{cor:cross}
+With \(L=\log Z\) and \(t\) in any bounded interval, put
+\begin{equation}\label{eq:radius}
+        R_Z(t)=\frac Z d\big(3L+4\log L+t\big).
+\end{equation}
+Then, uniformly in that interval,
+\begin{equation}\label{eq:cross}
+          Z^6 L^8\beta(R_Z(t))\longrightarrow
+                         C_Be^{-2t}+\sC(d/3)^8 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Here \(\de R_Z=3L+4\log L+t+O(L/Z)\) and \(\sigma\log R_Z=O(L/Z)\). Insert these in \eqref{eq:sum}.
+\end{proof}
+
+The two terms on the right of \eqref{eq:cross} are equal at
+\(t=\frac12\log(C_B/(\sC(d/3)^8))\simeq7.30148\). This radius is larger than the one in \cite[Theorem 3]{essential}, where \(r^2\beta\) is of order one at \(r=(Z/d)(L+\log L+O(1))\). The earlier result detects a transverse width. Here we locate the change in the mechanism producing the equatorial density itself. At fixed \(Z\) the expansion of \cite[Theorem 1]{equator} gives the algebraic term with a \(Z\)-dependent coefficient. Its remainder does not enter the proof below.
+
+\section{Radial inputs and notation}\label{sec:input}
+
+Keep the three real Cartesian components \(\Psi_j\), \(1\le j\le3\), of the physical ground term at spin projection \(1/2\). The component \(j=3\) gives \eqref{eq:AB}. Write \(X=(X_1,\ldots,X_4)\) for the remaining positions and include all spin indices in the norms. Use the three-vector of radial functions
+\begin{equation}\label{eq:u}
+    u=(u_j)_{j=1}^3,\quad u_j(r,\omega)=\sqrt5\,r\Psi_j(r\omega,X),
+       \qquad \T=I_3-\omega\omega^T .
+\end{equation}
+The norm \(\|\cdot\|\) includes area measure in \(\omega\), and \(\|\cdot\|_X\) omits this angular integration. By rotation covariance of the polarized density,
+\begin{align}
+ \|u\|^2&=4\pi r^2(A+2B),\quad
+ \|\T u\|^2=8\pi r^2 B,\quad \|\omega^T u\|^2=4\pi r^2 A .
+ \label{eq:trans}
+\end{align}
+The same angular identities hold for each group projected in the ionic variables by an orthogonal projection commuting with rotations. Its pointwise norm at any angle is bounded by a constant times the angular norm. This last bound follows also for a single component from the nonnegative angular form \eqref{eq:AB}. It holds after radial differentiation of the vector because the differentiated vector retains the same covariance.
+
+Define
+\begin{align}
+ \cI&=2(H_4-E_4),\qquad
+ \cB=2\lambda\sum_{j=1}^4\big(|r\omega-X_j|^{-1}-1/r\big),\notag\\
+ \cH&=-\partial_r^2+k^2-2Q/r-\lap/r^2+\cI+\cB,\qquad \cH u=0 .
+ \label{eq:radial}
+\end{align}
+Here and below a subscript on \(\cH\) denotes compression in ionic variables, including all other variables unchanged. Write \(\lo\) for the projection on the 28-dimensional ionic cluster from \(1s^2\) and two second-shell electrons, \(\ellp=1-\lo\). Write \(\Pg,\Pe\) for the ground and first excited projections. For any individual low ionic level use \(\Pi_i\), with
+\[
+       w_i=\Pi_i u,\quad k_i=\sqrt{2(E_{4,i}-E_5)},\quad \delta_i=k_i-k .
+\]
+
+We use the following inputs from \cite[Sections 4--6]{essential}. They follow from the unperturbed ionic gap, the first-order spectrum \cite{fg} and radial comparison. The list records all dependence on the charge.
+
+\begin{itemize}
+\item The first two groups are irreducible of dimensions 1 and 9, with slopes \(\eg,\ee\). The next is the \(^{1}P^{\rm o}\) term, with slope \(\ee+15/256\). All low \(k_i\) differ from \(k\) by \(O(\lambda)\), and outside the first two groups the difference is at least \(\sD\lambda+O(\lambda^2)\). The group projections converge in norm to the corresponding first-order projections. On \(\ellp\) the lower energy bound is \(E_4(0)+5/72\).
+\item The angular harmonics of \(\Pi u\) have degree at most three. The cluster eigenvectors have a common exponential \(H^1\) bound in \(X\). Thus
+\begin{equation}\label{eq:couple}
+  \|\cB\Pi\|_{\op}+\|\Pi\cB\|_{\op}\le C\lambda/r^2 ,
+\end{equation}
+including the bounded extension of the adjoint. This bound holds at each \(\omega\).
+\item We have \(\|u\|\asymp G\), and, writing \(h_+=\ellp u\),
+\begin{align}
+ \|h_+\|+\|h_+'\|+\|\nabla_X h_+\|+r^{-1}\|\grad h_+\|&\le C G/r^2,\notag\\
+ |\partial_r^2\|h_{+,j}(r,\omega)\|_X^2|&\le C G^2/r^4 .
+ \label{eq:hplus}
+\end{align}
+The second inequality holds a.e. in radius, uniformly in angle.
+\item The following bounds hold both in angular norm and pointwise in angle,
+\begin{align}
+ w_i''&=(k_i^2-2Q/r)w_i+O(G/r^2),\notag\\
+ w_i'&=(-k_i+Q/(k_i r))w_i+O(G/r^2),\notag\\
+ \|w_i\|/G&\le C\left(e^{-\delta_i r}
+                  +\frac{\one_{r>4/\delta_i}}{\delta_i r^2}\right)
+                       \qquad(\delta_i>0).
+ \label{eq:low}
+\end{align}
+The last line retains the loss from integrating across a closing gap.
+\end{itemize}
+
+The normalized real ionic ground state is \(\Phi\). In a product with the removed spin up we still write \(\Phi\). The ground channel and the first excited amplitude satisfy
+\begin{align}
+   \Pg u&=p(r)\omega\Phi,\qquad p\asymp G,\notag\\
+   p/G&\longrightarrow\sqrt{a_*},
+     &a_*&=\frac{(1+2t_4t_5)^2}{32\pi(1+3t_4^2)(1+2t_5^2)},\notag\\
+ \|(\Pe u)_3(r,\eev_1)\|_X^2/\Ge^2
+          &\longrightarrow b_*,
+     & b_*&=\frac{3}{2\cdot32\pi(1+2t_5^2)} .
+ \label{eq:limits}
+\end{align}
+The signs are fixed by the limiting vectors. The middle limit holds for \(Z,r\to\infty\), the last is initially known only for \(r\le (Z/d)(L+\log L)\) in this limit, by \cite[Eqs.~(30)--(32)]{essential}. In particular \(b_*/a_*=C_B\). We extend the last limit to arbitrary \(r\to\infty\).
+
+\section{Two comparison estimates}\label{sec:compare}
+
+If \(z\) satisfies the compressed equation \(\cH_P z=F\) on an ionic spectral subspace \(P\) with \(2(H_4-E_5)\ge k_P^2\), then
+\begin{equation}\label{eq:kato}
+     \left(-\frac{\dd^2}{\dd r^2}+k_P^2-2/r\right)\|z\|\le\|F\| .
+\end{equation}
+Indeed the angular kinetic term and the original electron repulsions are nonnegative. Differentiate the regularized norm \((\|z\|^2+\eps^2)^{1/2}\), use convexity, and send \(\eps\to0\) on compact intervals. Comparison below is on an exterior half-line with positive scalar coefficient. All vectors to which we apply this estimate tend to zero in norm at infinity.
+
+\head{A closing gap}
+Suppose \(k_0=k\) or \(\ke\), \(G_0=e^{-k_0r}r^{Q/k_0}\), and \(k_P\ge k_0+a_1\lambda\) with \(a_1>0\) fixed. For a fixed \(0<a<a_1\), any of the finitely many powers \(m\ge0\) used below, and \(b=0\) or \(a\), one has
+\begin{equation}\label{eq:bar}
+ \left(-\frac{\dd^2}{\dd r^2}+k_P^2-2/r\right)
+        G_0 r^{-m}e^{-b\lambda r}
+          \ge c\lambda G_0 r^{-m}e^{-b\lambda r}
+                     \qquad (r\ge M/\lambda).
+\end{equation}
+In fact the quotient on the left equals \(k_P^2-(k_0+b\lambda)^2+O_m(1/r)\). Choose \(M\) sufficiently large once, independently of \(\lambda\). The right side of \eqref{eq:kato} may be compared term by term by multiplying the functions in \eqref{eq:bar} by constants, including powers of \(\lambda\). At the left endpoint the factor \(e^{-a\lambda r}\) is a fixed positive number, so a uniform initial bound by \(C G_0\) can always be included.
+
+\head{A fixed gap and a shell estimate}
+On a subspace of \(\ellp\) we may take \(k_P\ge0.61\) after increasing \(Z_0\), since \(2(E_4(0)+5/72-E_5)\to7/18\). For such a subspace \eqref{eq:bar} holds with \(c\) in place of \(c\lambda\) already on a common fixed exterior. An initial value at \(R\) can also be covered by its norm times \(e^{-0.6(r-R)}\) there.
+
+We use a derivative version for the full high projection or its intersection with a fixed ionic spin sector. If on \(|s-r|<3\) the high vector \(z\) and its compressed forcing are \(O(J(r))\) in angular norm, then
+\begin{equation}\label{eq:shell}
+       \|z'(r)\|+r^{-1}\|\grad z(r)\|\le C J(r).
+\end{equation}
+Indeed the full equation has an additional low projection \(\Pi\cB z\) of size \(O(\lambda J(r)/r^2)\) by \eqref{eq:couple}. There is no cross term between spin sectors.
+
+Return to Cartesian variables by dividing \(z\) by \(s\). The corresponding unknown and right side for \(H_5-E_5\) are bounded by \(C J(r)\) in the shell \(L^2\) norm. Use first a cutoff energy test and the infinitesimal form bound of the attractions, then a second cutoff and the \(H^2\) estimate from Hardy and interpolation. Both cutoffs have uniformly bounded derivatives. The resulting \(H^2\) bound on \(|s-r|<1\) controls the radial traces in \eqref{eq:shell} by the one-dimensional trace inequality, as in \cite[Lemma 5]{essential}.
+
+\section{Isolating the exponential term by spin}\label{sec:trip}
+
+The orbital operators and \(\cB\) commute with the total spin of the ion. Only spin zero and one occur, since they must couple with the removed spin to total \(1/2\). Write \(\Pt\) for the projection onto ionic spin one and set \(u_{\rm t}=\Pt u\). Its lowest channel is \(\we=\Pe u\). In particular the forcing of this channel by \(\Pg u\) vanishes exactly.
+
+\begin{lemma}\label{lem:trip}
+Uniformly on a common exterior,
+\begin{align}
+ \|u_{\rm t}\|&\le C\Ge,\qquad
+ \|u_{\rm t}'+ku_{\rm t}\|\le C(\lambda+1/r)\Ge,\notag\\
+ \frac{\|\T u_{\rm t}\|^2}{8\pi\Ge^2}
+              &\longrightarrow b_*
+                    \qquad(Z\to\infty,\ \lambda r\to\infty).
+ \label{eq:trip}
+\end{align}
+Also \(\|\T u_{\rm t}\|\ge c\Ge\) on the same common exterior after increasing the two thresholds.
+\end{lemma}
+\begin{proof}
+First \eqref{eq:kato} on the whole triplet with zero forcing gives
+\(\|u_{\rm t}\|\le C\Ge r^{1/4}\). Indeed the scalar comparison function has positive residual, since the coefficient of \(1/r\) in its residual divided by itself is \(2\ke(1/4)-8\lambda>0\) uniformly. The equation for \(\we\) and the finite angular bound give
+\[
+  \|\we''-(\ke^2-2Q/r)\we\|\le C\Ge r^{-7/4}.
+\]
+Put \(m=\ke-Q/(\ke r)\), \(Y=\we'+m\we\). Then \(Y'-mY=O(\Ge r^{-7/4})\), as \(m^2-m'=\ke^2-2Q/r+O(r^{-2})\). Integrating backward with the decaying kernel gives
+\[
+                     \|(\we/\Ge)'\|\le C r^{-7/4}.
+\]
+Here \(Y\in L^2\) in radius and \(m>c>0\) on the exterior. This proves \(\|\we\|\le C\Ge\) and extends the last limit in \eqref{eq:limits} to all joint sequences \(Z,r\to\infty\), using the finite harmonics. For example use the already known limit at the upper endpoint of its range and integrate the last inequality beyond it. By \eqref{eq:trans} the same limiting squared norm holds for \(\T\we/(\sqrt{8\pi}\Ge)\). This proves the lower bound even before adding the other triplet channels.
+
+For \(r\le M/\lambda\), \(G/\Ge\) is bounded by a constant depending only on \(M\), and hence \(\|u_{\rm t}\|\le C_M\Ge\). Beyond that interval use \eqref{eq:bar} on the rest of the triplet with \(k_0=\ke\). The forcing \(-(\Pt-\Pe)\cB\we\) is \(O(\lambda\Ge/r^2)\). For some fixed \(a_{\rm t}>0\) this gives
+\[
+          \|u_{\rm t}-\we\|\le C\Ge(e^{-a_{\rm t}\lambda r}+r^{-2})
+                                              \qquad(r\ge M/\lambda).
+\]
+Thus \(\|u_{\rm t}\|\le C\Ge\) throughout. On the high triplet, \eqref{eq:couple} gives the bound \(C\lambda\Ge/r^2\) on the forcing by all low triplet levels. Fixed-gap comparison and \eqref{eq:shell} give norm and derivative \(O(\Ge/r^2)\), absorbing the left endpoint exponential. On the finite low cluster repeat the first-order integration above for each \(k_i-Q/(k_i r)\) with residual \(O(\Ge/r^2)\). As \(k_i-k=O(\lambda)\), the derivative assertion follows. Orthogonality finishes \eqref{eq:trip}.
+\end{proof}
+
+\section{The induced singlet and the angular remainder}\label{sec:singlet}
+
+Let \(\Ps\) be the projection onto ionic spin zero orthogonal to the ground line, and set
+\[
+      v=\Ps u,\qquad
+      K=\lambda(\cI|_{\Ps})^{-1}\Ps,\qquad
+      \Dh=\sum_{j=1}^4 X_j,\qquad D_\omega=\omega\cdot\Dh .
+\]
+The notation for the inverse means restriction to the range of \(\Ps\). In this whole section take \(a\) strictly between \(d\) and \(\sD\), and \(a_1\) strictly between \(a\) and \(\sD\). We may apply \eqref{eq:bar} to \(\Ps\) with these choices and \(k_0=k\). Write \(F_a=e^{-a\lambda r}\). The equation is
+\begin{equation}\label{eq:v}
+               \cH_{\Ps}v=-p\,\omega\Ps\cB\Phi .
+\end{equation}
+The vector \(p\omega\Phi\) is purely radial in the three-component index, so \(\T\) kills this source.
+
+\head{Uniform coefficient bounds}
+The operator \(K\) is uniformly bounded since the gap on \(\Ps\) is at least \(c\lambda\). Applied a fixed number of times to a uniformly exponentially localized \(L^2_X\) vector it yields exponentially localized \(H^1_X\) vectors, with possibly smaller common exponents. Indeed the image \(z\) solves \(\cI z=\lambda\Ps f\) with bounded norm. The right side is localized because spin projections act only on spins and \(\Phi\) is exponentially localized. On the exterior of a fixed large configuration ball the form of \(\cI\) has a uniform positive lower bound, as follows from the unperturbed cluster gap and small projection onto its finite-dimensional space for exterior tests.
+
+Use a smooth exterior cutoff times \(e^{\alpha\min(|X|,N)}\) as a weight \(b\). The identity
+\[
+        \ip{bz}{\cI bz}=\lambda\Re\ip{bz}{b\Ps f}+\|\,|\nabla b|z\|^2
+\]
+with the left side read as a real form gives the weighted bound by absorption for small \(\alpha\), followed by \(N\to\infty\). The kinetic bound follows by the infinitesimal form bound of the attractions. On the high subspace \(\ellp\) the same argument works for \(\cI^{-1}\ellp\) with no factor \(\lambda\), by the exponential localization of the complementary finite cluster. In particular \(\ellp K\) gains a factor \(\lambda\) in these estimates.
+
+On such localized \(H^1_X\) coefficients we have the expansion in \(L^2_X\)
+\begin{equation}\label{eq:multi}
+ \cB=2\lambda r^{-2}D_\omega+\lambda r^{-3}D_{2,\omega}
+                       +O(\lambda r^{-4}),\qquad
+ D_{2,\omega}=\sum_j(3(\omega\cdot X_j)^2-|X_j|^2).
+\end{equation}
+Use Taylor's formula on \(|X_j|\le r/2\), with error \(O(\lambda |X_j|^3/r^4)\), and on its complement Hardy in \(X_j\) with a cutoff beyond \(r/3\). This proves the bound uniformly in direction. The identity for a projection on the high states only involves a restriction of the same \(L^2\) estimate.
+
+\begin{lemma}[One angular derivative of the remainder]\label{lem:eta}
+Set
+\begin{equation}\label{eq:v2}
+       v_2=-2p r^{-2}\omega K D_\omega\Phi,\qquad \eta=v-v_2 .
+\end{equation}
+For \(r\ge 2M/\lambda\), after a fixed choice of large \(M\),
+\begin{equation}\label{eq:eta}
+       \|\eta\|+\|\grad\eta\|\le C G\big(F_a+1/(\lambda r^3)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:low}, \(p'=-k p+O(G/r)\), \(p''=(k^2-2Q/r)p+O(G/r^2)\). Thus
+\begin{equation}\label{eq:L0}
+       (-\partial_r^2+k^2-2Q/r)(p r^{-2})
+                               =-4k p r^{-3}+O(G/r^4).
+\end{equation}
+Since \(\cI K=\lambda\Ps\), the leading source in \eqref{eq:v} cancels. The residual
+\[
+       R=-p\omega\Ps\cB\Phi-\cH_{\Ps}v_2
+\]
+has norm at most \(C G/r^3\), by \eqref{eq:multi}, \eqref{eq:L0} and finite angular degree. Equation \eqref{eq:bar} gives \(\|\eta\|\le C G(F_a+1/(\lambda r^3))\) already on \(r\ge M/\lambda\). This controls \(\grad\Pi\eta\) as the harmonics of \(\Pi u\) and \(v_2\) have bounded degree.
+
+For \(\etap=\ellp\eta\), \eqref{eq:shell} loses a factor \(r\) on angular derivatives. We therefore subtract one more coefficient only on this subspace. By \eqref{eq:L0}, \eqref{eq:multi} and the extra \(\lambda\) on \(\ellp K\),
+\begin{align}
+    \ellp R&=p r^{-3}J_3+O(\lambda G/r^4),\notag\\
+    J_3&=-\lambda\omega\ellp\Ps D_{2,\omega}\Phi
+                            -8k\omega\ellp K D_\omega\Phi .
+ \label{eq:J3}
+\end{align}
+The product \(\cB v_2\) is \(O(\lambda G/r^4)\) by localization of the coefficient of \(v_2\). Put \(z_3=pr^{-3}(\cI|_{\ellp})^{-1}J_3\). Its coefficient after removing \(pr^{-3}\) is \(O(\lambda)\) in a common exponentially weighted \(H^1_X\) space and has finite angular degree. Since the radial operator in \eqref{eq:L0} on \(p r^{-3}\) gives \(O(G/r^4)\), we obtain
+\begin{align*}
+  \|\cH_{\ellp\Ps}(\etap-z_3)\|
+     &\le C\lambda G/r^4+\|\ellp\Ps\cB\Pi\eta\|\\
+     &\le C G(\lambda r^{-4}+\lambda r^{-2}F_a+r^{-5})
+      \le C G(\lambda r^{-4}+\lambda r^{-2}F_a).
+\end{align*}
+Here \(r\ge M/\lambda\). Fixed-gap comparison gives the same bound for \(\etap-z_3\) plus the initial exponential. The initial term is bounded by \(C G(M/\lambda)e^{-0.6(r-M/\lambda)}\). Relative to \(G(r)\) it is exponentially small in \(r\) on \(r\ge2M/\lambda-3\), since \(k<0.55\). It is absorbed there, using \(\lambda\ge c/r\) on this range. Equation \eqref{eq:shell} and the finite harmonics of \(z_3\) now imply
+\[
+           \|\grad\etap\|\le C G(\lambda r^{-3}+\lambda r^{-1}F_a).
+\]
+This proves \eqref{eq:eta} with a uniform angular estimate even when \(r\) is arbitrarily large compared with \(1/\lambda\).
+\end{proof}
+
+\section{Transverse projection and its radial derivative}\label{sec:trans}
+
+Because \(\T\) commutes with the radial and ionic terms, \eqref{eq:v} gives
+\begin{equation}\label{eq:T}
+  \cH_{\Ps}\T v=r^{-2}[-\lap,\T]v,\qquad
+        [-\lap,\T](\omega h)=2\grad h
+\end{equation}
+for a scalar in the vector index, \(h\). The gradient is identified with a tangential three-vector. The second formula follows by differentiating \(\omega h\), projecting, and using \(\lap\omega=-2\omega\). The commutator contains only first and zeroth angular derivatives.
+
+\begin{proposition}\label{prop:t}
+On \(r\ge 4M/\lambda\) one has
+\begin{align}
+ \T v&=v_4+\psi,\qquad v_4=-\frac{4p}{\lambda r^4}K^2\grad D_\omega\Phi,\notag\\
+ \|\psi\|&\le C G\big(F_a+1/(\lambda^2 r^5)\big),\notag\\
+ \|(\partial_r+k)\T v\|&\le C G\big(\lambda F_a+1/(\lambda r^5)\big).
+ \label{eq:t}
+\end{align}
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:T} to the decomposition \eqref{eq:v2}. The \(v_2\) contribution is \(-4 p r^{-4}K\grad D_\omega\Phi=\cI v_4\). By the coefficient bounds in Section~\ref{sec:singlet}, the other terms in \(\cH_{\Ps}v_4\) cost \(O(G/(\lambda r^5))\). The commutator on \(\eta\) is bounded by Lemma~\ref{lem:eta}. Thus for \(r\ge 2M/\lambda\),
+\begin{equation}\label{eq:err4}
+         \|\cH_{\Ps}\psi\|\le C G\big(F_a/r^2+1/(\lambda r^5)\big).
+\end{equation}
+By \eqref{eq:bar} and \(1/r^2\le C\lambda\), this proves the norm bound for \(\psi\) on this range. For the initial estimate \(\|\T v\|\le C G\), \(\|v_4\|\le C G/(\lambda r^4)\) suffice since \(F_a(2M/\lambda)\) is a fixed positive constant.
+
+For the high projection of \(\psi\) the additional forcing by the low projection is bounded by \(C\lambda\|\psi\|/r^2\) by \eqref{eq:couple}. It fits the right side of \eqref{eq:err4}. Fixed-gap comparison and \eqref{eq:shell}, absorbing the initial exponential as before, bound both \(\|\ellp\psi\|\) and \(\|\ellp\psi'\|\) by that right side on \(r\ge4M/\lambda\). The low projection of \(\psi\) has finite angular degree because \(\T\) is a quadratic and the low harmonics in \(v\) have bounded degree. Also \(\|\cI\Pi\|_{\op}=O(\lambda)\). Thus \eqref{eq:err4}, \eqref{eq:couple} and the norm bound for \(\psi\) give
+\[
+    \|\Pi(\psi''-k^2\psi)\|
+                  \le C G\big(\lambda F_a+1/(\lambda r^5)\big).
+\]
+Integrate \((\partial_r-k)\Pi(\psi'+k\psi)\) backward as in Lemma~\ref{lem:trip}. This bounds \(\|\Pi(\psi'+k\psi)\|\) by the same expression. Finally \((\partial_r+k)v_4=O(G/(\lambda r^5))\) by the estimate for \(p'\). This proves the last line of \eqref{eq:t}.
+\end{proof}
+
+\head{The nonvanishing coefficient}
+By isotropy of the ground line, with \(D_3=\eev_3\cdot\Dh\),
+\begin{equation}\label{eq:norm}
+ \|K^2\grad D_\omega\Phi\|^2=8\pi\|K^2 D_3\Phi\|_X^2 .
+\end{equation}
+Indeed \(\grad D_\omega=\T\Dh\), and the Gram matrix of the three ionic vectors \(K^2D_j\Phi\) is a scalar multiple of \(I_3\). The trace of \(\T\) is two. We claim that
+\begin{equation}\label{eq:coeff}
+  16\|K^2D_3\Phi\|_X^2\longrightarrow
+                \frac{288(1-t_4)^2}{(1+3t_4^2)\sD^4}=\sC>0 .
+\end{equation}
+Write \(a_0,b_0,p_j^0\) for the real hydrogen orbitals \(1s,2s,2p_j\) and denote up-down pairs by squares. With the filled core understood, the limiting ion is
+\[
+            \Phi_0=\frac{b_0^2-t_4\sum_j(p_j^0)^2}{\sqrt{1+3t_4^2}} .
+\]
+The eigenvector convergence of \cite{fg} and exponential localization give \(D_3\Phi\to D_3\Phi_0\) in norm. Only the odd singlet \(b_0,p_3^0\) in the unperturbed cluster survives projection of \(D_3\Phi_0\) onto the excited singlet levels there. The two contributing pairs have the same transition sign. The projected norm is
+\[
+   \frac{\sqrt2(1-t_4)}{\sqrt{1+3t_4^2}}
+             \left|\ip{b_0}{x_3 p_3^0}\right|,
+       \qquad \ip{b_0}{x_3 p_3^0}
+                =\frac1{24}\int_0^\infty(2-r)r^4e^{-r}\dd r=-3 .
+\]
+In fact changing either the \(b_0\) or the \(p_3^0\) pair gives the same normalized spin singlet with coefficient \(\sqrt2\) times the one-electron matrix element. For this ionic group the eigenvalue of \(\cI/\lambda\) tends to \(\sD\). The high part of \(K\) is \(O(\lambda)\) in operator norm. The group projection convergence proves \eqref{eq:coeff}.
+
+For the fixed-charge tail \(\beta\sim\sigma_Z r^{-8}\), \cite[Theorem 1]{equator} gives
+\[
+    \sigma_Z=16\lambda^2\|(\cI|_{\Pg^\perp})^{-2}D_3\Phi\|_X^2,
+                 \qquad \sigma_Z/Z^2\longrightarrow\sC .
+\]
+The limit follows from \eqref{eq:coeff} since the dipole preserves spin and changes parity. The argument above additionally controls the error while the triplet is still present.
+
+\section{Combining the spin sectors}\label{sec:combine}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tail}]
+For \(\lambda r\to\infty\), \(F_a=o(\E)\) uniformly as \(\lambda\to0\), since \(a>d\), \(\de=d\lambda+O(\lambda^2)\) and \(\sigma=O(\lambda)\). More explicitly \(F_a/\E\le C e^{-c\lambda r}\) on a common exterior. Also \(1/(\lambda^2r^5)=o(1/(\lambda r^4))\) on these sequences. By \eqref{eq:low}, \eqref{eq:limits} and \eqref{eq:hplus}, the axial value satisfies \(r^2 A/G^2\to a_*\). Using \(\T\Pg u=0\), the orthogonal spin decomposition gives
+\begin{align*}
+ \frac{r^2 B}{G^2}
+     &=\frac{\|\T u_{\rm t}\|^2+\|\T v\|^2}{8\pi G^2}\\
+     &= b_*\E^2+\frac{a_*\sC}{\lambda^2 r^8}
+                    +o\left(\E^2+\frac1{\lambda^2r^8}\right)
+\end{align*}
+by \eqref{eq:trip}, \eqref{eq:t}, \eqref{eq:norm} and \eqref{eq:coeff}. The singlet error in norm divided by \(G\) is \(o(\E+1/(\lambda r^4))\), which suffices even if it is larger than one of the two leading amplitudes individually. Division by the axial value proves \eqref{eq:sum}.
+
+For uniform comparability on all radii first note \(r^2 A\asymp G^2\) by \eqref{eq:limits} and \(\|u\|\asymp G\). On \(r\le M_1/\lambda\) with any fixed \(M_1\), \(\E\) is bounded below uniformly on the exterior. Use the triplet lower bound and the full norm upper bound there. On \(r\ge M_1/\lambda\), choose \(M_1\ge4M\) sufficiently large, after fixing the constants in Proposition~\ref{prop:t}. Then
+\[
+                     \|\T u\|/G\asymp \E+1/(\lambda r^4).
+\]
+Indeed the norm of \(v_4\) divided by \(G\) is between fixed positive multiples of \(1/(\lambda r^4)\) by \eqref{eq:norm}--\eqref{eq:coeff}. The two summands in the bound for \(\|\psi\|/G\) are arbitrarily small multiples of \(\E\) and \(1/(\lambda r^4)\), respectively, by increasing \(M_1\). The triplet supplies the lower bound for the first scale. These inequalities prove the first part of \eqref{eq:all}.
+
+For the logarithmic derivative we have \(\|(\partial_r+k)u\|\le C G/r\) everywhere on the exterior. In fact \(\delta_i\|w_i\|\le C G/r\) by \eqref{eq:low} and \(\delta_i e^{-\delta_i r}\le1/(e r)\). Use \eqref{eq:hplus} for the other channels. This gives \(|(\log(r^2 A))'+2k|\le C/r\) by \eqref{eq:trans} and the same bound for \(B\) when \(r\le M_1/\lambda\), with a constant depending on the fixed \(M_1\). Beyond that interval, \eqref{eq:t} and \eqref{eq:trip} imply
+\[
+   |(\log(r^2 B))'+2k|
+        \le C\,\frac{(\lambda+1/r)\E+1/(\lambda r^5)}
+                         {\E+1/(\lambda r^4)}
+        \le C\frac{\log r}{r} .
+\]
+For the last inequality, if \(\lambda r\le C_0\log r\) use the first denominator term for the \(\lambda\E\) contribution. Otherwise take \(C_0\) sufficiently large that \(\E\le r^{-6}\) there, using \(\de\ge d\lambda/2\), and use the second denominator term. This proves \eqref{eq:all}.
+\end{proof}
+
+\section{Curvature where the ionic levels overlap}\label{sec:overlap}
+
+Consider the more general angular density
+\[
+ n_D=Aq+B(1-q),\qquad q=\omega^T D\omega,\qquad
+               D=D^T\ge0,\quad\tr D=1 .
+\]
+These are all the real spatial densities of interacting ground ensembles, by \cite{rank}. A convex combination of the three principal components is understood whenever their squared norms are used in this section. In particular let \(N_i(r,\omega)\) be the same convex combination of the squared \(X\) norms of the low projections \(w_i\), and define
+\begin{equation}\label{eq:delta}
+      N=r^2 n_D,\qquad
+              \bar\delta=\frac{\sum_{i\ {\rm low}}\delta_i N_i}{N} .
+\end{equation}
+Here \(\bar\delta\ge0\), and the denominator includes the high states.
+
+For the first-order groups denote the slopes of the ionic energies by \(e_j\) and the limiting scaled differences by \(b_j=2(e_j-\eg)\). The following table gives the unnormalized angular intensities \(a_j(q)\) for \(r/Z\) bounded. The actual attenuation at physical radius \(s=r/Z\) is \(e^{-2b_js}\).
+
+\begin{equation}\label{eq:table}
+\begin{array}{c|cc}
+ j & e_j & a_j(q)\\ \hline
+ ^1S \ \mathrm{lower} &\eg& (1+2t_4t_5)^2 q/(1+3t_4^2)\\
+ ^3P^{\rm o} &\ee&3/2\\
+ ^1P^{\rm o} &\ee+15/256&1/2\\
+ ^3P &1449605/839808&3t_5^2(1-q)/2\\
+ ^1D &14673197/8398080&t_5^2((1-q)/2+2q/3)\\
+ ^1S \ \mathrm{upper} &2813231/839808-\eg&
+                  (3t_4-2t_5)^2 q/(3(1+3t_4^2))
+\end{array}
+\end{equation}
+Define the weighted mean
+\begin{equation}\label{eq:W}
+           \W(s,q)=\frac{\sum_j b_j a_j(q)e^{-2b_j s}}
+                          {\sum_j a_j(q)e^{-2b_j s}}\qquad (s\ge0).
+\end{equation}
+It is positive at every finite \(s\) for all \(0\le q\le1\).
+
+\begin{proposition}[Radial and angular curvature]\label{prop:curv}
+Uniformly on the common exterior, at directions with \(q>0\),
+\begin{equation}\label{eq:curve}
+       \frac{\Delta\sqrt{n_D}}{2\sqrt{n_D}}
+             =\frac{k^2}2-\frac Qr+k\bar\delta
+                               +O\left(\frac1{r^2 q}\right).
+\end{equation}
+If \(r,Z\to\infty\) with \(s=r/Z\) bounded, then uniformly for all \(D,\omega\)
+\begin{equation}\label{eq:joint}
+           Z\bar\delta-\W(s,q)\longrightarrow0.
+\end{equation}
+If \(r/Z\to\infty\), then \(r\bar\delta\to0\) uniformly where \(q\ge q_0>0\), allowing \(Z\) fixed or varying above the threshold.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:low},
+\[
+ \delta_i\|w_i\|_X\le C G/r,\qquad
+             \delta_i^2\|w_i\|_X\le C G/r^2
+\]
+at each angle, using the bound on \(z^m e^{-z}\) for \(m=1,2\). Put \(F=q+\beta(1-q)\), so \(N\asymp G^2 F\). Then \(0\le\bar\delta\le C/(r\sqrt F)\) by Cauchy--Schwarz with the weights of the mixture. Product differentiation of the low intensities and \eqref{eq:hplus} give
+\begin{align}
+   N'/N&=-2k+2Q/(kr)-2\bar\delta
+                       +O\left(\frac1{r^2\sqrt F}\right),\notag\\
+   N''/N&=4k^2-8Q/r+8k\bar\delta
+                       +O\left(\frac1{r^2 F}\right) .
+ \label{eq:derivs}
+\end{align}
+
+For the first line, replacing \(Q/k_i\) by \(Q/k\) costs at most \(C\bar\delta/r\). The high intensity and its first derivative are bounded by \(C G\sqrt N/r^2\) using \eqref{eq:hplus} and Cauchy--Schwarz. For the second line the coefficient of each \(N_i\) is \(4 k_i^2-8Q/r+O(r^{-2})\) up to the additive products of the errors in \eqref{eq:low} with the low vectors and the squared errors. Summed, these additive terms are \(O(G^2/r^2)\). The terms \(\delta_i^2 N_i\) have this same bound. This proves \eqref{eq:derivs}.
+
+Since \(\sqrt{n_D}=\sqrt N/r\), the radial part of the quotient in \eqref{eq:curve} is \(N''/(4N)-(N'/N)^2/8\). The squared deviation of \(N'/N\) from \(-2k\) is \(O(1/(r^2 F))\). The angular part is \(\lap\sqrt F/(2r^2\sqrt F)=O(1/(r^2 F))\) since \(\beta\) is bounded, \(|\grad q|^2\le4q\), \(|\lap q|\le C\) and \(F\ge q\). This proves \eqref{eq:curve}.
+
+For \eqref{eq:joint}, sum over the actual levels in each limiting group. If \(s\le S_0\) for fixed \(S_0\), set \(G_i=e^{-k_i r}r^{Q/k_i}\). Then \(G/G_i\le C_{S_0}\) and
+\(\|(w_i/G_i)'\|\le C_{S_0}/r^2\) by \eqref{eq:low}. The group sums of these normalized vectors from any fixed starting radius \(R\) have error at most \(C_{S_0}/R\) on \(R\le r\le S_0 Z\). At the starting radius the group projections and physical vector converge to the zero-coupling data as in \cite[Section 6]{essential}. First pass to that limit, then send \(R\to\infty\). As \(\delta_i=b_j/Z+O(1/Z^2)\) in the group, \(G_i/G=e^{-b_js}+o(1)\) uniformly on this range. Orthogonality and the finite angular spaces give
+\begin{equation}\label{eq:group}
+  \frac{\sum_{i\in j}N_i}{G^2}
+    =\frac{a_j(q)e^{-2b_j s}}{32\pi(1+2t_5^2)}+o(1)
+\end{equation}
+uniformly in \(D,\omega\) as \(r,Z\to\infty\) with \(s\le S_0\).
+
+For clarity, the unnormalized active part of the limiting parent is
+\[
+       \big(b_0^2-t_5((p_1^0)^2+(p_2^0)^2)\big)(p_3^0)^\uparrow .
+\]
+At zero coupling the radial limits after removing the common factor are \(-1\) for \(b_0\) and \(\omega_i\) for \(p_i^0\), using \(b_0=(2-r)e^{-r/2}/\sqrt{32\pi}\), \(p_i^0=x_i e^{-r/2}/\sqrt{32\pi}\). Removing the \(p_3^0\) spin leaves paired coefficients \((1,-t_5,-t_5,0)\). Projecting onto the two \(^{1}S\) lines and the trace-free part of the three \(p\) pairs gives the first and last weights of \eqref{eq:table} and \(2t_5^2 q/3\) in the \(^{1}D\) row, initially with \(q=\omega_3^2\). Removing a \(b_0\) spin leaves a \(b_0,p_3^0\) pair with spin-summed squared weights \(3/2,1/2\) in triplet and singlet. Removing from the other two \(p\) pairs gives the same split times \(t_5^2(\omega_1^2+\omega_2^2)\) in the even triplet and the \(^{1}D\) space. The two orbitals left after such a removal are distinct \(p\)'s, so the spatially symmetric part is trace-free. The different unordered pairs are orthogonal within each projection. The energy slopes follow from the ionic matrix in \cite[Section 4]{essential}. Taking the convex combination gives \eqref{eq:table} for all \(D\).
+
+The denominator in \eqref{eq:W} is bounded below for bounded \(s\) by the triplet contribution, and \eqref{eq:hplus} handles the remaining high intensity. This proves \eqref{eq:joint}. For \(s\to\infty\), \eqref{eq:low} gives \(r\delta_i\|w_i\|/G\to0\) since \(\delta_i r\ge c s\) on every excited level. The axial ground channel bounds \(N/G^2\) below when \(q\ge q_0\). This proves the last assertion.
+\end{proof}
+
+\section{Checks and limitations}
+
+The script \texttt{check\_channels.py} checks the six groups and the spin factors by removing individual spin orbitals in a determinant basis. The six angular polynomials are tested at a determining set of 90 nodes. After multiplication by \(1+3t_4^2\), their dependence on the two amplitude ratios has separate degrees at most two. Use three values of each and the ten vectors determining a homogeneous quadratic form in four orbital amplitudes. The script checks the dipole sign, brackets each square root by integer arithmetic and brackets the logarithm by the series for the inverse hyperbolic tangent after reduction to \([1,2]\). It gives
+\[
+      55224.9550<\sC<55224.9551,\qquad
+        7.3014844239<\tfrac12\log(C_B/(\sC(d/3)^8))<7.3014844240 .
+\]
+
+The finite checks leave the asymptotic estimates to the proof. The asymptotic formulas describe a fixed number of interacting electrons. Proposition~\ref{prop:curv} concerns the curvature of the square root of the density. A scalar Kohn--Sham potential has an additional orbital term, which requires separate control. No inversion of the density or spectral counting hypothesis has been used here.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{fg} G. Friesecke and B. D. Goddard, \emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}. \href{https://arxiv.org/abs/0807.0628}{arXiv:0807.0628}, Theorems 3.1 and 7.1, Tables 2 and 15. \href{https://doi.org/10.1137/080729050}{Journal version}.
+\bibitem{rank} J. Qiu, \emph{The full five-electron ground term}, working preprint, 28 December 2026, Sections 1--3. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/2b01be4fb62c17b6e639444107bec003580bd437/research/2026-12-28/rank}{Pinned source and verification materials}.
+\bibitem{equator} J. Qiu, \emph{Kohn--Sham potentials near an atomic nodal plane}, working preprint, 28 December 2026, Theorem 1. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/5d7dce3145416e1a2fa444ffe6e78e40bbba8686/research/2026-12-28}{Pinned collection of papers and verification materials}.
+\bibitem{boron} J. Qiu, \emph{A one-centre obstruction to Kohn--Sham ensemble representation}, working preprint, 28 December 2026, Sections 4--5. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/5d7dce3145416e1a2fa444ffe6e78e40bbba8686/research/2026-12-28}{Pinned collection of papers and verification materials}.
+\bibitem{essential} J. Qiu, \emph{Ionization thresholds and the hydrogenic limit}, working preprint, 28 December 2026, Theorem 3 and Sections 4--6. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/a6cf1b783e7a22f6596a40e84810db98dc5e9f69/research/2026-12-28/essential}{Pinned source and verification materials}.
+\end{thebibliography}
+\endgroup
+\end{document}

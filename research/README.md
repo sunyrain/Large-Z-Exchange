@@ -56,6 +56,10 @@ At high charge and electron number five, the scalar operator in the zero fractio
 
 At fixed density and minimum kinetic energy, restricting the repulsion search to determinant mixtures costs $\kappa Z+O(1)$ throughout the high-charge five-electron family. The leading coefficients are 0.0091426792 for complex spinors, 0.0091476991 for real spinors and 0.0094665466 for collinear determinants. Every limiting optimizer in the first class is a mixture of an explicit family with opposite circular modes, with a quadratic distance estimate. This refines the two bounds in the pair-density paper. Working paper for mathematical review.
 
+**[Two ionic channels at the equator](2026-12-28/channels/Two-Ionic-Channels-at-the-Equator.pdf)** · [checks](2026-12-28/channels/README.md) · **[Rydberg counting for five-electron atoms](2026-12-28/rydberg/Rydberg-Counting-for-Five-Electron-Atoms.pdf)** · [中文与复算](2026-12-28/rydberg/README.md)
+
+These working papers separate the ionic contributions to the equatorial density and derive a uniform Rydberg counting law. For the spatial operator at high charge the normalized count tends to one in either iterated limit, using upper and lower limits at a shell cutoff. Along paths with $Z\epsilon$ tending to a finite positive constant and a fixed ground-term parameter, the limiting count is strictly smaller. The formulas are asymptotic and await independent mathematical review.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)
