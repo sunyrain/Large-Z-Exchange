@@ -18,6 +18,12 @@
 
 **二步极小态的有序对密度**　[19 页英文工作稿](dual/Dual-Test-for-Ordered-Pairs.pdf) · [中文导读与复算](dual/README.md)。标量势满足指定界、同密度试算矩阵的对偶缺口为 $o(Z^{1/3}(1+\log Z)^2)$ 时，直接得到上述空间分布及总量 17。有限粒子数下，分数占据导致严格正差，无需这些渐近条件。相互作用原子的真实密度尚未验证通过对偶检验。
 
+**中性自洽模型的有序电子对**　[约化 Hartree–Fock](screening/Screening-and-Ordered-Pairs.pdf) · [导读与复算](screening/README.md) · [非径向 Hartree–Dirac](dirac/Nonradial-Hartree-Dirac.pdf) · [导读与复算](dirac/README.md)。两个模型均先取得给定密度，再依次极小化动能与排斥能。在所列前作输入下，紧支 Lipschitz 权重得到 $21\delta_0-4\tau_{\rm TF}$，全空间得到 17。Hartree–Dirac 推导不要求密度具有球对称性。
+
+**锐边界**　[一体绝对积分](strong/Strong-One-Body-Exchange.pdf) · [导读与复算](strong/README.md) · [移动凸集上的实际电子对](sharp/Sharp-Ordered-Pairs.pdf) · [导读与复算](sharp/README.md)。一体绝对误差估计适用于上述两个模型。有序对的凸集结果目前限约化 Hartree–Fock 密度。在随 $Z$ 移动的区域中，核区的 21 按两尺度之间的对数半径均匀分配。
+
+**屏蔽条件的局限**　[共振壳层](resonance/Resonant-Ordered-Pairs.pdf) · [导读与复算](resonance/README.md)。对另行指定的中性外场，有相同一体矩阵的两个动能极小系综，其排斥能可相差 $\Theta(Z\log Z)$。对真实相互作用原子密度的二体结论仍待解决。
+
 ## 先读什么
 
 | 文件 | 用途 |

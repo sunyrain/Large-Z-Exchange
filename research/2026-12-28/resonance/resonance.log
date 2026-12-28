@@ -1,0 +1,16 @@
+Exact one- and two-site occupation probabilities verified for d=3,8.
+Legendre product identities verified using 2576 angular coefficients.
+ m      Z     core    zero   gap/(Z log Z)   uniform/Z        saving/(Z log Z)
+ 2     15       12       6   0.001693302712   0.003894194648   0.000255295895
+ 3     46       38      16   0.003516386472   0.008114635291   0.001396930913
+ 4    103       88      30   0.004410033825   0.010880417212   0.002062449480
+ 5    194      170      48   0.004880770673   0.012650618015   0.002479297886
+ 6    327      292      70   0.005149012392   0.013849457317   0.002757034398
+ 8    751      688     126   0.005412325802   0.015342655379   0.003095196149
+10   1439     1340     198   0.005519529495   0.016223190567   0.003288526800
+12   2455     2312     286   0.005563471054   0.016799014242   0.003411374193
+16   5727     5472     510   0.005578490739   0.017501710196   0.003555860764
+20  11079    10680     798   0.005559770287   0.017912113910   0.003636385159
+24  19023    18448    1150   0.005531903053   0.018180243259   0.003686830715
+Exact radial equations, positivity, level counts and energy differences verified.
+Normalization uses the natural logarithm. Rational data are in resonance.csv.

@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={An absolute exchange comparison for self-consistent atoms},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={One-body exchange and rough spatial tests},
+pdfkeywords={Hartree-Dirac atom, reduced Hartree-Fock, spectral localization, exchange},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\quad\textbar\quad Absolute comparison}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\mcal}{\mathcal M}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calE}{\mathcal E}
+
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\rh}{\mathrm{HD}}
+\newcommand{\an}{\perp}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\cc}{c_{\rm D}}
+\newcommand{\ccp}{a_{\rm D}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Df}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Dp}{d_\Gamma^{\rm pair}}
+\newcommand{\ph}{\varphi}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\bB}{\mathfrak b}
+\newcommand{\D}{\mathsf D}
+\newcommand{\grad}{\nabla}
+\newcommand{\V}{\mathcal V}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\Gamma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Co}{\mathrm{Coul}}
+\newcommand{\w}{\omega}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+
+\noindent{\LARGE\bfseries\color{navy}An absolute exchange comparison\\[2pt]for self-consistent atoms\par}
+\medskip
+\noindent{\large\color{teal}One-body exchange under bounded spatial tests\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working supplement\par}
+\medskip
+
+
+\newcommand{\Qf}{\mathcal Q}
+\newcommand{\Lf}{\mathcal L}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\AAp}{\mathsf A}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\pr}{\partial}
+\newcommand{\ls}{\ell}
+\newcommand{\sz}{\mathfrak s}
+
+\noindent\textbf{Abstract.}
+For the two-spin neutral Hartree--Dirac atom, including the reduced Hartree--Fock endpoint, consider any one-body kinetic minimizer at any minimizing density. We compare its exchange magnitude less the local approximation with the same quantity for the entire negative spectral projection of the neutral Thomas--Fermi Hamiltonian. The integral of the pointwise absolute difference is \(O(Z^{1-\epsilon})\) for some \(\epsilon>0\). Thus the comparison holds for all bounded spatial tests. The proof pairs a single signed reference band with the opposite side of the actual Fermi energy. Three commutators fall on a smooth cutoff, and only the smooth part of the field is differentiated. This avoids any regularity requirement on the test. We use the preceding screening and density estimates and the local reference kernel construction. A sharp-ball consequence uses a separate reference asymptotic. The absolute estimate concerns one-body matrices.
+
+\section{Statement}
+Use Hartree units and the one-body space \(L^2(\R^3,\C^2)\). For \(G\) a positive contraction of finite trace and kinetic energy, write \(n_G(x)=\tr_{\C^2}G(x,x)\) and
+\begin{align}
+ d_G(x)&=\frac12\int\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y-c_x n_G(x)^{4/3},
+                 \qquad c_x=\tfrac34(3/\pi)^{1/3} .\label{eq:def}
+\end{align}
+Both spin indices are summed in the norm. Given any fixed \(\cc\ge0\), take a minimizing density \(n\) of
+\begin{equation}\label{eq:model}
+ \T(-\Delta/2-Z/r)G+\tfrac12 D(n_G,n_G)-\cc\int n_G^{4/3},
+ \qquad 0\le G\le1,\quad\T G=Z ,
+\end{equation}
+where \(Z\) is a positive integer, \(r=|x|\) and \(D(f,g)=\iint f(x)g(y)|x-y|^{-1}\dd x\dd y\). Take any kinetic minimizer \(G\) at \(n\). It too minimizes \eqref{eq:model}. The density-only Dirac functional need not be convex. We make no symmetry or uniqueness assumption on its minimizers. The case \(\cc=0\) gives the direct, or reduced Hartree--Fock, model.
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, verification and typesetting.}
+\clearpage
+
+\head{Neutral reference}
+Write \(h=Z^{-1/3},\ L=1+\log Z,\ a_0=\tfrac12(3\pi/4)^{2/3}\). Use the neutral Thomas--Fermi solution \(u''=u^{3/2}/\sqrt t,\ u(0)=1,\ u(\infty)=0\), with
+\begin{align}
+ \Phi(r)&=(Z/r)u(r/(a_0 h)),\qquad \tau=(2\Phi)^{3/2}/(3\pi^2)
+                              =Z^2\tau_{\tf}(x/h),\notag\\
+ H&=-\Delta/2-\Phi,\qquad Q=\one_{\{H<0\}},\qquad q=n_Q .\label{eq:ref}
+\end{align}
+Then \(\Phi=Z/r-\tau*|\cdot|^{-1}\), \(\int\tau_{\tf}=1\). Use \(Q\) with both spins, without adjusting its trace.
+
+\begin{theorem}[Absolute one-body comparison]\label{th:main}
+There exists \(\eps>0\) such that for all \(G\) as above,
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+              \int_{\R^3}|d_G(x)-d_Q(x)|\dd x\lesssim Z^{1-\eps}.}
+\end{equation}
+The constant is uniform over the minimizing densities, the choices of kinetic minimizer and the allowed fractional fillings at fixed \(\cc\).
+\end{theorem}
+
+In particular the integrated difference tested against any measurable \(w_Z\) of absolute value at most one has the same bound. Either electron may be tested while the other ranges over all space. The absolute value in \eqref{eq:main} comes after integration over the second position and the local subtraction.
+
+\begin{theorem}[Sharp balls]\label{th:sharp}
+Using in addition the sharp-ball reference limit of \cite{spatial}, for every fixed \(a>0\)
+\begin{equation}\label{eq:sharp}
+ \sup_{t\ge a}\left|
+ \frac{108\pi^2}{Z\log Z}\int_{r<th}d_G(x)\dd x
+                 -21+4\int_{|s|<t}\tau_{\tf}(s)\dd s
+                         \right|\longrightarrow0 .
+\end{equation}
+In particular the unweighted value in this normalization tends to \(17\).
+\end{theorem}
+
+\head{Scope}
+Earlier work \cite{spatial} obtains sharp-ball convergence under a small global spectral excess and gives counterexamples for general matrices at its threshold. The larger excess available here suffices because \(G\) fills a local operator. We use no smoothness of \(w_Z\) in the proof. We do not claim an absolute comparison with the limiting point mass. The signed reference itself still requires analysis. The ordered pairs at the second constrained minimum are a separate observable. Their multiplier bound in \cite{hd} does not contain sharp indicators. We make no assumption that the model density is an interacting ground-state density.
+\clearpage
+
+\section{Inputs from the self-consistent problem}\label{sec:inputs}
+Let \(\delta_0>0\) be an exponent in the reference discrepancy \(D(q-\tau,q-\tau)\lesssim Z^{5/3-\delta_0}\) of Fefferman and Seco as recorded in \cite[Eq.~(11)]{bach}. Set
+\[
+ s_0=\min(\delta_0,1/12),\qquad \sigma=s_0/20,\qquad
+ \eps=\sigma/10,\qquad d=Z^{-5/27}.
+\]
+We collect the model results needed for \eqref{eq:main} from \cite{hd}. They are inputs from the preceding working supplement. In particular the absolute comparison is independent of the claimed coefficient in the spatial limit.
+
+\head{Filling, energy and field}
+Write \(k(r)=\min(Z,\sqrt{Z/r},r^{-2})\), and split \(U=(n-\tau)*|\cdot|^{-1}\) into its spherical mean \(U_0\) and its remainder \(U_\an\). For \(\ccp=4\cc/3\), let
+\[
+ H'=H+U-\ccp n^{1/3}+\mu,\quad
+ E=\T H(G-Q),\qquad S_G=Q(1-G)Q+(1-Q)G(1-Q).
+\]
+By Sections 2, 4--6 and 9 of \cite{hd}, we have
+\begin{align}
+ \one_{\{H'<0\}}\le G&\le\one_{\{H'\le0\}},\qquad
+                  0\le\mu\lesssim d^{-4},\label{eq:filling}\\
+ E=\T |H|S_G&\lesssim Z^{5/3-s_0},\qquad
+               \int|\nabla U|^2\lesssim Z^{5/3-s_0},\label{eq:energy}\\
+ \int a|\nabla U|^2&\lesssim B,\qquad
+ a(r)\asymp\min(d,\max(r,h))^{5/2},\qquad B=Z^{5/6},\label{eq:weighted}\\
+ n(x)&\lesssim k(\min(r,d))^3,\qquad \int_{r>d}n\lesssim d^{-3},\label{eq:n}\\
+ |U_\an(x)|&\lesssim Z^{3/10} k(\min(r,d)),\label{eq:perp}\\
+ |U_0(r)|&\lesssim\min\{Z^{5/6-s_0/2}r^{-1/2},\sqrt{B/(a(r)r)}\}.
+ \label{eq:radial}
+\end{align}
+The localized field at \(r>d\) will only be used on fixed enlargements of shells reaching the endpoint. In the reference, \(q\lesssim k^3\) through \(r=1\) and \(q\lesssim r^{-3}\) beyond one, by \cite[Section 3]{hd}.
+
+\head{Density and trace}
+The identity \(S_G=(G-Q)^2+G(1-G)\) gives \((G-Q)^2\le S_G\le1\). Lemma 6 and Proposition 7 of \cite{hd} imply
+\begin{align}
+ \int(1+r/h)^{-4}n_{S_G}&\lesssim Z^{2/3-s_0/2},\label{eq:trace1}\\
+ \int_{r<R}n_{S_G}&\lesssim Z^{2/3}(R/h)^{5/4}
+                           &&(C/Z\le R\le c h),\label{eq:trace2}\\
+ \int\left|n^{4/3}-q^{4/3}
+              -\tfrac43\tau^{1/3}(n-q)\right|
+          &\lesssim Z^{1-\sigma/2} .\label{eq:taylor}
+\end{align}
+The last inequality compares with the classical derivative while keeping the full quantum density \(q\) in the increment. We also use the reference Weyl estimate and density remainder in Section 3 of \cite{hd}, recalled below.
+
+\head{The direct endpoint}
+For \(\cc=0\) the fixed-trace minimizers exist by the reduced theory, for instance \cite[Section 2]{rhf}. The preceding estimates then follow by the same argument in \cite{hd} starting from its linear filling. To specify this use, the direct functional under a trace cap has a unique density by strict convexity of its Coulomb term. This density is radial and saturates the cap at \(Z\), since unfilled nuclear charge gives infinitely many negative levels. Thus the cap and equality infima coincide and all equality minimizers are cap minimizers. In the global comparison of \cite{hd} the error from the local term vanishes. In the weighted comparison its unknown local contribution also vanishes. The diagonal bound uses a smaller attractive part and \(U_\an=0\) by radiality. The shift estimate still uses the lower mass from the spherical average. The trace and density comparisons themselves hold for general matrices under the two energy bounds and the trace cap. No part of the present proof uses strict positivity of \(\cc\) after existence.
+
+\section{One rescaled annulus}\label{sec:scale}
+Let \(\Omega\) be a fixed annulus away from zero. All estimates allow fixed enlargements and subsets of the original annulus. At physical radius \(R=h\lambda\), \(C/Z\le R\le d\), dilate unitarily by \(x=R z\), and put
+\[
+ k_R=k(R),\qquad \ell=(R k_R)^{-1},\qquad
+ K=H/k_R^2=-\ell^2\Delta_z/2-\phi(z),\qquad \phi(z)=\Phi(R|z|)/k_R^2 .
+\]
+The positive function \(\phi\) is bounded above and away from zero with uniform derivative bounds on each enlarged annulus. The fixed lower constant \(C\) in the range of radii is chosen large enough that \(\ell\) stays small. The upper endpoint \(d\) tends to zero. The scaling table is
+\begin{equation}\label{eq:scaling}
+ \begin{array}{c|cccc}
+     & k_R &\ell & R^{-1}\ell^{-2}&\ell E/k_R^2\\
+ \hline
+ \lambda\le1 & (Z/R)^{1/2}& h/\sqrt\lambda & Z & \sqrt\lambda Z^{-5/3} E\\
+ \lambda\ge1 & R^{-2}&R & Z\lambda^{-3} & \lambda^5 Z^{-5/3}E .
+ \end{array}
+\end{equation}
+Write \(P=\one_{\{K<0\}}\), \(G\) for the dilated matrix, \(F=G-P\), and
+\begin{equation}\label{eq:Kprime}
+ K'=H'/k_R^2=K+W,\qquad
+ W(z)=k_R^{-2}\big(U(Rz)-\ccp n(Rz)^{1/3}+\mu\big).
+\end{equation}
+Unless the argument \(Rz\) is indicated, operators in this chart are in dilated coordinates. Thus the density of the dilated \(G\) is \(R^3 n(Rz)\lesssim\ell^{-3}\) locally by \eqref{eq:n}.
+
+\head{Local reference input}
+We recall explicitly the local estimates used from \cite[Section 3]{spatial} and \cite[Section 4]{inner}. Take fixed nested enlarged annuli. For a signed band projection
+\[
+     P_s=\one_{\{s<\pm K\le2s\}},\qquad s\ge\ell ,
+\]
+put \(b_s=\sqrt{s}\) through \(s=1\). Above one take \(b_s=s^{3/4}\) on the positive side, \(b_s=1\) on the negative side. For an initial projection \(P_{\le t}=\one_{\{|K|\le t\}}\), \(\ell\le t\le1\), take \(b_t=\sqrt t\). For points \(z\) in the enlarged chart and a smooth compactly supported cutoff \(\chi\) there,
+\begin{align}
+ \|P_s\delta_z\|+\|\chi P_s\|_2
+    &\lesssim\ell^{-3/2}b_s,\label{eq:evaluation}\\
+ \big\||\,\cdot-z|^{-1/2}P_s\big\|^2
+    &\lesssim\ell^{-1}
+       \begin{cases}L s,&s\le1,\\ \sqrt s,&s\ge1.\end{cases}
+       \label{eq:kernelweight}
+\end{align}
+Here \(\|\cdot\|_2\) on operators denotes the Hilbert--Schmidt norm. An unsubscripted operator norm acts on \(L^2\). Evaluation includes both spin components. The same bounds apply to initial bands with \(s=t\). One may subdivide any band or intersect it with a smaller interval. At \(s=1\) use the low bound on an initial band. For \(t>1\) the initial evaluation and weighted bounds hold with \(b_t=t^{3/4}\) and \(C\sqrt t/\ell\) respectively. In that case the latter follows by evaluation to radius \(\ell/\sqrt t\) and contraction beyond. In the low range \eqref{eq:kernelweight} uses the reference concentration bound \(\|\one_{B(z,r)}P_s\|^2\lesssim sr/\ell\) for \(\ell\le r\le c\), summed on dyadic balls.
+
+A localized symmetric kernel \(J\) and operator \(T\) satisfy
+\begin{align}
+ \ell^2\int_{z\in\Omega}\int_{\R^3}
+       \frac{\|(P-J)(y,z)\|_{\HS}^2}{|y-z|}\dd y\dd z&\lesssim L^3,
+                                                       \label{eq:J}\\
+ T(z,y)&=\ell J(z,y)/|z-y|-c(z)\delta_z(y)I_2,\notag\\
+ c(z)&=\sqrt{2\phi(z)}/\pi\quad(z\in\Omega),\notag\\
+ T&=-\B K+\calE,\qquad \|T\|\lesssim1,\quad
+           \|\B\|+\ell^{-1}\|\calE\|\lesssim L . \label{eq:fact}
+\end{align}
+All three operators in \eqref{eq:fact} have both ends localized on a slightly larger fixed chart. This is the short-distance differential construction of \cite[Sections 8--9]{bridge} in the local coordinates of \cite{spatial}. We allow the weaker logarithmic error in \eqref{eq:J}. Take \(\chi\) supported on a still larger chart with \(0\le\chi\le1\), equal to one on neighborhoods of these supports and of \(\Omega\). In particular \(T\chi=T\). It follows directly from the localized factorization, with the spectral theorem at the input, that
+\begin{align}
+ \|T P_s\|_2&\lesssim \ell^{-3/2}b_s
+           \begin{cases}L s,&s\le1,\\ 1,&s\ge1.\end{cases}
+                        \label{eq:TP}
+\end{align}
+For \(s\le1\), use \(\|\chi K P_s\|_2\le2s\|\chi P_s\|_2\). For higher energies use \(T\chi=T\). The same reasoning applies to initial bands.
+
+\head{Local quantities to be estimated}
+Define
+\begin{align}
+ m&=\ell^2\|\chi F\|_2^2,\notag\\
+ \Qf&=\ell^2\int_{z\in\Omega}\int_{\R^3}
+            \frac{\|F(y,z)\|_{\HS}^2}{|y-z|}\dd y\dd z,\notag\\
+ \Lf&=\ell\sup_{\substack{\supp\psi\subset\Omega\\|\psi|\le1}}
+                                |\T\psi T F| .\label{eq:costs}
+\end{align}
+The tests may be arbitrary bounded measurable real functions. Return briefly to physical variables and write
+\[
+ \Res(x)=n(x)^{4/3}-q(x)^{4/3}-\tfrac43\tau(x)^{1/3}(n(x)-q(x)).
+\]
+Expansion of the kernel square in \eqref{eq:def} gives
+\begin{equation}\label{eq:dual}
+ R\ell^2\int_{R\Omega}|d_G-d_Q+c_x\Res|
+             \le\tfrac12\Qf+C L^{3/2}\sqrt{\Qf}+\Lf .
+\end{equation}
+Indeed \(R^3\tau(Rz)=\ell^{-3}(2\phi)^{3/2}/(3\pi^2)\), so the classical derivative in the scaled density times \(\ell c_x\) is \(c(z)\). The mixed exchange with \(J\) and this subtraction give \(\ell\re\T\psi T F\). The other mixed term costs \(C L^{3/2}\sqrt{\Qf}\) by \eqref{eq:J} and Cauchy--Schwarz. The common scaling of the integrated local and exchange terms is \(R^{-1}\). Take the sign of the physical integrand as test. In particular no derivatives of the sign occur.
+
+\section{A local spectral comparison with opposite fillings}\label{sec:bands}
+We first prove a bound involving only one reference band. The actual operator \(K'\) has a general local field on the enlarged chart,
+\begin{align}
+ W&=W_0+W_1,\qquad W_0\in H^2_{\rm loc},\notag\\
+ \|W\|_\infty+\|W_0\|_\infty+\|\nabla W_0\|_2
+       &\le\ell D,\qquad \|\Delta W_0\|_2\le D,\qquad
+                       \|W_1\|_2\le\ell^2 D .\label{eq:D}
+\end{align}
+All norms here are on a fixed enlargement containing \(\supp\chi\). The letter \(D\) without arguments denotes this nonnegative bound. The case \(W_1\) with no derivative estimates is essential for a local density term. We only use self-adjoint Schrödinger operators as in \eqref{eq:Kprime}, with the ordinary local operator domain on these charts.
+
+\begin{lemma}[One signed band]\label{lem:band}
+Under \eqref{eq:D} suppose that \(G\) fills \(K'\) as in \eqref{eq:filling}, with local diagonal \(O(\ell^{-3})\) in the scaled variable. For a positive \(P_s\) put \(Y=G^{1/2}\), and for a negative \(P_s\) put \(Y=(1-G)^{1/2}\). Then, with \(D_2=D+D^2\),
+\begin{align}
+ \|P_s\chi Y\|_2
+ &\lesssim \ell^{-3/2}\sqrt{s}
+       \left[(\ell/s)^3+D_2(\ell/s)^2\right]
+                           &&(\ell\le s\le1),\label{eq:bandlow}\\
+ \|P_s\chi Y\|_2
+ &\lesssim \ell^{1/2}(\ell+D_2)s^{-3/4} &&(s\ge1).
+                                               \label{eq:bandhigh}
+\end{align}
+For the reference filling \(P\) use \(K'=K\) and \(D=0\). By subtraction the same bounds hold for \(\|P_s\chi F\|_2\).
+\end{lemma}
+
+\begin{proof}
+Put \(B_s=\ell^{-3/2} b_s\), \(p_s=1+\sqrt{s}\). We detail the space and energy localization since the unbounded end of one spectral variable must be retained.
+
+\head{Differentiated reference evaluations}
+On an enlarged chart, for \(0\le j\le3\),
+\begin{equation}\label{eq:deriv}
+       \sup_{\|u\|=1}|(\ell\nabla)^j P_s u(z)|\lesssim B_s p_s^j .
+\end{equation}
+Indeed use a ball of radius \(c\ell/p_s\) and scale to fixed length. The equation there has uniformly smooth bounded coefficients after dividing \(K\) by \(p_s^2\). The functions \((K/p_s^2)^i P_s u\) have local pointwise bound \(C_i B_s\) for every fixed \(i\), by \eqref{eq:evaluation} and the spectral theorem. Iterated interior elliptic estimates and Sobolev embedding give \eqref{eq:deriv}. Equivalently each point evaluation after differentiation has the indicated Hilbert-space norm, up to the fixed spin and component factors. Thus multiplying such an evaluation by an \(L^2\) coefficient gives a Hilbert--Schmidt bound with its \(L^2\) norm.
+
+\head{The separated spectral equation}
+The operator \(Y\) commutes with \(K'\) and is supported on the opposite closed half-line. For a local operator \(B_0\) used below, put \(X=P_s B_0 Y\). Then
+\[
+ K X-X K'=P_s([K,B_0]-B_0 W)Y,\qquad
+ \|X\|_2\le s^{-1}\|P_s([K,B_0]-B_0 W)Y\|_2 .
+\]
+For a positive band integrate the identity after multiplication by \(e^{-tK}\) on the band and \(e^{tK'}\) on the opposite subspace. The product of their norms is at most \(e^{-st}\). For a negative band reverse both signs. This proves the estimate also with continuous spectrum or a zero eigenspace on the right. Only products of the indicated spectral restrictions are used. In particular, for a differential operator \(B_0\), \(P_s B_0\) is defined by taking the adjoint of \(B_0^*P_s\). The identity follows by testing against vectors in the operator domains and integrating by parts on the chart. Such testing requires only \(B_0^*P_s u\) to belong to the domain of \(K'\). This holds by local smoothness of reference vectors and the \(H^2\) regularity of the compactly supported smooth-part multiplier below. One can first truncate the right spectrum and then pass by Hilbert--Schmidt convergence.
+
+\head{Cutoff commutators}
+Put \(C_j=\ad_K^j\chi\), \(j=0,1,2,3\), with \(C_0=\chi\). Each \(C_j\) is \(\ell^j\) times a sum of smooth compactly supported coefficients multiplying \((\ell\partial)^\alpha\), \(|\alpha|\le j\). The coefficient bounds, also for adjoints, are uniform by induction with \(K=-\ell^2\Delta/2-\phi\). Hence
+\[
+ \|P_s C_j\|_2\lesssim B_s(\ell p_s)^j,\qquad
+ \|P_s C_j W\|_2\lesssim B_s(\ell p_s)^j\ell D.
+\]
+In the second inequality all derivatives act to the left, so the bound does not differentiate \(W\). Iterating the spectral equation first at \(j=0\), then for the cutoff terms \(j=1,2\), gives
+\begin{align}
+ \|P_s\chi Y\|_2
+ \lesssim B_s\left[(\ell p_s/s)^3+
+       \ell^2 D p_s/s^2+\ell^3D p_s^2/s^3\right]
+       +s^{-1}\|P_s\chi W Y\|_2 .\label{eq:cutoff}
+\end{align}
+The third summand in brackets is bounded by a constant times the second because \(s\ge\ell\).
+
+\head{A single differentiated field}
+Apply the spectral equation once to the term with \(\chi W_0\). On taking the adjoint in the commutator term, \eqref{eq:deriv} gives
+\[
+ \|P_s[K,\chi W_0]\|_2\lesssim B_s\big(
+       \ell^2\|\Delta(\chi W_0)\|_2+
+                  \ell p_s\|\nabla(\chi W_0)\|_2\big)
+                   \lesssim B_s\ell^2 p_s D .
+\]
+The product \(P_s\chi W_0 W\) costs \(C B_s\ell^2 D^2\). It follows that
+\[
+ s^{-1}\|P_s\chi W_0 Y\|_2
+          \lesssim B_s\ell^2(p_s D+D^2)/s^2 .
+\]
+For \(W_1\), the immediate bound is \(C B_s\ell^2D/s\), including \(s^{-1}\). This suffices for \eqref{eq:bandlow} and for the high negative case, where \(b_s=1\). On the high positive side, instead use the actual density,
+\begin{equation}\label{eq:roughfield}
+ s^{-1}\|P_s\chi W_1 Y\|_2\le
+ s^{-1}\|\chi W_1 G^{1/2}\|_2\lesssim \ell^{1/2}D/s .
+\end{equation}
+As \(b_s=s^{3/4}\) in that case, all remaining terms in \eqref{eq:cutoff} and the \(W_0\) estimate cost at most \(C\ell^{1/2}(\ell+D_2)s^{-3/4}\). This proves \eqref{eq:bandhigh}.
+
+For a positive band, \(P_s\chi F=P_s\chi G-P_s\chi P\). For a negative one, use \(P_s\chi F=P_s\chi(1-P)-P_s\chi(1-G)\). Each term is controlled by the bound just proved by right multiplication with one more contraction. This completes the lemma.
+\end{proof}
+
+\section{Summing bands with a bounded test}\label{sec:summation}
+We give the details for the two uses of Lemma~\ref{lem:band}. All sums are over signed dyadic bands beginning at a specified endpoint, with the band split at one if necessary. Abbreviate
+\[
+ A=Z^{\sigma/4},\qquad D_2=D+D^2 .
+\]
+The letter \(A\) here has no relation to the square root of a radial weight in \cite{hd}.
+
+\begin{proposition}\label{prop:shell}
+Under the local hypotheses of Lemma~\ref{lem:band} the costs in \eqref{eq:costs} obey the following estimates.
+\begin{enumerate}
+ \item If \(D+\sqrt m\lesssim A^{-4}\), then
+ \begin{equation}\label{eq:smallcost}
+      \Lf\lesssim L^2 A^{-3/4},\qquad
+      \sqrt{\Qf}\lesssim\sqrt L A^{-1/2}.
+ \end{equation}
+ \item If \(D\ge1\) and \(\ell D\lesssim1\), then
+ \begin{equation}\label{eq:largecost}
+      m\lesssim D,\qquad \Lf\lesssim L^2 D^2,\qquad
+      \sqrt{\Qf}\lesssim\sqrt L D.
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the linear term expand \(T F=T\chi F\) on reference bands between \(T\) and \(\chi\). This is permitted by trace-norm convergence on the trace-class factor \(\chi F\). For the quadratic term the part of \(F(y,z)\) multiplied by \(1-\chi(y)\), \(z\in\Omega\), costs at most \(C\sqrt m\) in \(\sqrt{\Qf}\), since the two points are then separated and \(F=F^*\). Expand \(\chi F\) on the left in the remaining part and sum norms. The estimates can be applied first with bounded truncated Coulomb weight and finite band sums, then by Hilbert--Schmidt convergence and monotone convergence.
+
+\head{Individual noninitial bands}
+For \(\ell\le s\le1\), the linear term costs at most
+\[
+ \ell\|\psi T P_s\|_2\|P_s\chi F\|_2
+       \lesssim L\big(\ell/s+D_2\big)
+\]
+by \eqref{eq:TP} and \eqref{eq:bandlow}. For the weighted norm apply \eqref{eq:kernelweight} to each column of \(P_s\chi F\) at \(z\) and then integrate its squared norm. This costs
+\[
+ C\ell\sqrt{Ls/\ell}\,\|P_s\chi F\|_2
+             \lesssim\sqrt L\left[(\ell/s)^2+D_2\,\ell/s\right]
+\]
+in \(\sqrt{\Qf}\). Without the weight the bound on \(\ell\|P_s\chi F\|_2\) is
+\(C((\ell/s)^{5/2}+D_2(\ell/s)^{3/2})\).
+
+For \(s\ge1\), the linear cost of a negative band is at most \(C(\ell+D_2)s^{-3/4}\) from \eqref{eq:TP} and \eqref{eq:bandhigh} with \(b_s=1\). For a positive band the direct use of \eqref{eq:TP} would lose summability. Factor \(G\) and \(P\) separately. For \(Y=G^{1/2}\) or \(P\),
+\begin{align}
+ \ell|\T\psi T P_s\chi Y^2|
+ &\le\ell\|Y\psi T P_s\|_2\|P_s\chi Y\|_2
+     \lesssim(\ell+D_2)s^{-3/4} .\label{eq:highlinear}
+\end{align}
+Indeed \(\|Y\psi\|_2\lesssim\ell^{-3/2}\) by the local diagonal and \(\|T\|\lesssim1\). In either sign the weighted norm costs at most \(C\ell(\ell+D_2)s^{-1/2}\) by \eqref{eq:kernelweight} and \eqref{eq:bandhigh}. The unweighted \(\ell\|P_s\chi F\|_2\) is bounded by \(C\ell^{3/2}(\ell+D_2)s^{-3/4}\).
+
+\head{An initial band of width \(\ell\le t\le1\)}
+Put \(m_t^{1/2}=\ell\|P_{\le t}\chi F\|_2\). The two bounds
+\[
+ m_t^{1/2}\lesssim\min\{\sqrt m,\sqrt{t/\ell}\}
+\]
+follow from the definition and from \eqref{eq:evaluation} with \(\|F\|\le1\). By \eqref{eq:TP} and \eqref{eq:kernelweight}, the initial linear and weighted costs are at most \(C L(t/\ell)^{3/2}m_t^{1/2}\) and \(C\sqrt{L t/\ell}\,m_t^{1/2}\). Adding the preceding sums, with at most \(O(L)\) low bands, gives
+\begin{align}
+ \Lf&\lesssim L(t/\ell)^{3/2}m_t^{1/2}
+                  +L\ell/t+ L^2 D_2+\ell ,\label{eq:Lsum}\\
+ \sqrt{\Qf}&\lesssim\sqrt m+\sqrt{L t/\ell}\,m_t^{1/2}
+    +\sqrt L\left[(\ell/t)^2+D_2\,\ell/t\right]+\ell(\ell+D_2),
+                                                      \label{eq:Qsum}\\
+ \sqrt m&\lesssim m_t^{1/2}+(\ell/t)^{5/2}
+               +D_2(\ell/t)^{3/2}+\ell^{3/2}(\ell+D_2).
+                                                      \label{eq:msum}
+\end{align}
+If \(D\ge1,\ \ell D\lesssim1\), take \(t=\min(\ell D,1)\), so \(t/\ell\asymp D\). Equation \eqref{eq:msum} gives \(\sqrt m\lesssim\sqrt D\), and the other two imply \eqref{eq:largecost}. If \(D+\sqrt m\lesssim A^{-4}\) and \(\ell A\le1\), take \(t=\ell A\). This gives the stronger bounds \(C L^2 A^{-1}\) and \(C\sqrt L A^{-2}\) in \eqref{eq:smallcost}.
+
+\head{Initial width above one}
+It remains to cover \(D+\sqrt m\lesssim A^{-4}\) when \(\ell A>1\), including shells a fixed multiple of \(Z^{-1}\) from the nucleus. Now take \(t=A>1\). The initial evaluation and weight bounds, and the high-band sums above \(t\), give
+\begin{align*}
+ \Lf&\lesssim \ell^{-3/2} A^{3/4}\sqrt m
+                           +(\ell+D_2)A^{-3/4},\\
+ \sqrt{\Qf}&\lesssim\sqrt m+\ell^{-1/2} A^{1/4}\sqrt m
+                           +\ell(\ell+D_2) A^{-1/2}.
+\end{align*}
+Use \(\ell^{-1}\le A\) and \(\ell\le1\). These are bounded by \(C A^{-3/4}\) and \(C A^{-1/2}\) respectively. This proves the proposition.
+\end{proof}
+
+\head{Why both high-energy estimates enter}
+In \eqref{eq:roughfield} the actual density bound removes an excessive high positive evaluation from the input of the localized perturbation. In \eqref{eq:highlinear} it removes the analogous factor at the spatial test. Both avoid a sum of constants over infinitely many bands. The test multiplier never enters a commutator.
+
+\section{Verifying the local field bounds}\label{sec:fields}
+Use the splitting in \eqref{eq:D} with
+\begin{align}
+ W_0(z)&=k_R^{-2}\big(U(Rz)+\mu-\ccp\tau(Rz)^{1/3}\big),\notag\\
+ W_1(z)&=-k_R^{-2}\ccp\big(n(Rz)^{1/3}-\tau(Rz)^{1/3}\big).
+ \label{eq:split}
+\end{align}
+The differentiable part only requires two local weak derivatives in \(L^2\). They exist by the Poisson equation and the local density bounds. The analysis never differentiates \(n^{1/3}\).
+
+\begin{lemma}\label{lem:chart}
+On each fixed enlarged chart, \eqref{eq:D} holds with the following choices.
+\begin{align}
+ D+\sqrt m&\lesssim Z^{-\sigma} &&(\lambda\le Z^\sigma),\label{eq:central}\\
+ D&=C\big(1+\lambda^{5/4}+(\mu/Z)\lambda^3\big),\qquad
+             \ell D\lesssim1 &&(1\le\lambda\le d/h).\label{eq:outer}
+\end{align}
+The first choice gives the sharper estimate in the overlap.
+\end{lemma}
+
+\begin{proof}
+\head{Local mass for the first choice}
+By \((G-P)^2\le S_G\) after dilation, \(m\le\ell^2\T\chi S_G\chi\). Through \(\lambda=1\), \eqref{eq:trace1} and \eqref{eq:trace2} imply
+\[
+ m\lesssim\min\{\lambda^{1/4},Z^{-s_0/2}\lambda^{-1}\}
+              \lesssim Z^{-s_0/10}=Z^{-2\sigma}.
+\]
+The first mass estimate applies for \(\lambda\) sufficiently small. At fixed transition radii the weighted one alone suffices. From one to \(Z^\sigma\) the latter gives \(m\lesssim Z^{-s_0/2}\lambda^6\lesssim Z^{-4\sigma}\).
+
+\head{Local density error}
+For \(\lambda\le Z^\sigma\), on enlarged annuli,
+\begin{equation}\label{eq:localdensity}
+ \left\|\frac{n(R\cdot)-\tau(R\cdot)}{k_R^3}\right\|_{L^2}
+       \lesssim\ell .
+\end{equation}
+Here is the deduction from \cite[Section 3, Eqs.~(14)--(15)]{hd}. Put \(e=E/k_R^2\), so \(L\ell e\lesssim1\) by \eqref{eq:energy} and \eqref{eq:scaling}. The Weyl estimate gives the desired bound for \(q-\tau\). The scaled difference \(R^3(n-q)(R\cdot)\) is a sum \(r_0+r_+\) with \(r_+\ge0\),
+\[
+ \ell^4\int|r_0|^2\lesssim 1+L\ell e,\qquad
+               \ell^2\int r_+^{4/3}\lesssim\ell e .
+\]
+Thus \(\ell^3r_0\) has squared \(L^2\) norm \(O(\ell^2)\), and \(\ell^3 r_+\) has \(4/3\) moment \(O(\ell^2)\). Their sum \((n-q)(R\cdot)/k_R^3\) is bounded by \eqref{eq:n} and the reference upper bound. Where the first summand dominates in absolute value use its squared estimate. Elsewhere bound the square of the sum by a constant times the \(4/3\) power of the second. This proves \eqref{eq:localdensity}. For \(\lambda\ge1\) throughout the full range the same norm is \(O(1)\) by the diagonal bounds. Since \(\tau(Rz)/k_R^3\) is bounded below, the identical bounds hold for the cube-root difference divided by \(k_R\). Indeed for \(a\ge0,\ b>0\), \(|a^{1/3}-b^{1/3}|\le b^{-2/3}|a-b|\).
+
+\head{Region through \(\lambda=Z^\sigma\)}
+Use \(k_R^{-1}=\ell R\), \(R\le h Z^\sigma\) and
+\[
+ \|W_1\|_2\lesssim k_R^{-1}\ell=\ell^2 R .
+\]
+The smooth term \(k_R^{-2}\tau(R\cdot)^{1/3}\) and its first two derivatives are \(O(k_R^{-1})\). The undifferentiated nonlinear term satisfies the same size bound. By \eqref{eq:radial} and \eqref{eq:perp},
+\begin{align*}
+ \frac{\|U_0(R\cdot)\|_\infty}{\ell k_R^2}
+       &\lesssim Z^{-s_0/2}\max(1,\lambda^{5/2}),\\
+ \frac{\|U_\an(R\cdot)\|_\infty}{\ell k_R^2}
+       &\lesssim Z^{3/10}R .
+\end{align*}
+The shift contributes at most \(C(\mu/Z)\max(1,\lambda^3)\) to the same ratio. Each is \(O(Z^{-\sigma})\), since \(\sigma\le1/240\) and \(\mu/Z\lesssim Z^{-7/27}\).
+
+By \eqref{eq:energy} and the Poisson equation,
+\begin{align}
+ \frac{\|\nabla_z U(R\cdot)\|_2}{\ell k_R^2}
+    &\lesssim \frac{Z^{5/6-s_0/2}}{\ell k_R^2\sqrt R}
+        \lesssim Z^{-s_0/2}\max(1,\lambda^{5/2}),\notag\\
+ \frac{\|\Delta_z U(R\cdot)\|_2}{k_R^2}
+    &\lesssim R^2 k_R\ell=R .\label{eq:Poisson}
+\end{align}
+The Laplacian estimate uses \eqref{eq:localdensity}. Together these bounds prove \eqref{eq:central}.
+
+\head{The full range from \(\lambda=1\)}
+Now \(\ell=R\), \(k_R^{-1}=R^2\). Use the rough density bound, giving \(\|W_1\|_2\lesssim\ell^2\) and \(\|\Delta_z U(R\cdot)\|_2/k_R^2\lesssim R^2 k_R=1\). For the first derivative and the radial potential, \eqref{eq:weighted} and \eqref{eq:radial} yield
+\[
+ \frac{\|\nabla_z U(R\cdot)\|_2+\|U_0(R\cdot)\|_\infty}{\ell k_R^2}
+ \lesssim\frac{\sqrt{B/(R^{5/2}R)}}{\ell k_R^2}
+               =\lambda^{5/4}.
+\]
+The nonspherical ratio is \(O(Z^{-1/30}\lambda)\), and the shift gives \((\mu/Z)\lambda^3\). These estimates allow \eqref{eq:outer}, including charts reaching fixed multiples of \(d\), since \(a\asymp R^{5/2}\) on their enlargements. Finally \(R\lambda^{5/4}\le d(d/h)^{5/4}=1\), and \(R(\mu/Z)\lambda^3=\mu R^4\lesssim1\).
+\end{proof}
+
+\section{Proof of the absolute estimate}\label{sec:proof}
+We return to physical variables. Cover the region \(C/Z<r<d\) using disjoint dyadic shells, allowing partial shells at endpoints. The full set of second positions was included in \eqref{eq:dual}, so there are no missing cross terms.
+
+\head{The central range}
+When \(\lambda=R/h\le Z^\sigma\), Lemma~\ref{lem:chart} gives \(D+\sqrt m\lesssim A^{-4}\). By \eqref{eq:smallcost} and \eqref{eq:dual}, the cost of a shell is
+\[
+ \int_{R\Omega}|d_G-d_Q+c_x\Res|
+ \lesssim R^{-1}\ell^{-2}L^2 A^{-1/2}
+ \lesssim Z^{1-\sigma/8}L^2 .
+\]
+This includes shells touching the fixed multiple of the nuclear length. The sum is \(O(Z^{1-\sigma/8}L^3)\).
+
+\head{The remaining shells}
+For \(Z^\sigma\le\lambda\le d/h\) use \eqref{eq:outer}, \eqref{eq:largecost} and \eqref{eq:scaling}. This costs at most
+\begin{align*}
+ C Z L^2\lambda^{-3}
+          \big(1+\lambda^{5/4}+(\mu/Z)\lambda^3\big)^2
+  &\lesssim Z L^2\big(\lambda^{-1/2}+(\mu/Z)^2\lambda^3\big).
+\end{align*}
+Both dyadic sums are geometric. Since \((\mu/Z)^2(d/h)^3\lesssim Z^{-2/27}\), the total here is \(O(Z L^2(Z^{-\sigma/2}+Z^{-2/27}))\). The integrated cost of removing \(c_x\Res\) on all shells is \(O(Z^{1-\sigma/2})\) by \eqref{eq:taylor}.
+
+\head{The nuclear ball}
+Let \(S=\{r<C/Z\}\), \(F=G-Q\) now without dilation, and put
+\[
+ I_S(B)=\int_{x\in S}\int_{\R^3}\frac{\|B(y,x)\|_{\HS}^2}{|x-y|}\dd y\dd x .
+\]
+By \eqref{eq:trace2}, \(\int_S n_{S_G}\lesssim Z^{-1/6}\), also with any fixed enlargement. For \(B=G,Q\), use \(\|B(y,x)\|_{\HS}^2\le n_B(x)n_B(y)\) and \(B^2\le B\). The global diagonal bound \(O(Z^3)\) and a split at distance \(Z^{-1}\) give \(I_S(G)+I_S(Q)\lesssim Z\). For \(F\) split at the shorter distance \(s=Z^{-1-1/18}\). On the near side apply the same product bounds to the two terms. On the far side use \(F^2\le S_G\). This yields
+\[
+ I_S(F)\lesssim Z^3 s^2+s^{-1} Z^{-1/6}\lesssim Z^{1-1/9}.
+\]
+Cauchy--Schwarz on the difference of the two kernel squares gives \(O(Z^{1-1/18})\) even with the absolute value inside both integrals. For the local subtraction use \(|n-q|\le n_{S_G}+2\sqrt{q\,n_{S_G}}\) from \cite[Section 8]{hd}. This gives \(\int_S |n-q|\lesssim Z^{-1/12}\). Both cube roots are bounded by \(C Z\), so the local cost is \(O(Z^{1-1/12})\).
+
+\head{The exterior}
+For \(S=\{r>d\}\), split the exchange of \(G\) at distance \(d^2\). On the near side the second density is \(O(d^{-6})\) by \eqref{eq:n} since \(r_y>d/2\). On the far side use \(G^2\le G\). The local term obeys the same bound, giving
+\[
+ I_S(G)+\int_S n^{4/3}\lesssim d^{-2}\int_S n\lesssim d^{-5}.
+\]
+For \(Q\) use shells of radius \(R\) beyond \(d\). Through one, \(q\lesssim R^{-6}\) on fixed enlargements. Split at a sufficiently small multiple of \(R^2\), giving the cost \(C R^{-5}\) per shell, including the local term. Beyond one, \(q\lesssim R^{-3}\). Split instead at \(R/4\), at cost \(C/R\) per dyadic shell. The sum is \(O(d^{-5})=O(Z^{25/27})\).
+
+Combining the four regions and absorbing the logarithms gives \eqref{eq:main} with \(\eps=\sigma/10\). This proves Theorem~\ref{th:main}.
+\hfill\(\square\)
+
+\section{Consequences for the spatial limit}\label{sec:consequence}
+We verify a particle bound on the neutral reference so the result for all large ball radii can be used directly.
+
+\begin{lemma}\label{lem:rank}
+The strictly negative reference projection satisfies
+\[
+                       \T Q\le Z+C Z^{2/3}.
+\]
+\end{lemma}
+\begin{proof}
+The integrated local Weyl error through one is \(O(Z^{2/3})\). Indeed \(|q-\tau|\lesssim Z/r^2\) from \(Z^{-1}\) through \(h\) and \(|q-\tau|\lesssim r^{-5}\) from \(h\) through one. The nuclear ball costs \(O(1)\). Through radius two, the desired upper bound follows using the local reference diagonal.
+
+For \(r>2\), separate a fixed finite set of low angular momenta from the higher ones. In each fixed channel, dropping the positive centrifugal term leaves the Dirichlet half-line operator \(-\partial_r^2/2-\Phi\). Its negative count is bounded by \(2\int_0^\infty r\Phi(r)\dd r\lesssim Z^{2/3}\). Indeed the zero-energy inverse kernel of the free Dirichlet operator is \(2\min(r,s)\) in the increasing resolvent limit. The trace of this kernel between factors \(\sqrt\Phi\) bounds the count by the Birman--Schwinger principle. Use \(\Phi\lesssim\min(Z/r,r^{-4})\) to evaluate the bound. Spin and fixed angular multiplicities only affect the constant.
+
+For angular degree \(l\) sufficiently large, \(l(l+1)/(2r^2)-\Phi\ge 2/r^2\) on \(r>1\). Let \(v(r)=\zeta(r)\min(r,N)\), with \(\zeta\) zero through one and one from two, \(N>2\). For any normalized negative radial eigenfunction \(u_l\) in the reduced measure \(\dd r\), the product rule gives
+\[
+ 2\int_2^N |u_l|^2\dd r
+  \le \tfrac12\int |v'|^2|u_l|^2\dd r
+  \le C\int_1^2 |u_l|^2\dd r+\tfrac12\int_2^N |u_l|^2\dd r .
+\]
+Let \(N\to\infty\), sum with multiplicities and use \(\int_{1<r<2}q\lesssim1\). The high angular part of the exterior mass is therefore bounded independently of \(Z\).
+\end{proof}
+
+\head{Proof of Theorem~\ref{th:sharp}}
+The sharp-ball theorem in \cite[Section 11, Theorem 8]{spatial} applies to the reference \(Q\). Its global spectral excess is zero, and Lemma~\ref{lem:rank} supplies the trace cap for uniformity on \(t\ge a\). For every measurable set \(S\), \eqref{eq:main} gives
+\[
+ \frac{108\pi^2}{Z\log Z}
+     \left|\int_S(d_G-d_Q)\right|\lesssim Z^{-\eps}/\log Z .
+\]
+Thus the reference limit transfers uniformly to the stated range. Each \(d_G,d_Q\) is integrable at fixed \(Z\), so one can also take \(t\to\infty\) in the uniform estimate. This proves Theorem~\ref{th:sharp}.
+\hfill\(\square\)
+
+\head{Other consequences and a boundary}
+For any two minimizing densities of \eqref{eq:model}, their kinetic minimizers have \(L^1\) distance between their defects \(O(Z^{1-\eps})\) by comparison through \(Q\). The same is true across two fixed coefficients \(\cc\). Any bounded reference test, including a moving family of measurable sets, can be transferred at this precision. Convergence for a newly chosen test family still requires its reference asymptotic.
+
+For a successive minimizer with ordered pairs, the difference from its own \(d_G\) additionally contains a counting covariance. The proof above controls no absolute integral of that covariance. In particular \eqref{eq:sharp} is a one-body conclusion. The Lipschitz comparison for actual ordered pairs uses the distinct argument of \cite{hd}.
+
+\section{Finite checks of the spectral argument}\label{sec:check}
+The file \texttt{check\_strong.py} uses exact fractions for the exponent balances and small real symmetric matrices for three identities. The matrices have one scalar block duplicated for spin. They check the proof algebra independently of the continuum analysis.
+
+\head{Opposite signs and a half-filled level}
+On a periodic \(n^3\) grid use a second-difference kinetic matrix, a nonradial trigonometric potential and a diagonal change split into a trigonometric part \(W_0\) and a small discontinuous \(W_1\). Take \(\ell=0.95/n\). Shift the perturbed eigenvalue of index \(\rank P\), with one-based indices and \(P\) in one scalar block, to zero. Fill it to \(1/2\) in each spin block, with all lower levels full. The two-spin particle number is \(2\rank P-1\).
+
+For a reference row of energy \(e_i\) with \(|e_i|>\ell\), take the columns on the opposite closed side of the shifted spectrum, weighted by the corresponding entries of \(Y\) from Lemma~\ref{lem:band}. Write \([B]_{ij}\) for the matrix element with reference vector on the left and perturbed vector on the right. Put \(\Delta_{ij}=e_i-e'_j\). The check is the following expansion of the localized matrix,
+\begin{align*}
+ [\chi]_{ij}
+  &=\Delta_{ij}^{-3}[C_3-C_2 W]_{ij}
+       -\Delta_{ij}^{-2}[C_1 W+[K,\chi W_0]-\chi W_0 W]_{ij}\\
+  &\hspace{10mm} -\Delta_{ij}^{-1}[\chi W_1]_{ij}.
+\end{align*}
+It is tested in both signs, including the same zero column on both sides. The program separately reconstructs \(\chi F\) by the positive and negative subtractions in Lemma~\ref{lem:band} and the direct initial band.
+
+\head{Testing the sign}
+Use a bounded symmetric kernel \((|x-y|^2+(0.55/n)^2)^{-1/2}\) and the finite reference density for the derivative. Take \(J\) to be the reference matrix cut down to the test support at both ends, with \(\chi=1\) on that support. With the sign of the increment after the linear density subtraction, compare the absolute sum with the signed quadratic, mixed and operator-trace terms in \eqref{eq:dual} before taking inequalities.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Grid side & Charge & Positive rows\(^*\) & Negative rows\(^*\) & At zero\(^*\) & Absolute sum\\
+\midrule
+5 & 47  & 2208  & 2040  & 112 & 0.746208\\
+7 & 127 & 16512 & 15960 & 315 & 1.370299\\
+9 & 291 & 81322 & 70664 & 678 & 2.147132\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\footnotesize \(^*\) Counts of tested row--column pairs in one block, classified by the reference row sign or a perturbed zero column. The last count is included in the preceding two.}
+
+Run \texttt{python check\_strong.py} with Python 3.10 or later and NumPy. The relative residuals with denominator at least one must be below \(2\cdot10^{-10}\). Details are written to \texttt{strong.csv}. These are finite algebra checks. The grid potential is prescribed and the dimensions and charges vary. The table has no interpretation as an atomic extrapolation.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{9}
+\setlength\itemsep{3pt}
+\bibitem{hd} J. Qiu, \emph{Spatial exchange for a Hartree--Dirac atom without spherical symmetry}, 28 December 2026 working supplement. Sections 2--9 on existence, local estimates, weighted energy, trace, density and the field. Section 13 on the ordered-pair comparison.
+\bibitem{rhf} J. Qiu, \emph{Screening and ordered pairs in a neutral reduced Hartree--Fock atom}, 28 December 2026 working supplement. Section 2 on the reduced endpoint.
+\bibitem{spatial} J. Qiu, \emph{A spatial limit for atomic exchange and an exterior obstruction}, 28 December 2026, seventh working addendum. Section 3 for local reference estimates and Section 11, Theorem 8, for the additional reference limit.
+\bibitem{inner} J. Qiu, \emph{The inner logarithmic interval for neutral atomic exchange}, 28 December 2026, sixth working addendum. Section 4 on the reference kernel and local differential identity.
+\bibitem{bridge} J. Qiu, \emph{Fixed-density exchange on growing nuclear balls}, 28 December 2026, fourth working addendum. Sections 8--9 on the short-distance kernel construction.
+\bibitem{bach} V. Bach, \emph{Accuracy of mean field approximations for atoms and molecules}, Commun. Math. Phys. \textbf{155}, 295--310 (1993). \href{https://scispace.com/pdf/accuracy-of-mean-field-approximations-for-atoms-and-1fmarh39dr.pdf\#page=3}{Page 297, Eq.~(11)}, recording the Fefferman--Seco estimate for the full strictly negative projection.
+\end{thebibliography}
+\endgroup
+\end{document}

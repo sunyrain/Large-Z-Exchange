@@ -1,0 +1,912 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Sharp spatial tests for ordered pairs in a neutral reduced Hartree-Fock atom},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={The full Fermi level, sharp convex sets and the logarithmic radial profile},
+pdfkeywords={reduced Hartree-Fock, atomic exchange, ordered pairs, semiclassical levels},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\quad\textbar\quad Sharp spatial tests}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calE}{\mathcal E}
+
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\rh}{\mathrm{HD}}
+\newcommand{\Dp}{d_\Gamma^{\rm pair}}
+\newcommand{\ph}{\varphi}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\bB}{\mathfrak b}
+\newcommand{\D}{\mathsf D}
+\newcommand{\G}{\Gamma}
+\newcommand{\w}{\omega}
+
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cC}{\mathfrak C}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Bi}{\operatorname{Bi}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\noindent{\LARGE\bfseries\color{navy}Sharp spatial tests for ordered pairs\\[3pt]in a neutral reduced Hartree--Fock atom\par}
+\medskip
+\noindent{\large\color{teal}The full Fermi level and the logarithmic radial profile\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working supplement\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+Prescribe the density of a neutral reduced Hartree--Fock atom. At this density minimize first the kinetic energy and then the repulsion of a fixed-number ensemble. For every such ensemble we bound the exchange discrepancy between its actual ordered pairs and its own one-body matrix by \(O(Z^{107/108}\log Z)\), uniformly on all convex sets. Only the first spatial position is restricted. We control the rank and the diagonal of the full self-consistent Fermi eigenspace by combining radial quantization with stability of the Thomas--Fermi action curvature. An interface estimate converts the integrated variance inequality into bounds for discontinuous tests. With the preceding one-body and reference results this gives a uniform profile for moving convex sets, including boundaries approaching or passing through the nucleus.
+
+\section{Statement}
+Use Hartree units, two spins, a fixed nucleus of integer charge \(Z\), and
+\[
+        X=Z^{1/3},\qquad h=X^{-1},\qquad L=1+\log Z,\qquad r=|x| .
+\]
+For positive contractions \(G\) on \(L^2(\R^3,\C^2)\) of finite trace and kinetic energy set \(n_G(x)=\tr_{\C^2}G(x,x)\). Let \(n\) be the minimizing density of the direct functional
+\begin{equation}\label{eq:direct}
+ \T(-\Delta/2-Z/r)G+\tfrac12D(n_G,n_G),\qquad
+ 0\le G\le1,\quad \T G=Z,
+\end{equation}
+where \(D(f,g)=\iint f(x)g(y)|x-y|^{-1}\dd x\dd y\). At \(n\) take any antisymmetric \(Z\)-electron ensemble \(\Gamma\) minimizing first the kinetic energy, then \(\sum_{i<j}|x_i-x_j|^{-1}\) in expectation among the kinetic minima. These are constraints on the spin-summed density. No spatial or spin symmetry is imposed on \(\Gamma\).
+
+Let \(\gamma\) be the one-body matrix of \(\Gamma\), and \(p_\Gamma\) its ordered pair density of mass \(Z(Z-1)\). Put \(c_x=\frac34(3/\pi)^{1/3}\). With positive exchange magnitude and local subtraction, use
+\begin{align}
+ \Dp(x)&=\frac12\int\frac{n(x)n(y)-p_\Gamma(x,y)}{|x-y|}\dd y
+                                              -c_x n(x)^{4/3},\notag\\
+ d_G(x)&=\frac12\int\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y
+                                              -c_x n_G(x)^{4/3}. \label{eq:def}
+\end{align}
+Both spin indices are summed in the norm. Denote all convex subsets of \(\R^3\) by \(\cC\). Sets may be unbounded, and null boundaries do not affect any of the integrals.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, verification and typesetting. The result concerns a constrained search at a direct-model density.}
+
+\clearpage
+\begin{theorem}[A sharp comparison for the actual pairs]\label{th:pair}
+Uniformly in the successive minimizers at the density of \eqref{eq:direct},
+\begin{equation}\label{eq:pair}
+  \boxed{\displaystyle\sup_{C\in\cC}
+          \left|\int_C(\Dp-d_\gamma)\right|\lesssim Z^{107/108}L .}
+\end{equation}
+\end{theorem}
+
+\noindent In \eqref{eq:pair} the density, one-body matrix and ordered pair law all come from the same ensemble. The second minimization supplies an integrated sign. No sign is required for the difference on a single ball.
+
+\head{The neutral reference}
+Let \(a_0=\frac12(3\pi/4)^{2/3}\), and let \(\chi\) be the decreasing neutral solution \(\chi''=\chi^{3/2}/\sqrt t,\ \chi(0)=1,\ \chi(\infty)=0\). Set
+\begin{align*}
+ \Phi(r)&=(Z/r)\chi(r/(a_0h)),\qquad
+ \tau=(2\Phi)^{3/2}/(3\pi^2)=Z^2\tau_{\tf}(x/h),\\
+ H&=-\Delta/2-\Phi,\qquad Q=\one_{\{H<0\}},\qquad q=n_Q.
+\end{align*}
+Thus \(\int\tau_{\tf}=1\) and \(\Phi=Z/r-\tau*|\cdot|^{-1}\). For \(Z>1\) define a radial probability measure in Thomas--Fermi coordinates by
+\begin{equation}\label{eq:measure}
+            \dd\nu_Z(z)=
+ \frac{\one_{\{X^{-2}<|z|<1\}}}{8\pi\log X\, |z|^3}\dd z .
+\end{equation}
+Its mass is uniform per logarithmic radius between the nuclear and Thomas--Fermi lengths. For \(d\) any of the defects in \eqref{eq:def} use
+\[
+ \cJ_Z(d,C)=\frac{108\pi^2}{Z\log Z}\int_{h C}d(x)\dd x .
+\]
+\begin{theorem}[Uniform profile]\label{th:profile}
+With the one-body and reference results specified in Section~\ref{sec:profile},
+\begin{equation}\label{eq:profile}
+ \boxed{\displaystyle
+ \sup_{C\in\cC}\left|\cJ_Z(\Dp,C)-21\nu_Z(C)
+                                  +4\int_C\tau_{\tf}(z)\dd z\right|\ \longrightarrow\ 0 .}
+\end{equation}
+The same statement holds for \(d_Q\) and for \(d_G\) at every one-body kinetic minimum for \(n\).
+\end{theorem}
+
+\clearpage
+\head{Examples}
+For centered balls of scaled radius \(t>0\), \(\nu_Z\) gives
+\[
+       \theta_Z(t)=\min\left(1,\max\left(0,
+           \frac{\log(X^2t)}{2\log X}\right)\right).
+\]
+Thus a ball of physical radius \(Z^{-1+\alpha}\) for fixed \(0<\alpha<2/3\) gives limit \(63\alpha/2\). A centered ball of fixed scaled radius gives \(21-4\int_{|z|<t}\tau_{\tf}\). On all space the normalized value tends to \(17\). A half-space through the nucleus gives \(17/2\).
+
+For a fixed convex set \(C\), let \(\omega_0(C)\) be the fraction of directions whose positive rays are in \(C\) for all sufficiently small positive radii. Each ray intersects \(C\) in an interval, possibly empty. Dominated convergence for the logarithmic radial averages gives
+\[
+             \cJ_Z(\Dp,C)\ \longrightarrow\
+                    21\omega_0(C)-4\int_C\tau_{\tf}.
+\]
+For a ball tangent at the origin the first term is \(21/2\), independent of the convention for inclusion of the tangency point. Using \(\nu_Z\) in \eqref{eq:profile} also allows the center and radius to depend arbitrarily on \(Z\).
+
+\head{Scope}
+The direct functional supplies a particular neutral density. The two stages at that density use genuine many-body ensembles. We assume no bound on accidental degeneracy or fractional occupation of a Fermi level. We leave open the case of the interacting atomic ground-state density and the extension to nonradial potentials. Theorem~\ref{th:pair} is independent of the logarithmic reference asymptotic. It does not give the integral of the absolute pair discrepancy. This distinction is important for a signed quantity. A different prescribed screened field in \cite{resonance} exhibits an order \(Z\log Z\) discrepancy even at a successive minimum.
+
+\head{Which estimates suffice for the interface?}
+The last part of the proof is useful also without a radial counting theorem. In the scaled variables of Sections~\ref{sec:cov}--\ref{sec:convex} suppose the integrated variance and the occupied-to-vacant term cost \(O(X^a L)\), and suppose the pointwise fluctuation admits a radial envelope \(\rho\) with
+\[
+       \sum_{j\in\mathbb Z}\sup_{2^j\le t\le2^{j+1}}t^5\rho(t)^2
+                  \lesssim X^{2b}L .
+\]
+If \(2b>a\), the choice of relative boundary width \(\delta=X^{(a-2b)/3}\) in \eqref{eq:smooth} and \eqref{eq:interface} costs \(O(X^{(5a+2b)/6}L)\) in those units. The factor to restore physical energy is \(X\). Thus \(5a+2b<12\) gives a power saving relative to \(Z\). Here the full-level estimates furnish \(a=5/3\), \(b=7/4\). The elementary local bound \(b=2\) alone would not suffice with this value of \(a\).
+\clearpage
+
+\section{Inputs and the complete level}\label{sec:inputs}
+We recall what is used from the direct-model paper \cite{screen}. Minimizers exist, their density \(n\) is unique and radial, and they fill the same scalar Hamiltonian. Write
+\begin{align}
+ U&=(n-\tau)*|\cdot|^{-1},\qquad
+ \ph=\Phi-U=Z/r-n*|\cdot|^{-1},\notag\\
+ K&=-\tfrac12\Delta-\ph+\mu,\qquad
+ P=\one_{\{K<0\}},\qquad M=\one_{\{K=0\}}. \label{eq:K}
+\end{align}
+Here \(-\mu\) is a filling energy. The shift \(\mu\ge0\) is chosen so a minimizer fills \(P\) and has no occupation above \(M\). Every kinetic minimizer at this same density then has matrix \(G=P+\eta,\ 0\le\eta\le M\), by the trace inequality at \(K\). The successive minima are attained. See \cite{screen} for the variational argument and screening estimate. We use only
+\begin{align}
+ 0\le\ph\le Z/r,\qquad |U|\lesssim X k(r),\qquad
+ 0\le\mu\lesssim X^2,\qquad k(r)=\min(Z,\sqrt{Z/r},r^{-2}), \label{eq:U}\\
+ n+n_M+q\lesssim
+  \begin{cases}k^3,&r\le1,\\ r^{-3},&r\ge1,\end{cases}
+ \qquad
+ \int_{|x|>r}n(x)\dd x\lesssim r^{-3}+r^{-1}. \label{eq:diag}
+\end{align}
+These follow before the neutral dilation argument in that paper. The local smooth reference bounds of \cite{spatial} are specified in Section~\ref{sec:local}. The other external spectral input for Theorem~\ref{th:pair} is the curvature theorem of Fefferman and Seco \cite{fs,is}.
+
+\begin{theorem}[Complete self-consistent level]\label{th:level}
+Uniformly in the filling energy, including the threshold case,
+\begin{align}
+ \rank M&\lesssim X^{5/3},\qquad
+ I(M):=\iint\frac{\|M(x,y)\|_{\HS}^2}{|x-y|}\dd x\dd y
+                                     \lesssim X^{8/3}L,\label{eq:rank}\\
+ \sup_{t>0} t^{5/2} h^3 n_M(ht)&\lesssim X^{7/4}. \label{eq:leveldiag}
+\end{align}
+The unoccupied part of the eigenspace is included throughout.
+\end{theorem}
+
+The rank estimate counts angular channels by their radial phase at one common energy. The diagonal estimate requires a count on short runs of channels near each turning point. We first obtain a \(C^2\) approximation of the actual radial field. This regularity will suffice even for quantization near a simple turning point.
+
+\section{A local density bound and the radial field}\label{sec:local}
+On a physical shell \(r\asymp R=ht\) put \(k_R=k(R)\), \(\ell=(R k_R)^{-1}\). Here \(\ell\) denotes the local semiclassical parameter. We use \(l\) for angular momentum. Dilate unitarily by \(x=Ry\) and divide both Hamiltonians by \(k_R^2\), obtaining
+\[
+ H_R=-\ell^2\Delta_y/2-\Phi(R|y|)/k_R^2,\qquad
+ K_R=H_R+W,\qquad W=(U(Ry)+\mu)/k_R^2 .
+\]
+The next calculation is on any fixed enlarged unit annulus. We need it for
+\begin{equation}\label{eq:chart}
+  c X^{-1/2}\le t\le C X^{1/6},\qquad
+  \ell+\|W\|_\infty\lesssim D_t
+   =X^{-1}\begin{cases}t^{-1/2},&t\le1,\\ t^2,&t\ge1 .\end{cases}
+\end{equation}
+This follows from \eqref{eq:U}, since \(k_R=X^2 t^{-1/2}\) through \(t=1\) and \(X^2t^{-2}\) beyond. Constants may depend on the fixed positive \(c,C\). All these small parameters tend to zero. The scaled reference potential is uniformly smooth and strictly negative with absolute value comparable to one.
+
+\begin{lemma}\label{lem:local}
+On the shells of \eqref{eq:chart}, in physical units,
+\begin{equation}\label{eq:local}
+                  |n-\tau|\lesssim k_R^3 D_t L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use a two-sided version of the opposite filling argument of \cite{strong}. The operator norms below act on \(L^2\). Write \(G\) for a filling of \(K_R\) with the prescribed density after dilation, and \(Q\) for the dilated reference projection. Let \(F=G-Q\), and take a smooth spatial cutoff \(\zeta\) equal to one near the evaluation points, supported on a larger chart.
+
+\head{Reference input}
+We use \cite[Section 3]{spatial}, also recorded in \cite[Section 3]{strong}. In physical units \(|q-\tau|\lesssim k_R^3\ell\). In unit coordinates use signed projections
+\(E_b=\one_{\{b<\pm H_R\le2b\}}\), \(b\ge\ell\), and initial projections \(\one_{\{|H_R|\le b\}}\) for \(\ell\le b\le1\). The evaluation norms, including fixed spin factors, have bounds
+\begin{align}
+ \|E_b\delta_y\|&\lesssim\ell^{-3/2}\sqrt b
+                    &&(b\le1,\ \text{also initial}),\notag\\
+ \|E_b\delta_y\|&\lesssim\ell^{-3/2} b^{3/4}
+                    &&(b\ge1,\ \text{positive}),\notag\\
+ \|\one_{\{H_R<-1\}}\delta_y\|&\lesssim\ell^{-3/2}.
+                                                   \label{eq:eval}
+\end{align}
+The last estimate follows already from the reference diagonal. Restrictions to subbands are allowed.
+
+\head{One separated band}
+On a positive band use \(Y=G\) or \(G^{1/2}\), on a negative band \(Y=1-G\). These are contractions supported on the opposite closed half-line of \(K_R\) and commuting with it. Put \(C_j=\operatorname{ad}_{H_R}^j\zeta\), \(j=0,1,2\). By the spectral equation for \(E_b C_j Y\),
+\[
+ \|E_b C_j Y\|\le b^{-1}\big(\|E_b C_{j+1}Y\|+
+                                   \|E_b C_j W Y\|\big),\qquad j=0,1 .
+\]
+Indeed \(H_R(E_b C_jY)-(E_b C_jY)K_R=E_b(C_{j+1}-C_j W)Y\). For a positive band integrate the latter right side multiplied on the left by \(e^{-u H_R}\) on the band and on the right by \(e^{uK_R}\) on the opposite spectrum, over \(u>0\). The norm factor is \(e^{-bu}\). For a negative band reverse both signs. The identities are first tested on the operator domains. Take adjoints of the localized differential operators so that no derivative acts on \(W\). Smooth compactly supported reference vectors so obtained belong to the domain of \(K_R\).
+
+By local elliptic estimates
+\[
+              \|E_b C_j\|\lesssim (\ell(1+\sqrt b))^j .
+\]
+For clarity, the adjoint is \(\ell^j\) times a sum of bounded smooth local coefficients multiplying \((\ell\partial)^\alpha E_b\), \(|\alpha|\le j\). On a larger chart \(H_R E_b\) has norm at most \(2b\), so a cutoff kinetic estimate gives the order-one bound and an interior Laplacian estimate the order-two bound. In particular this costs only operator norms. Apply the spectral equation once at \(b\le1\), and twice on the cutoff at \(b\ge1\). The latter gives
+\[
+  \|E_b\zeta Y\|\lesssim
+       (\ell(1+\sqrt b)/b)^2
+       +\ell(1+\sqrt b)\|W\|_\infty/b^2+\|W\|_\infty/b .
+\]
+In both ranges the result is \(O(D_t/b)\). The same proof with \(W=0\) applies to the reference fillings on the opposite side. Subtract, using \(1-G\) and \(1-Q\) for the negative bands, to obtain
+\begin{equation}\label{eq:op}
+       \|E_b\zeta F\|\lesssim\min(1,D_t/b) .
+\end{equation}
+
+\head{Two endpoints}
+Take the initial band of width \(b_0\asymp D_t\), \(b_0\ge\ell\), then dyadic signed bands up to one, and group all negative energies below \(-1\) as one band marked \(b=1\). For that group \eqref{eq:op} follows by summing the signed estimates geometrically. Let \(S=\one_{\{H_R\le1\}}\). On this part insert the bands on both sides of \(\zeta F\zeta\), using \eqref{eq:op} or its adjoint on the larger band. Initial--initial terms use the contraction bound. Thus
+\[
+ |\langle S\delta_y,\zeta F\zeta S\delta_y\rangle|
+  \lesssim\ell^{-3}\sum_{a,b\le1}\sqrt{ab}
+                   \min(1,D_t/\max(a,b))
+  \lesssim\ell^{-3} D_t L .
+\]
+On the remaining positive bands the estimates for \(Y=G^{1/2}\) give
+\[
+ \sum_{b\ge1}\|G^{1/2}\zeta E_b\delta_y\|
+      \lesssim\ell^{-3/2}D_t\sum_{b\ge1} b^{-1/4}
+      \lesssim\ell^{-3/2}D_t ,
+\]
+with dyadic summation. This holds also for \(Q^{1/2}\). Since \(\|S\delta_y\|\lesssim\ell^{-3/2}\), expanding the two squared norms with these tails adds \(O(\ell^{-3}D_t)\). The evaluation identities can first be used on smooth unit-mass approximations to \(\delta_y\). The bounds are uniform on a smaller chart, and the finite-rank occupied kernels are continuous there. This proves the claim after dilation and the reference Weyl estimate.
+\end{proof}
+
+\head{The logarithmic radial variable}
+Write \(s=\log t\) and set
+\begin{align}
+ f(s)&=2t^2 X^{-4}\Phi(ht)=2t\chi(t/a_0),\qquad
+ g(s)=2t^2 X^{-4}\big(\ph(ht)-\mu\big),\notag\\
+ m(t)&=\min(t,t^{-2}),\qquad H_0=\max f,\qquad H_1=\max g.
+ \label{eq:g}
+\end{align}
+The function \(f\asymp m(t)\) has one nondegenerate maximum, all fixed logarithmic derivatives are \(O(m(t))\), and \(|f'|\asymp m(t)\) on the two tails. To recall the shape calculation of \cite{neutral}, put \(v=t/a_0\), \(p=-v\chi'/\chi,\ y=v^{3/2}\sqrt\chi\). Differentiating in \(s\) gives
+\[
+ p'=p+p^2-y,\qquad y'=(3-p)y/2,\qquad f'/f=1-p.
+\]
+The neutral asymptotics give \(p\to0,3\) at the two ends and \(y\to12\) at infinity. The comparison \(\chi(v)<144v^{-3}\) follows by a positive maximum test and uniqueness at a tangency. Thus \(y<12\) and \(p<3\), since \(p\ge3\) forces further increase. At a zero of \(p'\) we would have \(p''=-y'<0\). The two limiting values of \(p\) exclude such a change, so \(p'>0\). This proves the shape assertions.
+
+By \eqref{eq:U} we have globally
+\begin{equation}\label{eq:c0}
+       -C X^{-1}\min(t^{3/2},1)-C X^{-2}t^2
+          \le g-f\le C X^{-1}\min(t^{3/2},1).
+\end{equation}
+On the range of \eqref{eq:chart} this improves to
+\begin{equation}\label{eq:c2}
+       |(g-f)^{(j)}(s)|\lesssim X^{-1}L\min(t^{3/2},1),
+                                     \qquad 0\le j\le2 .
+\end{equation}
+Indeed away from zero the radial Poisson equations give
+\[
+ (\partial_s^2-3\partial_s+2)(g-f)
+       =8\pi t^4 X^{-6}(n-\tau)(ht).
+\]
+Lemma~\ref{lem:local} bounds the right side by \(C X^{-1}L\min(t^2,1)\). On a length-one interval first bound the derivative at one point by the value bound and then integrate the equation for the derivative. This gives \eqref{eq:c2} with fixed enlargements. The density is continuous on the punctured space. In particular \(g\) is \(C^2\) there in logarithmic coordinates. We need no uniform higher derivatives of \(g\).
+
+\section{Curvature of the perturbed action}\label{sec:action}
+For an angular parameter \(\alpha>0\) define
+\[
+  F(\alpha)=\frac1\pi\int_\R(g-\alpha^2)_+^{1/2}\dd s,\qquad
+  F_0(\alpha)=\frac1\pi\int_\R(f-\alpha^2)_+^{1/2}\dd s.
+\]
+Our curvature input is the computer-assisted theorem of Fefferman and Seco \cite{fs,is},
+\begin{equation}\label{eq:FS}
+                   F_0''(\alpha)\le-c_0<0,\qquad 0<\alpha<\sqrt{H_0}.
+\end{equation}
+Specifically \(F_0\) is \(\sqrt{2a_0}/\pi\) times their action evaluated at \(\alpha/\sqrt{2a_0}\) in Theorem 0.1 of \cite{is}. This is a theorem about the neutral reference only. We prove the transfer of curvature to the actual field.
+
+\begin{lemma}\label{lem:action}
+For the interval
+\begin{equation}\label{eq:good}
+              \alpha\ge X^{-1/6},\qquad D=H_1-\alpha^2\ge X^{-1/2},
+\end{equation}
+the allowed set \(g>\alpha^2\) is a single interval with simple ends. Uniformly there,
+\begin{equation}\label{eq:twist}
+       |F'|\lesssim1,\qquad c\le -F''(\alpha)\lesssim 1/\alpha.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since \(\ph\ge0\) and \eqref{eq:c0} holds everywhere, a maximum near the unique one of \(f\) is the global maximum for large \(X\). More precisely \(|H_1-H_0|\lesssim X^{-1}\). By \eqref{eq:c2} its location \(s_1\) is unique and differs from that of \(f\), say \(s_0\), by \(O(X^{-1}L)\). For the stated parameters \eqref{eq:c0} confines the allowed set to
+\[
+                 c\alpha^2\le t\le C/\alpha .
+\]
+Throughout this enlarged interval \eqref{eq:c2} holds, and its right side is \(o(m(t))\). Thus the tail slopes and the single maximum persist there. This proves the first assertion.
+
+\head{Simple turns}
+Here is the differentiation rule we use. On a monotone branch with level variable \(v=g(s)\), include a smooth cutoff in \(s\), supported where \(g'\ne0\), and put \(H(v)\) equal to that cutoff divided by \(|g'(s)|\) at the inverse point. Extend by zero at cutoff ends. The local action at squared threshold \(z\) is proportional to \(J(z)=\int_z^\infty (v-z)^{1/2}H(v)\dd v\). Its derivatives are
+\[
+ J'(z)=-\tfrac12\int_z^\infty\frac{H(v)}{\sqrt{v-z}}\dd v,\qquad
+ J''(z)=-\tfrac12\int_z^\infty\frac{H'(v)}{\sqrt{v-z}}\dd v .
+\]
+The second formula follows by translating the integration variable. Only levels \(v\ge z\) and an open neighborhood of the lower endpoint are needed. On fixed charts with uniformly simple turns the first two derivatives differ by \(O(\epsilon)\) for fields \(C^2\)-close by \(\epsilon\) to a smooth template with bounded third derivative. Indeed the inverse points and both \(H,H'\) differ by \(O(\epsilon)\), using the template derivatives to compare distinct inverse points. Where the integrand is separated from a turn use ordinary differentiation. These observations handle \(\alpha\) on compact subintervals of \((0,\sqrt{H_0})\).
+
+\head{Small angular momenta}
+For small \(\alpha\) use fixed cutoffs on the two monotone tails, one beyond each outer transition. On the middle region both fields exceed \(\alpha^2\) by a fixed constant. In the tail formulas for \(v\ge\alpha^2\),
+\begin{align*}
+ |H_0^{\rm inv}(v)|&\lesssim v^{-1},\qquad
+ |(H_0^{\rm inv})'(v)|\lesssim v^{-2},\\
+ |H(v)-H_0^{\rm inv}(v)|&\lesssim X^{-1}L v^{-2},\qquad
+ |H'(v)-(H_0^{\rm inv})'(v)|\lesssim X^{-1} L v^{-3}.
+\end{align*}
+Here \(H_0^{\rm inv}\) denotes the cutoff inverse density for \(f\). In fact each slope is comparable to \(v\) there, the two inverse points differ by \(O(X^{-1} L/v)\), and the first three derivatives of \(f\) between them are \(O(v)\). Use \eqref{eq:c2} and the formula for differentiating \(1/|g'|\). All inverse points used lie in the enlarged comparison interval. On the cutoff transitions the same estimates hold with \(v\asymp1\).
+
+Substitute in the formulas for \(J'\) and \(J''\) with \(z=\alpha^2\). In particular
+\[
+ |F_0'|+\alpha |F_0''|\lesssim1,\qquad
+ |F'-F_0'|+\alpha |F''-F_0''|\lesssim X^{-1}L\alpha^{-2}.
+\]
+The error in \(F''\) is \(o(1)\) even at \(\alpha=X^{-1/6}\).
+
+\head{Recenter before comparing close turns}
+Consider now small \(D>0\) from \eqref{eq:good}. Match heights below the two maxima by taking
+\[
+                  \beta^2=\alpha^2+H_0-H_1.
+\]
+At the chosen \(\alpha\) freeze the scale \(\sqrt D\), and set
+\[
+ p_1(y)=\frac{g(s_1+\sqrt D\,y)-\alpha^2}{D},
+ \qquad
+ p_0(y)=\frac{f(s_0+\sqrt D\,y)-\beta^2}{D}.
+\]
+Each chart has two uniformly simple turns at bounded distance from zero and contains its entire allowed region on a fixed interval. Both functions are one at zero with derivative zero. Their second derivatives differ by \(O(X^{-1}L)\) by \eqref{eq:c2} and the bound on the center shift. Integrating twice gives the same bound in \(C^2\). All fixed derivatives of the smooth template \(p_0\) are bounded there.
+
+Vary the squared threshold in each action by the same small increment \(b\), keeping the centers and scale frozen. Each resulting action is \(D\) times the corresponding chart integral with integrand \((p_i-b/D)_+^{1/2}/\pi\). By the simple-turn rule, the first and second derivatives of the difference at \(b=0\) cost \(O(X^{-1}L)\) and \(O(X^{-1}L/D)\), respectively. Consequently
+\[
+ |F'-(F_0\circ\beta)'|\lesssim X^{-1}L,\qquad
+ |F''-(F_0\circ\beta)''|\lesssim X^{-1}L/D=o(1).
+\]
+Near its maximum \(f=H_0-z^2\) in a smooth increasing coordinate. The reference action is the depth times the integral of \(\sqrt{1-u^2}\) times a smooth Jacobian evaluated at the square root of the depth times \(u\), over \([-1,1]\). The odd part cancels, giving bounded first and second derivatives up to the maximum. As \(\beta'=1+O(X^{-1})\), \(\beta''=O(X^{-1})\), \eqref{eq:FS} yields \eqref{eq:twist}. Matching the two maxima avoids a loss of a second power of \(D^{-1}\).
+\end{proof}
+
+\section{Turning points with two derivatives}\label{sec:turn}
+We give the estimates because the regularity in \eqref{eq:c2} is weaker than the uniform smoothness used for the reference in \cite{neutral}. In this section \(q_*\) denotes a small parameter independent of the density notation \(q\).
+
+\begin{lemma}[One simple turn]\label{lem:turn}
+Let \(p\) have bounded \(C^2\) norm on a fixed interval \([-b,b]\), \(p(0)=0,\ p'\ge c>0\). Suppose \(q_*^2 v''+p v=0\), with \(v(-b)>0,\ v'(-b)\ge0\). At \(b\), the direction of
+\[
+               (p^{1/4}v,\ q_*p^{-1/4}v')
+\]
+in the convention \((\sin\theta,\cos\theta)\) has angle
+\[
+ \theta=q_*^{-1}\int_0^b\sqrt{p(u)}\dd u+\pi/4
+                  +O(q_*^{2/3})\pmod {2\pi}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the increasing coordinate
+\[
+ \xi=\operatorname{sgn}(y)
+       \left(\tfrac32\left|\int_0^y\sqrt{|p(u)|}\dd u\right|\right)^{2/3},
+ \qquad D_1=\frac{\dd\xi}{\dd y},\qquad p=\xi D_1^2 .
+\]
+Here \(D_1\asymp1,\ |D_1'|\lesssim1\), and \(|D_1''|\lesssim |y|^{-1}\) for \(y\ne0\), with derivatives in \(y\). Indeed \(p=p'(0)y+O(y^2)\), \(\xi=p'(0)^{1/3}y+O(y^2)\), and \(D_1=p'(0)^{1/3}+O(|y|)\). In \(2D_1'/D_1=p'/p-D_1/\xi\) the simple poles cancel. On differentiating again the double poles cancel, leaving \(O(|y|^{-1})\). In particular \(D_1\) is Lipschitz across zero.
+
+Put \(a=D_1'/(2D_1^2)\). The pair \(W=(D_1^{1/2}v,q_*D_1^{-1/2}v')\) satisfies
+\[
+  \frac{\dd W}{\dd\xi}=
+  \begin{pmatrix}a&q_*^{-1}\\-\xi/q_*&-a\end{pmatrix}W ,
+       \qquad |a|\lesssim1,\quad |\partial_\xi a|\lesssim|\xi|^{-1}
+                       \quad(\xi\ne0).
+\]
+For \(|\xi|\ge q_*^{2/3}\) use instead \(\widetilde W=(W_1,q_*\partial_\xi W_1)\). Then
+\[
+ \widetilde W_2=W_2+q_*a W_1,\qquad
+ \partial_\xi^2 W_1+\xi W_1/q_*^2=(\partial_\xi a+a^2)W_1.
+\]
+We keep the first-order equation for \(W\) throughout the inner interval where an integral of \(|\xi|^{-1}\) would diverge.
+
+\head{Comparison weights}
+A free fundamental matrix has first row
+\[
+ \sqrt\pi\,q_*^{-1/6}
+ \big(\Ai(-\xi/q_*^{2/3}),\ \Bi(-\xi/q_*^{2/3})\big)
+\]
+and second row \(q_*\partial_\xi\) of the first. Its determinant is \(-1\). Put
+\[
+ m_\xi=(|\xi|+q_*^{2/3})^{-1/4},\quad
+ S_\xi=\operatorname{diag}(m_\xi,m_\xi^{-1}),\qquad
+ P_\xi=2(-\xi)_+^{3/2}/(3q_*).
+\]
+By the real Airy estimates \cite{airy}, after left multiplication by \(S_\xi^{-1}\) the columns are bounded by \(C e^{-P_\xi}\) and \(C e^{P_\xi}\). The determinant thus bounds the free propagator from \(\eta\) to \(\xi\ge\eta\), in the two scaled norms, by \(C e^{P_\eta-P_\xi}\).
+
+At the left endpoint \(\xi_-=\xi(-b)<0\), \(\widetilde W_1>0,\ \widetilde W_2\ge-Cq_*\widetilde W_1\). By the Airy expansions there, the first column has positive slope ratio comparable to one and the second a negative one bounded away from zero. The coefficient of the first column is positive. After making it one by rescaling, the absolute coefficient of the second is at most \(C e^{-2P_{\xi_-}}\). This holds also for arbitrarily large positive slope, by solving the two linear equations.
+
+\head{Accumulated error}
+In the scaled norms the added matrix on the outer pieces costs at most
+\(C q_* m_\xi^2/|\xi|\), and on the inner interval at most \(C\). At each change of variables between the two pairs the jump from the identity is bounded by \(C q_*m_\xi^2\) there. The integrated cost, including the two jumps, is bounded by
+\[
+ C\left(q_*\int_{q_*^{2/3}}^{C_0}u^{-3/2}\dd u+q_*^{2/3}\right)
+                      \lesssim q_*^{2/3}.
+\]
+In variation of constants multiply the scaled norm by \(e^{P_\xi}\). The propagator estimate cancels the weights exactly. The free solution with the chosen initial data has uniformly bounded weighted norm, including its second column. Gronwall on the three intervals with the stated jumps gives a change at the right endpoint of \(O(q_*^{2/3})\). There the initial second column is exponentially small. The first column gives the two oscillatory Airy expansions with phase \(2\xi^{3/2}/(3q_*)+\pi/4\) and error \(O(q_*)\). Returning to the displayed direction multiplies the components by \(\xi^{1/4}\) and \(\xi^{-1/4}\), with an additional \(O(q_*)\) correction in the second. This proves the lemma.
+\end{proof}
+
+\head{Propagation inside the allowed interval}
+When \(p>0\), put \(\theta'=\sqrt p\), \(w=p^{1/4}v\). Direct differentiation gives
+\[
+ w_{\theta\theta}+q_*^{-2}w
+     =\left(\frac{p''}{4p^2}-\frac{5(p')^2}{16p^3}\right)w .
+\]
+For \((w,q_*w_\theta)\) the free motion is a rotation. The integrated matrix error is bounded by
+\begin{equation}\label{eq:wkb}
+ Cq_*\int \left(\frac{|p''|}{p^{3/2}}+
+                         \frac{|p'|^2}{p^{5/2}}\right)\dd y .
+\end{equation}
+At each endpoint the second component differs from \(q_*p^{-1/4}v'\) by \(q_*p' w/(4p^{3/2})\). In particular the change in the angle from the free rotation is bounded by \eqref{eq:wkb} and the two endpoint coefficients. The norm grows by at most the exponential of \eqref{eq:wkb}.
+
+\begin{lemma}[A local amplitude bound]\label{lem:amplitude}
+On a fixed interval about zero let \(q_*^2 v''+p v=0\), with \(\int |v|^2\le A\) on the interval and \(p\) uniformly \(C^2\). For \(|p(0)|\ge c>0\) one has \(|v(0)|^2\lesssim A\). The same holds with no derivative bounds when \(p\le0\) on the interval. Near a simple zero, with \(|p'|\ge c\) on the interval,
+\begin{equation}\label{eq:amp}
+                   |v(0)|^2\lesssim A(|p(0)|+q_*^{2/3})^{-1/2}.
+\end{equation}
+All constants allow fixed changes in the interval. In the simple-turn case a sufficiently small \(|p(0)|\) is understood.
+\end{lemma}
+
+\begin{proof}
+For a positive field separated from zero on a smaller interval use a cutoff kinetic test giving \(\int |q_* v'|^2\lesssim A\) there. The energy \(|q_*v'|^2+p|v|^2\) has derivative \(p'|v|^2\), giving the pointwise bound from its mean. In a forbidden interval \(|v|^2\) is convex, so its mean controls the center.
+
+Translate and orient a simple zero with allowed side \(y>0\), keeping fixed margins. On that side start at a fixed interior point with bounded energy and use \eqref{eq:wkb} down to \(y=q_*^{2/3}\). The cost is \(O(1)\), giving \(|v|^2\lesssim Ay^{-1/2}\) and \(|q_*v'|^2\lesssim Ay^{1/2}\). Scaling by \(y=q_*^{2/3}u\) and applying the equation on a bounded \(u\)-interval gives \(|v|^2\lesssim A q_*^{-1/3}\) through the turn. On the forbidden side this bound continues by convexity up to a fixed smaller endpoint, where convexity on a neighborhood gives \(O(A)\). At distance \(a\ge 2q_*^{2/3}\) sufficiently small on this side, \((|v|^2)''\ge ca |v|^2/q_*^2\) on the interval of radius \(a/2\) about the point. Comparison with the constant-coefficient solution with the same upper endpoint values gives \(C A q_*^{-1/3}e^{-c' a^{3/2}/q_*}\lesssim A a^{-1/2}\). The estimates for \(q_*\) bounded away from zero also follow by a direct interior estimate. This proves \eqref{eq:amp}.
+\end{proof}
+
+\section{Counting channels of the actual level}\label{sec:count}
+Write
+\[
+                \alpha_l=(l+1/2)/X,\qquad l=0,1,\ldots .
+\]
+Each angular channel of \(M\) has at most one reduced radial state by the Wronskian and the regular condition at zero. Denote the set of contributing \(l\) by \(\mathcal L\). In spatial units \(x=h z\) the reduced state is \(u_l(t)=t^{1/2}v_l(\log t)\), normalized in \(\dd t\), with \(t=|z|\). Its equation becomes
+\begin{align}
+     v_l''+X^2(g-\alpha_l^2)v_l=0,\qquad
+               \int e^{2s}|v_l(s)|^2\dd s=1. \label{eq:radial}
+\end{align}
+In addition \(v_l\in L^2(\dd s)\) by the radial Hardy inequality at fixed \(Z\). Thus \(\alpha_l^2<H_1\), by convexity of \(|v_l|^2\) if the whole line were forbidden. The spin and angular multiplicity is \(4X\alpha_l\). In particular the rank is finite even if \(\mu=0\).
+
+\begin{lemma}\label{lem:phase}
+Whenever \(l\in\mathcal L\) and \(\alpha=\alpha_l\) satisfies \eqref{eq:good},
+\begin{equation}\label{eq:quant}
+          \dist\left(XF(\alpha),\mathbb Z+\tfrac12\right)
+                          \lesssim X^{-1/3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a real radial solution. In each exterior forbidden interval the solution has one sign and grows in absolute value towards the turn. Indeed a zero or a derivative directed outwards at a point with positive value would contradict square integrability by the differential equation and convexity. Choose the sign separately at each end when computing the direction modulo \(\pi\).
+
+For \(\alpha\) in a fixed compact subinterval of \((0,\sqrt{H_0})\), the two ends are simple on fixed charts. Apply Lemma~\ref{lem:turn} with \(q_*=X^{-1}\) and propagate in the middle by \eqref{eq:wkb} at cost \(O(X^{-1})\). Near the maximum use the two ends of \(p_1\) in the proof of Lemma~\ref{lem:action}. In that chart \(q_*=(XD)^{-1}\le X^{-1/2}\), and the middle cost is \(O(q_*)\).
+
+For small \(\alpha\), each simple end is on one logarithmic tail with \(m(t)\asymp\alpha^2\). Use fixed intervals in \(s\) about each turn and divide the equation by \(X^2\alpha^2\), so \(p=(g-\alpha^2)/\alpha^2\), \(q_*=(X\alpha)^{-1}\le X^{-5/6}\). The bounds required in Lemma~\ref{lem:turn} follow from \eqref{eq:c2} and the tail slopes. In the remaining middle interval \(g-\alpha^2\asymp m(t)\) and both derivatives cost \(O(m(t))\). With \(p=g-\alpha^2,\ q_*=X^{-1}\), the integrated error and the endpoint coefficients in \eqref{eq:wkb} cost at most
+\[
+     C X^{-1}\left(1+\int_{c\alpha^2}^{C/\alpha}
+                        m(t)^{-1/2}\frac{\dd t}{t}\right)
+                    \lesssim (X\alpha)^{-1}.
+\]
+The two components in the angle convention acquire the same positive scalar factor on changing these units.
+
+At a common interior point, the directions from the two ends are proportional when one reverses the derivative in one direction. The sum of the two inward angles therefore belongs to \(\pi\mathbb Z\). The two phase integrals add to \(\pi X F(\alpha)\) and each endpoint contributes \(\pi/4\). All the errors just obtained are \(O(X^{-1/3})\). Only a necessary condition at a single level has been used, without a choice of index at a threshold.
+\end{proof}
+
+\begin{lemma}[Short angular intervals]\label{lem:arc}
+The number of contributing channels in \eqref{eq:good} is \(O(X^{2/3})\). On any subinterval of \eqref{eq:good} with \(\alpha\asymp a\) containing \(N\) angular samples, it is at most
+\begin{equation}\label{eq:arc}
+                 C\left(\frac{N}{aX^{1/3}}+X^{1/3}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(\delta=X^{-1/3}\). For a positive integer \(j\) consider the sampled phase \(\varphi(u)=jX F((u+1/2)/X)\). Its derivative is monotone with \(|\varphi''|\ge cj/X\). The total variation of its derivative is \(O(j)\) on the full interval and \(O(jN/(Xa))\) on the real interval between the first and last of the \(N\) samples, by \eqref{eq:twist}. Write \(V\) for this variation.
+
+For \(j<X/16\) remove the portions where \(\varphi'\) lies within \(\epsilon=\sqrt{j/X}\) of an integer. There are \(O(1+V)\) such intervals each containing \(O(1+\epsilon X/j)\) samples. On each remaining interval the differences of consecutive phase values are monotone and stay within a single gap \([k+\epsilon,k+1-\epsilon]\). Summing the exponentials \(e^{2\pi i\varphi(u)}\) by parts with \((e^{2\pi i w}-1)^{-1}\), of size and total variation \(O(1/\epsilon)\) there, bounds the sum by \(C/\epsilon\). Endpoint losses are at most a fixed number per piece. The full estimate is therefore
+\[
+ C(1+V)\sqrt{X/j}
+   \lesssim
+ \begin{cases}
+      \sqrt{jX}, &\text{full interval},\\
+      \sqrt{X/j}+(N/a)\sqrt{j/X}, &\text{subinterval}.
+ \end{cases}
+\]
+The bounds on the right for \(j\ge X/16\) follow trivially from the number of samples, since \(a\) stays bounded above.
+
+Majorize the arc in \eqref{eq:quant} by a smooth periodized bump about \(1/2\) with Fourier coefficients bounded by \(C\delta(1+|j|\delta)^{-3}\). Its zeroth coefficient costs \(O(N\delta)\). On the subinterval the nonzero terms cost at most
+\[
+           C\left(\sqrt{X\delta}+\frac{N}{a\sqrt{X\delta}}\right).
+\]
+On the full interval they cost \(O(\sqrt{X/\delta})\). This proves both estimates.
+\end{proof}
+
+For \(\alpha_l<X^{-1/6}\) the total multiplicity, even counting every \(l\), is \(O(X^{5/3})\). The top strip \(0<H_1-\alpha_l^2<X^{-1/2}\) has at most \(O(X^{1/2})\) samples of weight \(O(X)\). Multiplying the full count in Lemma~\ref{lem:arc} by \(O(X)\) proves
+\begin{equation}\label{eq:rankdone}
+                 \rank M\lesssim X^{5/3}.
+\end{equation}
+
+\section{Columns of the level and its exchange integral}\label{sec:columns}
+We use two local estimates to supplement the rank bound. All variables in this section are physical unless a dilation is indicated.
+
+\head{An inverse moment}
+Every unit vector \(\psi\) in \(M\) satisfies
+\begin{equation}\label{eq:virial}
+ \int \frac{|\psi(x)|^2}{r}\dd x\lesssim X .
+\end{equation}
+Indeed the virial identity at \(K\psi=0\) gives
+\[
+           \int(2\ph+r\ph')|\psi|^2=2\mu .
+\]
+For example use the infinitesimal dilation field \(x\) with cutoffs inside and outside. Pair its symmetrized first-order operator with the equation and take the real part. The kinetic errors in the end annuli are bounded by a constant times the integral there of \(|\nabla\psi|^2+|\psi|^2/r^2\), which tends to zero by Hardy. The potential term is dominated by \(C Z/r\) since \(-r\ph'\le Z/r\) by Newton's theorem. This proves the identity also at \(\mu=0\). By \eqref{eq:diag}, \(\int n/r\lesssim X^4\), using the mass outside \(h\). Newton's theorem then gives \(2\ph+r\ph'\ge Z/r-C X^4\). Use \eqref{eq:U} and divide by \(Z\) to obtain \eqref{eq:virial}.
+
+\head{A ball mass estimate}
+Set \(d_0=X^{-31/60}\). For \(C/Z\le r_0=|x_0|\le d_0\), let \(k_0=k(r_0)\), \(b=r_0 k_0\). On a fixed ball about \(e=x_0/r_0\) in variables \(y=x/r_0\), the normalized function \(v(y)=r_0^{3/2}\psi(r_0y)\) satisfies
+\[
+ -\Delta v=b^2 W v,\qquad
+ W(y)=2(\ph(r_0|y|)-\mu)/k_0^2,\qquad
+                   c\le W\le C,\quad |\nabla W|\le C .
+\]
+The lower bound uses \(\Phi\asymp k_0^2\) there and \((|U|+\mu)/k_0^2\lesssim X/k_0+X^2/k_0^2=o(1)\) in this range. For the derivative use
+\(-r\ph'=(\int_{|x|>r}n)/r\) with the lesser of \(Z\) and the mass estimate in \eqref{eq:diag}.
+
+For convenience we include the local multiplier proof as in \cite{resonance}. It gives
+\begin{align}
+ \int\frac{|v(y)|^2}{|y-e|}\dd y\lesssim1+\log(2+b),\qquad
+                       |v(e)|^2\lesssim b^2 .\label{eq:ball}
+\end{align}
+For \(b\) bounded and bounded below use the local \(H^2\) estimate. For large \(b\) use a smooth cutoff \(\zeta\) inside the chart, one on a smaller ball, and \(a(y)=\zeta(y)(\delta^2+|y-e|^2)^{1/2}\). A kinetic test on a larger ball bounds \(\int_{\supp\zeta}|\nabla v|^2\) by \(C b^2\). Pairing with \(\nabla a\cdot\nabla v+(\Delta a)v/2\) gives
+\[
+  2\int D^2a(\nabla\bar v,\nabla v)-\tfrac12\int(\Delta^2 a)|v|^2
+                             +b^2\int\nabla a\cdot\nabla W\,|v|^2=0 .
+\]
+On the inner ball \(D^2a\ge0\) and \(-\Delta^2a=15\delta^4(\delta^2+|y-e|^2)^{-7/2}\). For \(\delta\) sufficiently small the Hessian is at least \(c/\delta\) on the ball of radius \(2\delta\). The cutoff terms cost \(O(b^2)\), whence
+\[
+          \int_{B(e,2\delta)}|\nabla v|^2\lesssim b^2\delta.
+\]
+Testing the equation by a squared cutoff between \(\delta\) and \(2\delta\) gives
+\[
+ J(\delta)\le C\delta+C(b\delta)^{-2}J(2\delta),
+         \qquad J(\delta)=\int_{B(e,\delta)}|v|^2 .
+\]
+For \(\delta\ge C_1/b\) take \(C_1\) so large that the second coefficient is at most \(1/4\). Iteration to fixed radius gives \(J(\delta)\lesssim\delta\). An interior estimate after scaling at \(C_1/b\) gives \(|v|^2\lesssim b^2\) on the concentric half ball. The Coulomb weight there costs \(O(1)\), and each dyadic shell up to fixed radius costs \(O(1)\). This proves \eqref{eq:ball}.
+
+\head{Applying the bounds}
+The second bound in \eqref{eq:ball}, by the evaluation norm on \(M\) and two spin components, gives
+\begin{equation}\label{eq:easy}
+         n_M(x_0)\lesssim r_0^{-3}(r_0 k_0)^2 .
+\end{equation}
+The first bound gives \(CL/r_0\) for the physical Coulomb integral of every such unit vector. For \(r_0<C/Z\), use translated Hardy and the bound \(\|\nabla\psi\|_2\lesssim Z\) from \(K\psi=0\) and Hardy, giving \(C Z\lesssim1/r_0\). Apply these bounds to the spin columns \(M(\cdot,x_0)\), of total squared norm \(n_M(x_0)\), then integrate. By \eqref{eq:virial} and \eqref{eq:rankdone} the contribution for \(r_0\le d_0\) is at most \(C L X\rank M\lesssim X^{8/3}L\).
+
+For \(d_0<r_0\le1\) split at distance \(r_0^2/4\). Inside use
+\(\|M(x,x_0)\|_{\HS}^2\le n_M(x)n_M(x_0)\) and \eqref{eq:diag}, outside use the column norm. The cost is at most \(C r_0^{-2} n_M(x_0)\). Beyond one split at \(r_0/4\), giving \(C r_0^{-1}n_M(x_0)\). These regions cost at most \(C(d_0^{-5}+1)\lesssim X^{31/12}\) together. This proves the exchange bound in \eqref{eq:rank}.
+
+\section{A diagonal bound at all radii}\label{sec:diagonal}
+Set
+\[
+ \rho_M(t)=h^3 n_M(ht),\qquad A(t)=t^{5/2}\rho_M(t).
+\]
+For \(t<C X^{-2}\), \eqref{eq:diag} gives \(A(t)\lesssim X^6 t^{5/2}\). From \(C X^{-2}\) through \(X d_0\), \eqref{eq:easy} gives
+\[
+ A(t)\lesssim X^2
+   \begin{cases}t^{1/2}, &t\le1,\\ t^{-5/2}, &t\ge1.\end{cases}
+\]
+Beyond \(X d_0=X^{29/60}\) through \(X\), \eqref{eq:diag} gives \(C X^3 t^{-7/2}\), and after \(X\) it gives \(C t^{-1/2}\). Hence only
+\begin{equation}\label{eq:mid}
+                      X^{-1/2}\le t\le X^{1/10}
+\end{equation}
+remains for \eqref{eq:leveldiag}. The spherical addition formula gives
+\begin{equation}\label{eq:sum}
+ A(t)=\frac{t^{3/2}}{\pi}\sum_{l\in\mathcal L}
+                    X\alpha_l |v_l(\log t)|^2 .
+\end{equation}
+On a fixed interval in \(s\) about \(\log t\), normalization and \eqref{eq:virial} imply
+\[
+           \int_{\rm interval}|v_l|^2\dd s
+                        \lesssim t^{-2}\min(1,t).
+\]
+Indeed \(\int e^s|v_l(s)|^2\dd s\lesssim1\) by \eqref{eq:virial} and \(r=he^s\). We use \(T=t^{-1/2}\min(1,t)\le1\) for the last bound multiplied by \(t^{3/2}\).
+
+\head{Channels with separated turns}
+First take \(D_l=H_1-\alpha_l^2\ge c_0>0\), where \(c_0\) is a small fixed constant. At the observation radius put \(a=\sqrt{m(t)}\). In a fixed logarithmic chart use
+\[
+           p=(g-\alpha_l^2)/a^2,\qquad q_*=(Xa)^{-1}.
+\]
+For \(\alpha_l\gg a\) the chart is forbidden. For \(\alpha_l\lesssim a\) the field has bounded \(C^2\) norm by \eqref{eq:c2}. Unless \(|p(\log t)|\) is sufficiently small, Lemma~\ref{lem:amplitude} and \eqref{eq:rankdone} give a total \(O(T X^{5/3})\) in \eqref{eq:sum}.
+
+In the remaining case \(\alpha_l\asymp a\) and \(|p'|\) is bounded below on a fixed smaller chart. On the tails this is the slope bound, and on compact sets it follows from \(D_l\ge c_0\) and smallness of \(|p|\). Use dyadic bins
+\[
+    u\asymp \max(|p(\log t)|,q_*^{2/3}),
+                   \qquad q_*^{2/3}\lesssim u\lesssim1 .
+\]
+For fixed \(t\) each bin lies in angular intervals with at most \(C Xa u\) samples, since \(Xa u\gtrsim (Xa)^{1/3}\). By \eqref{eq:amp} each contributes at most \(C T Xa u^{-1/2}\) per sample. If \(t\le X^{-1/6}\), use all samples. Summation costs
+\[
+                   C T X^2 a^2=C X^2 t^{3/2}\lesssim X^{7/4}.
+\]
+Elsewhere in \eqref{eq:mid} we have \(a\gtrsim X^{-1/10}\), so all the remaining channels satisfy \eqref{eq:good}. Lemma~\ref{lem:arc} gives \(O(X^{2/3}u+X^{1/3})\) samples in each bin. The geometric sums now cost at most
+\[
+        C T Xa\big[X^{2/3}+X^{1/3}(Xa)^{1/3}\big]\lesssim X^{5/3}.
+\]
+
+\head{Coalescing turns}
+For \(0<D_l<c_0\), outside a fixed compact interval in \(t\) the chart is forbidden and the preceding convexity estimate with the total rank suffices. Inside that compact interval, first consider \(D_l<X^{-1}\). There are \(O(1)\) such \(l\). A cutoff kinetic test in \eqref{eq:radial} uses \(g-\alpha_l^2\le D_l\) to give \(\int |v_l'|^2\lesssim 1+X^2D_l\lesssim X\) locally, by the weighted normalization. One-dimensional Sobolev interpolation gives \(|v_l|^2\lesssim X^{1/2}\), costing \(O(X^{3/2})\) in \eqref{eq:sum}.
+
+For the remaining channels use dyadic depths \(D_l\asymp B\), splitting also at \(X^{-1/2}\). Here the lower endpoint of a depth bin is denoted by \(B\). In the coordinate \(y=(s-s_1)/\sqrt B\), with \(s_1\) the maximum point of \(g\), take
+\[
+ p_l(y)=\frac{g(s_1+\sqrt B\,y)-\alpha_l^2}{B},
+        \qquad q_*=(XB)^{-1}.
+\]
+The chart of fixed sufficiently large size contains both simple turns. The field is uniformly \(C^2\) there, with slopes bounded away from zero near the turns. Its rescaled wave has squared integral \(O(B^{-1/2})\) on this chart. With
+\[
+ u_l^*=\min\left(1,\max\left(\frac{|g(s)-\alpha_l^2|}{B},
+                                              (XB)^{-2/3}\right)\right)
+\]
+we therefore have \(|v_l(s)|^2\lesssim B^{-1/2}(u_l^*)^{-1/2}\) by Lemma~\ref{lem:amplitude}. Outside the chart, still on the given compact interval, use convexity on a forbidden interval of length comparable to \(\sqrt B\) centered at the observation point. Take the chart large enough for this, so the same bound holds.
+
+Bin \(u_l^*\asymp u\) dyadically from \((XB)^{-2/3}\) through one. Each bin has at most \(C XB u\) angular samples since \(\alpha_l\asymp1\). For \(B<X^{-1/2}\), including every sample costs \(C X^2\sqrt B\) on summing in \(u\). For \(B\ge X^{-1/2}\), Lemma~\ref{lem:arc} gives at most \(C(X^{2/3}B u+X^{1/3})\) contributing samples in each bin. Their total at this depth is at most
+\[
+ C X B^{-1/2}\big[X^{2/3} B+X^{1/3}(XB)^{1/3}\big]
+       = C X^{5/3}\big(\sqrt B+B^{-1/6}\big).
+\]
+Summing geometrically in the two depth ranges costs \(O(X^{7/4})\). This proves \eqref{eq:leveldiag}, and hence Theorem~\ref{th:level}. We record also the summable form that follows from the two extreme bounds at the start of the section,
+\begin{equation}\label{eq:summable}
+     \sum_{j\in\mathbb Z}\ \sup_{2^j\le t\le2^{j+1}} A(t)^2
+                                              \lesssim X^{7/2}L.
+\end{equation}
+
+\section{The fluctuations of actual ordered pairs}\label{sec:cov}
+We recall the covariance identity from \cite{screen} to make clear why a test on only one particle can be discontinuous here. In the actual ensemble \(\Gamma\), let \(\gamma=P+\eta\). Since \(P\) is occupied with certainty and the complement of \(P+M\) is empty, remove the filled determinant on \(P\). Purify the remaining ensemble of \(Z-\rank P\) active particles on \(M\), writing \(\Psi\) for the purifying vector. For bounded real spatial multipliers \(A,B\), put
+\begin{align*}
+ T_A&=\left(\mathrm d\Gamma(MAM)-\T\eta A\right)\Psi,\qquad
+ q_M(A)=\T\eta A(M-\eta)A,\\
+ \mathsf D(A,B)&=\iint A(x)B(y)\big[n(x)n(y)-p_\Gamma(x,y)
+                           -\|\gamma(x,y)\|_{\HS}^2\big]\dd x\dd y .
+\end{align*}
+Here \(\mathrm d\Gamma\) denotes the sum of one-body observables on the active sector. With the real part of the Hilbert inner product and real polarization,
+\begin{equation}\label{eq:cov}
+               \mathsf D(A,B)=q_M(A,B)-\re\langle T_A,T_B\rangle .
+\end{equation}
+Indeed the full variance of \(\sum_i A(x_i)\) is \(\int A^2 n+\iint A(x)A(y)(p_\Gamma-nn)\). Expanding in the core, active and empty spaces, the active variance is \(\|T_A\|^2\). The remaining squared norms of moves between these spaces, distinguished by core holes and exterior particles, are
+\[
+     \T P A(M-\eta) A,\qquad
+     \T P A J A,\qquad \T\eta A J A,\qquad J=1-P-M .
+\]
+These follow from the creation and annihilation relations. They sum to \(\T\gamma A(1-\gamma)A-q_M(A)\), proving \eqref{eq:cov}.
+
+For a ball indicator \(F=\one_{B(y,b)}\) put \(\dd\bB=\pi^{-1} b^{-5}\dd y\dd b\). Integrating the volume of intersection of two balls gives
+\[
+ \int F(x)F(z)\dd\bB=|x-z|^{-1},\qquad
+                    \int\|M F M\|_{\HS}^2\dd\bB=I(M).
+\]
+For every real \(|w|\le1\), by \(\eta,M-\eta\le M\) and the spatial kernel formula,
+\begin{equation}\label{eq:q}
+ q_M(wF)\le\|M w F M\|_{\HS}^2\le\|M F M\|_{\HS}^2.
+\end{equation}
+
+\head{The use of the second minimum}
+A determinant mixture with the same matrix \(\gamma\) can be chosen to have repulsion at most \(\tfrac12D(n,n)-\tfrac12 I(\gamma)\). Indeed in a natural orbital basis round two fractional occupations at a time, preserving their sum and moving the pair to the two endpoints with probabilities preserving the mean. Each move reduces their expected product and preserves all other expected pair products conditionally. The integer trace permits completion. Since every direct minus exchange integral of an orbital pair is nonnegative, the claimed upper bound follows. The trial preserves the density and kinetic energy. Thus the given second minimum satisfies \(\int\mathsf D(F,F)\dd\bB\ge0\). In view of \eqref{eq:q} this proves
+\begin{equation}\label{eq:variance}
+               \int\|T_F\|^2\dd\bB\le I(M).
+\end{equation}
+
+\head{The density of the fluctuation}
+Write \(T_A=\int A(x)T(x)\dd x\). This is a finite-dimensional vector density. Each component is a finite sum of products of orbitals, hence belongs to \(L^1\cap L^3\). At a point \(x\) the positive matrix of spin-summed evaluation on \(M\) has trace \(n_M(x)\). Its sum on the active fermions is a positive operator bounded by this trace, since each orbital occurs at most once. Its mean lies in the same interval. Therefore
+\begin{equation}\label{eq:Tpoint}
+                           \|T(x)\|\le n_M(x).
+\end{equation}
+No particle-number factor occurs in this bound.
+
+Pass to the scaled coordinate \(z=x/h\), and put
+\[
+        S(z)=h^3 T(hz),\qquad u=S*|\cdot|^{-1},\qquad
+             \calE=\int\|\nabla u\|^2 .
+\]
+By the ball formula or \(-\Delta u=4\pi S\) and \eqref{eq:variance},
+\begin{equation}\label{eq:energy}
+       \calE=4\pi h\int\|T_F\|^2\dd\bB
+                           \lesssim X^{5/3}L,\qquad
+       \|S(z)\|\le \rho_M(|z|).
+\end{equation}
+All Coulomb integrals are absolutely convergent componentwise by Sobolev duality, and \(u\in\dot H^1\). Integrating \eqref{eq:cov} against the ball measure with \(A=wF,\ B=F\), Cauchy--Schwarz for the \(q_M\) term gives
+\begin{equation}\label{eq:target}
+ 2\left|\int w(\Dp-d_\gamma)\right|\le I(M)+
+ h^{-1}\left|\int w(hz)\re\langle S(z),u(z)\rangle\dd z\right|.
+\end{equation}
+The final integral tests the product after the second variable has been integrated.
+
+\section{Convex interfaces}\label{sec:convex}
+Fix a closed convex set \(C\) with nonempty interior other than the whole space. Closure does not change the integrals, and null or full sets can be treated directly. For a unit vector \(a\) let \(b_C(a)=\sup_{z\in C}a\cdot z\). Put
+\[
+ d_C(z)=\sup_{|a|=1}\big(a\cdot z-b_C(a)\big),\qquad
+ N_\delta=\{z: |d_C(z)|\le\delta |z|\}\quad(0<\delta<1).
+\]
+Infinite support values do not contribute. This convex function is finite and 1-Lipschitz. By the separating hyperplane theorem \(C=\{d_C\le0\}\). Its gradient has norm one almost everywhere. In fact at each differentiability point a maximizing unit vector exists by compactness and lower semicontinuity of \(b_C\), and is the gradient.
+
+\begin{lemma}[Uniform trace estimate]\label{lem:trace}
+Write \(A_b=\{b<|z|<2b\}\), \(A_b^*=\{b/2<|z|<4b\}\). For Hilbert-space valued \(u\in\dot H^1\),
+\begin{align}
+ |N_\delta\cap A_b|&\lesssim \delta b^3,\notag\\
+ \int_{N_\delta\cap A_b}\|u\|^2
+    &\lesssim \delta b^2 E_b,\quad
+ E_b=\int_{A_b^*}(\|\nabla u\|^2+b^{-2}\|u\|^2). \label{eq:trace}
+\end{align}
+The constants are independent of \(C\).
+\end{lemma}
+
+\begin{proof}
+Scale to \(b=1\). At almost every point in the layer at least one of the three partial derivatives of \(d_C\) has absolute value at least \(1/\sqrt3\). Separate according to this coordinate and its sign. On a line parallel to the chosen axis the derivative is monotone. Where it has the indicated sign and magnitude, the length inside \(|d_C|\le2\delta\) is at most \(4\sqrt3\delta\). This proves the volume bound by integration over the other two coordinates. Multiply \(u\) by a smooth cutoff through \(A_1\) supported in \(A_1^*\). On each line use the one-dimensional \(H^1\) bound for the squared supremum of the cutoff function times \(u\), then integrate over the other two coordinates. This proves the second estimate after scaling. Fubini and approximation justify the argument for Sobolev functions.
+\end{proof}
+
+\head{Testing the product}
+Take \(w(hz)=\one_C(z)\) in \eqref{eq:target}. Let \(f_\delta(z)=\zeta(d_C(z)/(\delta |z|))\), where \(0\le\zeta\le1\) is smooth, one through \(-1\) and zero from \(1\) onwards. Off the origin the derivative is bounded by \(C/(\delta |z|)\) on \(N_\delta\), and zero elsewhere. By bounded overlap and Hardy,
+\[
+                  \sum_{b=2^j} E_b\lesssim\calE .
+\]
+In particular the trace bound gives
+\[
+ \int|\nabla f_\delta|^2\|u\|^2\lesssim\delta^{-1}\calE .
+\]
+Thus \(f_\delta u\) is an admissible test against \(-\Delta u\), and
+\begin{equation}\label{eq:smooth}
+ \left|\int f_\delta\re\langle S,u\rangle\right|
+                           \lesssim\delta^{-1/2}\calE .
+\end{equation}
+The product rule in homogeneous \(H^1\) follows also by cutting off at zero and infinity, since \(\|u\|/|z|\in L^2\).
+
+For the remaining difference use \eqref{eq:energy} and \eqref{eq:trace}. Write \(A_b^{\max}=\sup_{b\le t\le2b}A(t)\), with \(A(t)=t^{5/2}\rho_M(t)\) as before. Then
+\begin{align}
+ \int_{N_\delta\cap A_b}\|S\|\,\|u\|
+     &\lesssim b^{-5/2} A_b^{\max}(\delta b^3)^{1/2}
+                              (\delta b^2 E_b)^{1/2}
+          = O(\delta A_b^{\max}\sqrt{E_b}),\notag\\
+ \int_{N_\delta}\|S\|\,\|u\|
+     &\lesssim \delta X^{7/4}\sqrt{L\calE}. \label{eq:interface}
+\end{align}
+The last step uses Cauchy--Schwarz and \eqref{eq:summable}. Choose
+\[
+                        \delta=X^{-11/18}.
+\]
+Both \eqref{eq:smooth} and \eqref{eq:interface} cost \(O(X^{71/36}L)\) in the scaled variables. In \eqref{eq:target} multiply by \(h^{-1}=X\) and add \(O(X^{8/3}L)\). Since \(X^{107/36}=Z^{107/108}\) and dilating preserves the class of convex sets, this is \eqref{eq:pair}.
+\hfill\(\square\)
+
+\section{From the reference to moving convex sets}\label{sec:profile}
+Here we specify the earlier results used in Theorem~\ref{th:profile}. These are separate from the level and variance argument above. In particular the nuclear reference coefficient and the fixed-scale limit retain the review status of the earlier papers.
+
+\head{Comparison and fixed positive radii}
+By \cite[Theorem 1]{strong}, for some \(\epsilon>0\) every kinetic minimizer \(G\) at \(n\) satisfies
+\begin{equation}\label{eq:absolute}
+                       \int |d_G-d_Q|\lesssim Z^{1-\epsilon}.
+\end{equation}
+This applies also to the matrix \(\gamma\) of the given ensemble. Theorem~\ref{th:pair} and \eqref{eq:absolute} reduce Theorem~\ref{th:profile} to \(Q\). Put
+\[
+      J_Z(t)=\cJ_Z(d_Q,B(0,t)),\qquad
+                   T_0(t)=\int_{|z|<t}\tau_{\tf}(z)\dd z.
+\]
+The sharp-ball reference result \cite[Section 11, Theorem 8]{spatial}, with the trace cap for \(Q\) as in \cite{strong}, gives
+\begin{equation}\label{eq:fixed}
+   \sup_{t\ge a}|J_Z(t)-21+4T_0(t)|\longrightarrow0
+                           \quad\text{for every fixed }a>0.
+\end{equation}
+We seek uniformity down to zero after replacing \(21\) by \(21\theta_Z(t)\).
+
+\head{Nuclear coordinates}
+Write \(D=X^2 t\), the radius in units \(1/Z\). Dividing the physical defect integral by \(Z\) gives the corresponding integral in those units. For the pure Coulomb projection \(\Pi=\one_{\{-\Delta/2-1/r<0\}}\) in nuclear coordinates we use \cite{point},
+\begin{equation}\label{eq:pure}
+ \int_{|x|<D}d_\Pi=\frac7{24\pi^2}\log D+O(1)\quad(D\ge1),\qquad
+ |d_\Pi(x)|\lesssim |x|^{-3}\quad(|x|\ge1),
+\end{equation}
+and bounded absolute integral for \(D\le1\). For \(D\le 4 Z^{2/5}\) the absolute comparison in \cite[Theorem 1, case S]{transfer} costs \(O(Z^{-1/15}L^3)\) on that whole ball, for large \(Z\). The neutral shift in nuclear coordinates is uniformly \(O(Z^{-2/3})\), with H\"older constant \(O(Z^{-1})\) of order \(1/2\), as checked in \cite[Section 4]{spatial}. Consequently \(J_Z(t)=21\theta_Z(t)+o(1)\) uniformly in this range. The factor is \(108\pi^2\cdot 7/(24\pi^2)=63/2\) times \(\log D/\log Z\) when \(D\ge1\).
+
+\head{The larger inner radii}
+Fix \(B_*\) sufficiently large as in \cite[Section 4]{spatial}, put \(\lambda_*=L^{-B_*}\), and choose a smooth radial cutoff one through radius one and zero from two onwards. For \(Z^{2/5}\le D\le X^2\lambda_*\) the cutoff at \(D\) has the integral in \eqref{eq:pure} up to \(O(1)\) also for the scaled reference \(Q\). Here is the input for this uniformity. On nuclear annuli from \(Z^{2/5}\) through \(4X^2\lambda_*\), \cite[Section 4]{spatial} applies the smooth-field calculation of \cite[Sections 5--9]{inner} to the neutral reference. Its error for a uniformly Lipschitz test in the coordinates of the individual annulus is \(O(L^{-6})\) in units of \(Z\). The observation cutoff after smooth dyadic partition has such a bound independently of \(D\), since contributing radii are at most a fixed multiple of \(D\). Summing \(O(L)\) terms and using the initial ball comparison proves the assertion. A smooth cutoff in \eqref{eq:pure} costs \(O(1)\) by the pointwise bound.
+
+\head{Making just the last boundary sharp}
+For \(Z^{-4/15}\le\lambda\le\lambda_*\) we claim
+\begin{equation}\label{eq:end}
+           Z^{-1}\int_{h\lambda<|x|<2h\lambda}|d_Q(x)|\dd x=o(L)
+                         \quad\text{uniformly}.
+\end{equation}
+We detail the choice of parameters. In the near-diagonal comparison of \cite[Section 7]{inner}, as used for the intermediate interval in \cite[Section 4]{spatial}, take
+\[
+             M_*=L^{b_*},\qquad a_*=M_*^{-4},
+                 \qquad h_*=(X^2\lambda)^{-1/2}
+\]
+for the propagation parameter, distance split and annular semiclassical parameter. Choose \(b_*>0\) sufficiently small after \(B_*\). The annular potential is \(-\chi(\lambda |z|/a_0)/|z|\). Its difference from \(-1/|z|\) satisfies the small-radius bounds of the smooth-field comparison with size \(O(\lambda)\). On the enlarged regions all required smallness conditions are of the form \(\lambda M_*^C\ll1\) or \(h_*^\eta M_*^C\ll1\) for finitely many fixed \(C,\eta>0\). Here \(\lambda\le L^{-B_*}\), \(h_*\le Z^{-1/5}\). Decrease \(b_*\) once to meet these conditions and require \(8 b_*<1\). The field stays in its small-radius range through distances \(O(M_*)\), and the comparison radius for the window \(h_*/M_*\) is of order \(M_*^{2/3}\) in the same chart. The radial Coulomb window applies there as in \cite{spatial}.
+
+The absolute near-diagonal bounds of \cite[Lemmas 5 and 6]{inner} now give an integrated annular error relative to the pure Coulomb near expression of at most
+\[
+     C\big[L M_*^{-1/2}+\lambda(L+a_*^{-2})+ h_* M_*^C\big]
+\]
+in units of \(Z\), including the local subtraction. On the separated part for either projection use \(C a_*^{-2}\), as in \cite[Section 4]{spatial}. Specifically the short-time kernel on the chart has bound \(C h_*^{-3}(1+d/h_*)^{-2}\) up to fixed separation \(d\), and short-time localization beyond. Its squared integral against \(1/d\) from \(d\gtrsim a_*\), multiplied by \(h_*^2\), costs \(O(a_*^{-2})\). The sharp spectral remainder has integrated squared row bound \(O(h_*^{-2})\), costing \(O(a_*^{-1})\) in these units. The full Coulomb defect on the annulus costs \(O(1)\) by \eqref{eq:pure}. Thus all the errors are \(o(L)\), proving \eqref{eq:end}. This estimate is used on just the annulus containing the transition of the observation cutoff. Summing it over the full logarithmic interval would be insufficient.
+
+\head{The transition and the full radial formula}
+Since \(t\le\lambda_*\) implies \(T_0(t)=o(1)\), we have proved the desired formula uniformly through \(\lambda_*\). For \(\lambda_*\le t\le a\), the absolute transition bound of \cite[Section 4]{spatial}, with a small fixed \(\gamma_0>0\) such that \(8\gamma_0 B_*<1\), is
+\[
+  Z^{-1}\int_{h t<|x|<2h t}|d_Q(x)|\dd x
+                  \lesssim t^{-8\gamma_0}+L t^{\gamma_0/2}.
+\]
+Summing from \(\lambda_*\) to any sufficiently small fixed \(a\) and dividing by \(\log Z\) costs \(O(L^{8\gamma_0 B_*-1}+a^{\gamma_0/2})\). In this interval \(|1-\theta_Z|\lesssim (\log L)/\log Z\) and \(T_0(t)\le T_0(a)\). On \(t\ge a\) use \eqref{eq:fixed} and \(\theta_Z\to1\) uniformly there. First let \(Z\to\infty\) and then \(a\downarrow0\), obtaining
+\begin{equation}\label{eq:all}
+        \sup_{0<t<\infty}|J_Z(t)-21\theta_Z(t)+4T_0(t)|\longrightarrow0 .
+\end{equation}
+
+\head{From radii to sets}
+Each of the three measures in \eqref{eq:all} is radial in the scaled coordinates. They are absolutely continuous with finite total variation at each fixed \(Z\). For every direction the intersection of its ray with \(C\) is an interval. The error for the three radial masses on any interval is bounded in absolute value by twice the supremum in \eqref{eq:all}, also with endpoint zero or infinity. Integrate over directions with probability surface measure. This proves \eqref{eq:profile} for \(Q\). Using \eqref{eq:absolute} and Theorem~\ref{th:pair} gives the remaining assertions.
+\hfill\(\square\)
+
+\head{Other sharp tests}
+The same normalized profile holds for any union of a fixed number of convex sets by inclusion--exclusion. More generally it holds uniformly for any family of real tests representable as integrals of convex indicators against signed finite measures of uniformly bounded total variation, with joint measurability understood. Indeed Fubini applies to each of the absolutely integrable defects at fixed \(Z\), and the errors are controlled by the supremum in \eqref{eq:profile}. The same argument gives the explicit power bound \eqref{eq:pair} for the pair comparison. For example one may use bounded nonnegative functions whose superlevel sets are convex, by integration over the level variable.
+
+The reference step alone applies to sets meeting almost every ray in a uniformly bounded number of intervals. The pair estimate also uses a bound on the thickness of sections in the coordinate directions. A bound only on the number of radial intervals leaves that step open.
+
+\clearpage
+\section{Independent finite checks}\label{sec:num}
+Run \texttt{python check\_sharp.py} with Python 3.10 or newer, NumPy and SciPy. No input files are required. Exact rational arithmetic checks the exponents in the angular splits and the interface balance. A second check integrates 21 half-space masses of \(\nu_Z\). For example, set \(a=X^{-2}\), \(d\ge0\), \(b=\min(1,\max(a,d))\). The mass of \(z_1<d\) is
+\[
+ \frac{\log(b/a)+\tfrac12[\log(1/b)+d(1/b-1)]}{\log(1/a)}.
+\]
+Indeed an angular cap at radius \(t>d\) has fraction \((1+d/t)/2\). This checks the moving radial normalization, including the value \(1/2\) at \(d=0\).
+
+\head{Checking the phases}
+We compare three prescribed fields in the logarithmic coordinate \(s\),
+\[
+       \operatorname{sech}^2 s,\qquad
+       f(s),\qquad
+       f(s)\left[1+X^{-1}\big(0.3+|\tanh(s-0.15)|^{5/2}\big)\right].
+\]
+Here \(\operatorname{sech} s=1/\cosh s\), and \(f\) is the neutral chart of \eqref{eq:g}. The last field has two continuous derivatives and a singular third derivative. These are tests of radial quantization. We do not identify the last field with a self-consistent one. For the first field \(F(\alpha)=1-\alpha\), by a direct change of variable or differentiation of the action. The exact negative eigenvalues of \(-X^{-2}\partial_s^2-\operatorname{sech}^2 s\) are \(-\alpha_n^2\), where \(X\alpha_n=(\sqrt{1+4X^2}-1)/2-n>0\), by the one-dimensional factorization used in \cite{resonance}. The vanishing curvature makes this a useful check separate from the angular count.
+
+For the neutral chart we solve the two first-order equations in Section~\ref{sec:local} using \((\log(y/12),p)\) in the logarithm of the Thomas--Fermi argument, imposing the endpoint approximations at \(-30,24\). For each field \(g\) choose three indices, numbered from zero, by rounding \(X F(\alpha)\) down at
+\[
+  \alpha=1.05X^{-1/6},\quad 0.77\sqrt{\max g},\quad
+                     \sqrt{\max g-1.2 X^{-1/2}} .
+\]
+Compute eigenvalues \(-\alpha_n^2\) of the radial operator \(-X^{-2}\partial_s^2-g\) on \([-10,10]\) with Dirichlet endpoints by centered second differences. Use three meshes of spacing \(1/(jX)\), \(j=10,20,40\), and extrapolate the squared parameters twice in the squared step. Only positive \(\alpha_n\) occur in the table. These are continuous angular parameters, without imposing integer angular momenta.
+
+The table reports the maximum absolute value of \(X F(\alpha_n)-n-1/2\) over the three indices of each field. It also gives the largest change in the phase between the finer first extrapolation and the second extrapolation across all three fields. We use the sine substitution between the two turning points and compare Gauss--Legendre rules of orders 256 and 512 for the action.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ \(X\) & \(\operatorname{sech}^2\)& Neutral & \(C^2\) perturbation & Grid change\\
+\midrule
+48  & \(2.6041\cdot10^{-3}\)& \(1.5498\cdot10^{-3}\)&\(1.5523\cdot10^{-3}\)&\(2.6010\cdot10^{-8}\)\\
+96  & \(1.3021\cdot10^{-3}\)& \(8.0782\cdot10^{-4}\)&\(8.0808\cdot10^{-4}\)&\(7.8060\cdot10^{-8}\)\\
+192 & \(6.5104\cdot10^{-4}\)& \(4.1970\cdot10^{-4}\)&\(4.2049\cdot10^{-4}\)&\(2.1796\cdot10^{-7}\)\\
+384 & \(3.2552\cdot10^{-4}\)& \(2.1855\cdot10^{-4}\)&\(2.1870\cdot10^{-4}\)&\(5.7245\cdot10^{-7}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across the 36 tests the phase change under quadrature refinement was below \(6\cdot10^{-8}\), and the analytic checks for \(\alpha_n\) in the first field agreed to \(2\cdot10^{-12}\). The file \texttt{sharp.csv} also gives numerical second differences of the action, using a step of one percent of the distance to the nearer endpoint of the angular interval and half that step, with 1024 quadrature nodes and one extrapolation. The last column compares 512 and 1024 nodes at the larger step. These calculations are diagnostics of normalizations and limiting regimes. They provide no directed error bounds and do not verify the curvature theorem, the atomic self-consistency estimates or an exchange coefficient.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength\itemsep{3pt}
+\bibitem{screen} J. Qiu, \emph{Screening and ordered pairs in a neutral reduced Hartree--Fock atom}, 28 December 2026 working supplement, Sections 2--7 and 10.
+\bibitem{strong} J. Qiu, \emph{An absolute exchange comparison for self-consistent atoms}, 28 December 2026 working supplement. Theorem 1 and the local estimates in Sections 3--4.
+\bibitem{spatial} J. Qiu, \emph{A spatial limit for atomic exchange and an exterior obstruction}, 28 December 2026 working addendum, Sections 3--4 and 11. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/57088b57601695e7e08c03d9dc5cf589c2feab9f/research/2026-12-28/spatial}{Research source and checks}.
+\bibitem{neutral} J. Qiu, \emph{The sharp spectral scale for neutral one-body exchange}, 28 December 2026 working supplement, Sections 2--5. Shape, quantization and counting for the unperturbed radial reference.
+\bibitem{fs} C. Fefferman and L. Seco, \emph{Aperiodicity of the Hamiltonian flow in the Thomas--Fermi potential}, Rev. Mat. Iberoam. \textbf{9}, 409--551 (1993). \href{https://doi.org/10.4171/RMI/142}{Published curvature analysis}.
+\bibitem{is} C. L. Fefferman and L. A. Seco, \emph{Interval arithmetic in quantum mechanics}, \href{https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/seco4.pdf}{survey, pp.~1--2, Theorem 0.1}. We use the published curvature bound, without rechecking the interval computation.
+\bibitem{airy} NIST Digital Library of Mathematical Functions, Airy functions, \href{https://dlmf.nist.gov/9.7}{Section 9.7}, real asymptotic expansions.
+\bibitem{resonance} J. Qiu, \emph{An order \(Z\log Z\) discrepancy for screened atoms}, 28 December 2026 working supplement. A non-self-consistent example and local multiplier estimates.
+\bibitem{point} J. Qiu, \emph{Pointwise exchange of the filled Coulomb spectrum}, 28 December 2026 working addendum. The pure Coulomb calculation.
+\bibitem{transfer} J. Qiu, \emph{Fermi-surface cancellation on growing nuclear shells}, 28 December 2026 working addendum. Theorem 1 for scalar potentials.
+\bibitem{inner} J. Qiu, \emph{The inner logarithmic interval for neutral atomic exchange}, 28 December 2026 working addendum. Sections 5--9 for the smooth-field and near-diagonal comparisons.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,20 @@
+Exact coefficient checks
+t upper bound 4961/4760 Hardy margins 277/8000 13/250
+cutoff exponent in h 39/79 outer gain in Z 1/237 shift exponent in Z 52/79
+NumPy 1.26.4 SciPy 1.13.1
+Fixed trace in a Dirichlet box. Numerical shifts may be negative.
+Z    max ratio    bulk ratio   delta grid    delta box     shift (20)   shift (40)
+ 17     0.344203    0.0721582   1.2725e-02   1.7712e-03     0.059378     0.059397
+ 18     0.388543    0.0710742   2.7019e-06   6.2241e-06     0.082227     0.082222
+ 53      0.23873    0.0776358   9.5357e-03   1.1167e-03     0.049276     0.049326
+ 54     0.269786    0.0855303   6.9311e-06   1.0094e-04      0.06542     0.065477
+117     0.184663    0.0837572   7.7393e-03   8.1602e-04     0.043385     0.043433
+118     0.189597    0.0916308   9.3540e-06   1.0088e-04     0.056496     0.056481
+248     0.201017    0.0788733   4.2250e-04   2.9350e-02    -0.012657   -0.0036915
+500     0.111638    0.0144569   5.2223e-03   4.6107e-04     -0.01359  -0.00042474
+max absolute errors over 24 grids
+trace 2.8422e-14
+gap_Ha 2.0591e-06
+tf_difference 3.5814e-08
+newton_residual 1.0914e-11
+PASS. Discrete diagnostics only. No continuum asymptotic is fitted.

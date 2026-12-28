@@ -1,0 +1,611 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={An order Z log Z discrepancy for screened atoms},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={Optimal ordered pairs and a resonant Tietz level},
+pdfkeywords={Tietz potential, ordered pairs, ensemble exchange, spin symmetry},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\quad\textbar\quad Resonant ordered pairs}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\tf}{\mathrm{TF}}
+\newcommand{\rh}{\mathrm{HD}}
+\newcommand{\Dp}{d_\Gamma^{\rm pair}}
+\newcommand{\ph}{\varphi}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\B}{\mathfrak B}
+\newcommand{\D}{\mathsf D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\Gamma}
+
+\newcommand{\Bi}{\mathcal B}
+\newcommand{\un}{\mathrm{unif}}
+\newcommand{\up}{\uparrow}
+\newcommand{\Sech}{\operatorname{sech}}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\Zc}{Z_{\rm core}}
+\newcommand{\Aop}{\mathsf N}
+\newcommand{\dG}{\mathrm d\Gamma}
+
+\noindent{\LARGE\bfseries\color{navy}An order \(Z\log Z\) discrepancy\\[3pt]for screened atoms\par}
+\medskip
+\noindent{\large\color{teal}Optimal ordered pairs and a resonant Tietz level\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working supplement\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+At a prescribed neutral density first minimize the kinetic energy of a fixed-number fermionic ensemble and then the electron repulsion. We give an explicit sequence of densities with radial, positively screened one-body potentials. A true successive minimizer has ordered-pair exchange larger than the expression from its own one-body matrix by a quantity comparable to \(Z\log Z\). Another kinetic minimizer has exactly the same one-body matrix and a repulsion larger by this order. We use an exact Tietz level at zero energy. A simultaneous perturbation also gives smooth screening sources and an isolated negative level. We characterize the entire second minimum by the spin symmetry of the variable electrons. A local multiplier and a lower bound from Fourier projections in small balls give matching logarithmic orders without a spectral asymptotic. The screened field is prescribed externally. Its source differs from the constrained density.
+
+\section{The constrained search}
+Use Hartree units, two spins, a fixed nucleus of integer charge \(Z\), and exactly \(Z\) electrons. For infima take positive trace-one operators on the antisymmetric \(Z\)-particle space. We constrain only the spin-summed spatial density \(n\). At the first minimum the expectation of \(\sum_i-\Delta_i/2\) is least among these ensembles. At the second it is still least and the expectation \(W_\Gamma\) of \(\sum_{i<j}|x_i-x_j|^{-1}\) is least among the first minima.
+
+Write \(\gamma=\gamma_\Gamma\) for the ensemble's one-body matrix, \(n_G(x)=\tr_{\C^2}G(x,x)\) in kernel notation, and \(p_\Gamma(x,y)\) for its ordered pair density of mass \(Z(Z-1)\). For \(x\in\R^3\) set
+\begin{align}
+ d_\Gamma^{\rm pair}(x)&=\frac12\int\frac{n(x)n(y)-p_\Gamma(x,y)}{|x-y|}\dd y-c_x n(x)^{4/3},\notag\\
+ d_\gamma(x)&=\frac12\int\frac{\|\gamma(x,y)\|_{\HS}^2}{|x-y|}\dd y-c_x n(x)^{4/3},
+ \qquad c_x=\tfrac34(3/\pi)^{1/3}.\label{eq:two}
+\end{align}
+These are positive exchange magnitudes with the common local term subtracted. Both spin indices are summed in the norm.
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, exact checks and typesetting.}
+\clearpage
+
+Write
+\begin{align*}
+ D(f,g)&=\iint\frac{f(x)g(y)}{|x-y|}\dd x\dd y,\qquad
+ I(G)=\iint\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd x\dd y,\\
+ \Delta_\Gamma&=\int(\Dp-d_\gamma)=\tfrac12 D(n,n)-W_\Gamma-\tfrac12 I(\gamma).
+\end{align*}
+The local term cancels in this difference.
+
+\head{The sequence}
+For each integer \(m\ge2\) use
+\begin{align}
+ A=2m,\qquad d=m^2-1,\quad \Zc=\frac{4m^3+2m}{3},\qquad
+ Z=\Zc+d,\quad R=\frac{A(A+1)}{2Z} . \label{eq:params}
+\end{align}
+In particular \(R\asymp Z^{-1/3}\). Put \(r=|x|\) and use the Tietz potential
+\begin{equation}\label{eq:K}
+ \ph(r)=\frac{Z}{r(1+r/R)^2},\quad
+ K=-\tfrac12\Delta-\ph,\quad P=\one_{\{K<0\}},\quad M=\one_{\{K=0\}} .
+\end{equation}
+Both projections include the two spin states. Write \(P=P_0\otimes I_2\) and \(M=M_0\otimes I_2\). We will verify \(\rank P=\Zc\), \(\rank M=2d\). Prescribe
+\begin{equation}\label{eq:density}
+               n=n_{P+M/2}.
+\end{equation}
+
+\begin{theorem}[The two minima]\label{th:main}
+All second minima at \eqref{eq:density} have the same spin-summed pair density. Their one-body matrices are exactly
+\[
+ \gamma=P+M_0\otimes\rho,\qquad
+         \rho\ge0,\quad\tr_{\C^2}\rho=1.
+\]
+At every second minimum we have
+\begin{align}
+ \Dp(x)-d_\gamma(x)
+ &=\frac{1-\tr\rho^2}{2}\int\frac{ |M_0(x,y)|^2}{|x-y|}\dd y,\label{eq:loc}\\
+ \Delta_\Gamma&=\frac{1-\tr\rho^2}{4} I(M),\qquad
+             \boxed{\,I(M)\asymp Z\log Z\,}.\label{eq:order}
+\end{align}
+At all second minima the core \(P\) is filled and the \(d\) variable electrons occupy the spatial determinant of \(M_0\) with arbitrary totally symmetric spin state, allowing mixtures.
+\end{theorem}
+
+\noindent In particular the equal mixture of the two determinants filling \(P\) and all the up or all the down orbitals of \(M\) is a second minimum. It has \(\rho=I_2/2\), hence \(\Delta_\Gamma=I(M)/8\). A single fully polarized choice for this level gives \(\Delta_\Gamma=0\).
+\clearpage
+
+\begin{theorem}[Holding the whole matrix fixed]\label{th:equal}
+Let \(\Gamma_*\) be the equal mixture above. In an orthonormal orbital basis of \(M\), uniformly choose a subset of \(d\) of its \(2d\) spin orbitals. Fill this subset and the entire core. The resulting ensemble \(\Gamma_{\un}\) is a first minimum with
+\begin{align}
+ \gamma_{\un}&=\gamma_*=P+\tfrac12 M,\qquad
+ \Delta_{\Gamma_{\un}}=\frac{D(n_M,n_M)-I(M)}{8(2d-1)}=O(Z),\label{eq:unif}\\
+ W_{\Gamma_{\un}}-W_{\Gamma_*}
+ &=\frac18 I(M)-\Delta_{\Gamma_{\un}}\asymp Z\log Z.\label{eq:same}
+\end{align}
+For odd \(m\) one can replace \(\Gamma_*\) here by a pure second minimum with exactly \(Z/2\) up and \(Z/2\) down electrons.
+\end{theorem}
+
+\begin{theorem}[Isolated negative level]\label{th:isolated}
+For every \(m\) there are also smooth nonnegative radial screening densities of mass \(Z\) with the conclusions of Theorems~\ref{th:main} and~\ref{th:equal} for their own \(P,M,n\). Here \(P\) projects below a common isolated negative level and \(M\) onto that level. The screening density can be compactly supported. Alternatively one can prescribe the exterior potential to be \(C_\infty r^{-4}\) for any fixed \(C_\infty>0\) beyond a sufficiently large radius. The level can be taken arbitrarily close to zero at each fixed \(m\). No bound on the onset radius or the gap is imposed uniformly in \(m\).
+\end{theorem}
+
+\head{Interpretation}
+A density and a one-body matrix, even at an exact kinetic minimum, leave room for an interaction change at the scale of the logarithmic term in atomic exchange. Equations \eqref{eq:loc} and \eqref{eq:same} address different comparisons. In \eqref{eq:loc} the two quantities refer to a single ensemble after both minima. In \eqref{eq:same} the matrix agrees across two ensembles while the second objective distinguishes them.
+
+Section~\ref{sec:scope} separates this example from the self-consistent direct model and from the interacting neutral atom. The result determines neither model's logarithmic coefficient. No universal value of the one-body coefficient is assumed.
+
+\head{Earlier work}
+The Tietz potential and the degeneracy at zero energy are classical. See \cite{tietz} and its references. We give the calculation with the three-dimensional square-integrability condition, which affects the exact neutral particle number. Degeneracy, simultaneous occupations and the interaction within a kinetic minimum already play a role in ensemble exact exchange \cite{dobson,pittalis}. Here we ask for the size of the discrepancy at a kinetic minimum. No ensemble probabilities are prescribed in the search.
+
+We use an elementary form of the counting covariance identity of \cite{pair}. All estimates needed for the example are proved below. The lower bound in \eqref{eq:order} comes from balls inside one annulus of radii comparable to \(R\). It does not use a near-nuclear expansion.
+\clearpage
+
+\section{The complete level at zero energy}\label{sec:level}
+The Coulomb singularity is form bounded with relative bound zero by Hardy's inequality. Use the Friedrichs operator. Decompose into angular momenta \(\ell=0,1,\ldots\) with normalized spherical harmonics. A reduced radial function \(u(r)\) has measure \(\dd r\) and angular potential \(\ell(\ell+1)/(2r^2)\). Set
+\[
+ s=\tfrac12\log(r/R),\qquad u(r)=r^{1/2} v(s),\qquad k=2\ell+1 .
+\]
+The radial quadratic form becomes
+\begin{equation}\label{eq:poschl}
+ \frac14\int_\R \big\{|v'|^2+[k^2-A(A+1)\Sech^2s]|v|^2\big\}\dd s ,
+ \qquad
+ \|u\|^2=2R^2\int_\R e^{4s}|v|^2\dd s .
+\end{equation}
+Indeed \(8r^2\ph(r)=2ZR\,\Sech^2s\). For a negative index we can use compactly supported functions away from the radial endpoints on the left and compactly supported functions on the line on the right. These are form cores and the change of variables is a bijection there. Thus the index on the line uses unweighted measure. At zero energy the second formula of \eqref{eq:poschl} must also be used.
+
+\head{Factorization}
+For an integer \(a\ge1\), write
+\[
+ L_a=-\partial_s^2-a(a+1)\Sech^2s,\qquad B_a=\partial_s+a\tanh s.
+\]
+Then \(B_a^*B_a=L_a+a^2,\ B_a B_a^*=L_{a-1}+a^2\). The kernel of \(B_a\) is spanned by \(\Sech^a s\), and the adjoint kernel in \(L^2\) is zero. The spectra off this kernel are identified by polar decomposition. Starting with the free operator gives exactly the simple negative eigenvalues \(-j^2\), \(1\le j\le A\), for \(L_A\). The corresponding functions, obtained from \(\Sech^j s\) by the successive adjoints \(B_{j+1}^*,\ldots,B_A^*\), have nonzero leading coefficients at both ends multiplying \(e^{-j|s|}\). Each adjoint multiplies the corresponding coefficients by \(j+a\) and \(-(j+a)\).
+
+\head{The physical endpoint}
+For a physical zero mode, Hardy's inequality on reduced functions implies \(\int |u|^2r^{-2}\dd r=2\int|v|^2\dd s<\infty\). Thus \(j=k\) is required. At infinity \eqref{eq:poschl} requires \(j>2\). At zero the resulting function has \(u(r)\sim c_\ell r^{\ell+1}\), which satisfies the form boundary condition. Hence the zero level has exactly one radial state in each \(\ell=1,\ldots,m-1\) and none in \(\ell=0\). In particular the regular \(s\)-wave solution at threshold fails the norm test. At infinity \(u(r)\sim c_\ell' r^{-\ell}\).
+
+Counting spin and magnetic quantum numbers now gives
+\begin{align}
+ \rank P&=2\sum_{\ell=0}^{m-1}(2\ell+1)(2m-2\ell-1)=\Zc,\notag\\
+ \rank M&=2\sum_{\ell=1}^{m-1}(2\ell+1)=2d.\label{eq:count}
+\end{align}
+These facts show that the search at \eqref{eq:density} has exactly \(Z\) particles. Let \(\Vv=\operatorname{Ran}M_0\). We will use the different powers \(r^{2\ell}\) in the leading terms of \(|u_\ell(r)/r|^2\) at zero. They imply linear independence of these radial densities. The two projections involve finitely many bound orbitals of finite kinetic energy. In particular the Coulomb integrals are finite by Sobolev embedding and the local integrability of the Coulomb singularity.
+
+\section{From a kinetic minimum to the pair minimum}\label{sec:min}
+Any ensemble of density \(n\) has the same potential expectation in \(\sum_i K_i\). Filling \(P\) and taking any \(d\) orbitals of \(M\) gives the least possible one-body trace, \(\T KP\). The two fully polarized fillings on \(M\) both have exactly the density \(n\). Thus every kinetic minimum at \(n\) attains this trace. Its matrix has the form
+\begin{equation}\label{eq:eta}
+             \gamma=P+\eta,\qquad 0\le\eta\le M,\qquad \T\eta=d.
+\end{equation}
+Indeed the positive and negative spectral parts in \(\T K(\gamma-P)\) are separately nonnegative and must vanish. The Pauli bounds fix the off-diagonal blocks at occupations zero and one. This works even with continuous spectrum arbitrarily close to zero.
+
+The core is occupied with certainty, and no orbital outside \(P+M\) occurs. This follows from the expected numbers of holes in \(P\) and of particles outside \(P+M\), both zero. Removing the fixed core determinant identifies the variable sector with \(\bigwedge^d(\Vv\otimes\C^2)\). Write \(\Lambda\) for its ensemble. The search has reduced to a nonempty compact set in finite dimension, with continuous interaction expectation.
+
+\head{The average of the active matrix}
+Average \(\eta\) over spatial rotations and independent spin rotations. By the angular decomposition, with one copy of each angular representation, the result is a scalar \(b_\ell\) on each full block including both spins. The density is unchanged because \(n\) and \(n_P\) are radial. The addition formula gives
+\[
+ \sum_{\ell=1}^{m-1}(2\ell+1)(b_\ell-\tfrac12)|u_\ell(r)/r|^2=0 .
+\]
+The independence proved in Section~\ref{sec:level} gives \(b_\ell=1/2\), so the average equals \(M/2\). This statement concerns an average of a matrix. We retain the original ensemble in the minimization.
+
+\head{The counting variance}
+For a bounded real spatial multiplier \(F\), let \(\Aop(F)\) sum the one-body operator \(MFM\) on the \(d\) active particles, and write
+\[
+        V_\Lambda(F)=\T\Lambda(\Aop(F)-\T\eta F)^2.
+\]
+Put \(J=1-P-M\). In the full ensemble the variance of \(\sum_i F(x_i)\) has the two expressions
+\begin{align}
+ \int F^2n+\iint F(x)F(y)[p_\Gamma(x,y)-n(x)n(y)]\dd x\dd y
+ &=V_\Lambda(F)+\T P F(M-\eta)F \notag\\[-1mm]
+ &\quad+\T P F J F+\T\eta F J F .
+ \label{eq:variance}
+\end{align}
+To check the right side, center the sum and apply it to each pure component. Use the same ensemble mean for every component. The remaining active fluctuation, the moves \(P\to M\), \(P\to J\), and \(M\to J\) land in orthogonal sectors, distinguished by core holes and exterior particles. For a move from a filled orbital \(u\) into \(M\), the averaged squared norm of creating \(M F u\) is \(\langle Fu,(M-\eta)Fu\rangle\) by the anticommutation relations. Different core holes are orthogonal. Creation in \(J\) meets no occupied orbital there, giving the other two traces.
+
+Subtracting gives the identity
+\begin{align}
+ &\iint F(x)F(y)[n(x)n(y)-p_\Gamma(x,y)]\dd x\dd y \notag\\
+ &\hspace{12mm}=\T P F P F+2\T P F\eta F+\T\eta F M F-V_\Lambda(F).
+                                                        \label{eq:affine}
+\end{align}
+In particular the terms other than the variance depend affinely on \(\eta\).
+
+\head{Integrating the identity}
+For \(F=F_{z,t}=\one_{B(z,t)}\), put \(\dd\Bi=\pi^{-1}t^{-5}\dd z\dd t\). Then
+\begin{equation}\label{eq:balls}
+ \int F(x)F(y)\dd\Bi=|x-y|^{-1},\qquad
+ I(M)=\int\|M F M\|_{\HS}^2\dd\Bi.
+\end{equation}
+The first identity follows by integrating the intersection volume
+\(\pi(4t+b)(2t-b)^2/12\) for \(2t\ge b=|x-y|\), zero otherwise. Tracing a square gives the second. All nonnegative terms of \eqref{eq:affine} on the left before subtraction are integrable. The three positive traces are also integrable by the kernel formula and Cauchy--Schwarz. Consequently the variance has finite integral.
+
+After integration, the affine part on the right of \eqref{eq:affine} is rotation and spin invariant, so it can be evaluated at \(M/2\). We obtain
+\begin{equation}\label{eq:W}
+ D(n,n)-2W_\Gamma=I(P+M/2)+\tfrac14 I(M)-\int V_\Lambda(F)\dd\Bi .
+\end{equation}
+For either polarized determinant every active spatial orbital of one spin is occupied. Then \(\Aop(F)\) acts on it by the scalar \(\T M_0 F\). Their equal mixture has the same zero variance. Thus the second minimum is attained exactly when the last integral vanishes.
+
+\section{Equality and spin symmetry}\label{sec:spin}
+We characterize all states with equality. If the variance integral is zero, continuity in the center and positive radius gives \(V_\Lambda(F)=0\) for every ball. On the support of \(\Lambda\) each \(\Aop(F)\) acts as the scalar \(\T\eta F\). Divide by the ball volume and shrink to \(x\ne0\). Write \(e_x\in\Vv\) for the spatial evaluation vector, so \(\langle e_x,f\rangle=f(x)\). Its squared norm is \(n_{M_0}(x)\). Since the active density equals \(n_{M_0}\), on every vector \(\Psi\) in that support we have
+\begin{equation}\label{eq:point}
+   \mathcal N(B_x)\Psi=\tr(B_x)\Psi,\qquad B_x=|e_x\rangle\langle e_x| .
+\end{equation}
+Here \(\mathcal N(B)=\dG(B\otimes I_2)\) is the sum on active particles of a spatial matrix times the spin identity, and \(\tr\) on spatial matrices is the trace in \(\Vv\).
+
+\head{Generating all matrix units}
+For fixed \(\Psi\), the complex vector space of matrices satisfying \eqref{eq:point} in place of \(B_x\) is closed under commutators, since \([\mathcal N(B),\mathcal N(C)]=\mathcal N([B,C])\). Every nonempty open ball away from the origin supplies evaluation vectors spanning \(\Vv\). Indeed any finite sum of these explicit orbitals vanishing there is real analytic on the connected punctured space, hence zero. Choose a ball small enough about a point with nonzero evaluation so that all its evaluations are nonzero and pairwise nonorthogonal. Choose a basis of \(d\) such vectors. Their normalized rank-one projections \(B_i\) obey \eqref{eq:point}. The identity
+\[
+ 2 B_i B_j=[B_i,[B_i,B_j]]+[B_i,B_j]+2\tr(B_iB_j)B_i
+\]
+puts every ordered product in this space. These products are nonzero multiples of the dyads of a basis, so \eqref{eq:point} holds with every spatial matrix \(B\).
+
+\head{The active wave function}
+In an orthonormal basis of \(\Vv\), the diagonal matrix units force exactly one electron in every spatial orbital. Write a vector in this subspace as a sum of ordered wedges with spin labels \(\sigma_1,\ldots,\sigma_d\). For \(i\ne j\), \(\mathcal N(|i\rangle\langle j|)\Psi=0\). With all other labels fixed, the two choices of opposite spins at \(i,j\) give the same double occupation of \(i\) with opposite signs. Their coefficients must agree. Equal spin choices vanish under this move. Invariance under all transpositions gives a totally symmetric spin tensor.
+
+Conversely, the spatial determinant times any totally symmetric spin tensor satisfies all the matrix-unit identities, hence has zero variance. This also holds for mixtures on that subspace. The one-spin reduced matrix \(\rho\) of the normalized spin state is the same at each orbital. Off-diagonal spatial blocks vanish by the exact single occupations, giving \(\eta=M_0\otimes\rho\). Every positive \(2\times2\) trace-one matrix arises by mixing the fully polarized tensors in an eigenbasis. If \(m\) is odd then \(d\) is even. The normalized symmetric tensor with \(d/2\) up and \(d/2\) down spins gives \(I_2/2\) with fixed spin counts in a pure state.
+
+\head{The common pair law}
+For any of these states the vanishing variance in \eqref{eq:affine} holds for all multipliers. The two traces involving \(\eta=M_0\otimes\rho\) depend only on \(\tr\rho=1\) because both \(P\) and \(M\) contain both spins. By polarization the pair law is that of a polarized determinant. Writing \(G_{\up}=P+M_0\otimes |\up\rangle\langle\up|\), one obtains almost everywhere
+\begin{align*}
+ n(x)n(y)-p_\Gamma(x,y)
+ &=\|G_{\up}(x,y)\|_{\HS}^2\\
+ &=\|\gamma(x,y)\|_{\HS}^2+(1-\tr\rho^2)|M_0(x,y)|^2 .
+\end{align*}
+This proves \eqref{eq:loc} and the identity in \eqref{eq:order}, since \(I(M)=2I(M_0)\).
+
+\head{Uniform occupations}
+The ensemble \(\Gamma_{\un}\) has the same matrix as \(\Gamma_*\). Each pair of distinct active spin orbitals is jointly occupied with probability
+\[
+       \frac{d(d-1)}{2d(2d-1)}=\frac14-\frac{1}{4(2d-1)} .
+\]
+Core pairs and core--active pairs have unchanged weights. Expanding the direct minus exchange expectation of each determinant gives \eqref{eq:unif} before the order estimate. The subtraction \eqref{eq:same} is exact.
+
+\section{A fixed annulus and an inverse moment}\label{sec:shell}
+It remains to control \(I(M)\) and \(D(n_M,n_M)\). In this and the next two sections use \(y=x/R\), \(t=|y|\) and put
+\[
+ Y=\sqrt{A(A+1)}\asymp m,\qquad V(t)=\frac1{t(1+t)^2}.
+\]
+Write \(\Pi\) for \(M\) after unitary dilation and \(\nu=n_\Pi\). Then
+\begin{align}
+ (-\Delta_y-Y^2 V)\Pi=0,\quad
+ \int\nu=2d\asymp Y^2,\quad
+ I(M)=R^{-1}I(\Pi),\quad D(n_M,n_M)=R^{-1}D(\nu,\nu).
+ \label{eq:scaled}
+\end{align}
+The relevant physical factor is \(Y^2/R=2Z\).
+
+\begin{lemma}\label{lem:ann}
+There is a fixed annulus \(\Omega=\{b<|y|<B\}\), \(0<b<B<\infty\), for which
+\begin{equation}\label{eq:ann}
+ \int_\Omega\nu\gtrsim Y^2,\qquad
+ \int\frac{\nu(y)}{|y|}\dd y\lesssim Y^2,\qquad
+ \T(-\Delta)\Pi\lesssim Y^4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a normalized mode \(\psi\) in \(\Pi\), the zero equation and differentiation of the form along \(\lambda^{3/2}\psi(\lambda y)\) give
+\[
+ \|\nabla\psi\|_2^2=Y^2\int V|\psi|^2,\qquad
+ 0=\int(2V+tV')|\psi|^2=\int \frac{1-t}{1+t} V|\psi|^2 .
+\]
+The explicit modes of Section~\ref{sec:level} have the indicated endpoint powers also after a logarithmic derivative. Thus the unitary dilation curve is differentiable in the form domain. On \(t<1/2\) the last integrand dominates \(c|\psi|^2/t\), and its negative part on \(t>1\) has integral \(O(1)\). This proves both upper bounds on summation.
+
+For the lower bound take \(\lceil m/2\rceil\le\ell\le m-1\). This gives a fixed positive fraction of the multiplicity for large \(m\). For each normalized reduced mode \(u(t)\), test the equation with \(t^2 \bar u\). The identity
+\[
+ \int |(tu)'|^2\dd t+
+   \ell(\ell+1)-1=Y^2\int \frac{t}{(1+t)^2}|u(t)|^2\dd t
+\]
+follows by integration by parts. Boundary terms vanish by the endpoint powers, including for \(\ell=1\). The expectation of \(t/(1+t)^2\) is bounded below uniformly for these channels. The function is bounded and vanishes at both endpoints, proving the claim.
+\end{proof}
+
+By the radial Newton formula,
+\begin{equation}\label{eq:direct}
+ D(\nu,\nu)\le \|\nu\|_1\int \nu/|y|\lesssim Y^4.
+\end{equation}
+Since \(2d\asymp Y^2\), this proves the upper order in \eqref{eq:unif}. Nonnegativity follows from the direct minus exchange formula for the filled level.
+
+\section{Upper bound for exchange}\label{sec:upper}
+The estimate needed for every unit vector \(\psi\in\operatorname{Ran}\Pi\), including superpositions, is
+\begin{equation}\label{eq:column}
+ \int\frac{|\psi(y)|^2}{|y-y_0|}\dd y
+       \lesssim \frac{1+\log Y}{|y_0|},\qquad y_0\ne0 .
+\end{equation}
+Use \(a=|y_0|\), \(e=y_0/a\), \(f(z)=a^{3/2}\psi(az)\). On the ball of radius \(1/2\) about \(e\),
+\[
+ -\Delta_z f=k^2 W_a f,\qquad
+ k^2=Y^2\frac{a}{(1+a)^2},\qquad
+ W_a(z)=\frac{(1+a)^2}{|z|(1+a|z|)^2}.
+\]
+The field \(W_a\) is bounded above and below by fixed positive constants there, with uniformly bounded first derivatives. For bounded \(k\), the local \(H^2\) estimate followed by Sobolev embedding gives \(|f|\lesssim1\) on a smaller ball. The rest costs a constant in these units. We treat large \(k\).
+
+\head{A local multiplier}
+For a cutoff \(\zeta\) equal to one through radius \(1/4\) and supported inside radius \(1/3\) about \(e\), take
+\[
+      b(z)=\zeta(z)\big(\delta^2+|z-e|^2\big)^{1/2},\qquad
+                       0<\delta<1/16 .
+\]
+A local kinetic test gives \(\int_{\supp\zeta}|\nabla f|^2\lesssim k^2\). Pairing the equation with \(\nabla b\cdot\nabla f+(\Delta b)f/2\), taking twice the real part, yields
+\[
+  2\int D^2 b(\nabla\bar f,\nabla f)
+   -\tfrac12\int(\Delta^2 b)|f|^2
+   + k^2\int(\nabla b\cdot\nabla W_a)|f|^2=0 .
+\]
+In the core of the cutoff the Hessian is nonnegative, at least \(c/\delta\) times the identity on \(B(e,2\delta)\), and
+\(-\Delta^2 b=15\delta^4(\delta^2+|z-e|^2)^{-7/2}\ge0\).
+The cutoff errors and the potential term cost \(O(k^2)\). Thus
+\[
+                 \int_{B(e,2\delta)}|\nabla f|^2\lesssim k^2\delta .
+\]
+
+\head{The mass estimate}
+Let \(J(\delta)=\int_{B(e,\delta)}|f|^2\). A test by a squared cutoff through \(\delta\), vanishing at \(2\delta\), and the lower bound on \(W_a\) give
+\[
+       J(\delta)\le C\delta+C(k\delta)^{-2}J(2\delta).
+\]
+For \(\delta\ge C_0/k\) choose \(C_0\) so that the last coefficient is at most \(1/4\). Iterate up to fixed radius, using \(J\le1\), to get \(J(\delta)\lesssim\delta\). In particular \(J(C_0/k)\lesssim k^{-1}\). Scale a ball of radius \(C_0/k\) to fixed size and use interior \(H^2\) control to deduce \(|f|^2\lesssim k^2\) on \(B(e,C_0/(2k))\). This bounds the Coulomb integral there by a constant. Each larger dyadic shell through fixed radius costs \(O(1)\). Restoring \(a^{-1}\) proves \eqref{eq:column} because \(k\le Y/2\).
+
+Each spin column of \(\Pi(\cdot,y_0)\) lies in the range of \(\Pi\), and the sum of its squared column norms equals \(\nu(y_0)\). Apply \eqref{eq:column} column by column and use \eqref{eq:ann}. The result is
+\begin{equation}\label{eq:upper}
+                        I(\Pi)\lesssim Y^2(1+\log Y).
+\end{equation}
+
+\section{A logarithmic lower bound from small balls}\label{sec:lower}
+Let \(\Omega'\) be a fixed slightly larger annulus than \(\Omega\) from Lemma~\ref{lem:ann}. Here \(z\in\Omega'\) is a center, \(F=\one_{B(z,b)}\), and use the whole range
+\begin{equation}\label{eq:range}
+                     Y^{-1}\le b\le Y^{-1/2}.
+\end{equation}
+Choose a fixed nonzero \(0\le\theta\le1\) smooth and supported in the unit ball, and put \(\theta_z(y)=\theta((y-z)/b)\). In this section consider large enough \(Y\) that all these balls stay in a further fixed annulus. By \eqref{eq:ann} and integration in \(z\),
+\begin{equation}\label{eq:mass}
+              \int_{\Omega'}\|\theta_z\Pi\|_{\HS}^2\dd z\gtrsim Y^2 b^3 .
+\end{equation}
+
+\head{Freezing the potential}
+Put \(H_z=-Y^{-2}\Delta-V(z)\). Uniformly in \eqref{eq:range} we have
+\begin{align}
+ \int_{\Omega'}\|H_z\theta_z\Pi\|_{\HS}^2\dd z
+ &\lesssim Y^2 b^3\{ b^2+(Yb)^{-2}+(Yb)^{-4}\}\notag\\
+ &\lesssim Y^2 b^3(Yb)^{-2} . \label{eq:frozen}
+\end{align}
+Indeed, using the equation on the right gives \((V(y)-V(z))\theta_z\Pi\) and the two differentiated cutoff terms. The first multiplier is \(O(b)\). The integrated squared cutoff derivatives of orders one and two are \(O(b)\) and \(O(b^{-1})\), respectively. Use the kinetic trace in \eqref{eq:ann} for the first derivative and the rank for the second. The final inequality uses \(b\le 1/(Yb)\). This is why just the smaller half of the logarithmic interval suffices.
+
+Fix \(C_1\) sufficiently large and set \(E_z=\one_{\{|H_z|\le C_1/(Yb)\}}\). By \eqref{eq:mass}--\eqref{eq:frozen} and the spectral theorem,
+\begin{equation}\label{eq:inside}
+ \int_{\Omega'} \T E_z\theta_z\Pi\theta_z\dd z
+          =\int_{\Omega'}\|E_z\theta_z\Pi\|_{\HS}^2\dd z
+                         \gtrsim Y^2 b^3 .
+\end{equation}
+On the other hand, this is a projection onto a free Fourier shell. Put \(\delta=C_1/(Yb)\le C_1\). Its localized trace is bounded by
+\begin{align}
+ \|F E_z F\|_{\HS}^2
+   &\le \T F E_z F\notag\\
+   &=\frac{2|B(z,b)|Y^3}{(2\pi)^3}\frac{4\pi}3
+      \big[(V(z)+\delta)^{3/2}-(V(z)-\delta)_+^{3/2}\big]
+       \lesssim Y^2 b^2. \label{eq:band}
+\end{align}
+The constant can depend on the chosen \(C_1\). The factor two counts spin.
+
+\head{A lower bound for each scale}
+Because \(\theta_z=F\theta_z\),
+\begin{align*}
+ \T E_z\theta_z\Pi\theta_z
+   &\le \|F E_z F\|_{\HS}\,\|\theta_z\Pi\theta_z\|_{\HS}
+   \le C Y b\,\|\Pi F\Pi\|_{\HS}.
+\end{align*}
+The last inequality follows by bounding the two spatial weights in the squared kernel norm by \(F\), and then using \(\|F\Pi F\|_{\HS}=\|\Pi F\Pi\|_{\HS}\). Integrating over the fixed set of centers, Cauchy--Schwarz and \eqref{eq:inside} give
+\begin{equation}\label{eq:each}
+           \int_{\Omega'}\|\Pi F\Pi\|_{\HS}^2\dd z\gtrsim Y^2 b^4.
+\end{equation}
+Thus \eqref{eq:balls} implies
+\[
+ I(\Pi)\gtrsim Y^2\int_{Y^{-1}}^{Y^{-1/2}}\frac{\dd b}{b}
+           \gtrsim Y^2\log Y.
+\]
+Both positions contributing to this lower bound lie in a common fixed annulus. With \eqref{eq:upper} and \eqref{eq:scaled} this proves \eqref{eq:order}, including the same lower order restricted to that annulus in units \(R\). Equations \eqref{eq:direct} and \eqref{eq:same} finish Theorem~\ref{th:equal}.
+\hfill\(\square\)
+
+\section{Screening and its limitation}\label{sec:scope}
+The prescribed field has the representation
+\begin{equation}\label{eq:source}
+ \ph=\frac Zr-\lambda*|\cdot|^{-1},\qquad
+ \lambda(r)=\frac{6Z}{4\pi R^2 r}(1+r/R)^{-4},\qquad \int\lambda=Z .
+\end{equation}
+Differentiate \(r\ph\) twice off the nucleus and use the Newton formula, or integrate directly. This is a neutral radial source with nonnegative density. It is singular at zero. In contrast the constrained density in \eqref{eq:density} is bounded there at fixed \(m\), since its finitely many orbitals belong to \(H^2\) by the Coulomb operator bound.
+
+\head{Excluding a direct self-consistent interpretation}
+In fact \(n\) cannot be a minimizing density of the neutral reduced Hartree--Fock functional
+\[
+ \T(-\Delta/2-Z/r)G+\tfrac12 D(n_G,n_G),\qquad
+                    0\le G\le1,\quad\T G=Z.
+\]
+If it were, the polarized determinant matrix \(G_{\up}\) would minimize it as well, by kinetic minimality at that density. In particular it minimizes the linearized trace with potential \(-Z/r+n*|\cdot|^{-1}\), by differentiation along segments. Variations rotating an occupied vector into a vacant test vector show that its occupied space is invariant for the linearized operator. The space is already invariant for \(K\). Hence multiplication by the continuous function
+\[
+                 B=(n-\lambda)*|\cdot|^{-1}
+\]
+preserves this finite-dimensional space. Continuity and decay at infinity follow from \eqref{eq:source} and \(n\in L^1\cap L^\infty\). A nonzero polynomial in \(B\) consequently annihilates every occupied orbital. A nonzero orbital of the active level is real analytic off the nucleus and is nonzero on a dense set. By continuity \(B\) takes values in a finite set on connected space, so is constant, and by decay is zero. Poisson's equation would give \(n=\lambda\), a contradiction.
+
+Thus the example isolates an obstruction for the two constrained minima at prescribed ground-state densities of local fields. It leaves open how much control is needed on an interacting atom's density to rule out such a level. The direct-model estimates of \cite{pair} use self-consistency, a relation explicitly absent from \eqref{eq:source}.
+
+\section{Moving the entire level below zero}\label{sec:move}
+We prove Theorem~\ref{th:isolated}. Throughout this section fix \(m\). The adjustment can be very small and no uniform lower bound on the spectral gap is claimed. In particular we will preserve the simultaneous degeneracy by tuning finitely many independent parameters.
+
+\head{A class of smooth screening densities}
+Let \(\lambda\) be as in \eqref{eq:source} and choose an open bounded annulus \(J\) away from zero. There exist smooth radial nonnegative densities \(\lambda_j\), of mass \(Z\), equal to \(\lambda\) on \(J\), with
+\begin{equation}\label{eq:approxl}
+ 0\le\lambda_j\le C_m\lambda,\qquad
+             \int_0^\infty r^3|\lambda_j(r)-\lambda(r)|\dd r\to0 .
+\end{equation}
+For compact support cut off smoothly below \(1/j\) and above \(j\). For the other case splice in the tail \(3C_\infty r^{-6}/\pi\) beyond \(2j\). In both cases restore the missing mass by a small nonnegative smooth bump on a fixed annulus disjoint from \(J\). Indeed the new tail is eventually smaller than \(\lambda\), and \(\int r^3\lambda\dd r<\infty\). Increase the starting index as needed. Write \(\ph_j=Z/r-\lambda_j*|\cdot|^{-1}\). By neutrality,
+\[
+ \ph_j(r)=4\pi\int_r^\infty \lambda_j(t)t^2(1/r-1/t)\dd t .
+\]
+This gives the desired exterior fields, \(0\le\ph_j\le C_m\ph\), and
+\[
+ \int_0^\infty r|\ph_j-\ph|\dd r
+         \le2\pi\int_0^\infty t^3|\lambda_j(t)-\lambda(t)|\dd t\to0 .
+\]
+We also have local uniform convergence on positive radii.
+
+Add \(\sum_{i=0}^{m-1}p_i w_i\) to \(\ph_j\) for real \(w_i\in C_c^\infty(J)\) chosen below. Denote the resulting field by \(V_{j,p}\), and use the index \(j=\infty\) for the original field with the same perturbation. The source adjustment is \((4\pi)^{-1}\sum p_i\Delta w_i\), with integral zero. Small \(|p|\) preserves nonnegativity of the source and the field is still bounded by \(C_m\ph\). These choices are uniform in large \(j\).
+
+\head{Radial integral operators}
+Let \(T_\ell=-\partial_r^2+\ell(\ell+1)/r^2\) on reduced radial functions, with the regular condition at zero. For \(\kappa>0\) denote by \(G_{\ell,\kappa}\) the kernel of \((T_\ell+\kappa^2)^{-1}\). We use
+\begin{align}
+ 0\le G_{\ell,\kappa}(r,t)\ \uparrow\ G_{\ell,0}(r,t)
+ =\frac{\min(r,t)^{\ell+1}\max(r,t)^{-\ell}}{2\ell+1}
+ \le\frac{\sqrt{rt}}{2\ell+1}\quad (\kappa\downarrow0).
+ \label{eq:green}
+\end{align}
+On finite intervals with a Dirichlet outer end these comparisons follow from the maximum principle. Increasing the interval gives the half-line Green function. For the limit at zero, bound above by the displayed fundamental solution and below by the zero limit on each finite interval. The zero Green function with outer end \(b\) subtracts \((rt)^{\ell+1}/((2\ell+1)b^{2\ell+1})\) from the displayed kernel. This proves the limit. The kernels also decrease pointwise with \(\ell\).
+
+For \(V=V_{j,p}\) consider
+\[
+                  B_\ell(V,\kappa)=2\sqrt V\,G_{\ell,\kappa}\sqrt V .
+\]
+It is positive and Hilbert--Schmidt, of norm at most \(2\int r V(r)\dd r/(2\ell+1)\) by \eqref{eq:green}. At \(\kappa>0\) the number of its eigenvalues above one and the multiplicity at one count the radial levels of \(T_\ell/2-V\) below and at \(-\kappa^2/2\), respectively. Indeed use \((T_\ell+\kappa^2)^{1/2}\) as form coordinate. The resulting compact term is \(C^*C\), with \(C=\sqrt{2V}(T_\ell+\kappa^2)^{-1/2}\), and \(CC^*=B_\ell\). At \(\kappa=0\) the number strictly above one still gives the negative index, by norm convergence and monotonicity in operator order as \(\kappa\downarrow0\).
+
+\head{One simple crossing in each channel}
+For \(V=\ph,\kappa=0\), eigenvalue one occurs simply for \(\ell=0,\ldots,m-1\), including the nonnormalizable physical \(s\)-wave. For an eigenvector \(f\), the function \(u=2G_{\ell,0}\sqrt\ph f\) satisfies \(\sqrt\ph\,u=f\) and \(|u(r)|\lesssim_m\sqrt r\) by \eqref{eq:green}. Hence \(v\) in \eqref{eq:poschl} is bounded. At either end of the line the bounded solution of this equation decays exponentially, since \(k>0\) and the perturbing potential decays exponentially. For example, outside a compact interval \((|v|^2)''\ge k^2 |v|^2\), so comparison on intervals with bounded endpoint values gives decay on passing to infinity. Thus Section~\ref{sec:level} applies. Conversely each of the \(k=2\ell+1\le A\) solutions there gives such an \(f=\sqrt\ph\,u_\ell\in L^2\). The Green representation follows because the difference solves \(T_\ell u=0\) and is \(O(\sqrt r)\) at both ends, excluding both independent powers \(r^{\ell+1},r^{-\ell}\).
+
+\head{Solving the simultaneous conditions}
+Take \(\kappa_j>0\) tending to zero. The operators \(B_\ell(V_{j,p},\kappa_j)\) converge with their first derivatives in \(p\), uniformly in a small closed ball about zero, to \(B_\ell(V_{\infty,p},0)\). This follows in Hilbert--Schmidt norm by \eqref{eq:green}, dominated convergence and positivity bounded below on the support of the \(w_i\). There the derivatives of the square roots also converge uniformly. Away from \(J\) they vanish. For each \(\ell<m\) let \(\beta_{\ell,j}(p)\) denote the simple eigenvalue near one. The same \(C^1\) convergence holds for these scalar functions, by integrating the resolvent on a small fixed circle enclosing that eigenvalue only.
+
+Differentiation at the unperturbed point gives
+\begin{equation}\label{eq:jac}
+  \partial_{p_i}\beta_{\ell,\infty}(0)
+          =\frac{\int w_i u_\ell^2\dd r}{\int\ph u_\ell^2\dd r}.
+\end{equation}
+Indeed \(\partial_{p_i}B\) there is the anticommutator with \(w_i/(2\ph)\) and the eigenvector is proportional to \(\sqrt\ph\,u_\ell\). Take the real threshold solutions including \(\ell=0\). Their squares are linearly independent on \(J\) by analyticity and the distinct powers at zero. Choosing \(w_i=\zeta u_i^2\) with a nonnegative nonzero \(\zeta\in C_c^\infty(J)\) makes \eqref{eq:jac} a positive definite Gram matrix followed by invertible row scaling.
+
+Consequently there exist \(p(j)\to0\) such that
+\begin{equation}\label{eq:target}
+ \beta_{0,j}(p(j))=1-1/j,\qquad
+ \beta_{\ell,j}(p(j))=1\quad(1\le\ell\le m-1).
+\end{equation}
+For detail, let \(D\) be the limiting Jacobian and \(b_j\) the target vector. On a sufficiently small ball the map \(p\mapsto p-D^{-1}(\beta_j(p)-b_j)\) has derivative norm at most \(1/2\) for all large \(j\) and sends zero to a vector tending to zero. Its fixed point gives the claim. The other eigenvalues stay clear of one. For \(\ell=m\) the unperturbed norm is strictly below one, so this persists, and the kernel comparison in \eqref{eq:green} excludes all larger angular momenta. Thus at the strictly negative energy \(-\kappa_j^2/2\) the full multiplicity and the number strictly below are exactly \eqref{eq:count}. The choice for \(\ell=0\) in \eqref{eq:target} is necessary here to control the threshold resonance. The negative level is isolated since the potential decays at infinity and its singularity is locally form compact by Hardy's inequality and Rellich compactness.
+
+\head{Passing the level estimates to the perturbations}
+Write \(V_j=V_{j,p(j)}\). For \(\ell=1,\ldots,m-1\) choose the normalized eigenvectors \(f_j\) of \(B_\ell(V_j,\kappa_j)\) at one to converge in \(L^2\), using the simple spectral projections. The radial waves \(u_j=2G_{\ell,\kappa_j}\sqrt{V_j} f_j\) converge pointwise to the corresponding threshold wave by \eqref{eq:green}. Uniformly in large \(j\) they obey \(|u_j(r)|\le C_m\sqrt r\). To see convergence in radial \(L^2\), insert \(\sqrt{V_j}f_j=V_j u_j\) back in the Green representation. For \(r>1\) this bounds \(|u_j(r)|\) by a constant times
+\[
+ r^{-\ell}\int_0^r t^{\ell+1}\ph(t)|u_j(t)|\dd t
+       +r^{\ell+1}\int_r^\infty t^{-\ell}\ph(t)|u_j(t)|\dd t .
+\]
+Since \(\ph(t)=O_m(t^{-3})\) for \(t>1\), starting with the square-root bound gives \(O_m(r^{-1/2})\). Substituting this improvement for \(t>1\) gives \(O_m(r^{-1})\) for every \(\ell\ge1\). Dominated convergence now applies. Moreover
+\[
+   \langle u_j,T_\ell u_j\rangle
+         =2\int V_j |u_j|^2\dd r-\kappa_j^2\|u_j\|_2^2
+         =2-\kappa_j^2\|u_j\|_2^2 .
+\]
+The limiting kinetic form is exactly two in this normalization. Thus the spatial orbitals converge in \(H^1\), also after physical normalization. All direct and exchange integrals of the level converge by Sobolev embedding and the Coulomb inequality on \(L^{6/5}\).
+
+For each \(m\) take \(j\) large enough that \(I(M)\) and \(D(n_M,n_M)\) differ from their original positive values by at most a factor two in either direction. This preserves the orders in Theorems~\ref{th:main} and~\ref{th:equal}. No estimate on the remaining core moments is needed.
+
+\head{Why the constrained search persists}
+In Sections~\ref{sec:min}--\ref{sec:spin} apply the same argument to the shifted operator, adding \(\kappa_j^2/2\) per particle. The radial powers at the origin are unchanged, since the source vanishes on a sufficiently small ball and the field there is Coulomb plus a constant. The evaluation vectors still span on every open ball away from zero. A finite spherical harmonic sum vanishing on an angular patch vanishes on the sphere, and no nonzero radial solution vanishes on an interval by uniqueness. This replaces use of analyticity in the radial variable and completes Theorem~\ref{th:isolated}.
+
+These regularized examples are also distinct from the direct self-consistent model. The invariant-space argument of Section~\ref{sec:scope} still applies since an active orbital is nonzero on a dense set. Its conclusion would identify the source with the prescribed density. The latter has nonzero mass outside every ball and an exponentially decaying tail at each fixed \(m,j\), whereas the source is compactly supported or has a power tail. Exponential decay here follows for every occupied radial wave by comparison of its squared modulus with a decaying exponential beyond the last turning region, as its energy is strictly negative.
+\hfill\(\square\)
+
+\section{Reproducible rational checks}\label{sec:num}
+The script \texttt{check\_resonance.py} uses only the Python standard library. The example requires no numerical spectral cutoff. All energies tabulated before logarithmic normalization are rational, including the difference of the repulsions.
+
+\head{Radial polynomials}
+With \(t=r/R,\ s=(1+t)^{-1},\ k=2\ell+1\), one can take the reduced zero mode in dimensionless coordinates proportional to
+\[
+ U_\ell(s)=s^\ell(1-s)^{\ell+1}J_\ell(s),\qquad
+          J_\ell(s)=P_{A-k}^{(k,k)}(1-2s)
+\]
+with the Jacobi polynomial. A nonzero constant in each \(J_\ell\) cancels. For a direct check, the coefficients of \(J_\ell\) have successive ratios
+\[
+       -\frac{(n-i)(n+2k+1+i)}{(k+i+1)(i+1)},\qquad n=A-k .
+\]
+Substitution, or the coefficient recursion, gives
+\[
+ s^2(1-s)^2 U_\ell''+2s(1-s)^2 U_\ell'
+ +[A(A+1)s(1-s)-\ell(\ell+1)]U_\ell=0 .
+\]
+The program verifies this equation coefficient by coefficient for every mode used. Put \(b_\ell(s)=U_\ell(s)/s\), \(N_\ell=\int_0^1 b_\ell^2\dd s\), \(f_{ab}=b_a b_b/\sqrt{N_aN_b}\).
+
+\head{Exchange and direct terms}
+Let \(P_j\) in this paragraph denote Legendre polynomials. Set
+\[
+ C_{abj}=\tfrac12\int_{-1}^1 P_a(x)P_b(x)P_j(x)\dd x,\qquad w_a=2a+1.
+\]
+These coefficients vanish outside \(|a-b|\le j\le a+b\) and for odd \(a+b+j\). For \(0<s<u<1\) put
+\[
+ K_j(s,u)=\bigg(\frac{s}{1-s}\bigg)^{j+1}
+                 \bigg(\frac{1-u}{u}\bigg)^j,\qquad
+ B_j(f,g)=\int_{0<s<u<1}f(s)g(u)K_j(s,u)\dd s\dd u .
+\]
+Indeed on this triangle \(t(s)>t(u)\). The angular projection kernel of degree \(a\) is \(w_a P_a(\omega\cdot\omega')/(4\pi)\). Expand the Coulomb kernel in Legendre polynomials at the ratio of the smaller to the larger radius. Angular integration then gives
+\begin{align}
+ R I(M)&=4\sum_{a,b=1}^{m-1}w_aw_b\sum_j C_{abj}B_j(f_{ab},f_{ab}),\notag\\
+ R D(n_M,n_M)&=8\sum_{a,b=1}^{m-1}w_aw_b B_0(f_{aa},f_{bb}).
+                                                        \label{eq:check}
+\end{align}
+In the first expression the factors are two spins and two triangles. The second has two independent spin sums. At distinct radii the expansion converges uniformly in angle, and angular integration leaves a finite sum.
+
+After expansion into powers of \(s,u\), inner factors can contain \(u^{-2}\) at \(j=a+b\). Integrate in \(s\) first. Each monomial has integral
+\[
+           \int_{0<s<u<1} s^i u^j\dd s\dd u
+                   =\frac{1}{(i+1)(i+j+2)},\quad i\ge0,\quad i+j+2>0 .
+\]
+The program verifies the angular coefficients independently by expanding every Legendre product as a polynomial. It also enumerates occupations for \(d=3,8\). As a small check at \(m=2\) it gives \(I(M)=38085/69212\) and \(D(n_M,n_M)=49950/17303\).
+
+\clearpage
+\head{Finite cases}
+Consider the exact threshold field \eqref{eq:K}. The two columns involving \(\Gamma_*\) refer to the balanced mixture. The other ensemble chooses its active orbitals without replacement. The last column is the interaction saving at fixed one-body matrix.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ \(m\)& \(Z\)& \(\rank M\)&
+ \(\Delta_{\Gamma_*}/(Z\log Z)\)& \(\Delta_{\Gamma_{\un}}/Z\)&
+ \((W_{\Gamma_{\un}}-W_{\Gamma_*})/(Z\log Z)\)\\
+\midrule
+ 2&15&6&0.00169330&0.00389419&0.00025530\\
+ 3&46&16&0.00351639&0.00811464&0.00139693\\
+ 6&327&70&0.00514901&0.01384946&0.00275703\\
+ 8&751&126&0.00541233&0.01534266&0.00309520\\
+ 12&2455&286&0.00556347&0.01679901&0.00341137\\
+ 16&5727&510&0.00557849&0.01750171&0.00355586\\
+ 24&19023&1150&0.00553190&0.01818024&0.00368683\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{A check by hand}
+At \(m=2\) the only active angular momentum is one. Dropping a common scalar gives \(b_1(s)=(1-s)^2(1-2s)\) and \(N_1=11/105\). The angular coefficients for \(j=0,2\) are \(1/3,2/15\), respectively. Integrating the two triangles gives
+\[
+ 2B_0(f_{11},f_{11})=\frac{925}{17303},\qquad
+ 2B_2(f_{11},f_{11})=\frac{725}{37752}.
+\]
+With \(R=2/3\), \eqref{eq:check} then gives the two rational values above. The difference of repulsions is \(261/25168\) in Hartree units.
+
+Run \texttt{python check\_resonance.py} to regenerate \texttt{resonance.csv}. Use Python 3.10 or newer. The logarithms are natural. The table includes selected rows, with no numerical extrapolation. The proofs give two-sided orders and do not identify a limit of either logarithmically normalized column.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength\itemsep{3pt}
+\bibitem{tietz} E. D. Belokolos, \emph{Mendeleev table, a proof of Madelung rule and atomic Tietz potential}, SIGMA \textbf{13}, 038 (2017). \href{https://doi.org/10.3842/SIGMA.2017.038}{Article and earlier references}. We use the named model potential only. Its identification with a self-consistent atomic field is not assumed.
+\bibitem{dobson} T. Gould and J. F. Dobson, \emph{The flexible nature of exchange, correlation and Hartree physics}, J. Chem. Phys. \textbf{138}, 014103 (2013). \href{https://doi.org/10.1063/1.4773284}{Joint occupations and ensemble exchange}.
+\bibitem{pittalis} T. Gould and S. Pittalis, \emph{Hartree and exchange in ensemble density functional theory}, Phys. Rev. Lett. \textbf{119}, 243001 (2017). \href{https://doi.org/10.1103/PhysRevLett.119.243001}{Degenerate states and Hartree--exchange}.
+\bibitem{pair} J. Qiu, \emph{Screening and ordered pairs in a neutral reduced Hartree--Fock atom}, 28 December 2026 research draft. Counting covariance at the constrained minimum.
+\end{thebibliography}
+\endgroup
+\end{document}

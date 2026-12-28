@@ -1,0 +1,7 @@
+exact high exponents: -3/4 and -1/2; two bounds without the density improvement reach 0.
+exact outer exponents: -1/2 in radius ratio, -2/27 for the shift.
+n=5 charge=47 opposite=2208+2040 zero=112 absolute=0.74620793
+n=7 charge=127 opposite=16512+15960 zero=315 absolute=1.37029927
+n=9 charge=291 opposite=81322+70664 zero=678 absolute=2.14713186
+All finite spectral and sign identities within 2e-10.
+The finite matrices are algebra tests. No atomic extrapolation.

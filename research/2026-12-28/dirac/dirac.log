@@ -1,0 +1,10 @@
+exact: L1 matching 3/28, Taylor matching 1/14 per theta.
+exact: weighted exponent 5/6, angular gap 11/16, field ratio exponent 34/135
+exact: shift 20/27, exterior cost 25/27, cap ratio 7/54
+exact: both finite minimizers certified, core derivative <= -44967.7
+uniform: Dperp=0.00000000, rot=0.00000000, q=0.58123725, variance=0.19898825, difference=0.38224901
+finite p Fermi energy=49348.232896, angular split=0.00000000
+axial: Dperp=0.07959530, rot=0.43700424, q=0.28904588, variance=0.00000000, difference=0.28904588
+finite p Fermi energy=49346.711333, angular split=0.53611341
+48 vs 96: each scalar agrees within 5e-10 * max(1, abs(value)).
+Finite rotationally invariant model only. No continuum fit.

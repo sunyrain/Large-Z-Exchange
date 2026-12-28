@@ -40,6 +40,14 @@ For one-body matrices with trace at most $Z+A$, the sufficient little-oh and cou
 
 A trial scalar potential in a stated envelope and a one-body trial at the exact density with dual gap $o(Z^{1/3}(1+\log Z)^2)$ suffice for the spatial and total limits of ordered pairs at the successive constrained minimum. The test remains open for the interacting atomic density. A separate finite-particle inequality proves a strict integrated gap at fractional occupation without asymptotic hypotheses.
 
+**[Screening at a neutral reduced Hartree–Fock density](2026-12-28/screening/Screening-and-Ordered-Pairs.pdf)** · [中文导读与复算](2026-12-28/screening/README.md)
+
+The self-consistent reduced model verifies the dual test. The [Hartree–Dirac extension](2026-12-28/dirac/Nonradial-Hartree-Dirac.pdf) does not assume a radial density. At either model density the proposed ordered-pair limit after the two successive minima is $21\delta_0-4\tau_{\rm TF}$ on compact Lipschitz tests, with total $17$. The [one-body estimate](2026-12-28/strong/Strong-One-Body-Exchange.pdf) controls the absolute integrated difference from the reference after integrating out the second position.
+
+**[Moving convex sets for ordered pairs](2026-12-28/sharp/Sharp-Ordered-Pairs.pdf)** · [中文导读与复算](2026-12-28/sharp/README.md)
+
+In the reduced model the comparison of actual pairs with their own one-body exchange has error $O(Z^{107/108}(1+\log Z))$ uniformly over convex sets. With the listed reference inputs the normalized profile is $21\nu_Z-4\tau_{\rm TF}$, with $\nu_Z$ uniform in direction and logarithmic radius between the two scales. A [separate resonant field](2026-12-28/resonance/Resonant-Ordered-Pairs.pdf) gives a discrepancy of order $Z\log Z$ even at a successive minimum. These working drafts leave the pair problem at the interacting atomic ground-state density open. Independent review is pending.
+
 ## Near-nuclear spectral windows and the Kepler finite part
 
 **Jiangjie Qiu · 25 December 2026** · [Addendum](2026-12-25/Coulomb-Windows-and-Kepler.pdf) · [TeX](2026-12-25/Coulomb-Windows-and-Kepler.tex) · [Proof scope and checks](2026-12-25/README.md)
