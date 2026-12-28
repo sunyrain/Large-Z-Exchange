@@ -1,0 +1,662 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Opposite-spin fluctuations at fixed density in a neutral atom},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={A variational correlation bound with exact preservation of each spin distribution},
+pdfkeywords={neutral atom, density functional, correlation, opposite spins, constrained search},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\quad\textbar\quad Fixed-density correlation}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\noindent{\LARGE\bfseries\color{navy}Opposite-spin fluctuations at fixed density\\[2pt]in a neutral atom\par}
+\medskip
+\noindent{\large\color{teal}A correlation estimate for every fixed positive coupling\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working supplement\par}
+\medskip
+
+\newcommand{\cC}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Er}{\mathcal F}
+\newcommand{\cX}{\mathcal X}
+
+\newcommand{\ph}{\mathrm{ph}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\xw}{c_{\mathrm x}}
+
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Dp}{d_{\Gamma}^{\rm pair}}
+\newcommand{\Ws}{W_{\rm s}}
+\newcommand{\Ts}{T_{\rm s}}
+\newcommand{\Trho}{\tau_{\mathrm{TF}}}
+\newcommand{\br}[1]{\langle#1\rangle}
+
+\newcommand{\D}{\mathsf D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HF}{\mathrm{HF}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\bT}{\mathsf T}
+\newcommand{\ch}{\chi}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\ts}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+
+\noindent\textbf{Abstract.}
+We construct trial states at a prescribed density for a neutral two-spin atom. In each Slater component we keep the full position probability law of each spin species and change their joint law. A clipped and conditionally centered sum of products of density fluctuations gives an interaction gain of at least order \(v Z\log Z\) at a kinetic cost of at most order \(v^2 Z\log Z\), with a free small multiplier. The argument permits unequal spin populations and different occupied spaces. Combined with earlier energy and exchange estimates it yields a lower bound of order \(v^2 Z\log Z\) for the fixed-density correlation gain at each fixed \(0<v\le1\), and a local fractional-occupation consequence. It also gives a second route to the logarithmic Hartree--Fock gap. No sharp correlation coefficient is obtained.
+
+\section{The constrained problem}
+
+In Hartree units take \(Z\) electrons with two spin states in the field of a point nucleus of integer charge \(Z\). Write
+\[
+ \mathcal H_Z=\sum_{i=1}^Z(-\Delta_i/2-Z/|r_i|)+W,\qquad
+                         W=\sum_{i<j}|r_i-r_j|^{-1}.
+\]
+For a fixed-number ensemble \(\Gamma\) on the antisymmetric space let \(G_\Gamma\) be its one-body matrix and \(W_\Gamma=\T W\Gamma\). For \(0\le G\le1\) of trace \(Z\) and finite kinetic energy \(T(G)=\T(-\Delta/2)G\), let \(n_G\) be the spin-summed density. Put
+\begin{align}
+ U[n]&=\ts\iint\frac{n(r)n(r')}{|r-r'|}\dd r\dd r',\notag\\
+ \cX(G)&=\ts\iint\frac{\|G(r,r')\|_{\HS}^2}{|r-r'|}\dd r\dd r',\qquad
+          \cC_\Gamma=U[n_{G_\Gamma}]-\cX(G_\Gamma)-W_\Gamma .
+ \label{eq:C}
+\end{align}
+Use \(X=Z^{1/3}\), \(h=1/X\), \(L=1+\log Z\). All constants below are uniform for sufficiently large \(Z\), with dependence on fixed bounds as indicated.
+
+\smallnote{Working preprint for independent mathematical review. The cited working-paper inputs also await review. \mbox{OpenAI} Codex assisted with derivations, programming, verification and typesetting.}
+\clearpage
+
+At the density \(n\) of any physical ground-state ensemble define
+\begin{align}
+ F_v[n]&=\min_{\Gamma\mapsto n}(T(G_\Gamma)+v W_\Gamma),\qquad
+                  \Ts[n]=F_0[n],\notag\\
+ \Ws[n]&=\min_{\Gamma\mapsto n,\ T(G_\Gamma)=\Ts[n]}W_\Gamma,\qquad
+ \mathcal G_v[n]=\Ts[n]+v\Ws[n]-F_v[n].
+ \label{eq:search}
+\end{align}
+We call \(\mathcal G_v\) the correlation gain, a nonnegative quantity. The affine reference in \eqref{eq:search} uses the right derivative at zero at fixed \(Z,n\). For attainment and the derivative see \cite[Section 3]{active}. Write \(\Gamma_v\) for any minimizer at \(v>0\), \(G_v=G_{\Gamma_v}\). We do not average the density over spatial rotations.
+
+\begin{theorem}[Positive coupling]\label{th:app}
+With the preceding working-paper inputs specified in Section~\ref{sec:applications}, there are constants \(c,C,\eps>0\) such that, uniformly for \(0<v\le1\),
+\begin{equation}\label{eq:point}
+               c v ZL-CZ^{1-\eps}\le \cC_{\Gamma_v}\le C ZL .
+\end{equation}
+For a matrix \(G_v\) diagonal in a constant spin basis, the lower bound holds without the subtracted error. There is a sequence \(b_Z\ge0\), \(b_Z=o(ZL)\), independent of the density and \(v\), such that
+\begin{equation}\label{eq:gain}
+        c v^2 ZL-v b_Z\le \mathcal G_v[n]\le C v ZL .
+\end{equation}
+In particular, for every fixed \(0<v_*\le1\), uniformly over \(v_*\le v\le1\),
+\begin{equation}\label{eq:fixed}
+       \mathcal G_v[n]\asymp_{v_*} ZL,\qquad
+       \Ws[n]-W_{\Gamma_v}\asymp_{v_*}ZL,\qquad
+       \cC_{\Gamma_v}\asymp_{v_*} ZL .
+\end{equation}
+Moreover there are \(0<a<b<\infty\), \(\delta>0\) depending on \(v_*\) such that, with \(D=\{a<|r|/h<b\}\),
+\begin{equation}\label{eq:mass}
+      \T\one_D\,\one_{(0,1)}(G_v)\,\one_D\ge X^{2+\delta}
+                         \qquad(v_*\le v\le1).
+\end{equation}
+\end{theorem}
+
+\noindent The trace counts each fractionally occupied orbital with weight one. It may be infinite. At \(v=0\) each one-body kinetic minimum has at most \(O_D(X^2 L^2)\) on this annulus by \cite[Theorem 1]{nonradial}. These estimates do not identify a transition scale or give a corresponding lower bound for \(\T G_v(1-G_v)\). The bounds in \eqref{eq:gain} allow different powers of \(v\) at small coupling. In particular they give no joint asymptotic at \(v\downarrow0\) with \(Z\to\infty\).
+
+\head{Context}
+Kooi and Gori-Giorgi \cite{kooi} used a variational wave function preserving the separate many-body position laws of two fragments for dispersion interactions. Here the two groups are the opposite spins in a single atom. The groups occupy the same region. We use a sum over growing sets of frequencies, control the error caused by enforcing positivity, and treat unequal determinant covariances. The earlier lower-bound draft \cite{lower} used opposite-spin double excitations to estimate the gap \(E_{\HF}-E_Z\) without a density constraint. Our trial gives the logarithmic lowering while keeping the density exactly. The proof does not use the lower bound of \cite{lower}. For physical background on the proposed \(Z\log Z\) behavior see \cite{burke}.
+
+\head{Which inputs are needed}
+The trial inequality below is a separate result for spin-diagonal one-body matrices under explicit spectral and kinetic bounds. We give its proof in Sections~\ref{sec:trial}--\ref{sec:tilt}. Its application to \(\cC_{\Gamma_v}\) uses only the energy and one-body estimates in \cite{inter,corr} for \eqref{eq:point}. The comparison with \(\Ws\), and the mass conclusion, use parts of \cite{nonradial} with their stated dependencies. The value of the exchange coefficient does not enter the trial inequality or \eqref{eq:point}.
+
+\section{A trial inequality with prescribed density}\label{sec:trial}
+
+Use the unitary change of variables \(x=r/h\). Operators will be written in these Thomas--Fermi (TF) coordinates unless physical coordinates are specified. \(T,\cX,U,W\) in conclusions remain in Hartree units. In particular \(-\Delta_r=X^2(-\Delta_x)\) and \(|r-r'|^{-1}=X|x-x'|^{-1}\).
+
+Let \(K=-h^2\Delta/2+V\) on scalar \(L^2(\R^3)\) be self-adjoint, bounded below at each \(h\), with the usual distributional action on its domain and smooth compactly supported functions away from singularities in its domain. Write \(R=\one_{\{K<0\}}\). Suppose
+\begin{equation}\label{eq:hypK}
+ \T R\le C_0 X^3,\qquad
+   -C_0\le V\le-c_0<0,\quad |\nabla V|\le C_0\quad\text{on }B_0 ,
+\end{equation}
+where \(B_0\) is a fixed open ball of regularity, \(V\) real and Lipschitz there. Only the last two bounds are local. Constants may depend on \(B_0,c_0,C_0\) and the bounds below. For a scalar positive contraction \(P\), put
+\begin{align}
+ S(P)&=R(1-P)R+(1-R)P(1-R)
+             =(P-R)^2+P(1-P),\notag\\
+ E(P)&=\T |K| S(P),\qquad H(P)=\T(-h^2\Delta)P .
+ \label{eq:SH}
+\end{align}
+Use the positive form convention for traces. Sum over spins when evaluating these quantities on a spin-diagonal matrix.
+
+\begin{theorem}[Two spin laws preserved]\label{th:trial}
+Suppose \eqref{eq:hypK} holds and \(G\) is diagonal in some constant spin basis, with
+\begin{equation}\label{eq:hypG}
+       0\le G\le1,\qquad \T G=Z,\qquad E(G)\le C_1,\qquad H(G)\le C_1 X^3 .
+\end{equation}
+For \(0\le t\le1\) there is a fixed-\(Z\) ensemble \(\Gamma(t)\) at \emph{exactly} \(n_G\), satisfying
+\begin{align}
+ 0&\le T(G_{\Gamma(t)})-T(G)\le C t^2 ZL,\notag\\
+ W_{\Gamma(t)}&\le U[n_G]-\cX(G)-c t ZL .
+ \label{eq:trial}
+\end{align}
+In a common decomposition into pure states, the \(t=0\) components are determinants. Each component at \(t>0\) has the same two full same-spin position laws as the corresponding determinant. Spin counts may vary between components, always adding up to \(Z\). In particular,
+\begin{equation}\label{eq:var}
+                  F_v[n_G]\le T(G)+v(U[n_G]-\cX(G))-c'v^2 ZL
+                    \qquad(0\le v\le1).
+\end{equation}
+\end{theorem}
+
+\noindent In \eqref{eq:var} we use the definition of \(F_v\) at any indicated density. The matrix \(G_{\Gamma(t)}\) is allowed to change. Fixing the complete one-body matrix would also fix the kinetic energy.
+
+\head{Reducing to two determinants}
+Diagonalize \(G\) in each spin separately. Round the joint list of occupations in pairs, in opposite directions to an endpoint with mean increment zero. This preserves each mean, preserves the exact sum and makes the expected product of any two distinct occupations no larger than their original product. Indeed if both are selected their product loses the second moment of the increment in conditional expectation. If only one is selected the product has unchanged conditional expectation. For countably many occupations keep a finite prefix and replace the remaining sum by finitely many occupations with that sum. Pass to a weak limit of the resulting bit laws on the compact product. There are at most \(Z\) ones and their expected number is \(Z\), so there are exactly \(Z\) almost surely. Pair estimates pass by finite marginals. Only orbitals of positive occupation in \(G\) occur almost surely.
+
+This gives a mixture of determinants with mean matrix \(G\). The expected repulsion is at most \(U[n_G]-\cX(G)\), by summing over distinct orbitals the nonnegative pair energies of their normalized exterior products. The countable sum follows by monotone convergence. Both \(E\) and \(H\) in \eqref{eq:SH} have their original means, by positivity and the affine form of \(S(P)\).
+
+Write \(P,Q\) for the two spatial projections of a determinant in this mixture. With probability at least \(1/2\) both obey
+\begin{equation}\label{eq:good}
+ \operatorname{rank}P\le Z,\qquad
+                 E(P)\le C_2,\qquad H(P)\le C_2 X^3
+\end{equation}
+and likewise for \(Q\), taking \(C_2\) sufficiently large by Markov's inequality. Leave the other determinants unchanged. We prove that in each selected determinant one can lower the repulsion by at least \(c t ZL\) at kinetic cost at most \(C t^2 ZL\), preserving the two position laws. This proves \eqref{eq:trial} by mixing. Taking \(t\) a small fixed multiple of \(v\) gives \eqref{eq:var}.
+
+\section{Determinant densities on a fixed ball}\label{sec:local}
+
+Fix a smaller ball \(B\Subset B_0\) of diameter less than \(2\pi\), and a real \(\chi\in C_c^\infty(B)\) equal to one on a nonempty subball, with \(0\le\chi\le1\). All local estimates can be made on a slightly larger fixed ball. Let \(P\) satisfy \eqref{eq:good}. Denote by \(\rho_P\) its density per unit TF volume. Equivalently \(\rho_P(x)=\int |P(x,y)|^2\dd y\). For \(Q\) use the same notation.
+
+\begin{lemma}\label{lem:rho}
+On \(B\) one has
+\begin{equation}\label{eq:rho}
+     \rho_P\le C X^3+u_P,\qquad
+        u_P\ge0,\quad \int_B u_P\le C,\quad \int_B u_P^3\le C X^6 .
+\end{equation}
+In particular for any set of \(O(X^3)\) distinct \(p\in\Z^3\) and \(b_p\in\mathbb C\),
+\begin{equation}\label{eq:locBessel}
+    \int_B \rho_P(x)\left|\sum_p b_p e^{ip\cdot x}\right|^2\dd x
+                                \lesssim X^3\sum_p|b_p|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(Y=\one_{\{K\le1\}}\) the local evaluation estimate is
+\begin{equation}\label{eq:row}
+                    \|\delta_x Y\|\lesssim h^{-3/2}\quad (x\in B).
+\end{equation}
+On any bounded spectral interval this follows from the local \(H_h^2\) bound and the embedding on balls of radius \(h\), using derivatives \(h\nabla\). Indeed for \(u\) in the operator domain the local \(L^2\) norm through two such derivatives is bounded by \(C(\|Ku\|_2+\|u\|_2)\). Use the kinetic identity with a larger cutoff and the local equation, then the Fourier estimate for the Laplacian on the cutoff function. For the deep end use an orthonormal basis of eigenfunctions with \(K u=-a u,\ a>2C_0+2\), allowed by the rank bound in \eqref{eq:hypK}. With any of finitely many nested cutoffs \(\eta\) in \(B_0\),
+\[
+      \|h\nabla(\eta u)\|_2^2+a\|\eta u\|_2^2
+                    \lesssim h^2\int|\nabla\eta|^2 |u|^2 .
+\]
+Iteration on successively larger supports bounds the local norm by \(C_N h^N a^{-N/2}\|u\|_2\). The interior estimate and scaled embedding cost \(C h^{-3/2}(1+a)\). Choose \(N\) large and sum the squared bounds over \(O(h^{-3})\) eigenfunctions to get \eqref{eq:row}. Interpolation of the local \(H_h^2\) graph estimate and the trivial \(L^2\) bound gives
+\begin{equation}\label{eq:graph}
+        \|\eta u\|_{H_h^1}\lesssim\|(1+|K|)^{1/2}u\|_2
+\end{equation}
+for any fixed regular cutoff \(\eta\) there, using fractional powers of positive operators on the two Hilbert scales.
+
+Split \(P=YP+(1-Y)P\). Its low part has squared row norm at most \(C X^3\) by \eqref{eq:row}. For the remaining columns
+\[
+       \|(1+|K|)^{1/2}(1-Y)P\|_2^2\le 2E(P)\le C ,
+\]
+where the norm on operators is Hilbert--Schmidt. By \eqref{eq:graph} the local squared column norms sum to \(O(1)\), and their squared unscaled gradient norms sum to \(O(X^2)\). Use \(u_P\) twice the squared high row norm. Apply the three-dimensional Sobolev inequality to the vector of high columns with a cutoff one on \(B\) to prove \eqref{eq:rho}. Finally for the first term in \eqref{eq:rho} integrate the squared Fourier sum on a cube of side \(2\pi\) containing \(B\). For \(u_P\) use the supremum bound by the number of frequencies times \(\sum|b_p|^2\). This proves \eqref{eq:locBessel}.
+\end{proof}
+
+\section{Density fluctuations at many momentum transfers}\label{sec:var}
+
+In the determinant with projection \(P\), let \(\mathbf x=(x_1,\ldots,x_{\operatorname{rank}P})\) have its full position probability law. For a bounded function \(f\) set
+\[
+        A_P(f)=\sum_j f(x_j)-\int f\rho_P,\qquad
+        C_P f(x)=\rho_P(x)f(x)-\int |P(x,y)|^2 f(y)\dd y .
+\]
+The one- and two-particle densities of a determinant give
+\begin{equation}\label{eq:cov}
+       \EE |A_P(f)|^2=\int\overline f C_P f=\|(1-P)fP\|_2^2 .
+\end{equation}
+In particular \(C_P f\) is the expectation of the random counting measure multiplied by \(A_P(f)\). We work with
+\begin{equation}\label{eq:bands}
+    f_p(x)=\chi(x)e^{ip\cdot x},\quad
+    \cP_q=\{p\in\Z^3:Xq\le |p|<2Xq\},\quad
+    q=q_0\,2^{-j}\ge X^{-1/40},\quad j\ge0 .
+\end{equation}
+Here \(q_0\) is a sufficiently small fixed positive number. The bands are disjoint. The number \(J\) of scales is comparable to \(L\), and the size \(M_q\) of each set \(\cP_q\) is comparable to \(X^3 q^3\), by bounding unions of unit cubes.
+
+\begin{lemma}\label{lem:var}
+Under \eqref{eq:good}, uniformly for \(p\in\cP_q\),
+\begin{equation}\label{eq:varP}
+                 c X^3 q\le\EE |A_P(f_p)|^2\le C X^3 q .
+\end{equation}
+Also, for any two such projections, if
+\(r(x)=\int |P(x,y)-Q(x,y)|^2\dd y\), then
+\begin{equation}\label{eq:diff}
+                 \int_B r\lesssim X^{5/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give an elementary packet estimate, with a coarse error sufficient on \eqref{eq:bands}. Take \(B\Subset B_1\Subset B_0\) and \(\varphi\in C_c^\infty(B(0,1))\) of norm one. Use
+\[
+ w_{z,k}(x)=h^{-3/4}\varphi((x-z)/\sqrt h)e^{ik\cdot x/h},
+ \qquad
+ \dd\lambda=\frac{\dd z\dd k}{(2\pi h)^3}.
+\]
+Integration of \(|w_{z,k}\rangle\langle w_{z,k}|\) against \(\dd\lambda\) gives the identity by Plancherel. With \(e(z,k)=|k|^2/2+V(z)\) and \(b(z,k)=\one_{\{e(z,k)<0\}}\), we claim
+\begin{equation}\label{eq:pack}
+       \int_{z\in B_1}\|(P-b(z,k))w_{z,k}\|^2\dd\lambda
+                                    \lesssim X^{5/2}.
+\end{equation}
+
+First on \(|k|\ge h^{-1/4}\) use \(b=0\) and
+\[
+      \int |k|^2\|P w_{z,k}\|^2\dd\lambda
+                  \lesssim H(P)+h\T P\lesssim X^3 .
+\]
+This follows by differentiating each occupied orbital times the scaled packet envelope, then integrating over \(z\). On the remaining set put \(s=\sqrt h\). The region \(|e|\le2s\) has momentum volume \(O(s)\) per \(z\) by \eqref{eq:hypK}. Elsewhere
+\[
+ \|(K-e)w_{z,k}\|\lesssim\sqrt h(1+|k|),\qquad
+ \|(P-b)w_{z,k}\|
+ \le \|(P-R)\one_{\{|K|>s\}} w_{z,k}\|
+                   +C\sqrt h\,\frac{1+|k|}{|e|}.
+\]
+Indeed the cutoff \(|K|\le s\) and the spectral support of \(R-b\) are separated from \(e\) by at least \(|e|/2\). The squared integral of the first term is at most \(E(P)/s\) by \eqref{eq:SH}. Integrating the square of the last term over momentum costs \(C h/s\) in a fixed bounded region and \(C h\,h^{-1/4}\) for larger momenta, before the factor \((2\pi h)^{-3}\). This proves \eqref{eq:pack}. Integrating \(\|(P-Q)w_{z,k}\|^2\) over \(z\in B_1\) now yields \eqref{eq:diff} since the integrated packet projection is multiplication by a function equal to one on \(B\).
+
+We next compute \eqref{eq:cov} through the difference
+\(\T P|\chi|^2-\|P f_p P\|_2^2\). For the first term Plancherel gives
+\begin{align}
+ \T P|\chi|^2
+   &=\int |\chi(z)|^2\|P w_{z,k}\|^2\dd\lambda+O(\sqrt h\,X^3)\notag\\
+   &=\int |\chi(z)|^2 b(z,k)\dd\lambda+O(X^{11/4}).
+ \label{eq:lead}
+\end{align}
+In the first line average \(|\chi|^2\) against the translated squared envelope. For the second line use \eqref{eq:pack} in Cauchy--Schwarz with the squared integrals of \(P w_{z,k}\) and \(b w_{z,k}\), each \(O(X^3)\) for the stated centres.
+
+For the second term, on \(z\in B_1\),
+\[
+     P f_p P w_{z,k}=
+          \chi(z)b(z,k)b(z,k+hp)w_{z,k+hp}+\mathrm{error}
+\]
+with squared error integral at most \(C X^{5/2}\). Indeed replace \(P w\) using \eqref{eq:pack}, replace \(\chi(x)\) by \(\chi(z)\) on the resulting packet at cost \(O(\sqrt h)\) on a bounded momentum set, then apply \eqref{eq:pack} again with shifted momentum. The integral of the squared norm on these centres therefore equals the integral of \(|\chi|^2 b(z,k)b(z,k+hp)\) up to \(O(X^{11/4})\). The remaining centres contribute at most \(O(X^{11/4})\). To see this, drop the output \(P\). The integral of \(\|f_p P w\|^2\) over all centres is the first term in \eqref{eq:lead}, while on \(B_1\) the same packet argument without the second projection gives the last expression in \eqref{eq:lead}.
+
+Subtracting, we obtain
+\[
+       \EE|A_P(f_p)|^2=
+      \int |\chi(z)|^2 b(z,k)(1-b(z,k+hp))\dd\lambda
+                         +O(X^{11/4}).
+\]
+Two balls in momentum space of equal radii in a fixed compact subinterval of \((0,\infty)\), displaced by \(hp\), have one-sided difference of volume comparable to \(q\). Slice by lines parallel to \(p\) and retain the inner half of the transverse disk for the lower bound. As \(q\ge X^{-1/40}\) the error is lower order. This proves \eqref{eq:varP}.
+\end{proof}
+
+\section{The sign for unequal spin projections}\label{sec:cross}
+
+For complex functions use the Hermitian Coulomb form
+\[
+       \cD(u,v)=\iint\frac{\overline{u(x)}v(y)}{|x-y|}\dd x\dd y,
+       \qquad \cD(u)=\cD(u,u).
+\]
+By the Fourier multiplier \(4\pi/|k|^2\), duality and the Sobolev inequality,
+\begin{equation}\label{eq:D}
+       \cD(u)\le C\|u\|_{6/5}^2,\qquad
+       4\pi\left|\int\overline f u\right|^2
+                      \le\cD(u)\int|\nabla f|^2 .
+\end{equation}
+All functions \(C_P f_p\) belong to \(L^{6/5}\). Indeed \(|C_P f_p|\le2\rho_P\), and finite-rank determinants of finite kinetic energy have \(\rho_P\in L^1\cap L^3\), by Sobolev on the column vector.
+
+\begin{lemma}\label{lem:cross}
+If \(P,Q\) satisfy \eqref{eq:good}, each shell in \eqref{eq:bands} obeys
+\begin{equation}\label{eq:positive}
+     \sum_{p\in\cP_q}\operatorname{Re}\cD(C_P f_p,C_Q f_p)
+                             \ge c M_q X^4 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:cov}, \eqref{eq:varP} and \eqref{eq:D},
+\[
+         \cD((C_P+C_Q)f_p)\gtrsim
+                   (X^3 q)^2/(Xq)^2=X^4.
+\]
+For the difference we claim
+\begin{equation}\label{eq:diffD}
+            \sum_{p\in\cP_q}\cD((C_P-C_Q)f_p)
+                          \lesssim X^{27/4}.
+\end{equation}
+Since \(M_q X^4\gtrsim X^{7-3/40}\), polarization proves \eqref{eq:positive} from this bound.
+
+Put \(\rho=\rho_P+\rho_Q\). The difference \(r\) from \eqref{eq:diff} satisfies \(r\le2\rho\). With \(u=u_P+u_Q\) from \eqref{eq:rho},
+\begin{align}
+       \int_B \rho r &\lesssim X^3\int_B r+\int_B u^2
+                                    \lesssim X^{11/2},\notag\\
+       \int_B \rho r^2&\lesssim X^6\int_B r+\int_B u^3
+                                    \lesssim X^{17/2}.
+ \label{eq:mom}
+\end{align}
+Split where \(u\le X^3\) and its complement. The \(u^2\) integral is at most \(C X^3\) by interpolation.
+
+For the multiplication part of \(C_P-C_Q\) write \(b=\chi(\rho_P-\rho_Q)\). The pointwise row Cauchy--Schwarz inequality gives \(\|b\|_2^2\lesssim \int_B \rho r\). For every \(k\),
+\(
+ \sum_{p\in\cP_q}|\wh b(k-p)|^2\lesssim\|b\|_2^2
+\)
+by Bessel on a cube of side \(2\pi\). On \(|k|\le X\) this bounds the sum of the Coulomb integrals by \(C X\|b\|_2^2\). On \(|k|>X\) use Plancherel and \(M_q\lesssim X^3\) to get the same bound. The total cost is \(O(X^{13/2})\).
+
+For the integral part use the kernel
+\(\mathsf B(x,y)=|P(x,y)|^2-|Q(x,y)|^2\).
+Again by Bessel, now for the Hilbert norm \(\cD^{1/2}\),
+\begin{equation}\label{eq:BesselD}
+          \sum_{p\in\cP_q}\cD(\mathsf B f_p)
+                \lesssim\int_B\cD(\mathsf B(\cdot,y))\dd y .
+\end{equation}
+One may use a finite orthonormal list in the completed Coulomb space and then take the supremum. To bound the right side let
+\(
+   l(y)=\int(|\nabla_x P(x,y)|^2+|\nabla_x Q(x,y)|^2)\dd x .
+\)
+Its integral is at most \(C X^5\) by \eqref{eq:good}. We have
+\[
+  \cD(\mathsf B(\cdot,y))
+   \lesssim r(y)\big(\|P(\cdot,y)\|_3+\|Q(\cdot,y)\|_3\big)^2
+   \lesssim r(y)\sqrt{\rho(y)l(y)} .
+\]
+Indeed use \eqref{eq:D} and factor the absolute difference of squares, with the difference in \(L^2\) and the other factor in \(L^3\). Interpolate between \(L^2,L^6\) and apply Sobolev in the entire \(x\) space. Cauchy--Schwarz in \(y\) with \eqref{eq:mom} now costs \(C(X^{17/2} X^5)^{1/2}=C X^{27/4}\). This proves \eqref{eq:diffD}. The \(x\)-variable in \eqref{eq:BesselD} was never restricted to the ball.
+\end{proof}
+
+\noindent Even though each covariance is nonnegative as an operator, this alone would not give the asserted sign of their mixed Coulomb form. The difference estimate uses the common local Fermi ball of the two determinants.
+
+\section{Modifying only the joint position law}\label{sec:tilt}
+
+Work in a selected determinant with spatial projections \(P\) for spin up and \(Q\) for spin down. In this sector the position vectors \(\mathbf x,\mathbf y\) have independent laws given by squared normalized spatial determinants. Write \(\EE\) for their product expectation and
+\[
+       W_{\uparrow\downarrow}=\sum_{i,j}|x_i-y_j|^{-1}
+\]
+for the opposite-spin interaction in TF position units. The corresponding physical energy is \(X W_{\uparrow\downarrow}\).
+
+\head{The fluctuation before clipping}
+Take the real sum
+\begin{equation}\label{eq:S}
+ S=\sum_q a_q\sum_{p\in\cP_q}
+              \overline{A_P(f_p)}\,A_Q(f_p),
+             \qquad a_q=X^{-5}q^{-3}.
+\end{equation}
+Reality follows by pairing \(p,-p\). This function has zero conditional mean given either entire configuration, since both statistics are centered. By independence, \eqref{eq:cov} and \eqref{eq:positive},
+\begin{equation}\label{eq:off}
+ \EE W_{\uparrow\downarrow}S
+       =\sum_q a_q\sum_{p\in\cP_q}\cD(C_P f_p,C_Q f_p)
+       \gtrsim\sum_q a_q M_q X^4
+       \gtrsim X^2 L .
+\end{equation}
+The equalities can first be taken with a truncated interaction and then passed to the limit. At fixed \(Z\) the statistics are bounded. The full kernel is integrable under the product determinant law.
+
+For the ordinary gradient in all TF positions,
+\begin{equation}\label{eq:kin}
+                    \EE|\nabla S|^2\lesssim X L .
+\end{equation}
+Indeed condition first on \(\mathbf y\). Differentiation in \(x_i\) kills the centering constant in the corresponding \(P\) statistic. Sum over \(i\), integrating against \(\rho_P\). Apply \eqref{eq:locBessel} to the terms with \(\nabla\chi\) and to those with \(\chi p\), and use \eqref{eq:varP} for the \(Q\) statistic. This gives
+\[
+      \EE|\nabla_{\mathbf x} S|^2
+         \lesssim X^3\sum_q a_q^2 M_q (Xq)^2 X^3 q
+         \lesssim X L .
+\]
+The \(\mathbf y\) derivative has the same estimate. Using Cauchy--Schwarz separately between all scales in this estimate would cost an extra logarithm.
+
+\head{Controlling the truncation}
+For every integer \(m\ge1\) we have
+\begin{equation}\label{eq:moment}
+       \EE |S|^{2m}
+       \le C_m\left(X^6\sum_q M_q a_q^2\right)^m
+       \le C_m X^{-37m/40}.
+\end{equation}
+We give the details because a deterministic supremum bound on \(S\) need not be small. For \(g=\sum_p b_p f_p\), with frequencies from \eqref{eq:bands}, one has
+\[
+     \|g\|_\infty\lesssim X^{3/2}\|b\|_{\ell^2},
+     \qquad \int |g|^2\rho_P\lesssim X^3\|b\|_{\ell^2}^2 .
+\]
+The first estimate counts the distinct frequencies in a single ball of radius \(O(X)\). The second is \eqref{eq:locBessel}. For real \(g\) and \(|u|\|g\|_\infty\le1\),
+\begin{align*}
+ \log\EE e^{u A_P(g)}
+   &=\tr_{\operatorname{ran}P}\log(P e^{ug}P)-u\int g\rho_P\\
+   &\le\int(e^{ug}-1-ug)\rho_P
+        \lesssim u^2 X^3\|b\|_{\ell^2}^2 .
+\end{align*}
+The determinant generating identity follows by expanding the two Slater determinants and integrating in each position against \(e^{ug}\). Apply the bound at both signs of \(u=cX^{-3/2}\|b\|_{\ell^2}^{-1}\), unless \(b=0\), and use \(s^{2m}\le (2m)!(e^s+e^{-s})\). Real and imaginary parts give
+\[
+                \EE |A_P(g)|^{2m}\le C_m X^{3m}\|b\|_{\ell^2}^{2m}.
+\]
+Conditioning on \(\mathbf y\), apply this estimate with coefficients \(a_q A_Q(f_p)\) on the negative frequencies. For the resulting sum of squares use the triangle inequality in \(L^m\) of the \(Q\) law and the same estimate for each \(Q\) statistic. This gives the first bound in \eqref{eq:moment}. For the second use
+\(
+  X^6\sum_q M_q a_q^2\lesssim X^{-1}\sum_q q^{-3}\lesssim X^{-37/40}.
+\)
+
+By translated Hardy and \eqref{eq:good},
+\begin{align}
+ \EE W_{\uparrow\downarrow}^2
+  &\le Z^2\sum_{i,j}\EE |x_i-y_j|^{-2}
+            \lesssim Z^3\T(-\Delta)P\lesssim X^{14}.
+ \label{eq:WH}
+\end{align}
+The sum over the up-spin gradient energies of the spatial determinant is \(\T(-\Delta)P\). In particular moments of fixed order in \eqref{eq:moment} suffice to control the clipping error.
+
+\head{Exact preservation after clipping}
+Let \(g_1(s)=\max(-1,\min(s,1))\). On the product probability space use the orthogonal projection
+\begin{equation}\label{eq:Pi}
+        \Pi B=B-\EE[B\mid\mathbf x]-\EE[B\mid\mathbf y]+\EE B,
+        \qquad D=\Pi g_1(S).
+\end{equation}
+The two conditional projections commute and their product is the projection onto constants. Thus \(\Pi S=S\), \(|D|\le4\) and \(D\) has zero conditional mean in each direction. By \eqref{eq:moment} with \(m=16\),
+\[
+ \|D-S\|_{L^2(\EE)}
+ \le \|g_1(S)-S\|_{L^2(\EE)}
+ \le (\EE |S|^{32})^{1/2}\lesssim X^{-37/5}.
+\]
+By \eqref{eq:WH} this changes the left side of \eqref{eq:off} by at most \(C X^{-2/5}\). Moreover
+\begin{equation}\label{eq:boundD}
+    \EE W_{\uparrow\downarrow}D\gtrsim X^2 L,\qquad
+          \EE |\nabla D|^2\le\EE|\nabla S|^2 .
+\end{equation}
+For example \(\nabla_{\mathbf x}D\) is \(\nabla_{\mathbf x} g_1(S)\) minus its conditional expectation given \(\mathbf x\), since the law in \(\mathbf y\) is fixed. At fixed \(Z\) the functions being differentiated are globally Lipschitz, so the statement also holds for weak derivatives by Fubini. Conditional variance and the Lipschitz constant of \(g_1\) prove the bound.
+
+\head{The wave function}
+Set
+\[
+                 w=1-tD/8,\qquad
+       \Psi_t(\mathbf x,\mathbf y)
+             =\sqrt{w(\mathbf x,\mathbf y)}\,\Phi_P(\mathbf x)\Phi_Q(\mathbf y)
+\]
+with normalized spatial determinants \(\Phi_P,\Phi_Q\). This sector wave function belongs to the antisymmetric spin space by the usual isometry from the product of the two exterior powers. Explicitly, for any spin assignment with the indicated counts, put the two sets of coordinates in spin order, with the permutation sign, and divide by the square root of the number of such assignments. All other components are zero. The multiplier is symmetric within each spin and \(1/2\le w\le3/2\). Since both conditional means of \(w\) are one, the state is normalized and the two full position laws are preserved. The same-spin interaction energies and each spin density are unchanged. By \eqref{eq:boundD}, the physical interaction drops by at least \(c t X^3 L\).
+
+The kinetic change in physical units is exactly
+\begin{equation}\label{eq:Fisher}
+       T(G_{\Psi_t})-T(G_{\Psi_0})
+                  =\tfrac12 X^2\EE|\nabla\sqrt w|^2\lesssim t^2 X^3 L .
+\end{equation}
+Indeed the terms with derivatives solely on a determinant have unchanged integrals by the corresponding marginal identity. In the cross term with an up-spin derivative the multiplier is proportional to \(\nabla_{\mathbf x}w\), whose conditional mean given \(\mathbf x\) is zero. The down-spin cross term vanishes in the same way. This proof is valid for complex orbitals. The product rule uses bounded Lipschitz multipliers at fixed \(Z\). Finally use \(w\ge1/2\) and \eqref{eq:kin}, \eqref{eq:boundD}. Together with the rounding argument in Section~\ref{sec:trial} this proves Theorem~\ref{th:trial}.
+
+\section{Application to the neutral atom}\label{sec:applications}
+
+\head{The scalar reference}
+In physical coordinates let
+\[
+       \Er(G)=T(G)-Z\int n_G(r)|r|^{-1}\dd r+U[n_G],
+       \qquad \A(G)=\Er(G)-\Er(G_*),
+\]
+where \(G_*\) is a direct, or reduced Hartree--Fock, minimum among positive contractions of trace \(Z\). Use the filling and square completion in \cite[Eqs.~(11)--(12)]{inter}. The minimizing density \(n_*\) is radial. For some \(\mu\ge0\),
+\begin{align}
+ H_*&=-\Delta_r/2-Z/|r|+(n_* * |\cdot|^{-1})(r)+\mu,\notag\\
+ \one_{\{H_*<0\}}&\le G_*\le\one_{\{H_*\le0\}},\qquad
+                    \A(G)=X^4 E(G)+U[n_G-n_*].
+ \label{eq:direct}
+\end{align}
+Here the scalar \(K\) used in \(E\) is the TF dilation of \(H_*/X^4\), acting in each spin, and the same Coulomb form defines \(U\) on signed density differences. For matrices with spin coherences use the sum on the two diagonal blocks. In particular \(\T R\le Z\).
+
+We detail why a suitable ball for \eqref{eq:hypK} is available without an accurate estimate of \(\mu\). The kinetic inequality and a split at \(h\) give
+\begin{equation}\label{eq:T}
+        Z\int n_G(r)/|r|\dd r
+      \lesssim Z h^{1/5}T(G)^{3/5}+Z^2/h
+      \le \ts T(G)+C X^7 .
+\end{equation}
+Here \(\int n_G^{5/3}\lesssim T(G)\) is the positive-contraction kinetic inequality, also obtained by integrating the high-momentum density bound from the low-momentum projection in \cite[Section 2]{lower}. Thus \(\A(G)\lesssim X^4\) implies \(T(G)\lesssim X^7\) since \(\Er(G_*)\le0\) by dilation of trial determinants. This is \(H(G)\lesssim X^3\) in \eqref{eq:SH}. The same reasoning gives \(\int n_*(r)/|r|\dd r\lesssim X^4\). The filling inequality implies \(\T H_* G_*\le0\), hence \(\mu\lesssim X^4\). By Newton's formula the TF potential satisfies
+\[
+         -1/|x|\le V(x)\le-1/|x|+C,\qquad
+                   |\nabla V(x)|\le C/|x|^2 .
+\]
+Take a small fixed ball at positive distance from zero where the upper bound is strictly negative. This verifies \eqref{eq:hypK}. Consequently any spin-diagonal \(G\) with \(\A(G)\lesssim X^4\) satisfies the hypotheses of Theorem~\ref{th:trial}.
+
+\head{Energy bounds and spin averaging}
+Let \(\Gamma_{\ph}\) be a physical ground-state ensemble with density \(n\). We use two earlier inputs. First, \cite[Theorem 1 and Eq.~(5)]{corr} gives
+\begin{align}
+     \A(G)&\lesssim ZL,\qquad
+           (\cC_\Gamma)_+\lesssim ZL
+       \quad(n_G=n,\ T(G)\le T(G_{\ph}),\ G=G_\Gamma),\notag\\
+   0\le \Ws[n]-W_{\Gamma_{\ph}}&\lesssim ZL .
+ \label{eq:corr}
+\end{align}
+The \(\A\) bound holds at the matrix level. Second, by \cite[Theorem 2]{inter}, for any \(G,G'\) of trace \(Z\) with \(\A(G)+\A(G')\lesssim Z^{4/3-\beta}\), fixed \(\beta>0\),
+\begin{equation}\label{eq:spin}
+        n_G=n_{G'}\quad\Longrightarrow\quad
+        |\cX(G)-\cX(G')|\lesssim Z^{1-\eps}
+\end{equation}
+for some \(\eps>0\). Indeed take the whole space as test and subtract. Both local-density terms agree and the reference drops out. For any \(G\) let \(\bar G\) denote its spin-diagonal part in a fixed constant spin basis. This is the mean of \(G\) and its conjugate by \(\operatorname{diag}(1,-1)\), so the density, kinetic energy and \(\A\) are unchanged.
+
+\begin{proof}[Proof of Theorem~\ref{th:app}]
+For \(0<v<1\) comparison with \(\Gamma_{\ph}\) in the two variational problems at \(v\) and 1 gives
+\[
+ W_{\Gamma_v}\ge W_{\Gamma_{\ph}},\qquad
+                     T(G_v)\le T(G_{\ph}).
+\]
+For \(v=1\) use the minimizer itself as physical ground-state ensemble. The same energy bounds apply uniformly by \eqref{eq:corr}. Since \(\bar G_v\) has the same kinetic energy and density as \(G_v\), \eqref{eq:var} gives
+\[
+ T(G_v)+vW_{\Gamma_v}
+   \le T(G_v)+v\big(U[n]-\cX(\bar G_v)\big)-c'v^2 ZL .
+\]
+This proves the lower bound of \eqref{eq:point} after using \eqref{eq:spin}. If \(G_v\) is diagonal in a fixed spin basis one applies \eqref{eq:var} directly. The upper bound follows from \eqref{eq:corr}. Notice that no estimate on \(\Ws[n]\) at scale \(o(ZL)\) has been used so far.
+
+Let \(G_s\) be a spin-diagonal kinetic minimum at \(n\), obtained, for example, by taking the spin-diagonal part of any kinetic minimum. From \cite[Theorems 1--2 and Eq.~(49)]{nonradial} we use
+\begin{equation}\label{eq:zero}
+             0\le U[n]-\cX(G_s)-\Ws[n]\le b_Z=o(ZL),
+\end{equation}
+uniformly in these densities and matrices. For clarity, only the ordered-pair to one-body comparison at test one is needed here. Apply it to a successive minimum using its own one-body matrix and then apply \eqref{eq:spin} to pass to \(G_s\). Rounding at \(G_s\) gives the nonnegative sign. No value of a reference coefficient is necessary.
+
+Applying \eqref{eq:var} to \(G_s\) gives the lower bound of \eqref{eq:gain}. Conversely
+\[
+        0\le\mathcal G_v[n]\le v(\Ws[n]-W_{\Gamma_v})
+                 \le v(\Ws[n]-W_{\Gamma_{\ph}})\lesssim v ZL
+\]
+with the preceding choice of physical state. This proves \eqref{eq:gain} and \eqref{eq:fixed}. Finally the local converse of \cite[Proposition 9]{nonradial} applies because \(\A(G_v)\lesssim ZL\) and \(\cC_{\Gamma_v}\gtrsim_{v_*}ZL\) on \([v_*,1]\). This gives \eqref{eq:mass}.
+\end{proof}
+
+\head{Behavior at the endpoints}
+At \(v=0\) the right derivative of \(F_v[n]\) is taken before \(Z\to\infty\). The term \(v b_Z\) in \eqref{eq:gain} can dominate \(v^2 ZL\) in a joint limit. In contrast, \eqref{eq:point} gives a positive lower bound of order \(v ZL\) for the connected difference whenever \(vZ^\eps L\to\infty\), and for every \(v>0\) in a spin-diagonal minimizer. A spin-diagonal minimizer always exists by averaging the ensemble with its constant spin-sign conjugate. Its repulsion is unchanged but its one-body Fock term can change. At \(v=1\) we get \(-E_{\rm c}[n]=\mathcal G_1[n]\asymp ZL\) at every physical density. These conclusions do not assume the old atomic correlation lower bound.
+
+\section{A second route to the determinant gap}\label{sec:HF}
+
+Let \(E_{\HF}\) be the infimum of the physical energy over all \(Z\)-particle determinants with arbitrary spinors, and \(E_Z\) the ground energy.
+
+\begin{corollary}\label{cor:gap}
+With the one-body inputs of \cite{inter} one has \(E_{\HF}-E_Z\ge c ZL\) for all sufficiently large \(Z\). With \cite[Theorem 1]{corr} the gap has order \(ZL\).
+\end{corollary}
+
+\begin{proof}
+Use a determinant of projection \(G\) with energy at most \(E_{\HF}+1\). By testing with diffuse determinants \(E_{\HF}\le0\), so \eqref{eq:T} and positivity of \(W\) imply \(T(G)\lesssim X^7\). Rounding \(G_*\) gives \(E_{\HF}\le\Er(G_*)-\cX(G_*)\). Hence
+\begin{equation}\label{eq:HF}
+              \A(G)\le1+\cX(G)-\cX(G_*) .
+\end{equation}
+Initially \(\cX(G)\lesssim Z^{1/2}T(G)^{1/2}\lesssim X^5\), by Cauchy--Schwarz and translated Hardy in the kernel, using \(G^2=G\).
+
+We spell out the use of the preliminary one-body estimates of \cite[Eqs.~(10), (31)--(32)]{inter}. Write \(E_{\rm TF}(G)\) for the spectral excess relative to the strict negative neutral TF projector \(Q_{\rm TF}\), in physical units. It satisfies \(E_{\rm TF}(G)\le\A(G)+C X^{5-\sigma}\), for some fixed \(0<\sigma<1\). The Fock differences \(|\cX(G)-\cX(Q_{\rm TF})|\) are \(O(X^4 L^5)\) if \(E_{\rm TF}(G)\lesssim X^5\), and \(O(X^{4-\sigma/100})\) if \(E_{\rm TF}(G)\lesssim X^{5-\sigma}\). The same estimates hold for \(G_*\). Apply the first estimate to \eqref{eq:HF}, obtaining \(\A(G)\lesssim X^4 L^5\), which gives the stronger hypothesis on \(E_{\rm TF}\). The second estimate gives \(\A(G)\lesssim X^{4-\sigma/100}\).
+
+Thus \eqref{eq:spin} gives \(|\cX(G)-\cX(\bar G)|\lesssim Z^{1-\eps}\). By \eqref{eq:direct} and \eqref{eq:T}, Theorem~\ref{th:trial} applies to \(\bar G\). Take \(v=1\) in \eqref{eq:var} and restore the unchanged nuclear attraction. The physical energy obeys
+\[
+     E_Z\le\Er(G)-\cX(\bar G)-c' ZL
+        \le E_{\HF}+1+C Z^{1-\eps}-c' ZL.
+\]
+This proves the lower bound, and the stated upper bound is the earlier result.
+\end{proof}
+
+\noindent This proof of the lower bound uses the preliminary Fock comparisons and the equal-density cancellation of \cite{inter}. Neither the upper bound on correlation, nor the results concerning the orbital rank of kinetic minima, nor the opposite-spin wave packets of \cite{lower} are required for it.
+
+\section{Finite checks}\label{sec:numerics}
+
+Run \texttt{python check\_coupling.py} using Python 3.10 or later and NumPy. The script generates \texttt{coupling.csv} and \texttt{coupling.log} without external input.
+
+\head{Unequal spin laws}
+On seven sites take independent determinants of ranks 2 and 3 from the integer orbital lists in the script. For the column matrix \(U\) and a configuration \(I\) of the corresponding size, the probability is
+\((\det U_I)^2/\det(U^{\mathsf T}U)\).
+The two laws have 21 and 35 possible positions, respectively. Their projections are computed independently by \(U(U^{\mathsf T}U)^{-1}U^{\mathsf T}\). Use the kernel \(V_{ij}=1/(1+|i-j|)\), the integral of \(s^{|i-j|}\) over \(0<s<1\), and a sum of three weighted products of centered linear statistics.
+
+The script uses rational arithmetic to test the position covariances, the mixed interaction, the difference term in polarization and the conditional correction. The mixed expectation before clipping is about \(0.729341\). The weighted sum of squared differences in the kernel norm is about \(0.164021\). After clipping, before conditional centering, the maximum absolute conditional mean is about \(0.233488\). The correction restores all 280 conditional identities for five values of \(t\), including endpoints, exactly. At \(t=1\) the finite interaction drops by about \(0.022929\).
+
+\head{A periodic normalization test}
+Use the three-dimensional torus of side \(2\pi\) with the same filled momentum ball \(|k|\le R\) in each spin, \(N\) occupied modes per spin. Set \(\chi=1\) and use interaction Fourier coefficients \(|p|^{-2}\) for \(p\ne0\). For the test \(e^{ip\cdot x}\), \eqref{eq:cov} reads
+\[
+       V_p=\#\{k\in\Z^3:|k|\le R,\ |k+p|>R\}.
+\]
+Use bands \(K_0\le|p|<2K_0\), \(K_0=1,2,4,\ldots\le R/4\). Set \(q=K_0/R\) and \(a=R^{-5}q^{-3}\). Translation invariance diagonalizes the covariance in the Fourier basis. The unbounded statistic for one band therefore has the following mixed expectation, squared gradient expectation, and variance.
+\[
+       B=a\sum_p V_p^2/|p|^2,\qquad
+       H=2N a^2\sum_p |p|^2 V_p,\qquad
+       J_0=a^2\sum_p V_p^2 .
+\]
+For instance \(R=48\) has \(N=462781\), and gives
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+  \(K_0\)& frequencies & \(B/R^2\) & \(H/R\)& \(J_0\)\\
+\midrule
+ 1 & 26    & 255.561 & 2139.126 & 530.946\\
+ 2 & 224   & 275.606 & 3018.593 & 344.243\\
+ 4 & 1852  & 284.315 & 3330.871 & 185.585\\
+ 8 & 14968 & 284.621 & 3409.125 & 93.971\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 22 bands in the table file use rounded discrete Fourier convolutions, with distance to the nearest integer below \(10^{-6}\) and 73 further direct integer checks. The periodic example tests powers and spin factors on individual bands. It deliberately includes low frequencies below the cutoff in \eqref{eq:bands} and has different constants and geometry. In particular its raw variances are large. Neither finite test verifies an atomic asymptotic or the tail estimate used in the proof.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{kooi} D. P. Kooi and P. Gori-Giorgi, \href{https://doi.org/10.1021/acs.jpclett.9b00469}{\emph{A variational approach to London dispersion interactions without density distortion}}, J. Phys. Chem. Lett. \textbf{10} (2019), 1537--1541.
+\bibitem{burke} K. Burke, A. Cancio, T. Gould and S. Pittalis, \href{https://arxiv.org/abs/1602.08546}{\emph{Locality of correlation in density functional theory}}, 2016.
+\bibitem{lower} J. Qiu, \emph{A logarithmic lower bound on atomic correlation}, 20 December 2026 research draft. \href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Correlation-Lower.tex}{Source}. Its lower bound is not an input here.
+\bibitem{inter} J. Qiu, \emph{From an interacting atomic density to exchange at sharp boundaries}, 28 December 2026 working supplement. Theorem 2, Eqs.~(10)--(12), (31)--(32). File \texttt{Interacting-Atomic-Density.tex}.
+\bibitem{corr} J. Qiu, \emph{A logarithmic upper bound on correlation in neutral atoms}, 28 December 2026 working supplement. Theorem 1, Eq.~(5). File \texttt{Correlation-in-Neutral-Atoms.tex}.
+\bibitem{active} J. Qiu, \emph{Fractional occupation rank and ordered pairs at an interacting atomic density}, 28 December 2026 working supplement. Section 3. File \texttt{Active-Rank-and-Ordered-Pairs.tex}.
+\bibitem{nonradial} J. Qiu, \emph{Local fractional mass and exchange at an arbitrary atomic ground-state density}, 28 December 2026 working supplement. Theorems 1--2, Proposition 9 and Eq.~(49). File \texttt{Local-Fractional-Mass-and-Nonradial-Exchange.tex}.
+\end{thebibliography}
+\endgroup
+\end{document}

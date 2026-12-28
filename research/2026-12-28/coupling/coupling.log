@@ -1,0 +1,11 @@
+Checks for Opposite-Spins-at-Fixed-Density.tex
+Position configurations per spin  21 and 35
+Mixed covariance energy before clipping  0.729341084
+Sum of squared Coulomb differences  0.164020560
+Maximum absolute conditional mean after raw clipping  0.233487812
+Conditional tests after projection  280 exact
+Energy drop at t=1  0.022928952
+Periodic momentum bands  22
+Direct integer checks of translated balls  73
+FFT residual below 1e-6  True
+PASS. Finite probability and normalization checks only.

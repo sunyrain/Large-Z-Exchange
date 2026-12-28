@@ -1,0 +1,13 @@
+Checks for Kinetic-Excess-and-Vanishing-Coupling.tex
+Noncommuting spectral pairs  40
+Separated upper and lower endpoints  136 and 104
+Total endpoint tests  240
+Maximum symmetry and ordering error  3.496e-18
+Minimum commutator norm  0.480085
+Maximum gap ratio  0.520281
+Maximum split inequality ratio  0.008047
+Identical factors in a filled mode  raw count 1, centered hole bound 0
+Compressed negative block at j=32768  error 3.052e-05
+Exact scalar payment tests  300
+Chart checks in kinetic.csv  9
+PASS. Finite algebra and scale checks only.

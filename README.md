@@ -11,6 +11,18 @@ Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
 For every spherical physical ground-state ensemble density of a neutral atom, a new proof of the original coefficient uses at most $2(3Z/2)^{2/3}+O(Z^{1/3})$ fractionally occupied one-body modes at any kinetic minimum. The leading rank constant is attained among prescribed positive spherical densities. Compressing the connected part of the pair law gives $o(Z\log Z)$ error for the stated smooth tests. With the one-body and reference inputs this yields the exchange correction $-17Z\log Z/(108\pi^2)$ to leading order. The successive minimizing ensemble itself needs no symmetry. The proof and its companion papers await independent mathematical review.
 
+**[Local fractional mass without spherical symmetry](research/2026-12-28/local-mass/Local-Fractional-Mass-and-Nonradial-Exchange.pdf)** · [中文导读与复算](research/2026-12-28/local-mass/README.md)
+
+For any ground-state ensemble density of a neutral atom, each kinetic minimizer has fractional-space trace $O_D(Z^{2/3}(1+\log Z)^2)$ on a fixed Thomas–Fermi annulus $D$. This replaces the spherical rank estimate. At a successive minimum the comparison between ordered pairs and one-body exchange now holds for general physical densities on the smooth test class. With the reference estimates it gives the spatial profile $21\nu_Z-4\tau_{\rm TF}$ and the total coefficient $-17/(108\pi^2)$.
+
+**[Opposite spins at fixed density](research/2026-12-28/coupling/Opposite-Spins-at-Fixed-Density.pdf)** · [中文导读与复算](research/2026-12-28/coupling/README.md)
+
+A trial correlation preserves each spin group's full positional marginal. For every fixed coupling $0<v\le1$, the gain $T_s[n]+v W_s[n]-F_v[n]$ at a physical neutral-atom density has order $Z\log Z$. The construction also gives a second lower bound for the Hartree–Fock gap.
+
+**[Kinetic excess and vanishing coupling](research/2026-12-28/kinetic/Kinetic-Excess-and-Vanishing-Coupling.pdf)** · [中文导读与复算](research/2026-12-28/kinetic/README.md)
+
+Along every $v(Z)\to0$ the same smooth ordered-pair profile holds at fixed physical density. A relative bound in terms of kinetic excess gives order $v^2 Z\log Z$ for both the kinetic cost and the correlation gain when $Z$ first tends to infinity at fixed $0<v\le1$. The uniform two-sided estimates allow an additive $v\,o(Z\log Z)$, which can dominate at very small coupling. These proofs and their earlier inputs await independent mathematical review.
+
 **28 December 2026 · [Coulomb exchange](research/2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Integrated transfer](research/2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer](research/2026-12-28/Pointwise-Nuclear-Transfer.pdf)** · [中文审读稿](research/2026-12-28/中文增补与审读.pdf) · [Source and tests](research/2026-12-28/README.md)
 
 Three working supplements by Jiangjie Qiu give the first oscillatory correction to the positive Fock exchange magnitude minus its local approximation at the same density. For one-body matrices of neutral ground states, the defect is eventually positive in every direction on the nuclear annulus $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ for some fixed $r_0$. These three papers concern the nuclear range. See the fractional-occupation paper above for the integrated exchange correction. Independent mathematical review is pending.

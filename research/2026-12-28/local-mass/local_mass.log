@@ -1,0 +1,10 @@
+Checks for Local-Fractional-Mass-and-Nonradial-Exchange.tex
+Distinct pairs of anisotropic oscillator systems  5
+Stress, pressure and transformed orbital errors (exact rational jets)  0
+Minimum l1 error without reference product  9.420599e-01
+Equidensity matrices in the finite symmetry check  36
+Maximum of three inclusion and density residuals  7.756384e-15
+Minimum commutator with a cyclic shift  1.137532e+00
+Leakage before commuting the support cutoff  5.607323e-01
+Torus Fermi radii in local_mass.csv  9
+PASS. Finite identity and scaling tests only.
