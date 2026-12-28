@@ -54,6 +54,8 @@
 
 **电离阈值与氢样极限**　[导读与复算](essential/README.md) · [16 页论文](essential/Ionization-Thresholds-and-the-Hydrogenic-Limit.pdf)。五电子高核电荷基态全族的标量算子，本质谱起点等于电离能。每个固定氢样壳层都恢复，范数预解收敛当且仅当 $Z\log Z\sqrt{\lambda_{\min}(D_Z)}\to\infty$。
 
+**行列式混合的精确代价**　[导读与有理数复算](determinants/README.md) · [21 页论文](determinants/The-Exact-Determinant-Penalty.pdf)。固定总密度和最小动能的五电子排斥能问题中，一般复自旋、实自旋和共线三种限制的线性系数分别为 0.0091426792、0.0091476991、0.0094665466。一般复自旋的极限等号分类与平方距离估计见 §§16–19。
+
 ## 先读什么
 
 | 文件 | 用途 |

@@ -1,0 +1,622 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={The exact determinant penalty},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape The exact determinant penalty}
+\fancyhead[R]{\small\color{muted}Five-electron atoms}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working preprint}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus .6pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.43}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathbf1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\BB}{\textup{[B]}}
+\newcommand{\RR}{\textup{[R]}}
+\newcommand{\FG}{\textup{[FG]}}
+\newcommand{\ff}{\textup{[F]}}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Lo}{\mathcal L}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\Y}{\mathfrak Y}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\Fc}{\mathcal C}
+\newcommand{\Lq}{L^{3/2,q}}
+\newcommand{\fin}{\unskip\nobreak\hfil\penalty50\hskip.65em\hbox{$\square$}\parfillskip=0pt\par\parfillskip=0pt plus 1fil}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Pair}{\textup{[P]}}
+\newcommand{\ec}{e_{\rm C}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rr}{\mathrm R}
+\newcommand{\cc}{\mathrm C}
+\newcommand{\jj}{\mathrm L}
+\newcommand{\ua}{{\uparrow}}
+\newcommand{\da}{{\downarrow}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\Id}{\mathbf 1}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{The exact determinant penalty}{title}
+{\color{navy}\LARGE\bfseries The exact determinant penalty\par}
+{\color{sea}\large Three constrained energies for five-electron atoms\par}
+\vspace{6pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working preprint for independent mathematical review. OpenAI Codex assisted with derivations, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+Consider a one-centre five-electron atom of high nuclear charge $Z$. Prescribe the spin-summed density of any physical ground ensemble. At the minimum of the kinetic energy for this density, next minimize the repulsion. By \Pair, the second minimum is strictly increased if one restricts the search to mixtures of Slater determinants.
+
+\head{The exact price}
+We compute the increase in physical energy units. The answer is $\kappa Z+O(1)$ uniformly in the entire ground term. Three choices of allowed determinants give three different coefficients.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Individual determinants in the mixture & $\kappa$ to ten decimal places\\
+\midrule
+Arbitrary spinors                   & $0.0091426792$\\
+Real in some spin frame             & $0.0091476991$\\
+Collinear in some spin frame        & $0.0094665466$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The frame may vary from determinant to determinant. The collinear coefficient stays the same if real collinear orbitals are required. Section 3 gives the exact scalar equations.
+
+\head{The optimizing configurations}
+In the limiting unrestricted determinant search every optimal determinant has two spin-flipped admixtures in opposite circular $p$ modes, with unequal weights. It carries a nonzero orbital angular momentum. Even if that vector averages to zero in a mixture, its second moment recovers the three-by-three parameter of the prescribed density.
+
+We prove the bounds on the whole complex Grassmannian by a common supporting line and give a quadratic stability estimate. No charge threshold is computed. This calculation concerns a constrained search within the kinetic minimum.
+\topic{input}{1. Setting and finite reduction}
+Use atomic units and scaled positions $x_i=Zr_i$. Use both spin states, the kinetic operator $T=-\sum_i\Delta_i/2$ and repulsion $W=\sum_{i<j}|x_i-x_j|^{-1}$. The scaled Hamiltonian is
+\[
+            T-\sum_{i=1}^5|x_i|^{-1}+Z^{-1}W .
+\]
+Let $n$ be the total spatial density of a ground ensemble in these coordinates. Among all five-electron ensembles with this density first minimize $T$. Denote the minimum of $W$ on the minimizing set by $W_{\rm s}$. Write $W_{\cc},W_{\rr},W_{\jj}$ for this second minimum on mixtures of the three types on page 1, respectively. Only the mixture must have density $n$. The numbers in scaled coordinates must be multiplied by $Z$ for repulsion in physical units.
+
+\head{Frames}
+A determinant is specified by its occupied one-body subspace. In class $\rr$ this subspace is invariant under conjugation in real spatial coordinates and some orthonormal spin basis. Equivalently it admits a basis of real spinors in that frame. In class $\jj$ it splits into two spaces of definite spin in some frame, allowing complex spatial orbitals. No frame restriction is placed on the original ensemble.
+
+\head{Inputs from \Pair, Sections 1--4}
+For large $Z$ the ground term is parametrized for spatial measurements by a real matrix
+\[
+                    D=D^\top\ge0,\qquad \tr D=1 .
+\]
+Use its principal axes. At the kinetic minimum the core orbital tending to $1s$ is doubly occupied and the three remaining particles occupy
+\[
+       \HH=(\C\,s\oplus\C^3_p)\otimes\C^2_{\rm spin} .
+\]
+The four spatial labels here denote actual orthonormal orbitals at the given $Z$ and density. They and the core orbital can be chosen real. They converge at rate $O(1/Z)$ in $H^1$ to the unit-charge $2s$, real Cartesian $2p$ orbitals and $1s$, respectively.
+\topic{result}{2. The three coefficients}
+On $\bigwedge^3\HH$ with core understood, write $C_0$ for the limiting repulsion matrix. The actual matrix differs by $O(1/Z)$ in operator norm. The exact constraints are on the real part of the spin-summed active one-body matrix. Their target is diagonal, and equals
+\[
+             M_Z=M_0+O(1/Z),\qquad
+             M_0=\diag(2-2\gamma,\gamma I_3+(1-\gamma)D).
+\]
+Here and throughout, the estimates are uniform in $D$. These statements and $W_{\rm s}=\ec+O(1/Z)$ are the results of \Pair. In particular
+\[
+ \ec=\frac{16493659-\sqrt{733174301809}}{6718464},\quad \gamma=\frac{c_5^2}{1+c_5^2},
+\]
+\[
+ c_5=-\frac{\sqrt2(\sqrt{733174301809}-809747)}{393660}.
+\]
+For determinant mixtures the same reduction applies to each member almost surely, by positivity of the complement projection. Removing the core preserves each of our three classes, as both its spin copies are filled and the orbitals are real.
+
+\head{Theorem 1}
+Put
+\[
+ \begin{gathered}
+ a=1960489/839808,\qquad h=2006759/839808,\qquad
+ h_3=706213/279936,\\
+ u=15/512,\quad v=27/2560,\quad w=u+v,\quad
+ c=h_3+a-2h=5/64,\qquad q_*=2\gamma .
+ \end{gathered}
+\]
+For $i=\cc,\rr,\jj$, use $d_i,\mu_i$ from Section 3. Then
+\[
+ \boxed{\begin{aligned}
+ Z(W_i-W_{\rm s})&=\kappa_i Z+O(1),\\
+ \kappa_i&=a-\ec+(h-a-d_i)q_*-\mu_i .
+ \end{aligned}}
+\]
+In the finite limiting problem with cost $C_0$ and target $M_0$ the minimum for class $i$ is exactly $\ec+\kappa_i$. All three minima for large $Z$ are attained. The class $\jj$ formula also holds with the added restriction to real orbitals.
+\topic{roots}{3. Computing the supporting line}
+Use the row of the following table corresponding to the chosen class.
+\begin{center}
+\begin{tabular}{c|rrrr|c}
+Class &$\alpha$& $\beta$&$k$&$m$&Interval for $z$\\ \hline
+$\cc$ & $0$&$w$&3&1&$(.0130298,.0130299)$\\
+$\rr$ & $0$&$w$&4&1&$(.0128554,.0128555)$\\
+$\jj$ & $w$&$2u$&4&2&$(.0065007,.0065008)$
+\end{tabular}
+\end{center}
+For $z$ in that interval define
+\[
+ \begin{aligned}
+ L&=c+kv+2z,\qquad b_0=mu-\sqrt{(z+\alpha)(z+\beta)},\\
+ \mu&=\frac{2b_0^2}{L+\sqrt{L^2-4b_0^2}},\qquad d=z-\mu,\\
+ r_*&=\sqrt{\frac{z+\alpha}{z+\beta}},\qquad
+ t_*=\frac{2b_0}{L+\sqrt{L^2-4b_0^2}},\\
+ x_*&=\frac{t_*r_*}{1+t_*r_*},\qquad y_*=\frac{t_*}{r_*+t_*}.
+ \end{aligned}
+\]
+Use the unique solution
+\[
+                              x_*+y_*=q_* .
+\]
+Indeed $0<2b_0<L$, $0<r_*,t_*<1$, and the sum decreases strictly with $z$. To see this, $r_*$ increases and $t_*$ decreases. The expression
+\[
+  \frac{t_*(r_*+1/r_*)+2t_*^2}{1+t_*(r_*+1/r_*)+t_*^2}
+\]
+is strictly increasing in both $t_*$ and $r_*+1/r_*$. The endpoint inequalities and all roundings are checked by rational intervals in Section 20.
+
+For the two classes $\cc,\rr$ we will use
+\[
+         d>.01278,\qquad \mu>.0000684,\qquad c+2d>.10368 .
+\]
+All three classes have $d,\mu>0$. The next section describes the extremizers for $\cc$.
+\topic{optimal}{4. The optimal complex determinants}
+Use $x_*,y_*$ for class $\cc$. A real orthonormal triple $e_1,e_2,e_3$ in the Cartesian $p$ space defines $\zeta=(e_1+\ri e_2)/\sqrt2$. Use any orthonormal spin basis $\ua,\da$. In units of Section 1 take the three occupied spinors
+\[
+ \boxed{\begin{aligned}
+     &\sqrt{1-x_*}\ s\ua+\sqrt{x_*}\,\bar\zeta\da ,\\
+     &\sqrt{1-y_*}\ s\da+\sqrt{y_*}\,\zeta\ua ,\\
+     &e_3\ua .
+ \end{aligned}}
+\]
+Write $\mathcal O$ for the set of their rank-three one-body projections. A basis vector such as $s\ua$ signifies a tensor product. We will use
+\[
+ q(\Pi)=2-\tr(\Pi P_s)
+\]
+for a rank-three projection $\Pi$ on $\HH$, with $P_s$ the projection onto the two $s$ spin modes. Write $E(\Pi)$ for its determinant expectation of $C_0$.
+
+\head{Theorem 2}
+There is $\lambda>0$ such that, with $d,\mu$ for class $\cc$,
+\[
+ E(\Pi)-a-(h-a-d)q(\Pi)+\mu
+                \ \ge\ \lambda\dist(\Pi,\mathcal O)^2
+\]
+in the Hilbert--Schmidt norm. The left side vanishes exactly on $\mathcal O$. A mixture is optimal for the limiting class $\cc$ problem if and only if it is supported on $\mathcal O$ and
+\[
+                         \mathbb E\,e_3e_3^\top=D .
+\]
+In particular a limiting optimum can be supported on $\operatorname{rank}D$ determinants and on no smaller number. This statement concerns the minimum over determinant mixtures. The original unrestricted second search has different optimizers.
+
+Section 19 gives a consequence for orbital angular momentum in the actual large-$Z$ problems.
+\topic{sector}{5. Four parts of the repulsion}
+Use $p$ spinors $b=(b_\ua,b_\da)\in\C^3\otimes\C^2$, with Hermitian inner products conjugate linear in the first entry. Define
+\[
+ \Omega(b,c)= b_\ua^\top c_\da-b_\da^\top c_\ua,\qquad
+      Jb=(-\bar b_\da,\bar b_\ua).
+\]
+Thus $\Omega(b,c)=\langle Jb,c\rangle$. The normalized $s$ pair is $s\ua\wedge s\da$. Let $R$ remove a $p$ pair by contraction with $\Omega$ and let $R_s$ remove the $s$ pair. These are exterior annihilation maps. For instance $R(b\wedge c)=\Omega(b,c)$.
+
+\head{Spin terms}
+Let $P_{ij}^{\rm sp}$ exchange only spins in two labelled slots. In a sector of fixed $s$ population use the $s$ slots first and antisymmetrize separately within each shell. Let $S_{sp}$ and $S_{pp}$ be the sums of $I-P_{ij}^{\rm sp}$ over the indicated pairs of slots. The individual terms give nonnegative forms. The sums preserve the antisymmetries.
+
+\head{Sector formula}
+With $N_s$ the number of active $s$ electrons, the diagonal compressions of $C_0$ are
+\[
+\begin{array}{c|l}
+N_s& C_0\text{ on the sector}\\ \hline
+ 2 &a I\\
+ 1 &h I+u S_{sp}+v S_{pp}+v R^*R\\
+ 0 &h_3 I+v S_{pp}+v R^*R .
+\end{array}
+\]
+The only other term is $u(R^*R_s+R_s^*R)$. To verify the formula, use the integrals of \Pair, Section 4. The $s,p$ direct part is scalar and exchange is $-uP_{ij}^{\rm sp}$. The $p,p$ integrals are
+\[
+ (ij|kl)=\frac{447}{2560}\delta_{ij}\delta_{kl}
+             +v(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).
+\]
+They give the scalar direct part, $-vP_{ij}^{\rm sp}$ and the pair term. The all-parallel energies for one and zero $s$ electrons are $h$ and $h_3$.
+\topic{forms}{6. Spin and orbital matrices}
+For a unit $p$ spinor $b$ let $S_b$ and $D_b$ be its spin and spatial density matrices, partial traces of $|b\rangle\langle b|$ of sizes two and three. Both are positive with trace one. For two orthonormal $p$ spinors,
+\[
+  \langle b\wedge c,S_{pp}\, b\wedge c\rangle
+          =1-\tr(S_b S_c)+\tr(D_bD_c).
+\]
+Indeed the direct spin interchange has expectation $\tr(S_b S_c)$, while its exchange contraction is the squared Hilbert--Schmidt norm of the matrix $(\langle b_\alpha,c_\beta\rangle)_{\alpha,\beta}$. The latter is $\tr(D_bD_c)$.
+
+\head{Three $p$ electrons}
+Take orthonormal $b_1,b_2,\eta$ with spin matrices summing to $C$ and spatial ones summing to $D'$. The $S_{pp}$ expectation on their determinant is
+\[
+  S=\frac{6-\tr C^2+\tr((D')^2)}{2}
+       =\det C+\frac{\|D'-I_3\|_{\rm HS}^2}{2}.
+\]
+In fact one sums the two-spinor expression over the three unordered pairs. For each individual spinor the two partial traces have the same nonzero spectrum. Finally $\tr C=\tr D'=3$. On this determinant the $R^*R$ expectation is the sum of the three squared absolute pair contractions, since the remaining spinors are orthogonal.
+
+\head{One $s$ electron}
+Identify the one-$s$ sector with $\C^2\otimes\bigwedge^2\C^6$. If both $p$ electrons include a common factor $\eta$ in the sense
+\[
+                  \sum_{i=1}^2 \chi_i\otimes(v_i\wedge\eta),
+                    \qquad v_i\perp\eta ,
+\]
+the $s,p$ spin form splits into the contribution with $\eta$ and that with the $v_i$. The latter is the ordinary $I-P^{\rm sp}$ form on $\sum_i\chi_i\otimes v_i$. This follows by expanding the two $p$ slots. Cross terms between their two placements vanish since the untouched $p$ slot pairs $\eta$ with a perpendicular spinor.
+\topic{coordinates}{7. Principal angles for the active shell}
+Diagonalizing the compression of $P_s$ to the occupied space gives an orthonormal basis of the form
+\[
+       \sqrt{1-x}\,s\chi_1+\sqrt x\,b_1,\qquad
+       \sqrt{1-y}\,s\chi_2+\sqrt y\,b_2,\qquad \eta ,
+\]
+with $0\le x\le y\le1$, $\chi_1,\chi_2$ orthonormal spins and $b_1,b_2,\eta$ orthonormal $p$ spinors. Missing components may be completed orthonormally in their shells. Use a real choice in class $\rr$. Put
+\[
+  A=\sqrt{(1-x)y},\quad B=\sqrt{x(1-y)},\quad
+  p=xy,\quad l=A^2+B^2,\quad q=x+y=l+2p .
+\]
+Here $q=q(\Pi)$. The squared norms in the two-, one- and zero-$s$ sectors are $1-l-p,l,p$. We have $A\ge B$ and $A^2 B^2=p(1-l-p)$.
+
+\head{Coherence of the two transfers}
+The one-$s$ component, without normalizing, is
+\[
+   A\chi_1\otimes(b_2\wedge\eta)-B\chi_2\otimes(b_1\wedge\eta) .
+\]
+Let $F$ be the expectation there of the excess over $hI$, and $G$ the excess over $h_3 I$ on the unit determinant $b_1\wedge b_2\wedge\eta$. Define $\omega=\det(\chi_1,\chi_2)$ in the same spin frame as $\Omega$, and $\sigma=|\Omega(b_1,b_2)|\le1$. Sections 5--6 give
+\[
+ \begin{aligned}
+ E(\Pi)&=a+(h-a)q+cp+F+pG
+                     +2uAB\operatorname{Re}(\bar\omega\Omega(b_1,b_2)),\\
+ G&\ge v(S+\sigma^2).
+ \end{aligned}
+\]
+Indeed the overlap of the $p$ pair creation with the zero-$s$ determinant factors through the common spinor $\eta$. Only the contraction of $b_1,b_2$ remains. We will bound the last term in the energy below by $-2uAB\sigma$.
+\topic{two}{8. Lower bounds using the two spin marginals}
+Let the spin basis diagonalize $S_\eta$ with entries $1-n,n$, $0\le n\le1/2$. Write
+\[
+ \ell_i=\|(b_i)_\da\|^2,\quad H=A^2 S_{b_2}+B^2 S_{b_1},\quad
+ L_p=H_{\da\da}=A^2\ell_2+B^2\ell_1.
+\]
+Using first the $s,\eta$ term and then the $p,p$ spin term of Section 6,
+\[
+ F\ \ge\ u[B^2+n(A^2-B^2)]
+       +v[nl+(1-2n)L_p].
+\]
+The first expression is obtained by ordering the two eigenvalues. More precisely we can add $u(1-2n)(A^2-B^2)|\langle\da,\chi_1\rangle|^2$ to the right side. The other $s,p$ spin term is nonnegative. In the $p,p$ term the different $s$ spins eliminate cross contributions and we dropped the spatial overlaps.
+
+\head{A constraint on $H$}
+Its smaller eigenvalue $\lambda$ satisfies
+\[
+          \lambda(l-\lambda)=\det H\ge A^2B^2\sigma^2 .
+\]
+Indeed in a spin basis diagonalizing $H$, apply Cauchy--Schwarz to the pairing of $(A(b_2)_\ua,B(b_1)_\ua)$ and $(B(b_1)_\da,-A(b_2)_\da)$ with the bilinear dot product. A spin basis change preserves $\sigma$. In particular $nl+(1-2n)L_p\ge\lambda$.
+
+\head{A first estimate}
+Write $r=B/A$ when $A>0$. For $r\le.82$,
+\[
+                  F-2uAB\sigma\ge w B^2-2uAB .
+\]
+Indeed $v(l-\sqrt{l^2-4t^2})/2-2ut$ decreases for $0\le t\le AB$ since $vr/(1-r^2)<u$. Use $t=AB\sigma$. At any $r$, the same argument minimizing over $[0,l/2]$ gives
+\[
+              F-2uAB\sigma\ge uB^2+(v/2-\sqrt{u^2+v^2/4})l .
+\]
+\topic{restrict}{9. Localizing a possible equality}
+Use either class $\cc$ or $\rr$. Put $g=E(\Pi)-a-(h-a-d)q+\mu$. We first show that $g\le0$ requires
+\[
+                  l>0,\qquad r<.65,\qquad l<.22,\qquad p<.027l .
+\]
+When $l=0$, $g\ge(c+2d)p+\mu>0$. For $r\ge.82$ the last inequality in Section 8 gives
+\[
+          g/l\ge d+u\frac{.82^2}{1+.82^2}
+                        +v/2-\sqrt{u^2+v^2/4}>0 .
+\]
+Hence we may use
+\[
+                g\ge d l+wB^2-2uAB+(c+2d)p+\mu .
+\]
+For $r\ge.65$, use $p\ge A^2 B^2$ and the arithmetic-geometric mean. After division by $A^2$ this gives a lower bound
+\[
+ .01278+(.01278+w)r^2
+            - 2\big(u-\sqrt{.10368\cdot.0000684}\big)r.
+\]
+It is positive and increasing from $.65$ onwards.
+
+If $r<.65$ and $l\ge.22$, then $p/A^2\ge B^2\ge .22r^2/(1+.65^2)$. Now use
+\[
+ .01278+\left(.01278+w+\frac{.22\cdot.10368}{1+.65^2}\right)r^2
+                          -2ur>0
+\]
+by its discriminant. Finally $w B^2-2uAB\ge-.01551l$ by the smaller eigenvalue of a two-by-two matrix. Since $.10368\cdot.027>.01551-.01278$, this proves the asserted restriction.
+
+\head{A consequence}
+In the indicated region $1-l-p>.774$. For $AB>0$ we have
+\[
+        \frac p{AB}=\sqrt{\frac{p}{1-l-p}}<.088,\qquad
+        y-x=A^2-B^2\ge .888 AB .
+\]
+For $AB=0$ the displayed region gives $x=p=0$ and $g>0$ directly.
+\topic{third}{10. Charging the third electron}
+We keep the notation of Sections 7--9. Let
+\[
+     t=1-\sigma^2,\qquad
+     T_0=S_{b_1}+S_{b_2}-I_2,\qquad
+     \delta=1-\ell_1-\ell_2 .
+\]
+Then $T_0$ is traceless with diagonal $(\delta,-\delta)$. We have
+\[
+                 \|T_0\|_{\rm op}\le\sqrt t,\qquad
+                 \delta\le t+2\sqrt{t\ell_2}.
+\]
+Indeed $S_{Jb_2}=I_2-S_{b_2}$. The difference of the unit projections for $b_1,Jb_2$ has eigenvalues $\pm\sqrt t$ with other eigenvalues zero, by the modulus of their scalar product. Its trace against any projection has absolute value at most $\sqrt t$. Test the projections onto one spin direction and take the supremum. Also $b_1$ differs from a complex multiple of $Jb_2$ of modulus $\sigma$ by a vector of length $\sqrt t$. Its spin-up length is at most $\sqrt{\ell_2}+\sqrt t$. Squaring gives the second bound.
+
+\head{Three occupied $p$ modes}
+Since $C=I_2+S_\eta+T_0$,
+\[
+ \det C=2+n(1-n)-(1-2n)\delta-\|T_0\|_{\rm op}^2
+                   \ge 2-2t-2\sqrt{t\ell_2} .
+\]
+The exact expression also gives
+\[
+ G/v\ge 3-(1-2n)\delta-2t+\tfrac12\|D'-I_3\|_{\rm HS}^2 .
+\]
+We keep this term for the stability result. In class $\rr$ the two nearly paired $p$ modes are forced to have a large spatial overlap when $\ell_2,t$ are small. The next section quantifies this additional cost.
+\topic{real}{11. An extra unit of spin cost for real orbitals}
+In class $\rr$ use the real choice in Section 7. The spin basis diagonalizing $S_\eta$ can be formed by a real orthogonal matrix. If $\ell_2<1$, write $e$ for the real unit direction of $(b_2)_\ua$. The spatial weight of $b_2$ in $e$ is at least $1-\ell_2$. The component of $Jb_2$ perpendicular to $e\da$ has norm $\sqrt{\ell_2}$. Hence the corresponding component of $b_1$ has norm at most $\sqrt{\ell_2}+\sqrt t$. Therefore
+\[
+  \tr\big((D_{b_1}+D_{b_2})^2\big)\ge(2-\delta')_+^2
+                                \ge4-4\delta',\qquad
+              \delta'=2\ell_2+t+2\sqrt{t\ell_2}.
+\]
+The result is automatic at $\ell_2=1$. As $\tr(D_\eta^2)\ge1-2n$ and the cross trace is nonnegative, we obtain
+\[
+        \tfrac12\|D'-I_3\|_{\rm HS}^2
+                =\tfrac12(\tr((D')^2)-3)\ge1-2\delta'-n .
+\]
+
+\head{Combining the two cases}
+Use $k=3$ and $4$ for classes $\cc$ and $\rr$ as in Section 3. In either case
+\[
+ G/v\ge k-(1-2n)\delta-2t-2\delta'-n .
+\]
+For the complex case the term $\|D'-I_3\|_{\rm HS}^2/2$ may be added to this bound. In the one-$s$ sector we have
+\[
+                  L_p=B^2+(y-x)\ell_2-B^2\delta .
+\]
+In particular $nl+(1-2n)L_p\ge L_p-nl$. It follows that
+\[
+ F\ge w B^2+n\{u(y-x)-vl\}+v\{(y-x)\ell_2-B^2\delta\}.
+\]
+The extra positive term from Section 8 can still be used.
+\topic{region}{12. The exact bound in the small region}
+Assume the bounds of Section 9 and $AB>0$. For classes $\cc,\rr$ we claim
+\[
+          F+pG-2uAB\sigma\ge w B^2+kvp-2uAB .
+\]
+Indeed $2(1-\sigma)\ge t$ and $B^2+p=x$. In the last two formulas of Section 11 use $\delta\le t+2\sqrt{t\ell_2}$ and $0\le1-2n\le1$. The difference, divided by $v$, is at least
+\[
+\begin{aligned}
+ &n\big\{(u/v)(y-x)-l-p\big\}+(y-x-4p)\ell_2\\
+ &\hspace{15mm}+\big\{(u/v)AB-x-4p\big\}t
+                        -2(x+2p)\sqrt{t\ell_2}.
+\end{aligned}
+\]
+The coefficient of $n$ exceeds $.09l$ since
+\[
+             \frac uv\frac{1-.65^2}{1+.65^2}-1-.027>.09.
+\]
+Divide the remaining quadratic form by $AB$. Using $x/(AB)=r+p/(AB)$ and Section 9, a lower bound is
+\[
+ (.888-4\cdot.088)\ell_2+
+ (u/v-.65-5\cdot.088)t-2(.65+3\cdot.088)\sqrt{t\ell_2}.
+\]
+It is positive definite, as $u/v=25/9$. This proves the claim.
+
+\head{Retained terms}
+In class $\cc$ the difference also retains the following terms after division by $v$,
+\[
+      \frac p2\|D'-I_3\|_{\rm HS}^2+
+         \frac uv(1-2n)(y-x)|\langle\da,\chi_1\rangle|^2 .
+\]
+The unestimated part of the cross term in Section 7 is
+$2uAB\big(\sigma+\operatorname{Re}(\bar\omega\Omega(b_1,b_2))\big)\ge0$.
+All these estimates hold on the indicated open region irrespective of the sign of $g$.
+\topic{collinear}{13. The collinear restriction}
+Take class $\jj$. For $AB=0$ we have $g\ge dl+(c+2d)p+\mu>0$ with the constants of this class. Otherwise choose the principal vectors in Section 7 in the definite spin spaces. There are two distinct spin directions among the $s$ projections. Each $b_i$ has the same spin as $\chi_i$ and $\eta$ has definite spin. Write $b_i=e_i\chi_i$ and put
+\[
+                  T=|\langle e_1,e_2\rangle|,\qquad
+                  \sigma=|e_1^\top e_2| .
+\]
+The $s$ spin and the transferred $p$ spin are opposite in each of the two terms of the one-$s$ sector. The spin form between them contributes at least $u(l-2ABT)$ by Section 6. If $\eta$ has spin $\chi_1$, the other two spin terms contribute at least $uB^2+vA^2$. For spin $\chi_2$ their lower bound is $uA^2+vB^2$, which is larger or equal. In the zero-$s$ sector at least two unordered pairs have opposite spins and the spatial overlap of $b_1,b_2$ contributes $T^2$. Thus
+\[
+   F\ge wA^2+2uB^2-2uABT,\qquad
+   G\ge v(2+T^2+\sigma^2).
+\]
+For $uAB\ge vp$ this gives
+\[
+            F+pG-2uAB\sigma
+                  \ge wA^2+2uB^2+4vp-4uAB,
+\]
+using $1-z^2\le2(1-z)$ for both moduli. If $uAB<vp$, already $cp-2uAB\sigma>0$ since $c>2v$, giving $g>0$. This completes the needed estimate. In passing from $F$ to its bound we used the relative sign only through an absolute value. The sign that attains it will also minimize the pair transfer.
+\topic{squares}{14. A sum of two squares}
+For any of the three classes we have now either proved $g>0$ or bounded $g$ below by
+\[
+        J_*=(d+\alpha)A^2+(d+\beta)B^2-2muAB
+                               +(c+kv+2d)p+\mu .
+\]
+In the latter case $AB>0$. Introduce the variables
+\[
+                    X=\sqrt{\frac{x}{1-x}},\qquad
+                    Y=\sqrt{\frac{y}{1-y}} .
+\]
+Using $z=d+\mu$ and $L=c+kv+2z$, we have
+\[
+ \begin{aligned}
+ (1+X^2)(1+Y^2)J_*={}&(z+\alpha)Y^2+(z+\beta)X^2\\
+                     &-2muXY+(L-\mu)X^2Y^2+\mu\\
+    ={}&\big(\sqrt{z+\alpha}\,Y-\sqrt{z+\beta}\,X\big)^2\\
+       &+\big(\sqrt{L-\mu}\,XY-\sqrt\mu\big)^2 .
+ \end{aligned}
+\]
+Indeed $\sqrt{\mu(L-\mu)}=b_0$. Thus equality requires $X/Y=r_*$ and $XY=t_*$, giving exactly $x=x_*,y=y_*$ of the chosen class. These values are interior and distinct.
+
+\head{The lower bound}
+Pointwise on all allowed determinants this proves
+\[
+                         E(\Pi)\ge a+(h-a-d)q(\Pi)-\mu .
+\]
+Averaging gives the lower bound of Theorem 1 for the limiting problem. Equality in that problem requires the pointwise equalities almost surely, because the mean of $q$ is fixed. The two squares also control the shape parameters near equality. Their unsquared expressions have linearly independent gradients at the positive common zero since $X/Y$ and $XY$ are local coordinates.
+\topic{attain}{15. Attaining all three values}
+\head{Complex case}
+Use the occupied spinors of Section 4. In the notation of Section 7,
+\[
+        b_1=\bar\zeta\da,\qquad b_2=\zeta\ua,\qquad \eta=e_3\ua.
+\]
+The spin and pair terms in Section 5 give
+\[
+        F=w B^2,\qquad G=3v,\qquad \bar\omega\Omega=-1 .
+\]
+Indeed each transferred spin agrees with the remaining $s$ spin. Both spatial directions are perpendicular to $e_3$ and so are their conjugates. In the three-$p$ sector $D'=I_3$, the spin eigenvalues are $2,1$ and there is one unit pair contraction. These facts prove equality in the supporting line.
+
+\head{Real case}
+Use the same prescription with $\zeta=e_1$ and the parameters for $\rr$. Now $G=4v$, since $D'$ has eigenvalues $2,1,0$. The other two identities stay unchanged.
+
+\head{Collinear case}
+Use the parameters for $\jj$, $\chi_1=\ua,\chi_2=\da$ and
+\[
+      b_1=-e_1\ua,\qquad b_2=e_1\da,\qquad \eta=e_3\ua .
+\]
+Again $G=4v$ and $\bar\omega\Omega=-1$. The two unlike spin terms on the transferred orbital have coefficients $A,B$ with the same sign in the one-$s$ expansion. Their $I-P^{\rm sp}$ contribution is $(A-B)^2$. Hence $F=wA^2+2uB^2-2uAB$. This attains the collinear bound with real orbitals.
+
+\head{The target}
+Fix $e_3$ and average the two choices of $e_1$ in the remaining principal directions. In the last two constructions also average the simultaneous sign change of $b_1,b_2$ to kill any $s,p$ cross terms. For the first construction no averaging is needed. In each case the real $p$ matrix becomes
+$\gamma I_3+(1-\gamma)e_3e_3^\top$. Average $e_3$ with the weights of $D$ to obtain $M_0$.
+\topic{rigid}{16. Rigidity of the complex optimum}
+Use class $\cc$. We show that with $g$ of Section 9 the distance to $\mathcal O$ is $O(\sqrt g)$. It suffices to do so for small $g$ by compactness.
+
+\head{Uniform localization}
+All zeros of $g$ lie strictly in the region of Sections 9--12 with $x=x_*,y=y_*$. Hence for $g$ small the same strict inequalities hold, with $x,y$ close to those values. This follows by continuity of the two ordered occupation eigenvalues and compactness of the set of projections. In particular the coefficients $AB,p,y-x$ are bounded below by positive constants there. Write $\epsilon=\sqrt g$. Sections 12 and 14 give
+\[
+ \begin{gathered}
+  |x-x_*|+|y-y_*|+\|D'-I_3\|_{\rm HS}=O(\epsilon),\\
+  n+\ell_2+t+|\langle\da,\chi_1\rangle|^2=O(\epsilon^2),\qquad
+  \sigma+\operatorname{Re}(\bar\omega\Omega(b_1,b_2))=O(\epsilon^2).
+ \end{gathered}
+\]
+The positive definiteness used in Section 12 is quantitative on this neighborhood. Under a unitary coordinate change on spin, $\omega$ and $\Omega$ acquire the same determinant factor and $\bar\omega\Omega$ is unchanged. Define $J$ in the new coordinates as in Section 5. In the spin basis for $\eta$, change the phases of the two occupied spinors so that $\chi_1=\ua+O(\epsilon)$ and $\chi_2=\da+O(\epsilon)$. These changes preserve $\bar\omega\Omega$. Then $\omega=1+O(\epsilon)$ and
+\[
+ \|b_1-\omega J b_2\|^2
+      =2+2\operatorname{Re}(\bar\omega\Omega(b_1,b_2))=O(\epsilon^2).
+\]
+Here $\langle Jb_2,b_1\rangle=-\Omega(b_1,b_2)$.
+
+\head{Spin directions}
+Since $\ell_2,n=O(\epsilon^2)$ there are complex unit vectors $z_1,z_3$ in the Cartesian space with
+\[
+ b_2=z_1\ua+O(\epsilon),\quad b_1=\bar z_1\da+O(\epsilon),\quad
+ \eta=z_3\ua+O(\epsilon).
+\]
+It remains to identify their real and imaginary orbital directions.
+\topic{orbital}{17. Recovering the circular modes}
+Let $U$ have columns $z_1,\bar z_1,z_3$. Section 16 implies
+\[
+                UU^*=D'+O(\epsilon)=I_3+O(\epsilon).
+\]
+The same estimate holds for $U^*U$ by the singular values. Thus $|z_1^\top z_1|=O(\epsilon)$, and writing $z_1=a_1+\ri a_2$ with real vectors gives
+\[
+        \|a_i\|^2=1/2+O(\epsilon),\qquad
+                         a_1^\top a_2=O(\epsilon).
+\]
+Gram--Schmidt on the two real vectors gives real orthonormal $e_1,e_2$ with $z_1=(e_1+\ri e_2)/\sqrt2+O(\epsilon)$. Both components of $z_3$ in this real plane are $O(\epsilon)$ since its scalar products against $z_1,\bar z_1$ are. Changing the phase of $\eta$ therefore gives $z_3=e_3+O(\epsilon)$ with $e_3$ a real unit normal. The occupied basis is within $O(\epsilon)$ of that of Section 4. Its projection satisfies the same bound. This proves the distance estimate, also at $\epsilon=0$.
+
+\head{Mixtures}
+From Section 15 the expectation of the real spatial matrix is the prescribed one exactly when $\mathbb E e_3e_3^\top=D$. This proves Theorem 2, with the minimum support size following by rank and the spectral decomposition. The normal line is intrinsic since the largest eigenvalue of the real $p$ matrix is simple.
+
+\head{Spin constraint}
+Each member of $\mathcal O$ has just one line in the pure $p$ subspace, generated by $e_3\ua$. If the occupied space split in some spin frame, that line would be invariant under its spin projections. Hence one of those spin directions would be $\ua$. But projecting the first occupied spinor of Section 4 onto $\da$ would add an independent pure $p$ vector. This excludes collinearity. Its nonreal spatial matrix will be explicit in Section 19.
+\topic{finite}{18. Enforcing the actual finite-charge constraints}
+The limiting supporting line is a bound on every determinant in the class. Pulling the determinant back through the actual real orthonormal orbitals preserves its class and changes the scaled repulsion expectation from the corresponding $C_0$ value by $O(1/Z)$, uniformly. In a feasible mixture the mean of $q$ is $q_*+O(1/Z)$. Thus the lower bound at finite charge follows with the stated error.
+
+\head{An exact correction}
+Consider the polytope of real diagonal active occupations
+\[
+           0\le m_i\le2\quad(0\le i\le3),\qquad
+                                   \sum_{i=0}^3 m_i=3 .
+\]
+Each point is realized with zero off-diagonal entries by a mixture of real collinear determinants. Indeed, at a vertex at most one coordinate can be strictly between its bounds, by perturbation of two such coordinates. Thus every vertex has integer coordinates and can be filled in definite spins. The whole compact polytope is their convex hull.
+
+In the principal basis the diagonal of $M_0$ is a fixed positive distance from the relative boundary uniformly in $D$, since the $p$ entries lie in $[\gamma,1]$ and the $s$ entry is $2-2\gamma$. Take $t=C'/Z$ with a sufficiently large constant independent of $D$. Then
+\[
+                     M_0+(M_Z-M_0)/t
+\]
+is diagonal in this polytope. With weight $t$ use its real collinear mixture, and with weight $1-t$ use the corresponding construction of Section 15. The resulting matrix is exactly $M_Z$, and the cost change from the limiting value is $O(1/Z)$ in scaled units.
+
+The sets of allowed determinant projections are compact, including the choices of spin frame. Convex hulls of their continuous images in the finite space of constraints and cost are compact as well. Hence the optima are attained. Subtract $W_{\rm s}=\ec+O(1/Z)$ and multiply by $Z$. This proves Theorem 1.\fin
+\topic{angular}{19. A second moment of orbital angular momentum}
+In the Cartesian $p$ space use the Hermitian matrices $L_i z=\ri e_i^{\,0}\times z$, where $e_i^{\,0}$ are the fixed real coordinate vectors. If $H_p(\Pi)$ denotes the spin-summed $p$ block, define the vector
+\[
+                  \mathcal L_i(\Pi)=\tr(L_i H_p(\Pi)).
+\]
+These are the orbital angular momentum expectations of the limiting hydrogenic orbitals. At finite charge use the same matrices in the active labels. The statement below concerns these bounded matrices. It does not require a rate of convergence for unbounded physical observables.
+
+On $\mathcal O$ one has
+\[
+ \begin{aligned}
+ H_p(\Pi)&=e_3e_3^\top+y_*\zeta\zeta^*+x_*\bar\zeta\zeta^\top,\\
+ \mathcal L(\Pi)&=(y_*-x_*)\,e_1\times e_2 .
+ \end{aligned}
+\]
+This matrix is nonreal since $y_*>x_*$. Its real part is $\gamma I_3+(1-\gamma)e_3e_3^\top$.
+
+\head{Corollary}
+For any class $\cc$ determinant mixture with the exact constraints and physical repulsion at most a fixed constant above the optimum,
+\[
+ \begin{aligned}
+ \mathbb E\dist(\Pi,\mathcal O)^2&=O(1/Z),\\
+ \mathbb E\big[\mathcal L(\Pi)\mathcal L(\Pi)^\top\big]
+                      &=(y_*-x_*)^2D+O(Z^{-1/2}).
+ \end{aligned}
+\]
+Indeed the mean of $g$ is $O(1/Z)$ by Section 18 and the cost hypothesis. Apply Theorem 2. The difference
+\[
+ \mathcal L(\Pi)\mathcal L(\Pi)^\top
+    -\frac{(y_*-x_*)^2}{1-\gamma}
+                         \big(\operatorname{Re}H_p(\Pi)-\gamma I_3\big)
+\]
+is Lipschitz on the compact projection set and zero on $\mathcal O$. Average its distance bound and use the exact constraints. This proves the claim. The second moment is over the individual determinant expectations. It need not equal the expectation of a squared quantum observable.
+\topic{checks}{20. Reproducing the finite calculations}
+Run \texttt{python -I -B check\_penalty.py} in the supplement directory with Python 3.10 or later. The program needs only the standard library. Its output is also supplied in \texttt{check\_penalty.log}.
+
+\head{Matrix check}
+Use a bit position for each spin mode and the $56$ sorted triples as a determinant basis. Sum the one-body terms from the filled core, then all direct and exchange integrals in the active space by exterior creation and annihilation. Independently implement Section 5 by spin swaps, pair transfers and the three scalar energies. The program compares all $3\,136$ matrix entries, including signs.
+
+In Section 15 multiply the determinant by $\sqrt{(1+X^2)(1+Y^2)}$. Its norm squared becomes $(1+X^2)(1+Y^2)$ and the energy polynomial is
+\[
+   a+(h+\beta)X^2+(h+\alpha)Y^2-2muXY+(h_3+kv)X^2Y^2.
+\]
+All coefficients, including the zeros, are checked directly using the first matrix. The circular modes use Gaussian integers before normalization.
+
+\head{Interval check}
+The proof uses rational inputs, positive square roots and a strictly monotone scalar equation. Bracket every square root by integer square roots at scale $10^{44}$. Check the endpoints in Section 3, then bisect 55 times with strict interval signs. The resulting enclosures of each coefficient have width at most $10^{-16}$. The script also checks the inequalities of Sections 8--13. It does not certify the analytic arguments or the input from \Pair.
+
+\head{Source}
+\Pair\ J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/blob/652a77304e72de42acfee62d8c2d7e51cf4acea1/research/2026-12-28/pairs/The-Successive-Pair-Density-of-Five-Electron-Atoms.pdf}{\emph{The successive pair density of five-electron atoms}}, research preprint, 28 December 2026, especially Sections 1--4 and the comparison of physical and successive laws. The present result evaluates the leading coefficient between the two bounds there.
+\end{document}
