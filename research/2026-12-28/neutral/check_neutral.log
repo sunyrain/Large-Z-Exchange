@@ -1,0 +1,13 @@
+Neutral Thomas-Fermi counts, two spins. Phase mass normalized to 1.
+X       Z      T=0     T*=1/8      T*=1    Weyl(1/8)    Weyl(1)
+  9     729      742        458        214        455.9        221.9
+ 18    5832     5788       4302       2586       4319.0       2616.7
+ 36   46656    46722      38852      27680      38805.6      27780.1
+ 72  373248   373152     334820     270344     334769.1     270158.9
+144 2985984  2986222    2805786    2458678    2806336.8    2458118.3
+512 and 1024 agree in all 837 radial counts.
+Changed at 256 (X, column, ell, coarse, fine): [(144, 0, 10, 223, 222)]
+Two-sided phase / pi, X=144, ell=10, tol 1e-11: 222.995767
+Two-sided phase / pi, X=144, ell=10, tol 4e-13: 222.995767
+Radial end, top, phase, shift powers in X: 8/5 8/5 7/5 8/5 < 5/3
+Kinetic, particle, paired Coulomb and spherical powers: PASS

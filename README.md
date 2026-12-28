@@ -35,6 +35,10 @@ A local reconstruction from ball averages gives a conditional comparison of the 
 
 For the one-body exchange magnitude minus LDA at its own density, the Thomas–Fermi scale gives $21\delta_0-4\tau$ after normalization by $108\pi^2/(Z\log Z)$. This compact Lipschitz limit assumes spectral excess $o(Z^{5/3}/\log Z)$ and the reference estimates in the paper. An expanding cutoff gives 17. The all-space comparison has separate sufficient conditions, including a capped moment. The physical application uses earlier atomic estimates. The counterexamples distinguish exact charge from a trace allowance.
 
+**[The sharp spectral scale for neutral one-body exchange](research/2026-12-28/neutral/Neutral-Exchange-Threshold.pdf)** · [Source](research/2026-12-28/neutral/Neutral-Exchange-Threshold.tex) · [中文导读与复算](research/2026-12-28/neutral/README.md)
+
+For one-body matrices with trace at most $Z+A$, the sufficient little-oh and counterexamples at bounded quotient meet at $W^2/(W^{3/5}+A)$, where $W=Z(1+\log Z)$ and $0\le A\le CZ$. At exact neutrality this is $W^{7/5}$. The proof uses the preceding spatial estimates and the Fefferman–Seco curvature theorem. The sharpness examples include kinetic minimizers at a common prescribed density. The unweighted spectral hypothesis is not established here for a physical ground state. Independent review is pending.
+
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 
 The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.
