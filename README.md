@@ -39,6 +39,10 @@ For the one-body exchange magnitude minus LDA at its own density, the Thomas–F
 
 For one-body matrices with trace at most $Z+A$, the sufficient little-oh and counterexamples at bounded quotient meet at $W^2/(W^{3/5}+A)$, where $W=Z(1+\log Z)$ and $0\le A\le CZ$. At exact neutrality this is $W^{7/5}$. The proof uses the preceding spatial estimates and the Fefferman–Seco curvature theorem. The sharpness examples include kinetic minimizers at a common prescribed density. The unweighted spectral hypothesis is not established here for a physical ground state. Independent review is pending.
 
+**[A dual test for ordered pairs in atomic exchange](research/2026-12-28/dual/Dual-Test-for-Ordered-Pairs.pdf)** · [Source](research/2026-12-28/dual/Dual-Test-for-Ordered-Pairs.tex) · [中文导读与复算](research/2026-12-28/dual/README.md)
+
+A trial scalar potential in a stated envelope and a one-body trial at the exact density with dual gap $o(Z^{1/3}(1+\log Z)^2)$ suffice for the spatial and total limits of ordered pairs at the successive constrained minimum. The test remains open for the interacting atomic density. A separate finite-particle inequality proves a strict integrated gap at fractional occupation without asymptotic hypotheses.
+
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 
 The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.

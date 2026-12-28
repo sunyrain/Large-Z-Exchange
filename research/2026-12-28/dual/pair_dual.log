@@ -1,0 +1,13 @@
+seed 28122026
+one-particle dimension 8, sector dimension 70, particles 4
+states 50 paired tests 800
+max identity residual 6.1231e-15
+max sampled local ratio at nonzero amplitude 0.171714
+max sampled unequal-band ratio at nonzero amplitude 0.161607
+max noncommutation measure 0.213377
+two-site identity residual 3.7818e-16
+two-site ordered count difference at fixed matrix 0.73321211
+site deficits at two exact successive minima 0.0 0.5
+rational rounding gain and radial lower bound 3377/40320 11/192
+rational power checks 16
+PASS. Finite checks only. No interacting atomic density was used.
