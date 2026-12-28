@@ -15,6 +15,10 @@ Three working supplements by Jiangjie Qiu give the first oscillatory correction 
 
 The fourth supplement compares Fock defects throughout a kinetic energy allowance, including every kinetic minimizer at the physical density. For $R=Z^p$ in nuclear units the matrix comparison is absolute for $p<2/9$, holds at sharp radii for $p<1/3$ and against Lipschitz profiles for $p<2/3$. The latter interval compares with a screened reference. An explicit determinant mixture transfers the result to its ordered pairs. It need not minimize repulsion on the kinetic face.
 
+**[A moving Coulomb threshold in the atomic core](research/2026-12-28/shifted-edges/Shifted-Coulomb-Shells.pdf)** · [中文导读](research/2026-12-28/shifted-edges/移动阈值-中文导读.md) · [Reproduction](research/2026-12-28/shifted-edges/README.md)
+
+The fifth supplement extends the explicit pure Coulomb logarithm to $R_\circ=Z^{1/2}(1+\log Z)^{-9}$. For constrained one-body matrices the estimate controls Lipschitz profiles and a mean absolute error over sharp radii. The stronger absolute integral is proved for scalar spectral projectors with the stated field bounds.
+
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 
 The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.

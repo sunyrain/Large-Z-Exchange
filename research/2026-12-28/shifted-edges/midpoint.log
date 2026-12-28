@@ -1,0 +1,11 @@
+Midpoint versus last occupied integer, theta=h^(2/3), 80 decimal digits.
+N     diagonal_error      last_endpoint      max_scaled         max_refinement
+4     -2.18807901e-04   -6.11223787e-03   2.23553657e-02     4.520694e-35
+8     -5.59798031e-05   -2.38056948e-03   2.80456930e-02     9.317618e-32
+16    -1.05841222e-05   -8.40319099e-04   2.78389084e-02     5.066342e-29
+32    -2.20592670e-06   -3.13015303e-04   3.15927169e-02     3.263260e-28
+64    -4.03641061e-07   -1.11051323e-04   3.20761415e-02     5.306684e-28
+128   -7.50087791e-08   -3.99377142e-05   3.33931517e-02     1.643037e-26
+256   -1.35617946e-08   -1.43144473e-05   3.39878021e-02     7.270967e-22
+Checked all 21 entries of midpoint.csv.
+PASS. The interpolation check is finite precision, not an interval proof.
