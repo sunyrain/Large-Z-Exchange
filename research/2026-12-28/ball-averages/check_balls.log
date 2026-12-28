@@ -1,0 +1,13 @@
+Taylor identity and two derivatives: 49 coefficients through degree 96
+Spectral scales: two endpoint powers and three Holder exponents
+Gauss orders 240 120 profiles 54
+  pointwise                4.0445e-11
+  parts                    8.28976e-16
+  reconstruction           1.56852e-12
+  derivative ratio squared 0.999722
+Gauss orders 320 160 profiles 54
+  pointwise                6.99718e-11
+  parts                    2.10942e-15
+  reconstruction           2.04554e-11
+  derivative ratio squared 0.999722
+PASS. The finite checks do not certify the atomic estimates.

@@ -1,0 +1,415 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{sea}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Local ball averages and pairs in the atomic core},pdfauthor={Jiangjie Qiu},pdfsubject={A local reconstruction estimate and a conditional application to a neutral atom},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Local ball averages and pairs}
+\fancyhead[R]{\small\color{muted}Large neutral atoms}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.4pt plus .4pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.238}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.65em\hbox{$\square$}\parfillskip=0pt\par\parfillskip=0pt plus 1fil}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\half}{\tfrac12}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dG}{\mathrm d\Gamma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bB}{\mathfrak b}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ttt}{\mathsf T}
+\newcommand{\de}{\mathsf D}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\dP}{d_{\Gamma}^{\rm pair}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\fG}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\halfL}{\tfrac12}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Statement}{title}
+{\color{navy}\LARGE\bfseries Local ball averages and pairs\\in the atomic core\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working supplement awaiting independent mathematical review. OpenAI Codex assisted with proofs, programming, verification and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+\head{A localization question}
+Suppose ball averages of a distribution are small in a neighbourhood, for radii between a resolution $s$ and a macroscopic length $R$. Can we insert a smooth multiplier into the averages and still estimate the result on \emph{all} balls of radius at least $s$, including the ones centred far away? In dimension three a wave identity gives a positive answer, with constants independent of $R/s$. The proof uses the exact relation between a ball, its boundary sphere and a wave of twice the radius.
+
+\head{Application}
+For the spin-summed density of a neutral atomic ground-state ensemble, first minimize kinetic energy and then minimize repulsion on this set of minima. Keep the ordered pairs of any ensemble $\Gamma$ attaining both minima. Under the analytic inputs specified in Sections 4 and 5 we compare the pair defect to its one-body version, for a class of H\"older profiles with exponent strictly below one. The comparison uses only coarse energy windows outside the smaller core. In particular it does not require a bound on the density of the full fractional projection in $L^2$.
+
+\head{An inner contribution}
+Combining with the one-body theorem of \cite{I}, set $L=1+\log Z$ and
+$R=Z^{2/3}\exp[-(\log L)^2]$ in nuclear coordinates. We obtain conditionally
+\[
+ \int_1^2\left|F_\Gamma(uR)-\frac{7}{24\pi^2}\log(uR)-C_{\rm H}\right|
+              \dd u\lesssim L^{-3}.
+\]
+Here $F_\Gamma$ integrates the positive pair exchange magnitude less its local density approximation. The coefficient multiplying $\log Z$ is $7/(36\pi^2)$. There is no evaluation of the outer contribution. The Lipschitz and averaged assertions can also be deduced by combining earlier weighted results, as explained on page 11. The new points are the local reconstruction, the weaker set of required orbital bounds and the gain in integrability for the pair comparison.
+\topic{local}{1. A local estimate for ball averages}
+Let $T$ be a distribution on $\R^3$ with values in a separable Hilbert space. It suffices that the scalar components are locally finite measures, with the averages below locally square integrable. Write
+\[
+ M_t f(x)=\frac3{4\pi t^3}\int_{|y-x|<t}f(y)\dd y,\qquad
+ \mathcal A_{s,R}(T)=\int_s^{8R} t\int_{|z|\le12R}\|M_t T(z)\|^2\dd z\dd t .
+\]
+We use weak integration for measures. In particular an $L^\infty$ test of compact support may be paired with such a measure when the resulting functional on the Hilbert space is bounded. All assertions can first be used on finite-dimensional projections. Put $B_R=\{|x|<R\}$.
+
+\head{Theorem 1}
+Suppose $0<s\le R$ and $\phi\in C_c^\infty(B_R)$ satisfies
+\[
+     \|\phi\|_\infty+R\|\nabla\phi\|_\infty+
+            sR\|\nabla^2\phi\|_\infty\le D .
+\]
+Then with a numerical constant $C$ one has
+\[
+ \boxed{\displaystyle
+   \int_s^\infty t\int_{\R^3}\|M_t(\phi T)(z)\|^2\dd z\dd t
+       \le C D^2 \mathcal A_{s,R}(T).}                            \tag{1}
+\]
+Only averages with $t\ge s$ enter. There is no bound required on the total variation of the input in terms of its averages. The example at the end of Section 3 shows that the first derivative alone is insufficient.
+
+\head{Fourier reduction}
+Use the Fourier convention $\widehat f(p)=\int e^{-i p\cdot x}f(x)\dd x$. The multiplier of $M_t$ is $m(t|p|)$ with
+\[
+ m(z)=3\frac{\sin z-z\cos z}{z^3},\qquad m(0)=1.
+\]
+For $q>0$,
+\[
+ \int_s^\infty t|m(tq)|^2\dd t\lesssim
+                          \frac1{q^2(1+s^2 q^2)} .                 \tag{2}
+\]
+Indeed $|m(z)|\lesssim(1+|z|)^{-2}$. Define the homogeneous test norm
+\[
+          \|f\|_{s}^2=\|\nabla f\|_2^2+s^2\|\Delta f\|_2^2 .
+\]
+By (2) and Plancherel it suffices to control the norm of $\phi T$ dual to $\|\cdot\|_s$.
+\topic{wave}{2. An identity with finite propagation}
+First work with finitely many components. For a compactly supported finite measure $S$, the squared dual norm is
+\[
+ (2\pi)^{-3}\int\frac{|\widehat S(p)|^2}{|p|^2(1+s^2|p|^2)}\dd p .
+\]
+The integral is finite since $\widehat S$ is bounded. For equality, truncate the extremizing Fourier function $\widehat S/(|p|^2(1+s^2|p|^2))$ smoothly away from zero and infinity, then truncate the resulting Schwartz function in space. Also $M_t S$ has the asserted Fourier formula by convolution with the ball. For smooth compactly supported $f$, the product rule gives
+\[
+       \|\phi f\|_s\lesssim D\|f\|_s
+\]
+by $s\le R$ and $\|f\|_{L^2(B_R)}\lesssim R\|\nabla f\|_2$ from Hardy's inequality. To prove (1) it now suffices to show
+\[
+ |\langle T,g\rangle|\lesssim \mathcal A_{s,R}(T)^{1/2}\|g\|_s
+             \qquad(g\in C_c^\infty(B_R)).                         \tag{3}
+\]
+Here the pairing sums the matched components. The constants will be independent of their number.
+
+\head{Ball, sphere and wave}
+Denote normalized sphere averaging by $S_t$ and let $C_t=\partial_t(t S_t)$. Their Fourier multipliers are $\sinc(t|p|)$ and $\cos(t|p|)$, with $\sinc z=\sin z/z$. In particular $C_t$ is an $L^2$ contraction and enlarges spatial support by at most $t$. The elementary identity
+\[
+ 1=\sinc(2z)+\tfrac43 z^2 m(2z)-\tfrac23 z^2 m(z)\cos z
+\]
+follows from the double angle formulas. Thus exactly
+\[
+  I-S_{2t}=\tfrac43 t^2 M_{2t}(-\Delta)
+                 -\tfrac23 t^2 M_t C_t(-\Delta).                   \tag{4}
+\]
+Choose $\rho\ge0$ smooth with compact support in $(1,2)$ and integral one. Put $\rho_b(t)=b^{-1}\rho(t/b)$,
+\[
+                     A_b=\int\rho_b(t)S_{2t}\dd t .
+\]
+It is convolution with the smooth probability density
+$\rho_b(|x|/2)/(8\pi |x|^2)$ on $2b<|x|<4b$.
+\topic{sum}{3. Summing the identity over scales}
+Take $b_j=2^j s$ for $0\le j\le n$ with $R/2<b_n\le R$. Set
+$g_0=g$, $g_{j+1}=A_{b_j}g_j$, so that
+\[
+               g=\sum_{j=0}^n (I-A_{b_j})g_j+g_{n+1}.
+\]
+For $b=b_j$, the support of $g_j$ lies in $B_{R+4b}$ because $\sum_{i<j}b_i<b$. The centres tested after applying $C_t$ for $t$ in the support of $\rho_b$ are in $B_{R+6b}$. Thus all uses of $M_t T$ or $M_{2t}T$ in (4) need only the local region of (1). Put
+\[
+       E_b=\int_b^{4b} t\int_{|z|\le12R}\|M_tT(z)\|^2\dd z\dd t .
+\]
+By (4), self-adjointness of ball averages and Cauchy--Schwarz,
+\[
+ |\langle T,(I-A_b)g_j\rangle|
+   \lesssim E_b^{1/2} b\,\|\Delta g_j\|_2 .
+\]
+Indeed $\int_b^{2b}|\rho_b(t)t^2|^2\dd t/t=O(b^2)$. For the last term use $S_{2t}=M_{2t}+(t/3)\partial_t M_{2t}$. After integration by parts against $\rho_{b_n}$ the coefficient of $M_{2t}$ is $O(1/b_n)$. Consequently
+\[
+ |\langle T,g_{n+1}\rangle|
+    \lesssim E_{b_n}^{1/2} b_n^{-1}\|g_n\|_2
+    \lesssim E_{b_n}^{1/2}\|\nabla g\|_2 .
+\]
+
+The intervals in the $E_b$ have bounded overlap. Also
+\[
+ \sum_{j=0}^n b_j^2\|\Delta g_j\|_2^2
+       \lesssim s^2\|\Delta g\|_2^2+\|\nabla g\|_2^2.
+\]
+For $j\ge1$ retain the decay $(1+b_j|p|)^{-3}$ of the immediately preceding convolution and bound the earlier Fourier factors by one. Then
+$\sum b_j^2|p|^4(1+b_j|p|)^{-6}\lesssim |p|^2$. Cauchy--Schwarz over $j$ proves (3), hence (1). Pass to the Hilbert-valued assertion by finite component projections and monotone convergence of the squared norms. \sq
+
+\head{The derivative loss is real}
+Take $R=1$, $0<s\le1$, and a nonzero real smooth $\xi$ supported in $B_{1/4}$. Let $T_N=e^{iNx_1}\xi$ and $\phi_N=N^{-1}e^{-iNx_1}\xi$. The first derivative of $\phi_N$ stays bounded. For $sN\ge1$, (2) gives
+\[
+ \mathcal A_{s,1}(T_N)\lesssim s^{-2}N^{-4}.
+\]
+On $|p|\ge N/2$ use the multiplier bound directly. On $|p|<N/2$ use rapid decay of $\widehat\xi(p-N e_1)$ and integrate $|p|^{-2}$. The left side of (1) is at least $c N^{-2}$ by taking $2<t<3$ and $|z|<1$. Thus a cost of order $sN$ in $D$ is necessary on this family, as supplied by the second derivative. Complex scalar examples also preclude a real first-derivative estimate by splitting real and imaginary parts.
+\topic{atom}{4. Conditional comparison for pairs}
+Use the notation of \cite{A}. Lengths are measured in $Z^{-1}$ Bohr and energies in $Z^2$ Hartree. There are two spin states. At a fixed nucleus take the spin-summed density $n$ of an interacting neutral ground-state ensemble. Among ensembles of $Z$ electrons at this $n$ minimize kinetic energy, then minimize repulsion on the kinetic minima. Choose any such $\Gamma$. Its spin-summed ordered pair density $p_\Gamma$ has integral $Z(Z-1)$. Write $\gamma$ for the averaged one-body matrix of \cite[\S1]{A}. This averaging keeps $n$, both minima and the whole pair density. The matrix $\gamma$ is one of the kinetic minimizers.
+
+For the positive exchange magnitude less its local approximation set
+\begin{align*}
+ \dP(x)&=\half\int_{\R^3}\frac{n(x)n(y)-p_\Gamma(x,y)}{|x-y|}\dd y
+                    -c_x n(x)^{4/3},\\
+ d_\gamma(x)&=\half\int_{\R^3}\frac{\|\gamma(x,y)\|_{\HS}^2}{|x-y|}\dd y
+                    -c_x n(x)^{4/3},\qquad c_x=\tfrac34(3/\pi)^{1/3}.
+\end{align*}
+The norm includes both spin indices. Use $F_\Gamma(r),F_\gamma(r)$ for the respective integrals on $B_r$. Multiply these integrals by $Z$ to get Hartree. Write $L=1+\log Z$.
+
+\head{Theorem 2}
+Under the inputs below there exist $0<\alpha<1$ and $\delta>0$ such that, uniformly for
+\[
+               Z^{2/5}\le R\le Z^{2/3}L^{-40},
+\]
+one has
+\[
+ \left|\int w(x/R)(\dP-d_\gamma)(x)\dd x\right|
+      \lesssim Z^{-\delta}\|w\|_{C^{0,\alpha}},\qquad
+           \supp w\subset\overline B_2 .                         \tag{5}
+\]
+In particular, for $q=1/\alpha>1$,
+\[
+ \left(\int_1^2|F_\Gamma(uR)-F_\gamma(uR)|^q\dd u\right)^{1/q}
+       \lesssim Z^{-\delta}.                                     \tag{6}
+\]
+These are conditional estimates. We require the orbital and exceptional-set input (11) of \cite{A}, the stated averaging and rounding, the coarse Hartree budget and the local spectral estimates detailed in Section 5. No positive saving in that particular Hartree budget is used.
+\topic{balls}{4.1. The retained balls}
+Write $B=B(z,t)$, $F=\one_B$ and $\dd\bB=\pi^{-1}t^{-5}\dd z\dd t$. Then
+$\int \one_B(x)\one_B(y)\dd\bB=|x-y|^{-1}$. Use
+\[
+ A=\one_{\{0<\gamma<1\}},\quad \eta=A\gamma,\quad
+ q_A(X)=\|(A-\eta)^{1/2} X\sqrt\eta\|_{\HS}^2
+\]
+where $A$ denotes the projection on strictly fractional occupations. For any bounded real position test $X$, let $T(X)$ be the centred vector of $\dG(AXA)$ on the remaining particles after removing the full determinant, using a purification. We may use its complex-linear extension. Each scalar component is integration against a finite measure by the fixed-particle position formula. Its norm is bounded on bounded tests at each fixed $Z$.
+
+Define $\mathsf D(X,Y)$ by integrating $n(x)n(y)-p_\Gamma(x,y)-\|\gamma(x,y)\|_{\HS}^2$ against $X(x)Y(y)$. By \cite[\S4]{A},
+\[
+       \mathsf D(X,Y)=q_A(X,Y)-\re\langle T(X),T(Y)\rangle           \tag{7}
+\]
+with real polarization. Use the retained balls $\RR$ of \cite[\S6]{A}. There is some $d>0$ for which with $E=Z^{-d}$,
+\begin{align}
+ \int_\RR(q_A(X_B)+q_A(F)+\|T(F)\|^2)\dd\bB&\lesssim E,
+     && |X_B|\le F,\notag\\
+ \int_{\RR^c}|\mathsf D(wF,F)|\dd\bB&\lesssim E,
+     && |w|\le1.                                                  \tag{8}
+\end{align}
+The first line holds even with a measurable choice of test for each ball. Indeed the majorant of \cite[\S6.2]{A} bounds the part on the good set by a constant times $\|AF\one_{\mathcal G} A\|_{\HS}^2$ and the rest by the complementary mass. Apply it to positive and negative parts. The vector term uses the signed integral from the second minimum. The second line is (7) of that paper with the same sign splitting.
+
+All balls with $|z|\le 40R$ and $s\le t\le 30R$ are retained when $s=C_0\sqrt R$ for a sufficiently large fixed $C_0$. Indeed the nuclear threshold $Z^{1/1500}$ is smaller. All other exceptional sets met are in the inner region at radius $O(R)$, with thresholds $O(\sqrt R)$ by \cite[\S6]{A}.
+\topic{budgets}{5. A coarse bound in energy groups}
+We use the following quantitative inputs. In the notation of \cite[\S7]{A} take the radial Hartree operator $K_1=-\Delta/2-1/|y|+u$ of \cite[\S3]{B}, $Q=\one_{\{K_1<0\}}$, and write
+\[
+ S=Q(1-\gamma)Q+(1-Q)\gamma(1-Q),\quad
+ 0\le S\le1,\qquad \Tr |K_1| S\lesssim e=Z^{-1/3}.
+\]
+Here $\|u\|_\infty\lesssim Z^{-2/3}$. For $|y|\le12R$, $r=1+|y|$ and any $m>0$ use the diagonal bounds
+\begin{align}
+ n_Q(y)&\lesssim r^{-3/2},\notag\\
+ n_{E_m}(y)&\lesssim r^{-2}+m r^{-1/2}+m^{3/2},
+                      \qquad E_m=\one_{\{|K_1|\le m\}} .             \tag{9}
+\end{align}
+These follow from the coarse chart estimates of \cite[\S\S4, 7--9]{B}. Indeed on a chart at $r$ enlarge the scaled spectral width $rm$ to at least $r^{-1/2}$. The scaled diagonal is bounded by $C r^{3/2}$ times that enlarged width up to one, or times its $3/2$ power above one. Divide by $r^3$. Fixed balls use the bounded-width estimate and (17) of \cite{A} at high energy. No spectral improvement for narrower windows is used. The enlargements fit since $12R\le Z^{2/3}L^{-32}$ eventually. For $m\ge1/R$ we can omit the $r^{-2}$ term by the bounded shift comparison in \cite[\S7]{A}.
+
+\head{Restricted potentials}
+Write
+\[
+ \calV(\rho)=\sup_x\int_{B_{12R}}\rho(y)|x-y|^{-1}\dd y.
+\]
+By integration in concentric balls, with the centre at zero giving the largest integral for a decreasing radial majorant, (9) gives
+\begin{align}
+ \calV(n_{E_m})&\lesssim L mR^{3/2},
+                    \qquad R^{-3/2}\le m\le 2/R,\notag\\
+ \int_{B_{12R}} n_{E_{R^{-3/2}}}&\lesssim R,\qquad
+ \calV(n_{E_{1/R}})+\calV(n_Q)\lesssim\sqrt R.                      \tag{10}
+\end{align}
+Indeed the three potential contributions in the first estimate are at most $C(\log(2R)+mR^{3/2}+m^{3/2}R^2)$. The second line uses the stronger bound at $1/R$.
+\topic{high}{5.1. The last group and the cost per ball}
+Put $U_k=1-E_{1/R}$. We have
+\[
+           \calV(n_{U_k S U_k})\lesssim 1,\qquad
+           \calV(n)\lesssim\sqrt R .                               \tag{11}
+\]
+To see the first claim use dyadic bands $P$ above $1/R$ of size $m$, so $\int n_{P S P}\lesssim e/m$. Estimate the integral at distance less than $\ell$ by the stronger form of (9) and at larger distances by the total mass. With $\ell=\min\{(e/m^2)^{2/5},(e/m^{5/2})^{1/3}\}$ one finds
+\[
+ \calV(n_{P S P})\lesssim
+    m\ell^{3/2}+m^{3/2}\ell^2+e/(m\ell)
+       \lesssim e^{3/5}m^{-1/5}+e^{2/3}m^{-1/6}.
+\]
+Sum square roots by the triangle inequality on the weighted columns of $U_k\sqrt S$. The series are geometric, and the terms at $m=1/R$ are bounded since $e\sqrt R\le1$. For the second claim use $\gamma\le2Q+2S$ and $S\le2E_{1/R}+2U_k S U_k$.
+
+\head{The ordered estimate of \cite{A}}
+Let $H$ project onto the active occupations at least $1/2$, $J=A-H$, and $\beta=H(A-\eta)+J\eta\le2S$. Use $U_0=E_{R^{-3/2}}$, then disjoint dyadic groups in $R^{-3/2}<|K_1|\le R^{-1}$ and finally $U_k$. Label them by their lower sizes $m_i$, setting $m_0=R^{-3/2}$, $m_k=R^{-1}$. For a ball $B$ write
+\begin{align*}
+ b_i&=\Tr F U_i\beta U_i F,\quad d_i=\Tr F U_i F\ (i<k),
+       \quad d_k=\Tr F U_k H U_k F,\\
+ b_B&=\Tr F\beta,\quad D_B^*=\sum_{i,j}
+                         \sqrt{d_{\min(i,j)}b_{\max(i,j)}}.
+\end{align*}
+For $0\le X\le F$ Lemma 5 of \cite{A} gives
+\[
+ \|T(X)\|^2\lesssim \|T(F)\|^2+q_A(X)+q_A(F)+g_B,\qquad
+                 g_B=(D_B^*)^2+b_B^2.                             \tag{12}
+\]
+The lower index in the trace $d_i$ is essential. It follows by exchanging the order of two annihilations, for two holes or for one particle and one hole.
+\topic{cost}{5.2. The cost on the observation scale}
+We show that
+\[
+            \int_{B\subset B_{12R}}g_B\dd\bB\lesssim R L^2 .        \tag{13}
+\]
+Put $e_0=R^{-1/2}$ and $e_j=m_j\Tr U_j\beta U_j$ for $j>0$. Then $\sum e_j\lesssim R^{-1/2}$ by the energy budget. For every $j$, the density underlying $b_j$ has mass at most $C e_j/m_j$ on $B_{12R}$. For $j=0$ this is (10). For $i<k$ the density for $d_i$ has potential at most $CL m_i R^{3/2}$. For $i=k$ the same bound follows from (10)--(11) since
+\[
+ U_k H U_k\le 2H+2 E_{1/R}\le 4\gamma+2E_{1/R}.
+\]
+Consequently the ball identity gives
+\[
+ \int_{B\subset B_{12R}} d_i b_j\dd\bB
+           \lesssim L R^{3/2}(m_i/m_j)e_j\qquad(i\le j).
+\]
+Sum the square roots, using $\sum_{i\le j}\sqrt{m_i/m_j}\lesssim1$ for each $j$, with at most one shortened band. Cauchy--Schwarz over the $O(L)$ possible $j$ yields
+\[
+ \int_{B\subset B_{12R}}(D_B^*)^2\dd\bB
+  \lesssim L R^{3/2}\left(\sum_j\sqrt{e_j}\right)^2\lesssim L^2 R .
+\]
+By the triangle inequality for the columns of $F\sqrt\beta$,
+\[
+ b_B\le\Big(\sum_j\sqrt{b_j}\Big)^2\le D_B^*+b_k .
+\]
+Only the last pair needs the extra term, since $\beta\le1$. Its squared integral is $O(e R)$ by (11), $\beta\le 2S$ and the last mass estimate. This proves (13).
+
+\head{Arbitrary weights at this scale}
+From (12)--(13), (8) and the containing balls in \cite[\S5]{A} at radius $3R$, for any fixed $|w_0|\le\one_{B_{3R}}$,
+\[
+             \int_\RR\|T(w_0 F)\|^2\dd\bB\lesssim R L^2 .           \tag{14}
+\]
+Split signs. For $t<3R$ use (12) directly. At $t\ge3R$ use the uniform estimate for each test on $B_{3R}$ from averaging over $|z|<3R$, $6R<t<9R$. These balls are retained and contained in $B_{12R}$. Their $\bB$-measure is comparable to $1/R$, as is the measure of all balls of radius at least $3R$ meeting $B_{3R}$. Apply the bound separately to each fixed $w_0 F$ from the latter family.
+\topic{transfer}{6. Proof of Theorem 2}
+Normalize the H\"older norm of $w$ to one and put $W=w(\cdot/R)$. Smooth $W$ at $s=C_0\sqrt R$ by a compactly supported probability mollifier, obtaining $\phi$ supported in $B_{3R}$. Write $a=(s/R)^\alpha$. Then
+\[
+ \|W-\phi\|_\infty\lesssim a,\qquad
+ \|\phi\|_\infty\le1,\qquad
+ s\|\nabla\phi\|_\infty+s^2\|\nabla^2\phi\|_\infty\lesssim a .
+\]
+We estimate the integral of $\|T(W F)\|^2$ on $\RR$. The unsmoothed difference costs at most $C a^2 R L^2$ by (14).
+
+\head{Balls below the smoothing scale}
+For $t<s$ write $\phi F=\phi(z)F+(\phi-\phi(z))F$. Integrating the squared norm of the first term costs $C E$ by (8). The second weight has modulus at most $C a F$. After division by $Ca$, apply (12) to its positive and negative parts on each ball. Only balls contained in $B_{12R}$ can contribute. By the first line of (8) and (13) the cost is $O(a^2(E+R L^2))$.
+
+\head{All larger balls}
+The relation between the field $T$ and the averaging convention of Section 1 is
+\[
+      \|T(F)\|^2\dd\bB=(16\pi/9)t\|M_t T(z)\|^2\dd z\dd t .
+\]
+Apply Theorem 1 with macroscopic radius $3R$. Its right hand side only uses retained balls by Section 4.1, so the total cost for $\phi$ at $t\ge s$ is $O((R/s)^{2-2\alpha} E)$. This includes every remote centre.
+
+Summing gives $\int_\RR\|T(W F)\|^2\dd\bB\lesssim R^{1-\alpha}L^2$. By (7), (8), Cauchy--Schwarz and the ball identity,
+\[
+ 2\left|\int W(\dP-d_\gamma)\right|
+ \le\int|\mathsf D(W F,F)|\dd\bB
+ \lesssim E+\sqrt E\,R^{(1-\alpha)/2}L.
+\]
+Choose $0<1-\alpha<\min(1/2,3d/4)$. This saves a fixed power, proving (5). For (6) use $w(X)=\int_1^2 g(u)\one_{\{|X|<u\}}\dd u$, where $\|g\|_{L^{1/(1-\alpha)}}\le1$. H\"older's inequality gives the required $C^{0,\alpha}$ bound. Use Fubini and duality. \sq
+\topic{conclusion}{7. Through the inner logarithmic interval}
+Write $H_1=-\Delta/2-1/|x|$ and $\Pi=\one_{\{H_1<0\}}$ including both spins. Its defect $d_\Pi$ uses the density of $\Pi$ in the local term. Theorem 1 of \cite{I} and the Coulomb expansion of \cite{P} are additional inputs in this section.
+
+\head{Corollary 3}
+For every sufficiently large fixed $B$ and $Z^{2/5}\le R\le Z^{2/3}L^{-B}$ the ordered pair law of every successive minimizer in Section 4 satisfies
+\begin{align}
+ \left|\int w(x/R)(\dP-d_\Pi)(x)\dd x\right|
+   &\lesssim L^{-3}(\|w\|_\infty+\Lip w),\notag\\
+ \int_1^2\left|F_\Gamma(uR)-c_{\rm H}\log(uR)-C_{\rm H}\right|
+                  \dd u&\lesssim L^{-3},\qquad c_{\rm H}=\frac7{24\pi^2}.
+                                                                    \tag{15}
+\end{align}
+Here $w$ is supported in $\overline B_2$. Indeed $\gamma$ has the prescribed density and the minimum kinetic energy, so it is covered by \cite{I}. Add (5) for a Lipschitz profile or (6) followed by H\"older's inequality for the radial average. For fixed radial Lipschitz $f$ equal to one through one and zero from two, integrate against $-f'$ on $[1,2]$. At $R=Z^{2/3}\exp[-(\log L)^2]$ this gives
+\begin{align*}
+ \int f(|x|/R)\dP(x)\dd x
+ ={}&\frac7{36\pi^2}\log Z-\frac7{24\pi^2}(\log L)^2+C_{\rm H}\\
+    &+\frac7{24\pi^2}\int_1^2 f(u)\frac{\dd u}{u}
+               +O_f(L^{-3}).
+\end{align*}
+This explicit radius falls in the stated interval eventually for any fixed sufficient $B$. The cutoff accounts for the second term.
+
+\head{A second derivation and its scope}
+With the full hypotheses of \cite{D}, subtract its two weighted conclusions for $\Gamma$ and $\gamma$ using the same reference. In Thomas--Fermi coordinates the weight is $w(Z^{2/3}\cdot/R)$ and has bounded first relative derivative. Its result and \cite{I} already imply (15). The present proof gives (5)--(6) and uses neither the active $L^2$ density bound of \cite[\S7]{D} nor the global comparison with the Thomas--Fermi projection there. No pointwise or whole-atom coefficient follows from (15).
+\topic{verification}{8. Finite checks}
+The file \texttt{check\_balls.py} uses NumPy and the Python standard library. The checks of the wave identity and the spectral scale exponents are independent of the atomic calculations. Run
+\begin{center}
+\texttt{python -I -B check\_balls.py}
+\end{center}
+
+\head{Rational checks}
+With $j\ge0$ the even Taylor coefficients of $\sinc$, $m$ and $\cos$ are
+\[
+ S_j=\frac{(-1)^j}{(2j+1)!},\qquad
+ M_j=\frac{3S_j}{2j+3},\qquad C_j=(2j+1)S_j .
+\]
+The script verifies (4) by convolution of the coefficients through degree 96. It also checks the exponents for the energy groups at both ends of the interval in Theorem 2. In particular $e\sqrt R\le1$ and the two contributions $a^2R$ and $(R/s)^{2-2\alpha}$ in Section 6 have the same power of $R$ at $s=C_0\sqrt R$.
+
+\head{Wave and surface integrals}
+For a separate check of the signs and the two scales, compute the Fourier multipliers from plane sections rather than the closed trigonometric formulas. For the sphere and ball the integrals are
+\[
+ \int_0^1\cos(zx)\dd x,\qquad
+           \frac32\int_0^1(1-x^2)\cos(zx)\dd x .
+\]
+The cosine propagator is obtained by differentiating the first integral multiplied by $z$. Use the probability density on $1<u<2$ proportional to $\exp[-1/(8(u-1)(2-u))]$ in the scale average. Form the sum of (4) at each scale on the preceding products of sphere averages. For the last term integrate the ball multiplier against $(2\rho-u\rho')/3$.
+
+The 54 cases combine six relative cutoffs between $10^{-4}$ and one, including nondyadic cutoffs, and nine frequencies $R|p|$ between zero and 60. With Gauss--Legendre orders $(240,120)$ and $(320,160)$ for the two integrations, the maximum absolute reconstruction errors were $1.57\cdot10^{-12}$ and $2.05\cdot10^{-11}$ respectively. The higher order can have more roundoff. These checks are diagnostics. They give no uniform bound for the operator or the spectral inputs.
+\topic{references}{References and scope}
+The atomic application is conditional on the indicated estimates of these research manuscripts. Theorem 1 uses none of the atomic inputs.
+
+\head{What still requires review}
+The hardest prior estimate for Theorem 2 is the good-set bound and the associated exceptional-set costs in (11) of \cite{A}, obtained there from \cite{N}. The whole-ball variance and the discarded mixed terms use \S6 of \cite{A}. Equation (9) here uses the large-radius coarse diagonal estimate of \cite{B}. The transfer to the explicit hydrogenic logarithm in Corollary 3 adds the one-body comparison over the inner interval. In particular the new estimates do not by themselves control an outer termination of the atom.
+\begingroup\small
+\begin{thebibliography}{B}
+\setlength\itemsep{5pt}
+\bibitem[A]{A} J.~Qiu, \emph{Local exchange at the successive constrained minimum}, 28 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/eb2394ed15ab17fa4ed30bab1f1794dfa6e80964/research/2026-12-28/successive-pairs/Successive-Pair-Transfer.tex}{Working source}. See the averaging in \S1, identity (5), Proposition 3, the estimates of \S6, (16)--(17) and Lemma 5.
+\bibitem[I]{I} J.~Qiu, \emph{The inner logarithmic interval for neutral atomic exchange}, 28 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/113252e4b239d7c471ced48cee92a244892c17d1/research/2026-12-28/inner-interval/Inner-Coulomb-Interval.tex}{Working source}, Theorem 1.
+\bibitem[N]{N} J.~Qiu, \emph{The ensemble correction without spherical averaging}, 20 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Nonradial-Exchange.tex}{Working source}, especially \S\S5, 9--13. Its analytic inputs include the energy and local spectral estimates of the \href{https://doi.org/10.5281/zenodo.25314882}{17 December preprint}.
+\bibitem[D]{D} J.~Qiu, \emph{Spatial exchange at fixed interacting density}, 20 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/Local-Exchange.tex}{Working source}, \S7 for the alternative weighted comparison.
+\bibitem[P]{P} J.~Qiu, \emph{Pointwise exchange of the filled Coulomb spectrum}, 28 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/95bb68678a484bccb645479eed8073e21f8a9c98/research/2026-12-28/Pointwise-Coulomb-Exchange.tex}{Working source}, \S\S1 and 13.
+\bibitem[B]{B} J.~Qiu, \emph{Fixed-density exchange on growing nuclear balls}, 28 December 2026.
+\href{https://github.com/sunyrain/Large-Z-Exchange/blob/b78fd46454a958038a37f6981db47534bcb64565/research/2026-12-28/bridge/Constrained-Nuclear-Bridge.tex}{Working source}, \S\S3, 4 and 7--9 for the coarse energy and local spectral estimates.
+\end{thebibliography}
+\endgroup
+\end{document}

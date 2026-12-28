@@ -10,6 +10,8 @@
 
 **第六篇增补**　[中性原子的内层对数区间](inner-interval/Inner-Coulomb-Interval.pdf) · [中文导读](inner-interval/内层对数区间-中文导读.md) · [复算说明](inner-interval/README.md)。在 Lipschitz 权重及锐球积分的半径平均下，纯库仑对数项推进到 $Z^{2/3}\exp[-(\log(1+\log Z))^2]$。所得 $7/(36\pi^2)$ 是内层贡献。全文使用此前的短时估计、窄谱窗及一体变分比较。
 
+**局部球平均与内区配对**　[条件性增补](ball-averages/Ball-Averages-and-Pairs.pdf) · [中文导读及复算](ball-averages/README.md)。三维局部球平均定理独立于原子模型。结合能量分组，它在 Hölder 权重及某个 $q>1$ 的半径 $L^q$ 误差下比较任意两次极小系综与其平均一体矩阵。在 Lipschitz 权重及平均绝对误差下，前述内区系数也适用于这些系综。仍需分数占据轨道估计。
+
 ## 先读什么
 
 | 文件 | 用途 |

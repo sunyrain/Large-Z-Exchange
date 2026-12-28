@@ -27,6 +27,10 @@ This conditional comparison treats the ordered pairs of any ensemble minimizing 
 
 For one-body matrices the sixth addendum transfers the pure Coulomb logarithm through $R=Z^{2/3}\exp[-(\log(1+\log Z))^2]$ against Lipschitz profiles and in mean absolute error over sharp radii. The inner coefficient is $7/(36\pi^2)$. The outer contribution remains separate. The pair construction in this addendum realizes a specified matrix without imposing the second minimum.
 
+**[Local ball averages and pairs in the atomic core](research/2026-12-28/ball-averages/Ball-Averages-and-Pairs.pdf)** · [中文导读及复算](research/2026-12-28/ball-averages/README.md)
+
+A local reconstruction from ball averages gives a conditional comparison of the ordered pairs of any successive minimizer with its averaged matrix, for Hölder profiles and in a radial $L^q$ mean for some $q>1$. For Lipschitz profiles and a mean absolute error over radii, the preceding inner coefficient then transfers to those pairs. The fractional-orbital estimates remain hypotheses.
+
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 
 The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.
