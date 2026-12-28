@@ -38,6 +38,8 @@
 
 **动能超额和趋零耦合**　[相对动能估计](kinetic/Kinetic-Excess-and-Vanishing-Coupling.pdf) · [中文导读](kinetic/README.md)。对任意趋零耦合仍有同一光滑检验空间分解。在每个固定正耦合下，动能超额与关联收益均为 $v^2 Z\log Z$ 量级。联合极限的加性误差可能比这一项大。
 
+**固定原子的 Kohn–Sham 势**　[16 页英文论文](representation/Atomic-Kohn-Sham-Potentials.pdf) · [中文导读](representation/README.md)。对束缚库仑原子的任一真实基态系综密度，球平均具有标准势空间内的表示，势模常数唯一。若原密度处处不小于自身球平均的某个固定正比例，则原密度本身也有这一表示。局部势结论与全空间结论分列。
+
 ## 先读什么
 
 | 文件 | 用途 |

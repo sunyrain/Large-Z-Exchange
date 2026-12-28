@@ -1,0 +1,738 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Kohn--Sham potentials for atomic ground-state densities},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={Local inversion, a radial energy identity and atomic ensemble representation},
+pdfkeywords={atomic ground states, density functional theory, Kohn--Sham, inversion},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Atomic ground states\quad\textbar\quad Local potentials}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\noindent{\LARGE\bfseries\color{navy}Kohn--Sham potentials for atomic\\[2pt]ground-state densities\par}
+\medskip
+\noindent{\large\color{teal}A local inversion theorem and a radial energy identity\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working preprint\par}
+\medskip
+
+\newcommand{\D}{\mathsf D}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ts}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pM}{\mathsf M}
+\newcommand{\pN}{\mathsf N}
+\newcommand{\Ts}{T_{\mathrm{s}}}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\Rot}{\operatorname{SO}(3)}
+\newcommand{\sm}{\sqrt{m}}
+\newcommand{\om}{\overline{m}}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\noindent\textbf{Abstract.}
+For a bound Coulomb atom we construct a single real spin-independent local potential whose noninteracting ground-state ensemble reproduces the spherical mean of any interacting ground-state density. The potential differs from the nuclear field by a bounded function. The same conclusion holds without averaging whenever the density dominates a positive multiple of its spherical mean. In particular any physical ground ensemble can be mixed with an arbitrarily small positive fraction of its own rotational average. In an irreducible orbital multiplet, almost every pair of complex ground vectors suffices with positive mixing weights. The proof uses a radial energy identity summed over all electrons, a variational limit of supporting potentials and an explicit sphere-valued filling with energy strictly below the radial extension cost. For general densities we distinguish local inversion on the positive set from existence in the usual global potential space. In the radial case we relate the highest occupied energy to the observed exponential decay rate.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, numerical checks and typesetting. The arguments below do not require a large-charge limit.}
+
+\section{The atomic result}\label{sec:intro}
+
+Consider the fixed-nucleus Hamiltonian in Hartree units on the antisymmetric space of \(N\ge1\) electrons with two spin states,
+\[
+ \cH=\sum_{i=1}^N\left(-\frac12\Delta_i-\frac{Z}{|x_i|}\right)
+                 +\sum_{i<j}\frac1{|x_i-x_j|},\qquad Z>0.
+\]
+Write \(E\) for its ground energy and \(E_{N-1}\) for that of the ion with the same nuclear charge, using \(E_0=0\). Assume
+\begin{equation}\label{eq:binding}
+                   I=E_{N-1}-E>0 .
+\end{equation}
+This includes neutral atoms by the usual binding theorem \cite{spectral}. The ground space is finite dimensional by HVZ. An ensemble is a positive trace-one operator supported on this space. Write \(m\) for its spin-summed density, of mass \(N\), and
+\[
+             \om(r)=\frac1{4\pi}\int_{\Sph}m(r\omega)\dd\omega .
+\]
+We identify this spherical mean with a function on \(\R^3\) as needed. It is the density of another ground ensemble, obtained by averaging spatial rotations of the given one. No rotational invariance is imposed on the original ensemble.
+
+A standard representation of a density means a ground ensemble of
+\(\sum_{i=1}^N(-\Delta_i/2+V(x_i))\) on the same antisymmetric space in a common real scalar potential
+\[
+                        V\in\cV=L^{3/2}(\R^3)+L^\infty(\R^3).
+\]
+Ground states may be degenerate. There is no restriction to one determinant or to real spin orbitals in the ensemble.
+
+\newpage
+\begin{theorem}[Atomic ensemble representation]\label{thm:atom}
+Under \eqref{eq:binding}, suppose for some \(0<\beta\le1\) that
+\begin{equation}\label{eq:angular}
+                     m(x)\ge\beta\,\om(|x|).
+\end{equation}
+There is a standard representation of \(m\), unique in its potential up to an additive constant. In a suitable gauge,
+\begin{equation}\label{eq:nuclear}
+                    \|V+Z/|x|\|_\infty\le C_{N,Z}/\beta .
+\end{equation}
+Every fixed-\(N\) ensemble minimizing kinetic energy at \(m\) is a ground ensemble in this same potential. In particular this holds for every subsequent minimizer of electron repulsion among those ensembles.
+
+The statement applies to \(\om\) without any hypothesis on the angular profile of \(m\). For every \(0<t\le1\) it also applies to the physical density
+\[
+                           m_t=(1-t)m+t\om
+\]
+with \(\beta=t\). For any fixed physical density the condition \eqref{eq:angular} follows from strict positivity everywhere and a uniform positive lower bound on \(m/\om\) outside a compact set. Section~\ref{sec:multiplet} gives low-rank examples in orbital multiplets.
+\end{theorem}
+
+\begin{theorem}[Radial decay and the occupied edge]\label{thm:edge}
+For every ground ensemble in \eqref{eq:binding}, independently of \eqref{eq:angular}, set
+\[
+                      f(r)=r\sqrt{4\pi\om(r)},\qquad q=-f'/f .
+\]
+There is a finite \(\ell\ge\sqrt{2I}\) such that
+\begin{equation}\label{eq:decay}
+          q(r)\longrightarrow\ell,\qquad
+          q'(r)\longrightarrow0,\qquad
+          \frac{\log\om(r)}r\longrightarrow-2\ell.
+\end{equation}
+The representing potential for \(\om\) is radial. It can be chosen to tend to zero at infinity. In this gauge its highest occupied one-electron energy equals \(-\ell^2/2\), strictly below the essential spectrum.
+\end{theorem}
+
+We do not identify \(\ell\) with \(\sqrt{2I}\). No asymptotic Coulomb coefficient of the potential at infinity is asserted. The estimate \eqref{eq:nuclear} can deteriorate as \(t\downarrow0\). Existence in \(\cV\) for arbitrary anisotropic atomic densities without \eqref{eq:angular} remains outside the theorem. Different ensembles with the same minimizing property can have different ordered pair densities.
+
+\head{Relation to the literature}
+Lieb's constrained search and its convex dual \cite{lieb} separate existence of a kinetic minimizer from existence of a potential supporting the density. Approximation results include \cite{garrigue}. For one-dimensional positive densities see \cite{sutter,corso1}. A recent preprint \cite{torus} reports global results on the three-dimensional torus for positive \(W^{2,p}\) densities with \(2<p<3\). Corso \cite{corso} treats uniqueness for form-bounded potentials. The two-centre construction in \cite{openai} excludes standard ensemble representation for a particular molecular density. For that example, Haycraft \cite{haycraft} constructs a Friedrichs representation beyond the standard potential class. A theorem on spherical means or under \eqref{eq:angular} for one-centre systems is compatible with that obstruction. Our use of \cite{fournais} is its positivity theorem and local wavefunction estimate, with the latter also explained below. The radial identity gives the derivative limits in \eqref{eq:decay} without a channel expansion.
+
+Some variational steps develop the local multiplier approach of the companion working notes \cite{local,kinetic}. Here all such steps are proved independently. A global phase change controls the entire negative trace. A comparison on balls works at fixed particle number without an approximate smooth orbital field. Sections~\ref{sec:local}--\ref{sec:representation} prove local inversion. Sections~\ref{sec:atom}--\ref{sec:tail} supply the atomic bounds. Section~\ref{sec:multiplet} tests the angular hypothesis, and Section~\ref{sec:edge} proves the edge statement.
+
+\section{Local inversion and a global sufficient condition}\label{sec:local}
+
+For the moment let \(m\) be an arbitrary prescribed density satisfying
+\begin{equation}\label{eq:domain}
+        m\ge0,\qquad \int_{\R^3}m=N\in\NN,\quad N\ge1,\qquad
+        \sm\in H^1(\R^3),\qquad m\in H^2_{\loc}(\R^3).
+\end{equation}
+Use the continuous representative and put \(\Omega=\{m>0\}\). Write
+\[
+         \Ts[m]=\min\{\T(-\Delta/2)G:0\le G\le1,\ \rho_G=m\},
+\]
+where the one-body matrices act on both spins. For positive matrices all kinetic traces are form traces. The feasible matrices have trace \(N\).
+
+\begin{theorem}[Local inversion]\label{thm:local}
+Under \eqref{eq:domain} there is a scalar \(V\in L^2_{\loc}(\Omega)\) such that \(-\Delta/2+V\) on \(C_c^\infty(\Omega)\) is bounded below. For its Friedrichs realization on \(L^2(\Omega)\), including the two spin copies, a fixed-\(N\) noninteracting ground ensemble has density \(m\) extended by zero. We can take
+\begin{equation}\label{eq:V}
+             V=W_m-g/2,\qquad W_m=\frac{\Delta\sm}{2\sm},
+             \qquad 0\le g\in L^\infty_{\loc}(\Omega),\qquad
+             \int_\Omega m g<\infty .
+\end{equation}
+If \(\Delta m\in L^1(\R^3)\) then \(\int_\Omega |V|m<\infty\) and every kinetic minimizer at this density is a ground ensemble in the same realization.
+
+For \(\Omega=\R^3\), standard representation exists if and only if the constructed \(V\) lies in \(\cV\). Any standard representing potential agrees with \(V\) up to a constant. A useful sufficient condition is
+\begin{equation}\label{eq:sufficient}
+             \nabla\log m\in L^\infty(\R^3),\qquad W_m\in\cV .
+\end{equation}
+Indeed when \(\Omega=\R^3\) the first of these conditions gives the absolute estimate
+\begin{equation}\label{eq:g}
+         \|g\|_\infty\le C\big(1+N^2\Ts[m]+\|\nabla\log m\|_\infty^2\big).
+\end{equation}
+\end{theorem}
+
+The Friedrichs statement uses the indicated open set and form domain. Even when \(\Omega=\R^3\), local square integrability alone gives no bound on the potential at infinity. The conclusion for \(\cV\) will use additional estimates.
+
+\head{Feasibility and canonical ensembles}
+For \eqref{eq:domain} let
+\[
+ s(t)=N^{-1}\int_{x_1<t} m(x)\dd x .
+\]
+The square root of \(s'\) is in \(H^1(\R)\) by the norm derivative inequality applied to \(N^{-1/2}\sm(t,\cdot)\) in \(L^2(\R^2)\). Thus \(s'\) is bounded. Taking the \(N\) phases \(\exp(2\pi i k s(x_1))\), \(1\le k\le N\), times \(\sqrt{m/N}\) gives orthonormal orbitals with finite kinetic energy, using \(s'\dd t\) as the measure in the orthogonality integral. They can all be assigned the same spin.
+
+Every positive contraction of integer trace \(N\) is the one-body matrix of a fixed-\(N\) determinant ensemble. Arrange intervals of lengths its nonzero eigenvalues consecutively on \([0,N)\). For uniform \(t\in[0,1)\), occupy the intervals hit by \(t,t+1,\ldots,t+N-1\). These are distinct almost surely and the occupation probabilities are precisely the interval lengths. The set of finite selections is countable. Conversely the one-body matrix of a fermionic ensemble is a positive contraction by antisymmetry. Hence the one-body and ensemble searches agree.
+
+\section{A dual limit with bounded negative trace}\label{sec:dual}
+
+\head{Supporting sequence}
+Define the kinetic infimum on real \(L^1(\R^3)\) with value \(+\infty\) for an empty class, now allowing every finite trace. It is convex, proper and lower semicontinuous. To see the last property, take matrices with convergent densities and bounded kinetic costs. Their traces are bounded and their masses are uniformly tight. Choose radii \(R_k\to\infty\) so that the mass outside \(R_k\) is at most \(2^{-k}\) for every matrix. Adding the confining potential \(\sum_k\one_{|x|>R_k}\) to the kinetic operator gives uniformly bounded energy and compact resolvent by local compactness and the tail bound for its form unit ball. Spectral truncation gives trace-norm precompactness of the matrices. Indeed the trace on the high-energy block tends to zero uniformly and the off-diagonal trace norm is at most the geometric mean of the two diagonal traces. Bounded multiplication tests identify the limiting density. Truncating the kinetic operator gives lower semicontinuity, also proving attainment.
+
+Spin averaging and averaging with complex conjugation give a minimizing matrix \(G_{\rm s}=P\oplus P\) with \(P\) real. Write
+\begin{equation}\label{eq:orbitals}
+       P=\sum_i\theta_i|u_i\rangle\langle u_i|,\quad
+       F_i=\sqrt{2\theta_i}\,u_i,\quad |F|^2=m,\quad
+       w=F/\sm\quad\text{on }\Omega .
+\end{equation}
+Here \(0<\theta_i\le1\), the orbitals are real orthonormal, and \(F\) is an \(H^1\) vector, with possibly countably many columns. On compact subsets of \(\Omega\), \(F,w\) are bounded \(H^1\) vectors and \(|w|=1\). As a column operator \(FF^*=2P\).
+
+Strictly separate the closed epigraph from \((m,\Ts[m]-1/j)\) by Hahn--Banach. The coefficient of the vertical variable is nonzero by testing the point at the minimum. Thus there are real \(v_j\in L^\infty\), without a common norm restriction, such that \(G_{\rm s}\) minimizes the trace of \(H_j=-\Delta/2+v_j\) within \(1/j\) over all finite-trace positive contractions of finite kinetic energy. Write \(M_j=(H_j)_+\) and \(A_j=(H_j)_-\) on one spatial copy. Testing finite orthonormal lists in the negative spectral space implies \(a_j=\tr A_j<\infty\), and filling that space in the limit gives
+\begin{equation}\label{eq:slack}
+             e_j=\tr M_jP+\tr A_j(1-P)\le 1/(2j),
+             \qquad \tr H_jP=-a_j+e_j .
+\end{equation}
+
+\begin{lemma}[Global phase test]\label{lem:phase}
+For this sequence,
+\[
+                       a_j\le4e_j+4N^2\Ts[m].
+\]
+Along a subsequence \(A_j\to A\) in trace norm, where \(A\) is nonnegative and supported on the finite-dimensional subspace of \(P\) at occupation one.
+\end{lemma}
+\begin{proof}
+Put \(S_p=\exp(ip\cdot x)\). By integration by parts in the direction \(p/|p|\),
+\[
+ \|\sqrt P S_p\sqrt P\|_{\HS}^2
+ \le \frac{2}{|p|^2}\sum_{i,k}\theta_i\theta_k
+        \left(\|\nabla u_i\|_2^2+\|\nabla u_k\|_2^2\right)
+ =\frac{2N\Ts[m]}{|p|^2}.
+\]
+Products \(u_i u_k\) are in \(W^{1,1}\). Choose \(|p|^2=8N\Ts[m]>0\). The row operator \((\sqrt P,S_p\sqrt P)\) has squared norm at most \(3/2\) by its two-by-two Gram matrix. Hence \(P+S_p P S_p^*\le 3/2\). The orbitals are real, so the phase adds \(N|p|^2/4\) to the one-spin kinetic trace. Therefore
+\[
+        -2a_j+2e_j+N|p|^2/4
+             =\tr H_j(P+S_p P S_p^*)\ge-3a_j/2.
+\]
+This proves the estimate. On the complement of the full subspace, \(1-P\) has a strictly positive lower bound by compactness of \(P\). The trace of \(A_j\) there is \(O(e_j)\) by \eqref{eq:slack}. Positivity bounds the cross block in trace norm by \(O(\sqrt{a_j e_j})\). The compression to the full subspace has a convergent subsequence.
+\end{proof}
+
+\head{Absolute local forms}
+For each bounded \(H^1\) vector \(Y\) of columns supported in a compact subset of \(\Omega\),
+\begin{equation}\label{eq:absolute}
+                      \sup_j\sum_i\ip{Y_i}{|H_j|Y_i}<\infty .
+\end{equation}
+Choose a fixed \(\alpha>0\) with \(\alpha |Y|^2/m\le1/2\) on this compact set. Put \(B=(1-\alpha |Y|^2/m)^{1/2}F\), with multiplier one elsewhere. The product rule gives finite kinetic cost. Its column norm is at most \(\sqrt2\), so the sum of its \(H_j\) forms is at least \(-2a_j\). The corresponding sum for \(F\) is \(-2a_j+2e_j\). Subtracting shows
+\[
+        \alpha\int v_j |Y|^2
+              \le 2e_j+\ts\|\nabla B\|_2^2-\ts\|\nabla F\|_2^2.
+\]
+Now \(|H_j|=H_j+2A_j\) and Lemma~\ref{lem:phase} give \eqref{eq:absolute}.
+
+Rotate the real full columns to diagonalize \(A\) there, and put \(D_i\) equal to twice its eigenvalue on \(u_i\), zero on all fractional columns. Set
+\begin{equation}\label{eq:gdef}
+       \D=\operatorname{diag}(D_i),\quad
+       \|\D\|_{\op}\le8N^2\Ts[m],\quad
+       d(z)=z\cdot\D z,\qquad g=|\nabla w|^2+d(w).
+\end{equation}
+In real vector expressions we use the Euclidean or Hilbert dot product. In particular \(\int_\Omega mg<\infty\) by \(|\nabla F|^2=|\nabla\sm|^2+m|\nabla w|^2\) on \(\Omega\).
+
+By \eqref{eq:absolute} and \eqref{eq:slack}, Cauchy--Schwarz makes the positive part tend to zero in the following pairing. Trace-norm convergence gives the negative part. Thus for such \(Y\)
+\begin{equation}\label{eq:weak}
+              \sum_i\ip{Y_i}{H_j F_i}
+                      \longrightarrow-\ts\int\overline Y\cdot\D F.
+\end{equation}
+For any real bounded \(H^1\) function \(\phi\) compactly supported in \(\Omega\), use \(Y=\phi F/m\). The kinetic part is
+\[
+             \ts\int\left(\phi|\nabla w|^2+
+                    \nabla\sm\cdot\nabla(\phi/\sm)\right).
+\]
+The \(H^2_{\loc}\) regularity of \(\sm\) on \(\Omega\) follows from \eqref{eq:domain}, local positivity and \(\nabla m\in L^6_{\loc}\). Integration by parts yields
+\begin{equation}\label{eq:limit}
+                   \int v_j\phi\longrightarrow\int V\phi,\qquad
+                   V=W_m-g/2 .
+\end{equation}
+
+\head{The normalized equations}
+Use \eqref{eq:limit} on products in \eqref{eq:weak}. First this gives
+\((-\Delta/2+V)F_i=-D_iF_i/2\) weakly. Substitution of \(F_i=\sm\,w_i\), or testing with \(\sm\) times a test vector, gives the first line below. For the second, use \(H_j\ge-A_j\) on \(\sm\,\varphi\), pass to the limit and integrate the term with \(W_m\) by parts to obtain
+\begin{align}
+        -\dv(m\nabla w)+m\D w &= m g w,\notag\\
+        \int m g|\varphi|^2
+          &\le\int m|\nabla\varphi|^2+
+                  \sum_i D_i|\ip{u_i}{\sm\,\varphi}|^2
+           \le\int m\big(|\nabla\varphi|^2+
+                                      \|\D\|_{\op}|\varphi|^2\big).
+        \label{eq:system}
+\end{align}
+All these equations hold for bounded \(H^1\) tests of compact support in \(\Omega\). For vector tests one may also take finite coordinate projections and pass to the limit using \(|w|=1\) and local integrability of \(g\). For an arbitrary scalar \(\psi\in C_c^\infty(\Omega)\) the same limit gives the form bound
+\begin{equation}\label{eq:order}
+                   \ip{\psi}{(-\Delta/2+V)\psi}
+                      \ge-\ip{\psi}{A\psi}.
+\end{equation}
+Here \(\psi\) is extended by zero in the inner product on the right.
+
+\section{Regularity from a strict filling inequality}\label{sec:regularity}
+
+We give the comparison in detail since a normalized orbital field can take values in an infinite-dimensional space. All constants in the next two lemmas are independent of that dimension.
+
+\begin{lemma}[Filling a sphere]\label{lem:fill}
+For Hilbert-valued \(h\in H^1(\Sph)\) with \(|h|=1\) a.e., there is a unit field \(W\) on \(B_1\) in the space enlarged by one real coordinate, with boundary \((h,0)\), such that
+\begin{equation}\label{eq:cone}
+        \int_{B_1}|\nabla W|^2
+              \le\frac{149}{150}\int_{\Sph}|\nabla_{\Sph}h|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(e\) be the unit direction of the spherical mean of \(h\), arbitrary when that mean vanishes. If the mean has length \(b\), spherical Poincar\'e with first positive eigenvalue two gives
+\[
+    \int_{\Sph}|h-e|^2=8\pi(1-b)
+       \le\frac1{1+b}\int_{\Sph}|\nabla_{\Sph}h|^2 .
+\]
+With \(\delta=1/6\), \(0\le\rho\le1\) and \(a=1-\delta(1-\rho)^4\), take
+\[
+ W(\rho,\omega)=
+   \big(a h(\omega)+(1-a)e,\ \sqrt{a(1-a)}\,|h(\omega)-e|\big).
+\]
+Its squared norm is one. Direct differentiation gives
+\[
+        |\nabla_{\Sph}W|^2\le a|\nabla_{\Sph}h|^2,\qquad
+        |\partial_\rho W|^2
+           =\frac{(a')^2}{4a(1-a)}|h-e|^2 .
+\]
+Both estimates hold for Sobolev data by the chain rule. The field is bounded and has finite energy on the punctured ball, hence is in \(H^1(B_1)\) by a cutoff at the point. The angular integral costs the factor \(1-\delta/5\). The radial integral costs at most
+\[
+     \int_0^1\frac{\rho^2(a')^2}{4a(1-a)}\dd\rho
+      \le \frac{4\delta}{1-\delta}\int_0^1\rho^2(1-\rho)^2\dd\rho
+      =\frac{2\delta}{15(1-\delta)} .
+\]
+The two factors sum to \(149/150\).
+\end{proof}
+
+\begin{lemma}[Uniform local gradient]\label{lem:gradient}
+On \(B_{4s}(x_0)\Subset\Omega\), suppose
+\[
+           s^2\|\D\|_{\op}\le1,\qquad
+           s^{1/2}\|\nabla\log m\|_{L^6(B_{4s}(x_0))}\le1.
+\]
+Then \(s^2\|g\|_{L^\infty(B_s(x_0))}\le C\).
+\end{lemma}
+
+\begin{proof}
+Change to \(y=(x-x_0)/s\), divide \(m\) by its value at the centre, and replace \(\D,g\) by \(s^2\D,s^2g\) respectively. The equation and last inequality in \eqref{eq:system} keep the same form. By Morrey's inequality on \(B_4\),
+\[
+       c\le m\le C,\quad |\log m(y)-\log m(z)|\le C|y-z|^{1/2},
+         \qquad \|\D\|_{\op}\le1.
+\]
+Testing the scalar inequality by a cutoff gives \(\int_{B_3}g\le C\).
+
+\head{Unit competitors}
+Write \(\bar w=(w,0)\). On any ball \(B\Subset B_4\), let \(W=(v,\sigma)\) be unit with \(W-\bar w\in H^1_0(B)\). Extend its difference by zero. Expanding the quadratic energy, the cross term equals
+\(-\int_B mg|W-\bar w|^2\) by \eqref{eq:system} and the unit constraint. The remaining gradient energy of the difference is at least \(\int_B m(g-1)|W-\bar w|^2\) by the same scalar inequality on each coordinate. The \(\D\) term on the difference is nonnegative, with the extra coordinate assigned multiplier zero. Consequently
+\begin{equation}\label{eq:competitor}
+       \int_B m g\le \int_B m\left(|\nabla W|^2+d(v)
+                                           +|W-\bar w|^2\right).
+\end{equation}
+This comparison does not require the columns of the competitor to be orthogonal.
+
+\head{First decay}
+Write \(J(r)=\int_{B_r(y)}|\nabla w|^2\), \(y\in B_{5/2}\). For a.e.\ small \(r\) use Lemma~\ref{lem:fill} on the boundary restriction after rescaling. The energy of this competitor is at most \((149/150)rJ'(r)\) because tangential energy is bounded by total boundary energy. By \eqref{eq:competitor}, for a fixed small \(r_0>0\) and \(0<r<r_0\),
+\begin{equation}\label{eq:first}
+                     J(r)\le \kappa r J'(r)+Cr^3,\qquad
+                     \kappa=299/300
+\end{equation}
+a.e. Indeed the weight ratio is at most \(\exp(C\sqrt r)\), and the terms without derivatives cost \(O(r^3)\). Put \(\nu=1/\kappa\). The derivative of \(r^{-\nu}J(r)\) is bounded below by \(-Cr^{2-\nu}\). Integrating up to \(r_0\) gives
+\[
+                           J(r)\le C r^{1+\alpha},\qquad
+                           \alpha=\nu-1>0 .
+\]
+Poincar\'e on balls and the Campanato criterion give a representative of \(w\) uniformly H\"older continuous with exponent \(\alpha/2\) on \(B_{9/4}\). Equivalently compare means on successively halved balls, then compare nearby centres on a common ball. These estimates use only the Hilbert norm.
+
+\head{Improved decay}
+For \(y\in B_2\) and \(r\) small let \(v\) minimize ordinary Dirichlet energy on \(B_r(y)\) with trace \(w\). By the harmonic mean representation it stays within \(Cr^{\alpha/2}\) of \(w(y)\). As both \(w(y)\) and the boundary values are unit, the scalar product with \(w(y)\) is at least \(1-Cr^\alpha\) on the boundary, hence throughout. Thus \(|v|\ge1-Cr^\alpha\). Use \(W=(v/|v|,0)\) in \eqref{eq:competitor}. Its squared gradient is at most \((1+Cr^\alpha)|\nabla v|^2\). Weight oscillation, the quadratic orthogonality of the harmonic replacement and \(\alpha<1/2\) give
+\[
+              \int_{B_r(y)}|\nabla(w-v)|^2
+                       \le Cr^\alpha J(r)+Cr^3 .
+\]
+Since \(|\nabla v|^2\) is subharmonic, for \(0<\theta<1/2\)
+\[
+             J(\theta r)\le(2\theta^3+Cr^\alpha)J(r)+Cr^3 .
+\]
+Choose \(\theta\) small and then a uniform initial radius so that the coefficient of \(J(r)\) is at most \(\theta^{5/2}/2\). Iteration and monotonicity between radii give
+\begin{equation}\label{eq:second}
+                   \int_{B_r(y)}g\le C r^{5/2}
+                  \quad (y\in B_2,\ 0<r\le1/2).
+\end{equation}
+
+\head{Pointwise bound}
+The equation is now
+\[
+                  -\Delta w=g w-\D w+\nabla\log m\cdot\nabla w .
+\]
+On the balls in \eqref{eq:second}, the norm of the last source has integral bounded by \(C r^{9/4}\) by H\"older with exponents \(6,2,3\). Multiply \(w\) by a smooth cutoff equal to one on \(B_{3/2}\) and supported in \(B_2\). In the Newton potential of its negative Laplacian the cutoff terms have bounded \(L^1\) norm and are separated from \(B_1\). The kernel gradient costs \(C|y-z|^{-2}\). Bound the contribution of each shrinking dyadic shell by \(Cr^{1/4}\) using the source estimates above. This yields \(\|\nabla w\|_{L^\infty(B_1)}\le C\), first on every finite projection with the same constant and then for the full vector. Adding \(d(w)\le1\) proves the lemma.
+\end{proof}
+
+Lemma~\ref{lem:gradient} applies locally since \(\nabla\log m\in L^6_{\loc}(\Omega)\). When \(\Omega=\R^3\) and \(\nabla\log m\) is bounded one can take
+\[
+       s=c\left(1+\|\D\|_{\op}+\|\nabla\log m\|_\infty^2\right)^{-1/2}
+\]
+with an absolute small \(c>0\) at every centre. This proves \eqref{eq:g} by \eqref{eq:gdef}.
+
+\section{The Hamiltonian and the filling rule}\label{sec:representation}
+
+We finish the proof of Theorem~\ref{thm:local}. By Lemma~\ref{lem:gradient}, \(V\in L^2_{\loc}(\Omega)\). The operator on \(C_c^\infty(\Omega)\) is symmetric and semibounded by \eqref{eq:order}. Write \(H\) for its Friedrichs extension, with form \(Q\). On every compact subset of \(\Omega\), the potential form is continuous on \(H^1\) by the local \(L^2\) bound and the Sobolev embedding into \(L^4\). Hence compactly supported \(H^1\) functions in \(\Omega\) belong to the form domain.
+
+\head{Occupied eigenvectors}
+Each \(u_i\) vanishes almost everywhere on \(\{m=0\}\) and
+\begin{equation}\label{eq:dominate}
+                         2\theta_i |u_i|^2\le m.
+\end{equation}
+On \(\Omega\) it solves \(Hu_i=-D_i u_i/2\) weakly. For real bounded compactly supported \(H^1\) cutoffs \(\chi\) in \(\Omega\), testing on \(\chi^2 u_i\) gives
+\begin{equation}\label{eq:ims}
+         Q[\chi u_i]=-\frac{D_i}{2}\|\chi u_i\|_2^2
+                               +\frac12\int |u_i|^2|\nabla\chi|^2.
+\end{equation}
+Take \(\chi\) to be a product of two cutoffs. The first equals one on \(B_R\), vanishes off \(B_{2R}\), and has gradient bounded by \(C/R\). The second is a smooth transition in \(m/\eps\) from zero below one to one above two. For this second factor the gradient term costs at most
+\[
+                     C_i\int_{\eps<m<2\eps}|\nabla\sm|^2=o(1)
+\]
+by \eqref{eq:dominate}. Let \(R\to\infty\) and \(\eps\downarrow0\). Applying \eqref{eq:ims} to differences of the cutoffs proves convergence in the shifted form norm. The weak equation against the original form core now gives \(u_i\in\operatorname{Dom}H\) with eigenvalue \(-D_i/2\).
+
+The lower bound \eqref{eq:order} extends to the Friedrichs form. The positive eigenspace of \(A\) is spanned by the occupied \(u_i\) with \(D_i>0\), which are full. On its orthogonal complement \(H\ge0\). Therefore \(P\oplus P\) fills the full negative space of the two-spin operator and places all remaining occupations at energy zero. The interval construction of Section~\ref{sec:local} gives a ground ensemble for exactly \(N\) particles.
+
+\head{Other kinetic minimizers}
+On \(\Omega\) one has
+\[
+                 m W_m=\tfrac14\Delta m-\ts|\nabla\sm|^2 .
+\]
+Hence \(\Delta m\in L^1\) implies \(\int_\Omega |V|m<\infty\). Whenever this last integral is finite, every positive-occupation spin orbital \(\psi_i\) of any finite-kinetic-energy matrix at \(m\) belongs to the Friedrichs form domain. Indeed \(\theta_i|\psi_i|^2\le m\), so the above cutoffs converge on \(\psi_i\) in \(H^1\) and in \(L^2(|V|\dd x)\), by the gradient estimate and dominated convergence. A Sobolev function has zero gradient a.e.\ on its zero set. The form trace on the matrix is consequently its kinetic energy plus \(\int_\Omega Vm\). All kinetic minimizers give the same minimum trace and every fixed-number ensemble realizing them is supported on the ground space, by positivity after subtracting the minimum many-body energy.
+
+\head{Comparison in the standard potential space}
+Take \(\Omega=\R^3\). If \(V\in\cV\), its form has domain \(H^1\) by splitting the \(L^{3/2}\) part into bounded and small-norm parts. In particular \(\int |V|m<\infty\) since \(m\in L^1\cap L^3\).
+
+Conversely suppose \(V'\in\cV\) represents \(m\). The same energy comparison shows \(P\oplus P\) minimizes its one-body trace at particle number \(N\). For completeness, let \(\mu\) be the \(N\)-th min--max level of the two-spin \(H'=-\Delta/2+V'\). Then the minimum trace is
+\[
+                           N\mu-\T(H'-\mu)_- .
+\]
+Indeed the subspace below \(\mu\) has dimension at most \(N-1\), and one can complete it to \(N\) states below \(\mu+\epsilon\) for every \(\epsilon>0\). The lower bound follows by the positive and negative parts. Equality forces full occupation below \(\mu\) and no occupation above. Thus in one spatial spin copy \(H'\) acts on the full columns by a fixed finite symmetric matrix and on the fractional columns by the scalar \(\mu\). This argument also covers an attained edge of essential spectrum.
+
+Subtract the two orbital systems in distributions. For a constant bounded symmetric matrix \(C_0\) on the column space, scalar on the fractional part with no cross block,
+\[
+              (V'-V)F=C_0 F,\qquad V'-V=w\cdot C_0 w
+                   \quad\text{a.e.}
+\]
+The factors \(\sqrt{2\theta_i}\) commute with this matrix. It has finite spectrum, and \(w\) is locally continuous by Lemma~\ref{lem:gradient}. The continuous representative of \(V'-V\) takes values in this finite set, since \(w\) is unit and an eigenvector a.e. It is constant on \(\R^3\). This proves the criterion and uniqueness assertion. In particular a standard representing potential for a radial density is radial a.e. Indeed its rotations differ only by constants, which vanish by integration on a ball. Averaging rotations then yields a radial representative.
+\hfill\(\square\)
+
+\section{Radial energy of the interacting atom}\label{sec:atom}
+
+Return to \eqref{eq:binding}. Take an orthonormal list of interacting ground states \(\Psi_a\) with ensemble weights \(t_a\), absorbing spin sums into the inner products. The positivity theorem of Fournais, M.~Hoffmann-Ostenhof, T.~Hoffmann-Ostenhof and S{\o}rensen \cite[Theorem 1.2]{fournais} gives
+\begin{equation}\label{eq:positive}
+                       \om(r)>0\quad(0\le r<\infty).
+\end{equation}
+To apply the theorem, decompose into fixed spin counts. Each nonzero component is a ground state in its sector, with antisymmetry within each spin group. Complex states can also be split into real and imaginary parts. The convention \(-\Delta\) in that reference is converted to \(-\Delta/2\) by a spatial dilation and an energy rescaling. Exponential localization as assumed there follows for the isolated ground space by the usual bound-state decay theorem \cite{agmon} and the local estimate in Section~\ref{sec:tail}.
+
+For \(r>0\) introduce a Hilbert-valued vector \(u\) with blocks
+\[
+  u_{ia}(r,\omega,\widehat x_i)
+       =\sqrt{t_a}\,r\,\Psi_a(x_1,\ldots,x_{i-1},r\omega,x_{i+1},\ldots,x_N)
+\]
+over \(i,a\), all spins, \(\omega\in\Sph\) and the other coordinates \(\widehat x_i\). Thus \(f(r)=\|u(r)\|=r\sqrt{4\pi\om(r)}\). Denote by \(\cH_{\widehat i}\) the ion Hamiltonian on the other electrons and by \(L_\omega^2=-\Delta_{\Sph}\) the nonnegative angular operator. The radial equation is
+\begin{align}
+          u''(r)&=\mathsf A(r)u(r),\notag\\
+ \mathsf A_i(r)&=2(\cH_{\widehat i}-E)
+        +r^{-2} L_\omega^2-\frac{2Z}{r}
+        +2\sum_{j\ne i}|r\omega-x_j|^{-1}.
+ \label{eq:radial}
+\end{align}
+The operator is block diagonal, independent of \(a\). At fixed first spin and position the remaining variables have the required fermionic symmetry. Therefore
+\begin{equation}\label{eq:convex}
+        f f''=\|u'\|^2-(f')^2+\ip{u}{\mathsf A u}
+             \ge (2I-2Z/r)f^2.
+\end{equation}
+All scalar products used to differentiate squared norms are understood in their real part.
+
+\begin{lemma}[Summed radial energy]\label{lem:radial}
+For \(R>0\), put
+\[
+              D(R)=\|u'(R)\|^2-\ip{u(R)}{\mathsf A(R)u(R)} .
+\]
+Then
+\begin{align}
+ D(R)&=2Z\int_R^\infty\frac{f(r)^2}{r^2}\dd r
+       -2\int_R^\infty\frac{\|\nabla_\omega u(r)\|^2}{r^3}\dd r
+       -2\mathcal P(R),\label{eq:D}\\
+ \mathcal P(R)&=\sum_{a,i<j} t_a\int |\Psi_a|^2
+     \frac{(b_R(x_i)-b_R(x_j))\cdot(x_i-x_j)}
+          {|x_i-x_j|^3}\dd x\ \ge0,\notag\\
+ b_R(x)&=\one_{|x|>R}\,x/|x|\quad(x\ne0),\qquad b_R(0)=0.\notag
+\end{align}
+The integral in \(\mathcal P\) is over all electron positions with spins summed.
+\end{lemma}
+\begin{proof}
+On any compact positive interval, \(u\) belongs to \(H^2\) in \(r\) with values in \(L^2\), and to \(H^1\) in \(r\) with values in the first-order Sobolev space of the angular and remaining variables. This follows from the \(H^2\) operator domain of the Coulomb Hamiltonian. In the latter transverse form space the Coulomb terms of \(\mathsf A\) are locally Lipschitz in \(r\). Indeed
+\[
+ \left|\partial_r |r\omega-x_j|^{-1}\right|
+                 \le |r\omega-x_j|^{-2},\qquad
+ \int\frac{|v|^2}{|r\omega-x_j|^2}\dd x_j
+                 \le4\int|\nabla_{x_j}v|^2\dd x_j .
+\]
+The bounds are uniform in \(r,\omega\). Differentiation for fixed smooth tests follows from the locally integrable distributional derivative of the Coulomb kernel. The displayed bound, polarization and approximation extend the product rule to the stated \(H^1\) paths. Thus the two terms involving \(u'\) cancel by \eqref{eq:radial} and
+\[
+                        D'=-\ip{u}{\mathsf A' u}.
+\]
+Both \(D\) and its derivative are integrable on every exterior half-line, by the kinetic energy, Hardy's inequality and \(r\ge R>0\). In particular \(D(\infty)=0\).
+
+Integrating from \(R\) to infinity gives \(D(R)=\int_R^\infty\ip{u}{\mathsf A' u}\dd r\). The angular and nuclear terms give the first two integrals in \eqref{eq:D}. For each pair the two differentiated repulsions have the respective factors \(-2b_R(x_i)\cdot(x_i-x_j)\) and \(2b_R(x_j)\cdot(x_i-x_j)\) over the same denominator, after returning to Cartesian measure. Their sum gives \(-2\mathcal P(R)\). The field \(b_R\) is a subgradient of the convex function \((|x|-R)_+\), so the numerator of \(\mathcal P\) is nonnegative. It is important here to sum over the electrons before discarding the pair term.
+\end{proof}
+
+\head{The logarithmic derivative}
+Fix \(0<c<\sqrt{2I}\). From some radius \(R_0\) onward, \eqref{eq:convex} gives \(f''\ge c^2 f\). Since \(f>0\) and \(f\in L^2(0,\infty)\), the derivative is nonpositive there and \(f\to0\). In fact \(f'+c f\le0\), since a positive value would grow at least exponentially by \((f'+cf)'\ge c(f'+cf)\). Consequently
+\[
+        q\ge c,\qquad f(r)\le f(R)e^{-c(r-R)}
+                      \quad(r\ge R\ge R_0).
+\]
+Now the exact identities for \(f\) give
+\begin{equation}\label{eq:q}
+ q'(R)=\frac{D(R)-2\|u'(R)+q(R)u(R)\|^2}{f(R)^2}
+             \le\frac{2Z}{f(R)^2}\int_R^\infty\frac{f(r)^2}{r^2}\dd r
+             \le\frac{Z}{cR^2}.
+\end{equation}
+It follows that \(q(R)+Z/(cR)\) decreases to a finite limit \(\ell\), and \(q'\in L^1(R_0,\infty)\). Since \(c\) was arbitrary, \(\ell\ge\sqrt{2I}\). Integration gives the logarithmic limit in \eqref{eq:decay}. We have also proved uniform comparability on shells of each fixed width \(b\),
+\begin{equation}\label{eq:ratios}
+       C_b^{-1}\le f(r+t)/f(r)\le C_b,\qquad |t|\le b,\quad
+                               r\ge R_0+b .
+\end{equation}
+
+\head{Uniformity in the ensemble}
+The radius \(R_0\) can be fixed using \(I,Z,c\). At that radius \(f(R_0)\) has a uniform positive lower bound over ground ensembles by \eqref{eq:positive}, continuity of the spherical trace on the finite-dimensional ground space and compactness. The radial derivative of \(u\) there is also uniformly bounded by the \(H^2\) norm on a fixed annulus. Thus the upper bound on \(q\) and constants in \eqref{eq:ratios} can be chosen independently of the ensemble. On any fixed compact interval including zero, the same compactness and positivity give a uniform lower bound on \(\om\), using continuity of the density as detailed next.
+
+\section{From shell bounds to the atomic potential}\label{sec:tail}
+
+\head{The limit of \(q'\)}
+We first complete \eqref{eq:decay}. On a shell in any electron variable \(i\) about radius \(R\) large,
+\begin{equation}\label{eq:shellH2}
+   \|\Psi_a\|_{H^2(\{||x_i|-R|<1\})}
+                  \le C \|\Psi_a\|_{L^2(\{||x_i|-R|<3\})}.
+\end{equation}
+All other electron variables are unrestricted. To check this, each Coulomb multiplier is bounded in \(L^2\) by a constant times the first derivative norm, by the three-dimensional Hardy inequality in one electron variable. The full potential is infinitesimally form bounded. Testing the equation with a cutoff squared times \(\Psi_a\) therefore bounds first derivatives on the shell of width parameter two by the stated right side. Apply the equation to a cutoff supported on this middle shell and equal to one on the inner shell. The commutator and potential now have the required \(L^2\) bound. The Fourier estimate for the full Laplacian proves \eqref{eq:shellH2}.
+
+Sum the squares with weights \(t_a\) over \(i,a\) and use \eqref{eq:ratios}. On \([R-1,R+1]\) each of
+\[
+      u/f(R),\quad u'/f(R),\quad
+      \nabla_{\widehat x_i}u_{ia}/f(R),\quad
+      r^{-1}\nabla_\omega u/f(R)
+\]
+has bounded \(H^1\) norm in \(r\) with values in the respective \(L^2\) space, using the whole column list. For the angular term, \(r^{-1}\nabla_\omega\) on the original wavefunction is a tangential projection of its Cartesian gradient. Derivatives in \(r\) of that projection at fixed \(\omega\) only require Cartesian derivatives through order two. These fields are uniformly \(1/2\)-H\"older on the interval by the one-dimensional Sobolev estimate.
+
+In \(\ip{u}{\mathsf A u}/f(R)^2\), the angular and kinetic forms are thus uniformly \(1/2\)-H\"older. The transverse Coulomb forms obey the same estimate by Hardy's inequality for changes of the vector and the Lipschitz form estimate in Lemma~\ref{lem:radial} for changes of the centre. Hence \(q'\) in \eqref{eq:q} has a uniformly continuous representative on the tail, since \(f(r)/f(R)\) is bounded below. This also gives the classical derivative there. Integrability forces \(q'\to0\). In particular
+\begin{equation}\label{eq:Wtail}
+        W_{\om}(r)=\frac{f''(r)}{2f(r)}
+                          =\frac{q(r)^2-q'(r)}2\longrightarrow\ell^2/2 .
+\end{equation}
+
+\head{One-electron density estimates}
+For each point \(x\), use
+\[
+ K(x)=\sum_{i,a} t_a\int
+                   |\nabla_{\rm all}\Psi_a(x,\widehat x_i)|^2
+                                      \dd\widehat x_i ,
+\]
+where \(x\) occupies slot \(i\) and spin sums are understood. For almost every \(x\) we have
+\begin{align}
+   m(x)+K(x)&\le C\int_{B_2(x)}m(y)\dd y,\label{eq:K}\\
+   |\nabla m|^2&\le 4mK,\qquad
+   |\Delta m+4Zm/|x||\le C(K+m).\label{eq:lap}
+\end{align}
+For \eqref{eq:K} one can use the local gradient estimate recalled in \cite{fournais}. Here is a direct verification. On configuration space let
+\[
+ B=-Z\sum_i|x_i|+\ts\sum_{i<j}|x_i-x_j|,\qquad
+ V_{\rm all}=-Z\sum_i|x_i|^{-1}+\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Then \(\Delta B=2V_{\rm all}\) in distributions and \(\nabla B\) is bounded. On a ball of radius two subtract the centre value of \(B\) before taking the exponential. The transformed \(v=e^{-B}\Psi_a\), up to that constant factor, obeys
+\[
+           -\Delta v=2\nabla B\cdot\nabla v+(|\nabla B|^2+2E)v .
+\]
+This follows in the weak equation by the product rule, or by smooth approximation and Hardy's inequality. The coefficients are bounded independently of the centre. A cutoff energy estimate first bounds the interior \(H^1\) norm by the \(L^2\) norm. Interior \(W^{2,p}\) estimates starting at \(p=2\), and Sobolev embedding of the first derivatives into higher \(L^p\) on nested balls, give a \(W^{2,p}\) bound for some \(p>3N\). At each step below \(3N\) one may decrease \(1/p\) by \(1/(6N)\), and at equality take any finite next \(p\). Thus the essential supremum of \(|\Psi_a|^2+|\nabla_{\rm all}\Psi_a|^2\) on the unit ball is at most a constant times its original wavefunction mass on the ball of radius two. Integrating in the other centre variables and using Fubini proves \eqref{eq:K}.
+
+Cauchy--Schwarz yields the gradient estimate in \eqref{eq:lap}. The distributional Laplacian of \(m\) is
+\[
+           2K+4\sum_{i,a}t_a\int
+                 (V_{\rm all}-E)|\Psi_a(x,\widehat x_i)|^2
+                                      \dd\widehat x_i .
+\]
+Indeed insert the Schr\"odinger equation into the Laplacian in slot \(i\) and integrate by parts in the other slots. The nuclear term of slot \(i\) gives \(-4Zm/|x|\). Every remaining Coulomb integral is bounded by \(C(K+m)\) by Hardy and Cauchy--Schwarz in another slot. This proves \eqref{eq:lap}. In particular \(m\) is Lipschitz, \(m\in H^2_{\loc}\) by interior elliptic regularity, \(\Delta m\in L^1\) and \(\sm\in H^1\) by the norm derivative inequality. All constants can be fixed on the full ground space. This also justifies the continuity and compactness assertion at the end of Section~\ref{sec:atom}.
+
+\head{Comparison with the spherical mean}
+There is a constant depending only on this atom such that
+\begin{equation}\label{eq:angular-upper}
+                       m(x)\le C\om(|x|)
+\end{equation}
+for every ground ensemble. Indeed let \(U_S\) denote the representation of \(S\in\Rot\) on the ground space by spatial rotations alone. Its matrix entries span a fixed finite-dimensional space of continuous functions of \(S\). Evaluation at the identity is bounded for their \(L^2\) norm in normalized Haar measure, since a continuous function zero a.e.\ there is identically zero. Thus for any two vectors \(a,b\) in the ground space,
+\[
+                |\ip{b}{a}|^2\le C\int_{\Rot}|\ip{b}{U_S a}|^2\dd S.
+\]
+By spectral decomposition, each ensemble is bounded in operator order by \(C\) times its own rotational average. Taking nonnegative one-body multiplication tests and using continuity proves \eqref{eq:angular-upper}.
+
+Apply \eqref{eq:K}, \eqref{eq:angular-upper} and \eqref{eq:ratios} on the tail. On the compact part use \eqref{eq:positive} and compactness as above. We obtain
+\begin{equation}\label{eq:boundK}
+                  K(x)+m(x)\le C_{N,Z}\om(|x|).
+\end{equation}
+Hence for any \(m\) satisfying \eqref{eq:angular} we have \(\Omega=\R^3\) and
+\[
+ \|\nabla\log m\|_\infty^2\le C_{N,Z}/\beta,\qquad
+ \|W_m+Z/|x|\|_\infty\le C_{N,Z}/\beta ,
+\]
+since \(W_m=\Delta m/(4m)-|\nabla m|^2/(8m^2)\). The kinetic minimum is bounded above by the kinetic energy of the physical ensemble, uniformly bounded on the fixed ground space. Theorem~\ref{thm:local}, in particular \eqref{eq:g}, proves \eqref{eq:nuclear} and the common ground-space assertion. The inequality \eqref{eq:angular} for \(m_t\) follows from \(\overline{m_t}=\om\) and \(m_t\ge t\om\). The last criterion in Theorem~\ref{thm:atom} follows by compactness on the remaining ball. This finishes its proof.
+
+Even without \eqref{eq:angular}, Theorem~\ref{thm:local} applies on the positive set to the original physical \(m\) because \eqref{eq:domain} and \(\Delta m\in L^1\) have been proved for it. The possible boundary of that set and the global potential class are two separate issues.
+
+\section{Low-rank physical ensembles}\label{sec:multiplet}
+
+The density lower bound in Theorem~\ref{thm:atom} does not require the many-body ensemble to contain its rotational average as a positive component. We give a criterion in a finite-dimensional space of actual interacting ground vectors.
+
+Let \(M\) be a nonzero subspace of that ground space invariant under spatial rotations, of complex dimension \(d\). For a unit axis \(\omega\), decompose \(M\) into weight spaces for the rotations about \(\omega\),
+\[
+                       M=\bigoplus_j M_j(\omega).
+\]
+The weight \(j\) means multiplication by \(e^{ij\theta}\) under rotation by angle \(\theta\) about this axis. Write \(s=\max_j\dim_\mathbb C M_j(\omega)\), independent of \(\omega\).
+
+\begin{corollary}[A finite-dimensional criterion]\label{cor:generic}
+Let a ground-state ensemble \(\Gamma\) be supported in \(M\). Suppose the compression of \(\Gamma\) to each nonzero \(M_j(\omega)\) is strictly positive for every axis. Its density has a standard representation satisfying \eqref{eq:nuclear} for some \(\beta>0\).
+
+For \(k\ge s+1\) this criterion holds for almost every choice of \(k\) complex unit vectors in \(M\) and any positive mixing weights summing to one. Here almost every refers to product sphere measure. In particular, in an irreducible orbital multiplet one can take \(k=2\).
+\end{corollary}
+
+\begin{proof}
+On \(M\) write \(\mathsf R(x)\) for the positive matrix of the spin-summed spatial density at \(x\), defined by polarization of the continuous densities of pure states. Thus \(m(x)=\tr(\Gamma\mathsf R(x))\). Covariance gives \(\mathsf R(Sx)=U_S\mathsf R(x)U_S^*\). At \(x=r\omega\) this matrix is block diagonal for the displayed weight decomposition. The assumed positive lower bound on the compressions of \(\Gamma\) is uniform by compactness, since the weight spaces are rotations of fixed finite-dimensional spaces. Call the bound \(b>0\). Then
+\[
+                 m(x)\ge b\,\tr\mathsf R(x)\ge b\,\om(|x|).
+\]
+The second inequality uses that the rotational average of \(\Gamma\) is bounded above by the identity on \(M\). In an irreducible multiplet that average is \(1/d\) times the identity by Schur's lemma, so one can take \(\beta=db\).
+
+For the generic assertion take \(k\) independent standard complex Gaussian vectors \(a_i\) in \(M\). Normalizing them to unit length preserves the absence of a simultaneous zero. For a fixed unit \(u\) the probability of \(|\ip{a_i}{u}|\le t\) for all \(i\) is at most \(C_k t^{2k}\) for \(0<t<1\). The union of unit spheres in \(M_j(\omega)\) as the axis varies has a \(t\)-net with at most \(C t^{-(2s+1)}\) points, including the finite choice of \(j\). Indeed over each of finitely many patches of the axis sphere one may smoothly rotate a fixed axis to \(\omega\), with bounded derivatives on a smaller covering patch. The finite-dimensional rotation representation is smooth. Use a two-dimensional net for the axis and a net of dimension at most \(2s-1\) on the complex unit sphere in the fixed weight space.
+
+On \(\max_i\|a_i\|\le L\), any simultaneous zero would give a net vector with all inner products at most \(Lt\). The union bound gives probability at most \(C_{k,L}t^{2k-2s-1}\), tending to zero. Let \(L\to\infty\). Absence of such a zero is exactly positivity of every stated compression for all positive weights. For an irreducible representation of \(\Rot\), each weight occurs with multiplicity one by the usual angular momentum decomposition.
+\end{proof}
+
+\head{An explicit rank-two choice}
+For an orbital \(l=1\) multiplet use the complexification of the real vector representation. With standard Cartesian unit vectors \(e_1,e_2,e_3\), take
+\[
+                   n=(2e_1+i e_2)/\sqrt5,\qquad
+                   \Gamma=(1-|n\rangle\langle n|)/2
+                         \quad\text{on }M .
+\]
+A unit weight-zero vector is real up to phase and has squared overlap with \(n\) at most \(4/5\). A unit weight-\(\pm1\) vector has the form \((a\pm i b)/\sqrt2\) for real orthonormal \(a,b\), so each Cartesian component has modulus at most \(1/\sqrt2\). Its squared overlap with \(n\) is at most \(9/10\). All compressions are at least \(1/20\), giving
+\[
+                          m\ge (3/20)\om .
+\]
+This ensemble has a kernel and its rotational average has full rank on \(M\). The example applies whenever an atom has such a ground multiplet. It makes no assignment of that multiplet to a particular element.
+
+The script in Section~\ref{sec:checks} tests 2184 compressions using rational orthonormal frames obtained by reflections. The smallest ratios to the rotationally averaged weights are \(3/10\) for weight zero and \(3/20\) for the two circular weights.
+
+\section{The radial potential and the occupied edge}\label{sec:edge}
+
+For \(\om\) choose the gauge \eqref{eq:V}. We proved that \(V\) has a radial representative and is bounded on the tail. The spatial operator \(H=-\Delta/2+V\) has only finitely many negative states, all occupied. Denote their number counting spatial multiplicity by \(k\le N/2\).
+
+\head{Finite one-body edge}
+In a spherical harmonic sector of degree \(l\), a radial factor \(p(r)/r\) at energy \(\lambda\le0\) obeys
+\begin{equation}\label{eq:p}
+                  p''=(2V-2\lambda+l(l+1)/r^2)p .
+\end{equation}
+For each \((\lambda,l)\) the radial eigenfunction is unique up to scale. Indeed two such solutions have constant Wronskian, zero on a sequence tending to infinity since both they and their derivatives are square integrable on the tail. If energy zero occurs in sector \(l\), use the same radial factor in every sector \(j<l\). The centrifugal energy strictly decreases, so these trial vectors span a negative subspace of dimension \(\sum_{j<l}(2j+1)=l^2\). The form domains permit this substitution by the radial \(H^1\) norm and the decreased angular cost. Hence \(l^2\le k\). In particular the zero eigenspace is finite dimensional, including when zero lies at the essential edge. In the radial case every kinetic minimizer therefore has finite one-body rank at fixed \(N\).
+
+Every real nonzero solution \eqref{eq:p} belonging to an occupied state has constant strict sign sufficiently far out. Otherwise one can restrict it to infinitely many disjoint nodal intervals, obtaining orthogonal trial vectors spanning a nonpositive form space of arbitrarily high dimension. Their interval endpoints have zero trace, and testing the equation on each restriction gives Rayleigh quotient \(\lambda\). This contradicts finite rank of the nonpositive spectral projection. We use the sign positive on a common tail. On that tail
+\begin{equation}\label{eq:logp}
+                     |p'(r)|\le C p(r).
+\end{equation}
+In fact \(p''\le M^2 p\) there for a fixed \(M>0\). On either unit interval, variation of constants gives \(0<p(r\pm1)\le p(r)\cosh M\pm p'(r)\sinh(M)/M\). This proves the bound.
+
+\head{The radial mixture}
+After angular integration the density of the representing ensemble gives
+\begin{equation}\label{eq:mixture}
+        f^2=\sum_{i=1}^J a_i p_i^2,\qquad a_i>0,\qquad
+        \delta_i=-2\lambda_i\ge0,\qquad L_i=l_i(l_i+1) ,
+\end{equation}
+with a finite list. To see this, decompose the occupied subspace into energy and angular modes, normalizing each spherical harmonic in \(L^2(\Sph)\). The one-body matrix commutes with the Hamiltonian by the filling rule. Angular integration removes cross terms between different spherical harmonics, and at a common energy and angular degree there is only one radial factor. The diagonal occupation weights, summed over spins and magnetic indices, yield \eqref{eq:mixture} after zero weights are dropped.
+
+Set \(\delta_*=\min_i\delta_i\). For any \(i,j\) the Wronskian \(B_{ij}=p_i'p_j-p_i p_j'\) vanishes at infinity by \eqref{eq:logp} and square integrability. Equation \eqref{eq:p} gives
+\begin{equation}\label{eq:wr}
+         B_{ij}(r)=-\int_r^\infty
+              \left(\delta_i-\delta_j+\frac{L_i-L_j}{s^2}\right)
+                                    p_i(s)p_j(s)\dd s .
+\end{equation}
+If \(\delta_i>\delta_j\), the coefficient is bounded below by a positive constant on the tail. Restricting to \([r,r+1]\) and using \eqref{eq:logp} yields \(B_{ij}\le-c_{ij}p_i p_j\). Thus \(p_i/p_j\) decreases at least exponentially. If \(\delta_i=\delta_j\), use \eqref{eq:mixture} and the exponential comparison following \eqref{eq:convex} in \eqref{eq:wr} to get \(|B_{ij}|\le C r^{-2} f(r)^2\).
+
+Finally differentiate \eqref{eq:mixture} twice. Using \eqref{eq:p} and the squared area identity for the two vectors \((\sqrt{a_i}p_i)_i\) and \((\sqrt{a_i}p_i')_i\) gives
+\begin{equation}\label{eq:edge}
+ \frac{f''}f-2V
+       =\sum_i\frac{a_i p_i^2}{f^2}
+                      \left(\delta_i+\frac{L_i}{r^2}\right)
+                    +\sum_{i<j}\frac{a_i a_j B_{ij}^2}{f^4}
+       =\delta_*+O(r^{-2}).
+\end{equation}
+In the second sum mixed energies cost exponentially little by \eqref{eq:logp} and the ratio estimate, and equal energies cost \(O(r^{-4})\). In particular \eqref{eq:edge} and \eqref{eq:Wtail} give
+\[
+                   V(r)\longrightarrow(\ell^2-\delta_*)/2 .
+\]
+Use the representative given by \eqref{eq:edge} on the tail. After subtracting this limit, the highest occupied energy is \(-\ell^2/2\). The shifted potential is locally in \(L^2\) and tends uniformly to zero outside large balls. It is a relatively compact perturbation of the free Laplacian, by local Rellich compactness and bounded approximation of the compactly supported \(L^2\) part in operator norm from \(H^2\) to \(L^2\). The bottom of the essential spectrum in this gauge is zero. This proves Theorem~\ref{thm:edge}.
+
+\section{Independent finite checks}\label{sec:checks}
+
+Run \texttt{python check\_representation.py} with Python 3.10 or later. The program uses the standard library, writes \texttt{representation.csv} and \texttt{representation.log} in the working directory, and needs no external data. It checks the rational factor in \eqref{eq:cone} and 4740 rational triples of two radii and a relative cosine in \eqref{eq:D}, including the cases of a single exterior electron and equality.
+
+\head{A correlated check of the energy identity}
+Replace the external field by \(|x|^2/8\), keeping Coulomb repulsion. For this solvable oscillator problem \cite{taut} take the unnormalized singlet spatial amplitude
+\[
+   \Psi(x,y)=e^{-(|x|^2+|y|^2)/4}P(s),\qquad s=|x-y|,\qquad P(s)=1+s/2 .
+\]
+Substituting gives energy 2, using \((\Delta_x+\Delta_y)P=2/s\). The external derivative in \(\mathsf A'\) becomes \(r/2\). With \(x=r\omega\) let \(z=(x-y)\cdot\omega/s\) and \(B=r^2e^{-r^2-s^2/2+rsz}\). Differentiate at fixed \(y\) before changing variables. After dividing out \(16\pi^2\) the direct expression for \(D(r)\) from \(\|u'\|^2-\ip{u}{u''}\) has integrand
+\[
+ B\left((r^{-2}+1/2)s^2 P^2+s^2 z^2/4-s P(1-z^2)/2\right)
+\]
+in \(\dd z\dd s\) on \([-1,1]\times[0,\infty)\). The corresponding expression for \(\ip{u}{\mathsf A' u}\) has integrand
+\[
+                  B\left(rs^2P^2/2-s^2(1-z^2)/(2r)-2zP^2\right).
+\]
+The three terms are the confining field, angular energy and pair force. Integrate the \(z\) moments analytically and truncate \(s\) at 24. Gauss--Legendre quadrature of order 80 in each remaining integral gives the following checks of \(D(a)-D(b)=\int_a^b\ip{u}{\mathsf A'u}\dd r\).
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+ \([a,b]\)& \(D(a)-D(b)\) & field & angular & pair & residual\\
+\midrule
+ \([1/4,1]\)&\(-0.02635\)& \(0.82557\)&\(-0.27560\)&\(-0.57632\)& \(2.63\cdot10^{-37}\)\\
+ \([1,4]\)&\(8.35989\)& \(12.12346\)&\(-0.31656\)&\(-3.44700\)& \(4.64\cdot10^{-36}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Residuals use the unrounded entries and are numerical diagnostics. The oscillator is used only to check a radial identity with interaction.
+
+\head{A node and a degenerate occupied edge}
+In the unit-charge Coulomb field with independent particles, occupy \(1s,2s,2p\) with respective total weights \(2,1/3,2/3\), averaging the last angular modes. The program differentiates the explicit radial orbitals to form \(f''/f\), then uses the two sums in \eqref{eq:edge} to recover \(V\) in the gauge making the occupied edge zero. The maximum absolute discrepancy from \(-1/r+1/8\) over 181 radii, including the \(2s\) node, was \(3\cdot10^{-74}\) in 75-digit decimal arithmetic. These tests check normalization and signs. The analytic estimates and existence statements require independent mathematical review.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{spectral} B. Simon, \emph{Tosio Kato's work on non-relativistic quantum mechanics, Part 2}, Theorem 11.8 and Corollary 11.10. \href{https://www.math.caltech.edu/SimonPapers/R62.pdf}{Review}.
+\bibitem{agmon} S. Agmon, \emph{Lectures on exponential decay of solutions of second-order elliptic equations}, Mathematical Notes 29, Princeton University Press, 1982. \href{https://www.jstor.org/stable/j.ctt13x1d8z}{Book}.
+\bibitem{fournais} S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof and T. {\O}. S{\o}rensen, \emph{Positivity and lower bounds to the decay of the atomic one-electron density}, Theorem 1.2, Theorem 1.4 and Eqs.~(1.7)--(1.8). \href{https://arxiv.org/abs/math-ph/0608022}{arXiv:math-ph/0608022}.
+\bibitem{lieb} E. H. Lieb, \emph{Density functionals for Coulomb systems}, Int. J. Quantum Chem. \textbf{24} (1983), 243--277. \href{https://doi.org/10.1002/qua.560240302}{DOI}.
+\bibitem{garrigue} L. Garrigue, \emph{Building Kohn--Sham potentials for ground and excited states}. \href{https://arxiv.org/abs/2101.01127}{arXiv:2101.01127}.
+\bibitem{sutter} S. M. Sutter, M. Penz, M. Ruggenthaler, R. van Leeuwen and K. J. H. Giesbertz, \emph{Solution of the \(v\)-representability problem on a one-dimensional torus}, J. Phys. A \textbf{57} (2024), 475202. \href{https://arxiv.org/abs/2312.07225}{arXiv:2312.07225}.
+\bibitem{corso1} T. C. Corso, \emph{A rigorous formulation of density functional theory for spinless fermions in one dimension}. \href{https://arxiv.org/abs/2504.05501}{arXiv:2504.05501}.
+\bibitem{torus} FormalChem Collaboration and K. Hu, \emph{Quantitative Hohenberg--Kohn inversion for three-dimensional Coulomb systems}, preprint, December 2026. \href{https://aixiv.online/abs/2612.09705}{aiXiv:2612.09705}, Theorems 8A--8B as summarized in the abstract.
+\bibitem{corso} T. C. Corso, \emph{A maximal Hohenberg--Kohn theorem for non-interacting systems via potential theory}, preprint, 2026. \href{https://arxiv.org/abs/2607.12852}{arXiv:2607.12852}.
+\bibitem{openai} OpenAI, \emph{A Coulomb ground-state density without Kohn--Sham ensemble representation}, preprint, 25 September 2026. \href{https://github.com/openai/math/tree/main/preprints/A-Coulomb-Ground-State-Density-without-Kohn-Sham-Ensemble-Representation-September-25-2026}{Manuscript}.
+\bibitem{haycraft} C. Haycraft, \emph{A Kohn--Sham Hamiltonian for the OpenAI three-electron density}, October 2026. \href{https://doi.org/10.2139/ssrn.7607180}{SSRN 7607180}.
+\bibitem{local} J. Qiu, \emph{Local fractional mass and exchange at an arbitrary atomic ground-state density}, working supplement, 28 December 2026, Sections 5--6.
+\bibitem{kinetic} J. Qiu, \emph{Kinetic excess and vanishing coupling at an atomic density}, working supplement, 28 December 2026, Sections 4--5.
+\bibitem{taut} M. Taut, \emph{Two electrons in an external oscillator potential}, Phys. Rev. A \textbf{48} (1993), 3561--3566. \href{https://doi.org/10.1103/PhysRevA.48.3561}{DOI}.
+\end{thebibliography}
+\endgroup
+\end{document}

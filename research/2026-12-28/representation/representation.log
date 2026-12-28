@@ -1,0 +1,18 @@
+filling cost <= 149/150, initial exponent = 300/299
+pair numerator tests = 4740, positive = 4160, zero = 580
+l=1 orbital weight checks = 2184, min ratios = 3/10, 3/20
+Hooke singlet, r in [0.25,4], s cutoff 24, common factor 16*pi^2 omitted
+order 32 shell 0.25..1 residual = 1.9270E-8
+order 32 shell 1..4 residual = 1.1745E-8
+order 48 shell 0.25..1 residual = 1.0826E-16
+order 48 shell 1..4 residual = 1.5841E-16
+order 64 shell 0.25..1 residual = 1.1492E-26
+order 64 shell 1..4 residual = 1.0608E-26
+order 80 shell 0.25..1 residual = 2.6251E-37
+order 80 shell 1..4 residual = 4.6384E-36
+hydrogenic r=1.00000 q=-0.006915675 q'=0.974738177 mean=7.511526125e-1 variance=2.415703697e-2
+hydrogenic r=2.00000 q=0.406926011 q'=0.069543309 mean=7.267315029e-1 variance=1.193139669e-1
+hydrogenic r=16.00000 q=0.370227306 q'=0.008411997 mean=3.636407618e-3 variance=1.985367235e-5
+hydrogenic r=1024.00000 q=0.498045730 q'=0.000001910 mean=7.647300388e-7 variance=8.772180484e-13
+181 independent-particle inversion checks, max residual = 3.0000E-74
+PASS. These finite consistency tests do not prove the continuum statements.

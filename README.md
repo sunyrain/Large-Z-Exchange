@@ -23,6 +23,10 @@ A trial correlation preserves each spin group's full positional marginal. For ev
 
 Along every $v(Z)\to0$ the same smooth ordered-pair profile holds at fixed physical density. A relative bound in terms of kinetic excess gives order $v^2 Z\log Z$ for both the kinetic cost and the correlation gain when $Z$ first tends to infinity at fixed $0<v\le1$. The uniform two-sided estimates allow an additive $v\,o(Z\log Z)$, which can dominate at very small coupling. These proofs and their earlier inputs await independent mathematical review.
 
+**[Kohn–Sham potentials for atomic ground-state densities](research/2026-12-28/representation/Atomic-Kohn-Sham-Potentials.pdf)** · [中文导读与复算](research/2026-12-28/representation/README.md)
+
+For a bound Coulomb atom, the spherical mean of every ground-ensemble density admits a noninteracting ensemble representation by a single real scalar potential in the standard class, unique up to a constant. The proof also covers densities bounded below by a positive fraction of their own spherical mean. It works at fixed particle number. The more general local result uses a Friedrichs extension on the positive set. The distinction matters for unrestricted anisotropic densities. Independent mathematical review is pending.
+
 **28 December 2026 · [Coulomb exchange](research/2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Integrated transfer](research/2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer](research/2026-12-28/Pointwise-Nuclear-Transfer.pdf)** · [中文审读稿](research/2026-12-28/中文增补与审读.pdf) · [Source and tests](research/2026-12-28/README.md)
 
 Three working supplements by Jiangjie Qiu give the first oscillatory correction to the positive Fock exchange magnitude minus its local approximation at the same density. For one-body matrices of neutral ground states, the defect is eventually positive in every direction on the nuclear annulus $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ for some fixed $r_0$. These three papers concern the nuclear range. See the fractional-occupation paper above for the integrated exchange correction. Independent mathematical review is pending.

@@ -20,6 +20,10 @@ A trial correlation preserves each spin group's full positional marginal. For ev
 
 Along every $v(Z)\to0$ the same smooth ordered-pair profile holds at fixed physical density. A relative bound in terms of kinetic excess gives order $v^2 Z\log Z$ for both the kinetic cost and the correlation gain when $Z$ first tends to infinity at fixed $0<v\le1$. The uniform two-sided estimates allow an additive $v\,o(Z\log Z)$, which can dominate at very small coupling. These proofs and their earlier inputs await independent mathematical review.
 
+**[Kohn–Sham potentials for atomic ground-state densities](2026-12-28/representation/Atomic-Kohn-Sham-Potentials.pdf)** · [中文导读与复算](2026-12-28/representation/README.md)
+
+For a bound Coulomb atom, the spherical mean of every ground-ensemble density admits a noninteracting ensemble representation by a single real scalar potential in the standard class, unique up to a constant. The proof also covers densities bounded below by a positive fraction of their own spherical mean. It works at fixed particle number. The more general local result uses a Friedrichs extension on the positive set. The distinction matters for unrestricted anisotropic densities. Independent mathematical review is pending.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)
