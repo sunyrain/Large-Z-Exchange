@@ -1,0 +1,16 @@
+Checks for Active-Rank-and-Ordered-Pairs.tex
+Full fermionic sectors, count and state choices  36
+Maximum identity discrepancy  4.127969e-16
+Maximum reconstructed square discrepancy  3.679904e-18
+Maximum polarization discrepancy  4.188758e-17
+Maximum connected magnitude  3.560294e-03
+Maximum change on compressing raw covariance  6.131376e-03
+Minimum commutator norm of A and P  7.186457e-01
+Subsets of angular labels checked exactly  65536
+Subsets saturating the relaxation  16
+Hydrogenic shell multiplicities checked  256
+Two-filter reconstruction cases  21
+Maximum two-filter discrepancy  4.996004e-15
+Maximum discrepancy omitting the integral  1.000000e+00
+Ranks and spectral scales in active.csv  7
+PASS. Finite checks only. No test of the continuum coefficient.

@@ -2,6 +2,8 @@
 
 **Jiangjie Qiu** · 数学审读待定 · OpenAI Codex 协助推导、程序、核算与排版
 
+**球对称真实密度的二步极小系综**　[17 页英文工作稿](active/Active-Rank-and-Ordered-Pairs.pdf) · [中文导读与复算](active/README.md)。任一动能极小矩阵的分数占据维数至多 $2(3Z/2)^{2/3}+O(Z^{1/3})$。扣除一体收缩后再压缩第二次跃迁，得到二步极小系综的有序对与一体交换之差对指定光滑检验为 $o(Z\log Z)$。结合前稿，给出总系数 $-17/(108\pi^2)$ 的另一条证明和 $21-4$ 的空间分解。要求密度球对称，极小系综本身无需对称。一般非球密度和精确锐边界仍需研究。
+
 **第四篇增补**　[固定密度交换与增大的核球](bridge/Constrained-Nuclear-Bridge.pdf) · [中文导读](bridge/固定密度交换-中文导读.md) · [复算说明](bridge/README.md)。本稿把一体比较推进到固定密度的所有动能极小矩阵，并给出保持一体矩阵的行列式混合态。光滑权重下与屏蔽参考的比较可达核半径 $Z^p,\ p<2/3$，其中用到纯库仑显式系数的范围另列。
 
 **第五篇增补**　[移动库仑阈值](shifted-edges/Shifted-Coulomb-Shells.pdf) · [中文导读](shifted-edges/移动阈值-中文导读.md) · [复算说明](shifted-edges/README.md)。通过主量子数的半整数截断，把纯库仑对数项的适用范围推进到 $Z^{1/2}(1+\log Z)^{-9}$。固定密度的动能极小矩阵适用 Lipschitz 权重和半径平均。满足文中正则条件的标量屏蔽投影还可控制球内绝对误差积分。
@@ -24,11 +26,11 @@
 
 **屏蔽条件的局限**　[共振壳层](resonance/Resonant-Ordered-Pairs.pdf) · [导读与复算](resonance/README.md)。对另行指定的中性外场，有相同一体矩阵的两个动能极小系综，其排斥能可相差 $\Theta(Z\log Z)$。对真实相互作用原子密度的二体结论仍待解决。
 
-**相互作用原子的真实密度**　[一体工作稿](interacting/Interacting-Atomic-Density.pdf) · [中文导读](interacting/README.md)。用两次能量比较控制物理基态以及同密度、动能不增的矩阵。结合参考剖面，归一化一体缺陷总量为 17。相同密度上二步极小系综的实际有序对仍缺关联估计。
+**相互作用原子的真实密度**　[一体工作稿](interacting/Interacting-Atomic-Density.pdf) · [中文导读](interacting/README.md)。用两次能量比较控制物理基态以及同密度、动能不增的矩阵。结合参考剖面，归一化一体缺陷总量为 17。球对称密度的二步有序对另见分数占据维数稿。
 
 **非凸检验**　[有序对与粗糙区域](rough/Rough-Ordered-Pairs.pdf) · [中文导读](rough/README.md)。约化模型密度下，凸集比较误差改进为 $O(Z^{53/54}(1+\log Z)^{5/6})$，同时允许多项式区域和临界平移条件。第 12 节将真实密度下一体比较另推到非凸区域。
 
-**中性原子关联能上界**　[15 页英文工作稿](correlation/Correlation-in-Neutral-Atoms.pdf) · [中文导读与复算](correlation/README.md)。把两次跃迁按能量排序，在球半径积分前保留较窄的谱范围，提出 $0\le E_{\rm HF}-E_Z\lesssim Z(1+\log Z)$。该上界不使用早期下界工作稿。关联能首项常数与真实密度二步有序对的系数 17 仍未确定。
+**中性原子关联能上界**　[15 页英文工作稿](correlation/Correlation-in-Neutral-Atoms.pdf) · [中文导读与复算](correlation/README.md)。把两次跃迁按能量排序，在球半径积分前保留较窄的谱范围，提出 $0\le E_{\rm HF}-E_Z\lesssim Z(1+\log Z)$。该上界不使用早期下界工作稿。关联能首项常数仍未确定。球对称真实密度的二步有序对系数另见分数占据维数稿。
 
 ## 先读什么
 

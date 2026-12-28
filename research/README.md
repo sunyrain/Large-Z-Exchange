@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Ordered pairs at a spherical physical density · 28 December 2026
+
+**[Fractional occupations and ordered pairs at an interacting density](2026-12-28/active/Active-Rank-and-Ordered-Pairs.pdf)** · [中文导读与复算](2026-12-28/active/README.md)
+
+For every spherical physical ground-state ensemble density of a neutral atom, a new proof of the original coefficient uses at most $2(3Z/2)^{2/3}+O(Z^{1/3})$ fractionally occupied one-body modes at any kinetic minimum. The leading rank constant is attained among prescribed positive spherical densities. Compressing the connected part of the pair law gives $o(Z\log Z)$ error for the stated smooth tests. With the one-body and reference inputs this yields the exchange correction $-17Z\log Z/(108\pi^2)$ to leading order. The successive minimizing ensemble itself needs no symmetry. The proof and its companion papers await independent mathematical review.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)
@@ -46,7 +52,7 @@ The self-consistent reduced model verifies the dual test. The [Hartree–Dirac e
 
 **[Moving convex sets for ordered pairs](2026-12-28/sharp/Sharp-Ordered-Pairs.pdf)** · [中文导读与复算](2026-12-28/sharp/README.md)
 
-In the reduced model the comparison of actual pairs with their own one-body exchange has error $O(Z^{107/108}(1+\log Z))$ uniformly over convex sets. With the listed reference inputs the normalized profile is $21\nu_Z-4\tau_{\rm TF}$, with $\nu_Z$ uniform in direction and logarithmic radius between the two scales. A [separate resonant field](2026-12-28/resonance/Resonant-Ordered-Pairs.pdf) gives a discrepancy of order $Z\log Z$ even at a successive minimum. These working drafts leave the pair problem at the interacting atomic ground-state density open. Independent review is pending.
+In the reduced model the comparison of actual pairs with their own one-body exchange has error $O(Z^{107/108}(1+\log Z))$ uniformly over convex sets. With the listed reference inputs the normalized profile is $21\nu_Z-4\tau_{\rm TF}$, with $\nu_Z$ uniform in direction and logarithmic radius between the two scales. A [separate resonant field](2026-12-28/resonance/Resonant-Ordered-Pairs.pdf) gives a discrepancy of order $Z\log Z$ even at a successive minimum. The separate fractional-occupation paper treats smooth tests at spherical physical densities. Independent review is pending.
 
 **[Exchange at the interacting atomic density](2026-12-28/interacting/Interacting-Atomic-Density.pdf)** · [中文导读与复算](2026-12-28/interacting/README.md)
 
@@ -58,7 +64,7 @@ For the two successive minima at the reduced Hartree–Fock density, the compari
 
 **[A logarithmic-order upper bound on correlation](2026-12-28/correlation/Correlation-in-Neutral-Atoms.pdf)** · [中文导读与复算](2026-12-28/correlation/README.md)
 
-For a neutral nonrelativistic atom the proposed bound is $0\le E_{\rm HF}-E_Z\le C Z(1+\log Z)$. The proof orders the two transitions by energy before integrating the local count. It also bounds the direct-energy excess of an interacting ground state. The separate lower-bound draft is not an input here. The leading correlation constant and the transfer of $17$ to actual successive pairs at the interacting density remain open. Independent mathematical review is pending.
+For a neutral nonrelativistic atom the proposed bound is $0\le E_{\rm HF}-E_Z\le C Z(1+\log Z)$. The proof orders the two transitions by energy before integrating the local count. It also bounds the direct-energy excess of an interacting ground state. The separate lower-bound draft is not an input here. The leading correlation constant remains open. For spherical physical densities see the fractional-occupation argument above. Independent mathematical review is pending.
 
 ## Near-nuclear spectral windows and the Kepler finite part
 
