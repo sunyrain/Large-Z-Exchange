@@ -1,0 +1,18 @@
+Dirichlet product rule and signed localization, max error = 2.933e-11
+Paired two-spin matrices and critical power exponents passed.
+Inward exterior layer at interior radius 0.8, exchange gain = 2.787905589e-04
+eps          exact_1s_D   TF/eps^2      mass_gap   energy_gap primitive_gap
+1            7.9114192    0.00723150     2.330e-14  0.000e+00  1.470e-13
+0.5          3.5032143    0.00908228     1.271e-14  2.220e-15  1.208e-13
+0.25         2.4148867    0.01055724     6.614e-15  3.553e-15  2.959e-14
+0.125        2.1484778    0.01149617     3.375e-15  3.109e-15  5.829e-16
+0.0625       2.1158529    0.01202704     1.700e-15  4.441e-15  4.302e-15
+0.03125      2.1317010    0.01230942     8.517e-16  3.997e-15  3.539e-15
+0.015625     2.1489483    0.01245505     4.151e-16  3.553e-15  2.463e-15
+0.0078125    2.1601043    0.01252901     2.100e-16  3.997e-15  1.193e-15
+0.00390625   2.1663440    0.01256627     1.104e-16  3.997e-15  1.306e-15
+0.00195312   2.1696331    0.01258498     5.213e-17  3.997e-15  4.432e-16
+0.000976562  2.1713204    0.01259435     3.649e-17  2.665e-15  1.227e-16
+0.000488281  2.1721749    0.01259904     7.345e-18  3.109e-15  1.013e-16
+Checked 12 rows of transport.csv.
+PASS. The checks do not verify any atomic exterior hypothesis.

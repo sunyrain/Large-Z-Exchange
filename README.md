@@ -31,6 +31,10 @@ For one-body matrices the sixth addendum transfers the pure Coulomb logarithm th
 
 A local reconstruction from ball averages gives a conditional comparison of the ordered pairs of any successive minimizer with its averaged matrix, for Hölder profiles and in a radial $L^q$ mean for some $q>1$. For Lipschitz profiles and a mean absolute error over radii, the preceding inner coefficient then transfers to those pairs. The fractional-orbital estimates remain hypotheses.
 
+**[A spatial limit for atomic exchange and an exterior obstruction](research/2026-12-28/spatial/Spatial-Exchange-Limit.pdf)** · [中文导读](research/2026-12-28/spatial/交换空间极限-中文导读.md) · [Proof and checks](research/2026-12-28/spatial/README.md)
+
+For the one-body exchange magnitude minus LDA at its own density, the Thomas–Fermi scale gives $21\delta_0-4\tau$ after normalization by $108\pi^2/(Z\log Z)$. This compact Lipschitz limit assumes spectral excess $o(Z^{5/3}/\log Z)$ and the reference estimates in the paper. An expanding cutoff gives 17. The all-space comparison has separate sufficient conditions, including a capped moment. The physical application uses earlier atomic estimates. The counterexamples distinguish exact charge from a trace allowance.
+
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 
 The new 13-page addendum proves a sharp $3/2$ power for a class of radial near-Coulomb potentials, gives two hydrogenic shell corrections and evaluates the second-order terms for two Kepler cutoffs. The result is local. The atomic exchange coefficient below remains a proposed value awaiting independent review.

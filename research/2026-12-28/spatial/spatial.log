@@ -1,0 +1,13 @@
+80 complex matrix checks, maximum absolute identity error = 1.776e-15
+Smooth test of the signed limiting law, dimensionless TF radius.
+R          sharp_mass     smooth_mass    21-4m          flux_gap    refinement
+0.0625     0.011488873    0.020379206   20.918483176   5.973e-14   1.188e-14
+0.25       0.074932041    0.122550999   20.509796005   7.125e-14   7.194e-14
+1          0.336682228    0.463022035   19.147911860   9.454e-14   3.242e-14
+4          0.777393299    0.867552598   17.529789609   8.527e-14   9.881e-15
+16         0.976886179    0.989925063   17.040299748   8.460e-14   4.075e-14
+64         0.999117678    0.999680476   17.001278096   8.493e-14   5.473e-14
+256        0.999980398    0.999993449   17.000026203   8.327e-14   1.146e-13
+1024       0.999999652    0.999999887   17.000000451   8.360e-14   4.419e-14
+Checked 8 rows of spatial.csv.
+PASS. These tests do not establish the spatial convergence theorem.
