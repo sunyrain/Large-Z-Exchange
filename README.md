@@ -43,6 +43,10 @@ For the same five-electron ions, the normalized occupied orbitals rotate through
 
 At fixed sufficiently large $Z$, write $s\le a\le b$ for the eigenvalues of the orbital matrix. For all approaches $s\downarrow0$, including $s\ll a\ll1$, the screened scalar potential has a uniform critical Lorentz law. The multiplier $1-\kappa_Z^2 s^{4\sqrt a/\pi^2}$ describes the attenuation of the orbital rotation. At the weak endpoint there is a second factor depending on $s/a$. The paper also gives the leading constants for the other ordinary exponents. Working paper for mathematical review.
 
+**[The occupied spectrum of five-electron atoms](research/2026-12-28/spectrum/The-Occupied-Kohn-Sham-Spectrum-of-Five-Electron-Atoms.pdf)** · [中文与复算](research/2026-12-28/spectrum/README.md)
+
+Uniformly in the full high-charge five-electron family, the spatial scalar operator has one negative line and four zero modes. In scaled units it has a uniform positive gap above this whole shell. The real spin average at the kinetic minimum is unique. Repulsion minimization at this same density reduces exactly to a matrix problem on 56 dimensions. Both the kinetic and repulsion differences from the physical ensemble are bounded in physical energy units under this prescription. Working paper for mathematical review.
+
 **28 December 2026 · [Coulomb exchange](research/2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Integrated transfer](research/2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer](research/2026-12-28/Pointwise-Nuclear-Transfer.pdf)** · [中文审读稿](research/2026-12-28/中文增补与审读.pdf) · [Source and tests](research/2026-12-28/README.md)
 
 Three working supplements by Jiangjie Qiu give the first oscillatory correction to the positive Fock exchange magnitude minus its local approximation at the same density. For one-body matrices of neutral ground states, the defect is eventually positive in every direction on the nuclear annulus $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ for some fixed $r_0$. These three papers concern the nuclear range. See the fractional-occupation paper above for the integrated exchange correction. Independent mathematical review is pending.

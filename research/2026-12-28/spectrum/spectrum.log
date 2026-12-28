@@ -1,0 +1,7 @@
+All exact checks passed
+gamma in (0.0271583383187019, 0.0271583383187020)
+Hydrogen gap after shell two = 5/72
+Rational angular and radial configurations = 900
+Full Cartesian comparison derivatives = 2700
+Three-electron active mixtures with exact marginals = 91
+Finite checks do not determine Z0 or the uniform spectral gap.

@@ -48,6 +48,8 @@
 
 **增补**　[节点轴与节点面之间的全部过渡路径](transition/README.md) · [19 页论文](transition/The-Transition-between-Atomic-Nodal-Axes-and-Planes.pdf)　给出固定充分大核电荷下的统一过渡律，分开轨道转动衰减和弱临界范数的形状因子。
 
+**增补**　[五电子占据谱与同密度约束搜索](spectrum/README.md) · [13 页论文](spectrum/The-Occupied-Kohn-Sham-Spectrum-of-Five-Electron-Atoms.pdf)。同一标量空间算子具有一条负能线与四个零模，零能层以上有统一正隙。第二步极小化精确化为 56 维问题。
+
 ## 先读什么
 
 | 文件 | 用途 |
