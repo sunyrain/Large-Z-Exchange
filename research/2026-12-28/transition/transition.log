@@ -1,0 +1,11 @@
+Integer and rational enclosures passed
+Angular brackets for a=4^(-m) at 11 positive parameters
+4/pi^2 in (0.40528473456935, 0.40528473456936)
+2^(-4/pi^2) in (0.75508725181625, 0.75508725181626)
+I_l(l^3/60^4)/I(0) > 1.00198778792640 at l=1/4
+K(1/4) > 1.0013
+I_l(l^3/60^4)/I(0) > 1.00109624459349 at l=1/16
+K(1/16) > 1.0007
+Exact compensation Hessians = 810
+Exact angular barrier derivatives = 486
+No fitted ion parameters. The angular attenuation test concerns the homogeneous equation.

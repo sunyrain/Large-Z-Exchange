@@ -36,6 +36,10 @@ At sufficiently high charge and fixed electron number five, let $D$ be the real 
 
 For the same five-electron ions, the normalized occupied orbitals rotate through an angle $\kappa_Z\arctan y$ across the limiting plane, with $0<\kappa_Z<1$ independent of the chosen kinetic minimizer. At an axis with two positive limiting transverse eigenvalues, the rescaled orbitals are constant to leading order. The two profiles give exact leading norm constants on the specified approaches. At the weak $L^{3/2}$ endpoint the plane has an excess factor between $1.0019$ and $1.0021$, while the axis has factor one. Both manuscripts are for mathematical review.
 
+**[The transition between nodal axes and planes](2026-12-28/transition/The-Transition-between-Atomic-Nodal-Axes-and-Planes.pdf)** · [中文与复算](2026-12-28/transition/README.md)
+
+At fixed sufficiently large $Z$, write $s\le a\le b$ for the eigenvalues of the orbital matrix. For all approaches $s\downarrow0$, including $s\ll a\ll1$, the screened scalar potential has a uniform critical Lorentz law. The multiplier $1-\kappa_Z^2 s^{4\sqrt a/\pi^2}$ describes the attenuation of the orbital rotation. At the weak endpoint there is a second factor depending on $s/a$. The paper also gives the leading constants for the other ordinary exponents. Working paper for mathematical review.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)

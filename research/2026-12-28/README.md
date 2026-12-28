@@ -46,6 +46,8 @@
 
 **增补**　[节点面](equator/README.md)与[节点轴](axis/README.md)两篇。比较五电子基态族中两种降秩方式的横向势剖面。前者有轨道旋转，后者在两个横向特征值都有正极限时趋于定向。两条给定路径的临界范数都有首项常数。
 
+**增补**　[节点轴与节点面之间的全部过渡路径](transition/README.md) · [19 页论文](transition/The-Transition-between-Atomic-Nodal-Axes-and-Planes.pdf)　给出固定充分大核电荷下的统一过渡律，分开轨道转动衰减和弱临界范数的形状因子。
+
 ## 先读什么
 
 | 文件 | 用途 |

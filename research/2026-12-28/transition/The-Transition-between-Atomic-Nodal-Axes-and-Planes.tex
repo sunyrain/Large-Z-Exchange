@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The transition between atomic nodal axes and planes},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={Transverse profiles and exact norm asymptotics for the five-electron series},
+pdfkeywords={Coulomb atoms, Kohn--Sham, ensemble representation, angular nodes},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Atomic ground states\quad\textbar\quad Nodal transition}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\noindent{\LARGE\bfseries\color{navy}The transition between atomic\\[2pt]nodal axes and planes\par}
+\medskip
+\noindent{\large\color{teal}A transverse orbital angle and uniform Kohn--Sham asymptotics\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working preprint\par}
+\medskip
+
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cL}{\mathcal L}
+
+\newcommand{\eig}{\mathsf D}
+\newcommand{\wx}{e_{\mathrm x}}
+
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Beta}{\mathrm B}
+
+\newcommand{\wy}{e_{\mathrm y}}
+\newcommand{\wz}{e_{\mathrm o}}
+\newcommand{\wc}{e_{\mathrm c}}
+\newcommand{\vA}{\mathbf A}
+\newcommand{\vB}{\mathbf B}
+\newcommand{\vX}{\mathbf X}
+\newcommand{\ang}{\vartheta}
+\newcommand{\ek}{\widehat\kappa}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\pp}{p_0}
+\newcommand{\ai}{a'}
+\newcommand{\bi}{b'}
+
+\noindent\textbf{Abstract.}
+For the high-charge five-electron series we derive a uniform transition law between two previously studied singular limits of the scalar Kohn--Sham potential. Let \(s\le a\le b\) be the eigenvalues of the real orbital density matrix on the physical ground term. When \(a\to0\), the local nodal-plane rotation of the normalized occupied orbitals is attenuated by the factor \(\exp[-(4/\pi^2)\sqrt a\log(S/w)]\) up to a vanishing absolute error. Here \(S\) is the observation radius and \(w\) the transverse width. The coefficient \(4/\pi^2\) is obtained from a one-dimensional weighted Dirichlet eigenvalue. For the standard sum norm the transition occurs on the scale \(a\asymp\log^{-2}(1/s)\). We give uniform leading constants for all approaches to the boundary, including the weak critical space.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, finite checks and typesetting. The analysis relies on the companion working papers specified below and concerns a fixed number of electrons.}
+
+\section{The transition law}\label{sec:main}
+
+Fix an integer \(Z\) sufficiently large for \cite{fg,rank,equator,axis}. Use \(x=Z x_{\rm phys}\) and energies divided by \(Z^2\). In these coordinates the interacting atom is given by
+\[
+   H_5=\sum_{i=1}^5(-\Delta_i/2-|x_i|^{-1})
+                       +Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}
+\]
+on the antisymmetric space with two spin states. In the \(^{2}P^{\rm o}\) ground term every spin-summed ground-ensemble density is parametrized, up to rotation, by
+\begin{equation}\label{eq:family}
+ n(x)=B(r)+(A(r)-B(r))\omega^TD\omega,\quad
+ D=\operatorname{diag}(s,a,b),\quad 0\le s\le a\le b,\quad s+a+b=1 ,
+\end{equation}
+where \(x=(x_1,x_2,z)=r\omega\). The real matrix before diagonalization is the real part of the reduced orbital matrix on that term. The density is strictly positive. Nodal axes and planes refer to zeros of the limiting leading probability for electron removal. Write
+\[
+       \beta=B/A,\qquad \beta(r)\sim\sigma r^{-8},\qquad
+       V=V_D,\qquad F=V+1/r .
+\]
+Here \(V\) is the real scalar Kohn--Sham potential at the kinetic minimum, in the gauge with zero energy on fractionally occupied orbitals. For \(s=0\) use the local potential with its Friedrichs realization. For \(s>0\) this potential is in \(L^{3/2}+L^\infty\). Both spin copies see the same potential. We give the precise inputs in Section~\ref{sec:inputs}.
+
+For a horizontal centre \(x_*=(S\cos\varphi,S\sin\varphi,0)\), define
+\begin{align}
+   D_\varphi &=s\cos^2\varphi+a\sin^2\varphi,\qquad
+   d=\sqrt{D_\varphi+(1-D_\varphi)\beta(S)},\qquad w=S d,\notag\\
+   \ek&=\kappa_Z\exp\left(-\frac4{\pi^2}\sqrt a\log\frac1d\right).
+ \label{eq:width}
+\end{align}
+The fixed pure-density constant \(0<\kappa_Z<1\) is from \cite[Theorem 2]{equator}.
+
+\begin{theorem}[Orbital transition]\label{thm:profile}
+Take \(a\to0,\ S\to\infty,\ w\to0\) in \eqref{eq:family}--\eqref{eq:width}, allowing arbitrary \(s\) and \(\varphi\) subject to these conditions. Let \(U\) be the unit vector of normalized occupied orbitals and \(\wz\) its odd coordinate for reflection of \(z\) as defined in Section~\ref{sec:inputs}. For \(Y\in\R^3\),
+\begin{align}
+ U(x_*+wY)&=U(x_*)\cos(\ek\arctan Y_3)
+                        +\wz\sin(\ek\arctan Y_3)+o(1),\label{eq:orbit}\\
+ w^2 F(x_*+wY)&=\frac{1-\ek^2}{2(1+Y_3^2)^2}+o(1).\label{eq:profile}
+\end{align}
+The first error tends to zero in \(C^1_{\loc}\) in the column norm and the second in local essential supremum. The errors are absolute even when \(\ek\to0\).
+\end{theorem}
+
+For \(a=s\), \(d\ge\sqrt a\) and the attenuation factor tends to one, recovering the plane result in \cite{equator}. If instead \(\sqrt a\log(1/d)\to\infty\), the orbital correction disappears at leading order, even though \(a\to0\). The intermediate factor comes from a homogeneous angular solution outside a small cone, matched to the actual orbitals on an initial sphere and transferred to the much narrower observation region.
+
+\section{Uniform critical constants}\label{sec:mainnorm}
+
+For \(s>0\) set
+\begin{equation}\label{eq:normscale}
+  h=(sa)^{1/3},\qquad v_*=\frac{s^{5/8}}{\sqrt a},\qquad
+  \ell=\frac{s}{a},\qquad
+  T=1-\kappa_Z^2\,s^{\,4\sqrt a/\pi^2}.
+\end{equation}
+In particular \(h,v_*\to0\) as \(s\downarrow0\), uniformly over the admissible \(a\). With \(0<a\le1/2\), put
+\begin{equation}\label{eq:axisP}
+   P_a(y)=\frac{1+a(1-a)|y|^2}
+                     {2(1+a y_1^2+(1-a)y_2^2)^2},\qquad
+   C(a)=\frac{2\sqrt a}{3}\int_{\R^2}P_a^{3/2},\qquad
+   C(0)=\frac{\pi^2}{4\cdot2^{3/2}}.
+\end{equation}
+The extension at zero is continuous, as shown below. For \(1\le p<\infty\), let
+\[
+  \cN_{p,q}(F)=\inf_{F=c+g+u}
+       \left(\|v^{1/p}g^*(v)\|_{L^q((0,\infty),\dd v/v)}+\|u\|_\infty\right),
+\]
+where \(c\) is a real constant and \(g^*\) rearranges \(|g|\) in decreasing order. Use this normalization also for quasi-norms. Write \(\cN_p=\cN_{p,p}\), \(\cN_\infty=\inf_{c\in\R}\|F-c\|_\infty\) when applied to \(F\).
+
+\begin{theorem}[Uniform critical law]\label{thm:critical}
+Uniformly as \(s\downarrow0\) for \(s\le a\le(1-s)/2\),
+\begin{equation}\label{eq:critical}
+  \cN_{3/2,q}(F)\sim
+       h^{-1} C(a)^{2/3} T
+        \begin{cases}
+          (\log(1/v_*))^{1/q},&1\le q<\infty,\\
+          K(\ell),& q=\infty ,
+        \end{cases}
+\end{equation}
+for each fixed \(q\). Here \(K\) is the continuous function in \eqref{eq:K} below, with \(K(0)=1\), \(1<K(\ell)\le K(1)\) for \(\ell>0\) and \(1.0019<K(1)<1.0021\). For \(q=3/2\) this also gives \(\cN_{3/2}(V)\).
+\end{theorem}
+
+The earlier classification \cite{rank} gives two-sided estimates for all matrices. The exact constants in \cite{axis} cover \(s=a\) and \(a\) bounded below away from zero. Theorem~\ref{thm:critical} includes the approach \(s\ll a\ll1\). In particular for \(a\log^2(1/s)\to\lambda\in[0,\infty]\), the factor \(T\) tends to
+\[
+                   1-\kappa_Z^2 e^{-4\sqrt\lambda/\pi^2}.
+\]
+The logarithmic parameter enters through the orbital problem, independently of the critical logarithm coming from rearrangement. We give the other ordinary exponents in Section~\ref{sec:remaining}.
+
+\section{Atomic inputs and compactness}\label{sec:inputs}
+
+We spell out where the preceding atomic results enter. Throughout the proof all constants may depend on the fixed ion.
+
+\head{Interacting density}
+Use \cite[Theorem 3.1 and Tables 1--2]{fg} and \cite[Sections 1--6]{rank} for the high-charge ground term and \eqref{eq:family}. If \(E_j\) is the \(j\)-electron ground energy in scaled units, put \(k=\sqrt{2(E_4-E_5)}>0\). By \cite[Theorem 1]{equator}, for large \(r\)
+\begin{equation}\label{eq:beta}
+   \beta=\sigma r^{-8}+O(r^{-9}),\qquad
+   A'/A,\ B'/B=-2k+O(r^{-1}),\qquad
+                     |A''|/A+|B''|/B\le C .
+\end{equation}
+Both logarithmic derivatives have the indicated estimate. The expansion of \(\beta\) differentiates twice with a power gained each time. In particular \(\sigma>0\). Its expression is \(16Z^{-2}\|\mathcal R^2 d_z\Phi\|^2\) with \(\Phi\) the four-electron ionic ground vector, \(d_z\) the sum of ionic axial coordinates, and \(\mathcal R\) the inverse of \(2(H_4-E_4)\) on the complement extended by zero.
+
+\head{Kinetic minimizers}
+Use \cite[Theorem 3 and Lemma 6]{represent} and \cite[Sections 7--10]{rank}. Take any real spin-balanced minimizing matrix \(P\oplus P\). First average over the three coordinate reflections. In one copy let \(\theta_i>0\) be the occupations and \(u_i\) the corresponding real orthonormal orbitals. For \(a\) small there is just one fully occupied spatial column and it is the only negative-energy line. For each coordinate reflection there is just one occupied odd line at zero energy, fractional with weight bounded below. Choose the signs positive on the corresponding positive half-spaces. Write \(\wx,\wy,\wz\) for those column directions and \(\wc\) for the full one. All others are even for all three reflections.
+
+For clarity, the arguments in \cite[Section 6]{equator} for these assertions use only the three reflection symmetries. As \(Z\to\infty\) and \(a\to0\) the one-spin shell occupations tend to
+\[
+               1,\quad 1-\gamma,\quad\gamma/2,\quad\gamma/2,\quad 1/2
+\]
+in \(1s,2s,2p_1,2p_2,2p_3\) order, with \(0<\gamma<1\) from \cite{fg}. Reflection symmetry eliminates the second-shell cross terms. The trace-norm compactness and shell identification in \cite[Section 9]{rank} apply also with the other two axes tested. Thus there is at most one full line and each odd trace lies strictly between zero and one uniformly. Odd-sector minimization, splitting into sign parts on a half-space and local positivity give the single occupied odd line in each sector. If there were no negative level the same sign argument on the full space would exclude the sign-changing odd zero modes. These facts fix the supporting gauge, including on the boundary. By \cite[Theorem 3]{represent} every kinetic minimizer at this density is a ground matrix for that realization, using \(\Delta n\in L^1\). Consequently two such supporting potentials in this gauge agree a.e. by subtraction on a common fractional odd orbital, nonzero a.e.
+
+\head{Removing the symmetry assumption}
+Write \(\overline P\) for the reflection average of \(P\). Since \(0\le P\le8\overline P\), the support of \(P\) is contained in the closed occupied space of \(\overline P\). That space is the orthogonal sum of its fully even subspace and the three odd lines just found. Each odd line is even under the other two reflections, by positivity on its half-space. In the density of \(P\), the block joining the fully even subspace to the \(i\)-th odd line contributes \(2u_i f_i\) with \(f_i\) the fully even projection of \(P u_i\). The block joining two odd lines contributes \(2\langle u_i,P u_j\rangle u_i u_j\) for \(i<j\). These are the six distinct nonconstant reflection characters in the density expansion. All six contributions vanish separately a.e., since the diagonal of \(P\) is \(n/2\). The \(u_i\) are nonzero a.e., so all these real off-diagonal blocks are zero. Therefore \(P=\overline P\). For a general complex spin matrix this observation applies to the real part of its normalized spin trace, which again gives a real spin-balanced minimizer. No conclusion on the imaginary or spin off-diagonal blocks is inferred from this argument.
+
+Define
+\begin{equation}\label{eq:U}
+      U=\big(\sqrt{2\theta_i}u_i/\sqrt n\big)_i,\qquad
+      \cL=\Delta+\nabla\log n\cdot\nabla,\qquad
+      \eig=d_{\rm c}\wc\wc^T,\qquad 0<d_{\rm c}\le C .
+\end{equation}
+Here \(d_{\rm c}\) is minus twice the energy of the full line. The normalized equations and potential formula are
+\begin{equation}\label{eq:system}
+   |U|=1,\quad \cL U=\eig U-gU,\quad
+   g=|\nabla U|^2+U\cdot\eig U,\qquad
+       V=\frac{\Delta\sqrt n}{2\sqrt n}-\frac g2 .
+\end{equation}
+All column spaces are real Hilbert spaces, padded with zeros if needed. The local bound \(l^2\|g\|_{L^\infty(B_l)}\le C\) holds when \(l^2\|\eig\|_{\op}\le1\) and \(l^{1/2}\|\nabla\log n\|_{L^6(B_{4l})}\le1\), with concentric balls.
+
+\head{Compactness at fixed radii}
+Consider any sequence \(a\to0\). As in \cite[Lemma 6]{equator}, after taking a subsequence there is trace-norm convergence \(P\to P_0\), where \(P_0\oplus P_0\) minimizes at \(D_0=\operatorname{diag}(0,0,1)\). Indeed the physical densities are tight, the kinetic costs are bounded and the upper semicontinuity needed at this boundary follows by expressing the density as the convex combination with weights \(s,a,b\) of the three fixed axial densities. The lower bound follows by lower semicontinuity. Realizing \(U\) as \(\sqrt{2/n(x)}\,P^{1/2}(x,\cdot)\) in real \(L^2\) gives local uniform convergence to \(U_0\) after identification of the columns. Here square roots converge in Hilbert--Schmidt norm and the local gradient bound applies uniformly by strict positivity on compact sets. Small orthogonal changes fix \(\wx,\wy,\wz,\wc\) exactly by convergence of the three occupied odd lines and the simple isolated full line. After the changes \(\eig\) is still zero on \(\wc^\perp\).
+
+\head{The limiting block is axially invariant}
+The matrices along the sequence need have only the coordinate symmetries. Average the limiting \(P_0\) about the third axis to get \(\overline P_0\). This is again a minimizer. By \cite[Section 6]{equator} its occupied space lies in the azimuthally invariant sector plus a single pair \(f(\varrho,z)\cos\varphi,f(\varrho,z)\sin\varphi\) in cylindrical variables. Indeed any higher azimuthal frequency would give a sign-changing occupied odd orbital on \(x_1>0\), and a second frequency-one pair would contradict simplicity. Positivity gives \(\ker\overline P_0\subset\ker P_0\), since a zero rotation average of a continuous nonnegative scalar quadratic form implies zero at the identity. Thus the same support restriction holds for \(P_0\). The two reflections in the horizontal coordinates separate the pair into distinct one-dimensional sectors and separate both from the invariant sector. Independence of the density from \(\varphi\) forces equal weights on the pair, so \(P_0\) itself is axially invariant.
+
+\head{Starting data}
+Put \(\theta_*=\pi\kappa_Z/2\in(0,\pi/2)\). We use \cite[Sections 8--11, in particular Eqs.~(36) and (40)]{equator} for this limiting block. In spherical variables write \(\xi=\omega_3=z/r\), \(\varphi\) for horizontal azimuth and
+\[
+             e(\varphi)=(\cos\varphi,\sin\varphi,0).
+\]
+For each fixed \(\varphi_0\) there are radii \(R_j\to\infty\) and a unit vector \(\vA=\vA(\varphi_0)\) orthogonal to \(\wc,\wz\) such that for fixed \(0<\epsilon<1<K\),
+\begin{equation}\label{eq:patch}
+ \sup_{\substack{\epsilon\le\sqrt{R_j}\,\xi\le K\\
+                         |\varphi-\varphi_0|\le K/\sqrt{R_j}}}
+       \|U_0(R_j,\xi,\varphi)-\vA_+\|\longrightarrow0,\qquad
+       \vA_\pm=\vA\cos\theta_*\ \pm\ \wz\sin\theta_* .
+\end{equation}
+In the original statement \(\varphi_0=0\). The azimuthal rotation acts orthogonally on the two transverse columns, fixing \(\wc\) and \(\wz\), so \eqref{eq:patch} holds at all azimuths. The negative side follows by reflection. For \(\varphi_0=0\), \(\vA\cdot\wx>0\) by the positive lower bound of that paper. The preceding compactness is used first at each fixed \(R_j\), before sending \(j\to\infty\). This avoids any assumption of joint convergence up to radii depending on \(a\).
+
+\section{Comparisons near the equator}\label{sec:barriers}
+
+In the following formulas put \(\alpha=\omega_1\) and
+\[
+  \rho=\sqrt{\omega_2^2+\xi^2},\quad
+  q=\omega^T D\omega=s+Q,\quad
+  Q=(a-s)\omega_2^2+(b-s)\xi^2,\quad
+  H(r)=s+\frac{\beta(r)}{1-\beta(r)} .
+\]
+On the tail \(n=(A-B)(Q+H)\), \(H\asymp s+r^{-8}\). The radial drift \(d_r=\partial_r\log n|_\omega=-2k+O(1/r)\) is uniform by \eqref{eq:beta}. With \(\nabla_\omega,\Delta_\omega\) denoting sphere operators,
+\begin{equation}\label{eq:L}
+   \cL=\partial_r^2+(2/r+d_r)\partial_r+
+   r^{-2}\left(\Delta_\omega+
+                  \frac{\nabla_\omega Q}{Q+H}\cdot\nabla_\omega\right).
+\end{equation}
+For \(i=1,2\), this gives
+\[
+ r^2\cL\omega_i=-2\omega_i+
+              \frac{2(D_{ii}-q)\omega_i}{Q+H}.
+\]
+In particular \(\cL\omega_i\ge-4\omega_i/r^2\) for \(\omega_i>0\), since \(Q+H\ge q\). The positive odd coordinates in Section~\ref{sec:inputs} satisfy \(\cL v=-gv\). By the same comparison as \cite[Eq.~(18)]{axis}, for any fixed \(c_1>0\),
+\begin{equation}\label{eq:v}
+     v\ge c_0>0\quad\text{on } r>R_0,\quad \omega_i\ge c_1
+\end{equation}
+with \(v=U\cdot\wx\) or \(U\cdot\wy\), respectively. Indeed compare a small multiple of \((1+C/r)(\omega_i-c_1/2)^2\) on \(\omega_i>c_1/2\). The positive angular gradient square controls the side, and \(\cL(1+C/r)=-C d_r/r^2\) controls the interior for \(C\) large. A uniform inner bound follows from odd occupancy, tightness and weak Harnack on fixed balls as in \cite[Lemma 4]{equator}. At infinity test by the positive difference with an exterior cutoff and use \(\int n=5\).
+
+\head{Two angular barriers}
+Consider separately \(u=\xi>0\) and \(u=\rho>0\). Put \(\eta_\rho=Q/(Q+H)\), and
+\[
+         \eta_\xi=\frac{(b-D_\varphi)\xi^2}{Q+H}.
+\]
+Here \(q=D_\varphi+(b-D_\varphi)\xi^2\) at fixed azimuth. On the region of interest \(0\le\eta_u\le1\). The following identities will be used for both variables.
+\begin{align}
+ r^2\cL\log\xi&=(2\eta_\xi-1)/\xi^2-1-2\eta_\xi,\notag\\
+ r^2\cL\log\rho&=2\eta_\rho/\rho^2-1-2\eta_\rho,\qquad
+          r^2|\nabla\log u|^2=u^{-2}-1 .
+ \label{eq:logs}
+\end{align}
+For example \(\nabla_\omega Q\cdot\nabla_\omega\log\rho=2Q(\rho^{-2}-1)\). In the first identity the corresponding expression is \(2(b-q)\).
+
+Let \(\pp=1/3\). If \(\eta_u\ge7/8\), for \(b_j(r)=C_j r^{-j}\) with \(j=0,4,8\), define
+\[
+       Y_j=(b_j/u)^{\pp},\qquad
+       J_j(r)=\int_R^r(b_j(t)\sqrt t)^{\pp}\frac{\dd t}{t} .
+\]
+A zero \(C_j\) is allowed. On \(r\ge R\) for \(R\) sufficiently large, with constants independent of \(C_j\),
+\begin{align}
+         \cL Y_j&\le-\frac{cY_j}{r^2 u^2}+\frac{C Y_j}{r},
+               & \cL J_j&\le-c J_j',\notag\\
+         \cL(Y_j+C'J_j)&\le-\frac{c'Y_j}{r^2u^2}.
+ \label{eq:Y}
+\end{align}
+Indeed the coefficient in \(-r^2\cL Y_j/(\pp Y_j)\) at \(u^{-2}\) is \(2\eta_\xi-1-\pp\) or \(2\eta_\rho-\pp\). The radial terms are \(O(1+r)\) there. Whenever \(u^2\le c''/r\) the negative term absorbs the loss, with a margin. Else \(Y_j/r\le C J_j'\), proving the last line for a fixed large \(C'\).
+
+\head{Near the least direction}
+When \(\alpha>3/4\) and \(\eta_\xi\ge7/8\), also \(\eta_\rho\ge7/8\) since \(Q\ge(b-D_\varphi)\xi^2\). In particular \(\cL\log\rho\ge c/(r^2\rho^2)\) by \(\rho^2\le7/16\). The function
+\begin{equation}\label{eq:extra}
+         B_*=\left(\frac{\sqrt a\,\rho}{\xi}\right)^{\pp}
+                 +C a^{\pp/2}\log(\rho_0/\rho)
+\end{equation}
+is nonnegative and \(\cL\)-superharmonic where additionally \(\rho\le\rho_0\le1\), for a fixed large \(C\). In fact \(r^2|\nabla\log(\rho/\xi)|^2=\xi^{-2}-\rho^{-2}\). By \eqref{eq:logs}, applying \(\cL\) to the first term gives at most that term times \((C_1/\rho^2-c_1/\xi^2)/r^2\). Where the latter expression is positive, \(\rho/\xi\) is bounded, so the logarithm pays for this error.
+
+\head{Comparison of orbital directions}
+On a cone with \(v\ge c_0\) as in \eqref{eq:v} put \(v_0=c_0/2\). For a fixed unit column direction \(\vB\perp\wc\), the function
+\begin{equation}\label{eq:direction}
+         \frac{(1-U\cdot\vB)^p}{(v-v_0)^{p-1}}
+                     \asymp |U-\vB|^{2p}
+\end{equation}
+is \(\cL\)-subharmonic for an integer \(p>1/v_0+1\). Indeed for \(f=1-U\cdot\vB\) we have \(\cL f=g(1-f)\ge-g f\). The Hessian contribution of \(f^p/(v-v_0)^{p-1}\) is nonnegative by convexity in the two arguments. The other terms are bounded below by the function times \(g[(p-1)v/(v-v_0)-p]\ge0\). The comparison is valid after the column identifications of Section~\ref{sec:inputs}, since \(\eig\) vanishes on all of \(\wc^\perp\). We work on exterior bounded domains, where the equations give local \(C^1\) representatives and the weak chain rule applies.
+
+\section{The initial range of widths}\label{sec:initial}
+
+We first establish Theorem~\ref{thm:profile} for \(d\ge a^{10}\). In this range \(\ek\to\kappa_Z\). The choice of exponent ten is convenient for separating two domains of comparison. By taking subsequences we may use the fixed-column convergence above and assume \(\varphi\to\varphi_0\). By reflection assume \(0\le\varphi_0\le\pi/2\).
+
+\head{Outer directions in the initial range}
+For \(x=x_*+wY\) with fixed sufficiently large \(Y_3>0\), we will show
+\begin{equation}\label{eq:ends}
+      \limsup |U(x)-\vA_+|^{2p}\le C Y_3^{-\pp} .
+\end{equation}
+Use a fixed narrow cone about \(\omega_0=e(\varphi_0)\) with one of the two coordinates \(v\) bounded below, and truncate to \(R<r<2S\), \(R=R_j\) as in \eqref{eq:patch}. If \(\varphi_0=0\), take \(\alpha>3/4\). Impose the lower boundary
+\begin{equation}\label{eq:side}
+    \xi>M
+       \begin{cases}
+         r^{-4}+\sqrt s+\sqrt a\,\rho,&\varphi_0=0,\\
+         r^{-4}+\sqrt a,&\varphi_0\ne0 .
+       \end{cases}
+\end{equation}
+Here \(M\) is a fixed large constant, giving \(\eta_\xi\ge7/8\) by \eqref{eq:beta} and the formula for \(q\). In the first case decrease the cone if necessary so \(\varphi\) is bounded away from \(\pi/2\). In the second case \(\varphi\) stays bounded away from zero on a small enough cone. In either case
+\[
+      \cL(1-\omega\cdot\omega_0)\le C/r^2 .
+\]
+For the first case this follows from the expression for \(\cL\omega_1\). For the second, \(Q+H\gtrsim a\) on the domain, and both horizontal expressions for \(\cL\omega_i\) apply. Since \(\cL(R^{-1}-r^{-1})=d_r/r^2\), a superharmonic function controlling the angular sides is
+\[
+     B_{\rm ang}=\frac R{K^2}
+          \left(1-\omega\cdot\omega_0+C(R^{-1}-r^{-1})\right).
+\]
+It also controls the initial sphere outside \(\xi\le K/\sqrt R,\ |\varphi-\varphi_0|\le K/\sqrt R\), with a fixed positive lower bound there. The outer face is controlled by \(B_{\rm out}=\exp(c_2(r-2S))\), superharmonic for small \(c_2>0\).
+
+Apply \eqref{eq:Y} with \(u=\xi\) and
+\[
+ b_4=r^{-4},\qquad
+ b_0=\begin{cases}\sqrt s,&\varphi_0=0,\\ \sqrt a,&\varphi_0\ne0,\end{cases}
+ \qquad b_8=\epsilon R^{-1/2}(R/r)^8 .
+\]
+On the inner sphere \(Y_8\ge1\) below the patch of \eqref{eq:patch}. On the lower boundary the sum \(Y_4+Y_0\) plus, when \(\varphi_0=0\), \(B_*\) from \eqref{eq:extra} with \(\rho_0=1\), has a fixed positive lower bound. In this proof omit \(B_*\) for \(\varphi_0\ne0\). By comparison with \eqref{eq:direction},
+\begin{equation}\label{eq:short}
+ |U-\vA_+|^{2p}\le C\left(
+    e_R^{2p}+B_{\rm ang}+B_{\rm out}+B_*
+                       +\sum_{j=0,4,8}(Y_j+J_j)\right).
+\end{equation}
+Here \(e_R\) denotes the maximum initial error of \(U\) on the patch. Its upper limit at fixed \(R\) is the corresponding pure-density error by compactness. All sides used in the comparison have continuous boundary values. Equivalently one may test the positive difference after subtracting a further arbitrarily small constant, so its support is interior.
+
+At \(x=x_*+wY\), \(r/S\to1,\ \xi\sim d Y_3\). For \(\varphi_0=0\) we have \(\sqrt a\,\rho\le C d+O(\sqrt a\,d|Y|)\) there. For \(\varphi_0\ne0\), \(d\gtrsim\sqrt a\). Thus the point is in \eqref{eq:side} for all large indices if \(Y_3\) is fixed above a threshold. Further,
+\[
+ \limsup (Y_4+Y_0+B_*)\le C Y_3^{-\pp},\qquad
+ \sum J_j\le C\big(R^{-7\pp/2}+\epsilon^{\pp}
+                                      +(b_0\sqrt{2S})^{\pp}\big).
+\]
+For the logarithm use \(\rho\ge\xi\) and \(d\ge a^{10}\). The last term in the bound on \(\sum J_j\) tends to zero since \(S b_0\lesssim w\to0\). Also \(Y_8\to0\) at fixed \(R\), since \(d\gtrsim S^{-4}\). Taking the upper limit in \eqref{eq:short}, then \(R=R_j\to\infty\) at fixed \(K,\epsilon\), then \(K\to\infty,\epsilon\downarrow0\), proves \eqref{eq:ends}. Reflection gives the corresponding estimate with \(\vA_-\) for negative \(Y_3\). The constants in these limits are independent of fixed horizontal \(Y\).
+
+We record a further use of \eqref{eq:short} when \(\varphi_0=0\). At \(r=a^{-1/2}\), for any \(\alpha\to1\) and
+\begin{equation}\label{eq:edge}
+             \frac{\xi}{r^{-4}+\sqrt s+\sqrt a\,\rho}\to+\infty ,
+\end{equation}
+we have \(U(r\omega)\to\vA_+\), provided \(s\le a^{20}\). Use this \(r\) in place of the centre radius \(S\) in the truncation. Now \(\rho\ge\xi\gg a^2\), so \(B_*\to0\). The other bounds are as above.
+
+\head{The local equation}
+The following passage to the limit will also be used at smaller widths. For \(x=x_*+wY\), let \(\mu(Y)=n(x)/n(x_*)\), \(W(Y)=U(x)\). Under the hypotheses of Theorem~\ref{thm:profile} we have
+\begin{equation}\label{eq:M}
+          \mu\to M=1+Y_3^2\quad\text{in }W^{2,\infty}_{\loc}.
+\end{equation}
+Indeed \(n(x)=A(r)[\beta(r)+(1-\beta(r))x^TDx/r^2]\), \(n(x_*)=A(S)d^2\). The horizontal linear term after scaling is \(O(\sqrt a)\) on compact sets, since \(|D x_*|\le S\sqrt{a D_\varphi}\). The horizontal quadratic term is \(O(a)\), and the axial quadratic coefficient tends to one. The radial factors follow from \eqref{eq:beta}, since \(w\to0\) and \(\beta(S)\le d^2\).
+
+The rescaled equations \eqref{eq:system} have weight \(\mu\) and multiplier \(w^2\eig\to0\). The local gradient bound in Section~\ref{sec:inputs} applies on fixed small balls after rescaling. The equation then bounds \(\Delta W\) in local essential supremum in the Hilbert norm. The gradients are locally equicontinuous. For example, apply the Newton potential to a cutoff of the equation, estimating its gradient kernel in the Hilbert norm as in \cite[Section 11]{equator}. Thus all scalar projections onto unit vectors, even varying with the sequence, have \(C^1_{\loc}\) subsequential limits.
+
+For the initial range apply \eqref{eq:ends} on both sides. We recall the reduction to two directions to make the dependence on the fixed-column identifications explicit. The positive coordinate \(v\) in \eqref{eq:v} is denoted by \(v_n\) after rescaling along a sequence. Any scalar projection \(W\cdot e_n\) with unit \(e_n\perp\operatorname{span}\{\vA,\wz\}\), divided by \(v_n\), has subsequential limits \(f\) satisfying
+\[
+       \dv(M v_\infty^2\nabla f)=0,\qquad
+            c_0\le v_\infty\le1 ,
+\]
+where \(v_\infty\) is a simultaneous limit. This follows by subtraction in \eqref{eq:system}, since the resulting right side is \(\mu v_n(w^2\eig W)\cdot e_n\to0\). By \eqref{eq:ends}, \(f\) tends uniformly in both horizontal variables to zero at both vertical ends. Such a bounded solution vanishes. Indeed on a slab with \(|f|\le\epsilon\) on both faces, test by \((f-\epsilon)_+\) times the square of a horizontal cutoff equal to one up to radius \(N\) and decreasing linearly in log radius to zero at \(N^2\). Its two-dimensional Dirichlet integral is \(2\pi/\log N\), and the coefficient has upper and lower bounds on this fixed slab. Let \(N\to\infty\), repeat for \(-f\), then let \(\epsilon\downarrow0\).
+
+Taking \(e_n\) in the direction of a putative nonvanishing orthogonal projection at points of a compact set proves that the entire orthogonal projection tends locally uniformly to zero. Equicontinuity of gradients gives convergence of its gradients too, by first differences. Thus along a subsequence \(W\to W_\infty\) strongly in \(C^1_{\loc}\) in the column norm. We have
+\[
+         W_\infty=\vA\cos\Theta+\wz\sin\Theta,\qquad
+                  |\Theta|<\pi/2,\qquad \dv(M\nabla\Theta)=0.
+\]
+The angle is single valued because the selected horizontal coordinate is positive, as is its component in \(\vA\) by \eqref{eq:patch} and \eqref{eq:v}. The equation follows by testing the limiting normalized system in the tangent direction. The two end values of the angle are \(\pm\theta_*\). The slab argument for the difference from \(\kappa_Z\arctan Y_3\) identifies \(\Theta\). In particular
+\begin{equation}\label{eq:shortlimit}
+       W(Y)\to\vA(\varphi_0)\cos(\kappa_Z\arctan Y_3)
+                  +\wz\sin(\kappa_Z\arctan Y_3)
+\end{equation}
+in the chosen coordinates, along any sequence in this initial range with the same pure-density block as limit. Since the scaled density term tends to \(1/(2M^2)\) by \eqref{eq:M}, the scaled nuclear term vanishes and \(|\nabla W_\infty|^2=\kappa_Z^2/M^2\), this proves Theorem~\ref{thm:profile} for \(d\ge a^{10}\).
+
+\section{The angular eigenfunction}\label{sec:angular}
+
+It remains to consider \(d<a^{10}\), so \(s\le d^2<a^{20}\), \(S\gtrsim a^{-5/2}\) and \(|\sin\varphi|\le d/\sqrt a\). By reflection we take \(x_{*,1}>0\). Use angular coordinates
+\[
+       \omega_1=\alpha,\qquad \omega_2=\rho\cos\ang,\qquad
+                  \xi=\rho\sin\ang,\qquad \rho^2=1-\alpha^2 .
+\]
+Then
+\begin{equation}\label{eq:Q}
+  Q=\rho^2 q_a(\ang),\qquad
+  q_a(\ang)=\ai\cos^2\ang+\bi\sin^2\ang,\qquad
+          \ai=a-s,\quad \bi=b-s .
+\end{equation}
+Both coefficients are positive, \(\ai\sim a,\ \bi\to1\). The prime here labels shifted coefficients. Consider the first Dirichlet eigenfunction on the upper half-circle,
+\begin{equation}\label{eq:angular}
+        -(q_a\psi')'=\lambda_a q_a\psi,\quad
+        \psi(0)=\psi(\pi)=0,\quad \psi(\pi/2)=1 .
+\end{equation}
+It is positive, symmetric about \(\pi/2\) and increasing on the first quadrant. These facts follow by minimizing the one-dimensional Rayleigh quotient, taking the absolute value and using uniqueness of the ordinary differential equation for initial data. The Wronskian of two solutions satisfying the left boundary condition vanishes there, giving simplicity. Extend \(\psi\) by odd reflection to the lower half-circle. The result is smooth for each fixed \(a>0\) here.
+
+\begin{lemma}[A small homogeneity exponent]\label{lem:angular}
+Write
+\[
+       J=\int_0^{\pi/2}q_a=\frac\pi4(\ai+\bi),\qquad
+       R_*=\int_0^{\pi/2}\frac1{q_a}=\frac\pi{2\sqrt{\ai\bi}} .
+\]
+For small \(a\),
+\begin{align}
+       (J R_*)^{-1}&\le\lambda_a\le(J R_*-\pi^2/4)^{-1},
+           &\gamma_a&=\sqrt{1+\lambda_a}-1\sim\frac4{\pi^2}\sqrt a,\label{eq:gamma}\\
+   \psi(\ang)&=\frac2\pi\arctan\left(
+                      \sqrt{\bi/\ai}\tan\ang\right)+O(\sqrt a)
+           &&(0\le\ang\le\pi/2).\label{eq:psi}
+\end{align}
+The error is uniform. The angular field
+\[
+                  \Phi_a(\omega)=\rho^{\gamma_a}\psi(\ang)
+\]
+satisfies away from \(\rho=0\)
+\begin{equation}\label{eq:Phi}
+    \left(\Delta_\omega+\nabla_\omega\log Q\cdot\nabla_\omega\right)
+                 \Phi_a=-\gamma_a(\gamma_a+3)\Phi_a,\qquad
+        |\nabla_\omega\Phi_a|\le \frac C{\sqrt a\,\rho}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The energy of \(\psi\) on the quadrant is at least \(1/R_*\) by Cauchy--Schwarz and its weighted square integral is at most \(J\). For the reverse estimate test with \(f(t)=R_*^{-1}\int_0^t q_a^{-1}\), extended evenly about \(\pi/2\). The energy on the quadrant is \(1/R_*\), and the weighted square integral is at least
+\[
+    J-\frac2{R_*}\int_0^{\pi/2} q_a(t)
+                        \int_t^{\pi/2}\frac{\dd v}{q_a(v)}\dd t
+             \ge J-\frac{\pi^2}{4R_*}
+\]
+because \(q_a\) is increasing there. This proves \eqref{eq:gamma}. Integrate \eqref{eq:angular} backwards from the midpoint to get \(q_a(t)\psi'(t)=\lambda_a\int_t^{\pi/2}q_a\psi\), so \(\|\psi'\|_\infty\le C/\sqrt a\). Integrating once more,
+\[
+  \psi(t)=\lambda_a\left(\int_0^{\pi/2}q_a\psi\right)\int_0^t q_a^{-1}
+          +O(\lambda_a).
+\]
+The error is uniform by \(\int_0^u q_a(v)\psi(v)\dd v\le u q_a(u)\). Evaluation at \(\pi/2\) gives \(\psi=f+O(\sqrt a)\). The elementary tangent substitution yields \eqref{eq:psi} and the formula for \(R_*\).
+
+In \(\R^3\), the function \(r^{\gamma_a}\Phi_a\) is independent of \(x_1\). In the transverse plane it has radial power \(\gamma_a\) and angular factor \(\psi\). Thus it solves \(\dv(r^2Q\nabla(r^{\gamma_a}\Phi_a))=0\) since \(\gamma_a(\gamma_a+2)=\lambda_a\). Separating the three-dimensional radius gives the first identity in \eqref{eq:Phi}. The gradient bound follows by differentiation.
+\end{proof}
+
+\section{Matching to the angular solution}\label{sec:matching}
+
+Use the compactness subsequence of Section~\ref{sec:inputs} with \(\varphi_0=0\), \(\vA=\vA(0)\), and write
+\[
+       R=a^{-1/2},\qquad \mathcal E=\operatorname{span}\{\vA,\wz\},
+       \qquad \vX=\operatorname{proj}_{\mathcal E^\perp} U,\qquad
+       v=U\cdot\wx .
+\]
+In particular \(R/S\to0\). In this section take \(\alpha>0\), so the coordinate \(\rho\) specifies the angle from the positive first axis.
+
+\begin{lemma}[The initial sphere]\label{lem:initial}
+For every fixed \(0<\epsilon<1<K\),
+\begin{align}
+ &\sup_{r=R,\ \rho\le K/\sqrt R}|\vX|\longrightarrow0,\label{eq:plane}\\
+ &\sup_{\substack{r=R\\\epsilon/\sqrt R\le\rho\le K/\sqrt R}}
+ \left|U-\vA\cos(\theta_*\Phi_a)-\wz\sin(\theta_*\Phi_a)\right|
+                           \longrightarrow0 .\label{eq:match}
+\end{align}
+\end{lemma}
+\begin{proof}
+It suffices to check every sequence of points, taking \(\xi\ge0\) by reflection. If \eqref{eq:edge} holds then \(U\to\vA_+\), giving the first assertion. In the range of \eqref{eq:match} we also have \(\sin\ang/\sqrt a\to\infty\) and \(\rho^{\gamma_a}\to1\), giving \(\Phi_a\to1\) by \eqref{eq:psi} and symmetry.
+
+Otherwise pass to a subsequence on which \(\xi=O(R^{-4}+\sqrt s+\sqrt a\,\rho)\). Let \(S'=R\sqrt{1-\xi^2}\) and take the horizontal projection of the point as a new centre. Its angular width \(d'\) and physical transverse width \(w'=S'd'\) in the scaled variables satisfy
+\[
+       d'\asymp R^{-4}+\sqrt s+\sqrt a\,|\omega_2|,
+            \qquad d'\gtrsim a^2,\qquad w'\le C_K a^{1/4}.
+\]
+Since \(\rho\le|\omega_2|+\xi\), we have \(R\xi=O(w')\). Thus \eqref{eq:shortlimit} applies with limiting azimuth zero, proving \eqref{eq:plane}. In the range of \eqref{eq:match}, \(\xi=O(\sqrt a\,\rho)\), \(|\omega_2|\sim\rho\) and \(R^{-4}+\sqrt s=o(\sqrt a\,\rho)\). Consequently
+\[
+        \frac{R\xi}{w'}=
+                \sqrt{\bi/\ai}\,\frac{\xi}{|\omega_2|}+o(1).
+\]
+Equation \eqref{eq:psi}, \(\rho^{\gamma_a}\to1\) and \(\kappa_Z=2\theta_*/\pi\) identify the local angle in \eqref{eq:shortlimit} with \(\theta_*\Phi_a+o(1)\). This proves the second assertion, including when \(\xi=0\).
+\end{proof}
+
+\head{Confinement to the plane of columns}
+For each fixed \(K\) we have
+\begin{equation}\label{eq:confine}
+ \sup_{\substack{R\le r\le3S/2,\ \alpha>0\\ \rho\le K/\sqrt R}}
+                  |\vX|\longrightarrow0 .
+\end{equation}
+Indeed \(\eig\vA=\eig\wz=0\), so
+\[
+              \cL\vX=\eig\vX-g\vX .
+\]
+Use the function \(|\vX|^p/(v-v_0)^{p-1}\), with \(p\) a sufficiently large even integer. It is subharmonic on the cone \(\alpha>3/4\) by convexity as in \eqref{eq:direction}, since \(\vX\cdot\eig\vX\ge0\). For any fixed \(K'>2K\), use \eqref{eq:plane} up to \(\rho\le K'/\sqrt R\) at \(r=R\). Compare on \(R<r<2S,\alpha>3/4\) with a constant \(o(1)\) plus a fixed multiple of
+\[
+     \frac R{(K')^2}\left(1-\alpha+C(R^{-1}-r^{-1})\right)
+                                  +\exp(c_2(r-2S)).
+\]
+As in Section~\ref{sec:initial} the sum covers all other boundary portions. On the region in \eqref{eq:confine} the upper limit is at most \(C(1+K^2)/(K')^2\). Let \(K'\to\infty\).
+
+\head{A nonlinear error estimate}
+On the region in \eqref{eq:confine} write
+\begin{equation}\label{eq:angle}
+    U=H_0(\vA\cos\Theta+\wz\sin\Theta)+\vX,\qquad
+    H_0=\sqrt{1-|\vX|^2},\qquad |\Theta|<\pi/2 .
+\end{equation}
+This branch is legitimate since \(v\ge c_0\), \(\vA\cdot\wx>0\) and \(|\vX|=o(1)\), so \(U\cdot\vA\) is bounded below by a positive constant. The two projected coordinates solve the same scalar equation with coefficient \(g\). Thus
+\begin{equation}\label{eq:theta}
+       \cL\Theta=-2\nabla\log H_0\cdot\nabla\Theta,\qquad
+       |\cL\Theta|\le C |\vX|\,|\nabla\vX|\sqrt g .
+\end{equation}
+Smallness of the first factor alone need not give a useful integrated error on an expanding region.
+
+\begin{lemma}[Angle comparison]\label{lem:compensate}
+On the region in \eqref{eq:confine}, for each fixed \(K\) there are nonnegative functions \(E\) tending uniformly to zero such that
+\begin{equation}\label{eq:comp}
+               \cL(\Theta+E)\ge0,\qquad \cL(-\Theta+E)\ge0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose \(0<\delta\to0\) with \(\sup|\vX|\le\delta\), and take an integer \(p>2/v_0+2\) with \(v_0=c_0/2\) as in \eqref{eq:direction}. Let
+\[
+    E_0=\delta^{2-p}\frac{(\delta^2+|\vX|^2)^{p/2}}{(v-v_0)^{p-2}},
+        \qquad c\delta^2\le E_0\le C\delta^2 .
+\]
+The Hessian of \(|Y|^p/t^{p-2}\), \(Y=(\vX,\delta)\), \(t=v-v_0\), controls the square of the \(Y\)-increment after division by \(|Y|^2\) and multiplication by the function. Indeed on the relative increments parallel to \(Y\) and in \(t\), the Hessian divided by the function has matrix
+\[
+      \begin{pmatrix}
+          p(p-1)&-p(p-2)\\
+          -p(p-2)&(p-2)(p-1)
+      \end{pmatrix}.
+\]
+Its determinant is \(p(p-2)>0\). The perpendicular relative increments have coefficient \(p\). Therefore the second derivative contribution in \(\cL E_0\) is at least \(c|\nabla\vX|^2\). Using \(\vX\cdot \eig\vX\ge0\), the first derivative contribution is at least
+\[
+             E_0 g\left((p-2)v/(v-v_0)-p\right)\ge c\delta^2 g .
+\]
+The last inequality follows from \(p v_0>2\) and \(v\le1\). Thus \(\cL E_0\ge c(|\nabla\vX|^2+\delta^2 g)\). Equation \eqref{eq:theta} proves \eqref{eq:comp} with \(E=C E_0\).
+\end{proof}
+
+\section{Outer and inner angular comparisons}\label{sec:transfer}
+
+Keep \(d<a^{10}\). Define the angular matching radius
+\begin{equation}\label{eq:rho0}
+              \rho_0=d a^{-2}.
+\end{equation}
+We will compare uniformly on \(S/2\le r\le 4S/3\), \(\rho=\rho_0,\alpha>0\). In particular \(R\ll S\), \(R\rho_0^2\to0\), and
+\begin{equation}\label{eq:thin}
+         S\rho_0^2=(Sd)d a^{-4}=w d a^{-4}\longrightarrow0 .
+\end{equation}
+Here and below an arrow concerns the chosen sequence.
+
+\head{Outer comparison}
+For fixed \(0<\epsilon<1<K\) work on
+\[
+    R<r<3S/2,\qquad
+    \frac{r^{-4}+\sqrt s}{a}<\rho< K/\sqrt R,\qquad \alpha>0 .
+\]
+For small \(a\) the lower boundary lies below the upper one, since \(R=a^{-1/2}\) and \(\sqrt s<a^{10}\). In this region \(Q\ge c a\rho^2\), so \(H/Q\le C a\) and \(\eta_\rho\ge7/8\). The angular field in \eqref{eq:Phi} is an approximate solution for the full operator,
+\begin{equation}\label{eq:error}
+        |\cL\Phi_a|\le\frac C{r^2}
+               +\frac{C}{r^2\rho^2}
+                   \left(\frac{r^{-4}+\sqrt s}{a\rho}\right)^2 .
+\end{equation}
+Indeed the drift changes by
+\[
+        -r^{-2}\frac{H}{Q+H}\nabla_\omega\log Q\cdot\nabla_\omega\Phi_a
+\]
+relative to the homogeneous expression. The bounds \(|\nabla_\omega\log Q|\le C/(\sqrt a\,\rho)\) and \eqref{eq:Phi} suffice. The first follows from \(|\nabla_\omega Q|\le C\sqrt Q\).
+
+Use \eqref{eq:Y} with \(u=\rho\) and
+\[
+        b_4=a^{-1}r^{-4},\qquad b_0=a^{-1}\sqrt s,\qquad
+        b_8=\epsilon R^{-1/2}(R/r)^8 .
+\]
+The second term in \eqref{eq:error} is bounded by \(C(Y_4+Y_0)/(r^2\rho^2)\), since the ratio in parentheses is less than one. The first is covered by the negative \(\cL\) of a fixed multiple of \(R^{-1}-r^{-1}\). Thus for large fixed constants \(C,C'\) the following nonnegative function has \(\cL\) at most \(-\theta_*|\cL\Phi_a|\).
+\begin{align*}
+ \mathcal B={}& C\left[R^{-1}-r^{-1}
+             +\sum_{j=0,4,8}(Y_j+C'J_j)\right]\\
+       &+C\left[\frac R{K^2}
+            \left(1-\alpha+C'(R^{-1}-r^{-1})\right)
+                  +e^{c_2(r-3S/2)}\right].
+\end{align*}
+The maximum principle applied to \(\pm(\Theta-\theta_*\Phi_a)+E-\mathcal B\) gives
+\begin{equation}\label{eq:comparison}
+                 |\Theta-\theta_*\Phi_a|\le o(1)+\mathcal B .
+\end{equation}
+Indeed \(E=o(1)\) for each fixed \(K\) by Lemma~\ref{lem:compensate}. On the initial patch the angle error tends uniformly to zero by \eqref{eq:match}. At smaller \(\rho\) on that sphere \(Y_8\ge1\). At the moving lower side \(Y_4+Y_0\ge1\), at the upper side \(R(1-\alpha)/K^2\ge1/2\), and the exponential is one at the outer face. All angles are bounded. The constants in \(\mathcal B\) are independent of \(K,\epsilon\).
+
+At \(\rho=\rho_0,\ S/2\le r\le4S/3\) we have \(r^{-4}+\sqrt s\lesssim d\), so \(Y_4+Y_0\le C a^{\pp}\). Moreover
+\[
+       \frac{b_8(r)}{\rho_0}
+          \le C\epsilon a^2 R^{15/2}S^{-4}\longrightarrow0 ,
+\]
+since \(d\gtrsim S^{-4}\) and \(S\gtrsim a^{-5/2}\). Integration yields
+\[
+ J_4+J_0+J_8
+   \le C\left((a^{-1}R^{-7/2})^{\pp}
+         +(a^{-1}\sqrt{s S})^{\pp}+\epsilon^{\pp}\right).
+\]
+The first two terms vanish since \(R=a^{-1/2}\), \(a^{-1}\sqrt{sS}\le a^{-1}\sqrt{dw}\le a^4\sqrt w\to0\). Taking upper limits in \eqref{eq:comparison} gives a bound \(C(\epsilon^{\pp}+K^{-2})\). Letting \(\epsilon\downarrow0,\ K\to\infty\) proves
+\begin{equation}\label{eq:outer}
+       \sup_{\substack{S/2\le r\le4S/3,\ \rho=\rho_0\\\alpha>0}}
+               |\Theta-\theta_*\rho_0^{\gamma_a}\psi(\ang)|\to0 .
+\end{equation}
+The angle is the same branch on all these regions by \eqref{eq:angle}.
+
+\head{Inner comparison}
+Set \(\Theta_0=\theta_*\rho_0^{\gamma_a}\) and work on
+\[
+   S/2<r<4S/3,\quad \rho<\rho_0,\quad \alpha>0,\qquad
+   \xi>M(r^{-4}+\sqrt s+\sqrt a\,\rho).
+\]
+Choose \(M\) as in \eqref{eq:side}. Equation \eqref{eq:comp} holds here by taking a fixed \(K>1\) in \eqref{eq:confine}. At the outer angular side \(\rho=\rho_0\), \eqref{eq:psi} and \eqref{eq:outer} give
+\[
+           |\Theta-\Theta_0|\le o(1)+C\sqrt a\,\rho/\xi .
+\]
+Indeed on the upper semicircle \(1-\psi(\ang)\le C\sqrt a/\sin\ang\). This error, apart from \(o(1)\), is bounded by \(C B_*\) with \eqref{eq:extra}. At the lower side use \(B_*\) and \(Y_0,Y_4\) with \(u=\xi,\ b_0=\sqrt s,\ b_4=r^{-4}\). These \(Y_j\) are already superharmonic by \eqref{eq:Y} and \(r\xi^2\le C S\rho_0^2\to0\), without a radial correction.
+
+To control both radial faces use
+\[
+          B_{\rm rad}=\frac{(r-S)^2}{S^2}+C S(\rho_0^2-\rho^2).
+\]
+It is nonnegative in the domain and bounded below on those faces. It is superharmonic for \(C\) large. In fact the first term costs at most \(C_1/S\) under \(\cL\), while
+\[
+          r^2\cL\rho^2=4-6\rho^2+4\eta_\rho(1-\rho^2)\ge c>0 .
+\]
+Comparison with \eqref{eq:comp} now gives
+\begin{equation}\label{eq:inner}
+              |\Theta-\Theta_0|
+                      \le o(1)+C(B_{\rm rad}+B_*+Y_0+Y_4).
+\end{equation}
+
+\head{Returning to the transverse width}
+Take \(x=x_*+wY\) with fixed \(Y_3\) sufficiently large and positive. Then \(r/S\to1,\ \xi\sim dY_3\), and
+\[
+  \rho\le C d(a^{-1/2}+|Y|),\qquad
+     \sqrt a\,\rho\le C d(1+\sqrt a\,|Y|).
+\]
+These bounds use \(|\sin\varphi|\le d/\sqrt a\). Thus the point is eventually in the inner comparison region. The radial term tends to zero by \eqref{eq:thin}. The logarithm in \eqref{eq:extra} costs at most \(C a^{\pp/2}\log(1/a)+o(1)\), since \(\rho\ge\xi\) and \(\rho_0=d a^{-2}\). The other terms in \eqref{eq:inner} give
+\begin{equation}\label{eq:matching}
+          \limsup|\Theta(x_*+wY)-\Theta_0|\le C Y_3^{-\pp}
+\end{equation}
+with a constant independent of fixed horizontal \(Y\). Reflection gives the negative side with opposite angle.
+
+By \eqref{eq:gamma} and \eqref{eq:rho0},
+\begin{equation}\label{eq:att}
+              \frac{2\Theta_0}{\pi}-\ek\longrightarrow0 .
+\end{equation}
+Indeed \(\gamma_a|\log a|\to0\), and when \(\sqrt a\log(1/d)\) stays bounded the difference of the exponents tends to zero. When it tends to infinity both exponentials vanish. Subsequences cover arbitrary paths. This is an absolute estimate.
+
+Finally pass to a subsequence with \(\ek\to\kappa\). By \eqref{eq:confine} on the rescaled compact sets the columns outside \(\mathcal E\) vanish uniformly. The compactness and gradient argument following \eqref{eq:M} yields a \(C^1_{\loc}\) subsequential limit in \(\mathcal E\) with scalar angle solving \(\dv(M\nabla\Theta_\infty)=0\). Equations \eqref{eq:matching}--\eqref{eq:att} give uniform limits \(\pm\pi\kappa/2\) at the two ends. The slab comparison identifies \(\Theta_\infty=\kappa\arctan Y_3\), including \(\kappa=0\). Substitution into \eqref{eq:system} gives \eqref{eq:profile}. The central value tends to \(\vA\), giving \eqref{eq:orbit} with the actual central value in each column space. The constant \(\kappa_Z\) is independent of the limiting kinetic minimizer by \cite[Section 11]{equator}. Every sequence admits the reductions above, completing the proof of Theorem~\ref{thm:profile}.
+
+\section{Changes of scale for the full family}\label{sec:scales}
+
+We now take \(s>0\). If a sequence has \(a\to a_\infty>0\), \cite[Theorems 1--3]{axis} applies. We will verify the agreement of constants after treating \(a\to0\). On a subsequence with \(a\to0\), assume
+\[
+             \ell=s/a\to l\in[0,1],\qquad T\to T_0 .
+\]
+Here \(T\) is from \eqref{eq:normscale}, so \(1-\kappa_Z^2\le T_0\le1\). Define
+\[
+      P(y)=\frac1{2(1+y^2)^2},\quad
+      J_p^0=\int_\R P^p=2^{-p}\Beta(1/2,2p-1/2),\quad
+                      C(0)=\frac{2\pi}{3}J_{3/2}^0 .
+\]
+Use \(u=(u_1,u_2)\in\R^2,\ v\in\R\) and \(\delta=v_*^{1/3}\). Introduce
+\begin{align}
+ H_s(u,v)&= h F\left(\sqrt{h/s}\,u_1,\sqrt{h/a}\,u_2,\sqrt h\,v\right),\notag\\
+ G_s(u,v)&=\delta^2 H_s(\delta u,\delta v)
+    =s^{3/4} F\left(s^{-1/8}u_1,s^{-1/8}\sqrt\ell\,u_2,s^{3/8}v\right).
+ \label{eq:scales}
+\end{align}
+The first linear map of positions has determinant one. The second has determinant \(\delta^3=v_*\). For \(\Lambda\ge0\) and \(u_1\ne0\), set
+\begin{align}
+   R_l(u)&=(u_1^2+l u_2^2)^{1/2},\qquad
+   W_{l,\Lambda}^2=|u|^2+\sigma\Lambda^4 R_l(u)^{-6},\notag\\
+   H_{l,\Lambda}&=W_{l,\Lambda}^{-2}P(v/W_{l,\Lambda}),\qquad
+       G_l=H_{l,1},\qquad H_*=H_{l,0}.
+ \label{eq:H}
+\end{align}
+The last profile is independent of \(l\). Values on a null set do not affect the integral results.
+
+\begin{lemma}[Intermediate levels]\label{lem:levels}
+For any \(\lambda>0\) varying along the specified sequence with \(h/\lambda\to0\) and \(\lambda\delta^2\to\Lambda<\infty\),
+\begin{equation}\label{eq:HL}
+    \lambda^{-1}H_s(\lambda^{-1/2}u,\lambda^{-1/2}v)
+                   \longrightarrow T_0 H_{l,\Lambda}
+                    \quad\text{in }L^\infty_{\loc}(u_1\ne0).
+\end{equation}
+If \(\cD_f(t)=|\{|f|>t\}|\), then
+\begin{equation}\label{eq:levels}
+     \lambda^{3/2}\cD_{H_s}(\lambda)\longrightarrow
+       \begin{cases}
+        T_0^{3/2}C(0),&\Lambda=0,\\
+        \Lambda^{3/2}\cD_{T_0 G_l}(\Lambda),&\Lambda>0 .
+       \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On any compact range with \(u_1\ne0\) the horizontal centre in \eqref{eq:HL} has radius \(S=\sqrt{h/(s\lambda)}\,R_\ell(u)\), uniformly tending to infinity by \(\lambda\delta^2=O(1)\) and \(\sqrt{h/s}\,\delta=s^{-1/8}\). Its width in \eqref{eq:width} satisfies
+\[
+         \frac{\lambda w^2}{h}
+                \sim |u|^2+\sigma(\lambda\delta^2)^4 R_\ell(u)^{-6}
+                 \longrightarrow W_{l,\Lambda}^2.
+\]
+Indeed \(s^3 h^{-4}=\delta^8\). Thus \(w\to0\) and \(d=w/S\asymp\sqrt s\) uniformly on this compact set. This is where the attenuation enters the norms. In \eqref{eq:width},
+\[
+       \ek^2=\kappa_Z^2\exp\left(
+         -\frac4{\pi^2}\sqrt a\log(1/s)+O(\sqrt a)\right)
+        =1-T+o(1).
+\]
+
+Applying Theorem~\ref{thm:profile} gives \eqref{eq:HL}. To justify the essential supremum over moving centres, cover the compact horizontal image by finitely many disks of radii \(w/2\) at centres in it. The errors on the corresponding bounded rescaled cylinders are uniform by the sequential statement. The width as a horizontal function satisfies
+\[
+               |\nabla w|\le C(\sqrt a+S^{-4})
+\]
+on the tail, by differentiating \(w^2=s x_1^2+a x_2^2+
+       \beta(S)(S^2-s x_1^2-a x_2^2)\) using \eqref{eq:beta}. Hence its relative change on each disk vanishes uniformly, as does the change of \(\ek\). The finite cover incurs no multiplicative error in this norm.
+
+For domination, \cite[Section 8]{rank} gives \(|F|\le C+C/(x^T D x+r^{-6})\). On \(S\ge1\), \(|z|^2+r^{-6}\gtrsim |z|^2+S^{-6}\) by splitting at \(|z|=S\). On \(S<1\) the potential \(F\) is uniformly bounded. Since \(R_\ell(u)\le|u|\), it follows that
+\begin{align}
+    |H_s|&\le C h+\frac{C}{|u|^2+\delta^8 |u|^{-6}+v^2},\notag\\
+    |G_s|&\le C s^{3/4}+\frac{C}{|u|^2+|u|^{-6}+v^2}.
+ \label{eq:rough}
+\end{align}
+Thus the level-one sets in \eqref{eq:HL} lie in a fixed ball. On this ball discard a strip of arbitrarily small volume near \(u_1=0\). The limit level one has zero volume by strict transverse decrease in \(|v|\), so volumes converge. For \(\Lambda>0\) use \(H_{l,\Lambda}=\Lambda^{-1}G_l(\Lambda^{-1/2}u,\Lambda^{-1/2}v)\). For \(\Lambda=0\) polar coordinates in \(u\) and \(v=|u|y\) give \(\cD_{H_*}(t)=C(0)t^{-3/2}\). This yields \eqref{eq:levels}.
+\end{proof}
+
+\section{Critical rearrangements and the weak endpoint}\label{sec:weak}
+
+\head{Finite \(q\)}
+We give the passage from Lemma~\ref{lem:levels} to the infimum over additive constants. In the coordinates of \eqref{eq:scales}, \(\cN_{3/2,q}(H_s)=h\cN_{3/2,q}(F)\). Write \(B_s=(|H_s|-1)_+\). By \eqref{eq:rough} its support has uniformly bounded volume and
+\[
+       B_s^*(v)\le C\min(v_*^{-2/3},v^{-2/3}).
+\]
+At every fixed \(0<t<1\), \eqref{eq:levels} with \(\Lambda=0\) gives
+\[
+           (v_*^t)^{2/3}B_s^*(v_*^t)\longrightarrow T_0 C(0)^{2/3}.
+\]
+Indeed bracket the rearrangement by testing levels \(1+c(v_*^t)^{-2/3}\) for \(c\) just above and below \(T_0 C(0)^{2/3}\). The parts \(v<v_*\) and \(v>1\) have bounded contribution to the \(q\)-th power of the Lorentz expression for \(B_s\). On \(v_*\le v\le1\) substitute \(v=v_*^t\) and use dominated convergence. Clipping at height one thus gives the upper bound in \eqref{eq:critical} for \(a\to0\).
+
+For the reverse bound take \(H_s=c_s+g_s+u_s\) within one of the minimum cost. Then \(|c_s|+\|u_s\|_\infty=O((\log(1/v_*))^{1/q})\). For the shift integrate on a fixed set of volume one where \(|H_s|\) is uniformly bounded, using H\"older on \(\int_0^1g_s^*(v)\dd v\) against \(v^{1/3}\) in \(\dd v/v\). Therefore
+\[
+          g_s^*(v)\ge(B_s^*(v)-|c_s|-\|u_s\|_\infty)_+
+\]
+has the same lower limit after multiplying by \(v^{2/3}\) at \(v=v_*^t\), \(0<t<1\). Fatou's lemma in \(t\) yields the required lower bound.
+
+\head{Weak endpoint}
+For \(q=\infty\), the exact limit is
+\begin{equation}\label{eq:sup}
+       \lim h\cN_{3/2,\infty}(F)= T_0 W(l),\qquad
+           W(l)=\sup_{\Lambda>0}\Lambda\cD_{G_l}(\Lambda)^{2/3}.
+\end{equation}
+First \(W(l)\ge C(0)^{2/3}\), by taking \(\Lambda\downarrow0\) in the unit-level volumes of \(H_{l,\Lambda}\), using the same domination as in Lemma~\ref{lem:levels}. To prove the upper bound in \eqref{eq:sup} clip \(H_s\) at height \(\sqrt h\), a vanishing bounded cost. The weak expression for the excess is
+\[
+       \sup_{\lambda>\sqrt h}(\lambda-\sqrt h)\cD_{H_s}(\lambda)^{2/3}.
+\]
+For nonempty levels \(\lambda\delta^2\) stays bounded by \eqref{eq:rough}. Apply \eqref{eq:levels} along subsequences of nearly maximizing levels. The case \(\Lambda=0\) contributes at most \(T_0 C(0)^{2/3}\), and every other limit is bounded by \(T_0W(l)\).
+
+Conversely near-minimizing decompositions now have \(|c_s|+\|u_s\|_\infty=O(1)\) by the same volume-one test. At each fixed \(\Lambda>0\) use the level \(\lambda=\Lambda\delta^{-2}\to\infty\). The weak expression for \(g_s\) is at least \((\lambda-|c_s|-\|u_s\|_\infty)_+\cD_{H_s}(\lambda)^{2/3}\). By \eqref{eq:levels} this tends to \(\Lambda\cD_{T_0G_l}(\Lambda)^{2/3}\). Taking the supremum proves \eqref{eq:sup}.
+
+\head{The aspect ratio}
+Let \(D_l(\phi)=\cos^2\phi+l\sin^2\phi\), and define
+\begin{align}
+  I(e)&=\int_0^1 x\sqrt{t_e(x)(1-t_e(x))_+}\dd x,\qquad
+            t_e(x)=\sqrt{x^2+e x^{-6}},\qquad I(0)=\pi/16,\notag\\
+  I_l(e)&=\frac1{2\pi}\int_0^{2\pi} I\big(e/D_l(\phi)^3\big)\dd\phi,\qquad
+  K(l)=\left(\sup_{e\ge0}\frac{I_l(e)}{I(0)}\right)^{2/3}.
+ \label{eq:K}
+\end{align}
+At zeros of \(D_0\) the integrand can be assigned any value. The integral \(I\) is continuous and vanishes for \(e\ge1\). Dominated convergence gives joint continuity of \(I_l(e)\) on the compact parameter square, so \(K\) is continuous. In the definition of \(W(l)\), use polar coordinates \(u=r(\cos\phi,\sin\phi)\) and set \(L=(2\Lambda)^{-1/2}\). At fixed \(u\) the allowed transverse length is \(2\sqrt{W_{l,1}(L-W_{l,1})_+}\). Substituting \(r=Lx\) gives
+\begin{equation}\label{eq:volume}
+           \Lambda^{3/2}\cD_{G_l}(\Lambda)
+                    =4\pi\,2^{-3/2} I_l(\sigma L^{-8}).
+\end{equation}
+Since \(4\pi\,2^{-3/2} I(0)=C(0)\), we have \(W(l)=C(0)^{2/3}K(l)\). For \(l>0\) the strict gain \(I(e)>I(0)\) at all sufficiently small positive \(e\), proved in \cite[Section 9]{axis}, gives \(1<K(l)\le K(1)\) by averaging. The enclosure for \(K(1)\) is \cite[Theorem 2 and Section 11]{axis}.
+
+For \(l=0\) the profile has the form
+\[
+      G_0(u,v)=\frac{u_1^2+\sigma u_1^{-6}+u_2^2}
+                  {2(u_1^2+\sigma u_1^{-6}+u_2^2+v^2)^2}.
+\]
+We give the perpendicular-direction comparison in this limiting case to also record a quantitative deficit. At level \(\Lambda>0\) let \(x=\sqrt\Lambda\,|u_1|\), \(E=\sigma\Lambda^4\), \(q=x^2+E x^{-6}\). Use polar angle \(\vartheta\) and squared radius \(Y\) for \(\sqrt\Lambda\,(u_2,v)\), and let \(c=\cos^2\vartheta\). Then \(G_0>\Lambda\) is \(q+cY>2(q+Y)^2\), giving squared-radius range of length
+\[
+     R(q,c)=\frac14\left(c-4q+\sqrt{c^2+8(1-c)q}\right)
+                  \quad (0\le q<1/2)
+\]
+and zero thereafter. For \(J(q)=R(q,c)+R(q,1-c)\) we have \(J(0)=1/2\) and
+\[
+       -2\le J'(q)\le -2+\frac{\sqrt c+\sqrt{1-c}}{\sqrt{8q}}
+                          \le -2+\frac1{2\sqrt q}\qquad (0<q<1/2).
+\]
+In particular \(J\) is nonincreasing beyond \(1/16\). Put \(x_0=(2E)^{1/6}\). On \(0<x<x_0\) the new area is zero. If \(x_0\ge1/4\) there is strict loss and no gain farther out. Otherwise the loss in the integral of \(J\) there is at least \(x_0(1/2-2x_0^2/3)\). Any gain beyond \(x_0\) is bounded by
+\[
+          \int_{x_0}^\infty\sqrt E\,x^{-3}\dd x
+                          =x_0/(2\sqrt2)
+\]
+using \(J(x^2+\Delta)-J(x^2)\le\sqrt\Delta\) for \(\Delta\ge0\). This is strictly smaller. Integrating the paired result over the angle, the scaled superlevel volume is strictly below its value at \(E=0\), with loss at least \(c' E^{1/6}\) for small \(E\). Equation \eqref{eq:volume} therefore gives
+\begin{equation}\label{eq:deficit}
+      K(0)=1,\qquad I_0(e)<I(0)\quad(e>0),\qquad
+           I_0(e)\le I(0)-c'' e^{1/6}\quad (0<e\ll1).
+\end{equation}
+Here \(e=16E\). The zero subscript of \(I_0\) denotes the aspect ratio, as distinct from \(I(0)\).
+
+\head{Conclusion for all paths}
+Under \(y_1=u/\sqrt a\), \(y_2=v\), the integrand \(P_a\) in \eqref{eq:axisP} becomes
+\[
+         \frac{1+(1-a)u^2+a(1-a)v^2}
+                    {2(1+u^2+(1-a)v^2)^2}.
+\]
+It is dominated by \(C/(1+u^2+v^2)\) for \(a\le1/2\). For its limiting \(3/2\) power substitute \(v=\sqrt{1+u^2}\,y\). The integral tends to \(\pi J_{3/2}^0\). This proves continuity of \(C\) at zero. We have established \eqref{eq:critical} on every sequence with \(a\to0\), by the subsequence argument.
+
+If \(a\to a_\infty>0\), then \(T\to1,\ K(\ell)\to1\) and \(\log(1/v_*)\sim(5/8)\log(1/s)\). Moreover \(h^{-1}C(a)^{2/3}=s^{-1/3}(C(a)/\sqrt a)^{2/3}\). Hence \eqref{eq:critical} is exactly the axis case of \cite[Theorem 2]{axis} in the limit. Compactness of the possible \(a\) now gives uniformity. The statement for \(V\) follows because \(1/r\) belongs to the ordinary critical sum space at fixed cost. This proves Theorem~\ref{thm:critical}.
+
+\section{How the weak excess vanishes}\label{sec:weakrate}
+
+The aspect-ratio constant has a one-sided expansion at zero. This concerns the function \(K\) itself and asserts no additional rate for the errors in \eqref{eq:critical}.
+
+\begin{proposition}\label{prop:weak}
+Let \(F_0(e)=I(e)-I(0)\) and
+\[
+     M_*=\sup_{u\ge0}\int_0^\infty
+                        F_0\left(\frac{u}{(1+t^2)^3}\right)\dd t .
+\]
+Then \(0<M_*<\infty\) and
+\begin{equation}\label{eq:rate}
+              K(l)=1+\frac{4 M_*}{3\pi I(0)}\sqrt l+o(\sqrt l)
+                                  \qquad(l\downarrow0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The map \(y\mapsto\sqrt{y(1-y)_+}\) is \(1/2\)-H\"older for \(y\ge0\). Since \(t_e(x)-x\le\sqrt e\,x^{-3}\), integration shows
+\[
+                   |F_0(e)|\le C\min(1,e^{1/4}).
+\]
+By symmetry, use \(0\le\theta\le\pi/2\) with denominator \(\sin^2\theta+l\cos^2\theta\) in \eqref{eq:K}. For \(e=l^3 u\), \(u\) in a fixed compact subset of \([0,\infty)\), substitute \(\theta=\sqrt l\,t\). Then
+\[
+    \frac{I_l(l^3u)-I(0)}{\sqrt l}\ \longrightarrow\
+          \frac2\pi\int_0^\infty
+                         F_0\left(\frac{u}{(1+t^2)^3}\right)\dd t .
+\]
+Convergence is uniform on each such compact subset by dominated convergence along every converging sequence of \(u\). Indeed \(\sin^2\theta+l\cos^2\theta\ge c(l+\theta^2)\) there, giving a majorant \(C(1+t^2)^{-3/4}\) for bounded \(u\). The limit is positive for every sufficiently small fixed \(u>0\) by the strict gain for \(I\).
+
+For \(e\downarrow0\) with \(l/e^{1/3}\to0\), the substitution \(\theta=e^{1/6}t\) instead gives
+\[
+       \frac{I_l(e)-I(0)}{e^{1/6}}\ \longrightarrow\
+                  \frac2\pi\int_0^\infty F_0(t^{-6})\dd t <0 .
+\]
+Use the majorant \(C\min(1,t^{-3/2})\). The strict negative sign follows by setting \(l=0\) and using \eqref{eq:deficit}. For \(l\downarrow0\) choose maximizers on \(0\le e\le1\). Their parameters tend to zero by joint continuity and \eqref{eq:deficit}. The last negative limit excludes \(e/l^3\to\infty\) along any subsequence. Thus all maximizing \(u=e/l^3\) stay bounded. Comparing with each fixed \(u\) proves finiteness of \(M_*\) and gives the leading excess \((2/\pi)M_*\sqrt l\) for the maximum of \(I_l\). Taking the \(2/3\) power proves \eqref{eq:rate}.
+\end{proof}
+
+\section{The other ordinary exponents}\label{sec:remaining}
+
+We record the uniform formulas with the same definitions \eqref{eq:normscale} and \eqref{eq:axisP}. For \(3/2<p<\infty\), put
+\begin{align}
+ A_p(a)&=\frac{\sqrt a}{4}\left(\int_{\R^2}P_a(y)^p\dd y\right)
+       \sigma^{(3-2p)/8}\Beta\left(\frac{6p-5}{8},\frac{2p-3}{8}\right),\notag\\
+ M_p(l)&=\frac1{2\pi}\int_0^{2\pi}
+               (\cos^2\phi+l\sin^2\phi)^{3(2p-3)/8}\dd\phi .
+ \label{eq:Ap}
+\end{align}
+Define \(A_p(0)\) by continuity, as justified in the proof. In particular \(M_p(0)>0\).
+
+\begin{theorem}\label{thm:ordinary}
+Uniformly for \(s\le a\le(1-s)/2\) as \(s\downarrow0\) the following hold. For \(1\le p<3/2\), set \(\Delta=3/(2p)-1\) and \(D_p(a)=(C(a)p\Beta(p,3/2-p))^{1/p}\). Then
+\begin{equation}\label{eq:ordinarylow}
+     \cN_p(F)\sim
+        h^{-1} T\frac{1+\Delta}{2\Delta}
+                     (2\Delta D_p(a))^{1/(1+\Delta)} .
+\end{equation}
+For \(3/2<p<\infty\) and for the supremum endpoint, respectively,
+\begin{align}
+      \cN_p(F)^p&\sim v_* s^{-3p/4}T^p A_p(a)\frac{M_p(\ell)}{M_p(0)},
+                  \label{eq:ordinaryhigh}\\
+      \cN_\infty(F)&\sim s^{-3/4}\frac{3T}{16(3\sigma)^{1/4}} .
+                  \label{eq:ordinaryinf}
+\end{align}
+\end{theorem}
+\begin{proof}
+First take \(a\to0,\ \ell\to l,\ T\to T_0\). For \(p<3/2\), \(H_s\to T_0 H_*\) in \(L^p+L^\infty\) by \eqref{eq:HL} and \eqref{eq:rough}. Indeed the inverse square of the distance is locally in \(L^p\), and outside a large ball the essential supremum is small. For the nonnegative \(H_*\) vanishing at infinity in measure,
+\[
+    \cN_p(H_*)=\inf_{\alpha>0}
+        \left(\alpha/2+\|(H_*-\alpha)_+\|_p\right).
+\]
+As in \cite[Section 7]{axis}, in a decomposition as a constant plus two summands the shift is bounded by the cost of the bounded summand. Conversely center the clipping interval \([0,\alpha]\) at \(\alpha/2\). Using \(\cD_{H_*}(t)=C(0)t^{-3/2}\), the norm of the excess is \(D_p(0)\alpha^{-\Delta}\). Minimization proves \eqref{eq:ordinarylow} in this case.
+
+For \(p>3/2\) finite, \(G_s\to T_0 G_l\) locally off \(u_1=0\) by \eqref{eq:HL}. The majorant after clipping at \(C s^{3/4}\) in \eqref{eq:rough} belongs to \(L^p\). Thus \((|G_s|-Cs^{3/4})_+\to T_0 G_l\) in \(L^p\), proving the upper bound with coefficient \(T_0^p\int G_l^p\). For a lower bound take any decomposition of \(F\) with cost \(A\). Its shift has absolute value at most \(A+C\) by integration on a fixed set of volume one where \(F\) is uniformly bounded. On the image of any bounded set \(E\) in the coordinates of \(G_s\),
+\[
+      v_*^{1/p}s^{-3/4}\|G_s\|_{L^p(E)}
+            \le A+(2A+C)(v_*|E|)^{1/p}.
+\]
+As \(v_*\to0\) and \(v_*^{1/p}s^{-3/4}\to\infty\), exhaustion by bounded sets proves the reverse bound.
+
+It remains to identify the coefficient. In \eqref{eq:H} integrate in \(v=W_{l,1}y\), then use polar coordinates in \(u\) and substitute \(r^8/(\sigma D_l(\phi)^{-3})\) for the radial variable. This gives
+\begin{equation}\label{eq:int}
+    \int G_l^p=\frac{\pi J_p^0}{4}
+           \sigma^{(3-2p)/8}
+           \Beta\left(\frac{6p-1}{8},\frac{2p-3}{8}\right) M_p(l).
+\end{equation}
+At \(l=0\) there is a second evaluation. With \(t^2=u_1^2+\sigma u_1^{-6}\), substitute \(u_2=t y_1,\ v=t y_2\). The transverse profile becomes
+\[
+           \frac{1+y_1^2}{2(1+y_1^2+y_2^2)^2}.
+\]
+Its \(p\)-th power integrates to \(\lim_{a\downarrow0}\sqrt a\int P_a^p\), by the domination following \eqref{eq:deficit}. The remaining integral in \(u_1\) is \(\int_\R (u_1^2+\sigma u_1^{-6})^{1-p}\dd u_1\), equal to the beta factor with power of \(\sigma\) and multiplier \(1/4\) in \eqref{eq:Ap}. Hence \(\int G_0^p=A_p(0)\), proving \eqref{eq:ordinaryhigh} for \(a\to0\).
+
+For the supremum, \(G_s\to T_0G_l\) in essential supremum on the whole space. To justify this stronger statement, the proof of \eqref{eq:rough} gives the bound
+\[
+          |G_s|\le C s^{3/4}
+                 +C\big(|u|^2+R_\ell(u)^{-6}+v^2\big)^{-1}.
+\]
+For a fixed positive threshold, points above it therefore stay in a bounded set with \(R_\ell(u)\) bounded below. The same is true for the limit with \(R_l\). On such compact regions the proof of \eqref{eq:HL} applies with \(R_l(u)>0\) in place of \(u_1\ne0\). The threshold can be arbitrarily small. Since \(R_l(u)\le|u|\) with equality on \(u_2=0\), the maximum of \(G_l\) is \(3/(8(3\sigma)^{1/4})\), by minimizing \(r^2+\sigma r^{-6}\). Its essential infimum is zero. Half the essential range gives \eqref{eq:ordinaryinf}.
+
+Finally for \(a\to a_\infty>0\) use \cite[Theorem 3]{axis}. Then \(T\to1,\ M_p(\ell)/M_p(0)\to1\). The volume constant in that paper tends to \(C(a_\infty)/\sqrt{a_\infty}\), and the supercritical coefficient there is \(A_p(a_\infty)/\sqrt{a_\infty}\). In the subcritical formula the power of the volume constant is \(1/(p(1+\Delta))=2/3\). These identities give exactly \eqref{eq:ordinarylow}--\eqref{eq:ordinaryinf} on such sequences, proving the uniform statements.
+\end{proof}
+
+In physical units the screened potential is \(Z^2 F(Zx)\). The leading constants in the subcritical and critical laws are unchanged by this transformation. For \eqref{eq:ordinaryhigh} the right side acquires \(Z^{2p-3}\), and for \eqref{eq:ordinaryinf} it acquires \(Z^2\). This follows as in \cite[Section 10]{axis}, since the changes of variables commute with fixed dilations, \(H_*\) is homogeneous of degree \(-2\) and the weak supremum is invariant under a fixed rescaling of levels.
+
+These asymptotics concern the real scalar potential in a noninteracting ground-ensemble representation and its boundary realization. We do not obtain uniform estimates in \(Z\), identify a threshold for neutral boron or extract a logarithmic exchange coefficient for neutral atoms.
+
+\section{Reproducible finite checks}\label{sec:checks}
+
+The program \texttt{check\_transition.py} uses the Python 3.10 standard library or later. It writes \texttt{transition.csv} and \texttt{transition.log} in the current directory. All comparisons use integers and rational numbers.
+
+\head{The angular exponent}
+Take \(s=0,\ a=4^{-m},\ b=1-a\) for eleven positive integers \(m\) between 3 and 32. In \eqref{eq:gamma} use the exact \(J R_*=\pi^2/(8\sqrt{a(1-a)})\). The table encloses \(\gamma_a/\sqrt a\) and the angular attenuation at \(\rho=2^{-2^m}\). In this test \(\sqrt a\log(1/\rho)=\log2\) is fixed. Selected outward enclosures are
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+\(m\)&\(\gamma_a/\sqrt a\)&\(\rho^{\gamma_a}\)\\
+\midrule
+ 8 & \((0.40496134,0.40814746)\)&\((0.75359042,0.75525653)\)\\
+16 & \((0.40528348,0.40529585)\)&\((0.75508143,0.75508791)\)\\
+32 & \((0.40528473,0.40528474)\)&\((0.75508725,0.75508726)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The limiting entries are \(4/\pi^2\) and \(2^{-4/\pi^2}\). The latter lies between \(0.75508725181625\) and \(0.75508725181626\). The calculation brackets square roots by integer square root at scale \(2^{155}\), uses the alternating series in Machin's identity for \(\pi\), and evaluates \(\log2=2\operatorname{arctanh}(1/3)\) with a geometric tail bound. The exponential at the negative argument uses alternating bounds through degrees 25 and 26. These checks refer to the homogeneous comparison solution. They make no estimate of the finite-radius matching error for a physical ion.
+
+\head{Weak excess at two interior aspect ratios}
+The program checks
+\[
+                 K(1/4)>1.0013,\qquad K(1/16)>1.0007 .
+\]
+For each \(l\) use \(e=l^3/60^4\). Substituting the tangent and splitting at one, then using the reciprocal on the outer interval, gives
+\[
+ \frac{I_l(e)}{I(0)}=1+\frac{32}{\pi^2}\int_0^1
+      \left[F_0\left(e\left(\frac{1+t^2}{1+l t^2}\right)^3\right)
+           +F_0\left(e\left(\frac{1+t^2}{l+t^2}\right)^3\right)
+      \right]\frac{\dd t}{1+t^2}.
+\]
+Split \([0,1]\) into 48 equal intervals. Both arguments of \(F_0\) are monotone on each. With \(y=x^2\), each \(I(E)\) is half the integral on \(0<y<1\) of \(\sqrt{T(1-T)_+}\), \(T=\sqrt{y+E/y^3}\). Its integrand has variation at most two, since \(T\) has at most two monotone pieces and the outer function has variation one. Thus for \(N=8192\) midpoints the error after the factor \(1/2\) is at most \(1/(2N)\), by summing the variation on each half cell times its length.
+
+At each midpoint enclose \(\min(T,1)\) at both parameter endpoints by integer square roots with scale \(2^{30}\). The minimum of \(z(1-z)\) over an interval in \([0,1]\) occurs at an endpoint. Rounding the square root down and subtracting the quadrature error therefore gives a simultaneous lower bound throughout that entire parameter interval. Subtract an upper bound for \(I(0)=\pi/16\). Bound the signed integral on each of the 48 cells by using the appropriate endpoint of the weight \(1/(1+t^2)\). The lower bounds for the displayed ratios are \(1.00198778792640\) and \(1.00109624459349\), respectively. Squaring and comparing with the cubes of the claimed bounds gives the result.
+
+\head{Algebraic checks}
+The Hessian in Lemma~\ref{lem:compensate} is checked against a product of two binomial expansions in 810 rational cases. For the barriers \eqref{eq:Y}, use the Cartesian form \(r^{(1-j)\pp}|x_\perp|^{-\pp}\) up to a constant, with one or two transverse coordinates. Direct differentiation checks the logarithmic calculation in 486 cases. These checks address specific identities and enclosures. The arguments for the joint limits and the orbital equations require independent mathematical review.
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{fg} G. Friesecke and B. D. Goddard, \emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}. \href{https://arxiv.org/abs/0807.0628}{arXiv:0807.0628}, Theorem 3.1 and Tables 1--2. \href{https://doi.org/10.1137/080729050}{Journal version}.
+\bibitem{represent} J. Qiu, \emph{Kohn--Sham potentials for atomic ground-state densities}, working preprint, 28 December 2026, Theorem 3 and Lemma 6. File \texttt{Atomic-Kohn-Sham-Potentials.tex}.
+\bibitem{rank} J. Qiu, \emph{The full five-electron ground term}, working preprint, 28 December 2026, Sections 1--10 and 15--16. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/2b01be4fb62c17b6e639444107bec003580bd437/research/2026-12-28/rank}{Pinned source and verification materials}.
+\bibitem{equator} J. Qiu, \emph{Kohn--Sham potentials near an atomic nodal plane}, working preprint, 28 December 2026, Theorems 1 and 2. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/5d7dce3145416e1a2fa444ffe6e78e40bbba8686/research/2026-12-28}{Pinned collection of papers and verification materials}.
+\bibitem{axis} J. Qiu, \emph{Kohn--Sham potentials near an atomic nodal axis}, working preprint, 28 December 2026, Theorems 1--3 and Sections 6--11. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/5d7dce3145416e1a2fa444ffe6e78e40bbba8686/research/2026-12-28}{Pinned collection of papers and verification materials}.
+\end{thebibliography}
+\endgroup
+\end{document}
