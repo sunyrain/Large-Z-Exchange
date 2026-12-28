@@ -18,6 +18,10 @@ PASS annular trace error at the power threshold
 PASS distant mixed error at the power threshold
 PASS ball integral for the interaction commutator
 PASS example of the Pauli block identity
+PASS double commutator, one-dimensional product rule
+PASS pointwise dilation in nuclear coordinates
+PASS pointwise leading comparison radius
+PASS pointwise oscillation radius
 PASS 8 complex outgoing Green function and Wronskian comparisons
 Largest absolute Wronskian or scaled density residual: 2.37389e-66
 These are algebra and normalization checks, not uniform asymptotic bounds.

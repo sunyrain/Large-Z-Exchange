@@ -7,9 +7,9 @@ Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
-**28 December 2026 · [Pointwise Coulomb exchange](research/2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Transfer to a growing nuclear region](research/2026-12-28/Fermi-Surface-Transfer.pdf)** · [中文审读稿](research/2026-12-28/中文增补与审读.pdf) · [Source and tests](research/2026-12-28/README.md)
+**28 December 2026 · [Coulomb exchange](research/2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Integrated transfer](research/2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer](research/2026-12-28/Pointwise-Nuclear-Transfer.pdf)** · [中文审读稿](research/2026-12-28/中文增补与审读.pdf) · [Source and tests](research/2026-12-28/README.md)
 
-Two working supplements by Jiangjie Qiu give the first oscillatory correction to the exchange defect for filled Coulomb shells and compare that defect with the one-body density matrix of a neutral ground state. In nuclear coordinates the integrated comparison error tends to zero up to $R=Z^{4/9}/(\log Z)^3$. The result concerns the positive Fock magnitude minus its local approximation at the same density. The outer region and passage to the full exchange coefficient remain open. Independent review is pending.
+Three working supplements by Jiangjie Qiu give the first oscillatory correction to the positive Fock exchange magnitude minus its local approximation at the same density. For one-body matrices of neutral ground states, the defect is eventually positive in every direction on the nuclear annulus $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ for some fixed $r_0$. The outer region and the passage to the full constrained-search exchange coefficient remain open. Independent mathematical review is pending.
 
 **25 December 2026 · [Near-nuclear spectral windows and the Kepler finite part](research/2026-12-25/Coulomb-Windows-and-Kepler.pdf)** · [Source and reproducible tables](research/2026-12-25/README.md)
 

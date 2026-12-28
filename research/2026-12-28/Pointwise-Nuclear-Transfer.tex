@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,microtype}
+\usepackage[margin=25mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Pointwise transfer to the neutral atomic core},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={One-body Fock functionals in a neutral atomic core},
+pdfkeywords={exchange, Coulomb projector, one-body matrix, neutral atom},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Large-\(Z\) exchange\quad\textbar\quad Nuclear shells}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.03}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ave}[1]{\left\langle #1\right\rangle}
+\newcommand{\mcal}{\mathcal M}
+\newcommand{\LDA}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\half}{\tfrac12}
+\newcommand{\cm}{\mathcal C}
+\newcommand{\gi}{\mathfrak g}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\ddt}{\partial_t}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\ch}{\chi}
+\newcommand{\Om}{\Omega}
+\newcommand{\avg}{\operatorname{av}}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\newcommand{\A}{\mathcal A}
+\newcommand{\W}{\mathbb W}
+\newcommand{\T}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\br}{\mathcal B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\noindent{\LARGE\bfseries\color{navy} Pointwise transfer to the neutral atomic core\par}
+\smallskip
+\noindent{\large\color{teal} A column estimate for the same-density Fock defect\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Supplement to the growing-shell comparison\par}
+\medskip
+\noindent\textbf{Abstract.}
+We replace the trace test in the growing-shell estimate by a test at a single observation point. The key is a first spatial moment of a spectrally filtered column of the linearized defect. A second commutator supplies the gain on separated frequency bands. This transfers positivity and the first oscillation on explicit growing intervals to exact neutral ground-state one-body matrices and to a class of screened projectors.
+
+\section{Result and conventions}
+Use nuclear coordinates and two spins. Write \(H_1=-\Delta/2-|x|^{-1}\) acting diagonally on spin and \(\Pi=\one_{\{H_1<0\}}\). Set
+\[
+ d_G(x)=\frac12\int_{\R^3}\frac{\|G(x,y)\|_{\HS}^2}{|x-y|}\dd y
+     -\frac34(3/\pi)^{1/3}(\tr_{\C^2}G(x,x))^{4/3}.
+\]
+As in \cite{transfer}, take \(G\) to be the one-body matrix of any exact ground-state ensemble of the antisymmetric \(Z\)-electron Hamiltonian
+\(\sum_i H_{1,i}+Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}\).
+Alternatively take \(G=\one_{\{H_1+V<0\}}\), with
+\(\|V\|_\infty\lesssim Z^{-2/3}\) and
+\(|V(x)-V(y)|\lesssim Z^{-1}|x-y|^{1/2}\) for a real scalar potential. Put \(L_Z=1+\log Z\).
+
+\begin{theorem}\label{main}
+For all sufficiently large \(Z\) and \(1\le R\le Z^{4/9}\),
+\begin{equation}\label{result}
+ \boxed{\displaystyle
+ \sup_{R\le|x|\le2R}|d_G(x)-d_\Pi(x)|
+      \lesssim Z^{-2/3}R^{-3/2}L_Z^3.}
+\end{equation}
+The comparison holds for the continuous representatives, uniformly in the direction of the observation point and over ground-state ensembles.
+\end{theorem}
+
+\head{Consequences}
+Put \(A=7/(96\pi^3)\), \(B=3/(4\pi^3\,2^{7/2})\), \(r=|x|\). The leading Coulomb limit of \cite{point}, Sections 2--8, gives
+\begin{equation}\label{positive}
+ \sup_{\omega\in\mathbb S^2}|r^3 d_G(r\omega)-A|=o(1)
+ \quad\text{if}\quad r\to\infty,\qquad r\le Z^{4/9}/L_Z^3 .
+\end{equation}
+In particular there are \(r_0,Z_0<\infty\) such that \(d_G>0\) throughout \(r_0\le r\le Z^{4/9}/L_Z^3\) for \(Z\ge Z_0\). No numerical last-zero radius is asserted. Using also the sharper Coulomb remainder in \cite{point}, Sections 9--12, we obtain
+\begin{equation}\label{oscillation}
+ d_G(r\omega)=\frac A{r^3}
+  +B\frac{\log r}{r^{7/2}}\cos(4\sqrt{2r})+O(r^{-7/2}),
+ \quad 1\ll r\le Z^{1/3}/L_Z^{3/2}.
+\end{equation}
+Indeed multiply \eqref{result} by \(r^3\) and \(r^{7/2}\), respectively, taking \(R=r\).
+
+\smallnote{Working supplement awaiting independent mathematical review. OpenAI Codex assisted with derivations, checks and typesetting. The results concern the one-body Fock functional. They do not identify an interacting pair energy or determine the full atomic exchange coefficient.}
+
+\clearpage
+\section{Inputs from the two companion notes}
+We use the same scaling as \cite{transfer}. Divide the nuclear coordinates by \(R\), multiply energies by \(R\), and relabel the scaled coordinate as \(x\). Define
+\[
+ h=R^{-1/2},\quad\eps=R Z^{-2/3}\le h,\quad L=1+\log(1/\eps),
+ \qquad H=-h^2\Delta/2-|x|^{-1},
+\]
+\[
+ P=\one_{\{H<0\}},\qquad D=G-P
+\]
+with \(G\) now scaled. We need \(h^2 |d_G-d_P|\lesssim h^{-1}\eps L^3\) on \(\A=\{1\le|x|\le2\}\). In fact the unscaled pointwise defect is \(R^{-4}\) times the scaled defect, and \(R^{-4}h^{-3}\eps=Z^{-2/3}R^{-3/2}\). We suppress the two finite spin indices, applying the column estimates to each unit spin vector.
+
+For \(x\in\A\), let \(t=|y-x|\), \(k=\sqrt{2/|x|}\), and choose the small smooth cutoff \(\zeta(t)\) of \cite{transfer}, (10). Write
+\[
+ J(x,y)=h\zeta(t)P(x,y)/t,\qquad T=J-(k/\pi)I,\qquad
+ u_x=\delta_x,\quad v_x=T^*\delta_x.
+\]
+In (26)--(28) of \cite{transfer}, the quadratic exchange term, the mixed term away from the diagonal, and the density Taylor remainder were all bounded \emph{at each} \(x\). The only use of a trace test was for the linear term near the diagonal. Therefore it suffices to prove
+\begin{equation}\label{reduce}
+ |\langle v_x,D u_x\rangle|\lesssim h^{-3}\eps h L^3.
+\end{equation}
+The pairing is by spectral truncation or, equivalently, the kernel pairing justified below. No pointwise bound follows merely by removing the integral from a trace estimate.
+
+For dyadic frequencies \(s\) put
+\[
+ p_s=\min(s,1),\qquad
+ a_s=\begin{cases}
+ \sqrt s,&s\le1,\\
+ s^{3/4},&s>1\text{ on the positive side},\\
+ 1,&s>1\text{ on the negative side}.
+ \end{cases}
+\]
+Let \(Q_s=\one_{\{|H|\le s\}}\) for \(s\le1\). We use \cite{transfer}, (11), (13) and the entire negative diagonal bound. On fixed compact annuli the norm of an evaluation column filtered to \(Q_s\) or to a dyadic band \(s\le |H|\le4s\) of a single sign is bounded by \(C h^{-3/2}a_s\). For small \(s\),
+\begin{equation}\label{ball}
+ \|\one_{B(x,\ell)}Q_s\|\lesssim\sqrt{s\ell/h},\qquad h\le\ell\le b .
+\end{equation}
+This holds also for \(s\le1\) by increasing the constant. Take \(\zeta\) supported where these bounds apply.
+
+\head{Pointwise kernel inputs}
+By \cite{transfer}, Section 4, \(T=-\mathcal B H+E\). In addition to the operator bounds there, the proof gives the following absolute kernel estimates for \(0<t\) in the small chart,
+\begin{equation}\label{kernels}
+\begin{array}{c|ccc}
+  &|J|&|\mathcal B|&|E|\\ \hline
+  0<t\le h & C h^{-2}/t & C h^{-2}/t & C/t^2\\
+  h<t\le b & C/t^3 & C h^{-1}/t^2 & C/t^2 .
+\end{array}
+\end{equation}
+For the error column, the pole has already been subtracted in \(T\). In (19)--(20) of \cite{transfer} the cosine mismatch has size \(O(t)\) before division by \((t/h)^3\) and multiplication by \(h^{-3}\). The sine remainder at \(t\ge h\) costs \(O(h/t^3)\), and the return costs \(O(1/t)\). At \(t\le h\) the bound there is \(C h^{-3}h/(t/h)^2\). These are all covered by \eqref{kernels}, including the smooth cutoff errors at fixed distance. For \(h\) bounded below one can instead use \(\mathcal B=0\) and estimate \(T\) by \(J\) and its point mass separately. We give the argument for small \(h\), as the crude spectral sums of \cite{transfer}, (22), already suffice at \(h\) bounded below.
+
+\section{A column and its first moment}
+\begin{lemma}\label{column}
+For \(0<s\le1\),
+\begin{equation}\label{low}
+ \|Q_s v_x\|\lesssim h^{-3/2}\sqrt s\,(s+h)L .
+\end{equation}
+For a real smooth \(F_m\) supported on a single sign in \(m\le |E|\le4m\), \(m\ge h\), with bounded first four rescaled derivatives and sup norm, let \(F=F_m(H)\). For \(w_x=u_x,v_x\) respectively put
+\[
+ N_m(u)=h^{-3/2}a_m,\qquad N_m(v)=h^{-3/2}a_m p_m L .
+\]
+Then with \(b_x(y)=\min(1,|x-y|)\),
+\begin{equation}\label{moment}
+ \|F w_x\|\lesssim N_m(w),\qquad
+ \|b_x F w_x\|\lesssim (h/p_m)\,N_m(w).
+\end{equation}
+The first bound also holds for bounded, possibly sharp filters on these bands.
+\end{lemma}
+\begin{proof}
+On \(t\le h\) use the \(L^1\) norms of the columns of \(\mathcal B,E\), bounded by \(C\) and \(Ch\), times the point evaluation bound for \(Q_s\). On a dyadic shell \(t\asymp a\ge h\) the column \(L^2\) norms in \eqref{kernels} are at most \(C h^{-1}a^{-1/2}\) and \(C a^{-1/2}\), respectively. Apply \eqref{ball} on that shell, enlarging the chart or using the last ball at the fixed outer edge. Thus
+\[
+ \|Q_s\mathcal B^*\delta_x\|\lesssim h^{-3/2}\sqrt s\,L,\qquad
+ \|Q_s E^*\delta_x\|\lesssim h^{-1/2}\sqrt s\,L .
+\]
+The identity for \(T\), with \(H\) acting on the filtered input, proves \eqref{low}. This is a pointwise identity by the distributional kernel computation at fixed \(x\). The locally integrable kernels act on \(H^2\) inputs by point evaluation and absolute integration. For higher bands, use \(\|J(x,\cdot)\|_1\lesssim L\) in \eqref{kernels} and the evaluation bound. This proves the unweighted assertion, with a constant adjustment on the finitely many transition scales near one.
+
+For the moment take a smooth function \(f\) compactly supported in a fixed larger annulus. It suffices to use the cutoff and the three coordinates multiplied by the cutoff, with the cutoff one near \(\A\). The sum of the squares of \(|f(y)-f(x)|\) for these four functions dominates \(c b_x(y)^2\) for all \(y\). Decompose
+\begin{equation}\label{split}
+ (f-f(x))F w_x=F(f-f(x))w_x+[f,F]w_x .
+\end{equation}
+The first term vanishes for \(u_x\). For \(v_x\) it is a projection of \((f-f(x))J^*\delta_x\). At \(m\le1\) this costs \(C h^{-1/2}\sqrt m L\) by exactly the estimate for \(E^*\delta_x\), since \(t|J|\lesssim t^{-2}\). At \(m>1\) use the full \(L^2\) norm, bounded by \(C h^{-1/2}\) from \eqref{kernels}. Both bounds fit \eqref{moment}.
+
+\head{Commuting the smooth spectral filter}
+On \(|H|\le8m\), Duhamel's formula and the local kinetic estimate give
+\begin{equation}\label{one}
+ \|[f,F]\one_{\{|H|\le8m\}}\|
+      \lesssim h(1+\sqrt m)/m .
+\end{equation}
+Indeed \([H,f]=-h^2(\nabla f\cdot\nabla+\Delta f/2)\) and the localized gradient \(h\nabla\) of a unit vector in this band has norm \(O(1+\sqrt m)\) on the support by the localized kinetic identity. Integrate the unitary commutator against the Fourier transform of \(F_m\), whose first absolute moment costs \(C/m\).
+
+For a band \(P_q\) of either sign at \(q\ge8m\), its gap from the filter is at least \(c q\). Then
+\begin{equation}\label{two}
+ \|[f,F]P_q\|=\|F f P_q\|\lesssim h^2(1+m)q^{-2}.
+\end{equation}
+To verify this, the double commutator \([H,[H,f]]\) has coefficients supported on the smooth chart and is \(h^2\) times a differential operator of order at most two in \(h\partial\), with uniformly bounded coefficients. In particular the potential term is \(+h^2\nabla f\cdot\nabla(-1/|x|)\). Interior elliptic estimates give
+\(\|[H,[H,f]]\one_{\mathrm{supp}\,F_m}(H)\|\lesssim h^2(1+m)\).
+The estimate for the adjoint compression is the same. Separating the spectral intervals twice gives \eqref{two}, since each separation costs the inverse gap. More explicitly, sandwich the double commutator by \(F e^{-v\omega(H-c_0)}\) and \(e^{v\omega(H-c_0)}P_q\), with \(c_0\) in the middle of the gap and the sign chosen for decay. Integrate against \(v\dd v\). Differentiating the corresponding sandwich of \(f\) twice and integrating by parts gives \(F f P_q\). The norm cost is \(O(q^{-2})\). Smoothness on the chart justifies the derivatives first on bounded spectral bands. The same argument holds for any interval at gap \(c m\) with \(q^{-2}\) replaced by \(m^{-2}\).
+
+For \(h\le m\le1\), the low part \(|H|\le8m\) of \(u_x\) has norm \(O(h^{-3/2}\sqrt m)\) and that of \(v_x\) has norm \(O(h^{-3/2}\sqrt m\,m L)\), by \eqref{low} or the fixed transition bound. Multiplying by \eqref{one} gives the required factors. On \(8m\le q\le1\) the column norms are bounded by \(C h^{-3/2}\sqrt q\) and \(C h^{-3/2}q^{3/2}L\). With \eqref{two} the dyadic sums, omitting the common \(C h^{-3/2}\), are respectively
+\[
+ O(h^2 m^{-3/2})\le C h m^{-1/2},\qquad
+ O(h^2 m^{-1/2} L)\le C h\sqrt m\,L .
+\]
+For \(q>1\), use \(a_q\le q^{3/4}\) in \eqref{two}. The sum costs at most \(C h^2\) and \(C h^2 L\) in the same units. These estimates explain why one commutator alone would lose a power for the \(v_x\) column.
+
+When \(m>1\) and the high filter is positive, apply \eqref{one} to \(|H|\le8m\) using the column bounds with weight \(m^{3/4}\), including \(L\) for \(v_x\). When the high filter is negative, apply \eqref{one} only to \(-8m\le H<0\), using the entire negative evaluation bound with weight one. The remaining interval \(0\le H\le8m\) then has gap \(m\). The double commutator bound costs \(C h^2 m^{-1}m^{3/4}\), again omitting \(h^{-3/2}\) and the optional \(L\). The far bands in either case cost \(C h^2 m^{-1/4}\) in those units. This completes \eqref{moment}.
+
+All applications to the evaluation distributions can be made first with bounded spectral truncations. The truncations converge in \(H^{-2}\) at each fixed \(h\), since \(H\) has domain \(H^2\) by Hardy's inequality, and its graph norm is equivalent to the Sobolev norm at fixed \(h\). Smooth multiplication preserves this dual space. The commutator series above are absolutely convergent in \(L^2\), so the estimates pass to the stated distributions.
+\end{proof}
+
+\section{The high column in the interacting commutator}
+We give the vector form of \cite{transfer}, (39)--(49), to specify precisely which localization is needed. The scaled leakage estimate is
+\begin{equation}\label{leak}
+ \|G^{1/2}\one_{\{H>s\}}\|+\|(1-G)^{1/2}\one_{\{H<-s\}}\|
+   \lesssim\min(1,\eps/s).
+\end{equation}
+Write \(V\) for the scaled scalar potential in the screened case and the scaled electronic mean field of a pure ground state in the interacting case. Then
+\[
+ \|V\|_\infty\lesssim\eps,\qquad
+ |V(x)-V(y)|\lesssim\eps^{3/2}|x-y|^{1/2},\qquad
+ \mathcal E=[H+V,G].
+\]
+The residual \(\mathcal E\) vanishes in the screened case.
+
+Suppose a single vector \(f\) lies in a sign band \(m\le |H|\le4m\), \(m\ge h\), with
+\(\|f\|\le N\) and \(\|b_x f\|\le C N h/p_m\).
+Then
+\begin{equation}\label{estim}
+ \|(V-V(x))f\|\lesssim N\left(\eps^{3/2}\sqrt{h/p_m}+\eps h/p_m\right),
+ \qquad \|\mathcal E f\|\lesssim N\eps h/p_m .
+\end{equation}
+The first assertion uses Cauchy--Schwarz for the half power of \(b_x\) near \(x\) and the uniform bound on \(V\) elsewhere.
+
+For the second assertion in the pure-state case, set \(T_0=Z^{1/3}\). At \(R\le C_* T_0\) use the unlocalized bound \(C R Z^{-5/6}\le C'\eps h\) of \cite{transfer}, Section 7. Above this range take the inverse nuclear dilation of \(f\), denoted \(f_{\rm nuc}\). Use the operators \(C(f_{\rm nuc})=a(f_{\rm nuc})\) for positive energy and \(C(f_{\rm nuc})=a^*(f_{\rm nuc})\) for negative energy. By \eqref{leak} their norms on the ground vector \(\Psi\) are at most \(C_* N\eps/m\). Outside a fixed enlarged annulus the norm of \(f_{\rm nuc}\) is \(O(Nh/p_m)\). Thus the small-radius centered commutator bound (44) of \cite{transfer} and the global small-scale estimate there cost
+\[
+ C N(K_R+Z^{1/6} h/p_m),\qquad K_R=1+T_0^2/R^{3/2}.
+\]
+
+For the larger interaction radii, write \(b\) for the smooth ball multiplier at nuclear scale in that proof and \(\mu\) for its measure. Split \(b f_{\rm nuc}\) into \(b(Rx)f_{\rm nuc}\) and \((b-b(Rx))f_{\rm nuc}\). The former retains the energy band. For the latter use contraction and
+\[
+ \int_{t\ge T_0}|b(Ry)-b(Rx)|^2\dd\mu
+ \lesssim T_0^{-1}(1+R/T_0)^2 b_x(y)^2 .
+\]
+This follows by integrating the Lipschitz difference over the two supports, as in \cite{transfer}, Section 8. The resulting bound is
+\[
+ \int_{t\ge T_0}\|C(b f_{\rm nuc})\Psi\|^2\dd\mu
+ \lesssim N^2 T_0^{-1}
+       \left[(\eps/m)^2+(1+R/T_0)^2(h/p_m)^2\right].
+\]
+Use (45) and the two terms of (49) of \cite{transfer}. The term with the interaction on the other test vector uses the unlocalized \(C Z^{1/6}\) bound and the band leakage of \(f_{\rm nuc}\). After restoring the dilation factor this gives
+\[
+ \|\mathcal E f\|\lesssim N\frac RZ
+ \left[K_R+Z^{1/6}\left(\frac{\eps}{m}
+                 +(1+R/T_0)\frac h{p_m}\right)\right].
+\]
+Since \(K_R\lesssim Z^{1/3}/\sqrt R\), \(Z^{1/6}(1+R/T_0)\lesssim Z^{1/3}\) and \(\eps\le h\), this proves \eqref{estim} for each such vector. This argument uses the moment in Lemma \ref{column} directly, with no bound inferred on individual vectors from an averaged estimate.
+
+\section{Pairing the two columns}
+Use the smooth partition of \cite{transfer}, Section 6, with initial filter \(\psi(H/h)\), where \(\psi=1\) on \([-1,1]\) and zero outside \([-2,2]\). The remaining sign filters are the differences \(\psi(H/(2s))-\psi(H/s)\), \(s=2^j h\), split into signs. Insert the partition on both sides of \(D\) in \eqref{reduce}, using the \(v_x\) column on one side and the \(u_x\) column on the other. Write \(m\ge n\) for the two labels, in either order. On sign bands of sizes \(s,q\ge\eps\) we have
+\[
+ \|P_s D P_q\|\lesssim\eps/\max(s,q),\qquad
+ \|P_s^\pm D P_q^\pm\|\lesssim\eps^2/(s q)
+\]
+by \eqref{leak}, the second estimate for equal signs. On a starting band \(|H|\le\eps\) use contraction up to an absolute constant.
+
+For \(m\le32h\), subdivide both columns into bands from \(\eps\) up to \(O(h)\). Formula \eqref{low} gives a gain \(C hL\) on the \(v_x\) side. The remaining sum is bounded by
+\[
+ C h^{-3}hL\sum_{s,q}\sqrt{s q}\frac{\eps}{\max(s,q)}
+ \lesssim h^{-3}h\eps L^2.
+\]
+For \(m>32h\) and equal signs with \(n\ge m/16\), the product of column norms is at most \(C h^{-3}L a_m a_n p_m\). Multiply by \(\eps^2/(m n)\) to get \(O(h^{-3} L\eps^2)\) per comparable scale up to one. For all equal-sign pairs with both labels above one the bound \(a_s/s\le s^{-1/4}\) makes the sum convergent. All these estimates fit \eqref{reduce}.
+
+The remaining supports have gap at least \(c m\). Take the higher absolute energy on the left by adjoints and write \(W=G\) on a positive high band, \(W=G-1\) on a negative high band. The matrix element of \(D\) agrees with that of \(W\) since the spectral supports are disjoint. As in \cite{transfer}, Section 6, insert exponentially weighted high and low filters on the two inputs and integrate the derivative of the pairing with \(W\). More precisely, choose \(c_0\) at the midpoint of the gap and \(\omega\in\{1,-1\}\) so that
+\[
+ f_v=e^{-v\omega(H-c_0)}F_m(H)w_x,\qquad
+ g_v=e^{v\omega(H-c_0)}F_n(H)w'_x
+\]
+both decay, where \(w_x,w'_x\) are \(u_x,v_x\) in the chosen order. The moment and norm bounds on \(f_v\) in \eqref{moment} hold with an extra \(C e^{-c m v}\), since the rescaled high filter derivatives admit this bound. The low filter needs only its sup norm bound. Use \([H,W]=\mathcal E-[V,W]\). For the high vector \(\|Wf_v\|\lesssim(\eps/m)\|f_v\|\). In the potential commutator subtract the scalar \(V(x)\) from both terms. Therefore
+\begin{align*}
+ |\langle f_v,[V,W]g_v\rangle|
+ &\le\|(V-V(x)) f_v\|\|g_v\|
+       +2\|V\|_\infty\|W f_v\|\|g_v\| .
+\end{align*}
+Apply \eqref{estim} to \(f_v\) for both commutators, using skew-adjointness of the bounded residual. The product \(N_m(w)N_n(w')\) is bounded by \(h^{-3}L a_m a_n p_m\), since exactly one of the columns is \(v_x\). Integration in \(v\) costs \(C/m\). Thus the band-pair contribution is at most
+\begin{equation}\label{sum}
+ C h^{-3}L\, \frac{a_m a_n p_m}{m}
+   \left(\eps^{3/2}\sqrt{h/p_m}+\eps h/p_m+\eps^2/m\right).
+\end{equation}
+For \(m\le1\) this is bounded by \(C h^{-3}L\eps h\sqrt{n/m}\), as \(\eps\le h\). The smaller sum is geometric and the larger one costs \(C L\). At \(m>1\) and \(n\le1\) use \(a_m a_n/m\le m^{-1/4}\sqrt n\). For \(m\ge n>1\) only opposite signs remain and \(a_m a_n/m\le m^{-1/4}\). The sums converge even with the logarithm counting the labels \(1<n\le m\). These bounds prove \eqref{reduce} with \(L^2\) in place of \(L^3\). The third logarithm in the theorem is allowed for the quadratic term of \cite{transfer}, (26).
+
+\head{Representatives and ensembles}
+The pairing equals the kernel expression at every observation point. Indeed \(v_x=J^*\delta_x-(k/\pi)\delta_x\) with \(J^*\delta_x\in L^2\) by \eqref{kernels}. The series for \(D u_x\) converges in \(L^2\) by summing \(C h^{-3/2} a_s\eps/s\) from the initial band at \(\eps\). The doubly filtered diagonal of \(D\) converges absolutely by the same-sign and opposite-sign bounds above, also without the \(T\) factor for each fixed \(h,\eps\). On compact annuli these series are uniform in \(x\). Filtered evaluation columns on bounded bands vary continuously in \(L^2\) by local \(H^2\) regularity and Sobolev embedding. The resulting density and kernels are continuous. For the exchange integral use bounded local kernels on a shrinking neighborhood of \(y=x\), and continuity of the global \(L^2\) rows on its complement. This specifies continuous representatives.
+
+For an ensemble use \eqref{leak} for the averaged one-body matrix, which is valid by averaging the squared bounds as quadratic forms. For \eqref{reduce} take the linear average of the pure-state estimates. The uniform absolute bounds justify passage from finite sums to the full mixture. Combining \eqref{reduce} with the other pointwise estimates of \cite{transfer}, Section 5, proves \eqref{result}. \hfill\(\square\)
+
+\head{Review boundary}
+This supplement strengthens the type of convergence on the same ranges of radii as \cite{transfer}. It requires the local ball estimate, the absolute kernel estimates and the pure-state counting and variance estimates in that note. The oscillatory refinement in the first note is only required for \eqref{oscillation}. No assertion is made for all radii up to the Thomas--Fermi scale. The companion threshold-shift checks are numerical diagnostics for specific scalar perturbations. They do not verify uniformity in the state, direction or radius.
+
+\begin{thebibliography}{9}
+\bibitem{point} J. Qiu, \emph{Pointwise exchange of the filled Coulomb spectrum}, working addendum, 28 December 2026, supplied with this supplement.
+\bibitem{transfer} J. Qiu, \emph{Fermi-surface cancellation on growing nuclear shells}, working addendum, 28 December 2026, supplied with this supplement. Equations (11), (13), (17)--(28), (30)--(34), (39)--(49).
+\end{thebibliography}
+\end{document}

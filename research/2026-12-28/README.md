@@ -6,9 +6,10 @@
 
 | 文件 | 用途 |
 |---|---|
-| [中文增补与审读 PDF](中文增补与审读.pdf) · [中文原稿](中文增补与审读.md) | 11 页，按结论、证明层次、数值和未解问题组织 |
+| [中文增补与审读 PDF](中文增补与审读.pdf) · [中文原稿](中文增补与审读.md) | 12 页，按结论、证明层次、数值和未解问题组织 |
 | [甲，纯库仑核 PDF](Pointwise-Coulomb-Exchange.pdf) · [TeX](Pointwise-Coulomb-Exchange.tex) | 23 页，正连续谱、两支、同密度消去、首个振荡余项和基本单体比较 |
 | [乙，核内单体比较 PDF](Fermi-Surface-Transfer.pdf) · [TeX](Fermi-Surface-Transfer.tex) | 16 页，一阶变分因子分解、任意球心谱窗、精确中性原子和屏蔽投影的共同范围 |
+| [丙，单个观察点上的比较 PDF](Pointwise-Nuclear-Transfer.pdf) · [TeX](Pointwise-Nuclear-Transfer.tex) | 6 页，以两次交换子控制谱列的位置矩，将积分比较提升到逐点比较 |
 | [代数日志](formulas.log) · [纯库仑日志](quantum.log) · [阈值日志](transfer.log) | 对应下列三个脚本的实际复算输出 |
 | [分离点核](kernel.csv) · [交换积分](exchange.csv) · [阈值平移](transfer.csv) | 分别 15、8、10 行数据。表头标识各项 |
 
@@ -28,15 +29,16 @@ $$
 $$
   屏蔽势需满足 $\|V\|_\infty\lesssim Z^{-2/3}$、$|V(x)-V(y)|\lesssim Z^{-1}|x-y|^{1/2}$。乙 §7 检查了中性 Thomas–Fermi 参考。
 * 在 $R_*=Z^{4/9}/(\log Z)^3$，积分主项是 $7\log Z/(54\pi^2)-7\log\log Z/(8\pi^2)+C_{\rm H}$，余项 $O((\log Z)^{-3/2})$。在 $R\le Z^{1/3}/(\log Z)^{3/2}$ 且 $R\to\infty$ 的环带上，第二项的振荡律以 $L^1$ 形式转移。
+* 丙进一步得到 $\sup_{R\le |x|\le2R}|d_G-d_\Pi|\lesssim Z^{-2/3}R^{-3/2}(1+\log Z)^3$。所以在 $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ 上对一切方向最终为正。在 $1\ll r\le Z^{1/3}/(1+\log Z)^{3/2}$ 上可逐点转移上述振荡公式。没有给出有效的 $r_0$。
 * 这些系数仅针对指定内球。物理半径为 $R_*/Z$，积分恢复 Hartree 需乘 $Z$。从 $Z^{4/9}$ 到 $Z^{2/3}$ 的外层没有被这条比较覆盖。未把关联态的单体泛函等同于多体对能，未验证全局 $17/(108\pi^2)$。
 
-审读可分开进行。甲 §§2–8 的主项不依赖 §§9–12 的振荡余项。乙 (2) 不需要先接受振荡公式。乙 §7 已给出精确原子 $Z^{5/12}/(\log Z)^2$ 的较小核球，§8 的高能端估计将范围推进到 $R_*$。最值得逐项复查的是甲 §§9–12 的两参数余项和乙 (17)、(34)、(39)–(49) 的谱带与局部二阶计数。
+审读可分开进行。甲 §§2–8 的主项不依赖 §§9–12 的振荡余项。乙 (2) 不需要先接受振荡公式。乙 §7 已给出精确原子 $Z^{5/12}/(\log Z)^2$ 的较小核球，§8 的高能端估计将范围推进到 $R_*$。最值得逐项复查的是甲 §§9–12 的两参数余项和乙 (17)、(34)、(39)–(49) 的谱带与局部二阶计数。 丙 §§3–5 独立加强比较方式，其中二重交换子对远谱带的两次能隙增益是关键。
 
 [原主稿 v2](https://doi.org/10.5281/zenodo.25314882) 的加权常数和 [12 月 25 日增补](https://github.com/sunyrain/Large-Z-Exchange/tree/487f78f64e0a5b5b74e93b79e03a07824d7abffe/research/2026-12-25) 的经典有限部均为前期工作。此次新增了纯库仑的逐点连续谱证明与混合振荡、变分算子的极点分解，以及不调用此前全局屏蔽比较定理的内球估计。相邻旧稿与此次范围的区别见中文 §七和乙第 16 页。
 
 ## Reproduce the checks
 
-The two English notes and the Chinese guide form a single review package. Each numerical check uses the supplied scripts and standard Python packages. No private data, previous source tree or online service is needed after installing the dependencies. Python 3.12.10 and the versions in [requirements.txt](requirements.txt) were used. The scripts limit numerical library threads to one for shell integration.
+The three English notes and the Chinese guide form a single review package. Each numerical check uses the supplied scripts and standard Python packages. No private data, previous source tree or online service is needed after installing the dependencies. Python 3.12.10 and the versions in [requirements.txt](requirements.txt) were used. The scripts limit numerical library threads to one for shell integration.
 
 Run from this folder in a Python environment with the listed dependencies installed.
 
@@ -62,6 +64,7 @@ The English sources use XeLaTeX. Run each command until references and labels st
 ~~~
 xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error Pointwise-Coulomb-Exchange.tex
 xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error Fermi-Surface-Transfer.tex
+xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error Pointwise-Nuclear-Transfer.tex
 ~~~
 
 The Chinese PDF is generated from the Markdown source with Pandoc, [zh-layout.tex](zh-layout.tex), XeLaTeX and ctex. Run the last command twice.
@@ -71,4 +74,4 @@ pandoc --from=markdown+tex_math_dollars --to=latex --standalone --template=zh-la
 xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error "中文增补与审读.tex"
 ~~~
 
-The local ctex and xeCJK packages requested a newer LaTeX format than the installed 2025-11-01 format. The Chinese PDF built successfully. All 50 pages were rendered and reviewed. The final logs show no overfull or underfull boxes, unresolved references or missing characters. Formatting can vary with CJK fonts.
+The local ctex and xeCJK packages requested a newer LaTeX format than the installed 2025-11-01 format. The Chinese PDF built successfully. All 57 pages were rendered and reviewed. The final logs show no overfull or underfull boxes, unresolved references or missing characters. Formatting can vary with CJK fonts.

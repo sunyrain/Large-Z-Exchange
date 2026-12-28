@@ -91,6 +91,24 @@ def identities():
     if sp.simplify(diff) != sp.zeros(2):
         raise ArithmeticError("Pauli discrepancy certification")
     print("PASS example of the Pauli block identity")
+    # The potential part of [H,[H,f]] in one coordinate has a positive sign.
+    y,h=sp.symbols("y h",positive=True)
+    f,V,u=(sp.Function(a)(y) for a in ("f","V","u"))
+    def H(v):
+        return -h*h*sp.diff(v,y,2)/2+V*v
+    def c1(v):
+        return H(f*v)-f*H(v)
+    c2=H(c1(u))-c1(H(u))
+    expected=h**4*(sp.diff(f,y,2)*sp.diff(u,y,2)+sp.diff(f,y,3)*sp.diff(u,y)
+                  +sp.diff(f,y,4)*u/4)+h*h*sp.diff(f,y)*sp.diff(V,y)*u
+    zero(c2-expected,"double commutator, one-dimensional product rule")
+    eta=sp.symbols("eta",positive=True)
+    zero(r**-4*(r**(-sp.Rational(1,2)))**-3*(eta*r)-eta*r**(-sp.Rational(3,2)),
+         "pointwise dilation in nuclear coordinates")
+    zero(-sp.Rational(2,3)+sp.Rational(4,9)*sp.Rational(3,2),
+         "pointwise leading comparison radius")
+    zero(-sp.Rational(2,3)+sp.Rational(1,3)*2,
+         "pointwise oscillation radius")
 
 
 def resolvent_checks():

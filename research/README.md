@@ -4,9 +4,9 @@
 
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
-[Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)
+[Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)
 
-The first note derives both phases and a local exchange correction for the pure Coulomb projector. The second transfers its integral to a growing inner ball for one-body matrices of neutral ground-state ensembles and a class of screened projectors. The target coefficient for the whole atom remains under study.
+The first note derives both phases and a local exchange correction for the pure Coulomb projector. The second transfers its integral to a growing inner ball for one-body matrices of neutral ground-state ensembles and a class of screened projectors. The third gives a pointwise bound uniform in direction and transfers the first oscillation to a smaller annulus. The target coefficient for the whole atom remains under study.
 
 ## Near-nuclear spectral windows and the Kepler finite part
 
