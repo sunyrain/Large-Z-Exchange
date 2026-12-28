@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Kohn--Sham potentials near an atomic nodal axis},
+pdfauthor={Jiangjie Qiu},
+pdfsubject={Transverse profiles and exact norm asymptotics for the five-electron series},
+pdfkeywords={Coulomb atoms, Kohn--Sham, ensemble representation, angular nodes},
+pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Atomic ground states\quad\textbar\quad Nodal axes and planes}
+\fancyhead[R]{\small\color{muted}Research draft for independent review}
+\fancyfoot[L]{\footnotesize\color{muted}28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1em}
+\setlength\parskip{2pt plus .5pt}
+\clubpenalty=6000 \widowpenalty=6000 \displaywidowpenalty=6000
+\raggedbottom
+\linespread{1.04}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\noindent{\LARGE\bfseries\color{navy}Kohn--Sham potentials near\\[2pt]an atomic nodal axis\par}
+\medskip
+\noindent{\large\color{teal}Transverse profiles and exact constants for the five-electron series\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 28 December 2026\enspace\textbar\enspace Working preprint\par}
+\medskip
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\Sph}{\mathbb S^2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cL}{\mathcal L}
+
+\newcommand{\eig}{\mathsf D}
+\newcommand{\wx}{e_{\mathrm x}}
+
+\newcommand{\cN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Beta}{\mathrm B}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\capS}{\mathbb S}
+
+\noindent\textbf{Abstract.}
+For a five-electron Coulomb atom at fixed sufficiently large nuclear charge, we study a family of densities approaching one whose leading removal probability vanishes on an axis. We prove that the normalized occupied orbitals become constant to leading order on the transverse scale. The scaled scalar Kohn--Sham potential therefore agrees with the inversion of the density square root at this order. For an earlier nodal-plane family the orbital correction instead remains of leading order. We obtain exact constants for the divergence of the screened potential modulo shifts in both families. In the critical strong space the constant comes from an extended range of radii. In the critical weak space the narrowest region makes a strictly larger contribution for a plane and gives no such increase for an axis.
+
+\smallnote{Working preprint awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, finite checks and typesetting. The statements rely on companion working preprints identified in Section~\ref{sec:inputs}. They concern five electrons throughout.}
+
+\section{The two families}\label{sec:main}
+
+We use scaled coordinates \(x=Z x_{\rm phys}\) and divide energy by \(Z^2\). At a fixed point nucleus take five electrons with two spin states and the Hamiltonian
+\[
+   H_5=\sum_{i=1}^5(-\Delta_i/2-|x_i|^{-1})
+                  +Z^{-1}\sum_{i<j}|x_i-x_j|^{-1}
+\]
+on the antisymmetric space. Fix an integer \(Z\) sufficiently large for \cite{fg,rank,equator}. The absolute ground term is a single \(^{2}P^{\rm o}\). Every spin-summed ground-ensemble density takes the form
+\begin{equation}\label{eq:m}
+       m_D(r\omega)=B(r)+(A(r)-B(r))\,\omega^T D\omega,\qquad
+           D=D^T\ge0,\quad \tr D=1,\quad r=|x| .
+\end{equation}
+Here \(D\) is the real part of the reduced orbital matrix in a Cartesian basis. Every such real matrix is attained. We consider
+\begin{equation}\label{eq:families}
+ \begin{array}{ll}
+   d=1\quad\text{(plane)}&D_s=\operatorname{diag}(s,s,1-2s),\\
+   d=2\quad\text{(axis)}&D_s=\operatorname{diag}(s,a_s,b_s),\quad
+       a_s+b_s=1-s,\quad 0<a_{\min}\le a_s\le b_s .
+ \end{array}
+\end{equation}
+In the second line \(a_{\min}\) denotes a fixed positive lower bound. Take \(s\downarrow0\), with \(a_s\to a,\ b_s\to b\) in the second case. Equivalently the asymptotic constants there can be used with the varying pair normalized to sum one, uniformly on compact subsets of \(0<a\le b\). The property follows by subsequences and continuity of the formulas below.
+
+Write \(x=(X,z)\in\R^m\times\R^d\), \(m=3-d\), and \(S=|X|\). The word \emph{nodal} refers to the limiting leading channel at \(z=0\). The density is positive everywhere. For \(s>0\) use the ordinary real scalar ensemble Kohn--Sham potential \(V_s\) common to the two spins. At the boundary \(s=0\) use the local potential with its Friedrichs realization in \cite{rank}. Work in the gauge where fractionally occupied levels are at zero. Define
+\begin{equation}\label{eq:def}
+    F_s=V_s+1/r,\qquad \beta=B/A,\qquad
+    w=w_s(S)=S\sqrt{s+(1-s)\beta(S)} .
+\end{equation}
+The potential \(F_s\) removes the nuclear singularity. All constants below refer to scaled units.
+
+\begin{theorem}[Distinct transverse profiles]\label{thm:profile}
+Let \(S\to\infty\) with \(S\sqrt s\to0\), allowing \(s=0\). In the latter case use the limiting eigenvalues in \eqref{eq:families}. For each \(\eta\in\capS^{m-1}\), uniformly in that choice, we have
+\begin{align}
+ w^2&\sim s S^2+\sigma S^{-6},\qquad \sigma>0,\label{eq:width}\\
+ w^2 F_s\big(S\eta+w h,w y\big)&\ \longrightarrow\ P_d(y)
+                      \quad\text{in } L^\infty_{\loc}(\R^m_h\times\R^d_y),\label{eq:profile}\\
+ P_1(y)&=\frac{1-\kappa_Z^2}{2(1+y^2)^2},\qquad
+ P_2(y)=\frac{1+ab|y|^2}{2(1+a y_1^2+b y_2^2)^2}.\label{eq:P}
+\end{align}
+Here \(0<\kappa_Z<1\) is the pure-density orbital constant of \cite[Theorem 2]{equator}. For \(d=2\), the unit vector of normalized occupied orbitals defined in Section~\ref{sec:inputs} differs from its value at \((S\eta,0)\) by \(o(1)\) in \(C^1_{\loc}\) in these rescaled coordinates.
+\end{theorem}
+
+The plane assertion is an input from \cite{equator}, where the unit vector rotates through angle \(\kappa_Z\arctan y\). For an axis, the leading profile is instead \(\Delta\sqrt M/(2\sqrt M)\) with \(M=1+a y_1^2+b y_2^2\). Our proof in Sections~\ref{sec:liouville}--\ref{sec:axis} uses the connectedness of the complement of a cylinder in three dimensions and a weighted Sobolev inequality.
+
+\section{Exact norm constants}\label{sec:norms}
+
+For \(1\le p<\infty\) let \(g^*\) be the decreasing rearrangement \(g^*\) of \(|g|\). We define the Lorentz functional by \(\|g\|_{p,q}=\|v^{1/p}g^*(v)\|_{L^q((0,\infty),\dd v/v)}\). Set
+\[
+ \cN_{p,q}(F)=\inf_{c\in\R,\ F-c=g+h}
+                     (\|g\|_{p,q}+\|h\|_\infty),\qquad
+ \cN_p=\cN_{p,p},\qquad \cN_\infty(F)=\inf_{c\in\R}\|F-c\|_\infty .
+\]
+We use the exact rearrangement expression also when it is only a quasi-norm. A different equivalent normalization can change a leading constant.
+
+Let \(\Omega_m=|\capS^{m-1}|\), so \(\Omega_1=2,\ \Omega_2=2\pi\). Introduce
+\begin{equation}\label{eq:const}
+   J_p=\int_{\R^d}P_d(y)^p\dd y,\qquad
+   C_d=\frac{\Omega_m}{3}J_{3/2},\qquad
+   \nu=\frac{4d-3}{8},\qquad L=\log(1/s).
+\end{equation}
+We use \(J_p\) only for \(p\ge3/2\), when it is finite. Write \(\Beta\) for Euler's beta function. All the following statements concern \(s\downarrow0\) through positive values.
+
+\begin{theorem}[Critical sum spaces]\label{thm:critical}
+For every \(1\le q<\infty\),
+\begin{equation}\label{eq:critical}
+       \cN_{3/2,q}(F_s)\sim C_d^{2/3}s^{-m/3}(\nu L)^{1/q}.
+\end{equation}
+In particular the standard sum norm uses \(q=3/2\). At the weak endpoint,
+\begin{equation}\label{eq:weak}
+       \cN_{3/2,\infty}(F_s)\sim K_d C_d^{2/3}s^{-m/3},
+                 \qquad K_2=1,\qquad 1.0019<K_1<1.0021 .
+\end{equation}
+The universal constant for the plane is given exactly by
+\begin{align}
+   K_1&=\left(\sup_{\eps\ge0} I(\eps)/I(0)\right)^{2/3},
+                   &I(0)&=\pi/16,\notag\\
+   I(\eps)&=\int_0^1 x\sqrt{T_\eps(x)(1-T_\eps(x))_+}\dd x,
+                   &T_\eps(x)&=\sqrt{x^2+\eps x^{-6}} .
+ \label{eq:I}
+\end{align}
+The strict inequality \(K_1>1\) is analytic. The narrower numerical enclosure uses the finite integer calculation in Section~\ref{sec:checks}.
+\end{theorem}
+
+\begin{theorem}[Ordinary sum spaces away from criticality]\label{thm:other}
+For \(1\le p<3/2\), define \(\delta_p=3/(2p)-1\) and \(D_p=(C_d p\Beta(p,3/2-p))^{1/p}\). Then
+\begin{equation}\label{eq:low}
+     \cN_p(F_s)\sim s^{-m/3}\,
+      \frac{1+\delta_p}{2\delta_p}(2\delta_p D_p)^{1/(1+\delta_p)} .
+\end{equation}
+For \(3/2<p<\infty\),
+\begin{equation}\label{eq:high}
+  \cN_p(F_s)^p\sim
+    s^{\nu-3p/4}\frac{\Omega_m J_p}{8}
+    \sigma^{(3-2p)/8}\Beta\left(\frac{6p+3-4d}{8},\frac{2p-3}{8}\right).
+\end{equation}
+Finally,
+\begin{equation}\label{eq:infty}
+       \cN_\infty(F_s)\sim s^{-3/4}\frac{3P_d(0)}{8(3\sigma)^{1/4}} .
+\end{equation}
+\end{theorem}
+
+For the standard space in \eqref{eq:critical}, the same constant holds for \(V_s\) since \(1/r\in L^{3/2}+L^\infty\) with fixed cost. The earlier two-parameter estimates of \cite{rank} apply to a wider family and give order bounds. The formulas here determine leading constants on the two specified approaches to the boundary. They do not treat \(s\ll a_s\ll1\) or a general nonsymmetric approach to rank one.
+
+\section{Atomic inputs and the symmetry sector}\label{sec:inputs}
+
+We record the facts used from previous papers. They also specify the meaning of the potential at \(s=0\).
+
+\head{The atomic density}
+The high-charge ground term and its limiting configurations follow from \cite[Theorem 3.1 and Tables 1--2]{fg}. We use the density parametrization and positivity in \cite[Sections 1--3]{rank}. Put \(H_4\) for the scaled four-electron Hamiltonian, \(\Phi\) for its normalized singlet ground state, \(E_j=\inf\sigma(H_j)\) and \(k=\sqrt{2(E_4-E_5)}>0\). Let \(\mathcal R\) invert \(2(H_4-E_4)\) on \(\Phi^\perp\) and vanish on \(\Phi\). From \cite[Theorem 1]{equator},
+\begin{align}
+ \beta(r)&=\sigma r^{-8}+O(r^{-9}),\qquad
+    \sigma=16 Z^{-2}\left\|\mathcal R^2\sum_{i=1}^4(x_i)_3\Phi\right\|^2>0,\notag\\
+ \frac{A'}A,\ \frac{B'}B&=-2k+O(r^{-1}),\qquad
+                 \frac{|A''|}{A}+\frac{|B''|}{B}=O(1)
+ \label{eq:beta}
+\end{align}
+on the tail, with both logarithmic derivatives estimated separately. The expansion of \(\beta\) differentiates twice, gaining a power per derivative. Its leading term is also obtained by a tangential projection in \cite[Section 6]{rank}. The estimates are for fixed \(Z\). They imply \eqref{eq:width}.
+
+\head{The supporting potential}
+For \(s>0\) standard representation in \(L^{3/2}+L^\infty\) holds. At \(s=0\) the supporting potential belongs to \(L^2_{\loc}\), gives a semibounded Friedrichs operator on the whole space, and lies outside the standard sum space \cite[Theorem 1]{rank}. In either case use the construction of \cite[Theorem 3]{represent}. Choose a real spin-balanced kinetic minimizing matrix \(P\oplus P\) averaged under the spatial symmetries of the density. In one copy take real orthonormal orbitals \(u_j\) of occupations \(0<\theta_j\le1\), diagonalizing the one-particle operator on the full columns. Write \(n=m_{D_s}\) and
+\[
+             U=\big(\sqrt{2\theta_j}u_j/\sqrt n\big)_j,\qquad |U|=1 .
+\]
+By \cite[Sections 3--5]{represent} we have, for a nonnegative diagonal operator \(\eig\) vanishing on fractional columns,
+\begin{align}
+    -\dv(n\nabla U)+n\eig U&=n g U,\qquad
+                   g=|\nabla U|^2+U\cdot\eig U,\notag\\
+          V_s&=\frac{\Delta\sqrt n}{2\sqrt n}-\frac g2,\qquad
+                              \|\eig\|_{\op}\le C .
+ \label{eq:system}
+\end{align}
+The entry of \(\eig\) is minus twice the corresponding occupied energy. The uniform bound follows from the fixed particle number and the kinetic bound of the physical ground space. Since the negative space is full and the remaining occupations lie at zero, this is the fractional-level gauge for two identical spin copies of total trace five.
+
+By \cite[Lemma 6]{represent}, if \(l^2\|\eig\|_{\op}\le1\) and \(l^{1/2}\|\nabla\log n\|_{L^6(B_{4l})}\le1\), then \(l^2\|g\|_{L^\infty(B_l)}\le C\) on the concentric smaller ball. We will apply this bound after a local rescaling. Also \cite[Section 8]{rank} gives
+\begin{equation}\label{eq:global}
+             |F_s(X,z)|\le C+C\,\frac{\ind_{\{S>1\}}}
+                                     {sS^2+S^{-6}+|z|^2} .
+\end{equation}
+The fraction is read as zero for \(S\le1\). Indeed the bound there uses \(x^TD_sx+r^{-6}\) on the tail. For \(|z|\le S\), \(r^{-6}\ge S^{-6}/8\), and for \(|z|>S>1\), \(|z|^2\) already dominates \(S^{-6}\). Compact sets and the rest of the tail with small \(S\) contribute a bounded amount.
+
+\head{A positive coordinate for the axis}
+Now take \(d=2\). By \cite[Sections 9--10]{rank} there is a unique occupied spatial line odd in \(x_1\), with fractional occupation uniformly bounded below. Its normalized coordinate \(v=U\cdot\wx\), with unit column direction \(\wx\), is positive on \(x_1>0\) and obeys
+\begin{equation}\label{eq:v}
+                 -\dv(n\nabla v)=ngv\ge0,\qquad \eig\wx=0 .
+\end{equation}
+In those sections positivity is derived by filling below zero, then using the odd-sector minimum and the half-space maximum principle. The occupancy input comes from nonzero transverse \(2p\) weight due to configuration mixing in the high-charge limit. On compact subsets of the half-space there is a positive lower bound uniform in \(s,a_s,b_s\).
+
+We need positivity right on the distant axis. Let \(\alpha=x_1/r\), \(\zeta^2=(a_s-s)\omega_2^2+(b_s-s)\omega_3^2\). Then \(n=(1-s)B+sA+(A-B)\zeta^2\). Set \(\cL=\Delta+\nabla\log n\cdot\nabla\). By \eqref{eq:beta}, on the tail
+\[
+  d_r=\partial_r\log n|_\omega\le-c<0,\qquad
+  \cL\alpha=-2(1+\gamma)\alpha/r^2,\qquad
+  \gamma=(A-B)\zeta^2/n\in[0,1].
+\]
+Here \(d_r\) is a weighted average of the two logarithmic derivatives in \eqref{eq:beta} because \(n\) is an angular convex combination of \(A,B\). The equality for \(\cL\alpha\) uses \(\nabla_{\Sph}\alpha\cdot\nabla_{\Sph}\zeta^2=-2\alpha\zeta^2\).
+
+On \(\alpha>1/2\), \(J=(\alpha-1/2)^2\) obeys \(\cL J\ge-CJ/r^2\), using the positive term \(2(1-\alpha^2)/r^2\) near the side. The radial function \(1+D/r\) has \(\cL(1+D/r)=-D d_r/r^2\). For \(D\) large and then \(R\) large, \(J(1+D/r)\) is subharmonic for \(\cL\) on \(r>R\) in this cone. Compare a small fixed multiple with \(v\) using its initial lower bound on \(r=R\) and zero comparison data on \(\alpha=1/2\). The positive part \(f\) of the difference can be tested with \(\chi_N^2 f\), where \(\chi_N\) cuts off between \(N\) and \(2N\) with gradient \(O(1/N)\). The weighted gradient cost is at most \(C N^{-2}\int n f^2\to0\) since both functions are bounded. It follows that
+\begin{equation}\label{eq:cone}
+                 v\ge c_0>0\qquad (r>R,\ \alpha\ge3/4).
+\end{equation}
+Reflecting gives a coordinate of the opposite sign at the other end. No lower cutoff on transverse distance is used.
+
+\section{A weighted Liouville lemma}\label{sec:liouville}
+
+We give the proof because the transverse weight at infinity is quadratic in two variables. A general invocation of weighted estimates for arbitrary quadratic weights would have to address the borderline transverse exponent.
+
+\begin{lemma}\label{lem:liouville}
+Let \(Y=(h,y)\in\R\times\R^2\), \(\rho=|y|\), \(Q=1+\rho^2\). Suppose that a real coefficient \(A_1\) satisfies \(c Q\le A_1\le C Q\). Every bounded \(H^1_{\loc}\) solution of
+\[
+                        \dv(A_1\nabla f)=0\quad\text{on }\R^3
+\]
+is constant.
+\end{lemma}
+\begin{proof}
+For a smooth compactly supported function \(u\), integrate the divergence of the transverse field \(y\) against \(u^2\). Cauchy--Schwarz gives
+\[
+           \int u^2\le\int\rho^2|\nabla u|^2 .
+\]
+Apply the three-dimensional Sobolev inequality to \(\sqrt Q\,u\), using \(|\nabla\sqrt Q|\le1\). Thus \(\|\sqrt Q\,u\|_6^2\le C\int Q|\nabla u|^2\). Interpolating by H\"older,
+\[
+  \int Q |u|^{10/3}
+          \le\left(\int Q^3 |u|^{6}\right)^{1/3}
+                                \left(\int |u|^2\right)^{2/3}.
+\]
+Consequently, with \(\dd\mu=Q\dd Y\),
+\begin{equation}\label{eq:weighted}
+            \left(\int |u|^{10/3}\dd\mu\right)^{3/5}
+                            \le C\int|\nabla u|^2\dd\mu .
+\end{equation}
+
+For a bounded nonnegative weak subsolution \(b\) of \(\dv(A_1\nabla b)\ge0\) on \(B_R(0)\), this gives
+\begin{equation}\label{eq:moser}
+        \esssup_{B_{R/2}} b
+            \le C R^{-5/2}\left(\int_{B_R}b^2\dd\mu\right)^{1/2}.
+\end{equation}
+Indeed testing with \(\chi^2 b^{p-1}\), \(p\ge2\), and absorbing the mixed term gives \(\int|\nabla(\chi b^{p/2})|^2\dd\mu\le C p^2\int b^p|\nabla\chi|^2\dd\mu\). On concentric balls of radii \(r<t\), \eqref{eq:weighted} bounds \(\|b\|_{L^{5p/3}(\mu,B_r)}\) by
+\[
+               \big(Cp^2/(t-r)^2\big)^{1/p}
+                           \|b\|_{L^p(\mu,B_t)} .
+\]
+Use \(p_j=2(5/3)^j\) and radii \((1+2^{-j})R/2\). The constants converge in product and \(\sum_j 2/p_j=5/2\). The tests and \eqref{eq:weighted} extend by approximation on each bounded ball.
+
+To see oscillation decay, normalize \(f\) to have values between zero and one on \(B_R\) using its essential infimum and supremum there. We can assume the oscillation is positive. Take a small \(0<\delta<1/8\). The region
+\[
+       \{|Y|\le3R/4,\ \rho\ge\delta R\}
+\]
+is connected. After scaling to unit radius it is covered by a fixed Harnack chain of interior balls staying where \(\rho\ge\delta R/2\). There \(A_1/R^2\) is uniformly elliptic for \(R\ge1\), with constants depending on \(\delta\). At one point either the normalized function or its complement has value at least \(1/2\). Applying the usual elliptic Harnack inequality \cite[Chapter 8]{gt} gives a choice \(f_1\) of that function or its complement with \(f_1\ge c_\delta>0\) throughout the region.
+
+The subsolution \(b=(c_\delta-f_1)_+\) is bounded by \(c_\delta\) and supported, within \(B_{3R/4}\), on the remaining tube. Its weighted volume is at most \(C(\delta^2 R^3+\delta^4 R^5)\le C\delta^2 R^5\). Equation \eqref{eq:moser} gives
+\[
+             \esssup_{B_{3R/8}} b\le C\delta c_\delta .
+\]
+The constant multiplying \(\delta c_\delta\) does not depend on \(\delta\). Fix \(\delta\) so that \(C\delta\le1/2\). Undoing the normalization, the oscillation on \(B_{3R/8}\) is at most \(1-c_\delta/2\) times that on \(B_R\). The assertion holds trivially if the larger oscillation is zero. Iteration from arbitrarily large radii and boundedness give constancy on every fixed ball.
+\end{proof}
+
+\section{Transverse blow-up at the axis}\label{sec:axis}
+
+Suppose \(d=2\). Take an arbitrary sequence of the parameters in Theorem~\ref{thm:profile} and work at \(X=S>0\) by reflection. Indices \(n\) below refer to the sequence. Set
+\[
+ W_n(h,y)=U(S+w h,w y),\qquad
+ \mu_n(h,y)=\frac{m_{D_s}(S+w h,w y)}{A(S)[s+(1-s)\beta(S)]}.
+\]
+For \(r=|(S+w h,w y)|\), write \(f_s=s+(1-s)\beta\). Equation \eqref{eq:m} gives
+\[
+ \mu_n=\frac{A(r)}{A(S)}
+       \left(\frac{f_s(r)}{f_s(S)}
+           +(1-\beta(r))\frac{S^2}{r^2}
+                         ((a_s-s)y_1^2+(b_s-s)y_2^2)\right).
+\]
+By \eqref{eq:beta} the derivative ratios through order two of \(A\) and \(f_s\) are uniformly bounded on the tail. Since \(w\to0\), we have
+\begin{equation}\label{eq:mu}
+               \mu_n\longrightarrow M=1+a y_1^2+b y_2^2
+                      \qquad\text{in }W^{2,\infty}_{\loc}.
+\end{equation}
+
+In the system \eqref{eq:system} for \(W_n\) the new coefficient is \(\mu_n\), the binding matrix is \(D_n'=w^2\eig\to0\), and \(g\) becomes \(g_n=|\nabla W_n|^2+W_n\cdot D_n' W_n\). The gradient estimate in Section~\ref{sec:inputs} is invariant with precisely this rescaling. Use it on small fixed balls to bound \(\nabla W_n\) uniformly on compact sets. The equation then bounds \(\Delta W_n\) in local essential supremum in Hilbert norm. Thus the gradients are locally equicontinuous in that norm. For example after a cutoff, the gradient kernel of the Newton potential changes in \(L^1\) on a fixed ball by \(O(t\log(e/t))\) for a translation of length \(t\le1/2\). This follows by splitting at distance \(2t\) and using the derivative bound on the farther part.
+
+Put \(v_n=W_n\cdot\wx\), using the corresponding coordinate in each column space. By \eqref{eq:cone} it is at least \(c_0\) on each compact set for all large \(n\). After passage to a subsequence \(v_n\to v_*\) in \(C^1_{\loc}\). For any sequence of unit column vectors \(e_n\), form \(q_n=(W_n\cdot e_n)/v_n\). By the normalized equations and \(D_n'\wx=0\),
+\[
+          \dv(\mu_n v_n^2\nabla q_n)
+                         =\mu_n v_n(D_n'W_n)\cdot e_n.
+\]
+A further subsequence converges locally in \(C^1\) to a bounded scalar solution with coefficient \(M v_*^2\) and zero right-hand side. Since \(c_0\le v_*\le1\) and \(a,b>0\), Lemma~\ref{lem:liouville} implies that the limit is constant.
+
+It follows that \(W_n/v_n-W_n(0)/v_n(0)\to0\) locally uniformly in norm. Otherwise take points of failure in a compact set, choose \(e_n\) along these differences, then pass to a subsequence for which the points converge. This contradicts the constant scalar limit. Taking norms gives the same vanishing for \(v_n-v_n(0)\) because \(|W_n|=1\). Hence \(W_n-W_n(0)\to0\) locally uniformly. Local equicontinuity of the gradients gives the \(C^1\) conclusion by first differences. This argument requires no finite-rank bound on the occupied space.
+
+Consequently \(g_n\to0\) locally uniformly. By \eqref{eq:mu} the scaled potential has limit
+\[
+          \frac{\Delta\sqrt M}{2\sqrt M}
+            =\frac{(a+b)M-a^2 y_1^2-b^2 y_2^2}{2M^2}
+            =P_2(y),
+\]
+using \(a+b=1\). The scaled nuclear term vanishes. This proves the axis assertion along all sequences.
+
+For \(d=1\) use \cite[Theorem 2]{equator} with the mixture parameter \(t=3s\), since \(D_s=(1-t)e_3e_3^T+tI/3\). The width there is \(w/\sqrt{1-2s+2s\beta(S)}\), asymptotic to \(w\). The change of scale has vanishing relative error and the limiting profile is continuous. Rotations about the third axis and the same negligible nuclear term give \eqref{eq:profile}. This proves Theorem~\ref{thm:profile}.
+
+\head{Use over a range of radii}
+We make explicit how \eqref{eq:profile} will be used in integrals. On any compact interval of centres \(S\in[L_s,U_s]\) with \(L_s\to\infty,\ U_s\sqrt s\to0\) and any fixed \(C_0\),
+\begin{equation}\label{eq:tube}
+    \esssup_{\substack{L_s<|X|<U_s\\|z|\le C_0 w_s(|X|)}}
+   \left|w_s(|X|)^2 F_s(X,z)-P_d(z/w_s(|X|))\right|\longrightarrow0 .
+\end{equation}
+Indeed the convergence in \eqref{eq:profile} on bounded sets is uniform over the indicated centres by the sequential statement. Cover the compact annulus of centres with finitely many horizontal balls of radii \(w_s(S)/2\) centred in it. Throughout such a ball \(w_s(|X|)/w_s(S)\to1\) uniformly since \(|w_s'|/w_s=O(1/S)\) by \eqref{eq:beta}. Apply \eqref{eq:profile} in each cylinder and use uniform continuity of \(P_d\) on bounded sets. No evaluation on exceptional slices is required.
+
+\section{Two changes of scale}\label{sec:scales}
+
+For \(u\in\R^m,\ v\in\R^d\), put
+\[
+  \tau=|u|,\qquad e_s=s^{m/3},\qquad \delta_s=s^{\nu/3}.
+\]
+The first transformation preserves volume. The second probes the narrowest region and has volume factor \(\delta_s^3=s^\nu\). Define
+\begin{align}
+   H_s(u,v)&=e_s F_s(s^{-d/6}u,s^{m/6}v),\notag\\
+   G_s(u,v)&=\delta_s^2 H_s(\delta_s u,\delta_s v)
+                  =s^{3/4} F_s(s^{-1/8}u,s^{3/8}v).
+ \label{eq:two}
+\end{align}
+For a parameter \(\Lambda\ge0\) put, on \(\tau>0\),
+\begin{equation}\label{eq:limit}
+ T_\Lambda^2=\tau^2+\sigma\Lambda^4\tau^{-6},\qquad
+       H^{(\Lambda)}(u,v)=T_\Lambda^{-2}P_d(v/T_\Lambda),
+             \qquad H=H^{(0)},\quad G=H^{(1)} .
+\end{equation}
+Values on \(\tau=0\) are immaterial. Write \(\mathcal D_f(\lambda)=|\{|f|>\lambda\}|\) for a distribution function.
+
+\begin{lemma}[Profiles on intermediate scales]\label{lem:scales}
+For any \(\lambda_s>0\) satisfying
+\[
+                 e_s/\lambda_s\to0,\qquad
+                 \lambda_s\delta_s^2\to\Lambda<\infty ,
+\]
+we have
+\begin{align}
+ \lambda_s^{-1}H_s(\lambda_s^{-1/2}u,\lambda_s^{-1/2}v)
+                &\longrightarrow H^{(\Lambda)}(u,v)
+                           &&\text{in } L^\infty_{\loc}(\tau>0),\label{eq:scale}\\
+ \lambda_s^{3/2}\mathcal D_{H_s}(\lambda_s)
+          &\longrightarrow
+       \begin{cases}
+          C_d,&\Lambda=0,\\
+          \Lambda^{3/2}\mathcal D_G(\Lambda),&\Lambda>0 .
+       \end{cases}
+ \label{eq:level}
+\end{align}
+In particular \(H_s\to H\) and \(G_s\to G\) locally in essential supremum for \(\tau>0\).
+\end{lemma}
+\begin{proof}
+For \(\lambda=\lambda_s\) and fixed compact ranges of \(\tau>0\), the physical variable in scaled atomic units is \(S=s^{-d/6}\lambda^{-1/2}\tau\). It tends uniformly to infinity since \(\lambda\delta_s^2\) stays bounded and \(s^{-d/6}\delta_s=s^{-1/8}\). Also \(S\sqrt s=\sqrt{e_s/\lambda}\,\tau\to0\). Then
+\[
+          \frac{\lambda}{e_s}w_s(S)^2
+               \sim \tau^2+\sigma(\lambda\delta_s^2)^4\tau^{-6}
+\]
+uniformly. Applying \eqref{eq:tube} with \(z=\sqrt{e_s/\lambda}\,v\) proves \eqref{eq:scale}.
+
+From \eqref{eq:global}, for \(\tau>0\),
+\begin{align}
+     |H_s|&\le C e_s+\frac C{\tau^2+\delta_s^8\tau^{-6}+|v|^2},
+                 \label{eq:boundH}\\
+     |G_s|&\le C s^{3/4}+\frac C{\tau^2+\tau^{-6}+|v|^2}.
+                 \label{eq:boundG}
+\end{align}
+Thus the unit superlevel set of the left side of \eqref{eq:scale} lies in a fixed ball for all large indices. The limiting level one has measure zero, since at fixed \(\tau>0\) the profile is strictly decreasing on rays of positive transverse radius. For \(P_2\), write \(D=a y_1^2+b y_2^2\) and note that \(ab|y|^2\le D\) in the numerator. Convergence in measure on the ball now gives convergence of the volumes, first discarding a tube \(\tau<\epsilon\) and then letting \(\epsilon\downarrow0\).
+
+For \(\Lambda>0\) the limit is \(\Lambda^{-1}G(\Lambda^{-1/2}u,\Lambda^{-1/2}v)\), giving \eqref{eq:level}. For \(\Lambda=0\), use polar coordinates in \(u\) and \(v=\tau y\) to finish with
+\begin{equation}\label{eq:homogeneous}
+         \mathcal D_H(\lambda)
+          =\Omega_m\int_{\R^d}\int_0^{\sqrt{P_d(y)/\lambda}}\tau^2\dd\tau\dd y
+          = C_d\lambda^{-3/2}.\qedhere
+\end{equation}
+\end{proof}
+
+\section{The ordinary norms}\label{sec:ordinary}
+
+\head{Below the critical exponent}
+For \(1\le p<3/2\) the function \(H_s-H\) tends to zero in \(L^p+L^\infty\). On any fixed ball use \eqref{eq:boundH} and the local integrability of \((\tau^2+|v|^2)^{-p}\) in dimension three, with convergence from Lemma~\ref{lem:scales}. Outside a sufficiently large ball the essential supremum is uniformly small for small \(s\). Therefore \(e_s\cN_p(F_s)=\cN_p(H_s)\to\cN_p(H)\).
+
+For \(H\ge0\) with the distribution \eqref{eq:homogeneous},
+\begin{equation}\label{eq:opt}
+        \cN_p(H)=\inf_{\alpha>0}\left(\alpha/2+\|(H-\alpha)_+\|_p\right).
+\end{equation}
+Indeed in \(H=c+g+h\) with \(\|h\|_\infty=B\), necessarily \(|c|\le B\), since \(H\) has finite superlevel volumes and \(g\in L^p\). Thus \(|g|\ge(H-2B)_+\). Conversely take \(c=\alpha/2\), \(h=\min(H,\alpha)-c\). From \eqref{eq:homogeneous},
+\[
+     \int (H-\alpha)_+^p
+       =p C_d\int_0^\infty t^{p-1}(t+\alpha)^{-3/2}\dd t
+       =D_p^p\,\alpha^{p-3/2}.
+\]
+The minimum of \(\alpha/2+D_p\alpha^{-\delta_p}\) occurs at \(\alpha=(2\delta_pD_p)^{1/(1+\delta_p)}\). This proves \eqref{eq:low}. Keeping the additive constant fixed would change this minimization.
+
+\head{Above the critical exponent}
+For \(3/2<p<\infty\), clip the absolute value at a sufficiently large fixed \(C_0\). From \eqref{eq:boundG} and Lemma~\ref{lem:scales},
+\[
+             (|G_s|-C_0s^{3/4})_+\longrightarrow G
+                          \quad\text{in }L^p .
+\]
+Indeed the remaining majorant in \eqref{eq:boundG} is bounded near the origin and its \(p\)-th power is integrable at infinity. Undoing \eqref{eq:two} gives
+\[
+       \limsup_{s\downarrow0}s^{3/4-\nu/p}\cN_p(F_s)\le\|G\|_p .
+\]
+
+For the reverse inequality consider any decomposition \(F_s=c+g+h\) with cost \(A_1=\|g\|_p+\|h\|_\infty\). Integrating on a fixed set of volume one where \(F_s\) is uniformly bounded gives \(|c|\le A_1+C\). For any fixed bounded set \(E\) in the variables of \(G_s\), let \(E_s\) be its image under the change in \eqref{eq:two}, of volume \(s^\nu |E|\). We have
+\[
+  \|F_s\|_{L^p(E_s)}\le A_1+(2 A_1+C)|E_s|^{1/p}.
+\]
+Multiply by \(s^{3/4-\nu/p}\) and take the infimum. The left side after multiplication tends to \(\|G\|_{L^p(E)}\) by \eqref{eq:boundG} and local convergence off \(\tau=0\). Exhaustion by bounded sets proves equality in the limiting bound. To compute it, substitute \(v=T_1 y\) followed by \(t=\tau^8/\sigma\).
+\[
+ \int G^p
+    =\Omega_m J_p\int_0^\infty
+          \tau^{m-1}(\tau^2+\sigma\tau^{-6})^{d/2-p}\dd\tau
+    =\frac{\Omega_m J_p}{8}\sigma^{(3-2p)/8}
+           \Beta\left(\frac{6p+3-4d}{8},\frac{2p-3}{8}\right).
+\]
+This gives \eqref{eq:high}.
+
+\head{The supremum norm}
+In \eqref{eq:boundG} the second term tends uniformly to zero outside compact subsets of \(\tau>0\) in the sense of exhaustion. Thus \(G_s\to G\) in essential supremum on the whole space. The cost modulo shifts is half the difference between essential supremum and essential infimum. The latter is zero for \(G\), and
+\[
+       \sup G=P_d(0)\left(\min_{\tau>0}
+                         (\tau^2+\sigma\tau^{-6})\right)^{-1}
+                =\frac{3P_d(0)}{4(3\sigma)^{1/4}} .
+\]
+This proves \eqref{eq:infty} and completes Theorem~\ref{thm:other}.
+
+\section{Critical rearrangements}\label{sec:critical}
+
+We work with the volume-preserving change of variables in \eqref{eq:two}, so \(\cN_{3/2,q}(H_s)=e_s\cN_{3/2,q}(F_s)\). We first evaluate the answer up to the maximization at the weak endpoint.
+
+\head{Finite \(q\)}
+Let \(B_s=(|H_s|-1)_+\). Its support has uniformly bounded volume by \eqref{eq:boundH}, and
+\begin{equation}\label{eq:upperB}
+           B_s^*(v)\le C\min(\delta_s^{-2},v^{-2/3}).
+\end{equation}
+The first bound follows by minimizing \(\tau^2+\delta_s^8\tau^{-6}\) and the second by comparison to the inverse square of distance in three dimensions. For every \(0<t<\nu\),
+\begin{equation}\label{eq:rearr}
+          (s^t)^{2/3} B_s^*(s^t)\longrightarrow C_d^{2/3}.
+\end{equation}
+Indeed, test the level distribution at \(1+c(s^t)^{-2/3}\) for \(c\) just above and below \(C_d^{2/3}\). Because \(\delta_s^3=s^\nu\), Lemma~\ref{lem:scales} with \(\Lambda=0\) gives volume divided by \(s^t\) tending to \(C_d c^{-3/2}\), which brackets the rearrangement.
+
+In the rearrangement integral the ranges \(v<\delta_s^3\) and \(v>1\) have bounded contribution to the \(q\)-th power by \eqref{eq:upperB} and bounded support. On the intermediate range substitute \(v=s^t\) and use \eqref{eq:rearr} and dominated convergence. Thus
+\[
+         \|B_s\|_{3/2,q}^q\sim L\nu\, C_d^{2q/3}.
+\]
+Clipping \(H_s\) at height one costs at most one in the bounded summand. This proves the upper bound in \eqref{eq:critical}.
+
+For the lower bound use decompositions \(H_s=c_s+g_s+h_s\) with cost within one of the infimum. Then \(\|g_s\|_{3/2,q}+\|h_s\|_\infty=O(L^{1/q})\). We also have \(|c_s|=O(L^{1/q})\). Indeed \(H_s\) is uniformly bounded on a fixed set of volume one, for example away from \(\tau=0\). On such a set the integral of \(|g_s|\) is bounded by \(C_q\|g_s\|_{3/2,q}\) by H\"older in the rearrangement variable, since \(v^{1/3}\) belongs to \(L^{q'}((0,1),\dd v/v)\) including \(q'=\infty\). Consequently
+\[
+            g_s^*(v)\ge (B_s^*(v)-|c_s|-\|h_s\|_\infty)_+ .
+\]
+At \(v=s^t\) with \(0<t<\nu\), multiplication by \(v^{2/3}\) makes the two losses vanish. Fatou's lemma in \(t\) gives the lower bound and proves \eqref{eq:critical}.
+
+\head{The endpoint \(q=\infty\)}
+Define
+\begin{equation}\label{eq:weakconstant}
+          W_d=\sup_{\Lambda>0}
+                         \Lambda\,\mathcal D_G(\Lambda)^{2/3}.
+\end{equation}
+Then \(W_d\ge C_d^{2/3}\). In fact as \(\Lambda\downarrow0\), \(H^{(\Lambda)}\to H\) locally on \(\tau>0\) and \(H^{(\Lambda)}\le C/(\tau^2+|v|^2)\). As in Lemma~\ref{lem:scales}, unit-level volumes converge to \(C_d\).
+
+We claim \(\cN_{3/2,\infty}(H_s)\to W_d\). The weak functional equals \(\sup_{\lambda>0}\lambda\mathcal D_f(\lambda)^{2/3}\), by inverting the rearrangement of \(|f|\). Clip the absolute value of \(H_s\) at \(\sqrt{e_s}\), a bounded cost tending to zero. At any level \(\lambda_s>0\) of the excess, the corresponding level of \(|H_s|\) is \(\mu_s=\lambda_s+\sqrt{e_s}\). Hence \(e_s/\mu_s\to0\). By \eqref{eq:boundH} any level with nonzero volume must have \(\mu_s\delta_s^2\) bounded. Take subsequences on which the latter quantity converges. Lemma~\ref{lem:scales} gives
+\[
+        \limsup_{s\downarrow0}\lambda_s
+           \mathcal D_{H_s}(\mu_s)^{2/3}\le W_d
+\]
+since \(\lambda_s\le\mu_s\). This proves the upper bound, taking nearly maximizing levels.
+
+Conversely, take decompositions within \(o(1)\) of the infimum. Their costs are bounded, and so are the shifts by the fixed-set argument above, also valid for \(q=\infty\). For fixed \(\Lambda>0\), at level \(\mu_s=\Lambda\delta_s^{-2}\) we have
+\[
+       \|g_s\|_{3/2,\infty}\ge
+        \big(\mu_s-|c_s|-\|h_s\|_\infty\big)_+
+                                      \mathcal D_{H_s}(\mu_s)^{2/3}.
+\]
+The right side tends to \(\Lambda\mathcal D_G(\Lambda)^{2/3}\) by \eqref{eq:level}. Taking the supremum over \(\Lambda\) proves the claim. It remains to distinguish \(W_1\) and \(W_2\).
+
+\section{The two weak endpoints}\label{sec:weak}
+
+\head{The plane}
+Set \(c_1=P_1(0)>0\) and \(T=(\tau^2+\sigma\tau^{-6})^{1/2}\). Then
+\[
+            G(u,v)=\frac{c_1 T^2}{(T^2+v^2)^2}.
+\]
+At level \(\Lambda>0\) the allowed transverse interval has half-length \(\sqrt{T(\ell-T)_+}\) with \(\ell=\sqrt{c_1/\Lambda}\). Substituting \(\tau=\ell x\) in the horizontal radial integral gives
+\[
+        \Lambda^{3/2}\mathcal D_G(\Lambda)
+                     =4\pi c_1^{3/2} I(\sigma\ell^{-8}).
+\]
+Here \(I\) is defined in \eqref{eq:I}. Its value at zero is \(\Beta(5/2,3/2)=\pi/16\), and \(4\pi c_1^{3/2}I(0)=C_1\). As \(\ell\) ranges over all positive values this proves \(W_1=K_1 C_1^{2/3}\).
+
+To show \(K_1>1\) analytically, take \(\eps>0\) small and let \(x_0=\eps^{1/8}\). Write \(f(t)=\sqrt{t(1-t)_+}\) for \(t\ge0\). On \([x_0,2x_0]\), \(T_\eps(x)/x\) stays between two fixed numbers strictly greater than one, so \(f(T_\eps(x))-f(x)\ge c\sqrt{x_0}\). The gain in \(I\) is at least \(c x_0^{5/2}=c\eps^{5/16}\). On \(0<x<1/4\) a loss is possible only when \(T_\eps(x)>1/2\), forcing \(x\le C\eps^{1/6}\). Its contribution is at most \(\int_0^{C\eps^{1/6}}x^{3/2}\dd x=O(\eps^{5/12})\). On \([1/4,1]\) use \(|T_\eps(x)-x|\le C\eps\) and the \(1/2\)-H\"older bound on \(f\) to bound the loss by \(O(\sqrt\eps)\). Both losses are of smaller order than the gain. Therefore \(I(\eps)>I(0)\) for small positive \(\eps\).
+
+\head{The axis}
+We prove that every positive \(\Lambda\) gives a strictly smaller scaled volume than its limit at zero. The proof pairs perpendicular directions, so it also handles unequal \(a,b\).
+
+Write \(x=\sqrt\Lambda\,|u|\) and use polar coordinates for the pair \((\sqrt{\Lambda a}\,v_1,\sqrt{\Lambda b}\,v_2)\). Let \(Y\) denote the squared polar radius and \(\theta\) the angle. Put
+\[
+       c=b\cos^2\theta+a\sin^2\theta,\quad
+       q=x^2+\eps x^{-6},\qquad \eps=\sigma\Lambda^4 .
+\]
+Then \(G>\Lambda\) is equivalent to \(q+cY>2(q+Y)^2\). Up to null sets the allowed values satisfy \(0\le Y<R(q,c)\), where
+\[
+   R(q,c)=
+     \begin{cases}
+        \displaystyle\frac{c-4q+\sqrt{c^2+8(1-c)q}}4,
+                                     &0\le q<1/2,\\[4pt]
+        0,                           &q\ge1/2.
+     \end{cases}
+\]
+Thus the two signs of \(u\) cancel the factor \(1/2\) from the squared polar radius, giving
+\begin{equation}\label{eq:polar}
+  \Lambda^{3/2}\mathcal D_G(\Lambda)
+     =\frac1{\sqrt{ab}}\int_0^{2\pi}\int_0^\infty
+                       R(x^2+\eps x^{-6},c)\dd x\dd\theta .
+\end{equation}
+At \(\eps=0\) the right side is \(C_2\). A shift of angle by \(\pi/2\) replaces \(c\) by \(1-c\). For the sum \(J(q)=R(q,c)+R(q,1-c)\) we have \(J(0)=1/2\) and
+\begin{equation}\label{eq:J}
+     -2\le J'(q)
+          \le -2+\frac{\sqrt{1-c}+\sqrt c}{\sqrt{8q}}
+          \le -2+\frac1{2\sqrt q}
+           \qquad(0<q<1/2).
+\end{equation}
+Indeed \(\partial_q R=-1+(1-c)/\sqrt{c^2+8(1-c)q}\). In particular \(J\) is nonincreasing for \(q\ge1/16\) by continuity at \(1/2\).
+
+Let \(x_0=(2\eps)^{1/6}\). For \(0<x<x_0\) the perturbed sum is zero, as \(q\ge1/2\). If \(x_0\ge1/4\), this already gives a strict loss and no gain is possible farther out. Suppose \(x_0<1/4\). The integral lost on \((0,x_0)\) is at least
+\[
+           \int_0^{x_0}(1/2-2x^2)\dd x
+               =x_0(1/2-2x_0^2/3).
+\]
+At any \(x\ge x_0\) the gain is bounded by \(\sqrt{x^2+\eps x^{-6}}-x\) by \eqref{eq:J}, also when the new argument passes \(1/2\). Hence the total gain is at most
+\[
+          \int_{x_0}^\infty\sqrt\eps\,x^{-3}\dd x
+                         =x_0/(2\sqrt2).
+\]
+This is strictly smaller than the loss. Integrating the paired inequality over the angles in \eqref{eq:polar} proves \(\Lambda^{3/2}\mathcal D_G(\Lambda)< C_2\) for all positive \(\Lambda\). Its limit at zero therefore gives \(W_2=C_2^{2/3}\). This proves the analytic assertions of Theorem~\ref{thm:critical}.
+
+\section{A circular axis and physical units}\label{sec:example}
+
+For the plane the critical volume constant is
+\[
+             C_1=\frac{\pi^2}{4}
+                          \left(\frac{1-\kappa_Z^2}{2}\right)^{3/2}.
+\]
+For an axis with \(a=b=1/2\), the corresponding constant can be evaluated without any additional orbital input. With \(t=|y|^2/2\),
+\begin{align*}
+ J_{3/2}
+  &=\frac{2\pi}{2^{3/2}}\int_0^\infty
+                  \frac{(1+t/2)^{3/2}}{(1+t)^3}\dd t
+    =\frac\pi2\int_0^1(1+x^2)^{3/2}\dd x\\
+  &=\frac{\pi}{16}\left(7\sqrt2+3\log(1+\sqrt2)\right).
+\end{align*}
+The second equality uses \(x=(1+t)^{-1/2}\). Hence \(C_2=2J_{3/2}/3\) in this example, and the ordinary critical limit is
+\begin{equation}\label{eq:example}
+   \lim_{s\downarrow0}
+       \frac{\cN_{3/2}(V_s)}{s^{-1/3}(\log(1/s))^{2/3}}
+        =\left[\frac{5\pi}{192}
+              \big(7\sqrt2+3\log(1+\sqrt2)\big)\right]^{2/3}.
+\end{equation}
+The constant is independent of the fixed sufficiently large \(Z\). The omitted lower orders and the regime where the asymptotic becomes accurate may depend on \(Z\).
+
+\head{Changing units}
+In physical units the potential with its nuclear term removed is
+\[
+              F_s^{\rm phys}(x)=Z^2 F_s(Zx).
+\]
+The leading constants in \eqref{eq:critical}, \eqref{eq:weak} and \eqref{eq:low} remain unchanged. For \eqref{eq:high} multiply the right side by \(Z^{2p-3}\), and for \eqref{eq:infty} by \(Z^2\). To verify this, the volume-preserving transformation in \eqref{eq:two} commutes with fixed dilations and \(Z^2H(Zu,Zv)=H(u,v)\). Thus the subcritical limit is unchanged. In \eqref{eq:level}, physical units replace \(\lambda_s\) by \(\lambda_s/Z^2\) without changing the scaled distribution factor, since \(Z^{-3}\lambda_s^{3/2}=(\lambda_s/Z^2)^{3/2}\). The intermediate volume constant and the supremum over positive limiting levels are unchanged. For the larger exponents the limiting function after the second change of variables is \(Z^2 G(Zu,Zv)\), giving the stated factors. All clipping bounds used in these arguments allow constants depending on fixed \(Z\).
+
+The results concern scalar local potentials at the kinetic minimum. They do not estimate a neutral sequence of increasing electron number or identify neutral boron as a member of the high-charge regime.
+
+\section{Reproducible enclosures}\label{sec:checks}
+
+Run \texttt{check\_axis.py} with Python 3.10 or later using only the standard library. The program writes the rational partition to \texttt{axis.csv} and the summary to \texttt{axis.log}. We detail the error bounds for \eqref{eq:weak}, since the excess over one is small.
+
+\head{A uniform quadrature error}
+In \eqref{eq:I} substitute \(t=x^2\). With \(f(y)=\sqrt{y(1-y)_+}\) for \(y\ge0\),
+\begin{equation}\label{eq:quad}
+           I(\eps)=\frac12\int_0^1 f\left(\sqrt{t+\eps/t^3}\right)\dd t .
+\end{equation}
+Only \(0\le\eps\le1\) is needed, because the integrand vanishes for larger \(\eps\). The inner argument has at most two monotone pieces. The variation of \(f\) on the positive axis is one, hence the integrand has variation at most two, using the one-sided value at zero. On each equal subinterval of a partition into \(N\) pieces the midpoint error in the integral is bounded by \(1/(2N)\) times the variation there, by separating the two half intervals. The factor \(1/2\) in \eqref{eq:quad} gives the uniform error bound \(1/(2N)\).
+
+\head{Integer bounds on whole parameter intervals}
+Use \(N=32768,\ M=2^{30}\). At a midpoint \(t\) and a rational endpoint \(e\) the code computes
+\[
+        b(e)=\min\left(M,\left\lfloor
+                      M\sqrt{t+e/t^3}\right\rfloor\right)
+\]
+by integer division and integer square root. Clamping at one preserves \(f\). On a cell \([\ell,h]\) in \(\eps\) the clamped argument multiplied by \(M\) lies between \(b(\ell)\) and \(\min(M,b(h)+1)\). In that interval \(z(M-z)\) is largest at the point closest to \(M/2\). The integer square root there plus one, divided by \(M\), is an upper bound for the sample. At a single parameter a lower bound follows by taking the smaller endpoint product and rounding the square root down. Add or subtract \(1/(2N)\) after the midpoint sum.
+
+To enclose \(\pi\) use \(16\arctan(1/5)-4\arctan(1/239)\) and the alternating-series bounds after ten terms in each arctangent. Compute a lower bound at \(\eps=60^{-4}\). Starting at \([0,1]\), bisect a cell whenever its upper bound \(U\) fails \(U^2<(10021/10000)^3(\pi_{\rm lo}/16)^2\). The resulting 74 rational intervals have maximum depth 31. The code checks both endpoints and all interval joins. The extreme bounds are
+\[
+   I(60^{-4})\ge\frac{6928303661959}{35184372088832},\qquad
+       \sup I\le\frac{13860346958727}{70368744177664}.
+\]
+Squaring the lower bound and comparing with \((10019/10000)^3(\pi_{\rm hi}/16)^2\) proves the other strict inequality in \eqref{eq:weak}. No floating-point comparisons are used.
+
+\newpage
+\head{The circular constant}
+For \(\sqrt2\) the program brackets the square root at scale \(2^{110}\). It uses \(\log(1+\sqrt2)=2\operatorname{arctanh}(\sqrt2-1)\), bounding the remainder after 28 positive terms at \(x=\sqrt2-1\) by \(2x^{57}/(57(1-x^2))\). The rational bounds yield
+\[
+ \begin{aligned}
+      1.017405916495 &< (5 C_2/8)^{2/3} < 1.017405916496,\\
+      1.391791716171 &< C_2^{2/3}       < 1.391791716172 .
+ \end{aligned}
+\]
+The script also checks \eqref{eq:P} against direct derivatives for an axis at 1140 rational samples and the scaling and beta exponents at ten parameter pairs. These finite tests address the algebra and the numerical enclosures. They use no fitted atomic data and give no numerical value for \(\kappa_Z\).
+
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\setlength\itemsep{4pt}
+\bibitem{fg} G. Friesecke and B. D. Goddard, \emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}. \href{https://arxiv.org/abs/0807.0628}{arXiv:0807.0628}, Theorem 3.1 and Tables 1--2. \href{https://doi.org/10.1137/080729050}{Journal version}.
+\bibitem{gt} D. Gilbarg and N. S. Trudinger, \emph{Elliptic partial differential equations of second order}, Springer, 2001, Chapter 8, interior Harnack inequality.
+\bibitem{represent} J. Qiu, \emph{Kohn--Sham potentials for atomic ground-state densities}, working preprint, 28 December 2026, Theorem 3 and Lemma 6. File \texttt{Atomic-Kohn-Sham-Potentials.tex}.
+\bibitem{rank} J. Qiu, \emph{The full five-electron ground term}, working preprint, 28 December 2026, Sections 1--10 and 15--16. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/2b01be4fb62c17b6e639444107bec003580bd437/research/2026-12-28/rank}{Pinned source and verification materials}.
+\bibitem{equator} J. Qiu, \emph{Kohn--Sham potentials near an atomic nodal plane}, working preprint, 28 December 2026, Theorems 1 and 2. File \texttt{Kohn-Sham-Potentials-near-an-Atomic-Nodal-Plane.tex}.
+\end{thebibliography}
+\endgroup
+\end{document}

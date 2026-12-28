@@ -32,6 +32,10 @@ At fixed electron number five and sufficiently large nuclear charge, the spin-su
 
 At sufficiently high charge and fixed electron number five, let $D$ be the real part of the reduced orbital matrix in the Cartesian ground multiplet. Every spin-summed ground density is strictly positive. Standard ensemble representation holds exactly when $\det D>0$. With eigenvalues $s\le a\le b$, the potential norm modulo constants grows as $(sa)^{-1/3}\log^{2/3}(e/s)$ as $s\downarrow0$. The kinetic functional restricted to the closed matrix family still has Lipschitz derivative. On the full density space the threshold for a weighted supporting potential at a singular $D$ is the sixth moment. Independent review of the three companion proofs is pending.
 
+**[Atomic nodal planes](2026-12-28/equator/Kohn-Sham-Potentials-near-an-Atomic-Nodal-Plane.pdf)** · [中文与复算](2026-12-28/equator/README.md) · **[Nodal axes](2026-12-28/axis/Kohn-Sham-Potentials-near-an-Atomic-Nodal-Axis.pdf)** · [中文与复算](2026-12-28/axis/README.md)
+
+For the same five-electron ions, the normalized occupied orbitals rotate through an angle $\kappa_Z\arctan y$ across the limiting plane, with $0<\kappa_Z<1$ independent of the chosen kinetic minimizer. At an axis with two positive limiting transverse eigenvalues, the rescaled orbitals are constant to leading order. The two profiles give exact leading norm constants on the specified approaches. At the weak $L^{3/2}$ endpoint the plane has an excess factor between $1.0019$ and $1.0021$, while the axis has factor one. Both manuscripts are for mathematical review.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)

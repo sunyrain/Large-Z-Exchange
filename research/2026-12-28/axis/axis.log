@@ -1,0 +1,14 @@
+Rational endpoint checks completed
+Plane weak factor in (10019/10000, 10021/10000)
+Lower bound for I(60^-4) = 6928303661959/35184372088832
+Upper bound for sup I = 13860346958727/70368744177664
+Certified dyadic cells = 74
+Maximum bisection depth = 31
+Circular axis in scaled atomic units
+J in (2.462933182828, 2.462933182829)
+C in (1.641955455218, 1.641955455219)
+strong in (1.017405916495, 1.017405916496)
+weak in (1.391791716171, 1.391791716172)
+Exact axis profile evaluations = 1140
+Exact scale and beta substitutions = 10
+No fitted atomic data and no numerical estimate of kappa_Z.
