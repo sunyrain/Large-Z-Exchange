@@ -52,6 +52,8 @@
 
 **两步极小化的空间分布**　[导读与复算](pairs/README.md) · [13 页论文](pairs/The-Successive-Pair-Density-of-Five-Electron-Atoms.pdf)。高核电荷五电子基态全族的两步极小态可取纯态，求和自旋后的空间分布唯一。只允许行列式混合会增加至少 0.00832388008 Z − C 的物理能量。
 
+**电离阈值与氢样极限**　[导读与复算](essential/README.md) · [16 页论文](essential/Ionization-Thresholds-and-the-Hydrogenic-Limit.pdf)。五电子高核电荷基态全族的标量算子，本质谱起点等于电离能。每个固定氢样壳层都恢复，范数预解收敛当且仅当 $Z\log Z\sqrt{\lambda_{\min}(D_Z)}\to\infty$。
+
 ## 先读什么
 
 | 文件 | 用途 |

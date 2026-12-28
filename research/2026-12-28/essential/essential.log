@@ -1,0 +1,20 @@
+Ionization thresholds and the hydrogenic limit
+Exact rational determinant and profile checks
+PASS  28 x 28 ionic matrix, all columns
+PASS  unique lowest line, first excited dimension 9, next gap 15/256
+PASS  56 x 3 atomic columns including couplings to other configurations
+PASS  ground-line contraction 1 + 2*t4*t5, t4=|c4|/sqrt(3), t5=|c5|/sqrt(2)
+PASS  triplet removal weights 1/2 and 1, all other modes zero
+PASS  5232 Gaussian adjoint samples and 218 profile samples
+Outward-rounded rational enclosures
+e_g                     [1.5592742084012564, 1.5592742084012565]
+e_e                     [1.6241438519280597, 1.6241438519280598]
+e_e_next                [1.6827376019280597, 1.6827376019280598]
+e5                      [2.3275265032100098, 2.3275265032100099]
+abs_c4_over_sqrt3       [0.1334254004769949, 0.1334254004769950]
+abs_c5_over_sqrt2       [0.1181450468365192, 0.1181450468365193]
+d                       [0.1297392870536065, 0.1297392870536066]
+1/d                     [7.7077654942470394, 7.7077654942470395]
+C_B                     [1.4849990628992757, 1.4849990628992758]
+C_B/d^2                 [88.2232729649183563, 88.2232729649183564]
+No many-electron asymptotic estimate is inferred from finite tests.

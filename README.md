@@ -51,6 +51,10 @@ Uniformly in the full high-charge five-electron family, the spatial scalar opera
 
 For the entire five-electron ground term at high charge, all successive minimizers have a common spin-summed spatial law, attainable by a pure state. Its scaled Coulomb-weighted distance from the physical law is O(1/Z). The optimal restriction to determinant mixtures costs between 0.00832388008 Z − C and 0.00991518898 Z + C in physical energy units, even allowing arbitrary spinors. Working paper for mathematical review.
 
+**[Ionization thresholds and the hydrogenic limit](research/2026-12-28/essential/Ionization-Thresholds-and-the-Hydrogenic-Limit.pdf)** · [中文与复算](research/2026-12-28/essential/README.md)
+
+At high charge and electron number five, the scalar operator in the zero fractional-energy gauge has essential spectrum starting at the interacting ionization energy, for every density in the ground term. The scaled operators converge in strong resolvent sense and recover each fixed hydrogenic shell. Norm resolvent convergence holds exactly when $Z\log Z\,\sqrt{\lambda_{\min}(D_Z)}$ tends to infinity. This uses the Friedrichs realization also at singular densities. Working paper for mathematical review.
+
 **28 December 2026 · [Coulomb exchange](research/2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Integrated transfer](research/2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer](research/2026-12-28/Pointwise-Nuclear-Transfer.pdf)** · [中文审读稿](research/2026-12-28/中文增补与审读.pdf) · [Source and tests](research/2026-12-28/README.md)
 
 Three working supplements by Jiangjie Qiu give the first oscillatory correction to the positive Fock exchange magnitude minus its local approximation at the same density. For one-body matrices of neutral ground states, the defect is eventually positive in every direction on the nuclear annulus $r_0\le r\le Z^{4/9}/(1+\log Z)^3$ for some fixed $r_0$. These three papers concern the nuclear range. See the fractional-occupation paper above for the integrated exchange correction. Independent mathematical review is pending.

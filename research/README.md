@@ -48,6 +48,10 @@ Uniformly in the full high-charge five-electron family, the spatial scalar opera
 
 For the entire five-electron ground term at high charge, all successive minimizers have a common spin-summed spatial law, attainable by a pure state. Its scaled Coulomb-weighted distance from the physical law is O(1/Z). The optimal restriction to determinant mixtures costs between 0.00832388008 Z − C and 0.00991518898 Z + C in physical energy units, even allowing arbitrary spinors. Working paper for mathematical review.
 
+**[Ionization thresholds and the hydrogenic limit](2026-12-28/essential/Ionization-Thresholds-and-the-Hydrogenic-Limit.pdf)** · [中文与复算](2026-12-28/essential/README.md)
+
+At high charge and electron number five, the scalar operator in the zero fractional-energy gauge has essential spectrum starting at the interacting ionization energy, for every density in the ground term. The scaled operators converge in strong resolvent sense and recover each fixed hydrogenic shell. Norm resolvent convergence holds exactly when $Z\log Z\,\sqrt{\lambda_{\min}(D_Z)}$ tends to infinity. This uses the Friedrichs realization also at singular densities. Working paper for mathematical review.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)
