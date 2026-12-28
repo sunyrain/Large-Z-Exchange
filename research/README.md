@@ -20,6 +20,10 @@ The fifth supplement extends the explicit pure Coulomb logarithm to $R_\circ=Z^{
 
 This conditional comparison treats the ordered pairs of any ensemble minimizing first kinetic energy and then repulsion at the prescribed density. It gives an inner contribution $7\log Z/(108\pi^2)+C_{\rm H}+O(Z^{-\delta})$ at nuclear radius $Z^{2/9}$. The active-orbital estimates from the December nonradial draft remain essential. The absolute comparison with the hydrogen projector at the same radius also uses its improved particle and hole energy bound.
 
+**[The inner logarithmic interval for neutral atomic exchange](2026-12-28/inner-interval/Inner-Coulomb-Interval.pdf)** · [中文导读](2026-12-28/inner-interval/内层对数区间-中文导读.md) · [Assumptions and finite checks](2026-12-28/inner-interval/README.md)
+
+For one-body matrices the sixth addendum transfers the pure Coulomb logarithm through $R=Z^{2/3}\exp[-(\log(1+\log Z))^2]$ against Lipschitz profiles and in mean absolute error over sharp radii. The inner coefficient is $7/(36\pi^2)$. The outer contribution remains separate. The pair construction in this addendum realizes a specified matrix without imposing the second minimum.
+
 ## Near-nuclear spectral windows and the Kepler finite part
 
 **Jiangjie Qiu · 25 December 2026** · [Addendum](2026-12-25/Coulomb-Windows-and-Kepler.pdf) · [TeX](2026-12-25/Coulomb-Windows-and-Kepler.tex) · [Proof scope and checks](2026-12-25/README.md)

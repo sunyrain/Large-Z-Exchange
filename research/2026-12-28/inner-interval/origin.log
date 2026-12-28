@@ -1,0 +1,14 @@
+Discrete radial Hartree field with trace cap Z. Origin data only.
+D=Z^(7/12), 257 observation radii, uniform spacing in sqrt(r).
+Z     V(0)          constant/h     model/h        Z*sup_err    grid_delta   box_delta
+18    2.0790388e-01  1.3310667e+00  8.9504366e-01  1.284557e+00  1.2016e-05   1.0222e-05
+54    1.0732518e-01  1.8682138e+00  7.5357893e-01  1.240732e+00  1.4592e-05   4.4415e-06
+118   6.6119051e-02  2.2952828e+00  6.7218330e-01  1.220318e+00  2.1792e-05   4.1322e-06
+248   4.1487273e-02  2.7438022e+00  6.0527113e-01  1.205748e+00  3.2949e-05   4.5891e-06
+500   2.6503164e-02  3.2205012e+00  5.4720491e-01  1.189930e+00  4.8972e-05   6.6208e-06
+900   1.8154983e-02  3.6607593e+00  5.0310141e-01  1.177432e+00  7.0577e-05   9.7377e-06
+2000  1.0796622e-02  4.3303832e+00  4.4933997e-01  1.161994e+00  1.2205e-04   1.3964e-05
+Maximum independent Volterra residual: 1.481e-13
+Maximum absolute discrete linearization gap: 2.545e-10
+Checked 28 rows against origin.csv.
+PASS. Finite diagnostics on radial grids only.

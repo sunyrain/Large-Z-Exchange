@@ -8,6 +8,8 @@
 
 **两次极小值下的有序电子对**　[条件性增补](successive-pairs/Successive-Pair-Transfer.pdf) · [中文导读](successive-pairs/有序对与两次极小值.md) · [前提与复算](successive-pairs/README.md)。在先极小化动能、再极小化排斥能的任意系综上，核半径 $Z^{2/9}$ 内的正交换缺陷积分给出 $7\log Z/(108\pi^2)+C_{\rm H}+O(Z^{-\delta})$。此结论依赖此前非径向稿的分数占据轨道估计。在同一半径先取绝对值再积分的比较还用到改进的粒子与空穴能量界。
 
+**第六篇增补**　[中性原子的内层对数区间](inner-interval/Inner-Coulomb-Interval.pdf) · [中文导读](inner-interval/内层对数区间-中文导读.md) · [复算说明](inner-interval/README.md)。在 Lipschitz 权重及锐球积分的半径平均下，纯库仑对数项推进到 $Z^{2/3}\exp[-(\log(1+\log Z))^2]$。所得 $7/(36\pi^2)$ 是内层贡献。全文使用此前的短时估计、窄谱窗及一体变分比较。
+
 ## 先读什么
 
 | 文件 | 用途 |
