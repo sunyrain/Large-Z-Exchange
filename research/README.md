@@ -28,6 +28,10 @@ For a bound Coulomb atom, the spherical mean of every ground-ensemble density ad
 
 At fixed electron number five and sufficiently large nuclear charge, the spin-summed density of the real $p_z$ ground component has no noninteracting ground ensemble in a common real scalar potential in $L^{3/2}+L^\infty$. Adding a fraction $t>0$ of the spherical mean restores representation, with potential norm modulo constants at least $c_Z t^{-1/2}$ as $t\downarrow0$. The threshold is existential. The argument makes no claim about neutral boron. Independent mathematical review is pending.
 
+**[The full five-electron ground term](2026-12-28/rank/The-Full-Five-Electron-Ground-Term.pdf)** · [中文导读与复算](2026-12-28/rank/README.md)
+
+At sufficiently high charge and fixed electron number five, let $D$ be the real part of the reduced orbital matrix in the Cartesian ground multiplet. Every spin-summed ground density is strictly positive. Standard ensemble representation holds exactly when $\det D>0$. With eigenvalues $s\le a\le b$, the potential norm modulo constants grows as $(sa)^{-1/3}\log^{2/3}(e/s)$ as $s\downarrow0$. The kinetic functional restricted to the closed matrix family still has Lipschitz derivative. On the full density space the threshold for a weighted supporting potential at a singular $D$ is the sixth moment. Independent review of the three companion proofs is pending.
+
 ## Nuclear exchange and the Fermi surface · 28 December 2026
 
 [Pointwise exchange of the filled Coulomb spectrum](2026-12-28/Pointwise-Coulomb-Exchange.pdf) · [Fermi-surface cancellation on growing nuclear shells](2026-12-28/Fermi-Surface-Transfer.pdf) · [Pointwise transfer to the neutral atomic core](2026-12-28/Pointwise-Nuclear-Transfer.pdf) · [中文审读稿](2026-12-28/中文增补与审读.pdf) · [Proof scope and checks](2026-12-28/README.md)

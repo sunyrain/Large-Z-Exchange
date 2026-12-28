@@ -1,0 +1,6 @@
+Cartesian drift, radial/side formulas, mixed derivatives: 768
+Model: radius, nonpositive, positive [(100, 84, 108), (1000, 0, 192), (25000, 0, 192), (500000, 0, 192)]
+Tangential commutator on the two-sphere: 256
+Signed commutator and energy defect (exact rational matrices): 64
+Unweighted and weighted powers (exact rational exponents): 8900
+PASS. Identity tests only. No physical charge threshold is inferred.

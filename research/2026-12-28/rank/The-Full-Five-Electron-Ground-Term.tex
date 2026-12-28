@@ -1,0 +1,731 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={The full five-electron ground term},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape The full five-electron ground term}
+\fancyhead[R]{\small\color{muted}Kohn--Sham representation}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working preprint}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus .6pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.43}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathbf1}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\M}{\mathcal M}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\BB}{\textup{[B]}}
+\newcommand{\RR}{\textup{[R]}}
+\newcommand{\FG}{\textup{[FG]}}
+\newcommand{\ff}{\textup{[F]}}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Lo}{\mathcal L}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\Y}{\mathfrak Y}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\Fc}{\mathcal C}
+\newcommand{\Lq}{L^{3/2,q}}
+\newcommand{\fin}{\unskip\nobreak\hfil\penalty50\hskip.65em\hbox{$\square$}\parfillskip=0pt\par\parfillskip=0pt plus 1fil}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{The full five-electron ground term}{title}
+{\color{navy}\LARGE\bfseries The full five-electron ground term\par}
+{\color{sea}\large Kohn--Sham representability and the cost of approaching its boundary\par}
+\vspace{6pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Working preprint for independent mathematical review. OpenAI Codex assisted with derivations, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+Fix five electrons and one point nucleus of sufficiently large charge. Every spin-summed ground-state density, including every mixed one, has a unique real positive semidefinite $3\times3$ matrix $D$ of trace one. It is the real part of the reduced orbital matrix in a Cartesian basis of the ground term. We prove
+\[
+ \boxed{\ \text{standard scalar ensemble representation}
+             \quad\Longleftrightarrow\quad \det D>0.\ }
+\]
+All these densities are strictly positive everywhere. Every one is also the density of a pure interacting ground state. The distinction survives on that pure-state family.
+
+\head{Cost}
+Write $s\le a\le b$ for the eigenvalues of $D$. As $s\downarrow0$ through positive values the representing potential modulo constants satisfies
+\[
+ \inf_{c\in\R}\|V-c\|_{L^{3/2}+L^\infty}
+       \asymp_Z \frac{(\log(1/s))^{2/3}}{(sa)^{1/3}} .
+\]
+This includes approach to a linearly polarized density and to a circularly polarized one, with different powers of $s$. The logarithm comes from many disjoint spatial scales. A single thin layer already excludes standard representation on the boundary.
+
+\head{Continuity}
+The divergence is spatially remote. The potentials in a fixed gauge are continuous in $D$ locally in space, and the constrained kinetic energy on this closed family has Lipschitz first derivative. For the full density functional at a singular $D$, the exact power of a polynomial moment needed for a continuous supporting potential is six.
+
+\head{Scope}
+Both spin states see the same local real scalar potential. Our argument uses the high-charge multiplet in \FG\ and two companion preprints \BB, \RR. It supplies neither a numerical charge threshold nor a conclusion about neutral boron. The norm constants need not be uniform in the nuclear charge.
+\topic{main}{1. The classification}
+Consider
+\[
+ H_{N,Z}=\sum_{i=1}^N\left(-\tfrac12\Delta_i-Z/|x_i|\right)
+        +\sum_{i<j}|x_i-x_j|^{-1}
+\]
+on the antisymmetric $N$-fold space with two spin values. Take $N=5$. For every sufficiently large integer $Z$, \FG\ identifies the ground term as a single $\mathstrut^2P^{\rm o}$. Its orbital and spin representation is $\C^3\otimes\C^2$. We choose the Cartesian basis of the vector representation with the usual spin doublet. For a positive trace-one matrix $\Gamma$ on this term define
+\[
+       D=\operatorname{Re}\Tr_{\rm spin}\Gamma,\qquad
+       0\le s\le a\le b,\qquad s+a+b=1 ,
+\]
+with eigenvalues of $D$ as indicated. The real part is entrywise.
+
+A standard representation of its spin-summed spatial density $m$ is a ground ensemble of five noninteracting electrons with the same density in a common potential
+\[
+     V\in\V=L^{3/2}(\R^3;\R)+L^\infty(\R^3;\R).
+\]
+The one-particle kinetic operator is $-\Delta/2$. The Schr\"odinger operators use their $H^1$ forms. A ground ensemble is a positive trace-one density matrix supported on the absolute ground space. There is no restriction on occupations or degeneracy.
+
+\head{Theorem 1}
+For all sufficiently large $Z$, simultaneously for every $\Gamma$, $m$ is strictly positive and determines $D$. It has a standard representation if and only if $s>0$. The representing potential in that case is unique up to a constant. For every $D$, including $s=0$, a locally square-integrable potential gives a representation by the Friedrichs realization on $\R^3$.
+
+\head{Theorem 2}
+For fixed such $Z$, as $s\downarrow0$ through $s>0$, uniformly in $a,b$,
+\[
+ \inf_{c\in\R}\|V-c\|_\V
+       \asymp M L^{2/3},\qquad M=(sa)^{-1/3},\qquad L=\log(e/s).
+\]
+The sum norm uses the infimum of sums of the two norms over decompositions. Equivalence constants may depend on $Z$. Section 16 gives further norms.
+\topic{matrix}{2. One matrix for each density}
+Use scaled coordinates $x=Zx_{\rm phys}$, divide energies by $Z^2$ and set $\lambda=1/Z$. A density in the new coordinates includes the Jacobian $Z^{-3}$. A potential becomes $Z^{-2}V(x/Z)$. These changes preserve existence and all orders below at fixed $Z$.
+
+Spin-blind one-body multiplication operators commute with spin rotations. Their compressions to the ground term therefore act as the identity in the doublet factor, times an orbital matrix. For a real multiplication operator the latter matrix is real symmetric. Indeed the fixed spin-projection space has a real Cartesian basis because the Hamiltonian and spatial rotations are real in position space with the usual spin basis. The two sectors are identified by spin lowering.
+
+Polarization gives the same covariance for the continuous densities. At $x=r\omega$ the orbital matrix commutes with rotations fixing $\omega$. Its form is $B(r)I+(A(r)-B(r))\omega\omega^T$, so
+\begin{equation}\label{angular}
+       m_D(r\omega)=B(r)+(A(r)-B(r))\omega^T D\omega,\qquad
+       \overline m=(A+2B)/3 .
+\end{equation}
+Both coefficients are nonnegative. They are the polar and equatorial coefficients of the real $p_z$ component in \BB. We recall below that $A>0$ and $B/A\to0$ on the tail. Evaluating the quadratic form on any sufficiently large sphere recovers $D$.
+
+\head{Pure representatives}
+In principal axes, take the pure vector with orbital columns for spin up and down
+\[
+          \sqrt{s}\,e_1+\ri\sqrt a\,e_2,\qquad \sqrt b\,e_3 .
+\]
+It is normalized and produces exactly $D$. A pure state with a single spin projection in any spin axis has $\operatorname{rank}D\le2$, since only the real and imaginary parts of one column occur. Thus no such pure state has a standard representation. Almost every complex pure vector in the full six-dimensional term does, since the zero determinant is a proper real algebraic condition on the unit sphere.
+
+\head{The easy direction}
+If $s>0$, then $m_D\ge 3s\overline m$ by positivity of the orbital matrix. Apply \RR, Theorem 1, including uniqueness. Binding holds by the gap below.
+\topic{ion}{3. The ionic channel and strict positivity}
+Use $\Psi$ for the real $p_z$, spin-up component, and $\Phi$ for the four-electron ground state. The latter is a simple singlet with $L=0$ by \FG. Let $E_n$ denote the scaled $n$-electron ground energies. Put
+\[
+ k=\sqrt{2(E_4-E_5)},\quad Q=1-4\lambda,\quad
+ G(r)=e^{-kr}r^{Q/k},\quad u=\sqrt5\,r\Psi(r\omega,\widehat x).
+\]
+Here $k\to1/2$ as $\lambda\to0$ and the ion too is bound by the hydrogenic gap at zero coupling and continuity. The norm on a sphere includes the angles, all spins and the other four positions $\widehat x$. Let $\Pi$ project on $\Phi$ in the ion. By \BB, Sections 4--6, at fixed sufficiently small positive $\lambda$,
+\begin{align}
+ \Pi u &= p(r) Y(\omega)\Phi,\qquad
+ Y=\sqrt{3/(4\pi)}\,\omega_3|\uparrow\rangle,\notag\\
+ p/G &= c_*+O(r^{-1}),\quad c_*\ne0,\qquad
+ p'/p=-k+O(r^{-1}),\label{ground}\\
+ p'' &= (k^2-2Q/r)p+O(G/r^2),\qquad A'/A=-2k+O(r^{-1}).\notag
+\end{align}
+In particular $A\asymp G^2/r^2$. On the shell $\{||x|-R|<1\}$ in the distinguished position the full Cartesian $H^2$ norm of $(1-\Pi)\Psi$ is at most $C G(R)/R^2$.
+
+\head{Switching the distinguished position}
+Suppose $m_{p_z}(x_0)=0$ at a finite point. Fix the second electron at $x_0$. By permutation symmetry the resulting slice of $\Psi$ vanishes in $L^2$. The slice of $(1-\Pi)\Psi$ on a shell of half-width $1/2$ has norm at most $C G(R)/R^2$, by $H^2(\R^3;\mathcal H)\hookrightarrow C_b(\R^3;\mathcal H)$ in the second position with all other variables in the Hilbert norm. A shell cutoff in the first position commutes with this trace.
+
+The slice of $\Pi\Psi$ has norm at least $c(x_0)G(R)$ by \eqref{ground}. Indeed the ionic density is radial and positive by \ff, Theorem 1.2, so the ionic slice has positive norm. This contradiction proves positivity. Rotations and \eqref{angular} give uniform lower bounds on each compact set over all $D$.
+\topic{taylor}{4. A two-term correction in the ion}
+We need the upper estimate
+\begin{equation}\label{dip}
+                  B+|B'|\le C A r^{-8}
+\end{equation}
+on a tail. The direct ionic gap estimate in \BB\ gives $r^{-4}$ here. Two more vector terms suffice, since both vanish at the equator.
+
+Write $P=1-\Pi$ in this section and the next. In the ionic space put
+\[
+ J=2(H_4-E_4),\qquad R_*=(J|_{\operatorname{ran}P})^{-1}P .
+\]
+The inverse is bounded at fixed $\lambda>0$. In scaled variables the last interparticle term after removal of its monopole is
+\begin{align*}
+ C(r,\omega)&=2\lambda\sum_{j=2}^5 (|r\omega-x_j|^{-1}-r^{-1}),\\
+ C_2(\omega)&=2\lambda\sum_{j=2}^5\omega\cdot x_j,\qquad
+ C_3(\omega)=\lambda\sum_{j=2}^5(3(\omega\cdot x_j)^2-|x_j|^2).
+\end{align*}
+On vectors with exponential ionic $H^1$ bounds,
+\[
+ C(r,\omega)=r^{-2}C_2(\omega)+r^{-3}C_3(\omega)+O(r^{-4})
+\]
+in $L^2$, uniformly in $\omega$. Taylor expansion on $|x_j|\le r/2$ costs $C|x_j|^3/r^4$. On the complement use Hardy's inequality centred at $r\omega$ with a cutoff to $|x_j|\ge r/3$, as in \BB, Section 5.
+
+Set
+\[
+     h_2=-R_* C_2\Phi,\qquad
+     h_3=-R_*(C_3\Phi-4k h_2).
+\]
+Their angular coefficients have exponential ionic $H^1$ bounds. Indeed $\Phi$ has this bound by \BB. If $Jh=F$ in the complement, with $F$ exponentially in $L^2$, test by $w^2h$ for the bounded exterior weights $w=\chi e^{\delta\min(|\widehat x|,n)}$ of \BB, Lemma 5. The exterior form of $J$ has a positive lower bound. Use
+\[
+  \langle wh,Jwh\rangle=\operatorname{Re}\langle wh,wF\rangle+
+                 \int|\nabla w|^2|h|^2 .
+\]
+Choose $\delta$ small and use the form bound for the attractions. This controls $wh$ in $H^1$ uniformly in $n$. The same proof applies at any fixed Taylor order.
+\topic{rem}{5. A remainder uniform in the polar axis}
+In the spherical Hilbert space $u$ solves $\A u=0$ with
+\[
+ \A=-\partial_r^2+k^2-2Q/r+J-r^{-2}\Delta_{\sph}+C(r,\omega).
+\]
+Subtract
+\[
+    u_{\rm app}=pY(\Phi+r^{-2}h_2+r^{-3}h_3),\qquad U=u-u_{\rm app}=PU .
+\]
+Then $\|P\A U\|\le CG/r^4$. Indeed the coefficients of $p/r^2$ and $p/r^3$ in $P\A u_{\rm app}$ are
+\[
+ Y(Jh_2+P C_2\Phi),\qquad Y(Jh_3+P C_3\Phi-4k h_2).
+\]
+Both vanish. The term $-4k h_2$ comes from $4 p'r^{-3}h_2$ after factoring out $p/r^3$. All remaining terms have the stated bound by \eqref{ground}. Angular differentiation costs fixed constants since the coefficients are polynomials in $\omega$.
+
+\head{Comparison}
+As in \BB, Section 6, the norm $d=\|U\|$ satisfies
+\[
+        d''\ge(k^2+\eta)d-CG/r^4
+\]
+on a tail, with $\eta>0$ from the ionic gap. Here the total repulsive potential is nonnegative and the nuclear term is $-2/r$. Use the regularized norm at zeros. Both $d$ and $G/r^4$ vanish at infinity. Since $(G/r^4)''\le(k^2+\eta/2)G/r^4$ far out, comparison with a large multiple gives $d\le CG/r^4$. Also $\|\Pi\A U\|=\|\Pi C U\|\le C r^{-2}d$ by \BB, Lemma 5.
+
+Convert back to Cartesian coordinates by dividing by $r$. The full Schr\"odinger source and the remainder have $L^2$ norms at most $CG(R)/R^4$ on a shell of half-width three. The cutoff $H^2$ estimate and one-dimensional trace of \BB, Section 6, give $\|U'(R)\|\le CG(R)/R^4$.
+
+\head{Equator}
+Rotate the three parent components together. The corrections are covariant because $J,\Pi$ commute with rotations and $C_j$ are simultaneous scalars. The angular density of $U$ therefore has the form \eqref{angular}. Its two coefficients and their derivatives are bounded by $C(d^2+d\|U'\|)$ by equivalence of norms on this two-dimensional function space. On the equator $u_{\rm app}=0$ at every radius. Divide by $r^2$ to obtain \eqref{dip}.
+\topic{tangent}{6. A tangential projection gives the reverse bound}
+For sharper norms we will use $B/A\gtrsim r^{-8}$. We give an argument using only the two corrections above. Put all three orbital components of $u$ in a column $\mathbf u$ at spin projection $1/2$. Then $\mathbf Y=c_0\omega|\uparrow\rangle$ with $c_0=\sqrt{3/(4\pi)}$. The angular projection $T=I-\omega\omega^T$ cancels each term in the approximation of Section 5.
+
+Write $\mathbf U$ for the three remainders. We have
+\[
+ \|\nabla_{\sph}\mathbf U\|\le C G(r)r^{-3}.
+\]
+Indeed the Cartesian $H^2$ shell estimate gives the $L^2$ trace of each first Cartesian derivative of $\mathbf U/r$ on the centre sphere with its surface measure. A unit angular derivative costs an extra factor $r$. Consequently
+\begin{align*}
+ \A (T\mathbf u)&=r^{-2}[-\Delta_{\sph},T]\mathbf u\\
+ &=2c_0p r^{-4}(\nabla_{\sph} h_2)|\uparrow\rangle+O(G r^{-5}).
+\end{align*}
+Here the commutator is first order and $[-\Delta_{\sph},T](\omega h)=T\Delta_{\sph}(\omega h)=2\nabla_{\sph}h$ componentwise in the ion. We used $\nabla_{\sph}\Phi=0$.
+
+Subtract $2c_0p r^{-4} R_*\nabla_{\sph}h_2|\uparrow\rangle$ from $T\mathbf u$. Both terms lie in the ionic complement. The new source is $O(G r^{-5})$, since applying $J$ gives the displayed leading term and all other terms cost an extra power by Sections 3--4. The same norm comparison gives a remainder $O(G r^{-5})$.
+
+Let $\mathbf d=\sum_{j=2}^5 x_j$. Then $R_*\nabla_{\sph}h_2=-2\lambda T R_*^2\mathbf d\Phi$. The three entries of $R_*^2\mathbf d\Phi$ are orthogonal with equal nonzero norm, by rotation symmetry and injectivity on the complement. Indeed $\langle\Phi,\mathbf d\Phi\rangle=0$ by rotation symmetry and the zero set of $d_3$ is null. From \eqref{angular}, $\|T\mathbf u\|^2=8\pi r^2 B$. Thus
+\begin{equation}\label{sharpB}
+       B/A=\sigma r^{-8}+O(r^{-9}),\quad
+       \sigma=16\lambda^2\|R_*^2d_3\Phi\|^2>0 .
+\end{equation}
+\topic{gauge}{7. Fixing a potential even at the boundary}
+We now take $D=\operatorname{diag}(s,a,b)$ and $m=m_D$. The family satisfies $m\in H^2_{\rm loc}$, $\sqrt m\in H^1$, $\Delta m\in L^1$ and $m>0$ by Section 3 and the atomic estimates of \RR, Section 7. Use the potential in \RR, Theorem 3, always in its constructed gauge
+\[
+              V=\frac{\Delta\sqrt m}{2\sqrt m}-\frac{g_*}{2},
+              \qquad g_*\ge0,\qquad \int |V|m<\infty .
+\]
+We record the consequences used here. The one-particle Friedrichs operator is bounded below and real on $\R^3$. Its two spin copies have an even number of negative levels counting multiplicity, at most four. The occupied edge is zero. All kinetic minimizers at $m$ fill the negative levels and put the remaining mass at zero. This follows from the filling argument in \RR, Section 5, since five is odd. A standard representation exists exactly when $V\in\V$.
+
+\head{Symmetry in this gauge}
+Let $J_1$ be reflection of the first Cartesian coordinate. Reflection preserves $m$, and the construction for the reflected potential $V'=V\circ J_1$ has the same properties. We give the symmetry argument also when $V$ is outside $\V$. Let $P\oplus P$ be the real one-body minimizer constructed for $V$. It is a ground matrix for both, by the all-minimizers assertion above. In the columns of $P$, each operator acts on the fully occupied columns by a finite real symmetric matrix, and on fractional columns by zero.
+
+Let $F_i=\sqrt{2\theta_i}u_i$ be the real occupied columns with one-spin occupations $\theta_i$. Subtraction of the local eigenvector systems gives
+\[
+        (V'-V)F=C_0 F,\qquad V'-V=w\cdot C_0 w,\qquad w=F/\sqrt m .
+\]
+The matrix $C_0$ is constant, symmetric, of finite rank and zero on fractional columns. By \RR, Lemma 6, $w$ is continuous. The difference has a continuous representative taking values in a finite spectrum and hence is constant. Reflection twice gives zero. We may now average $P$ with its reflection in forming ground matrices.
+\topic{upper}{8. A pointwise estimate at the local scale}
+Put $q(x)=x^T D x$ and
+\[
+            \ell(x)=\min(1,\sqrt{q(x)+r^{-6}}),\quad r=|x|
+\]
+on a fixed tail. There is a constant independent of the matrix $D$ such that in scaled coordinates
+\begin{equation}\label{local}
+ \left|V(x)+1/r\right|\le C\begin{cases}
+       1,&r\le R_0,\\
+       1+(q(x)+r^{-6})^{-1},& r>R_0 .
+ \end{cases}
+\end{equation}
+The constant can depend on the chosen large $R_0$ and on $Z$.
+
+Indeed the atomic estimates of \RR, Section 7, after scaling give, with $K$ a sum of marginal gradient integrals,
+\[
+   K(x)\le C\int_{|x-y|<2}m(y)\dd y,\quad
+   |\nabla m|^2\le C K m,\quad
+   |\Delta m+4m/r|\le C(K+m).
+\]
+One can use the fixed radius two directly in scaled coordinates by the same proof. The constants are uniform on the finite-dimensional ground space. On compact sets $K/m$ is bounded by Section 3. On the tail \eqref{angular} and \eqref{sharpB} give
+\[
+       m(x)\asymp A(r)r^{-2}(q(x)+r^{-6}).
+\]
+The square root of $q$ is $1$-Lipschitz and $A$ has bounded logarithmic derivative on the tail. Hence $K/m\le C\ell^{-2}$. We obtain $|\nabla\log m|\lesssim1/\ell$ and $|\Delta\sqrt m/(2\sqrt m)+1/r|\lesssim1/\ell^2$, with constant size estimates on compact sets.
+
+For completeness, \RR, Lemma 6, bounds $g_*$ on $B_\rho(x)$ by $C\rho^{-2}$ if $\rho^2\|\mathsf D\|\le1$ and $\rho^{1/2}\|\nabla\log m\|_{L^6(B_{4\rho}(x))}\le1$. Its multiplier $\mathsf D$ is bounded uniformly by the phase estimate of \RR, Section 3, and the interacting kinetic-energy bound. Take $\rho=c\ell(x)$ on the tail, since $\ell$ has bounded Lipschitz constant there, and a small fixed radius on each compact part. This proves \eqref{local}.
+\topic{odd}{9. Forced odd occupation in the least direction}
+For the real spin-balanced kinetic minimizer $P\oplus P$, averaged under $J_1$, write $P_o=(1-J_1)/2$. As $\lambda\downarrow0$, for varying diagonal $D$,
+\begin{equation}\label{odd}
+           \Tr(P_oP)=\tfrac12(\gamma+(1-\gamma)s)+o(1).
+\end{equation}
+Here $\gamma=c_5^2/(1+c_5^2)>0$ with the mixing coefficient $c_5$ of \FG, Table 2. The limit statement is uniform in the eigenvalues.
+
+To see this, use \BB, Sections 2--3. The $p_z$ density at zero coupling has $2p$ weights $\gamma,\gamma,1$ in Cartesian order. Rotation and \eqref{angular} give $\gamma I+(1-\gamma)D$ for the $2p$ density matrix in the real quadratic form. For any sequence of $\lambda$ take a subsequence with $D$ converging. A kinetic minimizer tested against the independent hydrogen Hamiltonian is within $o(1)$ of its minimum. Indeed the nuclear term is fixed and the interacting ensemble is a competitor, with expectation converging to the independent minimum uniformly by the ground energy bound and positivity of repulsion.
+
+The hydrogen gap thus fills $1s$ and removes every level above the second shell in the limit, exactly as in \BB, Lemma 2. The matrices converge in trace norm along a further subsequence by positivity and finite dimension of the first two shells. The limiting density at the origin fixes the $2s$ weight. On the first axis average opposite positions to remove the $2s$ cross term. The $2p_1$ weight is then determined and it is the only odd mode. This gives \eqref{odd}, since every sequence has the stated subsequential conclusion.
+
+\head{A positive orbital}
+In particular $c\le\Tr(P_oP)\le1-c$ for some $c>0$ at all sufficiently large $Z$. The odd space has no negative levels since they would be fully occupied. It has an occupied real eigenfunction $u$ of energy zero. Restrict to $H=\{x_1>0\}$ and take $g=|u|$ there, with $u$ normalized on $\R^3$. Odd extension of $g$ has the same energy. Indeed $u\in H^1$ has zero trace on the plane, and the extension belongs to $L^2(|V|\dd x)$ by occupation and $\int |V|m<\infty$. Compact cutoffs approximate it in both norms and hence in the Friedrichs form.
+\topic{half}{10. A lower bound on a half-sphere}
+By the odd variational principle, $-\Delta g/2+Vg=0$ in $H$. A real occupied odd eigenfunction cannot change sign there. Otherwise its two sign parts, extended oddly, would be separate minimizers by additivity and the cutoff argument of Section 9. Each must be positive almost everywhere in $H$ by the local Harnack inequality, since $V$ is bounded on compact subsets there. The same argument with an orthogonal combination proves simplicity among occupied odd eigenvectors. Thus $u$ has one-spin weight $\Tr(P_oP)$ and
+\[
+              g^2\le C m,\qquad v=g/\sqrt m\le C,\qquad
+                     -\Div(m\nabla v)=m g_* v\ge0
+                     \quad\hbox{in }H .
+\]
+The equality follows by subtracting the two local equations. The functions are locally continuous in $H$ by elliptic regularity.
+
+\head{Uniformity}
+The mass of $g^2$ in $H$ is $1/2$ and $m\le3\overline m$ with one fixed integrable mean. Thus some fixed compact subset of $H$ has $g^2$ mass at least $1/4$. Harnack on finitely many balls and chains to any other fixed compact subset gives a uniform positive lower bound there, by \eqref{local}. In particular, for any sufficiently large fixed $R$ there is $c_R>0$ independent of $D$ with
+\begin{equation}\label{inner}
+                    v\ge c_R\,x_1/r\qquad (r=R,\ x_1>0).
+\end{equation}
+
+To check the rim, put $x'=(x_2,x_3)$ and use the cylinder
+\[
+     0<x_1<1,\quad |x_j-y_j|<1\ (j=2,3),
+     \qquad R-1\le |y'|\le R+1 .
+\]
+On these cylinders $g$ is a supersolution of $-\Delta+C$ for one fixed large $C>0$. At the top $g$ has a uniform positive lower bound. Compare to a small positive multiple of
+\[
+       \sinh(k_0x_1)\prod_{j=2}^3\cos(\pi(x_j-y_j)/2),
+                      \qquad k_0^2=C+\pi^2/2 .
+\]
+It solves the homogeneous equation and vanishes on all other faces. The weak maximum principle and the bound for $m$ give \eqref{inner} also for $x_1<1$.
+\topic{side}{11. A comparison uniform in both small eigenvalues}
+It will suffice to take $0\le s\le s_0$ for a small fixed $s_0$. Introduce
+\[
+ \alpha=x_1/r,\qquad \zeta^2=(a-s)x_2^2+(b-s)x_3^2,\quad
+ \tau=a+b-2s,\qquad \chi=\log(\zeta/r).
+\]
+The last variable is used only where $\zeta>0$. Formula \eqref{angular} becomes
+\[
+   m=(1-s)B+sA+(A-B)e^{2\chi}.
+\]
+Choose $p_0=1/3$ and a large $K_0$ and put
+\[
+ t_4=(K_0r^{-4}e^{-\chi})^{p_0},\qquad
+ t_0=(K_0\sqrt s\,e^{-\chi})^{p_0},\qquad h=1-t_4-t_0 .
+\]
+When $s=0$ take $t_0=0$. On $h>0$ and $r$ sufficiently large, \eqref{ground} and \eqref{dip} give
+\[
+   \eta=\frac{(A-B)e^{2\chi}}m\in[7/8,1],\qquad
+    -C\le d_r=\partial_r\log m\big|_\omega\le-c<0 .
+\]
+Indeed $e^{2\chi}\ge K_0^2\max(s,r^{-8})$, so the error relative to the dominant term also in the radial derivative is $O(K_0^{-2}+r^{-8})$.
+
+Let $\Lo=\Delta+\nabla\log m\cdot\nabla$. Then
+\[
+ \nabla\log m=d_r e_r+2\eta\nabla\chi,\qquad
+ \Lo\alpha=-2(1+\eta)\alpha/r^2,\qquad
+ \nabla\alpha\cdot\nabla\chi=-\alpha/r^2.
+\]
+With $q_1=|\nabla\zeta|^2\le b-s\le\tau$,
+\[
+  |\nabla\chi|^2=q_1/\zeta^2-1/r^2,\qquad
+  \Delta\chi=(\tau-2q_1)/\zeta^2-1/r^2.
+\]
+The key coefficient $\tau+(2\eta-2-p_0)q_1$ is at least $5\tau/12$, uniformly positive since $\tau=1-3s$. No lower bound on $a-s$ is needed.
+\topic{compare}{12. Propagation to infinity}
+For $j=0,4$, differentiation gives
+\begin{align*}
+ \Lo(-t_j)
+   &= p_0t_j\left(\frac{\tau+(2\eta-2-p_0)q_1}{\zeta^2}
+       +\frac{j-1-2\eta-p_0(j^2-1)}{r^2}+\frac{j d_r}{r}\right),\\
+ \nabla\alpha\cdot\nabla h&=-p_0\alpha(t_4+t_0)/r^2 .
+\end{align*}
+Take $F=1+r^{-1/2}$ and $W=\alpha F h_+$ on $H$ outside a large sphere. On $h>0$, $\Lo F\ge c r^{-3/2}$ and $\partial_r h=4p_0t_4/r$. The mixed term with $F'$ is $O(\alpha t_4/r^{5/2})$. Hence
+\[
+ \frac{\Lo W}{\alpha}\ge
+   c\,\frac{t_4+t_0}{\zeta^2}-C\,\frac{t_4}{r}
+                  -C\,\frac{t_4+t_0}{r^2}+c h r^{-3/2}.
+\]
+Here the loss from $F h\Lo\alpha$ is absorbed by half the gain from $\alpha h\Lo F$ for large $r$. For $\zeta^2\le c' r$ with $c'$ small, the first term absorbs both losses. Otherwise $t_4\le C_{K_0}r^{-7/6}$, so $t_4/r=o(r^{-2})$. If $h\ge1/2$ we are done. If $h<1/2$, $t_0\ge1/4$ for large $r$. Then $\zeta/r\le 4^{1/p_0}K_0\sqrt s$ and the first term absorbs the losses by decreasing $s_0$. We fixed $K_0$ before this choice.
+
+Thus $-\Div(m\nabla W)\le0$ weakly. Taking the positive part preserves the subsolution inequality, and $W$ vanishes near $\zeta=0$ on bounded shells. Use \eqref{inner} with $R$ sufficiently large. For small fixed $\delta>0$, $z=(\delta W-v)_+$ has zero inner and flat traces. Testing the difference with $\xi_N^2 z$, where $\xi_N$ cuts off from $N$ to $2N$ with gradient $O(N^{-1})$, gives
+\[
+        \int m\xi_N^2|\nabla z|^2\le C N^{-2}\int m z^2\to0 .
+\]
+All tests use bounded shells. Hence $v\ge\delta W$. In particular for a fixed large $K_1$,
+\begin{equation}\label{cone}
+ g\ge c\alpha\sqrt m\quad\text{if}\quad
+     r\ge R,\quad x_1>0,\quad \zeta/r\ge K_1(\sqrt s+r^{-4}).
+\end{equation}
+\topic{slice}{13. The cost on one shell}
+For $S$ large put
+\[
+ w=\sqrt s+S^{-4},\qquad d=\min(1/8,w/\sqrt a)
+       \quad(d=1/8\text{ if }a=0),\quad U_S=S^3 d w .
+\]
+These widths are angular. Assume $w$ sufficiently small so that $d\ge w$. We will find a region $E_S$ inside $S/2<r<3S$, in $H$, with
+\begin{equation}\label{cost}
+       |E_S|\asymp U_S,\qquad \int_{E_S} V_+\ge c\,S d/w .
+\end{equation}
+The use of the positive part isolates a repulsive contribution.
+
+Use coordinates $(r,y,z)$, where $\omega=(\sqrt{1-y^2-z^2},y,z)$ and $y^2+z^2<1/4$. The volume form is comparable to $r^2\dd r\dd y\dd z$. The gradient squared is comparable to $|\partial_r|^2+r^{-2}(|\partial_y|^2+|\partial_z|^2)$ on scalar functions. For $S<r<2S$, $|y|<d$ and fixed large $B_0$ we have
+\begin{align*}
+       g&\le C w\sqrt{A(r)} &&(0<z<w),\\
+       g&\ge c B_0 w\sqrt{A(r)}
+                       &&(B_0 w<z<(B_0+1)w).
+\end{align*}
+The first estimate uses $a d^2\le w^2$, \eqref{dip} and $g^2\le C m$. For the second use $b-s\ge1/4$, \eqref{cone} and $m\ge b A z^2$. The constants are independent of $B_0$ once $B_0$ exceeds a fixed threshold. Choose $B_0$ so that the two intervals differ by at least one in $\log(g+\eps_S)$, with $\eps_S=w\min_{[S,2S]}\sqrt A>0$. We only compare values at the same radial coordinate.
+
+By Cauchy--Schwarz on the $z$ lines,
+\[
+     \int_{S<r<2S,\ |y|<d,\ 0<z<(B_0+1)w}
+          |\nabla\log(g+\eps_S)|^2\dd x\ \ge c_1 S d/w .
+\]
+The constants in this estimate are independent of $a,s,S$.
+\topic{capacity}{14. One cutoff for a strip or a disk}
+The logarithmic test in the equation for $g$ gives for any Lipschitz cutoff $\eta_0$ compactly supported in $H$,
+\begin{equation}\label{log}
+ \int\eta_0^2|\nabla\log(g+\eps_S)|^2
+       \le4\int |\nabla\eta_0|^2+4\int V_+\eta_0^2 .
+\end{equation}
+Indeed test by $\eta_0^2/(g+\eps_S)$, use $g/(g+\eps_S)\le1$ and absorb half the left side. The cutoff must keep its cost below the line integral even when $d=w$.
+
+Let $\rho$ be the planar distance from $(y,z)$ to $[-d,d]\times\{0\}$. Put $R_1=(B_0+1)w$, choose a large constant $L_1>1$, and use the angular cutoff
+\[
+         \psi(\rho)=\min\!\left(1,\frac{\log_+(L_1R_1/\rho)}{\log L_1}\right).
+\]
+It equals one on the two layers and between them. The area inside distance $\rho$ is $4d\rho+\pi\rho^2$. Hence
+\[
+     \int_{\R^2}|\nabla\psi|^2\le
+          \frac{4d}{R_1\log^2 L_1}+\frac{2\pi}{\log L_1}.
+\]
+This logarithm in the cutoff is fixed once and for all. Its role is separate from the growing logarithm in Theorem 2.
+
+Multiply by a radial cutoff supported in $S/2<r<3S$, one on $[S,2S]$, of derivative at most $C/S$. With $L_1$ fixed, $w$ can be taken small enough that the angular support stays in the chart. The angular gradient costs at most $C S$ times the displayed bound, and the radial part costs at most $C_{L_1} S d w$. First choose $L_1$ large using $d/w\ge1$. Then take $s$ small and $S$ large. Four times the entire cutoff cost is at most $c_1 S d/(2w)$. The support region has volume comparable to $S^3dw$. Now \eqref{log} proves \eqref{cost}.
+
+\head{The boundary}
+For $s=0$ we have $w=S^{-4}$ and $w\le d\le1/8$. Thus $|E_S|\lesssim S^{-1}$ while $\int_{E_S}V_+\gtrsim S$. This contradicts H\"older for any $V\in\V$. By Section 7 this proves Theorem 1.\fin
+\topic{concentration}{15. A sharp distribution estimate for the potential}
+Let $F=V+1/r$ in the constructed gauge. In physical units this removes the nuclear singularity by adding $Z/r_{\rm phys}$. For any measurable $f$ put
+\[
+   \M_f(v)=\sup_{|E|\le v}\frac1v\int_E |f|,\quad v>0.
+\]
+It is the average of the decreasing rearrangement on $(0,v)$ and is nonincreasing. For $s>0$ set
+\[
+      v_*=\frac{s^{5/8}}{\sqrt a},\qquad H_*=s^{-3/4},\qquad
+      M=(sa)^{-1/3}=H_*v_*^{2/3}.
+\]
+In particular $s^{5/8}\le v_*\le s^{1/8}$. The following equivalent describes the entire small-volume range, uniformly as $s\downarrow0$.
+
+\head{Theorem 3}
+For every $0<v\le1$,
+\begin{equation}\label{distribution}
+     \M_F(v)\ \asymp\ \inf_{c\in\R}\M_{F-c}(v)
+           \ \asymp\ \min(H_*,M v^{-2/3}).
+\end{equation}
+Even $\M_{V_+}$ has the indicated lower bound in this gauge.
+
+\head{Upper bound}
+By \eqref{local}, $|F|\le C(1+(q+r^{-6})^{-1})$ globally. Since $q\ge sr^2$, the right side is at most $C H_*$ by splitting at $s^{-1/8}$. Also
+\[
+       |\{q^{-1}>u\}|=\frac{4\pi}{3\sqrt{sab}}\,u^{-3/2}.
+\]
+Integration of the corresponding rearrangement gives the other upper bound.
+
+\head{Lower bound}
+For $v_*\le v\le1$ choose $S=(v\sqrt a/s)^{1/3}\ge s^{-1/8}$. Now $w\asymp\sqrt s$, $d\asymp\sqrt{s/a}$, $|E_S|\asymp v$. Its average of $V_+$ is at least $c/(S w)^2\asymp Mv^{-2/3}$ by \eqref{cost}. If its volume exceeds $v$, use monotonicity of $\M_{V_+}$. Otherwise the ratio $|E_S|/v$ stays bounded below. For $v<v_*$ use the bound at $v_*$. Finally $F\ge V$ and $F$ is uniformly bounded on a fixed ball of volume one by \eqref{local}. Thus $|c|\le \M_{F-c}(v)+C$. The triangle inequality absorbs the additive constant since $M\to\infty$.\fin
+\topic{norms}{16. The critical norm and other exponents}
+For $1<p<\infty$, $1\le q_0\le\infty$, write $N_{p,q_0}(f)$ for the sum norm of $L^{p,q_0}+L^\infty$, using the Lorentz class with decreasing rearrangement. For $p=1,\infty$ take only $q_0=p$. As $s\downarrow0$, the screened potential satisfies
+\[
+ \inf_{c\in\R}N_{p,q_0}(F-c)\ \asymp\
+ \begin{cases}
+   M,&1\le p<3/2,\\
+   M L^{1/q_0},&p=3/2,\\
+   H_* v_*^{1/p},&3/2<p\le\infty .
+ \end{cases}
+\]
+The constants may depend on the fixed exponents. For $1<p<\infty$ use
+\[
+ N_{p,q_0}(f)\asymp
+   \left\|v^{1/p}\M_f(v)\right\|_{L^{q_0}((0,1),\dd v/v)} .
+\]
+Indeed $\M_f(v)=\int_0^1 f^*(vt)\dd t$ with $f^*$ the decreasing rearrangement of $|f|$. Minkowski and $\int_0^1 t^{-1/p}\dd t<\infty$ bound the right side on the Lorentz summand. Bounded functions also give a uniform bound times their supremum norm. Conversely cut $|f|$ at $f^*(1/2)$, controlled by the right side using $1/4<v<1/2$. The excess has support of measure at most $1/2$ and its Lorentz expression is bounded by the right side. The endpoint quantities are $\M_f(1)$ by the same truncation up to constants, and $\sup_{0<v\le1}\M_f(v)$, respectively.
+
+Insert \eqref{distribution} and split at $v_*$. The outer piece uses $v^{1/p-2/3}$, giving the factor $(\log(1/v_*))^{1/q_0}$ at equality, comparable to $L^{1/q_0}$. The lower estimate works for every shift at once. The upper one uses the constructed gauge. For $p<3$ the nuclear term belongs to the sum space with fixed cost, so the same conclusion holds for $V$. Taking $p=q_0=3/2$ proves Theorem 2. Fixed coordinate scaling changes only equivalence constants in these norm statements.\fin
+\topic{variation}{17. A smooth constrained search on the closed family}
+The potential diverges in the standard norm. What happens to the kinetic energy on this same family? Set
+\[
+ f(D)=T_{\rm s}[m_D],\qquad m_H(r\omega)=(A-B)\omega^T H\omega
+\]
+for a trace-zero real symmetric direction $H$. Use the Frobenius norm $|\cdot|$ on matrices. Write $V_D$ for the potential of Section 7 in that gauge. It is defined at every $D$. Define
+\[
+     \ell_D(H)=-\int_{\R^3} V_D m_H .
+\]
+This expression is independent of additive constants, since $\int m_H=0$.
+
+\head{Theorem 4}
+On the whole closed set of real positive semidefinite matrices of trace one,
+\begin{align}
+ 0&\le f(E)-f(D)-\ell_D(E-D)\le C|E-D|^2,\label{breg}\\
+ \|\ell_E-\ell_D\|&\le C |E-D|.\notag
+\end{align}
+Thus the restriction is $C^{1,1}$ in the sense of first-order jets up to the boundary. Moreover for each fixed compact set $K$ and every $0<\alpha_0<2/7$,
+\begin{equation}\label{regular}
+       \|V_E-V_D\|_{L^\infty(K)}\le C_{K,\alpha_0}|E-D|^{\alpha_0}.
+\end{equation}
+Both potentials have the same nuclear singularity. The exponent here is a bound, without a sharpness claim.
+
+\head{Principle}
+We use a commutator estimate for two Hamiltonians, obtained by splitting at the occupied edge. Small excess kinetic and external energy together bound a density derivative under a change of coordinates. The angular derivative required for \eqref{breg} then costs only $O(|E-D|)$ in this estimate, giving quadratic control. To prove \eqref{regular} we use local changes of coordinates and the common inversion-odd subspace.
+
+All constants in Sections 17--23 can depend on the fixed high-charge ion. All admissible matrices in these sections may have different principal axes.
+\topic{commutator}{18. A commutator controlled by the energy difference}
+Let $h_D=-\Delta/2+V_D$ be the two-spin Friedrichs operator and $G_D$ a kinetic minimizer in its occupied basis. Write $h_\pm=(h_D)_\pm$ for the positive and negative parts, both nonnegative. The bound \eqref{local} gives $|V_D|\le C(1+r^6+1/r)$ uniformly in $D$. All occupied vectors of $G_E$ are in the form domain of $h_D$ by cutoffs, since $\int |V_D|m_E<\infty$. The filling rule at zero gives
+\begin{equation}\label{gap}
+ B(E,D):=f(E)-f(D)-\ell_D(E-D)
+    =\Tr(h_+G_E)+\Tr(h_-(1-G_E))\ge0 .
+\end{equation}
+The traces of positive expressions are understood as form traces.
+
+For a real compactly supported smooth field $X$, let $L_X=X\cdot\nabla+\tfrac12\Div X$, skew on smooth compactly supported functions. Put
+\[
+ \mathcal N(X)^2=
+ \sum_{G=G_E,G_D}\sum_i\theta_i\int
+ \left(|\nabla L_X u_i|^2+(1+r^6+1/r)|L_Xu_i|^2\right),
+\]
+with occupations and normalized orbitals of the indicated $G$. We claim
+\begin{equation}\label{comm}
+ \left|\int(V_D-V_E)\Div(m_E X)\right|
+        \le C\sqrt{B(E,D)}\,\mathcal N(X).
+\end{equation}
+
+Indeed the integral equals $2\operatorname{Re}\sum_i\theta_i\langle h_D u_i,L_X u_i\rangle$ for $G_E$, using the $h_E$ eigenvector equations and skew symmetry. This is a form identity. Cauchy--Schwarz for $h_+$ and \eqref{gap} control the positive part, since $h_+=h_D+h_-$ and $\|h_-\|$ is uniformly bounded by the multiplier estimate in \RR.
+
+For $h_-$ expand in normalized negative eigenvectors $\psi_j$ with weights $\mu_j>0$. Its real trace term, before the minus sign in $h_D=h_+-h_-$, becomes
+\[
+ -\operatorname{Re}\sum_j\mu_j\langle L_X\psi_j,G_E\psi_j\rangle
+   =\operatorname{Re}\sum_j\mu_j\langle L_X\psi_j,(1-G_E)\psi_j\rangle .
+\]
+Use Cauchy--Schwarz for $1-G_E$. One factor is bounded by $\sqrt{B(E,D)}$ and the other by $C\mathcal N(X)$ since all $\psi_j$ are full in $G_D$.
+\topic{field}{19. Estimates on vector fields}
+We give details on the size and admissibility of the fields in \eqref{comm}. For either minimizer the Hilbert-valued column $\mathcal U=(\sqrt{\theta_i}u_i)_i$ has squared norm $m$ pointwise. It obeys
+\[
+  \Delta\mathcal U=2(V+\mathsf L)\mathcal U ,
+\]
+where $\mathsf L$ is the bounded diagonal matrix of nonnegative occupied binding energies. On bounded sets $\mathcal U$ is uniformly bounded in $H^2$ by \eqref{local}, the uniform bound on $m$ and the interior Laplacian estimate. On annuli $n<r<n+1$ for large integers $n$, this $H^2$ bound is at most
+\[
+         C(1+n)^C e^{-kn}
+\]
+by the same argument on concentric enlarged annuli of fixed thickness, using $m\le 3\overline m$. These estimates follow by cutoffs with bounded derivatives, first testing the equation to control the gradient. They also justify the compact smooth tests of Section 18.
+
+On each fixed ball, $\mathcal N(X)\le C\|X\|_{H^2}$ for fields supported inside the ball. Indeed $H^2$ embeds in $L^\infty$, first derivatives are in $L^4$, and products of a column and a field obey the same estimates componentwise in the Hilbert norm. This gives $\|L_X\mathcal U\|_{H^1}\le C\|X\|_{H^2}$ and controls the $1/r$ term by Hardy. Thus compactly supported $H^2$ fields are allowed by approximation. On an exterior annulus the same product estimates have constants bounded by a polynomial times $e^{-kn}$ for the column and its derivatives. One can apply the whole-space product bound after cutoffs on an enlarged annulus. The extra weight $1+r^6$ costs only another polynomial.
+
+\head{A field for the angular density}
+For $\Tr H=0$ take
+\[
+ X_H=\frac{r(A-B)}{6m_E}\nabla_{\sph}(\omega^T H\omega).
+\]
+This field is tangent to spheres. Since the trace-free quadratic is a spherical harmonic of degree two, $-\Div(m_E X_H)=m_H$ away from zero. There is no boundary flux at zero. We next show $\mathcal N(X_H)\le C|H|$ with admissible cutoff approximation.
+\topic{lip}{20. Quadratic control up to every face}
+On a fixed compact part $A,B$ are Lipschitz by Section 8. For $0<r<1$ their second derivatives are $O(r^{-2})$ a.e. Indeed use \eqref{angular} for the real axial state and project its Laplacian onto angular degrees zero and two. In either degree $l$, the radial coefficient $c_l$ satisfies
+\[
+     c_l''+2 c_l'/r-l(l+1)c_l/r^2=O(1+1/r)
+\]
+by Section 8. Since $m_E$ has a uniform lower bound there, the field $X_H$ and its first and second Cartesian derivatives are bounded by $C|H|$ times $r,1,r^{-1}$ respectively. This gives local $H^2$, also by cutoff approximation at zero.
+
+On an exterior annulus $n<r<n+1$ the same projected equations bound $A,B$ and their first two derivatives by $C(1+n)^C e^{-2kn}$. Here the first derivatives also follow from Section 8 or \eqref{ground}, \eqref{dip}. The lower bound on $m_E$ from Section 8 is at least $e^{-2kn}/(C(1+n)^C)$. Therefore $X_H$ and its first two derivatives grow only polynomially, with factor $|H|$. Section 19 proves the asserted estimate on $\mathcal N$. Cutoffs at infinity converge in this bound. Radial cutoffs simply multiply the tested divergence since the field is tangential, so the left side of \eqref{comm} also passes to the limit.
+
+Use $H=E-D$. We obtain
+\begin{align*}
+     B(E,D)+B(D,E)
+       &=\int(V_D-V_E)(m_E-m_D)\\
+       &\le C\sqrt{B(E,D)}\,|E-D| .
+\end{align*}
+Both terms are nonnegative. This proves \eqref{breg}. Keeping $D,E$ fixed in \eqref{comm} and using any trace-free $H$ now gives
+\[
+         |\ell_E(H)-\ell_D(H)|\le C |E-D|\,|H|.
+\]
+There is no need to take the test direction inside the positive cone. This proves the first assertion of Theorem 4.
+
+The estimates concern the restricted functional of the real matrix. They place no differentiability assumption on the unrestricted functional of an arbitrary density.
+\topic{absolute}{21. Fixing the additive constant in a local estimate}
+Write $U=V_D-V_E$ and $\delta=|D-E|$. We first control $\int U\phi$ for a fixed smooth compactly supported radial probability density $\phi$. Use inversion $x\mapsto-x$, a symmetry of all these potentials by Section 7. We may average both matrices under inversion. The total one-spin mass in the odd space is
+\[
+      (1+2\gamma)/2+o(1)\in[c,1-c]
+\]
+for large $Z$, since $\gamma<1/2$ by \BB, Section 2. Indeed all three $2p$ orbitals and only those are odd in the limiting two shells of Section 9. Their total weight is $1+2\gamma$ for both spins by rotation invariance of the trace. The odd subspace has no negative level for any $h_D$, and its occupied part for $G_E$ has energy zero under $h_E$.
+
+Let $\rho$ be the normalized density of this occupied odd part of $G_E$. From \eqref{gap} restricted to that common subspace,
+\[
+         0\le\int U\rho\le C B(E,D).
+\]
+We claim $\rho-\phi=\Div(m_E X)$ with $\mathcal N(X)\le C$. This gives $|\int U\phi|\le C\delta$ by \eqref{comm} and Section 20.
+
+\head{An explicit divergence solution}
+The density $\rho$ has bounded $H^2$ norm on compact sets and a bound $C(1+n)^C e^{-2kn}$ on annuli by Section 19 and the product estimate. Outside the unit ball let
+\[
+         Y_1(x)=-x\int_1^\infty t^2\rho(tx)\dd t .
+\]
+Then $\Div Y_1=\rho$ by integration in $t$, and its annular $H^2$ norm obeys the same bound up to polynomial factors. For derivatives of order $j\le2$ under the integral use the factor $t^j$ and the $L^2$ change of variables $t^{-3/2}$, summing unit annuli beyond $tn$. Multiplication by a smooth cutoff zero up to radius one and one beyond radius two gives $Y$. The residual $h=\rho-\phi-\Div Y$ is compactly supported, of integral zero and bounded in $H^2$, by the formula for $\Div Y_1$.
+\topic{bump}{22. Local averages at every scale}
+To solve $\Div Y_0=h$ on a fixed cube, take a smooth one-dimensional bump $\psi$ of integral one supported in the coordinate interval. Put $h_1=\int h\dd x_1$, $h_2=\int h_1\dd x_2$ here. Split $h$ as
+\[
+ (h-\psi(x_1)h_1)+
+ \psi(x_1)(h_1-\psi(x_2)h_2)+\psi(x_1)\psi(x_2)h_2 .
+\]
+Take primitives from the left in the first, second and third coordinates respectively. Each term has zero integral in its indicated coordinate and all primitives are supported inside the cube. This gives a compact $H^2$ field $Y_0$ of uniformly bounded norm. Now $X=(Y_0+Y)/m_E$ works. Its local $H^2$ norm is bounded and its annular $H^2$ norms grow at most polynomially by the lower and derivative bounds of Section 20. Exterior cutoffs converge in \eqref{comm} by the exponential tail, also in the extra cutoff term involving $U Y$. This proves the claim.
+
+\head{Shrinking the test}
+Use $\phi_{\epsilon,x}(y)=\epsilon^{-3}\phi((y-x)/\epsilon)$ for $x$ in a fixed compact set and $0<\epsilon<1$. The difference $\phi_{1,x}-\phi$ is the divergence of a uniformly bounded compact $H^2$ field by the cube construction. Also
+\[
+  \partial_t\phi_{t,x}(y)=
+        -\Div_y\left(\frac{y-x}{t}\phi_{t,x}(y)\right).
+\]
+The field on the right has $H^2$ norm $O(t^{-7/2})$ for $t\le1$. Integrate from $\epsilon$ to one. After division by $m_E$ this gives the required field for $\phi_{\epsilon,x}-\phi$ with norm $O(\epsilon^{-5/2})$. Equations \eqref{comm} and \eqref{breg} yield
+\begin{equation}\label{moll}
+              \left|\int U\phi_{\epsilon,x}\right|
+                     \le C_K\delta\epsilon^{-5/2}.
+\end{equation}
+In particular all fixed compact smooth tests see Lipschitz dependence of the potentials in the gauge of Section 7. The use of inversion in Section 21 is what lets us keep their additive constants.
+\topic{holder}{23. Local uniform continuity through the singular limit}
+On each fixed compact region the term
+\[
+     \frac{\Delta\sqrt{m_D}}{2\sqrt{m_D}}+\frac1r
+     =\frac{\Delta m_D+4m_D/r}{4m_D}
+                        -\frac{|\nabla m_D|^2}{8m_D^2}
+\]
+is Lipschitz as an $L^\infty$ function of $D$. Indeed $m_D$, $\nabla m_D$ and $\Delta m_D+4m_D/r$ are bounded linear functions of the matrix entries by Section 8 and finite dimension. The denominator is uniformly positive. For the remaining term $g_*$ of Section 7, \RR, Section 4, gives for its normalized columns
+\[
+ -\Delta w=g_* w-\mathsf D w+\nabla\log m\cdot\nabla w,\qquad
+        g_*=|\nabla w|^2+w\cdot\mathsf D w .
+\]
+The right side in the first equation is uniformly bounded on compact sets by Section 8 and $|w|=1$. Thus $\nabla w$ and $g_*$ have uniform local $C^{0,\beta}$ bounds for every $\beta<1$. For instance multiply by a cutoff and use the Newton potential in the Hilbert norm. Its gradient kernel has integral $O(h)$ within distance $2h$ and the kernel difference costs $O(h\log(e/h))$ farther out on a fixed bounded ball for displacements $h$.
+
+Comparing to the averages in \eqref{moll} gives
+\[
+       \|U\|_{L^\infty(K)}
+          \le C_{K,\beta}(\delta\epsilon^{-5/2}+\epsilon^\beta+\delta).
+\]
+Take $\epsilon=\delta^{1/(\beta+5/2)}$ for small $\delta$ and let $\beta$ approach one. The logarithmic modulus above even gives $C_K\delta^{2/7}(\log(e/\delta))^{5/7}$ by taking $\epsilon=(\delta/\log(e/\delta))^{2/7}$. This proves \eqref{regular}.\fin
+
+\head{Off the nucleus}
+On compact sets avoiding zero the bound improves to $C_{K,\alpha_0}\delta^{\alpha_0}$ for any $\alpha_0<1$. Indeed the densities have uniform bounds on derivatives of all fixed orders by \textup{[A]} and finite dimension. Interior elliptic bootstrap in the last system gives the same property for $w,g_*$ and the potentials. The local estimates can be applied to each scalar projection of the Hilbert equation with uniform bounds, then take the supremum over unit directions. In \eqref{moll} one may use signed smooth kernels of mass one with moments zero through any fixed order, by the same compact divergence construction. Taylor's formula then replaces $\epsilon^\beta$ by an arbitrary power of $\epsilon$.
+\topic{dual}{24. Which moment gives a supporting potential?}
+The preceding differentiability concerns a finite-dimensional family. Return to the full kinetic functional $T_{\rm s}$ of the density. For $\nu\ge0$ set
+\[
+ \X_\nu=L^3\cap L^1((1+r^\nu)\dd x),\qquad
+ \Y_\nu=L^{3/2}+(1+r^\nu)L^\infty .
+\]
+Use the maximum of the component norms in the intersection and the infimal sum in the dual space. The dual identification follows by Hahn--Banach on the diagonal in the product. Extend $T_{\rm s}$ by infinity off its finite-energy five-electron ensemble domain.
+
+\head{Theorem 5}
+At $m_D$ with $s=0$ there is a continuous linear subgradient on $\X_\nu$ precisely for $\nu\ge6$. For $s>0$ every $\nu\ge0$ works. The subgradients when they exist are exactly $-V_D$ modulo additive constants. On the closed matrix set $D\mapsto V_D$ is norm continuous into $\Y_\nu$ for $\nu>6$. At $\nu=6$ it fails to be continuous at every singular $D$, even modulo constants, along every approach from $s>0$.
+
+\head{Identification}
+If $V_D\in\Y_\nu$, every finite-energy competitor at a density $n\in\X_\nu$ has finite expectation of $|V_D|$. For each occupied orbital use ordinary cutoffs and local smooth approximation to obtain membership in the Friedrichs form domain, just as in Section 9. Summing the forms and using the ground property gives the supporting inequality.
+
+Conversely let $U\in\Y_\nu$ be a subgradient. Apply the inequality to a minimizing ensemble at $m_D$ transported by the unitary change of variables associated to $x\mapsto x+tX(x)$, for real smooth compactly supported $X$. Its kinetic energy minus the integral of $U$ against the transported density is minimal at zero. So is the kinetic energy plus the integral of $V_D$. Both are differentiable there. For the kinetic energy use the Jacobian to power $-1/2$ on the transported orbitals, change back in the gradient integral and differentiate the smooth coefficients, dominated by the summed $H^1$ norms. The density derivative is $-\Div(m_D X)$ in $\X_\nu$ by local Lipschitz regularity and dominated convergence.
+\topic{threshold}{25. The threshold and its transition}
+Subtracting the first variations gives $\int(U+V_D)\Div(m_D X)=0$. Take $X=Y/m_D$ for arbitrary smooth compactly supported $Y$, by approximation in $W^{1,3}$ on a compact neighborhood. This is legitimate since $m_D$ is positive and locally Lipschitz and $U+V_D$ is locally in $L^{3/2}$. Thus $U+V_D$ is constant.
+
+By \eqref{local} the potential belongs to $\Y_6$ for every matrix. At $s=0$, the average lower bound of \eqref{cost} is $cS^6$, while the volume $|E_S|$ is at least $c S^{-5}$. An $L^{3/2}$ function has average absolute value there at most $C S^{10/3}$, and the other summand in $\Y_\nu$ costs $O(S^\nu)$. This excludes $\nu<6$.
+
+For $\nu>6$ combine \eqref{regular} on fixed balls with the uniform vanishing of $V_D/(1+r^\nu)$ at infinity by \eqref{local}. For $\nu=6$ fix any interior matrix $E$ and singular $D$. The first potential $V_E$ is bounded on the exterior. Apply the same shell comparison to $V_D-V_E-c$ for any fixed shift $c$, letting $S\to\infty$. The weighted bounded part in every decomposition must have norm at least a fixed positive constant independent of $E,c$. This proves Theorem 5.\fin
+
+\head{Theorem 6}
+For $0\le\nu<6$, set $K_\nu=s^{-(6-\nu)/8}$. Uniformly in the approach from $s>0$,
+\begin{equation}\label{weighted}
+ \inf_{c\in\R}\|V_D-c\|_{\Y_\nu}\asymp
+   \min\left\{K_\nu,\ M\left(1+\log_+\frac{K_\nu}{M}\right)^{2/3}\right\}.
+\end{equation}
+Constants can also depend on $\nu$. This locates the transition between the cost of a single shell and accumulation over many shells.
+
+For the upper bound return to $F=V_D+1/r$. From \eqref{local},
+\[
+    |F|\lesssim1+\min(r^6,(sr^2)^{-1},q^{-1}).
+\]
+Dividing by $1+r^\nu$ already gives the bound $C K_\nu$.
+\topic{accum}{26. Counting shells in the weighted norm}
+Suppose $K_\nu\ge M$. Keep an allowance of size $C M(1+r^\nu)$ in the bounded summand. The remaining excess can occur only at radii satisfying
+\[
+        M^{1/(6-\nu)}\le r\le (sM)^{-1/(2+\nu)} .
+\]
+The logarithmic length is $(1/(6-\nu)+1/(2+\nu))\log(K_\nu/M)$. In this interval the excess is at most $C q^{-1}$. In polar coordinates,
+\[
+       \int_{\sph}(\omega^TD\omega)^{-3/2}\dd\omega
+                      =\frac{4\pi}{\sqrt{\det D}}
+\]
+by the volume of the ellipsoid. Integration in $\dd r/r$ gives the second upper bound in \eqref{weighted}. Adding back the nuclear term costs a fixed amount.
+
+\head{Lower bound}
+Consider $S=s^{-1/8}x$ with $x\ge1$. Then $w\asymp\sqrt s$ and $d\asymp\sqrt{s/a}$. By \eqref{cost} the average of $F_+$ over $E_S$ is at least $c_0/(sS^2)$. Write $F=F_1+F_2$ with $|F_2|\le N(1+r^\nu)$, $\|F_1\|_{3/2}\le N$. Whenever
+\[
+               N\le c_1 K_\nu x^{-(2+\nu)}
+\]
+for sufficiently small $c_1$, the bounded summand covers at most half the required average. H\"older then gives
+\[
+        \int_{E_S}|F_1|^{3/2}
+             \gtrsim S^3 d w\,(sS^2)^{-3/2}\asymp M^{3/2}.
+\]
+Already $x=1$ proves $N\gtrsim\min(K_\nu,M)$. If $K_\nu/M$ is large and $N\ge (M K_\nu)^{1/2}$ the desired bound follows directly. Otherwise for large ratio the test applies for at least $c_\nu\log(K_\nu/M)$ distinct $x=8^j$, $j\ge0$. Their shells are disjoint and summation proves \eqref{weighted} at shift zero. The argument of Section 15 on a fixed ball absorbs any shift, and the nuclear term again costs a fixed amount.\fin
+\topic{examples}{27. Examples and independent checks}
+Start with $D_0$ and mix in its spherical mean by setting $D(t)=(1-t)D_0+tI/3$. For $0<t\le1$ there is a standard representing potential. For small $t$ let $L_t=\log(e/t)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Initial orbital at fixed spin & Eigenvalues of $D_0$ & Cost modulo constants in $\V$\\
+\midrule
+$p_z$ & $0,0,1$ & $\asymp t^{-2/3}L_t^{2/3}$\\
+$(p_x+\ri p_y)/\sqrt2$ & $0,1/2,1/2$ & $\asymp t^{-1/3}L_t^{2/3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first row the weighted cost in Theorem 6 loses the growing logarithm at $\nu=2/3$. For the second row the transition is at $\nu=10/3$. Both limiting densities are strictly positive and neither has a standard representation. In both rows the continuous supporting potential at the endpoint first exists at $\nu=6$.
+
+\head{Reproducibility}
+Run \texttt{python -I -B check\_rank.py} using the Python standard library. The four groups independently check selected expressions. They do not certify the analytic estimates or the charge threshold.
+
+\begin{itemize}
+\item With a model $A=e^{R-r}$ and $B=A/r^8$, compute Cartesian values, gradients and Laplacians directly in 75-digit decimal arithmetic. Compare them with the drift expansion of Sections 11--12 on 768 cases. At $R=100$ there are 84 nonpositive signs of $\Lo W$ in 192 examples. At $R=10^3,25000,500000$ all 576 are positive. The exterior restriction in Section 12 matters.
+\item Test the tangential commutator by homogeneous extension on 256 cases. The decimal comparisons use tolerance $10^{-50}$ relative to the larger of one and the absolute values compared.
+\item Check the split of the commutator in 64 exact rational matrices with fractional occupations, and the powers in Sections 15 and 26 in 8900 exact examples.
+\end{itemize}
+\topic{references}{28. Dependencies and references}
+Theorem 1 and the standard cost in Theorem 2 use Sections 1--5 and 7--16. For these two conclusions alone one may drop $r^{-6}$ from $q+r^{-6}$ in the potential upper bound for $s>0$ and use the cruder cutoff $1/s$ on $r>1$ in the rearrangement integral. Section 6 supplies the matching peak scale, the polynomial lower bound on the angular ratio and the exact moment threshold. It finds the first nonzero equatorial coefficient by projection onto the tangent plane.
+
+\head{Companion proofs}
+Both are working preprints. This paper depends on the indicated analytic arguments. The finite checks test selected identities only.
+
+\BB\ J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/tree/d133f217d0986e4876f8530ba7a8805fe57fdb56/research/2026-12-28/boron}{\emph{A one-centre obstruction to Kohn--Sham representation}}, 28 December 2026. Sections 2--6 give the spin occupation calculation, survival of the ionic channel, radial bounds and shell regularity. Sections 7--8 treat the rank-one obstruction.
+
+\RR\ J. Qiu, \href{https://github.com/sunyrain/Large-Z-Exchange/tree/030451056e449d15118266d4c41f3754f17b1930/research/2026-12-28/representation}{\emph{Kohn--Sham potentials for atomic ground-state densities}}, 28 December 2026. Theorems 1 and 3, Lemma 6 and Sections 3--5 and 7 give the potential construction, local estimates and filling assertions.
+
+\head{External inputs}
+
+\FG\ G. Friesecke and B. D. Goddard, \href{https://arxiv.org/pdf/0807.0628\#page=8}{\emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}}, Theorem 3.1 and Tables 1--2. \href{https://doi.org/10.1137/080729050}{Journal version}.
+
+\ff\ S. Fournais, M. Hoffmann-Ostenhof, T. Hoffmann-Ostenhof and T. \O. S{\o}rensen, \href{https://arxiv.org/pdf/math-ph/0608022\#page=3}{\emph{Positivity and lower bounds to the decay of the atomic one-electron density}}, Theorem 1.2. Apply to the fixed spin counts of the bound ion before scaling.
+
+[A] The same authors, \href{https://doi.org/10.1007/BF02432911}{\emph{Analyticity of the density of electronic wavefunctions}}, Ark. Mat. \textbf{42} (2004), 87--106, Theorem 1.1. Apply to each spin component and sum.
+
+For the background of the representation question, including the two-centre example and earlier work on angular nodes, see \BB, Section 1.
+\end{document}
