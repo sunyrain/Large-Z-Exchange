@@ -48,6 +48,14 @@ The self-consistent reduced model verifies the dual test. The [Hartree–Dirac e
 
 In the reduced model the comparison of actual pairs with their own one-body exchange has error $O(Z^{107/108}(1+\log Z))$ uniformly over convex sets. With the listed reference inputs the normalized profile is $21\nu_Z-4\tau_{\rm TF}$, with $\nu_Z$ uniform in direction and logarithmic radius between the two scales. A [separate resonant field](2026-12-28/resonance/Resonant-Ordered-Pairs.pdf) gives a discrepancy of order $Z\log Z$ even at a successive minimum. These working drafts leave the pair problem at the interacting atomic ground-state density open. Independent review is pending.
 
+**[Exchange at the interacting atomic density](2026-12-28/interacting/Interacting-Atomic-Density.pdf)** · [中文导读与复算](2026-12-28/interacting/README.md)
+
+The proposed one-body comparison with the neutral reference now covers every physical ground-state ensemble and all matrices of no greater kinetic energy at its density. With the reference inputs this gives the moving convex-set profile, including total $17$, for these one-body defects. The correlation estimate alone leaves the actual ordered-pair coefficient at this density open.
+
+**[Rough tests for atomic exchange](2026-12-28/rough/Rough-Ordered-Pairs.pdf)** · [中文导读与复算](2026-12-28/rough/README.md)
+
+For the two successive minima at the reduced Hartree–Fock density, the comparison of pairs with their own matrix costs $O(m^{2/3} Z^{53/54}(1+\log Z)^{5/6})$ for measurable sets cut in at most $m$ intervals along almost every line parallel to each coordinate axis. The new bound includes moving convex sets. Section 12 also extends the separate interacting-density one-body estimate. These manuscripts await independent mathematical review.
+
 ## Near-nuclear spectral windows and the Kepler finite part
 
 **Jiangjie Qiu · 25 December 2026** · [Addendum](2026-12-25/Coulomb-Windows-and-Kepler.pdf) · [TeX](2026-12-25/Coulomb-Windows-and-Kepler.tex) · [Proof scope and checks](2026-12-25/README.md)

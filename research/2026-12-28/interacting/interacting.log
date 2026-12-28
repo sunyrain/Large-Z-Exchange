@@ -1,0 +1,10 @@
+Finite checks for Interacting-Atomic-Density.tex
+Rational exponent checks passed  10370
+Constrained ground states  9
+Independent count tests  27
+Maximum relative and spectral identity error  9.6117e-15
+Maximum site-density discrepancy  8.7153e-15
+Maximum variance-identity error  1.7239e-16
+Maximum pair-count identity error  9.5757e-15
+Occupation, spectral filling, energy comparisons and monotonicity passed.
+Finite softened clusters only. No continuum or asymptotic coefficient is fitted.

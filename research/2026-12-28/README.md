@@ -24,6 +24,10 @@
 
 **屏蔽条件的局限**　[共振壳层](resonance/Resonant-Ordered-Pairs.pdf) · [导读与复算](resonance/README.md)。对另行指定的中性外场，有相同一体矩阵的两个动能极小系综，其排斥能可相差 $\Theta(Z\log Z)$。对真实相互作用原子密度的二体结论仍待解决。
 
+**相互作用原子的真实密度**　[一体工作稿](interacting/Interacting-Atomic-Density.pdf) · [中文导读](interacting/README.md)。用两次能量比较控制物理基态以及同密度、动能不增的矩阵。结合参考剖面，归一化一体缺陷总量为 17。相同密度上二步极小系综的实际有序对仍缺关联估计。
+
+**非凸检验**　[有序对与粗糙区域](rough/Rough-Ordered-Pairs.pdf) · [中文导读](rough/README.md)。约化模型密度下，凸集比较误差改进为 $O(Z^{53/54}(1+\log Z)^{5/6})$，同时允许多项式区域和临界平移条件。第 12 节将真实密度下一体比较另推到非凸区域。
+
 ## 先读什么
 
 | 文件 | 用途 |
