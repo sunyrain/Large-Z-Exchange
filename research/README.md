@@ -1,5 +1,9 @@
 # Research notes
 
+**29 December 2026 · [Four determinants for the angular response of five-electron ions](2026-12-29/angular/Four-Determinants-for-the-Angular-Response.pdf)** · [中文导读与复算](2026-12-29/angular/README.md)
+
+Four complex spinor determinants suffice for the first correction at uniform physical error $O(Z^{-1})$. We solve the angular support problem, give a formula for the three-member loss and prove necessary and sufficient accuracy conditions for two or one. The angular example with loss $1/27$ is abstract. Exact finite-charge optimality with four remains open. Independent research supplement, mathematical review pending.
+
 **29 December 2026 · [A uniform response formula for the determinant penalty](2026-12-29/response/A-Uniform-Response-Formula-for-the-Determinant-Penalty.pdf)** · [中文导读与复算](2026-12-29/response/README.md)
 
 For five electrons, the first correction to the complex determinant penalty uses the actual finite-charge orbitals and occupations. Its physical error is $O(Z^{-1})$ uniformly over the density parameter. A one-sided term is multiplied by a universal variational coefficient whose sign is fixed by bounds. Existence of a positive occupation excess is unresolved. Independent research supplement, mathematical review pending.

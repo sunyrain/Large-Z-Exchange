@@ -1,0 +1,623 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{163249}
+\definecolor{sea}{HTML}{046B60}
+\definecolor{muted}{HTML}{496273}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Four determinants for the angular response of five-electron ions},
+pdfauthor={Jiangjie Qiu},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Four determinants for the angular response}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Five-electron ions\quad$\cdot$\quad 29 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.14em}
+\setlength\parskip{3pt plus .5pt minus 1pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.7em\hbox{$\square$}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\kb}{\overline K}
+\newcommand{\tb}{\overline T}
+\newcommand{\bdy}{b_*}
+\newcommand{\vf}{\mathsf V}
+\newcommand{\uf}{\mathsf U}
+\newcommand{\Dl}{\mathscr D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\wc}{W_{\mathrm C}}
+\newcommand{\wk}[1]{W_{\mathrm C,#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\aaq}{\mathfrak a}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\td}{\widetilde d}
+\begin{document}
+\fontsize{13}{18.3}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\pdfbookmark[0]{Four determinants for the angular response}{front}
+\noindent{\color{navy}\fontsize{20}{25}\selectfont\bfseries Four determinants for the\\ angular response of five-electron ions\par}
+\vspace{6pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 29 December 2026}\par
+\noindent{\small\color{muted}Working paper. Independent mathematical review pending.}\\
+{\small\color{muted}OpenAI Codex assisted with derivations, code, checks and typesetting.}
+
+\head{Problem.}
+Prescribe the total spatial density of a ground ensemble of a five-electron atom of large nuclear charge $Z$. Minimize kinetic energy first. At that minimum let $\wc$ be the least scaled repulsion of a probability mixture of complex spinor determinants, and $\wk{k}$ the corresponding minimum with at most $k$ members. Only the mixture must reproduce the density. Each member carries both core spins and three active electrons. The physical repulsion is $Z$ times its value in nuclear coordinates.
+
+\head{Result.}
+Uniformly in the entire ground term, including densities varying with $Z$,
+\begin{align*}
+ 0\le Z(\wk{4}-\wc)&=O(Z^{-1}),\\
+ Z(\wk{3}-\wc)&=Z\chi\big(\aaq_3(d)-\aaq(d)\big)+O(Z^{-1}).
+\end{align*}
+Two members give $O(Z^{-1})$ physical accuracy exactly when the smallest ground-term eigenvalue is $O(Z^{-1})$. A single member does so exactly when the largest actual $p$ occupation differs from one by $O(Z^{-2})$. We compute the two distinct one-sided slopes for a single determinant.
+
+Here $\chi>0$ is fixed. Three real coefficients from the actual orbitals specify the angular problem. We solve $\aaq$ by elementary formulas, decide exactly when $\aaq_3=\aaq$ and express $\aaq_3$ by a minimum over real orthogonal matrices. In an abstract example the difference is exactly $1/27$.
+
+\head{Why a support bound needs a separate argument.}
+A contact of the angular convex envelope specifies squares of three coordinates. Removing the off-diagonal moments may require several choices of their signs. At finite charge one must then correct all mean occupations, even when one exceeds one. We give a correction without increasing the support beyond the stated budget. We establish accuracy through the first correction. Exact attainment with four at finite charge and physical realization of a strict three-member loss remain open.
+
+\topic{angular}{1. The angular problem and its answer}
+Let $d$ lie in the probability simplex $\Delta_2$, $D=\diag d$, and let $C_{ij}$ be three arbitrary real coefficients. For a real unit vector $e$ define
+\[
+ w(e)=(e_1^2,e_2^2,e_3^2),\qquad Q(w)=\sum_{i<j} C_{ij} w_iw_j.
+\]
+Define $\aaq(d)$ to be the minimum of $\EE Q(w)$ over laws on $\Delta_2$ of mean $d$. Define $\aaq_k(d)$ by taking at most $k$ real lines of unit normals with $\EE ee^\top=D$ and minimizing $\EE Q(w(e))$. In the latter problem $e$ and $-e$ are identified. Dropping the budget gives $\aaq$ by independent sign averaging. Compactness gives minima whenever feasible, by the convex hull of the compact graph in the unrestricted case.
+
+\head{Theorem 1.}
+Always $\aaq_4=\aaq$. The least number of lines is at least $\rank D$. If at most two $d_i$ are positive, that lower bound suffices. With two positive entries the value is $\min(C_{ij},0)d_i d_j$ on their edge. In fact for $C_{ij}<0$ take both relative signs of the vector of square roots with equal weights by convexity on the edge. Otherwise take the axes. A vertex has value zero.
+
+Suppose now $d_i>0$ for every $i$. Set
+\[
+             \ell_{ij}=\sqrt{(-C_{ij})_+}.
+\]
+The following list gives the value and the minimum number of lines.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item If all lengths vanish, the axes give zero with three lines.
+\item If the lengths form a strict triangle, the answer is $Q(d)$ with four lines.
+\item If they form a degenerate triangle and all $C_{ij}\le0$, the answer is $Q(d)$ with three lines.
+\item In every other case the longest length and the mean determine the answer by Section 3. Both three and four occur.
+\end{itemize}
+The four-line bound counts the actual normals used in a mixture. They retain the full matrix constraint, including its off-diagonal zeros.
+
+\topic{triangle}{2. The triangle cases}
+For $C_{ij}\le0$ and the weak triangle inequalities choose points $v_i$ of a Euclidean plane with distances $\ell_{ij}$. Then
+\[
+          Q(w)=\left|\sum_i w_i v_i\right|^2-\sum_i w_i|v_i|^2.
+\]
+Jensen's inequality gives $\aaq(d)=Q(d)$. Equality holds precisely when $\sum w_i v_i$ is constant almost surely.
+
+\head{Strict triangle.}
+Here the condition forces $w=d$ on every line. With full rank choose the representative with first coordinate positive, and call the two remaining signs $\sigma_2,\sigma_3$. The off-diagonal constraints are
+\[
+       \EE\sigma_2=\EE\sigma_3=\EE(\sigma_2\sigma_3)=0 .
+\]
+The probability of each sign pair is $1/4$ by expanding its indicator. All four lines are necessary and the optimal law is unique.
+
+\head{Collinear points.}
+Identify the line of points with $\mathbb R$, so their coordinates are $v_i\in\mathbb R$, and set $\bar v=\sum d_i v_i$. Take a real orthogonal matrix $O$ whose columns $o_j$ satisfy
+\[
+         o_j^\top D^{1/2}(\diag v-\bar v I)D^{1/2}o_j=0.
+\]
+Such a basis exists for every real symmetric traceless matrix. A unit vector with zero quadratic form lies between eigenvectors of opposite signs unless the form vanishes. Its orthogonal complement again carries a traceless compression. Induction completes the construction.
+
+Use lines $D^{1/2}o_j$ with their squared lengths as probabilities, normalizing each nonzero column. The outer products have sum $D$, and on each such line the $w$-average of the $v_i$ is $\bar v$. This proves attainability with three lines. In the all-zero length case with a positive coefficient the triangle representation of the coefficients need not hold. The separate axis construction of Section 1 applies there.
+
+\topic{long}{3. A supporting plane from one long side}
+In the remaining full-rank case relabel the coordinates so that
+\[
+     a=\ell_{12}>0,\quad b=\ell_{13},\quad c=\ell_{23},
+                        \qquad a\ge b+c.
+\]
+At equality there is at least one positive coefficient. Set
+\[
+                         q=\frac{a d_2}{d_1+d_2}.
+\]
+The following rules give $\aaq(d)=-\sum_i d_i t_i^2$.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item For $b\le q\le a-c$ use $t=(q,a-q,0)$. Three lines suffice.
+\item For $q<b$ put $r=a d_2+b d_3$ and $t=(r,a-r,b-r)$. Four lines are necessary and sufficient.
+\item For $q>a-c$ interchange labels 1 and 2 and apply the preceding rule. This also requires four lines.
+\end{itemize}
+
+\head{The lower plane.}
+There is a direction in the simplex plane of strictly negative second derivative for $Q$. If any $C_{ij}>0$, use the direction of edge $ij$. Otherwise $a>b+c$, and on substituting $w_3=1-w_1-w_2$ the quadratic part has determinant
+\[
+ b^2c^2-\tfrac14(b^2+c^2-a^2)^2<0 .
+\]
+The minimum after adding any linear function must therefore occur on the boundary, with strict inequality at every interior point.
+
+For any $t_i\ge0$ with $t_i+t_j\ge\ell_{ij}$,
+\[
+             Q(w)+\sum_i t_i^2w_i\ge0 .
+\]
+Indeed, on edge $ij$ the left side equals
+\[
+      (t_iw_i-t_jw_j)^2+\big[(t_i+t_j)^2+C_{ij}\big]w_i w_j .
+\]
+This also specifies all possible contacts of the plane. A vertex is a contact exactly when its $t_i$ vanishes. An interior edge contact requires both terms to vanish. The restriction to the present case matters since a strictly convex quadratic can lie below all its edge values.
+
+\topic{contacts}{4. The contacts and their signs}
+\head{Middle interval.}
+Here $0<q<a$, $t_1+t_2=a$, $t_1\ge b$, $t_2\ge c$. The only contacts are the vertex 3 and the edge point
+\[
+               (d_1,d_2,0)/(d_1+d_2).
+\]
+On the two edges incident to vertex 3 an interior contact is impossible because $t_3=0$ and $t_1,t_2>0$. This includes both endpoints of the prescribed interval. Use masses $d_3$ and $d_1+d_2$. The edge point requires two opposite relative signs of equal conditional probability, so exactly three lines are needed.
+
+\head{Outside the interval.}
+After the possible interchange let $q<b$. Then $0<r<b$ by
+\[
+                 r=(1-d_3)q+d_3 b .
+\]
+Now all three $t_i$ are positive. The first two constraints are tight and $t_2+t_3=a+b-2r>a-b\ge c$. Thus there are precisely two contacts. Their masses are shown in the last column.
+\[
+\begin{array}{c|c|c}
+ \text{edge}& w &\text{mass}\\ \hline
+ 12 & (1-r/a,r/a,0)&d_2 a/r\\
+ 13 & (1-r/b,0,r/b)&d_3 b/r
+\end{array}
+\]
+The masses sum to one and give the required mean. Each contact is the sole contributor to a different off-diagonal moment, so each requires both relative signs in equal proportion. This proves necessity and sufficiency of four lines. The argument allows $a=b$ and $c=0$ with $C_{23}>0$. The same rule after the label exchange covers the other tie.
+
+These constructions attain the lower planes by averaging contacts. Together with the triangle cases and the rank bound they prove Theorem 1. \sq
+
+\head{Recovering the matrix in the response formula.}
+For any indicated law use $T=\EE ww^\top$. This solves the semidefinite minimum of [R], equation (9), by the nonnegative factorization proved in [R], Section 3. All masses above concern squared directions until the relative signs are assigned.
+
+\topic{compact}{5. The cost of at most three lines}
+For $z_i\ge0$ put
+\[
+ f(z)=\frac{\sum_{i<j}C_{ij}z_i z_j}{\sum_i z_i},\qquad f(0)=0 .
+\]
+With $k=3$ or $4$ one has the closed, compact problem
+\begin{equation}
+ \aaq_k(d)=\min_{O O^\top=I_3}\ \sum_{j=1}^k f\big((d_i O_{ij}^2)_{i=1}^3\big),
+       \qquad O\in\mathbb R^{3\times k}.                      \label{frame}
+\end{equation}
+In particular for three lines this uses just the real orthogonal group. To see the formula, arrange the unit normals multiplied by square roots of their probabilities in a matrix $X$, padding by zero columns. Its rows are orthogonal with squared lengths $d_i$. Normalize the nonzero rows and complete them to an orthonormal triple. Conversely take $X=D^{1/2}O$. Each nonzero column specifies a normal after normalization, with mass its squared length. Its contribution to the energy is $f$ of its squared entries.
+
+\head{Uniform continuity at changes of rank.}
+Write $c_\infty=\max_{i<j}|C_{ij}|$. Each derivative of $f$ is bounded in absolute value by $2c_\infty$ off the origin. The estimate extends across zero by continuity. Since each row of $O$ has norm one, taking minima in \eqref{frame} yields
+\[
+           |\aaq_k(d')-\aaq_k(d)|\le 2c_\infty\|d'-d\|_1 .
+\]
+The values are also Lipschitz in the coefficients by $\sum_{i<j}w_iw_j\le1/3$. In particular the sign classification of Section 3 can be used at a limiting triple of normalized coefficients to decide a strict asymptotic loss with three members.
+
+\head{A warning about square roots.}
+Replacing a small $d_i$ by zero can change an individual unit normal by much more than $d_i$. The quantity $f$ includes the mass of that normal. This observation will also allow a uniform lower bound for perturbed, only approximately orthogonal rows.
+
+\topic{example}{6. An exact three-line loss}
+Take $d_i=1/3$ and $C_{ij}=-1$. By Theorem 1, $\aaq=-1/3$. In \eqref{frame} for $k=3$ all masses are $1/3$, so
+\[
+        \aaq_3=-\frac12+\frac16\min_{O\in O(3)}\sum_{i,j} O_{ij}^4
+              =-\frac8{27}.
+\]
+Here is a direct proof of the minimum $11/9$ used in the last equality.
+
+Let the rows of $O$ be $x,y,z$, set $t_j=x_j^2$, $s=\sum_j t_j^2$, $p=t_1t_2t_3$, and $u_j=(y_j+\mathrm i z_j)^2$. Then $\sum |u_j|^2=1+s$. For $i\ne j$, orthogonality of the columns and the complementary minor give
+$\big(\Im(u_i\overline u_j)\big)^2=4p$.
+Consequently
+\[
+ \left|\sum_j u_j^2\right|^2=(1+s)^2-48p,\qquad
+ \sum_{i,j}O_{ij}^4\ge \tfrac34+\tfrac74s-\tfrac14\sqrt{(1+s)^2-48p}.
+\]
+For the inequality, use
+$y_j^4+z_j^4=3|u_j|^2/4+\Re(u_j^2)/4$.
+
+Since $7s-17/9>0$, a lower bound of $11/9$ follows by squaring if
+\[
+                  243s^2-144s+13+243p\ge0.
+\]
+For $s\ge1/2$ the first three terms already suffice. Otherwise minimize $p$ at fixed sum one and fixed $s$. The entries are positive. At $s>1/3$ the Lagrange equations for $\log p$ give $1/t_i=\lambda+\eta t_i$, so two entries coincide. This also holds at $s=1/3$. At $(v,v,1-2v)$ the polynomial factors as
+\[
+                   (9v-4)^2(108v^2-54v+7)\ge0.
+\]
+Finally $O=2\ee\ee^\top/3-I_3$ gives equality, with $\ee$ the vector of ones. The gap is $1/27$. This is an example for the abstract angular coefficients. At a rotationally invariant physical input the angular coefficients vanish.
+
+\topic{data}{7. Inputs from the determinant problem}
+We give the precise finite problem. In the coordinates $x_i=Zr_i$ the repulsion operator is $\sum_{i<j}|x_i-x_j|^{-1}$. Use the reduction in [R], Section 1, with its inputs [S], [P] and [D]. At the kinetic minimum the two core spins are fixed. A determinant is specified by an orthogonal projection $P$ of rank three on
+\[
+           \HH=(\C s\oplus\C^3_p)\otimes\C^2_{\rm spin}.
+\]
+The spatial labels are real orbitals $s,p_1,p_2,p_3$. Their reflection parities are those of $2s$ and the three $2p$ orbitals. Write $m(P)=\Re\tr_{\rm spin}P$. Choose principal axes of the spatial ground-term parameter $D=\diag d$. The constraint is exactly $\EE m(P)=M$ with
+\begin{align*}
+ M&=\diag(m_s,m_1,m_2,m_3),\qquad \tr M=3,\\
+ M_0&=\diag(2-2\gamma,\gamma I_3+(1-\gamma)D).
+\end{align*}
+Here $\gamma=c_5^2/(1+c_5^2)$ with $c_5=-\sqrt2(\sqrt{733174301809}-809747)/393660$.
+
+Write $\mathcal C$ for the actual compression to $\bigwedge^3\HH$ with the occupied core, $\mathcal C_0$ for its hydrogenic limit and $L=\mathcal C-\mathcal C_0$. Put
+\[
+ E_L(P)=\tr(L\textstyle\bigwedge^3P),\qquad
+ \eps=\|L\|_{\rm op}+\|M-M_0\|_{\rm HS}=O(Z^{-1}).
+\]
+All constants in this reduction are uniform. For the finite argument assume precisely this diagonal target, small $\eps$ and the operator and orbit identities in Section 8 below. The minimum of $\EE E_{\mathcal C}$ is $\wc$, or $\wk{k}$ under the support limit $k$.
+
+For real $p$ orbitals $u_i$ write $(ij|kl)$ for the Coulomb integral of the functions $u_i u_j$ and $u_k u_l$. Use
+\[
+ C_{ij}=(ii|ii)+(jj|jj)-2(ii|jj)-4(ij|ij).
+\]
+These are the coefficients used in Theorem 1. All vanish at the hydrogenic limit. The notation separates this triple from the operator $\mathcal C$.
+
+\topic{orbit}{8. The reference orbit and the finite theorem}
+From [R], equations (2)--(5), take the constants $0<x<y<1$, $x+y=2\gamma$, and the fixed affine function $\mathcal L(q)=a+s_*q-\mu$. For any orthonormal real frame $v_1,v_2,e$ of the $p$ space, let $\zeta=(v_1+\mathrm i v_2)/\sqrt2$. In any orthonormal spin frame, project onto the span of
+\begin{equation}
+  \sqrt{1-x}\,s\up+\sqrt{x}\,\bar\zeta\dn,\quad
+  \sqrt{1-y}\,s\dn+\sqrt{y}\,\zeta\up,\quad e\up .               \label{orbit}
+\end{equation}
+Call the resulting projections $P_e$ and their compact orbit $\OO$. With $q(P)=2-m_{ss}(P)$ we use the following estimates.
+\begin{align*}
+ m(P_e)&=\diag(2-2\gamma,\gamma I_3+(1-\gamma)ee^\top),\\
+ g(P)&=E_{\mathcal C_0}(P)-\mathcal L(q(P))\ge c_0\dist(P,\OO)^2,\quad
+                  g|_{\OO}=0,\\
+ E_L(P_e)&=\sum_i F_i w_i(e)+\chi Q(w(e)),\qquad \chi=x(2-y)/4>0 .
+\end{align*}
+Here $c_0>0$ is fixed and $F_i$ is the value on axis $i$. The last formula is the angular lemma of [R], Section 3. It implies $C_{ij}=O(\eps)$ by testing edge midpoints. Also $\|E_L\|_{C^3}=O(\eps)$ by finite dimensionality.
+
+For a fixed coordinate direction, say axis 1, use $b(P)=m_{11}(P)-1$ on the $p$ block. Put
+\[
+        \tau=\inf_{b(P)>0}g(P)/b(P),\qquad \delta=(\max_i m_i-1)_+ .
+\]
+By [R], Sections 4--6, $\tau>0$ is finite and independent of the chosen axis. Both $g$ and $E_L$ are invariant under coordinate reflections.
+
+\head{Theorem 2.}
+For $k=3,4$, uniformly up to the boundary,
+\begin{equation}
+ \wk{k}=\mathcal L(2-m_s)+\sum_i F_i d_i+\chi\aaq_k(d)
+                   +\tau\delta+O(\eps^2).                       \label{finite}
+\end{equation}
+The unrestricted version with $\aaq$ is the finite determinant formula of [R], Section 5. Subtracting it from \eqref{finite} gives the claims on the first page.
+
+\topic{polar}{9. A rank-uniform lower bound}
+\head{Squared rows lemma.}
+Let $X$ be real $3\times k$, $k\ge3$, $B=XX^\top$ and $h=\|B-D\|_{\rm op}$. Some $O$ with orthonormal rows satisfies
+\[
+              \sum_{i,j}|X_{ij}^2-d_i O_{ij}^2|\le 9h.
+\]
+Indeed write $X=B^{1/2}O$ by singular value decomposition, completing the partial isometry on zero directions. For $E=B^{1/2}-D^{1/2}$,
+\[
+                     D^{1/2}E+EB^{1/2}=B-D .
+\]
+If $d_i>h$, row $i$ of $E$ has norm at most $h/\sqrt{d_i}$ by right multiplication by $(\sqrt{d_i} I+B^{1/2})^{-1}$. The sum of absolute differences of squares on that row of $X$ and $D^{1/2}O$ is at most
+\[
+           \frac h{\sqrt{d_i}}\big(\sqrt{d_i+h}+\sqrt{d_i}\big)
+                   \le 3h
+\]
+by Cauchy--Schwarz. If $d_i\le h$ the sum of the two squared norms is at most $3h$. This proves the estimate without a lower bound on nonzero occupations. \sq
+
+\head{Application for $\delta=0$.}
+Take a feasible law of at most $k$ projections, $G=\EE g(P)$. Replace each member by a nearest $P_e$ for the purpose of an estimate, and make $X$ from their weighted normals as in Section 5. Then
+\[
+      h=O(\eps+\sqrt G),\qquad
+      \EE E_L(P)=\EE E_L(P_e)+O(\eps\sqrt G)
+\]
+by Section 8, comparing the $p$ blocks and using the uniform derivative bound. The linear part on the orbit differs from $\sum_i F_i d_i$ by $O(\eps h)$. For the quadratic part use the lemma, the Lipschitz bound for $f$ and \eqref{frame}. We obtain
+\[
+  G+\EE E_L(P)\ge\sum_iF_i d_i+\chi\aaq_k(d)
+                     +G-O(\eps^2+\eps\sqrt G).
+\]
+Absorbing the last product and restoring the fixed affine contribution proves the lower bound in \eqref{finite} when $\delta=0$.
+
+\topic{block}{10. A local inverse on the transverse block}
+At any $P_e$ keep the last occupied vector $e\up$ and the empty vector $e\dn$ fixed. We claim that one can prescribe the real spin trace on the spatial block
+\[
+              V=\mathbb R s\oplus e^\perp
+\]
+arbitrarily near $\diag(2-2\gamma,\gamma,\gamma)$, subject to trace two, by moving only the first two occupied directions of \eqref{orbit}. The projection displacement is at most a fixed constant times the prescribed change. The cross block with $e$ stays zero.
+
+\head{Proof.}
+This is a restricted form of the differential argument in [R], Section 5. Consider rank-two projections on the complexification of $V$ tensored with spin. Their tangent space consists of the Hermitian maps off diagonal between the occupied and empty spaces. A real symmetric test $A$ annihilates the differential of the real spin trace precisely if $A\otimes I$ commutes with the rank-two projection.
+
+Taking the real spin trace of the commutator shows that $A$ preserves the $s$ line and its transverse plane because the two real occupations differ. Put $As=\alpha s$. Apply $A\otimes I-\alpha I$ to the first occupied vector. The result is occupied and purely transverse. There is no nonzero such vector in this pair since their $s$ spin components are independent. Hence $A\bar\zeta=\alpha\bar\zeta$, which forces $A=\alpha I$ by reality.
+
+The differential is thus onto real traceless symmetric matrices on $V$. Choose a five-dimensional real slice of the tangent space on which it is invertible. In the analytic projection chart
+\[
+          \Phi_{P_0}(Y)=\exp(Y)P_0\exp(-Y)
+\]
+with skew-Hermitian off-diagonal generator $Y$, the inverse function theorem gives the claimed correction. Rotation and spin conjugation transfer a single local inverse with uniform constants. The generators just used vanish on the two $e$ spin vectors and commute with reflection of the spatial $e$ line. \sq
+
+We will also use $g=O(\|\Delta P\|^2)$ after a displacement $\Delta P$ from this orbit. This follows by smoothness and stationarity at every zero of $g$.
+
+\topic{congruence}{11. Exact correction with no excess occupation}
+Assume $\delta=0$ and relabel so $d_1\ge1/3$. Set
+\[
+       \td_1=\frac{m_1-\gamma}{1-\gamma}\in[1/4,1].
+\]
+Choose $\td_2,\td_3$ to keep $\td$ in the simplex and within $O(\eps)$ of $d$ by rescaling the other two entries, splitting the remainder arbitrarily if they were zero. Take an optimal law of at most $k$ normals at $\td$. Thus $\EE ee^\top=\diag\td$. Use a positive diagonal matrix $S$ with
+\[
+ S_{11}=1,\qquad
+ S_{ii}=\sqrt{\frac{1-m_i}{(1-\gamma)(1-\td_i)}}
+                      \quad(i=2,3).
+\]
+Both denominators are bounded below by $(1-\gamma)/4$, so $S=I+O(\eps)$ even near a vertex.
+
+\head{Prescribe the complement by congruence.}
+For each normal set
+\[
+ B_e=I-(1-\gamma)S(I-ee^\top)S,\qquad
+             e'=\frac{S^{-1}e}{|S^{-1}e|}.
+\]
+The mean of $B_e$ is exactly $\diag(m_1,m_2,m_3)$. Each $B_e$ has eigenvalue one on $e'$ and its remaining eigenvalues are within $O(\eps)$ of $\gamma$. Give this member the full trace $\diag(3-\tr B_e,B_e)$, with no cross terms between $s$ and $p$.
+
+Begin at an orbit projection with normal $e'$ and apply Section 10 to its complementary block. This realizes every prescribed trace exactly, moving by $O(\eps)$ from the orbit. The cost in $g$ is $O(\eps^2)$. Since $|e-e'|=O(\eps)$, the angular formula and the derivative bound give a change of only $O(\eps^2)$ in $E_L$ compared with the initial orbit value at $e$.
+
+Finally replace $\td$ by $d$ in the value using Section 5 and $F_i=O(\eps)$. This proves the matching upper bound. All correlations needed to cancel the off-diagonal terms are retained by the common matrix $S$. No further sign averaging or small-weight auxiliary law is used.
+
+\topic{excess}{12. Positive excess with two members}
+Suppose $m_1=1+\delta$, $\delta>0$. Then $\delta=O(\eps)$ and $1-d_1=O(\eps)$. For $k=3,4$,
+\[
+       \sum_i F_i d_i+\chi\aaq_k(d)=F_1+O(\eps^2)
+\]
+by Section 5 and the value at the vertex. The unrestricted lower bound of [R], Section 5, gives the required lower bound. We attain
+$\EE(g+E_L)\le\tau\delta+F_1+O(\eps^2)$ with at most two members and exact mean trace. Put $H=g-\tau b\ge0$.
+
+\head{The trace coordinates.}
+Take $P_0$ in the orbit $\OO_1$ with normal the first axis. Reflection $R$ of this axis fixes $P_0$. Split the nine independent coordinates of a trace-three matrix into $b$, the traceless part of the complementary block, and the three cross entries with the first axis. Denote the latter eight coordinates together by $\pi m$. The differential of $\pi m$ is onto at $P_0$. Section 10 supplies the five even coordinates. For the other three vary the occupied $e\up$ towards the empty vectors
+\[
+ -\sqrt{x}\,s\up+\sqrt{1-x}\,\bar\zeta\dn,\quad
+                        \bar\zeta\up,\quad \mathrm i\bar\zeta\up .
+\]
+The real spin trace gives the $s$ direction and two transverse directions in the cross column. Thus there is an eight-dimensional slice invariant under $R$ with invertible derivative. Also $Db=0$ at $P_0$ since the two-spin first-axis projection commutes with $P_0$.
+
+\head{If the slope is attained.}
+Fix $P^+$ attaining it and set $\lambda$ as its weight. Use $\Phi_{P_0}(Y)$ on the slice for the remaining mass. The derivative to all nine mean coordinates at $(0,0)$ is invertible by $b(P^+)>0$. Solve for $M$ to get $|\lambda|+\|Y\|=O(\eps)$. At $\lambda=0$, solving just the eight coordinates gives an even $Y$ by uniqueness and reflection, so $b=0$. Thus $\delta=\lambda(b(P^+)+O(\eps))$ by smooth dependence at fixed $\pi M$. Both weights are valid. The mean of $H$ is $O(\eps^2)$ and that of $E_L$ is $F_1+O(\eps^2)$.
+
+\topic{tangent}{13. A pair of exact reflected members}
+If the infimum is not attained, [R], Sections 4--5, gives $P_0\in\OO_1$ and a generator $X$ such that along $\Phi_{P_0}(tX)$,
+\[
+               b=t^2+O(t^3),\qquad g=\tau t^2+O(t^3).
+\]
+Indeed a minimizing sequence has $b_n\downarrow0$ along a subsequence. The distance lemma there puts it within $O(\sqrt{b_n})$ of $\OO_1$. Taylor expansion in the normalized displacement gives the generator.
+
+Split $X$ into even and odd parts under $X\mapsto RXR$. Both $b$ and $H$ are reflection invariant and $P_0$ is fixed, so their quadratic forms split. For an even generator, $b$ is identically zero along the chart since the two spin modes on the first axis retain one occupied dimension. The quadratic form of $H$ is nonnegative and vanishes on $X$. Its restriction to the odd part therefore vanishes there too. Keeping just the odd part, still denoted by $X$, preserves both second-order coefficients in Section 12.
+
+Let $Y$ be in the even five-dimensional slice of Section 10. Give equal probability to
+\[
+               \Phi_{P_0}(Y+\sqrt u X),\qquad
+               \Phi_{P_0}(Y-\sqrt u X).
+\]
+Their mean trace has no cross terms with $p_1$. Any analytic averaged quantity is analytic in $u,Y$ near zero, with an analytic continuation to negative $u$ from the even power series. Consider the map into the mean of $b$ and the traceless part of the complementary real trace on $s,p_2,p_3$.
+
+The first component is zero for $u=0$ at every $Y$. Its derivative in $u$ at the origin is one. The derivative of the second component in $Y$ is invertible by Section 10. Hence the derivative of the whole map is invertible. Solve for the desired data near those of $P_0$ by the inverse function theorem. This gives $|u|+\|Y\|=O(\eps)$ and
+\[
+                   \delta=u\big(1+O(|u|+\|Y\|)\big).
+\]
+Thus $u>0$ and both projections are available. Fixed total trace supplies the one omitted trace coordinate.
+
+The analytic mean of $H$ vanishes at the origin, has zero derivative in $Y$ by stationarity, and has zero derivative in $u$ by the choice of $X$. It is $O(\eps^2)$. The mean of $E_L$ differs from $F_1$ by $O(\eps(|u|+\|Y\|))$ by Taylor expansion and averaging. This finishes Theorem 2 and proves $\wk{2}-\wc=O(\eps^2)$ for $\delta>0$. \sq
+
+\topic{smaller}{14. One and two members}
+Let $d_{\min}=\min_i d_i$ and $\eta=|\max_i m_i-1|$. The maximum here runs over the three $p$ coordinates. Write $c,C>0$ for uniform constants that can change from line to line.
+
+\head{Theorem 3.}
+For all sufficiently small $\eps$,
+\begin{align}
+ c d_{\min}^2-C\eps^2&\le\wk{2}-\wc\le C(d_{\min}^2+\eps^2), \label{two}\\
+ c\eta-C\eps^2&\le\wk{1}-\wc\le C(\eta+\eps^2).               \label{one}
+\end{align}
+Thus along any physical sequence, accuracy $Z(\wk{k}-\wc)=O(Z^{-1})$ holds for $k=2$ exactly when $d_{\min}=O(Z^{-1})$. For $k=1$ the criterion is $\eta=O(Z^{-2})$. This latter condition uses the actual occupations.
+
+\head{Feasibility of a single member.}
+Relabel by decreasing $m_i$, put $q=2-m_s$ and $p_i$ for orthonormal spatial labels. Here $0<q<1$ and $\sum m_i=1+q$. If $m_1\le1$ take $a+b=q$ with $0\le a\le m_2$, $0\le b\le m_3$. Occupy
+\begin{align*}
+  &\sqrt{1-a}\,s\up+\sqrt a\,p_2\dn,\qquad
+    \sqrt{1-b}\,s\dn+\sqrt b\,p_3\up,\\
+  &\sqrt{m_1}\,p_1\up+\mathrm i\sqrt{m_2-a}\,p_2\up
+                                  +\sqrt{m_3-b}\,p_3\dn .
+\end{align*}
+For $m_1=1+\delta>1$ occupy $p_1\up$ and
+\begin{align*}
+ &\sqrt{1-\delta}\,s\up+\sqrt{\delta}\,p_1\dn,\\
+ &\sqrt{1-m_2-m_3}\,s\dn+\sqrt{m_2}\,p_2\up+
+                                        \mathrm i\sqrt{m_3}\,p_3\up .
+\end{align*}
+In each case the spinors are orthonormal. The only within-member cross entries surviving the spin trace are purely imaginary before taking real parts. This establishes feasibility and a uniform bounded cost, sufficient for the upper bounds away from the respective small-parameter regions.
+
+\topic{two}{15. Proof of the two-member bounds}
+If $\delta>0$, Sections 12--13 already give the upper bound, and $d_{\min}=O(\eps)$ makes the lower bound automatic. So take $\delta=0$.
+
+\head{Lower bound.}
+Repeat the nearest-orbit comparison of Section 9, now with at most two columns. The matrix $B=XX^\top$ has rank at most two. Thus
+\[
+             d_{\min}\le\|B-D\|_{\rm op}\le C(\eps+\sqrt G)
+\]
+by testing a unit null vector. For the cost we can append zero columns up to four in the proof of Section 9. Retaining half the $G$ term there gives
+\[
+         \EE E_{\mathcal C}(P)-\wc\ \ge\ \tfrac12 G-C\eps^2
+                                  \ \ge\ c d_{\min}^2-C'\eps^2
+\]
+by Theorems 1--2 and the unrestricted formula.
+
+\head{Upper bound.}
+It suffices to treat small $d_{\min}$. Order $d_1\ge d_2\ge d_3=d_{\min}$. In Section 11 put
+\[
+ \td_1=\frac{m_1-\gamma}{1-\gamma},\qquad
+ \td_2=1-\td_1,\qquad \td_3=0.
+\]
+Then $\|\td-d\|_1=O(h)$ with $h=d_{\min}+\eps$. Choose the optimal law of at most two lines at this boundary point by Theorem 1. The same diagonal congruence has $S=I+O(h)$ and realizes every target coordinate after the transverse trace correction.
+
+The mean cost in $g$ is now $O(h^2)$. The orbit perturbation and the change in optimal angular value cost only $O(\eps h)$ by Section 5 applied with four lines and by $F_i=O(\eps)$. This proves \eqref{two}. \sq
+
+The exponent two arises from perturbing the individual occupied subspaces away from the reference orbit. The obstruction in the reverse direction comes from the rank of the sum of normal outer products.
+
+\topic{single}{16. An expansion for one member near a vertex}
+Relabel so $m_1$ is the largest $p$ occupation. Let $\beta_0=m_1-1$, $\eta=|\beta_0|$ and $h=\eta+\eps$. As $h$ tends to zero,
+\[
+       1-d_1=O(h),\qquad \|M-m(P_0)\|=O(h)\quad(P_0\in\OO_1).
+\]
+At $P_0$ write $g_2,b_2$ for the quadratic terms in the projection chart, using the Taylor coefficient convention. Let $\mathcal K$ be the odd tangent generators under the reflection $R$ that satisfy $Dm(X)=0$. For $\sigma\in\{+1,-1\}$ define
+\[
+        \lambda_\sigma=\min_{X\in\mathcal K,\ b_2(X)=\sigma}g_2(X).
+\]
+These numbers are independent of the base by the action of transverse orthogonal transformations and spin unitaries. Both signs are feasible by Section 19. The form $g_2$ is positive definite on $\mathcal K$. Indeed the quadratic distance bound of Section 8 puts its kernel in the tangent to $\OO$. Varying the normal line gives a nonzero derivative in the real $p$ block. The remaining orbit tangent is tangent to $\OO_1$, hence even. The minima therefore exist and are positive.
+
+\head{Theorem 4.}
+For $h$ small and $\sigma$ the sign of $\beta_0$ with either choice at zero,
+\begin{align}
+ \wk{1}&=\mathcal L(2-m_s)+F_1+\lambda_\sigma\eta+O(h^2),\label{sing}\\
+ \wk{1}-\wc&=\lambda_\sigma\eta-\tau(\beta_0)_++O(h^2).\label{singdiff}
+\end{align}
+The second identity uses [R], or Theorem 2 and its unrestricted counterpart, since the orbit cost differs from $F_1$ by $O(\eps h)$. In particular
+\[
+ .07470356<\lambda_+<.07470357,\qquad
+ .00020598<\lambda_-<.00020599 .
+\]
+The gap $\lambda_+-\tau$ is strictly positive by $\tau<.073888185008$ from [R]. The sign change is in the excess occupation, with positive cost coefficients on both sides of one.
+
+\topic{singleup}{17. A single member with exact trace}
+Fix a minimizing $X\in\mathcal K$ at the chosen sign. Use $P=\Phi_{P_0}(tX+Y)$ and solve the eight trace equations of Section 12 for $Y$ in the same invariant slice. The analytic implicit function theorem gives $Y=Y(t,\pi M)$. The data have zero cross entries. By reflection and uniqueness the even part $Y_e$ is even in $t$ and the odd part $Y_o$ is odd in $t$. Also the derivative in $t$ at the reference data and $t=0$ vanishes since $Dm(X)=0$. Consequently
+\[
+     \|Y_e\|\le C(h+t^2),\qquad
+     \|Y_o\|\le C|t|(h+t^2).
+\]
+
+\head{Correct the last occupation.}
+The value of $b$ is analytic in $u=t^2$ by reflection and is zero at $u=0$ for every complementary target of this type. Its derivative in $u$ at the reference data is $\sigma$, since $Db=0$. Thus the exact equation has the form
+\[
+                 \beta_0=u\big(\sigma+O(h+|u|)\big).
+\]
+The local solution has $u\ge0$ and $u=\eta+O(h^2)$. All nine coordinates now match and the trace fixes the last one.
+
+In the analytic even expression for $g$ the term at $u=0$ is $O(h^2)$ by stationarity. The coefficient of $u$ at the reference data is $g_2(X)=\lambda_\sigma$. Therefore $g=\lambda_\sigma\eta+O(h^2)$. Similarly $E_L=F_1+O(\eps h)$ by reflection and the derivative bounds. This proves the upper bound of \eqref{sing}.
+
+\head{Role of the odd kernel.}
+With two members the reflected pair of Section 13 cancels all cross entries even if a single displacement has a first-order change of trace. With one member a first-order change cannot be cancelled by averaging. The requirement $Dm(X)=0$ is decisive in the value of $\lambda_+$.
+
+\topic{singlelow}{18. Retaining the quadratic error}
+An optimizer $P$ satisfies $g(P)=O(h)$ by the upper bound. The distance estimate of [R], Section 4, gives $\dist(P,\OO_1)^2\le C(g(P)+|b(P)|)=O(h)$. Use a chart based at $P_0\in\OO_1$ with generator $Y+X$, even and odd respectively, orthogonal to the orbit tangent of $\OO_1$. This uses the normal chart of a smooth compact orbit. Equivalently take the projection chart on the normal complement and use local orbit coordinates for the base. Their joint derivative is invertible. The tangent being removed is even. In particular $\|Y\|^2+\|X\|^2=O(h)$.
+
+Set $y_0=\|Y\|$, $x_0=\|X\|$. The cross entries of the trace are odd in $X$ and vanish at the target. Taylor expansion and the fixed linear right inverse in Section 12 therefore give some $X'\in\mathcal K$ with
+\[
+        \|X-X'\|\le C(y_0x_0+x_0^3).
+\]
+The scalar functions $g,b,E_L$ are even in $X$. On the even complement of the orbit tangent $g$ has positive definite Hessian by the distance estimate to $\OO$, since the even orbit tangent is precisely that of $\OO_1$. Also $b$ vanishes identically at $X=0$. Expanding first in $X$, replacing it in quadratic terms by $X'$, yields
+\begin{align*}
+ g(P)&\ge c y_0^2+g_2(X')-C(y_0 x_0^2+x_0^4),\\
+ |b(P)-b_2(X')|&\le C(y_0 x_0^2+x_0^4),\\
+ |E_L(P)-F_1|&\le C\eps(y_0+x_0^2).
+\end{align*}
+Since $g_2(X')\ge\sigma\lambda_\sigma b_2(X')$ for either sign, absorbing $C h y_0$ gives \eqref{sing} with remainder $O(h^2)$.
+
+Once the positive coefficients in Section 16 are checked, \eqref{one} follows locally by absorbing $O(\eta^2)$. For $\eta$ bounded below, a single member with $g\to0$ would approach $\OO$, whose largest $p$ occupation is one. This contradicts feasibility there. Use compactness, the unrestricted formula and Section 14 for the global bounds. \sq
+
+\topic{hessian}{19. The trace constraint in the odd space}
+Use the notation of [R], Section 7. Call the columns of \eqref{orbit} $U,V,W_0$. Write $\widehat U,\widehat V$ for their first two orthogonal partners, replacing the coefficients $(\sqrt{1-t},\sqrt t)$ by $(-\sqrt t,\sqrt{1-t})$. Write $G_0=e\dn$, $R_1=\bar\zeta\up$, $S_1=\zeta\dn$. The odd occupied-to-empty maps send
+\begin{align*}
+      U&\mapsto \alpha G_0,\qquad V\mapsto\beta G_0,\\
+      W_0&\mapsto\xi\widehat U+\rho\widehat V+\sigma_1 R_1+\varphi S_1 ,
+\end{align*}
+with complex coefficients and negative adjoint on the reverse block. Thus
+\[
+ b_2=|\alpha|^2+|\beta|^2-|\xi|^2-|\rho|^2-|\sigma_1|^2-|\varphi|^2.
+\]
+The real trace constraint on these maps is
+\begin{align}
+ \sqrt{x}\alpha+\sqrt{1-y}\rho+\overline{\sigma_1}&=0,\notag\\
+           \sqrt{1-y}\Re\beta-\sqrt{x}\Re\xi&=0 .                \label{kernel}
+\end{align}
+Indeed the transverse cross column is the real part of $\zeta$ times the complex coefficient on the first line, with the real part taken after multiplication. Both its real directions are independent. The $s$ cross entry gives the second line. The directions $\beta=\mathrm i$ alone and $\varphi=1$ alone realize the two signs of $b_2$.
+
+\head{Decoupling.}
+Rotate the transverse plane so $\zeta$ is multiplied by $e^{\mathrm i t}$ and the down spin by the same phase. The occupied space is unchanged. The variables $\beta,\xi$ are fixed, $\varphi$ acquires phase $e^{2\mathrm i t}$, and $\alpha,\rho,\overline{\sigma_1}$ acquire $e^{\mathrm i t}$. Hence no quadratic coupling between these three groups is possible for either form. The graph coordinates of [R] and the chart of Section 10 give identical quadratic terms by stationarity and identical first derivatives of the projection.
+
+\topic{forms}{20. The four real quadratic comparisons}
+Use $u=15/512$, $v=27/2560$, $c_*=5/64$, with $z,\mu,d_*=z-\mu$ as in [R], equation (2). Define
+\begin{align*}
+ A&=\sqrt{(1-x)y},\quad B=\sqrt{x(1-y)},\quad T=z+u+3v,\\
+ D_*&=c_*+d_*+v-u,\qquad J(t)=(1-t)\mu+t(z+u+2v),\\
+ A_1&=T+xD_*,\qquad B_1=J(y),\qquad C_1=2uB+vA .
+\end{align*}
+
+\head{Transverse cross column.}
+Before imposing \eqref{kernel} the form on $(\alpha,\rho,\overline{\sigma_1})$ is the Hermitian matrix in [R], Section 7,
+\[
+ \begin{pmatrix} T+yD_*&uA+vB&v\sqrt x\\
+      uA+vB&J(x)&0\\ v\sqrt x&0&vx \end{pmatrix}.
+\]
+Eliminating $\overline{\sigma_1}$ gives matrices for $g_2,b_2$ on $(\alpha,\rho)$,
+\[
+ M_*=\begin{pmatrix} T+yD_*+vx^2-2vx&uA+vxB\\
+ uA+vxB&J(x)+vx(1-y)\end{pmatrix},\quad
+ N_*=\begin{pmatrix}1-x&-B\\-B&y-2\end{pmatrix}.
+\]
+
+\head{The other coordinates.}
+On $(\Re\beta,\Re\xi)$ and $(\Im\beta,\Im\xi)$ the matrix of $b_2$ is $\diag(1,-1)$, while the two matrices for $g_2$ are
+\[
+ \begin{pmatrix} A_1&-C_1\\ -C_1&B_1\end{pmatrix},\qquad
+ \begin{pmatrix} A_1&-vA\\ -vA&B_1\end{pmatrix}.
+\]
+Indeed [R] gives mixed terms
+$-2(uB+vA)\Re(\bar\beta\xi)-2uB\Re(\beta\xi)$.
+For $l=\sqrt{x/(1-y)}$, the real pair is proportional to $(l,1)$. Finally $\varphi$ contributes $G_\varphi|\varphi|^2$, where $G_\varphi$ is the reference shifted expectation on $U\wedge V\wedge S_1$. This last description follows by changing only the third occupied column. The constant term vanishes, so normalizing the wedge adds no quadratic term.
+
+\topic{values}{21. Exact slopes and their strict separation}
+The positive slope is
+\[
+ \lambda_+=\frac{A_1-B_1+\sqrt{(A_1+B_1)^2-4v^2A^2}}2 .
+\]
+The negative-side cost $\lambda_-$ is the unique positive root of
+\[
+                      \det(M_*+\lambda_- N_*)=0 .
+\]
+
+\head{Verification.}
+The companion program \texttt{check\_slopes.py} uses the reference integrals and outward operations of \texttt{check\_response.py} from [R]. It checks the following strict inequalities using rational endpoints and integer square roots. Write $I_+=[.07470356,.07470357]$ and $I_-=[.00020598,.00020599]$.
+\begin{itemize}
+\setlength\itemsep{2pt}
+\item $M_*$ is positive definite and $N_*$ indefinite. The determinant of $M_*+t N_*$ changes from positive to negative across $I_-$. Also $M_*-tN_*$ is positive definite on $I_+$.
+\item The displayed $\lambda_+$ is inside $I_+$. The imaginary matrix of Section 20 plus $t\diag(1,-1)$ is positive definite on $I_-$.
+\item $l<1$, $(A_1 l^2-2C_1l+B_1)/(1-l^2)>.0019$ and $G_\varphi>.0017$.
+\end{itemize}
+At $\lambda_+$ the imaginary matrix minus $\lambda_+\diag(1,-1)$ has determinant zero and positive lower-right entry. Its null vector has positive $b_2$ because $vA/(B_1+\lambda_+)<1$. At $\lambda_-$ the transverse matrix $M_*+\lambda_- N_*$ is positive semidefinite by continuity from zero. Its null vector has negative $b_2$ by positivity of $M_*$. The restricted real pair and $\varphi$ have nonpositive $b_2$.
+
+It follows on the entire kernel that $g_2-\lambda_+ b_2$ and $g_2+\lambda_- b_2$ are positive semidefinite, each with the required equality direction. This proves both formulas and completes Theorems 3--4. \sq
+
+\topic{limits}{22. What can be inferred for an atomic sequence}
+Along any sequence with $d\to d^*$ and $ZC_{ij}\to c_{ij}^*$, homogeneity for positive scaling and the continuity in Section 5 give
+\[
+       \lim Z(\wk{3}-\wc)=\chi\big(\aaq_3(d^*,c^*)-\aaq(d^*,c^*)\big).
+\]
+Here we have indicated the coefficients as a second argument. Such convergent subsequences exist by the uniform bounds. A positive limit occurs precisely in the four-line cases of Theorem 1. If the limiting data require only three, the excess tends to zero. An $O(Z^{-1})$ physical error in the latter case follows directly if the current data themselves admit three lines, or if the normalized data approach such a set at rate $O(Z^{-1})$.
+
+This statement separates two questions. The angular support problem for given inputs is decided by the present formulas. Determining which coefficient triples occur for actual ions additionally requires information about the first orbital response. Nothing in the abstract example in Section 6 asserts physical occurrence.
+
+\head{Reproduction.}
+The standard-library program \texttt{check\_angles.py} tests the contact formulas, their supporting planes, the lifted moment identities and the polynomial calculation of Section 6 by rational arithmetic. It also tests the exact mean correction on a family of non-diagonal individual traces. For the slopes use the second script in Section 21. The programs do not validate the analytic perturbation inputs or replace the compactness and inverse function arguments.
+
+\head{Sources and scope.}
+All inputs are working papers by J. Qiu in the same repository. The dates and links identify the specific versions used.
+{\small
+\newcommand{\prev}[2]{\href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/#1}{#2}}
+\par[R]\quad \href{https://github.com/sunyrain/Large-Z-Exchange/tree/21b50bc9acb53359c1e3a2c303478223b3081be7/research/2026-12-29/response}{\emph{A uniform response formula for the determinant penalty}}, 29 December 2026, Sections 1--6. The finite response used in Sections 8 and 12 is in Section 5 of that paper.
+\par[S], [P]\quad \prev{spectrum}{Spectrum}, Theorems 1--2 and Section 9, and \prev{pairs}{Pairs}, Sections 1--4, 28 December 2026, for the kinetic reduction and the uniform input bounds.
+\par[D]\quad \prev{determinants}{Determinants}, Theorem 2 and Sections 5--14, 28 December 2026, for the complex supporting line and its quadratic stability.
+\par}
+\end{document}
