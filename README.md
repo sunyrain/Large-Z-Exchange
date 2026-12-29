@@ -3,6 +3,10 @@
 **Jiangjie Qiu**<br>
 Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
+**29 December 2026 · [How many determinants attain the atomic minimum?](research/2026-12-29/support/How-Many-Determinants-Attain-the-Atomic-Minimum.pdf)** · [中文导读与复算](research/2026-12-29/support/README.md)
+
+For the five-electron constrained search, the limiting minimum support is classified for unrestricted complex, real and collinear orbitals. At a spherical ground density all three classes need exactly three members for sufficiently large finite nuclear charge. Independent research supplement by Jiangjie Qiu, review pending.
+
 [Paper · 72 pages](Large-Z-Exchange.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Proof guide](supplement/README.md) · [Zenodo series](https://doi.org/10.5281/zenodo.25234848)
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)

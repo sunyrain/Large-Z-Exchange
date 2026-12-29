@@ -1,5 +1,9 @@
 # Research notes
 
+**29 December 2026 · [How many determinants attain the atomic minimum?](2026-12-29/support/How-Many-Determinants-Attain-the-Atomic-Minimum.pdf)** · [中文导读与复算](2026-12-29/support/README.md)
+
+For the five-electron constrained search, the limiting minimum support is classified for unrestricted complex, real and collinear orbitals. At a spherical ground density all three classes need exactly three members for sufficiently large finite nuclear charge. Independent research supplement by Jiangjie Qiu, review pending.
+
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
 ## Ordered pairs at a spherical physical density · 28 December 2026

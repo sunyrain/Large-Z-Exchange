@@ -1,0 +1,528 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={How many determinants attain the atomic minimum?},pdfauthor={Jiangjie Qiu},
+pdfsubject={Five-electron atoms and constrained searches},
+pdfkeywords={Coulomb atom, Slater determinant, spin, constrained search},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Five-electron atoms\quad\textbar\quad Equality and support}
+\fancyhead[R]{\small\color{muted}Working preprint for review}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 29 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1.5em}
+\setlength\parskip{2.2pt plus .6pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=6000
+\raggedbottom\linespread{1.055}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sg}{\mathrm{spin}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Om}{\Omega}
+\newcommand{\ua}{{\uparrow}}
+\newcommand{\da}{{\downarrow}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ws}{W_{\rm s}}
+\newcommand{\wc}{W_{\rm C}}
+\newcommand{\wreal}{W_{\rm R}}
+\newcommand{\wl}{W_{\rm L}}
+\newcommand{\Ec}{\mathbb E}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\noindent{\LARGE\bfseries\color{navy}How many determinants attain\\[2pt]the atomic minimum?\par}
+\medskip
+\noindent{\large\color{teal}Three spin restrictions and an exact spherical calculation\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 29 December 2026\enspace\textbar\enspace Working preprint\par}
+\smallnote{Awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, verification and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\medskip
+
+\noindent\textbf{Abstract.}
+At a fixed five-electron density, minimize kinetic energy first and then repulsion over determinant mixtures. In the hydrogenic limiting problem we characterize all optimal members for real spinors and for collinear spinors. We compute the least number of members for every ground-term density. For a spherical density of a sufficiently highly charged five-electron ion all three determinant problems have exact finite-charge formulas in terms of the actual occupied orbitals. All three need exactly three members. The unrestricted second search without a determinant constraint has a separate explicit value.
+
+\section{The support counts}\label{s:counts}
+An ensemble is a fixed-particle-number density matrix. A determinant is specified up to phase, or equivalently by its occupied projection. We minimize over probability mixtures of determinants, counting only members of positive weight in a finite mixture. Only the spatial density of the whole mixture is prescribed. We distinguish three classes of individual determinants.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Class & Occupied one-body subspace\\
+\midrule
+C & arbitrary complex spinors\\
+R & real in some orthonormal spin frame\\
+L & a direct sum of definite-spin spaces in some spin frame\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each member can choose its own spin frame. Class L permits complex spatial orbitals. Class R permits orbitals with nonseparable spatial and spin parts.
+
+In the limit set
+\begin{equation}\label{e:q}
+ c_5=-\frac{\sqrt 2\,(\sqrt{733174301809}-809747)}{393660},
+ \qquad q=\frac{2c_5^2}{1+c_5^2},\qquad \gamma=q/2 .
+\end{equation}
+Thus \(q\simeq0.0543166766\). The densities of the five-electron ground term are indexed for spatial measurements by real \(D=D^\top\ge0\), \(\tr D=1\). Put
+\begin{equation}\label{e:target}
+ M=\diag(2-q,B),\qquad B=\gamma I_3+(1-\gamma)D,
+ \qquad \lambda_1\ge\lambda_2\ge\lambda_3\quad\text{the eigenvalues of }B .
+\end{equation}
+The matrix \(M\) is the target for the real part of the spin trace after removing a doubly occupied core. Section~\ref{s:inputs} gives the precise reduction.
+
+\begin{theorem}[Minimum support]\label{th:counts}
+In the limiting problem, the least number of determinants in an optimal mixture is
+\[
+ \begin{array}{c|ccc}
+       &1&2&3\\ \hline
+ {\rm C}&\operatorname{rank}D=1&\operatorname{rank}D=2&\operatorname{rank}D=3\\
+ {\rm R}&\text{never}&\lambda_3\le q&\lambda_3>q\\
+ {\rm L}&\text{never}&q\in\sigma(B)&q\notin\sigma(B).
+ \end{array}
+\]
+The same table holds for the rotationally invariant family of Section~\ref{s:inputs}, including small changes of \(q\) with \(\gamma=q/2\) in \eqref{e:target}. For the actual spherical density \(D=I_3/3\) and all sufficiently large finite \(Z\), each count is three.
+\end{theorem}
+
+In particular, the rank-one limiting density requires one, two and three determinants in classes C, R and L respectively. The result counts discrete mixture members under a specified class restriction. It imposes neither purity nor a prescribed spin distribution on the interacting ground state.
+
+\head{What is used and what changes}
+The three hydrogenic values, the full complex equality set and its support count are from \cite{det}. We rederive the supporting inequalities with a shorter localization, check the spin contractions and describe the equality sets in the other two classes. These arguments persist on an open set of rotationally invariant coefficients. This gives the finite spherical application. We do not assume rotational invariance of the finite-charge problem at an anisotropic density.
+
+
+\section{From the atom to a finite family}\label{s:inputs}
+Use atomic units, \(x_i=Zr_i\), and the scaled Hamiltonian
+\[
+ \sum_{i=1}^5(-\Delta_i/2-|x_i|^{-1})+Z^{-1}W,\qquad
+ W=\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+The values below are expectations of \(W\) in the scaled coordinates. Multiply by \(Z\) for physical repulsion. Denote by \(\ws\) the second minimum with arbitrary ensembles allowed on the kinetic minimum. Denote the three determinant minima by \(\wc,\wreal,\wl\).
+
+\head{Input from \cite{spectrum,pairs}}
+For every ground-ensemble density at sufficiently large \(Z\), the real spin trace of every kinetic minimizer is the same. Every such minimizer fills both spins of a real core tending to \(1s\). The remaining three electrons are confined to
+\[
+  \HH=(\C s\oplus\C^3_p)\otimes\C^2_{\sg}.
+\]
+Here the spatial labels refer to actual real orthonormal orbitals tending to \(2s\) and Cartesian \(2p_i\) in \(H^1\) at rate \(O(1/Z)\), as for the core. In principal axes the exact constraint on an active ensemble is that the real part of the spin trace of its one-body matrix be a specified diagonal matrix \(M_Z=M+O(1/Z)\). Conversely every such ensemble, with core adjoined, is a kinetic minimizer. The repulsion matrix on \(\bigwedge^3\HH\) converges in norm to its hydrogenic compression. These inputs include singular \(D\).
+
+For a determinant mixture the shell restriction applies to each member almost surely. The expectations of the number outside the allowed orbitals and of the core hole number vanish in the mixture, and both operators are positive. A Slater projection with these two zero expectations contains the core and is supported on the indicated orbitals. Removing the full core preserves all three classes in either direction. The active constraint is therefore
+\begin{equation}\label{e:spin}
+  \Ec\,m(P)=M_Z,\qquad m(P)=\Rea\tr_{\sg}P,
+\end{equation}
+where \(P\) runs over rank-three projections on \(\HH\). There is no assertion of equality of the full spin matrices of the members, or even of their individual real spin traces.
+
+\head{The invariant family}
+Fix real radial core and \(s\) orbitals and a real \(p\) triple of the form \(P_1(r)\omega_i\), \(\omega=x/|x|\), with a common radial factor. Label the core by \({\rm c}\). For real orbitals \(u_i\) write
+\[
+ (ij|kl)=\iint\frac{u_i(x)u_j(x)u_k(y)u_l(y)}{|x-y|}\,dx\,dy,\quad
+ J_{ij}=(ii|jj),\quad K_{ij}=(ij|ij).
+\]
+Write \(l_j=2J_{{\rm c}j}-K_{{\rm c}j}\), with a single value \(l_p\) for the three \(p\) directions. Set \(u=K_{sp}\), \(v=K_{12}\), \(J=J_{12}\). In the \(p\) space
+\begin{equation}\label{e:tensor}
+ (ij|kl)=J\delta_{ij}\delta_{kl}
+                  +v(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}).
+\end{equation}
+Indeed coordinate reflections and permutations leave just the two distinct pairings and the all-equal integral. Evaluating the latter also at \((p_1+p_2)/\sqrt2\) gives \(J_{11}=J+2v\). Define the three energies
+\begin{align}
+ a&=J_{{\rm c}{\rm c}}+2l_s+l_p+J_{ss}+2J_{sp}-u,\notag\\
+ h&=J_{{\rm c}{\rm c}}+l_s+2l_p+2(J_{sp}-u)+J-v,\label{e:energies}\\
+ h_3&=J_{{\rm c}{\rm c}}+3l_p+3(J-v).\notag
+\end{align}
+They correspond respectively to an \(s\) pair with one \(p\), three parallel spins with one \(s\), and three parallel \(p\) spins. In the abstract family we take the following five constants and \(q\) in a sufficiently small open neighborhood, including the box of Section~\ref{s:checks}, of
+\begin{equation}\label{e:ref}
+ (a,h,h_3,u,v)=
+ \left(\frac{1960489}{839808},\frac{2006759}{839808},\frac{706213}{279936},
+ \frac{15}{512},\frac{27}{2560}\right),\qquad q\ \text{as in \eqref{e:q}} .
+\end{equation}
+The cost is defined by the sector formula below. Take \eqref{e:target} as exact target and keep \(\gamma=q/2\). No realization by radial orbitals is required for the abstract family. We keep \(0<q<1/3\), \(u>v>0\), \(c=h_3+a-2h>2v\) and \(w=u+v\).
+
+\section{The energies and all optimal members}\label{s:members}
+For \(i={\rm C,R,L}\), choose the corresponding row
+\begin{center}
+\begin{tabular}{c|cccc|c}
+\toprule
+\(i\)&\(\alpha\)&\(\beta\)&\(k\)&\(m\)& interval for \(z\)\\
+\midrule
+C&0&\(w\)&3&1&\((.013024,.013036)\)\\
+R&0&\(w\)&4&1&\((.012849,.012862)\)\\
+L&\(w\)&\(2u\)&4&2&\((.006491,.006510)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Define
+\begin{align}
+ L&=c+kv+2z,\qquad b=mu-\sqrt{(z+\alpha)(z+\beta)},\notag\\
+ t_*&=\frac{2b}{L+\sqrt{L^2-4b^2}},\qquad
+ r_*=\sqrt{\frac{z+\alpha}{z+\beta}},\qquad
+ \mu=bt_*,\qquad d=z-\mu,\label{e:roots}\\
+ x_*&=\frac{t_*r_*}{1+t_*r_*},\qquad y_*=\frac{t_*}{r_*+t_*},
+ \qquad x_*+y_*=q.\notag
+\end{align}
+Use the last equality to determine \(z\) in the given interval. At the reference data the endpoint tests are strict with \(0<2b<L\) and \(0<t_*,r_*<1\). The sum is strictly decreasing. Indeed \(t_*\) decreases, \(r_*+1/r_*\) decreases, and the sum is
+\[
+  \frac{t_*(r_*+1/r_*)+2t_*^2}{1+t_*(r_*+1/r_*)+t_*^2},
+\]
+increasing in both variables with positive derivatives there. Thus every root persists smoothly on a common open neighborhood. Section~\ref{s:checks} specifies the strict numerical tests.
+
+\begin{theorem}[Values and equality]\label{th:members}
+Throughout the invariant family,
+\begin{align}
+  \ws&=(1-\gamma)a+\gamma(h_3+5v)-2u\sqrt{2\gamma(1-\gamma)},\label{e:true}\\
+  W_i&=a+(h-a-d_i)q-\mu_i,\qquad i={\rm C,R,L}.\label{e:cost}
+\end{align}
+A feasible determinant mixture in class \(i\) is optimal exactly when almost every member is spanned, in some orthonormal spin frame, by
+\begin{equation}\label{e:columns}
+  \sqrt{1-x_*}\,s\ua+\sqrt{x_*}\,b_1,\qquad
+  \sqrt{1-y_*}\,s\da+\sqrt{y_*}\,b_2,\qquad \eta
+\end{equation}
+with the parameters for that class and the following data.
+\begin{center}
+\begin{tabular}{c|ccc|c}
+\toprule
+ &\(b_1\)&\(b_2\)&\(\eta\)& real \(p\) block\\
+\midrule
+C&\(\bar\zeta\da\)&\(\zeta\ua\)&\(e\ua\)&\(\gamma I+(1-\gamma)ee^\top\)\\
+R&\(z_0\da\)&\(z_0\ua\)&\(e\ua\)&\(ee^\top+qz_0z_0^\top\)\\
+L&\(-z_0\ua\)&\(z_0\da\)&\(f\ua\)&\(\Rea(ff^*)+qz_0z_0^\top\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\zeta=(e_1+\ii e_2)/\sqrt2\) for a real orthonormal triple \(e_1,e_2,e\). The vector \(z_0\) is real and unit, perpendicular to \(e\) in R and to the complex unit vector \(f\) in L. In all classes the displayed block must average to \(B\). In class L one must also have \(\Ec z_0=0\). These are all the constraints on the distribution of the indicated data.
+\end{theorem}
+
+The energy formula in class L remains valid if each spatial orbital is required to be real in a suitable spin frame. To see this, for each principal axis \(e\) use \(f=e\), take \(z_0\) equally along the two remaining axes and average both signs. Average \(e\) with the eigenvalues of \(D\). This observation does not impose reality in the support count for L.
+
+
+\section{Spin contractions and the unrestricted value}\label{s:spin}
+In a sector with \(N_s\) active \(s\) particles, place the \(s\) slots first and antisymmetrize separately in the two shells. Write \(S_{sp},S_{pp}\) for the sums over the indicated pairs of \(1-P^{\sg}_{ij}\), where \(P^{\sg}_{ij}\) interchanges only the two spins. These sums preserve the shell antisymmetries. Each summand has nonnegative quadratic form. For \(p\) spinors put
+\[
+ \Om(b,b')=b_\ua^\top b'_\da-b_\da^\top b'_\ua
+   =\langle J_0b,b'\rangle,\qquad J_0 b=(-\bar b_\da,\bar b_\ua),
+\]
+with inner products conjugate linear in the first entry. Let \(R\) be pair annihilation by \(\Om\), so \(R(b\wedge b')=\Om(b,b')\), and \(R_s\) the analogous \(s\)-pair removal. We use normalized exterior products of orthonormal vectors.
+
+The cost \(C\) has diagonal compressions
+\begin{equation}\label{e:sectors}
+ \begin{array}{c|l}
+ N_s&\text{compression}\\ \hline
+ 2 & aI\\
+ 1 & hI+uS_{sp}+v S_{pp}+vR^*R\\
+ 0 & h_3 I+vS_{pp}+vR^*R
+ \end{array}
+ \qquad\text{and coupling }u(R^*R_s+R_s^*R).
+\end{equation}
+Indeed the \(s,p\) exchange acts as \(-uP_{ij}^{\sg}\). In \eqref{e:tensor} the crossed pairing exchanging space acts on antisymmetric states as \(-vP_{ij}^{\sg}\). The pairing connecting two doubly occupied labels gives \(+vR^*R\), including its diagonal. Pair transfers from an \(s\) pair create a \(p\) pair with sign \(+u\) when the pair precedes the spectator in both states. Parity excludes terms changing \(N_s\) by one. This proves the decomposition relative to the three scalar energies in \eqref{e:energies}.
+
+\head{Unrestricted second search}
+For each single \(p_i\) and spin, the states with a pair in \(s,p_j,p_k\), with \(j,k\) the remaining axes, form a block
+\[
+ \begin{pmatrix}
+ a&u&u\\
+ u&h_3+4v&v\\
+ u&v&h_3+4v
+ \end{pmatrix}.
+\]
+For the \(p\) pair, \(S_{pp}\) contributes three units and \(R^*R\) one. The subspace with three distinct \(p\) labels has no pair coupling and is bounded below by \(h_3\). The one-\(s\) sector is bounded below by \(h\). Tilt the matrix by \(-\xi(2-N_s)\), where
+\[
+ 2\xi=h_3+5v-a-\frac{\sqrt2\,u(1-2\gamma)}{\sqrt{\gamma(1-\gamma)}} .
+\]
+At \eqref{e:ref} one has \(\xi=0\) by substitution. The vector
+\[
+ F_i=(\sqrt{1-\gamma},-\sqrt{\gamma/2},-\sqrt{\gamma/2})
+\]
+is the lower eigenvector in the symmetric pair block after the tilt. Its eigenvalue is below \(a\), since \(u>0\). The antisymmetric pair eigenvalue \(h_3+3v-2\xi\), the other \(p\)-sector lower bound \(h_3-2\xi\) and \(h-\xi\) remain above \(a\) near \eqref{e:ref}. Taking these \(F_i\) in principal axes with probabilities from \(D\) gives exactly \eqref{e:target}. Indeed the unpaired direction has occupation one, the others \(\gamma\) each. The tilt has prescribed mean. Removing it proves \eqref{e:true}.
+
+\head{Partial traces for the determinant bound}
+For a unit \(p\) spinor \(b\), let \(S_b,D_b\) be its spin and spatial density matrices, both of trace one. On \(b\wedge b'\) with orthonormal columns the two-particle \(S_{pp}\) expectation is
+\begin{equation}\label{e:swap}
+ 1-\tr(S_b S_{b'})+\tr(D_b D_{b'}).
+\end{equation}
+The direct spin swap gives \(\tr(S_b S_{b'})\). Its exchange contraction is
+\(\sum_{\alpha,\beta}|\langle b_\alpha,b'_\beta\rangle|^2=\tr(D_bD_{b'})\), with the opposite sign from antisymmetrization. For three orthonormal columns set \(S'=\sum S_b\) and \(D'=\sum D_b\). Summing \eqref{e:swap} and using equality of the nonzero spectra of each pair \(S_b,D_b\) yields
+\begin{equation}\label{e:swap3}
+ \langle S_{pp}\rangle=\det S'+\tfrac12\|D'-I\|_{\rm HS}^2 .
+\end{equation}
+The contraction by \(R\) leaves a sum of three orthogonal spectators, so its squared norm is the sum of the three squared pair moduli.
+
+\section{The supporting inequality}\label{s:line}
+Diagonalize the compression of the projection onto the two \(s\) modes to the occupied space of \(P\). Its kernel has dimension at least one. We obtain columns as in \eqref{e:columns} with arbitrary \(0\le x\le y\le1\), \(s\)-spinors \(\chi_1,\chi_2\) orthonormal, and orthonormal \(p\) spinors \(b_1,b_2,\eta\). Complete missing factors at endpoints. In R use a real choice. Set
+\[
+ A=\sqrt{(1-x)y},\quad B_0=\sqrt{x(1-y)},\quad
+ p=xy,\quad l=A^2+B_0^2,\qquad q(P)=x+y=l+2p.
+\]
+Thus \(A\ge B_0\), \(A^2B_0^2=p(1-l-p)\). Write \(F\) for the one-\(s\) excess over \(h\) on the unnormalized component
+\[
+ A\chi_1\otimes(b_2\wedge\eta)-B_0\chi_2\otimes(b_1\wedge\eta)
+\]
+and \(G\) for the excess over \(h_3\) on the normalized \(b_1\wedge b_2\wedge\eta\).
+With \(E(P)\) the determinant cost, \(\omega=\det(\chi_1,\chi_2)\) and \(\sigma=|\Om(b_1,b_2)|\), \eqref{e:sectors} gives
+\begin{align}
+ g(P)&=E(P)-a-(h-a-d)q(P)+\mu\notag\\
+ &=dl+(c+2d)p+\mu+F+pG
+       +2uAB_0\Rea\big(\bar\omega\Om(b_1,b_2)\big),\label{e:g}\\
+ G/v&\ge\det S'+\tfrac12\|D'-I\|_{\rm HS}^2+\sigma^2.\notag
+\end{align}
+The pair coupling sees just the common spectator \(\eta\). A change of spin basis multiplies \(\omega,\Om\) by the same unit scalar. Rephasing either of the first two columns also leaves their product in \eqref{e:g} invariant.
+
+We first treat C and R. The goal for a possible zero or negative \(g\) is
+\begin{equation}\label{e:goal}
+ F+pG-2uAB_0\sigma\ \ge\ wB_0^2+kvp-2uAB_0.
+\end{equation}
+Choose spin coordinates with \(S_\eta=\diag(1-n,n)\), \(0\le n\le1/2\), and set
+\[
+ \ell_i=\|(b_i)_\da\|^2,\quad H=A^2S_{b_2}+B_0^2 S_{b_1},\quad
+ L_p=A^2\ell_2+B_0^2\ell_1,\qquad \Delta=A^2-B_0^2=y-x.
+\]
+Then
+\begin{align}
+ F\ge {}&u\{B_0^2+n\Delta+(1-2n)\Delta|\langle\da,\chi_1\rangle|^2\}
+             +v\{nl+(1-2n)L_p\} .\label{e:spinlow}
+\end{align}
+For the \(s,p\) term involving \(\eta\), the untouched \(p\) slot gives \(\langle b_i,b_j\rangle\), leaving precisely the displayed \(u\) terms. The remaining \(s,p\) term acts on \(A\chi_1\otimes b_2-B_0\chi_2\otimes b_1\) and is nonnegative. To see the splitting, expand \(b_i\wedge\eta\) in the two placements. Cross placements vanish since the untouched slot pairs \(b_i\) with \(\eta\). For the \(p,p\) term the \(s\) spins eliminate cross contributions. Apply \eqref{e:swap} and discard the nonnegative spatial trace and pair term.
+
+
+\head{Localization without a separate bound on \(l\)}
+Suppose \(g\le0\). Then \(AB_0>0\) by \eqref{e:g} and positivity. In coordinates diagonalizing \(H\), apply Cauchy--Schwarz to the bilinear dot product of
+\[
+ (A(b_2)_\ua,B_0(b_1)_\ua),\qquad (B_0(b_1)_\da,-A(b_2)_\da).
+\]
+This gives \(\det H\ge A^2B_0^2\sigma^2\). The second brace in \eqref{e:spinlow} is at least the lower eigenvalue of \(H\), hence at least \((l-\sqrt{l^2-4t^2})/2\), \(t=AB_0\sigma\).
+
+Write \(r=B_0/A\). Minimizing \(v(l-\sqrt{l^2-4t^2})/2-2ut\) on \([0,l/2]\) gives \((v/2-\sqrt{u^2+v^2/4})l\). For \(r\ge.82\) this gives \(g/l>0\) by
+\[
+ d+\frac{u(.82)^2}{1+(.82)^2}+\frac v2-\sqrt{u^2+v^2/4}>0 .
+\]
+For \(r<.82\) the expression decreases up to \(AB_0\) since \(v(.82)/(1-(.82)^2)<u\). Thus
+\begin{equation}\label{e:rough}
+ 0\ge g\ge d A^2+(d+w) B_0^2-2uAB_0+(c+2d)p+\mu .
+\end{equation}
+In the box of Section~\ref{s:checks} in C and R, \(d>.01277,\ \mu>.000067,\ c+2d>.10365\). Since \(p\ge A^2B_0^2\), use the last two terms in \eqref{e:rough} to conclude \(r<.65\). Indeed the quadratic
+\[
+ d+(d+w)r^2-2(u-\sqrt{(c+2d)\mu})r
+\]
+is strictly positive and increasing at \(.65\) and thereafter. Instead pairing the \emph{first} two terms in \eqref{e:rough} gives directly
+\begin{equation}\label{e:region}
+ \frac{p}{AB_0}<\frac{2u-2\sqrt{d(d+w)}}{c+2d}<.066,\qquad
+ \frac p l<.033,\qquad \frac{\Delta}{AB_0}>.888 .
+\end{equation}
+All numerical comparisons used here hold strictly at \eqref{e:ref} and persist on an open neighborhood.
+
+\head{A quantitative defect}
+Set
+\[
+ t_0=1-\sigma^2,\quad U=S_{b_1}+S_{b_2}-I,\quad
+ \delta=1-\ell_1-\ell_2,\quad \delta'=2\ell_2+t_0+2\sqrt{t_0\ell_2}.
+\]
+We have \(\|U\|_{\op}\le\sqrt{t_0}\), \(\delta\le t_0+2\sqrt{t_0\ell_2}\). Indeed \(S_{J_0 b_2}=I-S_{b_2}\). The difference of the unit projections of \(b_1,J_0b_2\) has eigenvalues \(\pm\sqrt{t_0}\) away from its common zero part. Test against each spin projection. The component of \(b_1\) perpendicular to \(J_0b_2\) has length \(\sqrt{t_0}\), so its spin-up length is at most \(\sqrt{\ell_2}+\sqrt{t_0}\). Squaring gives the bound on \(\delta\). Now
+\[
+ \det S'=2+n(1-n)-(1-2n)\delta-\|U\|_{\op}^2
+\]
+by \(S'=I+S_\eta+U\).
+
+For R, in a real spin frame let \(z_0\) be the normalized spin-up part of \(b_2\) when nonzero. The two spatial weights in \(z_0\) sum to at least \(2-\delta'\). Indeed \(b_2\) loses at most \(\ell_2\), and the component of \(b_1\) perpendicular to \(z_0\da\) has length at most \(\sqrt{\ell_2}+\sqrt{t_0}\). Hence \(\tr((D_{b_1}+D_{b_2})^2)\ge (2-\delta')_+^2\ge 4-4\delta'\), also trivial when \(\ell_2=1\). Since \(\tr(D_\eta^2)\ge1-2n\), this yields \(\|D'-I\|_{\rm HS}^2/2\ge1-2\delta'-n\). In either class,
+\[
+ G/v\ge k-(1-2n)\delta-2t_0-2\delta'-n
+         +\mathbf 1_{\{i={\rm C}\}}\|D'-I\|_{\rm HS}^2/2 .
+\]
+Use \(L_p=B_0^2+\Delta\ell_2-B_0^2\delta\), \(nl+(1-2n)L_p\ge L_p-nl\) and \(2(1-\sigma)\ge t_0\). In subtracting the right side of \eqref{e:goal}, the coefficient of \(-\delta\) after division by \(v\) is \(B_0^2+p(1-2n)\in[0,x]\). Thus replacing \(\delta\) by its nonnegative upper bound is valid regardless of its sign. The difference divided by \(v\) is at least
+\begin{align}
+ &n\{(u/v)\Delta-l-p\}+(\Delta-4p)\ell_2
+  +\{(u/v)AB_0-x-4p\}t_0-2(x+2p)\sqrt{t_0\ell_2}
+ \notag\\
+ &\quad +(u/v)(1-2n)\Delta|\langle\da,\chi_1\rangle|^2
+       +\mathbf 1_{\{i={\rm C}\}}(p/2)\|D'-I\|_{\rm HS}^2 .\label{e:defect}
+\end{align}
+The first brace exceeds \(.09l\). The remaining first-line terms divided by \(AB_0\) are bounded below by
+\[
+ (.888-4\cdot.066)\ell_2+(u/v-.65-5\cdot.066)t_0
+                    -2(.65+3\cdot.066)\sqrt{t_0\ell_2}.
+\]
+This form in \((\sqrt{\ell_2},\sqrt{t_0})\) is positive definite at \(u/v=25/9\). This proves \eqref{e:goal} with strict control of the indicated defects.
+
+\head{Class L}
+Again \(AB_0=0\) gives \(g>0\). Otherwise take principal columns in definite spins, \(b_i=e_i'\chi_i\), and write \(T=|\langle e_1',e_2'\rangle|\), \(\sigma=|(e_1')^\top e_2'|\). The spin cost of the \(s\) and transferred \(p\) particle is precisely
+\(u(l+2AB_0\Rea\langle e_1',e_2'\rangle)\) by the minus sign in the one-\(s\) component. For \(\eta\) of spin \(\chi_1\) the two spin terms with \(\eta\) contribute at least \(uB_0^2+vA^2\), and for spin \(\chi_2\) the lower bound increases by \((u-v)\Delta\). The three-\(p\) sector has two opposite-spin pairs and the spatial overlap \(T^2\). This gives
+\[
+ F\ge wA^2+2uB_0^2-2uAB_0T,\qquad
+ G\ge v(2+T^2+\sigma^2).
+\]
+If \(uAB_0\le vp\), then \(cp-2uAB_0\sigma>0\), excluding \(g\le0\). Otherwise \(1-\rho^2\le 2(1-\rho)\) for both moduli gives
+\[
+ F+pG-2uAB_0\sigma\ge wA^2+2uB_0^2+4vp-4uAB_0 .
+\]
+Equality requires \(T=\sigma=1\), and the transfer signs must both minimize the energy.
+
+\head{Two squares}
+In each class \(g\le0\) now implies \(g\ge J_*\), where
+\[
+ J_*=(d+\alpha)A^2+(d+\beta)B_0^2-2muAB_0+(c+kv+2d)p+\mu .
+\]
+Set \(X=\sqrt{x/(1-x)}\), \(Y=\sqrt{y/(1-y)}\). Since \(\sqrt{\mu(L-\mu)}=b\), expansion gives
+\begin{align}
+ (1+X^2)(1+Y^2)J_*={}&
+ \big(\sqrt{z+\alpha}\,Y-\sqrt{z+\beta}\,X\big)^2
+ +\big(\sqrt{L-\mu}\,XY-\sqrt\mu\big)^2.\label{e:squares}
+\end{align}
+It follows that \(g\ge0\) everywhere, with equality requiring \(x=x_*,y=y_*\). In particular \(0<x<y<1\). Averaging the supporting inequality gives the lower bound of \eqref{e:cost}.
+
+
+\section{Equality and stability}\label{s:stability}
+In R and C, equality in \eqref{e:defect} forces \(n=\ell_2=t_0=0\) and \(\chi_1\) along \(\ua\). Rephase the first two columns so their \(s\) spins are exactly \(\ua,\da\). The pair sign in \eqref{e:g} then gives \(\Om(b_1,b_2)=-1\), or \(b_1=J_0 b_2\). Hence
+\[
+  b_2=z_1\ua,\qquad b_1=\bar z_1\da,\qquad \eta=z_3\ua
+\]
+for unit spatial vectors \(z_1,z_3\). In R this argument uses real changes of basis and signs. The vectors \(z_1,z_3\) are real and perpendicular. In C one also has \(D'=I\), so the columns of \([z_1,\bar z_1,z_3]\) are unitary. The condition \(z_1^\top z_1=0\) gives two perpendicular real directions of equal length in its real and imaginary parts. The normal \(z_3\) can be made real by a phase. These are precisely the first two rows of Theorem~\ref{th:members}.
+
+In L the strict inequality \(x<y\) and \(u>v\) force \(\eta=f\chi_1\). The two minimizing signs are
+\[
+ \Rea\langle e_1',e_2'\rangle=-1,\qquad
+ \Rea((e_1')^\top e_2')=-1 .
+\]
+Thus \(e_1'=-e_2'=-\bar e_2'\). The vector \(z_0=e_2'\) is real, whereas the only remaining requirement on the unit vector \(f\) is \(f\perp z_0\). Conversely the three rows of the theorem give, in order,
+\[
+ (F,G)= (wB_0^2,3v),\qquad (wB_0^2,4v),\qquad
+          (wA^2+2uB_0^2-2uAB_0,4v),
+\]
+as follows directly from \eqref{e:sectors}--\eqref{e:swap3}. The pair sign is always \(-1\). For L, \(f\perp z_0\) also implies \(f^\top z_0=0\), so a complex \(f\) introduces no extra pair contraction. This verifies pointwise equality.
+
+Taking the real spin trace gives the \(p\) blocks in Theorem~\ref{th:members}. The \(s,p\) block vanishes identically in C and R. In L it is
+\[
+ \rho z_0^\top,\qquad
+ \rho=\sqrt{y_*(1-y_*)}-\sqrt{x_*(1-x_*)}>0
+\]
+because \(x_*+y_*=q<1\). It must vanish in the mean. The constructions in Section~\ref{s:proofcounts} give feasible mixtures. This proves Theorem~\ref{th:members}.
+
+\begin{proposition}[Quadratic stability]\label{pr:rigid}
+Let \(\OO_i\) be the set of projections described by row \(i\) in Theorem~\ref{th:members}. Locally uniformly in the invariant family, there exists \(c_0>0\) such that on each class
+\[
+          g(P)\ge c_0\dist_{\rm HS}(P,\OO_i)^2 .
+\]
+For a mixture with the actual finite-charge target at arbitrary \(D\) and physical cost within a fixed constant of its class optimum,
+\(\Ec\dist_{\rm HS}(P,\OO_i)^2=O(1/Z)\), using the reference sets.
+\end{proposition}
+
+\begin{proof}
+The three classes are compact, including the possible spin frames. The formulas defining the equality sets vary continuously. The strict regions used in \eqref{e:defect} and the strict collinear inequality \(uAB_0>vp\) apply throughout a neighborhood of the respective zero sets, by \eqref{e:region} and the equality analysis. Compactness on a smaller closed parameter neighborhood localizes all sufficiently small \(g\) there. Hence all lower estimates used at equality continue to hold there. In particular \(AB_0,p,\Delta\) have positive lower bounds. The two unsquared functions in \eqref{e:squares} have independent gradients at the zero because \(X/Y,XY\) are local coordinates. Thus \(x,y\) differ from their optimal values by \(O(\sqrt g)\).
+
+In R and C, \eqref{e:defect} controls \(n,\ell_2,t_0,|\langle\da,\chi_1\rangle|^2\) by \(O(g)\), and in C also \(\|D'-I\|_{\rm HS}^2=O(g)\). Adjust phases so \(\chi_1=\ua+O(\sqrt g),\chi_2=\da+O(\sqrt g)\). The exact identity
+\[
+ \|b_1-\omega J_0 b_2\|^2=2+2\Rea(\bar\omega\Om(b_1,b_2))
+\]
+and the two nonnegative defects \(1-\sigma,\ \sigma+\Rea(\bar\omega\Om)\) show that the left side is \(O(g)\). This recovers the three unit spatial factors up to \(O(\sqrt g)\). In R apply real Gram--Schmidt to the two nearly orthogonal directions. In C the matrix \(U_1=[z_1,\bar z_1,z_3]\) satisfies \(U_1U_1^*=I+O(\sqrt g)\), so also \(U_1^*U_1=I+O(\sqrt g)\) by singular values. Now the real and imaginary parts of \(z_1\) are within \(O(\sqrt g)\) of perpendicular vectors of length \(1/\sqrt2\), and \(z_3\) is within that distance of a phase times their real normal.
+
+In L, the cost difference forces the spin of \(\eta\) to be \(\chi_1\) and controls \(1-T\) and \(1-\sigma\) by \(O(g)\), since \(uAB_0-vp\) stays positive. The two phase defects then give
+\(\|e_1'+e_2'\|^2+\|e_1'+\bar e_2'\|^2=O(g)\).
+Normalize \(\Rea e_2'\), and project \(f\) onto its perpendicular plane and renormalize. These changes are \(O(\sqrt g)\). In each case the resulting projection lies in \(\OO_i\) within \(O(\sqrt g)\), proving the first assertion.
+
+For the second assertion the cost and the mean of \(q(P)\) differ from their reference evaluations by \(O(1/Z)\) in scaled units, using the input and \cite[Theorem 1]{det}. For clarity, the upper bound there follows by correcting the reference diagonal error with a mixture of weight \(O(1/Z)\). The reference target is uniformly interior in the polytope of diagonals \(0\le m_j\le2\), \(\sum m_j=3\), whose vertices are integral by varying any two fractional entries. Each vertex is attained by a real collinear determinant. The lower bound follows by averaging \eqref{e:g}. Thus \(\Ec g=O(1/Z)\), as required.
+\end{proof}
+
+\section{Proof of the support counts}\label{s:proofcounts}
+In C the requirement is \(\Ec ee^\top=D\), giving both bounds by rank and spectral decomposition. In R one member has a zero eigenvalue in its \(p\) block whereas \(B\ge(q/2)I\). If two suffice, a unit direction perpendicular to both \(e\)'s has \(B\) expectation at most \(q\). Thus \(\lambda_3\le q\) is necessary.
+
+For sufficiency when \(\lambda_3\le q\), take an eigenbasis ordered \(1,3,2\) and form
+\[
+ T_\pm=
+ \begin{pmatrix}
+ \lambda_1&0&\pm b_1'\\
+ 0&\lambda_3&\pm b_3'\\
+ \pm b_1'&\pm b_3'&\lambda_2
+ \end{pmatrix},\qquad
+ (b_j')^2=\frac{\lambda_j(1-\lambda_j)(\lambda_j-q)}
+                 {\lambda_j-\lambda_k}
+ \quad(\{j,k\}=\{1,3\}).
+\]
+Here \(1\ge\lambda_1\ge(1+q)/3>q\ge\lambda_3\). Both squares are nonnegative. The monic characteristic polynomial agrees with \(t(t-1)(t-q)\) in the first two coefficients by the trace and at \(t=\lambda_1,\lambda_3\) by construction. It is therefore identical. The two matrices are allowed R blocks and average to \(B\).
+
+For any \(B\) a three-member representation in R follows as well. The ordered eigenvalues lie in the polygon cut out by \(0\le t_j\le1\), \(\sum t_j=1+q\) before imposing any order. Its vertices are permutations of \((1,q,0)\), since at most one entry can be strictly between its endpoints. A triangulation of this polygon uses at most three vertices for any point, and each vertex supplies an R block in the fixed eigenbasis.
+
+In L one member cannot have zero mean \(z_0\). Two members force equal weights with opposite \(z_0\)'s. Both \(p\) blocks then have eigenvalue \(q\) on the same axis. Conversely, if \(Bz_0=qz_0\), take both signs and use the same \(f\) for both. On \(z_0^\perp\) the two eigenvalues \(a_1,a_2\) of \(B\) sum to one. In their real eigenbasis \(u_1,u_2\) choose \(f=\sqrt{a_1}u_1+\ii\sqrt{a_2}u_2\).
+
+It remains to construct three members when \(q\notin\sigma(B)\). Choose two eigenvalues on the same side of \(q\), and call their plane \(V\). Let the third eigenvalue be \(a_0\) with unit direction \(u_0\). For a unit \(z_0\in V\), let \(J_V\) be a quarter turn on \(V\) and set
+\[
+ f=\sqrt{a_0}u_0+\ii\sqrt{1-a_0}\,J_V z_0 .
+\]
+The block on \(V\) is \((1-a_0)I+(q-1+a_0)z_0z_0^\top\), with no cross term to \(u_0\). The two prescribed eigenvalues in \(V\) sum to \(1-a_0+q\) and lie strictly between \(q\) and \(1-a_0\). Thus we need a zero-mean \(z_0\) with second moment \(\diag(b',1-b')\) for some \(0<b'<1\) in the chosen plane basis. Use
+\begin{equation}\label{e:three}
+ (1,0),\quad(-b',\sqrt{1-b'^2}),\quad(-b',-\sqrt{1-b'^2})
+ \quad\text{with weights}\quad
+ \frac{b'}{1+b'},\quad\frac1{2(1+b')},\quad\frac1{2(1+b')}.
+\end{equation}
+Direct substitution gives both moments. This completes the abstract part of Theorem~\ref{th:counts}.
+
+
+\begin{corollary}[Exclusions at finite charge]\label{cr:finite}
+For a mixture as in Proposition~\ref{pr:rigid} with at most two members at an arbitrary finite-charge ground density, the following necessary conditions hold with reference \(q,B\):
+\[
+ {\rm C}:\ \lambda_{\min}(D)\le C'Z^{-1/2},\qquad
+ {\rm R}:\ \lambda_3\le q+C'Z^{-1/2},\qquad
+ {\rm L}:\ \dist(q,\sigma(B))\le C'Z^{-1/2}.
+\]
+\end{corollary}
+\begin{proof}
+Replace each of the two members by a nearest equality projection. The mean matrix error is \(O(Z^{-1/2})\) by Cauchy--Schwarz and the proposition. In C and R test a common perpendicular to the two \(e\)'s. In L the two unit directions \(z_0\) average to \(O(Z^{-1/2})\), since \(\rho>0\). The difference of the two weights is bounded by the length of that average. Hence the directions are opposite up to \(O(Z^{-1/2})\). Testing the first direction as an approximate \(q\) eigenvector of \(B\) proves the claim.
+\end{proof}
+
+\section{Finite spherical ions}
+For \(D=I_3/3\) the density is invariant under all spatial rotations. Rotate a kinetic minimizer and apply uniqueness of its real spin trace in \cite[Theorem 2]{spectrum}. This trace commutes with rotations. Its core, \(s\) and \(p\) clusters are separated by their limiting occupations \(2,2-q,(1+q)/3\). The real lines of the first two clusters are rotation invariant and hence radial, by continuity and connectedness of the rotation group. The \(p\) subspace is invariant as a whole.
+
+For precision, project a real Cartesian hydrogenic \(2p\) triple onto this subspace. Its orthogonal projection commutes with rotations. The projected triple is independent by convergence and its Gram matrix commutes with the standard rotations, hence is scalar. Dividing by the common norm gives an orthonormal triple transforming by the standard representation. This triple has a common radial factor times \(\omega_i\). Indeed the associated vector field \(U\) satisfies \(U(Rx)=R U(x)\) in \(L^2\) for every rotation \(R\). Convolve with a radial smooth approximate identity. The smoothed field is fixed at each nonzero \(x\) by all rotations about \(x\), hence is a scalar radial multiple of \(\omega\). This property is closed in \(L^2\). The real spin trace restricted to this triple is scalar as well. The projected axes coincide with the original odd directions up to signs by reflection symmetry.
+
+Consequently the actual target is exactly \eqref{e:target} with \(D=I_3/3\) and \(q_Z=2-(M_Z)_{ss}\). The actual coefficients are exactly \eqref{e:energies}. They converge to \eqref{e:ref} by the \(H^1\) convergence and Hardy's inequality. Hence \eqref{e:true}--\eqref{e:cost} compute the scaled second minima with \(q_Z\) and these coefficients for every sufficiently large finite \(Z\). All three diagonal \(p\) values equal \((1+q_Z)/3>q_Z\), which completes the spherical assertion of Theorem~\ref{th:counts}. Even real collinear members suffice here in number three. For example, take \(z_0\) successively at the vertices of an equilateral triangle of unit vectors in a plane, with equal weights. For each \(z_0\) take the real vector
+\[
+ f=\sqrt{(1+q_Z)/3}\,u_0+
+                 \sqrt{1-(1+q_Z)/3}\,J_V z_0
+\]
+with \(u_0\) normal to the plane. The additional mixed terms vanish in the mean by the zero first moment.
+
+\section{Checks and scope}\label{s:checks}
+The standalone script \texttt{check\_support.py} uses only the Python 3.10+ standard library. It builds the repulsion in the ten spin modes including the core by the rule for matrix elements between antisymmetrized triples with two core modes adjoined. Independently it builds \eqref{e:sectors} on eight active modes. The comparison covers all \(56^2\) entries at the hydrogenic data and in independent radial parameter directions. It also checks the strict margins of the proof, the scalar brackets, and the examples supplied in \texttt{support.csv}. The log states the arithmetic used. These checks test finite identities. The open neighborhood, continuum of directions and applicability of the prior spectral results are matters of proof.
+
+
+\head{Explicit parameter margin}
+For a reproducible sufficient neighborhood take absolute errors of at most \(10^{-6}\) in \emph{each} of \(a,h,h_3,u,v,q\) around \eqref{e:ref}. With this convention \(c\) may change by \(4\cdot10^{-6}\). The following are outward bounds for \(x_*+y_*-q\) at the two endpoints in Section~\ref{s:members}. Entries are multiplied by \(10^6\).
+\begin{center}
+\begin{tabular}{c|cc}
+\toprule
+ Class & Left endpoint & Right endpoint\\
+\midrule
+ C & \([102,168]\)&\([-177,-111]\)\\
+ R & \([109,172]\)&\([-174,-112]\)\\
+ L & \([82,218]\)&\([-212,-75]\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across the full root intervals, the middle expression in the first inequality of \eqref{e:region} is less than \(.06046\) in C and \(.06504\) in R. The final defect form has determinant above \(.4024\). All these margins follow by direct substitution of intervals throughout, including in the tilt test. The script uses integers in units of \(10^{-40}\), rounding each endpoint outwards and using integer square roots for positive radicals. Strict monotonicity and sixty reference bisections give the penalty enclosures in the log. This box is only a sufficient test and gives no estimate of \(Z_0\).
+
+\head{Matrix and support checks}
+For each pair of sorted five-mode determinants remove two modes on each side. Equal ordered spectator triples give the signed antisymmetrized two-particle integral with sign \((-1)^{i+j+k+l}\) for the removed positions \(i,j\) and \(k,l\). In the independent sector construction exchange spin slots and return the remaining triple to sorted order, dropping repetitions. Paired labels move with positive sign. Both constructions are linear in the ten integral inputs, so unit coordinate tests check the identity throughout the family. The reference integrals are those of \cite[Section 4]{pairs}.
+
+The support tests use \(q=543167/10^7\) inside the certified box, making the boundary cases exact rational examples. In addition to the six rows of the CSV file they check the two-member characteristic polynomials or the three-member moment identities whenever applicable for all triples of nonnegative multiples of \(1/120\) summing to one.
+
+\head{Scope}
+The numerical inputs at finite \(Z\) in the spherical formulas are the actual kinetic orbitals and occupations. This result supplies no explicit charge threshold and does not identify the physical interacting state with either constrained minimizer. At anisotropic finite-charge densities the common radial factor generally has no basis in the reduction. The finite exclusion conditions above remain necessary there. Their converses are not claimed.
+
+\begin{thebibliography}{3}
+\bibitem[S]{spectrum} J. Qiu, \emph{The occupied Kohn--Sham spectrum of five-electron atoms}, 28 December 2026, Theorems 1--2 and Section 9. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/spectrum}{Source, preprint and finite checks}.
+\bibitem[P]{pairs} J. Qiu, \emph{The successive pair density of five-electron atoms}, 28 December 2026, Sections 1--4 and 7. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/pairs}{Source, preprint and finite checks}.
+\bibitem[D]{det} J. Qiu, \emph{The exact determinant penalty}, 28 December 2026, Theorems 1--2 and Sections 5--19. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/determinants}{Source, preprint and finite checks}.
+\end{thebibliography}
+\end{document}
