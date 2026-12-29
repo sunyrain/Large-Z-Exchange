@@ -1,0 +1,765 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Occupied orbitals and the correlation constant of five-electron ions},pdfauthor={Jiangjie Qiu},
+pdfsubject={Five-electron atoms and constrained searches},
+pdfkeywords={Coulomb atom, Slater determinant, spin, constrained search},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Five-electron atoms\quad\textbar\quad Occupied orbitals and correlation}
+\fancyhead[R]{\small\color{muted}Working preprint for review}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 29 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1.5em}
+\setlength\parskip{2.2pt plus .6pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=6000
+\raggedbottom\linespread{1.055}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sg}{\mathrm{spin}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Om}{\Omega}
+\newcommand{\ua}{{\uparrow}}
+\newcommand{\da}{{\downarrow}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ws}{W_{\rm s}}
+\newcommand{\wc}{W_{\rm C}}
+\newcommand{\wreal}{W_{\rm R}}
+\newcommand{\wl}{W_{\rm L}}
+\newcommand{\Ec}{\mathbb E}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\noindent{\LARGE\bfseries\color{navy}Occupied orbitals and the correlation\\[2pt]constant of five-electron ions\par}
+\medskip
+\noindent{\large\color{teal}Orbital expansions to all fixed orders across the full ground term\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 29 December 2026\enspace\textbar\enspace Working preprint\par}
+\smallnote{Awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, verification and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\medskip
+
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\phys}{\mathrm{ph}}
+\newcommand{\act}{\mathrm{act}}
+\newcommand{\su}{\mathrm{s}}
+\newcommand{\co}{\mathrm c}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nuu}{\nu_*}
+\newcommand{\ta}{\tau_*}
+\newcommand{\dr}{\mathbf d}
+\newcommand{\vr}{\boldsymbol v}
+\newcommand{\ccr}{\mathfrak c}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Ocal}{\mathcal O}
+
+\noindent\textbf{Abstract.}
+Take the spin-summed density of any ground ensemble of a five-electron ion as its nuclear charge \(Z\) grows. We construct expansions to every fixed order in \(Z^{-1}\) of its occupied kinetic-minimizing orbitals and occupations, uniform through changes of rank of the density parameter. Each coefficient is found by a linear constrained problem at the hydrogen atom. No bound on the global norm of the finite-charge supporting potential is imposed. The constant term of the ensemble correlation energy is expressed by a hydrogenic quadratic form and a possible one-sided correction at a rank-one parameter. With physical error \(O(Z^{-1})\) the formula also describes the layer of width \(Z^{-1}\) near those parameters. A rational double-excitation calculation puts the limiting correlation energy strictly below \(-0.035\) hartree throughout the family.
+
+\section{The energy statement}\label{s:main}
+Use atomic units, a fixed point nucleus, nonrelativistic electrons and two spin states. Put \(\lambda=1/Z\), \(x_i=Zr_i\), and divide the physical Hamiltonian by \(Z^2\). This gives
+\begin{equation}\label{e:H}
+ H_\lambda=H_0+\lambda W,\qquad
+ H_0=\sum_{i=1}^5 h(i),\quad h=-\tfrac12\Delta-|x|^{-1},\quad
+ W=\sum_{i<j}|x_i-x_j|^{-1}.
+\end{equation}
+On the antisymmetric space write the ground energy as
+\begin{equation}\label{e:physical}
+ E(\lambda)=E_0+\lambda e_*+\lambda^2 e_2+O(\lambda^3),\qquad
+ E_0=-11/8,\qquad e_*=\frac{16493659-\sqrt{733174301809}}{6718464}.
+\end{equation}
+The coefficients here come from ordinary degenerate perturbation theory. Section~\ref{s:phys} specifies \(e_2\) by a reduced resolvent.
+
+Let \(n_\lambda\) be the scaled total spatial density of any physical ground ensemble. Write \(T_s[n_\lambda]\) for the minimum of the scaled kinetic energy over fixed-number ensembles with this density, and \(\ws[n_\lambda]\) for the minimum of \(W\) on that minimizing set. The real spatial spin trace is fixed there by \cite{spectrum}. We impose no separate spin constraint or determinant restriction. In physical units set
+\begin{align}
+ E_{\rm c}^Z
+ &=Z^2\left(E(\lambda)-T_s[n_\lambda]+\int\frac{n_\lambda(x)}{|x|}\dd x
+                         -\lambda\ws[n_\lambda]\right),\label{e:cor}\\
+ T_{\rm c}^Z&=Z^2(T_{\phys}-T_s[n_\lambda]),\qquad
+ E_{\rm x}^Z=Z\big(\ws[n_\lambda]-U[n_\lambda]\big),\notag\\
+ U[n]&=\tfrac12\Dcal(n,n),\qquad
+ \Dcal(n,m)=\iint\frac{n(x)m(y)}{|x-y|}\dd x\dd y .\notag
+\end{align}
+Here \(T_{\phys}\) denotes the kinetic expectation in the scaled interacting state. The same convention applies to \(W_{\phys}\). Thus \(E_{\rm c}^Z=T_{\rm c}^Z+Z(W_{\phys}-\ws)\).
+
+\head{Ground densities}
+For sufficiently large integer \(Z\), after rotation the full ground-term density family is indexed by
+\[
+ D=\diag(d_1,d_2,d_3),\qquad \dr=(d_1,d_2,d_3)\in\Delta_2
+   =\{\dr\ge0:\ \textstyle\sum_i d_i=1\}.
+\]
+This real parameter records the part relevant to the total spatial density, including for complex spin states. Use
+\[
+ c_5=-\frac{\sqrt2(\sqrt{733174301809}-809747)}{393660},
+ \qquad \gamma=\frac{c_5^2}{1+c_5^2},\qquad
+ c_{\rm p}=\frac{5144837}{2099520},\quad v=\frac{27}{2560}.
+\]
+Define
+\begin{align}
+ \nuu&=\tfrac12\left(\sqrt{(2(c_{\rm p}-e_*)+v)^2-8v^2}-v\right)
+              \simeq .12208555286,\label{e:nu}\\
+ B_Z(\dr)&=\big[\alpha_\parallel-Z(1-\gamma)(1-\max_i d_i)\big]_+ .
+ \label{e:layer}
+\end{align}
+Here \([s]_+=\max(s,0)\). The scalar \(\alpha_\parallel\) is an occupation derivative at a vertex and \(Q(\dr)\) below is the value of the first response problem, both defined in Section~\ref{s:orbit}. Neither requires finite-\(Z\) data.
+
+\begin{theorem}[Physical constants]\label{th:cor}
+Uniformly for \(\dr\in\Delta_2\),
+\begin{align}
+ T_{\rm c}^Z&=-e_2-Q(\dr)+O(Z^{-1}),\label{e:Tc}\\
+ E_{\rm c}^Z&= e_2+Q(\dr)-\nuu B_Z(\dr)+O(Z^{-1}),\label{e:Ec}\\
+ Z\ws[n_\lambda]&=Z e_*-2Q(\dr)+\nuu B_Z(\dr)+O(Z^{-1}).\label{e:Ws}
+\end{align}
+The function \(Q\) is symmetric, convex and real analytic on the simplex, with an analytic extension to a neighborhood in its affine plane. It satisfies
+\begin{equation}\label{e:bounds}
+  \frac{2e_*^2}{11}\ \le Q(1/3,1/3,1/3)\le Q(\dr)
+   \le Q(1,0,0)<-e_2-.035 .
+\end{equation}
+In particular \(T_{\rm c}^Z>.035\) and \(E_{\rm c}^Z<-.035\) for all sufficiently large \(Z\), without a threshold specified.
+\end{theorem}
+
+For fixed \(\dr\) away from the three vertices the correction \(B_Z\) vanishes eventually, even on the open edges of the simplex. At a vertex its value is \([\alpha_\parallel]_+\). No sign of this constant is assumed. The formula also covers sequences approaching the vertices. The exchange consequence, for \(n_\lambda=n_0+\lambda n_1+O(\lambda^2)\) as below, is
+\begin{equation}\label{e:Ex}
+ E_{\rm x}^Z=Z(e_*-U[n_0])-2Q(\dr)-\Dcal(n_0,n_1)
+                      +\nuu B_Z(\dr)+O(Z^{-1}).
+\end{equation}
+
+\head{Context}
+Whittingham and Burke \cite{wb} study coordinate and potential scaling for atoms with a nondegenerate limiting state. Kaplan et al.\ \cite[Appendix A]{kaplan} discuss the absence of a linear correlation term for a pure-state prescription at fixed particle number. Here the limiting hydrogenic ground space has dimension 56. We use successive ensemble searches at the varying physical density. The spectral input and a bounded physical correlation estimate are from \cite{spectrum}, and the finite-pair expansion, including the one-sided slope \(\nuu\), is from \cite{pairs}. The orbital expansion, elimination of the finite-charge inputs and the strict quantitative bound are developed below. The argument keeps the electron number fixed at five.
+
+
+\section{The orbital expansion}\label{s:orbit}
+Use the spatial index set \(I=\{\co,\su,1,2,3\}\). The real normalized ground and second-shell hydrogen orbitals of charge one will be denoted by
+\(\phi_{\co}=1s,\ \phi_{\su}=2s,\ \phi_i=2p_i\) in Cartesian axes. Write \(\epsilon_{\co}=-1/2,\ \epsilon_j=-1/8\) for \(j\ne\co\). Define
+\begin{align}
+ m_{\co}=2,\qquad m_{\su}=2-2\gamma,\qquad
+ m_i&=\gamma+(1-\gamma)d_i,\qquad
+ (v_0)_j=\sqrt{m_j}\phi_j,\label{e:m}\\
+ n_0=|v_0|^2,\qquad \rho=|v_0|,\qquad
+ U_0&=v_0/\rho,\qquad
+ \cA=\diag(h-\epsilon_j)_{j\in I}.\notag
+\end{align}
+In particular all active \(m_j\) stay strictly inside \((0,2)\) with a uniform margin, including at the vertices. The value one is interior here. Its role in \eqref{e:layer} arises in the subsequent repulsion minimization.
+
+\head{Input from the occupied spectrum}
+By \cite[Theorems 1--2 and Sections 8--9]{spectrum}, every kinetic minimizer has the same real spin-traced spatial matrix
+\(\sum_j m_{j,\lambda}|u_{j,\lambda}\rangle\langle u_{j,\lambda}|\).
+There is an orthonormal real choice with the same coordinate parities as \(\phi_j\). The core and \(s\) are even, and \(u_{i,\lambda}\) is odd just in coordinate \(i\). Choose signs by positive overlap with the reference functions. Then \(m_{\co,\lambda}=2\) and uniformly
+\begin{equation}\label{e:input}
+ m_{j,\lambda}=m_j+O(\lambda),\qquad
+ u_{j,\lambda}=\phi_j+O_{H^1(\R^3)}(\lambda).
+\end{equation}
+In the gauge of fractional energy zero the common scalar operator has eigenvalue \(-3/8+O(\lambda)\) on the core and zero on the other four orbitals. We will use its local \(H^2\) orbital bounds only for a local potential conclusion. The principal estimates require no global potential norm bound.
+
+\head{A fixed form}
+Work with real five-component columns of the indicated parities. Write
+\[
+ v_{\lambda,j}=\sqrt{m_{j,\lambda}}\,u_{j,\lambda},\quad
+ \cQ(z)=\ip{z}{\cA z},\quad
+ Gz=(z_{\co},0,0,0,0),\quad Jz=(z_{\su},z_{\co},0,0,0).
+\]
+The pairing in the form is the spatial integral summed over the five components. Put \(\ell_G(z)=\ip{Gv_0}{z}\), \(\ell_J(z)=\ip{Jv_0}{z}\). The first coefficient \(w\) is the unique minimizer
+\begin{equation}\label{e:min}
+ Q(\dr)=\min\left\{\cQ(z):\ z\in H^1,\quad
+      2v_0\cdot z=n_1,\quad \ell_G(z)=\ell_J(z)=0\right\},
+ \qquad w=\arg\min .
+\end{equation}
+The dot product in the middle constraint is pointwise. Section~\ref{s:phys} specifies \(n_1\) directly from \eqref{e:H}. Set
+\begin{equation}\label{e:derivs}
+ \alpha_j(\dr)=2\ip{(v_0)_j}{w_j},\qquad
+ u_j^{(1)}=\frac{w_j}{\sqrt{m_j}}-\frac{\alpha_j}{2m_j}\phi_j,
+ \qquad \alpha_\parallel=\alpha_1(1,0,0).
+\end{equation}
+Permutation symmetry gives the same \(\alpha_\parallel\) at either other vertex with its own distinguished \(p\) index.
+
+\begin{theorem}[Uniform occupied expansions]\label{th:orbit}
+For each fixed \(N\ge1\) there exist coefficients \(v_k(\dr)\) with \(v_1=w\), real analytic in \(\dr\) in a neighborhood of the closed simplex, such that
+\begin{equation}\label{e:mainexp}
+ \left\|v_\lambda-\sum_{k=0}^N\lambda^k v_k(\dr)\right\|_{H^1(\R^3)}
+                       \le C_N\lambda^{N+1}.
+\end{equation}
+For every \(a<1/2,\ a\ge0\), the coefficient maps are analytic with values in the space with norm \(\|e^{a\langle x\rangle}\,\cdot\,\|_{H^2}\), where \(\langle x\rangle=(1+|x|^2)^{1/2}\). Individual occupations and normalized orbitals have expansions to the same fixed orders in \(\R\) and \(H^1\) respectively. Their first coefficients are given in \eqref{e:derivs}. The normalized orbitals also have expansions in \(H^2\) on each fixed ball, and the scalar potential in the fractional gauge has one in local \(L^2\).
+\end{theorem}
+
+All constants in the remainder estimates are uniform in the ordered or unordered entries of \(\dr\). At repeated eigenvalues the axes can be chosen arbitrarily inside the corresponding eigenspace. Estimates in other coordinate systems follow by a common rotation. No convergence of the series in \(N\), or global norm expansion of the potential, is asserted.
+
+\head{Proof strategy}
+We build coefficients in a weighted linear system. A cutoff at a radius proportional to \(\log(1/\lambda)\) makes their finite sums into competitors satisfying the exact density. Two rotations between the core and \(s\) components correct the remaining scalar constraints. A constrained form estimate compares the actual minimizer with these competitors to the full claimed order. The coefficient for repulsion then simplifies by testing the first multiplier against the interacting density derivative.
+
+
+\section{The interacting coefficients and their tails}\label{s:phys}
+Let \(\Pi\) project onto the \(56\)-dimensional lowest space of \(H_0\), with two \(1s\) spins and any three of the eight second-shell modes. The lowest eigenvalue of \(\Pi W\Pi\) on its range is \(e_*\), with one isolated \({}^2P^{\rm o}\) term of multiplicity six \cite{fg,pairs}. Fix the spin projection \(+1/2\). In the sector with orbital angular momentum component zero along axis \(i\), the lowest line is spanned by \(\Phi_i\), the state with both core spins, \(p_i\ua\) and an active pair. In the ordered pair labels \(s,p_j,p_k\) with \(\{i,j,k\}=\{1,2,3\}\), its coefficients are
+\begin{equation}\label{e:pair}
+       f_i=(\sqrt{1-\gamma},-\sqrt{\gamma/2},-\sqrt{\gamma/2}).
+\end{equation}
+In each basis element the pair precedes the single mode. We use real spatial orbitals and these common signs. The physical density is the weighted sum of the three corresponding interacting densities with weights \(d_i\), after choosing principal axes \cite{spectrum,pairs}. This use of three representatives requires only equality of total spatial densities.
+
+\head{An analytic line}
+In each indicated sector the physical branch \(\Psi_i(\lambda)\) from \(\Phi_i\) can be chosen real, normalized and analytic in \(H^2\) near zero. To see this, Coulomb multiplication maps \(H^1\) to \(L^2\) by Hardy's inequality. Thus the graph norm of \(H_0\) is equivalent to \(H^2\) and the resolvent on a fixed small circle around \(E_0\) has a convergent Neumann expansion from \(L^2\) to \(H^2\) for small \(\lambda\). Project the original lowest basis by the contour projection and normalize by the inverse square root of its Gram matrix. In these analytic coordinates the finite matrix, after subtracting \(E_0\) and dividing by \(\lambda\), has limit the compression of \(W\). Its lowest eigenvalue is simple in the chosen sector. A second contour projection and normalization give the selected line. One may restrict throughout to total orbital angular momentum one with zero component along \(i\), odd parity and the stated spin. Rotation identifies the three branches. For small positive \(\lambda\) they belong to the ground term by the gap at first order.
+
+Write \(\Psi_i(\lambda)=\Phi_i+\lambda\dot\Psi_i+\cdots\), choosing \(\ip{\Phi_i}{\dot\Psi_i}=0\). Define \(B=H_0-E_0\), and \(B_\perp^{-1}\) on \((1-\Pi)L^2\). Then
+\begin{align}
+ B\dot\Psi_i&=-(W-e_*)\Phi_i,\notag\\
+ e_2&=-\ip{(1-\Pi)W\Phi_i}{B_\perp^{-1}(1-\Pi)W\Phi_i}
+        =-\ip{\dot\Psi_i}{B\dot\Psi_i} .\label{e:e2}
+\end{align}
+The component of \(\dot\Psi_i\) inside \(\operatorname{ran}\Pi\) is determined by the analytic branch. Explicitly, within the chosen sector and perpendicular to \(\Phi_i\), solve
+\[
+ \Pi(W-e_*)\Pi\dot\Psi_i=-\Pi(W-e_*)(1-\Pi)\dot\Psi_i
+\]
+after projecting the right side perpendicular to \(\Phi_i\). This component must be included in the density derivative. With \(\langle\,\cdot\,,\,\cdot\,\rangle_x\) denoting the inner product over all spins and the other four positions at the first position \(x\),
+\begin{equation}\label{e:n1}
+ n_\lambda(x)=5\sum_i d_i\|\Psi_i(\lambda)\|_x^2,\qquad
+ n_1(x)=10\sum_i d_i\Rea\ip{\Phi_i}{\dot\Psi_i}_x .
+\end{equation}
+
+\begin{lemma}[Weighted physical data]\label{le:phys}
+For each fixed \(N\) and \(0\le a<1/2\) the Taylor expansion of each branch through order \(N\) has error \(O(\lambda^{N+1})\) in \(H^2\) after multiplication by \(e^{a\langle x_1\rangle}\). Consequently for \(0\le b<1\) the expansion of \(n_\lambda\) has the same error in the norm \(\|e^{b\langle x\rangle}\,\cdot\,\|_{H^2(\R^3)}\). All density coefficients are affine in \(\dr\). The functions \(\rho_\lambda=\sqrt{n_\lambda}\) are uniformly bounded in weighted \(H^1\) with exponent \(a\).
+\end{lemma}
+\begin{proof}
+For a function \(f\) antisymmetric in the last four electrons let
+\((H_\lambda-E(\lambda))f=F\). The last four hydrogen Hamiltonians have bottom \(-5/4\) there. Since \(W\ge0\), for \(\lambda\ge0\) the effective difference in the exterior of the first coordinate is bounded below by
+\[
+  -5/4-E(\lambda)-1/|x_1|=1/8+O(\lambda)-1/|x_1| .
+\]
+Use smooth bounded weights \(w_R=e^{a\theta_R(\langle x_1\rangle)}\) with \(\theta_R(t)=t\) up to \(R\), constant from \(R+2\) on, \(0\le\theta_R'\le1\), \(|\theta_R''|\le C\). For the form one has
+\[
+ \ip{w_R f}{(H_\lambda-E(\lambda))w_R f}
+ =\Rea\ip{w_R f}{w_R F}+\tfrac12\|(\nabla w_R)f\|_2^2.
+\]
+The weight leaves the last four particles antisymmetric, which is all that is needed for the lower bound. Outside a fixed ball the displayed difference exceeds \(a^2/2\) by a positive margin for small \(\lambda\). Inside, the weight is bounded and the nuclear singularity costs \(O(\|f\|_{H^1}^2)\) by Hardy's inequality. Thus \(\|w_R f\|_2\le C_a(\|f\|_{H^2}+\|e^{a\langle x_1\rangle}F\|_2)\). The uniform graph bound for \(H_\lambda\) applied to \(w_R f\) upgrades this to \(H^2\). Indeed the commutator terms are bounded by \(C_a\|w_R f\|_{H^1}\), absorbed by interpolation. Let \(R\) tend to infinity.
+
+Apply the estimate first at \(\lambda=0\) recursively to the Taylor coefficients. Their sources are lower coefficients and \(W\) acting on them, controlled with the same weight by Hardy's inequality. The remainder solves the finite-\(\lambda\) equation with weighted source \(O(\lambda^{N+1})\) by the Taylor identities. Its unweighted \(H^2\) norm has this order by analyticity. This proves the first assertion. In the first position, \(H^2\) with Hilbert-valued functions embeds in \(L^\infty\) and has first derivatives in \(L^4\). Bilinear inner products therefore map two such spaces to scalar \(H^2\). Split the density weight equally between the factors in \eqref{e:n1}. Finally \(\rho_\lambda\) is the Hilbert norm of the vector of weighted representatives with coefficients \(\sqrt{5d_i}\), so its \(H^1\) estimate follows by the norm gradient inequality.
+\end{proof}
+
+
+\section{Coercivity with the constraints}\label{s:coerce}
+An admissible column \(v\) here has the five specified parities, is real and satisfies
+\begin{equation}\label{e:admiss}
+ |v|^2=n_\lambda,\qquad
+ \|v_{\co}\|_2^2=2,\qquad \ip{v_{\co}}{v_{\su}}=0,\qquad
+       0<\|v_j\|_2^2<2\quad(j\ne\co).
+\end{equation}
+The other orthogonality conditions hold by parity. Divide each component by its norm to obtain orthonormal orbitals. The squared norms are spin-summed occupations with sum five. Putting half of each into each spin gives a vector in \([0,1]^{10}\) of sum five. The vertices of this polytope have integral entries, by varying two fractional entries, so these data are realized by a fixed-number mixture. Thus every such column gives a competitor for the first search. The actual \(v_\lambda\) minimizes \(\cQ\) on these columns. Indeed on \eqref{e:admiss},
+\begin{equation}\label{e:kinform}
+ \cQ(v)=\frac12\sum_j\|\nabla v_j\|_2^2-\int\frac{n_\lambda}{|x|}-E_0 .
+\end{equation}
+
+\begin{lemma}[Form control]\label{le:coerc}
+For all real columns \(z\in H^1\) of the specified parities and uniformly in \(\dr\),
+\begin{equation}\label{e:coerc}
+ \cQ(z)\ge c_0\|z\|_{H^1}^2-
+ C_0\left(|\ell_G(z)|^2+|\ell_J(z)|^2+\|v_0\cdot z\|_1^2\right)
+\end{equation}
+for some \(c_0>0\). On just the two scalar constraints \(\ell_G(z)=\ell_J(z)=0\) the form is nonnegative.
+\end{lemma}
+\begin{proof}
+Separate the five hydrogen orbitals and their orthogonal complement in each component. By parity the possible low components are
+\[
+ z_{\co}=a_{\co}\phi_{\co}+b\phi_{\su}+z_{\co}^{\perp},\qquad
+ z_{\su}=b'\phi_{\co}+a_{\su}\phi_{\su}+z_{\su}^{\perp},\qquad
+ z_i=a_i\phi_i+z_i^\perp .
+\]
+The upper complement has a uniform positive gap since the next eigenvalue is \(-1/18\). Its form controls \(H^1\) by the infinitesimal form bound for \(1/|x|\). The low form is \((3/8)(b^2-(b')^2)\). The constraints are
+\[
+ \ell_G(z)=\sqrt{2}a_{\co},\qquad
+ \ell_J(z)=\sqrt{m_{\su}}\,b+\sqrt2\,b'.
+\]
+With \(\ell_J=0\) the low form is \((3/8)\gamma b^2\). In general completing a square bounds it below by \(c'(b^2+(b')^2)-C'|\ell_J|^2\). The remaining four coefficients are controlled by the \(L^1\) norm of \(\sum_{j\ne\co}\sqrt{m_j}\,a_j\phi_j^2\), uniformly since all \(m_j\) stay positive and the squares are independent. To see independence evaluate their continuous combination at the origin and then on each coordinate axis. Subtract the other components from \(v_0\cdot z\) and use Cauchy--Schwarz to bound this norm. Combining the estimates proves \eqref{e:coerc}.
+\end{proof}
+
+We use two fixed radial compactly supported smooth functions \(\theta_1,\theta_2\). They can be chosen so the two tangent columns
+\begin{equation}\label{e:rot}
+ Z_i=\theta_i\,(-(v_0)_{\su},(v_0)_{\co},0,0,0),\qquad i=1,2 ,
+\end{equation}
+have an invertible matrix of \((\ell_G,\ell_J)\). Indeed their two moment densities are
+\(-(v_0)_{\co}(v_0)_{\su}\) and \((v_0)_{\co}^2-(v_0)_{\su}^2\). These are independent by the \(2s\) node at radius two and positivity of \(1s\). Take narrow bumps near the node and a radius with nonzero product. The matrix is independent of \(\dr\). Also \(v_0\cdot Z_i=0\) pointwise.
+
+
+\section{The common linear problem}\label{s:linear}
+For \(a\ge0\) let \(X_a,Y_a\) denote the spaces with norms
+\[
+          \|f\|_{X_a}=\|e^{a\langle x\rangle}f\|_{H^2},\qquad
+          \|f\|_{Y_a}=\|e^{a\langle x\rangle}f\|_2 .
+\]
+For tuples we use the component sum norm, equivalent to its Hilbert version. Scalar data below are even in every coordinate. The explicit hydrogen functions give, uniformly in \(\dr\),
+\begin{align}
+ c'\langle x\rangle e^{-|x|/2}\le\rho(x)&\le C'\langle x\rangle e^{-|x|/2},\notag\\
+ |\nabla\rho|/\rho+|\nabla U_0|&\le C',\qquad
+ |\nabla^2\rho|/\rho+|\nabla^2 U_0|\le C'(1+|x|^{-1}).\label{e:rho}
+\end{align}
+For the lower bound use \(1s\) on compact sets and \(2s\) outside a ball. The derivative bounds follow by differentiating their exponential and linear factors and using the lower bound. In particular \(U_0\) is a multiplier on each \(X_a\), using local boundedness of \(H^2\) functions at the integrable square of the singularity. For any \(a<1/2\) choose \(b<1/2\) with \(2b>a+1/2\). The following maps are bounded:
+\begin{equation}\label{e:products}
+  X_b\times X_b\longrightarrow X_a,\qquad
+  Y_b\times X_b\longrightarrow Y_a,\qquad
+                      (f,g)\longmapsto fg/\rho .
+\end{equation}
+Indeed \(e^{(a-2b)\langle x\rangle}/\rho\) has the same multiplier bounds, and \(H^2(\R^3)\) is an algebra. Similarly division by \(\rho\) maps \(X_{2b}\) into \(X_a\).
+
+\begin{lemma}[Linear inversion]\label{le:linear}
+For \(0\le a<1/2\), any tuple \(F\in Y_a\) of the prescribed parities, scalar \(f\in X_a\) and numbers \(g_1,g_2\), the system
+\begin{align}
+ \cA z&=F+\psi U_0+\kappa Gv_0+\eta Jv_0,\notag\\
+ U_0\cdot z&=f,\qquad \ell_G(z)=g_1,\qquad\ell_J(z)=g_2\label{e:system}
+\end{align}
+has a unique solution \(z\in X_a,\ \psi\in Y_a,\ \kappa,\eta\in\R\). Its inverse operator is uniformly bounded and depends real analytically on \(\dr\) near the closed simplex.
+\end{lemma}
+\begin{proof}
+Start with \(fU_0\) and adjust the two moments using \eqref{e:rot}. On the homogeneous closed space in \(H^1\), \eqref{e:coerc} gives a uniformly coercive continuous form. Solve for \(z\) on the affine space, with
+\(\ip{\cA z-F}{y}=0\) for every homogeneous test \(y\), by the Hilbert space representation theorem for coercive forms. The \(H^1\) bound is uniform. Testing with the two \(Z_i\) determines bounded \(\kappa,\eta\) so that
+\[
+ \ip{\cA z-F-\kappa Gv_0-\eta Jv_0}{y}=0
+                       \quad\text{whenever } U_0\cdot y=0 .
+\]
+This is because every such test can be adjusted linearly into the homogeneous space by the same two columns. For an arbitrary test decompose it into its tangential and normal parts using \(U_0\). This gives the normal multiplier \(\psi\) distributionally. Testing within the specified parities suffices since projection onto those parities preserves the data in the equations.
+
+\head{Weighted estimates}
+Set \(z_t=z-fU_0\) and \(F_t=F+\kappa Gv_0+\eta Jv_0-\cA(fU_0)\in Y_a\). The tuple \(w_R^2 z_t\) is tangential for the weights used in Lemma~\ref{le:phys}, now in one spatial variable. Thus
+\[
+ \cQ(w_R z_t)-\tfrac12\|(\nabla w_R)z_t\|_2^2
+                  =\ip{w_R F_t}{w_R z_t}.
+\]
+In the exterior each diagonal potential in \(\cA\) is at least \(1/8-1/|x|\), which exceeds \(a^2/2\) by a fixed positive margin far enough out. Inside a fixed ball Hardy's inequality and the unweighted \(H^1\) bound suffice. We obtain a uniform \(H^1\) bound on \(w_R z_t\), hence the weighted \(H^1\) estimate on \(z\).
+
+Taking the normal component of the first equation gives
+\begin{align}
+ \psi={}&-\tfrac12\Delta f+\nabla U_0:\nabla z
+   +\tfrac12(\Delta U_0)\cdot z-\frac{f}{|x|}
+   -\sum_j\epsilon_j (U_0)_j z_j\notag\\
+ &\qquad-U_0\cdot(F+\kappa Gv_0+\eta Jv_0).\label{e:normal}
+\end{align}
+Here the colon denotes the sum over all spatial and column indices. Each term belongs to \(Y_a\), by \eqref{e:rho} and Hardy's inequality. It follows that \(\Delta z\in Y_a\), and applying the ordinary \(L^2\) Laplacian estimate after multiplying by the smooth exponential weight gives \(z\in X_a\). This proves surjectivity and the bounded estimates. Uniqueness follows from coercivity, the two tests and the normal component in that order.
+
+\head{Dependence on the density parameter}
+The forward map in \eqref{e:system} is analytic in the bounded-operator norm on the indicated spaces. For a direct verification at a base parameter, \(m_j\) are positive affine functions there, and a change of \(\rho^2\) divided by its base value is a linear combination of \(\phi_i^2/\rho_{\rm base}^2\). These functions are bounded with bounded first derivatives and second derivatives bounded by \(C'(1+1/|x|)\). This is a multiplier algebra with the corresponding weighted supremum bounds by the product rule. The binomial expansions for the square root and its inverse converge in this algebra near zero change. This proves the claim for \(U_0\) and for the weighted reciprocal appearing in \eqref{e:products}. The inverse is analytic by a local Neumann series, including in open neighborhoods of boundary points. Compactness gives the uniform bounds.
+\end{proof}
+
+
+\section{Recursive coefficients}\label{s:coeff}
+The physical coefficients \(n_k\) are from Lemma~\ref{le:phys}. For \(k\ge1\), define recursively \(v_k,\psi_k,\kappa_k,\eta_k\) as the solution of \eqref{e:system} with data
+\begin{align}
+ F_k&=\sum_{j=1}^{k-1}
+ \left(\frac{\psi_j}{\rho}v_{k-j}
+                   +\kappa_j Gv_{k-j}+\eta_j Jv_{k-j}\right),\notag\\
+ f_k&=\frac{1}{2\rho}\left(n_k-\sum_{j=1}^{k-1}v_j\cdot v_{k-j}\right),
+ \qquad
+ g_{L,k}=-\tfrac12\sum_{j=1}^{k-1}\ip{Lv_j}{v_{k-j}},
+                       \quad L=G,J .\label{e:rec}
+\end{align}
+The column subscript \(k\) here denotes the order. We use \((v_k)_j\) for a spatial component. The two scalar right sides correspond to \(g_1,g_2\) respectively. At first order \(F_1=0\) and the scalar right sides vanish. Lemma~\ref{le:linear} and coercivity therefore give exactly the minimum in \eqref{e:min} and its uniqueness.
+
+By \eqref{e:products}, Lemma~\ref{le:linear} and induction, all coefficients have the stated weighted regularity and analytic dependence at every fixed order and exponent \(a<1/2\). For each step use lower-order data at a slightly larger admissible exponent. This needs only finitely many such choices at any fixed order.
+
+For formal series \(V=\sum_{k\ge0}\lambda^k v_k\), \(b=\sum_{k\ge1}\lambda^k\psi_k/\rho\), \(k_G=\sum_{k\ge1}\lambda^k\kappa_k\), \(k_J=\sum_{k\ge1}\lambda^k\eta_k\), the identities are
+\begin{align}
+  \cA V&=b V+k_G GV+k_J JV,\notag\\
+  |V|^2&=\sum_{k\ge0}\lambda^k n_k,\qquad
+  \ip{GV}{V}=2,\qquad \ip{JV}{V}=0 .\label{e:formal}
+\end{align}
+All scalar products at fixed order are legitimate by the weighted bounds. In fact \(k_J=0\). Pair the first identity with the column \((-V_{\su},V_{\co},0,0,0)\). The left side vanishes by symmetry of \(h\) and orthogonality of the two components. On the right the only remaining term is \(k_J(\|V_{\co}\|^2-\|V_{\su}\|^2)\). Its factor has nonzero constant term \(2\gamma\). Thus each \(\eta_j\) vanishes.
+
+For later use put \(b_1=\psi_1/\rho\). Equations \eqref{e:derivs} and \eqref{e:formal} give
+\begin{align}
+ (h-\epsilon_j)u_j^{(1)}
+   &=(b_1+\kappa_1\mathbf1_{\{j=\co\}})\phi_j,\label{e:first}\\
+ \int b_1\phi_j^2&=0\quad (j\ne\co),\qquad
+             \int b_1\phi_{\co}^2=-\kappa_1 .\label{e:firstortho}
+\end{align}
+The first-order normalized orbitals satisfy
+\(\ip{\phi_i}{u_j^{(1)}}+\ip{u_i^{(1)}}{\phi_j}=0\)
+by the formal norm and cross constraints and parity. The multiplier \(b_1\) satisfies \(e^{-a\langle x\rangle}b_1\in L^2\) for every \(a>0\), not necessarily \(b_1\in L^2\).
+
+\section{An exact-density comparison column}\label{s:comparison}
+Fix \(N\ge1\), and put \(P=\sum_{k=0}^N\lambda^k v_k\). We now convert the formal comparison into an exactly feasible one. This step is needed even though \(P\) satisfies the density constraint to high order on fixed balls.
+
+\begin{lemma}[Feasible approximation]\label{le:approx}
+There is an admissible \(v^\circ\) as in \eqref{e:admiss} with
+\begin{equation}\label{e:approx}
+ \|e^{\langle x\rangle/8}(v^\circ-P)\|_{H^1}\le C_N\lambda^{N+1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(R=8(N+1)\log(1/\lambda)\), and choose a smooth radial \(\chi_R\) equal to one up to \(R\), zero from \(R+1\) on, between zero and one, with uniformly bounded first two derivatives. Set
+\[
+ \widetilde P=v_0+\chi_R(P-v_0),\qquad
+ V^\circ=\rho_\lambda \widetilde P/|\widetilde P| .
+\]
+On \(|x|\le R+1\), both \(|\widetilde P|\) and \(\rho_\lambda\) are between \(\rho/2\) and \(2\rho\) for all small \(\lambda\). Indeed \(P-v_0=O_{X_a}(\lambda)\) for each \(a<1/2\), and \(n_\lambda-n_0=O_{X_b}(\lambda)\) for each \(b<1\). Sobolev embedding and \eqref{e:rho} bound the respective relative errors by \(C\lambda e^{\omega\langle x\rangle}\) for any \(\omega>0\), taking \(a,b\) close enough to their endpoints. Choose \(8(N+1)\omega<1/2\). Beyond \(R+1\) the normalized direction is simply \(U_0\).
+
+
+Inside \(|x|\le R\) put \(D_N=n_\lambda-|P|^2\). By \eqref{e:formal}, products of two lower coefficients and Lemma~\ref{le:phys},
+\(\|D_N\|_{X_{7/8}}\le C_N\lambda^{N+1}\).
+Here \(\widetilde P=P\). Differentiate \(P(\sqrt{1+D_N/|P|^2}-1)\) to obtain
+\[
+ |V^\circ-P|\le C|D_N|/\rho,\qquad
+ |\nabla(V^\circ-P)|\le C\left(|\nabla D_N|/\rho+
+                      |D_N||\nabla P|/\rho^2\right).
+\]
+The weighted \(H^1\) error on this region is \(O(\lambda^{N+1})\) by \eqref{e:rho}, \(H^2\) embedding for the weighted \(D_N\) and the bound on \(\|P\|_{X_{3/8}}\). For example the exponent multiplying \(|\nabla P|\) in the last product is at most \(1/8+1-7/8=1/4\).
+
+On the shell \(R\le |x|\le R+1\) we have
+\[
+ |\nabla V^\circ|\le |\nabla\rho_\lambda|+
+                   C|\nabla\widetilde P|
+\]
+because \(\rho_\lambda/|\widetilde P|\) is bounded there. Beyond this shell use \(V^\circ=\rho_\lambda U_0\) and \eqref{e:rho}. The \(H^1\) norms weighted by exponent \(1/8\) on the entire region \(|x|\ge R\) are \(O(e^{-R/4})\) for \(V^\circ\) and \(P\), using the bounds at exponent \(3/8\) in Lemma~\ref{le:phys} and for the coefficients. This proves \eqref{e:approx} with \(V^\circ\) in place of \(v^\circ\).
+
+By \eqref{e:formal} the two scalar constraints of \(V^\circ\) have errors \(O(\lambda^{N+1})\). Apply a pointwise plane rotation of its core and \(s\) components through angle \(t_1\theta_1+t_2\theta_2\), using the functions of \eqref{e:rot}. The derivative at zero of the two constraints, taken as \((\ip{Gv}{v}/2,\ip{Jv}{v}/2)\), differs by \(O(\lambda)\) from the invertible matrix there. The second derivatives are bounded uniformly. The quantitative inverse function theorem gives \(t_1,t_2=O(\lambda^{N+1})\) making the constraints exact. This preserves the pointwise density and parities. The changes are compactly supported with the same \(H^1\) order. All active squared norms remain in \((0,2)\) by \eqref{e:m}. This gives \(v^\circ\).
+\end{proof}
+
+\section{Control of the actual remainder}\label{s:remainder}
+Let \(b^{[N]},k_G^{[N]}\) be the truncated positive-order series in \eqref{e:formal}. We have
+\begin{equation}\label{e:stat}
+ \cA v^\circ=b^{[N]}v^\circ+k_G^{[N]}Gv^\circ
+                       +O_{H^{-1}}(\lambda^{N+1}).
+\end{equation}
+Indeed the truncated identity for \(P\) has residual \(O_{L^2}(\lambda^{N+1})\) by \eqref{e:products}. Use \eqref{e:approx} and boundedness of \(\cA:H^1\to H^{-1}\). The multiplier times the difference has the required bound since
+\begin{equation}\label{e:smallmult}
+ \|e^{-\omega\langle x\rangle}b^{[N]}\|_2\le C_{N,\omega}\lambda
+                    \qquad(\omega>0).
+\end{equation}
+In this product one can take \(\omega=1/8\), testing with an \(H^1\) function and using the exponents \(2,4,4\).
+
+Put \(d=v_\lambda-v^\circ\), a five-component function distinct from the parameter \(\dr\). Since both columns satisfy the same constraints,
+\[
+ v^\circ\cdot d=-|d|^2/2,\qquad
+ \ip{Lv^\circ}{d}=-\ip{Ld}{d}/2\quad(L=G,J).
+\]
+Moreover \(\|v_\lambda-v_0\|_{H^1}+\|v^\circ-v_0\|_{H^1}=O(\lambda)\) by \eqref{e:input} and Lemma~\ref{le:approx}. Consequently
+\[
+    |\ell_G(d)|+|\ell_J(d)|+\|v_0\cdot d\|_1
+                                  \le C\lambda\|d\|_2 .
+\]
+For example \(v_0\cdot d=(v_0-(v_\lambda+v^\circ)/2)\cdot d\). By Lemma~\ref{le:coerc},
+\(\cQ(d)\ge (c_0/2)\|d\|_{H^1}^2\)
+for all sufficiently small \(\lambda\). Minimality in \eqref{e:kinform} and \eqref{e:stat} now give
+\begin{align}
+ (c_0/2)\|d\|_{H^1}^2
+ &\le -2\ip{\cA v^\circ}{d}\notag\\
+ &\le C_N\lambda^{N+1}\|d\|_{H^1}
+       +C_N\lambda\|d\|_2^2+\int |b^{[N]}|\,|d|^2 .\label{e:actual}
+\end{align}
+This comparison uses the formal multiplier only. It remains valid for singular density parameters.
+
+With \(R=8(N+1)\log(1/\lambda)\) as before choose \(\omega>0\) so \(8(N+1)\omega<1/2\). On the ball of radius \(R\), \eqref{e:smallmult} and \(H^1\hookrightarrow L^4\) bound the last integral by \(C_N\lambda^{1/2}\|d\|_{H^1}^2\). Outside, use
+\[
+        |d|\le 2\rho_\lambda\le C e^{-3\langle x\rangle/8} ,
+\]
+which follows from the exact density and the weighted \(H^2\) estimate on \(n_\lambda\) with exponent \(3/4\). By \eqref{e:smallmult} the exterior integral is bounded by \(C_N\lambda e^{-(3/8-\omega)R}\|d\|_2\), hence by \(C_N\lambda^{N+1}\|d\|_2\). Absorb the small quadratic terms in \eqref{e:actual} to obtain
+\[
+                    \|d\|_{H^1}\le C_N\lambda^{N+1}.
+\]
+Together with Lemma~\ref{le:approx} this proves \eqref{e:mainexp}. Since \(m_{j,\lambda}=\|v_{\lambda,j}\|_2^2\) stays separated from zero, taking squared norms and normalizing gives the asserted orbital and occupation expansions, with first coefficients \eqref{e:derivs}.
+
+
+\section{Local potential and normalized orbitals}\label{s:potential}
+Let \(V_\lambda\) denote the actual scalar potential in the fractional gauge, and \(\epsilon_{\co,\lambda}^{\rm KS}\) the negative eigenvalue there. Define
+\[
+ b_\lambda=-V_\lambda-1/|x|+1/8,\qquad
+ k_\lambda=\epsilon_{\co,\lambda}^{\rm KS}+3/8 .
+\]
+Then \(\cA v_\lambda=b_\lambda v_\lambda+k_\lambda Gv_\lambda\) locally. To recover \(k_\lambda\), test against
+\(z=\theta(-(v_\lambda)_{\su},(v_\lambda)_{\co},0,0,0)\)
+with a fixed smooth radial compactly supported \(\theta\) giving \(\ip{Gv_0}{z|_{\lambda=0}}\ne0\). This removes \(b_\lambda\) exactly. Both the numerator \(\ip{\cA v_\lambda}{z}\) and the denominator \(\ip{Gv_\lambda}{z}\) have expansions of every fixed order by \(H^1\) continuity. The same formal identity in \eqref{e:formal} then shows \(k_\lambda=k_G^{[N]}+O(\lambda^{N+1})\).
+
+On a fixed ball \(n_\lambda\) stays uniformly positive. Taking the dot product with \(v_\lambda\) gives
+\begin{align}
+ b_\lambda n_\lambda={}&-\tfrac14\Delta n_\lambda
+        +\tfrac12\sum_j|\nabla v_{\lambda,j}|^2
+        -n_\lambda/|x|-\sum_j\epsilon_j v_{\lambda,j}^2
+        -k_\lambda v_{\lambda,\co}^2 .\label{e:dot}
+\end{align}
+The actual orbitals are uniformly bounded in local \(H^2\) by \cite[Theorem 1]{spectrum}. On any fixed ball \eqref{e:mainexp} through order \(2N+1\) and interpolation of first derivatives between \(L^2\) and \(L^6\) give the gradient expansion through \(N\) in \(L^3\) with error \(O(\lambda^{N+1})\). The terms above order \(N\) can be discarded because their coefficients have \(H^2\) bounds. Thus the squared gradients have expansions in \(L^2\) through \(N\) by a product with the bounded \(L^6\) gradients. By Lemma~\ref{le:phys} and the local Sobolev algebra the other terms and division by \(n_\lambda\) are controlled in \(L^2\). The formal dot product therefore identifies
+\[
+      b_\lambda=b^{[N]}+O_{L^2_{\loc}}(\lambda^{N+1}).
+\]
+Finally \(v_\lambda\) has the order \(N\) expansion in local \(L^\infty\) by interpolation of \(H^1\) and the bounded \(H^2\) norms into \(H^{7/4}\), using order \(4N+3\) first. The orbital equation now gives the Laplacian expansion in local \(L^2\), including the nuclear term by Hardy's inequality. Interior estimates and normalization finish Theorem~\ref{th:orbit}. None of these arguments bounds \(V_\lambda\) in a global potential space.
+
+\section{The first response as a function of the density}\label{s:convex}
+The construction makes \(Q\) real analytic. It is symmetric under permutations of the three axes. To check convexity, change variables in \eqref{e:min} to \(Y_j=\sqrt{m_j}z_j\). Then the constraints are
+\begin{equation}\label{e:fixed}
+ 2\sum_j\phi_j Y_j=n_1,\quad \ip{\phi_{\co}}{Y_{\co}}=0,\qquad
+ \frac{\ip{\phi_{\su}}{Y_{\co}}}{2}
+        +\frac{\ip{\phi_{\co}}{Y_{\su}}}{m_{\su}}=0 .
+\end{equation}
+Only the right side \(n_1\) depends on \(\dr\), and affinely. The objective is \(\sum_j m_j^{-1}\ip{Y_j}{(h-\epsilon_j)Y_j}\).
+The sum of the core and \(s\) terms is a fixed nonnegative quadratic form on the last two constraints by Lemma~\ref{le:coerc}. For each \(p\) term the form is nonnegative by parity. Dividing a nonnegative quadratic form by a positive scalar gives a jointly convex function of vector and scalar, by Cauchy--Schwarz. Therefore interpolation of two minimizing tuples is feasible at the interpolated density parameter and costs at most the corresponding average. This proves convexity. Averaging over permutations and using the vertex decomposition gives the two middle inequalities of \eqref{e:bounds}.
+
+\head{A dilation test}
+Let \(D_0v_0=(3/2+x\cdot\nabla)v_0\), the derivative of the unitary dilation at scale one. It satisfies both scalar homogeneous constraints. Differentiation of the hydrogenic equations gives
+\[
+  (\cA D_0v_0)_j=(2\epsilon_j+1/|x|)(v_0)_j,\qquad
+                   \cQ(D_0v_0)=\tfrac12\int n_0/|x|=11/8 .
+\]
+The virial relation \(2T_{\phys}-\int n_\lambda/|x|+\lambda W_{\phys}=0\) follows by dilating the physical minimizer. Also \(W_{\phys}=E'(\lambda)\) by differentiating the analytic branch. This holds for every ground ensemble since the compression of \(W\) to the single ground term is scalar by spin and orbital symmetry. Hence
+\[
+ \int n_\lambda/|x|=-2E(\lambda)+\lambda E'(\lambda),
+                  \qquad \int n_1/|x|=-e_*.
+\]
+Since \(\alpha_{\co}=0\) and \(\sum_j\alpha_j=0\), we have \(\ip{\cA D_0v_0}{w}=-e_*/2\). Apply Cauchy--Schwarz for the nonnegative form on the two scalar constraints to obtain \(Q(\dr)\ge 2e_*^2/11\).
+
+
+\section{Cancellation in the electron repulsion}\label{s:cancel}
+Use \(J_\lambda^{\rm at}\) for the isometric embedding of the active exterior cube into the full five-electron space, using the actual orbitals and adjoining the full core. Denote by \(J_0^{\rm at}\) its hydrogenic counterpart. On the active space put
+\[
+ C_\lambda=(J_\lambda^{\rm at})^*WJ_\lambda^{\rm at}
+       =C_0+\lambda C_1(\dr)+O(\lambda^2).
+\]
+The expansion holds in matrix norm by Theorem~\ref{th:orbit}. Indeed the determinants depend multilinearly on the orbitals, the embeddings have the corresponding \(H^1\) expansion on the finite-dimensional domain, and \(W:H^1\to L^2\) is bounded. Thus \(C_1\) uses only the normalized orbital coefficients in \eqref{e:derivs} and is analytic in \(\dr\).
+
+Take \(f_i\) in \eqref{e:pair} with unpaired spin up and set
+\begin{equation}\label{e:Xi}
+ \Xi_{i,\lambda}=J_\lambda^{\rm at} f_i
+             =\Phi_i+\lambda X_i+O_{H^1}(\lambda^2),\qquad
+                    L_i=\ip{f_i}{C_1 f_i}.
+\end{equation}
+These particular reference lifts need not reproduce the actual density. In fact their mean density derivative with weights \(d_i\) omits precisely the occupation contribution \(\sum_j\alpha_j\phi_j^2\).
+
+\begin{lemma}[An orthogonal decomposition]\label{le:orth}
+With \(B=H_0-E_0\) as above,
+\begin{align}
+ \sum_i d_i\ip{X_i}{BX_i}&=Q(\dr),\qquad
+ \sum_i d_i\Rea\ip{BX_i}{\dot\Psi_i-X_i}=0,\label{e:orth}\\
+ \sum_i d_i L_i&=-2Q(\dr),\notag\\
+ -e_2-Q(\dr)&=\sum_i d_i\ip{\dot\Psi_i-X_i}{B(\dot\Psi_i-X_i)}.
+ \label{e:resid}
+\end{align}
+\end{lemma}
+\begin{proof}
+The mean spin-summed occupations of the lifted states in their own orbital basis are \(m_j\) from \eqref{e:m}, independent of \(\lambda\). Their real spin trace is diagonal as different pair labels differ by a double excitation. Thus
+\[
+ \sum_i d_i\ip{\Xi_{i,\lambda}}{B\Xi_{i,\lambda}}
+    =\sum_j m_j\ip{u_{j,\lambda}}{(h-\epsilon_j)u_{j,\lambda}} .
+\]
+Both constant and linear terms vanish. At second order the right side gives \(\cQ(w)\) since the correction between \(\sqrt{m_j}u_j^{(1)}\) and \(w_j\) is a multiple of \(\phi_j\). This proves the first equality.
+
+Apply \(B\) to the first-order lifts. Each determinant in the reference states has exactly two core and three active modes. All unchanged factors are hydrogen eigenfunctions. Equation \eqref{e:first} on the single changed factor yields
+\begin{equation}\label{e:lift}
+               BX_i=\left(\sum_{r=1}^5 b_1(x_r)+2\kappa_1\right)\Phi_i .
+\end{equation}
+This identity is in \(L^2\) by the coefficient estimates. Each \(X_i\) and \(\dot\Psi_i\) has zero real overlap with \(\Phi_i\) by normalization. Using the density derivatives and \eqref{e:firstortho} now gives
+\[
+ 2\sum_i d_i\Rea\ip{BX_i}{\dot\Psi_i-X_i}
+          =\int b_1\left(n_1-2\sum_jm_j\phi_j u_j^{(1)}\right)
+          =\sum_j\alpha_j\int b_1\phi_j^2=0 .
+\]
+In particular, the missing occupation variation in the reference lifts has no effect on this pairing. By \eqref{e:e2},
+\(L_i=2\Rea\ip{W\Phi_i}{X_i}=-2\Rea\ip{\dot\Psi_i}{BX_i}\).
+This proves the weighted sum identity. Expanding the last square with \eqref{e:e2} gives \eqref{e:resid}.
+\end{proof}
+
+\head{The possible one-sided term}
+Let \(m_{\max,\lambda}=\max_{1\le i\le3}m_{i,\lambda}\). Then
+\begin{equation}\label{e:boundary}
+ Z(m_{\max,\lambda}-1)_+=B_Z(\dr)+O(Z^{-1})
+\end{equation}
+uniformly in the closed simplex. Indeed
+\[
+   Z(m_{i,\lambda}-1)=
+  -Z(1-\gamma)(1-d_i)+\alpha_i(\dr)+O(Z^{-1}).
+\]
+The derivatives are uniformly bounded and Lipschitz by Theorem~\ref{th:orbit}. Either the left or proposed right positive part can be nonzero only if \(1-d_i=O(Z^{-1})\) for one index. This index is unique for large \(Z\) and necessarily maximizes \(d_i\). Its derivative then differs from \(\alpha_\parallel\) by \(O(Z^{-1})\). The positive-part function has Lipschitz constant one. This argument does not separate nearly equal principal axes elsewhere in the simplex.
+
+\head{Energy expansion}
+We now invoke the precise finite-pair input \cite[Section 7]{pairs}. In our notation it reads
+\[
+ \ws[n_\lambda]= e_*+\sum_i d_i\ip{f_i}{(C_\lambda-C_0)f_i}
+          +\nuu(m_{\max,\lambda}-1)_++O(\lambda^2)
+\]
+uniformly, without assuming the sign of the last occupation excess. Lemma~\ref{le:orth} and \eqref{e:boundary} give \eqref{e:Ws}. Equations \eqref{e:kinform} and \eqref{e:mainexp} give
+\[
+ T_s[n_\lambda]-\int n_\lambda/|x|
+         =E_0+\lambda^2Q(\dr)+O(\lambda^3).
+\]
+Meanwhile \(T_{\phys}-\int n_\lambda/|x|=E(\lambda)-\lambda E'(\lambda)
+=E_0-\lambda^2 e_2+O(\lambda^3)\). This proves \eqref{e:Tc} and \eqref{e:Ec}. The physical density expansion from Lemma~\ref{le:phys} in \(L^1\cap L^\infty\) gives the Hartree expansion in \eqref{e:Ex} by splitting the kernel at distance one. It remains to prove the strict upper bound on \(Q\).
+
+
+\section{A rational lower bound from the two core spins}\label{s:strict}
+We test \eqref{e:resid} in a sector inaccessible to the orbital lift. Let \(\cV\) be the spatial orthogonal complement of the five reference orbitals. Fix \(i\). Replace the core in \(\Phi_i\) by \(u\ua\wedge v'\da\), \(u,v'\in\cV\), keeping the normalized active state \(f_i\) unchanged. Denote the resulting vector by \(Y_i(u,v')\). This is an isometry from the spatial tensor product \(\cV\otimes\cV\) on extending linearly. The spin choices distinguish the two factors. Its image is invariant under \(B\), which restricts there to
+\begin{equation}\label{e:twocore}
+       (h+1/2)\otimes I+I\otimes(h+1/2).
+\end{equation}
+Indeed each active determinant has the same unperturbed energy. All components of \(X_i\) retain at least one original core spin and are orthogonal to this sector, also in the \(B\) form. By \eqref{e:e2}, for real \(u,v'\) in the operator domain,
+\begin{equation}\label{e:corecoupling}
+ -\ip{Y_i(u,v')}{B(\dot\Psi_i-X_i)}
+        =\ip{Y_i(u,v')}{W\Phi_i}
+        =\Dcal(\phi_{\co}u,\phi_{\co}v').
+\end{equation}
+Only a double replacement of the core pair can connect the states. The spectator overlap is one, and opposite core spins exclude the exchange contraction. This argument is independent of \(i\) and of \(\dr\).
+
+\head{A finite variational test}
+In a finite real list \(Y_t\) of such tests put \(H_{ts}=\ip{Y_t}{BY_s}\), \(k_t=\ip{Y_t}{W\Phi_i}\). For independent tests \(H\) is positive definite by the upper-shell gap. Completing the square with the trial linear combination of these vectors yields
+\begin{equation}\label{e:vari}
+       \ip{\dot\Psi_i-X_i}{B(\dot\Psi_i-X_i)}\ge k^\top H^{-1}k.
+\end{equation}
+We give all details of a rational choice with right side exceeding \(.035\).
+
+For \(0\le l\le13\) use each of the \(2l+1\) real spherical harmonics \(Y_{lm}\) of degree \(l\) in an orthonormal basis, with surface measure of total mass \(4\pi\). Use the same harmonic in the two factors of each tensor. Different harmonic labels are orthogonal for \eqref{e:twocore}. The radial parameters are
+\[
+ \begin{array}{c|ccc}
+ l& a_l&n_l&b_l\\ \hline
+ 0&3/2&10&2\\
+ 1&3/2&10&1\\
+ 2,\ldots,13&2+\lfloor l/2\rfloor&7&0 .
+ \end{array}
+\]
+Write \(a'=a_l\), \(M_k(t)=k!/t^{k+1}\). Start with the powers \(r^j e^{-a'r}\) where \(j=l+b_l,\ldots,l+b_l+n_l-1\). Correct each by a combination of the \(b_l\) powers starting at \(l\), with the same exponential. For \(l=0\) impose orthogonality to \(1s,2s\), and for \(l=1\) to the corresponding \(2p\) direction. The required moments of a power, omitting nonzero normalizations, are
+\[
+ \begin{cases}
+ M_{j+2}(a'+1),\quad 2M_{j+2}(a'+1/2)-M_{j+3}(a'+1/2),& l=0,\\
+ M_{j+3}(a'+1/2),& l=1 .
+ \end{cases}
+\]
+The small systems are invertible at these parameters, as also checked in the script. The corrected orbitals are in \(\cV\cap H^2\) and independent by their leading powers.
+
+Let \(S,T,K\) denote the overlap, \(h+1/2\) form and \eqref{e:corecoupling} matrices for these radial orbitals at one harmonic. Before the linear corrections the entries at exponents \(i',j'\), writing \(k=i'+j'\), are
+\begin{align}
+ S_{i'j'}&=M_{k+2}(2a'),\notag\\
+ 2T_{i'j'}&=(i'j'+l(l+1))M_k(2a')-(a'k+2)M_{k+1}(2a')
+                           +(1+(a')^2)M_{k+2}(2a'),\notag\\
+ K_{i'j'}&=\frac4{2l+1}\big[I(i',j')+I(j',i')\big],\label{e:radial}\\
+ I(i',j')&=\sum_{t=0}^{m'} M_{m'}(q')\frac{(q')^t}{t!}
+                             M_{n'+t}(2q'),\qquad
+ m'=i'+1-l,\quad n'=j'+2+l,\quad q'=1+a'.\notag
+\end{align}
+The second line follows by integrating radial and angular derivatives. For the third use \(\phi_{\co}=\pi^{-1/2}e^{-r}\) and the spherical harmonic expansion of the Coulomb kernel. The two equal harmonics give the factor \(4/(2l+1)\) and kernel \(r_<^l/r_>^{l+1}\). On \(r>s\) integrate \(r^{m'} e^{-q'r}\) from \(s\) to infinity and then multiply by \(s^{n'}e^{-q's}\) and integrate. This gives the last line.
+
+After applying the corrections in both indices, the Gram form on ordered products is \(T\otimes S+S\otimes T\), with source entries \(K_{ij}\). For the computation take each diagonal product and, for \(i<j\), the sum of the two ordered products. These are unnormalized tests. Restrict the form and source to this list, obtaining \(H_l,k_l\). Exact rational elimination gives
+\begin{equation}\label{e:number}
+ .03501377540406\
+ <\sum_{l=0}^{13}(2l+1)k_l^\top H_l^{-1}k_l
+ <.03501377540407 .
+\end{equation}
+The same number works for every \(i\). It bounds the contribution of this excitation sector from below. Other excitation sectors can increase the residual. Combining \eqref{e:resid}, \eqref{e:vari} and \eqref{e:number} gives the strict part of \eqref{e:bounds} and completes Theorem~\ref{th:cor}.
+
+
+\section{Application to the determinant restriction}\label{s:det}
+This section additionally uses the finite-dimensional response formula of \cite{response}. Theorems~\ref{th:cor} and \ref{th:orbit} do not require that result. Keep the total-density constraint on the mixture and permit arbitrary complex spinors in each Slater determinant. Write \(\wc\) for the corresponding second minimum.
+
+\head{Quantities independent of \(Z\)}
+Use the supporting parameters \(x_*,y_*,s_*,\mu_*\) of \cite[Sections 2--4]{det} in the unrestricted complex class. Here \(s_*\) denotes the slope \(h_{\rm D}-a_{\rm D}-d_{\rm D}\) there, with
+\[
+ a_{\rm D}=1960489/839808,\qquad h_{\rm D}=2006759/839808,\qquad
+ x_*+y_*=2\gamma .
+\]
+In the active spin modes let \(P_i\) be the rank-three projection with columns
+\[
+ \sqrt{1-x_*}\,s\ua+\sqrt{x_*}\,\bar\zeta\da,\quad
+ \sqrt{1-y_*}\,s\da+\sqrt{y_*}\,\zeta\ua,\quad p_i\ua,\qquad
+ \zeta=(p_j+\mathrm i p_k)/\sqrt2
+\]
+for the other two directions \(j,k\). Write \(E_A(P)=\tr(A\bigwedge^3P)\) and \(m(P)=\Rea\tr_{\sg}P\) in these labels. The constants are
+\begin{align*}
+ \kappa_{\rm D}&=a_{\rm D}+2\gamma s_*-\mu_*-e_*
+                        \simeq.009142679171325,\qquad
+ \chi=\tfrac14 x_*(2-y_*),\\
+ \ta&=\inf_{m_{11}(P)>1}
+    \frac{E_{C_0}(P)-a_{\rm D}-s_*(2-m_{\su\su}(P))+\mu_*}{m_{11}(P)-1}.
+\end{align*}
+The infimum runs over rank-three projections. It is a fixed number with \(.001\le\ta<.073888185008\) by \cite[Sections 6--7]{response}. Its exact value is unnecessary for the computation away from a positive occupation excess.
+
+Define \(J_{ij}=(ii|jj)\), \(K_{ij}=(ij|ij)\) on the actual orbitals, where \((ij|kl)=\Dcal(u_{i,\lambda}u_{j,\lambda},u_{k,\lambda}u_{l,\lambda})\), and
+\begin{align}
+ c_{ij}(\lambda,\dr)&=J_{ii}+J_{jj}-2J_{ij}-4K_{ij}
+         =\lambda c_{ij}^{(1)}(\dr)+O(\lambda^2),\notag\\
+ \mathfrak a_1(\dr)&=
+  \min_{\substack{T=T^\top\succeq0,\ T_{ij}\ge0\\ T\mathbf1=\dr}}
+       \ \sum_{1\le i<j\le3}c_{ij}^{(1)}(\dr)T_{ij} .\label{e:ang}
+\end{align}
+Here \(T\) is a real three-by-three matrix, and \(\mathbf1\) is the column of ones. The coefficient of order zero vanishes by rotation. The derivatives use just \eqref{e:derivs}. Put
+\[
+ \mathfrak p(\dr)=
+       \sum_i d_i E_{C_1(\dr)}(P_i)+2Q(\dr)
+            -s_*\alpha_{\su}(\dr)+\chi\mathfrak a_1(\dr).
+\]
+Then \cite[Proposition 8 and Lemma 4]{response} and \eqref{e:Ws} imply
+\begin{equation}\label{e:price}
+ Z(\wc-\ws)= Z\kappa_{\rm D}+\mathfrak p(\dr)
+                      +(\ta-\nuu)B_Z(\dr)+O(Z^{-1}).
+\end{equation}
+Indeed \(2-m_{\su,\lambda}=2\gamma-\lambda\alpha_{\su}+O(\lambda^2)\). The feasible matrices in \eqref{e:ang} are entrywise nonnegative with total sum one. Replacing the exact angular coefficients by their linearizations changes the minimum by at most the largest coefficient error. Together with \eqref{e:boundary} this is uniform through all degeneracies. Thus for each fixed parameter the physical price has a constant term given by a problem independent of \(Z\).
+
+\head{An angular selection rule}
+We give more information on \(c_{ij}^{(1)}\). Write \(\phi_i=R(r)\omega_i\) for the unit-charge Cartesian \(2p\) functions, \(\omega=x/r\). For any degree-two spherical harmonic \(H_2\), Coulomb convolution of \(R^2 H_2\) equals \(F_2(r)H_2(\omega)\), where
+\[
+ F_2(r)=\frac{4\pi}5\int_0^\infty R(t)^2t^2
+            \frac{\min(r,t)^2}{\max(r,t)^3}\dd t .
+\]
+For any degree-three harmonic \(H_3\) define \(F_3\) by
+\[
+ (h+1/8)^{-1}_{l=3}\big[R F_2 H_3\big]=F_3 H_3 .
+\]
+This inverse is bounded by the hydrogenic gap in that channel. Then
+\begin{equation}\label{e:l4}
+ c_{ij}^{(1)}
+  =4\int b_1(x)R(r)F_3(r)
+       \big(\omega_i^4-6\omega_i^2\omega_j^2+\omega_j^4\big)\dd x .
+\end{equation}
+To see this, differentiate the expression
+\(\Dcal(u_i^2-u_j^2,u_i^2-u_j^2)-4\Dcal(u_i u_j,u_i u_j)\)
+with the finite-charge indices suppressed. The result is
+\[
+ 4\int R F_2\left[u_i^{(1)}(\omega_i^3-3\omega_i\omega_j^2)
+       +u_j^{(1)}(\omega_j^3-3\omega_j\omega_i^2)\right]\dd x .
+\]
+Both cubic polynomials are harmonic. Move the inverse in that channel to the test factor and use \eqref{e:first}. This gives \eqref{e:l4}, which only tests angular degree four of the first multiplier.
+
+In fact for each fixed \(N\ge1\) there are bounded real analytic functions \(a_{ij,k}\) of \(\dr\) such that
+\begin{equation}\label{e:factor}
+ c_{ij}(\lambda,\dr)
+    =(d_i-d_j)^2\sum_{k=1}^{N}\lambda^k a_{ij,k}(\dr)
+                         +O_N(\lambda^{N+1}) .
+\end{equation}
+For \(d_i=d_j\), rotations in the \(i,j\) plane preserve the physical density. The unique real spatial spin trace of the kinetic minimum commutes with them, by rotating a minimizer. Its fractional space of four spatial orbitals is separated from its full and zero occupations. Project the two reference Cartesian orbitals onto that fractional space. The projections are nonzero multiples of \(u_{i,\lambda},u_{j,\lambda}\) by parity and convergence. Their common positive normalization intertwines the standard planar rotations. In particular \((u_{i,\lambda}+u_{j,\lambda})/\sqrt2\) is a rotation of \(u_{i,\lambda}\) and \(J_{ii}=J_{jj}\). Evaluating the self-interaction of the sum and using reflections gives \(c_{ij}=0\) exactly. Every expansion coefficient therefore vanishes on the equal-weight segment. It is analytic by Theorem~\ref{th:orbit} and symmetric under exchanging \(d_i,d_j\) by permutation of axes. Taylor expansion in their difference gives the square factor, including at the ends by analytic continuation along the segment. Compactness gives \eqref{e:factor}. This does not establish that the degree-four response vanishes for general \(\dr\).
+
+
+\section{Checks, inputs and limits}\label{s:checks}
+The standalone script \texttt{check\_coefficients.py} recomputes \eqref{e:number} by exact fractions. It verifies the low-shell exclusions, positivity of every elimination pivot and the final linear systems by substitution. A second radial integral expression reverses the order of the elementary integrations in \eqref{e:radial}. The script also checks the degree-three and degree-four polynomial identities, the small core-rotation form and parameter scalings in the error estimate. The accompanying CSV lists rationally enclosed channel contributions. The checks do not discretize the continuum minimizer in \eqref{e:min}.
+
+The principal external mathematical inputs for Theorems~\ref{th:cor}--\ref{th:orbit} are the ground-term splitting, the occupied-space description and the finite-pair expansion stated where used. The results in this series remain working preprints pending independent mathematical review. The coefficient formulas give fixed limiting problems. No numerical evaluation of \(e_2\), \(Q(\dr)\) or \(\alpha_\parallel\) is claimed here. In particular a nonzero one-sided layer is possible in the formulas and its actual occurrence is unresolved. The strict bound uses only an explicitly chosen subspace of the residual. No conclusion on the exchange or correlation scale along neutral atoms follows from the fixed five-electron expansion.
+
+\begin{thebibliography}{8}
+\bibitem[FG]{fg} G. Friesecke and B. D. Goddard, \emph{Explicit large nuclear charge limit of electronic ground states for Li, Be, B, C, N, O, F, Ne and basic aspects of the periodic table}, \href{https://arxiv.org/abs/0807.0628}{arXiv:0807.0628}, Theorems 3.1 and 7.1, Tables 2 and 15.
+\bibitem[WB]{wb} T. K. Whittingham and K. Burke, \emph{Relations between coordinate and potential scaling in the high-density limit}, J. Chem. Phys. \textbf{122}, 134108 (2005). \href{https://doi.org/10.1063/1.1872832}{Journal article}.
+\bibitem[K]{kaplan} A. D. Kaplan et al., \emph{Simple hydrogenic estimates for the exchange and correlation energies of atoms and atomic ions, with implications for density functional theory}, \href{https://arxiv.org/abs/2007.01917}{arXiv:2007.01917}, Appendix A.
+\bibitem[S]{spectrum} J. Qiu, \emph{The occupied Kohn--Sham spectrum of five-electron atoms}, 28 December 2026, Theorems 1--2 and Section 9. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/spectrum}{Source, preprint and finite checks}.
+\bibitem[P]{pairs} J. Qiu, \emph{The successive pair density of five-electron atoms}, 28 December 2026, Sections 1--4 and 7. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/pairs}{Source, preprint and finite checks}.
+\bibitem[D]{det} J. Qiu, \emph{The exact determinant penalty}, 28 December 2026, Theorems 1--2 and Sections 5--19. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/determinants}{Source, preprint and finite checks}.
+\bibitem[R]{response} J. Qiu, \emph{A uniform response formula for the determinant penalty}, working preprint, 29 December 2026, Lemma 4, Proposition 8 and Sections 6--7. Used only in Section~\ref{s:det}.
+\end{thebibliography}
+\end{document}

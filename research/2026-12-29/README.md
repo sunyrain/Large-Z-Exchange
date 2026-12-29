@@ -19,3 +19,9 @@ Jiangjie Qiu。独立工作预印本，数学审读待定。OpenAI Codex 协助�
 [英文稿](angular/Four-Determinants-for-the-Angular-Response.pdf) · [中文导读及核验](angular/README.md)
 
 四个复自旋行列式足以一致保留物理误差 $O(Z^{-1})$ 的响应精度。两成员、单成员分别给出了必要且充分的精度条件。三成员给出代价公式和角向恰需四个方向的判别。未证明有限电荷时四个成员总能精确达到最小值。
+
+## Occupied orbitals and the correlation constant of five-electron ions
+
+[英文稿](coefficients/Occupied-Orbitals-and-the-Correlation-Constant-of-Five-Electron-Ions.pdf) · [中文导读及核验](coefficients/README.md)
+
+五电子动能极小轨道得到任意固定阶一致展开。物理关联能的常数项化为固定的变分与谱问题，顶点附近保留单侧修正。双核心虚激发给出严格有理下界，未计算全关联常数或确定单侧修正一定出现。

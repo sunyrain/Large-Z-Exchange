@@ -1,0 +1,8 @@
+Fourteen angular momenta, both radial integration orders identical.
+All lower-shell moment exclusions exact. Positive elimination pivots: 446
+All symmetric product systems checked by exact substitution.
+Core-pair lower bound, enclosing endpoints in hartree: 0.03501377540406650 0.03501377540406651
+Both cubic tests and the resulting quartic have zero Laplacian.
+Hydrogenic moments, core--s rotations, dilation signs and 100 cutoff exponents passed.
+PASS. The projected lower bound is not a numerical evaluation of full correlation.
+No test here proves a continuum expansion or the supporting spectral results.

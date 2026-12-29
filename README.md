@@ -3,6 +3,10 @@
 **Jiangjie Qiu**<br>
 Department of Chemical Engineering, Tsinghua University · 17 December 2026
 
+**29 December 2026 · [Occupied orbitals and the correlation constant of five-electron ions](research/2026-12-29/coefficients/Occupied-Orbitals-and-the-Correlation-Constant-of-Five-Electron-Ions.pdf)** · [中文导读与复算](research/2026-12-29/coefficients/README.md)
+
+At fixed electron number five, the occupied columns have a uniform expansion to every fixed order. A constrained linear problem and a reduced resolvent give the physical correlation constant with a possible one-sided correction near vertices. A rational double-core test proves $T_{\rm c}^Z>0.035$ and $E_{\rm c}^Z<-0.035$ hartree at sufficiently large charge. The numerical value of the full constant and the sign of the occupation derivative remain unresolved. Independent research supplement, mathematical review pending.
+
 **29 December 2026 · [Four determinants for the angular response of five-electron ions](research/2026-12-29/angular/Four-Determinants-for-the-Angular-Response.pdf)** · [中文导读与复算](research/2026-12-29/angular/README.md)
 
 Four complex spinor determinants suffice for the first correction at uniform physical error $O(Z^{-1})$. We solve the angular support problem, give a formula for the three-member loss and prove necessary and sufficient accuracy conditions for two or one. The angular example with loss $1/27$ is abstract. Exact finite-charge optimality with four remains open. Independent research supplement, mathematical review pending.
