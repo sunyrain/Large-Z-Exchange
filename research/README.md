@@ -1,5 +1,9 @@
 # Research notes
 
+**29 December 2026 · [A uniform response formula for the determinant penalty](2026-12-29/response/A-Uniform-Response-Formula-for-the-Determinant-Penalty.pdf)** · [中文导读与复算](2026-12-29/response/README.md)
+
+For five electrons, the first correction to the complex determinant penalty uses the actual finite-charge orbitals and occupations. Its physical error is $O(Z^{-1})$ uniformly over the density parameter. A one-sided term is multiplied by a universal variational coefficient whose sign is fixed by bounds. Existence of a positive occupation excess is unresolved. Independent research supplement, mathematical review pending.
+
 **29 December 2026 · [How many determinants attain the atomic minimum?](2026-12-29/support/How-Many-Determinants-Attain-the-Atomic-Minimum.pdf)** · [中文导读与复算](2026-12-29/support/README.md)
 
 For the five-electron constrained search, the limiting minimum support is classified for unrestricted complex, real and collinear orbitals. At a spherical ground density all three classes need exactly three members for sufficiently large finite nuclear charge. Independent research supplement by Jiangjie Qiu, review pending.

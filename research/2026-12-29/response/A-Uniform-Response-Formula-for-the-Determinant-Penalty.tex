@@ -1,0 +1,579 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,amsmath,amssymb,mathtools,fancyhdr,xcolor,booktabs,array,microtype}
+\usepackage[margin=26mm,headheight=14pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{teal}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A uniform response formula for the determinant penalty},pdfauthor={Jiangjie Qiu},
+pdfsubject={Five-electron atoms and constrained searches},
+pdfkeywords={Coulomb atom, Slater determinant, spin, constrained search},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Five-electron atoms\quad\textbar\quad Uniform response}
+\fancyhead[R]{\small\color{muted}Working preprint for review}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 29 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\emergencystretch{1.5em}
+\setlength\parskip{2.2pt plus .6pt}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=6000
+\raggedbottom\linespread{1.055}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\head}[1]{\par\addvspace{5pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sg}{\mathrm{spin}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Om}{\Omega}
+\newcommand{\ua}{{\uparrow}}
+\newcommand{\da}{{\downarrow}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ws}{W_{\rm s}}
+\newcommand{\wc}{W_{\rm C}}
+\newcommand{\wreal}{W_{\rm R}}
+\newcommand{\wl}{W_{\rm L}}
+\newcommand{\Ec}{\mathbb E}
+\newcommand{\smallnote}[1]{\par\medskip\noindent{\footnotesize\color{muted}#1\par}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\noindent{\LARGE\bfseries\color{navy}A uniform response formula\\[2pt]for the determinant penalty\par}
+\medskip
+\noindent{\large\color{teal}Orientation, occupation and the price of a Slater mixture\par}
+\smallskip
+\noindent{\small\textbf{Jiangjie Qiu}\enspace\textbar\enspace 29 December 2026\enspace\textbar\enspace Working preprint\par}
+\smallnote{Awaiting independent mathematical review. OpenAI Codex assisted with derivations, programming, verification and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\medskip
+
+\newcommand{\XX}{\mathcal X}
+\newcommand{\nuu}{\nu_*}
+\newcommand{\ta}{\tau_*}
+\newcommand{\gH}{\mathcal H}
+\newcommand{\ellv}{\boldsymbol\ell}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\Qf}{\mathcal Q}
+\noindent\textbf{Abstract.}
+Prescribe the spatial density of any ground ensemble of a sufficiently highly charged five-electron atom. At the minimum of kinetic energy, compare the repulsion minima over arbitrary ensembles and over mixtures of determinants with complex spinors. We refine the linear price of this restriction to an expression with physical error \(O(Z^{-1})\), uniformly through changes of rank of the ground-term parameter. The formula takes the actual orbitals and occupations as inputs. The angular term is a three-by-three semidefinite minimization. An occupation above one introduces a separate one-sided term. Its universal determinant slope is specified variationally and bounded strictly below the corresponding ensemble slope. We also obtain an \(O(Z^{-1})\) error for the second moment of the orbital angular momentum vectors of the optimal members.
+
+\section{Which quantities enter the formula?}\label{s:setting}
+Use atomic units and scaled coordinates \(x_i=Zr_i\). The Hamiltonian divided by \(Z^2\) is
+\[
+  \sum_{i=1}^5(-\Delta_i/2-|x_i|^{-1})+Z^{-1}W,
+           \qquad W=\sum_{i<j}|x_i-x_j|^{-1}.
+\]
+Use both spins. For the total spatial density of a physical ground ensemble, first minimize kinetic energy over fixed-number ensembles with this density. On that minimizing set let \(\ws\) be the minimum of \(W\). Let \(\wc\) impose the additional restriction to probability mixtures of determinants with arbitrary complex spinors. Only the mixture has to reproduce the prescribed density. In physical units the penalty is \(Z(\wc-\ws)\).
+
+\head{Prior inputs}
+The ground densities for spatial measurements are parametrized by real \(D=D^\top\ge0\) with \(\tr D=1\). Use principal axes, \(D=\diag(d_1,d_2,d_3)\), and write \(\mathbf d=(d_1,d_2,d_3)\). By \cite[Theorems 1--2 and Section 9]{spectrum} and \cite[Sections 1--4]{pairs}, at the kinetic minimum two spins of the same core are occupied. Three electrons remain in
+\[
+ \HH=(\C s\oplus\C_p^3)\otimes\C_{\sg}^2 .
+\]
+The core and the labels \(s,1,2,3\) stand for real orthonormal spatial orbitals tending to the hydrogenic \(1s,2s,2p_i\) in \(H^1\) with error \(O(Z^{-1})\). The first two are even under every coordinate reflection and \(p_i\) is odd only in coordinate \(i\). Write \(C\) for the actual compression of \(W\) to \(\bigwedge^3\HH\) with both core spins adjoined, \(C_0\) for its hydrogenic limit, \(L=C-C_0\). The constraint on the real part of the spin trace of the active one-body matrix is precisely the diagonal target
+\begin{align}
+ M&=\diag(m_s,m_1,m_2,m_3),\quad \tr M=3,\qquad
+ M_0=\diag(2-2\gamma,\gamma I_3+(1-\gamma)D),\notag\\
+ \eps&=\|L\|_{\op}+\|M-M_0\|_{\rm HS}=O(Z^{-1}),\label{e:eps}\\
+ \gamma&=\frac{c_5^2}{1+c_5^2},\qquad
+ c_5=-\frac{\sqrt2\,(\sqrt{733174301809}-809747)}{393660}.\notag
+\end{align}
+These inputs include singular \(D\). They do not fix the complete spin matrix. The kinetic support condition holds member by member almost surely for determinant mixtures since the core hole number and the number outside the allowed orbitals are nonnegative and have zero mean. Hence the cost \(\wc\) is the minimum of \(\Ec E_C(P)\) under \(\Ec m(P)=M\) on the compact space \(\XX\) of rank-three orthogonal projections on \(\HH\), where
+\[
+  m(P)=\Rea\tr_{\sg}P,\qquad E_C(P)=\tr\big(C\,\textstyle\bigwedge^3 P\big).
+\]
+The map \(E_C\) is a polynomial in the entries of \(P\). A finite optimum exists by compactness of the convex hull of the constraint and cost vectors. We write \(m_{pp}(P)\) for the three-by-three real \(p\) block.
+
+\head{Reference supporting line}
+We recall exactly the complex-class data of \cite[Sections 2--4]{det}, writing \(d_*\) for the scalar offset to distinguish it from the density entries. Put
+\[
+ a=\frac{1960489}{839808},\quad h=\frac{2006759}{839808},\quad
+ c=\frac5{64},\quad u=\frac{15}{512},\quad v=\frac{27}{2560},\quad w=u+v.
+\]
+For \(.0130298<z<.0130299\) set
+\begin{align}
+ K&=c+3v+2z,\qquad b=u-\sqrt{z(z+w)},\qquad
+ t=\frac{2b}{K+\sqrt{K^2-4b^2}},\qquad r=\sqrt{\frac{z}{z+w}},\notag\\
+ x&=\frac{tr}{1+tr},\quad y=\frac{t}{r+t},\quad
+ \mu=bt,\quad d_*=z-\mu,\quad s_*=h-a-d_* .\label{e:calib}
+\end{align}
+Take the unique root \(x+y=2\gamma\). In particular \(0<x<y<1\). For real orthonormal \(e_1,e_2,e\) in the \(p\) space, \(\zeta=(e_1+\ii e_2)/\sqrt2\), and any orthonormal spin frame, form
+\begin{equation}\label{e:orbit}
+ U=\sqrt{1-x}\,s\ua+\sqrt x\,\bar\zeta\da,\qquad
+ V=\sqrt{1-y}\,s\da+\sqrt y\,\zeta\ua,\qquad W_0=e\ua .
+\end{equation}
+Let \(\OO\) be the set of their projections \(P_e\), allowing all these choices. Its real trace is
+\begin{equation}\label{e:m}
+  m(P_e)=\diag(2-2\gamma,\gamma I_3+(1-\gamma)ee^\top).
+\end{equation}
+The reference theorem \cite[Theorem 2]{det} gives a constant \(c_0>0\) such that
+\begin{equation}\label{e:g}
+  g(P)=E_{C_0}(P)-a-s_*q(P)+\mu
+        \ge c_0\dist(P,\OO)^2,\qquad q(P)=2-m_{ss}(P),
+\end{equation}
+with \(g=0\) on \(\OO\). Distances of matrices use the Hilbert--Schmidt norm. The target mean of \(q(P)\) is \(q_M=2-m_s\).
+
+\head{The directional slope}
+For a fixed real unit vector \(e_0\) set \(b_{e_0}(P)=e_0^\top m_{pp}(P)e_0-1\). Define
+\begin{equation}\label{e:tau}
+ \ta=\inf_{\substack{P\in\XX\\b_{e_0}(P)>0}}\frac{g(P)}{b_{e_0}(P)},\qquad
+ \delta=(\max_{1\le i\le3}m_i-1)_+ .
+\end{equation}
+The slope is independent of \(e_0\) by the rotational invariance of \(C_0\). It is a fixed finite-dimensional number. Sections~\ref{s:bounds}--\ref{s:hess} prove
+\begin{equation}\label{e:br}
+               0.001\le\ta<0.073888185008 .
+\end{equation}
+We do not identify the infimum with the upper bound. No claim about the sign of \(\max_i m_i-1\) in the actual atoms is needed.
+
+
+\section{The response and its accuracy}\label{s:thm}
+Write \(J_{ij}=(ii|jj)\), \(K_{ij}=(ij|ij)\) for the actual real orbitals, where
+\[
+  (ij|kl)=\iint \frac{u_i(X)u_j(X)u_k(Y)u_l(Y)}{|X-Y|}\,dX\,dY .
+\]
+Set \(p=xy,\ A=\sqrt{(1-x)y},\ B=\sqrt{x(1-y)},\ \chi=x(2-y)/4\). For \(\{i,j,k\}=\{1,2,3\}\), put
+\begin{align}
+ \mathcal B_i(C)={}&(p-\gamma)(J_{ss}-J_{sj}-J_{sk})\notag\\
+ &+\big[\sqrt{2\gamma(1-\gamma)}-AB-(\gamma-p)\big](K_{sj}+K_{sk})\notag\\
+ &+(p/4-\gamma/2)(J_{jj}+J_{kk})+(p/2)J_{jk}-\gamma K_{jk}\notag\\
+ &+(x-\gamma)\big[K_{si}+(K_{ij}+K_{ik})/2\big].\label{e:Bi}
+\end{align}
+The angular input and its three-by-three minimization are
+\begin{align}
+ C_{ij}^{\rm ang}&=J_{ii}+J_{jj}-2J_{ij}-4K_{ij}\qquad (1\le i<j\le3),\notag\\
+ \mathfrak a(\mathbf d)&=\min_T\left\{\sum_{i<j} C_{ij}^{\rm ang}T_{ij}
+   \ \middle|\ T=T^\top\succeq0,\ T_{ij}\ge0,\ T\Id=\mathbf d\right\}.\label{e:SDP}
+\end{align}
+Here \(T\) is real and \(\Id\) is the column of ones. All \(C_{ij}^{\rm ang}\) vanish at the reference integrals.
+
+For the unrestricted ensemble slope from \cite[Sections 5 and 7]{pairs} use
+\begin{equation}\label{e:nu}
+ e_*=\frac{16493659-\sqrt{733174301809}}{6718464},\quad
+ c_{\rm p}=\frac{5144837}{2099520},\quad
+ \nuu=\frac{\sqrt{(2(c_{\rm p}-e_*)+v)^2-8v^2}-v}{2}.
+\end{equation}
+In particular \(.12208555286274<\nuu<.12208555286275\).
+
+\begin{theorem}[Uniform response]\label{th:response}
+For all sufficiently large \(Z\), uniformly over the full five-electron ground term,
+\begin{align}
+ Z(\wc-\ws)
+ =Z\bigg[&\sum_i d_i\mathcal B_i(C)+s_*(q_M-2\gamma)\notag\\
+          &+\chi\,\mathfrak a(\mathbf d)+(\ta-\nuu)\delta\bigg]
+                 + O(Z^{-1}).\label{e:answer}
+\end{align}
+In particular the coefficient of the one-sided occupation correction is strictly negative. The error estimate in scaled units is \(O(\eps^2+Z^{-2})\). The determinant part alone has error \(O(\eps^2)\) for the finite problem described in Section~\ref{s:setting}.
+\end{theorem}
+
+At \(C=C_0\), all three \(\mathcal B_i(C_0)\) equal the constant \(\kappa\) of \cite{det}, with \(0.0091426791713249<\kappa<0.0091426791713250\). That work gives \(Z(\wc-\ws)=\kappa Z+O(1)\). Formula \eqref{e:answer} retains the actual orbital and occupation changes. It does not give a constant next coefficient independent of \(Z\), which would require further information about these inputs. The minimization in \eqref{e:SDP} vanishes if all \(C_{ij}^{\rm ang}\ge0\), by taking \(T=\diag(\mathbf d)\). If they are all a common negative number \(b'\), the answer is \(b'(1-\|\mathbf d\|^2)/2\), attained by \(T=\mathbf d\mathbf d^\top\).
+
+\head{A consequence for individual members}
+On the active Cartesian \(p\) labels set \(L_i z'=\ii e_i^0\times z'\), with \(e_i^0\) the coordinate axes, and define \(\ellv_i(P)=\tr(L_i H_p(P))\) with \(H_p(P)\) the complex spin-traced \(p\) block. Thus \(\ellv(P)\) is the angular momentum expectation vector in these labels. The next statement concerns products of expectations. It makes no assertion about unbounded observables on the full physical space.
+
+\begin{theorem}[Angular second moment]\label{th:ang}
+For any feasible determinant mixture with scaled cost \(\wc+O(Z^{-2})\), including any optimal mixture,
+\begin{equation}\label{e:ang}
+      \Ec\,\ellv(P)\ellv(P)^\top=(y-x)^2D+O(Z^{-1}).
+\end{equation}
+The estimate does not require reflection symmetry of the mixture itself. When \(\delta=0\), one also has \(\Ec\dist(P,\OO)^2=O(Z^{-2})\).
+\end{theorem}
+The precision of the cost hypothesis matters. The previous bound \cite[Section 19]{det} covers a larger class of approximate minimizers with physical excess \(O(1)\) and gives an \(O(Z^{-1/2})\) error for the moment.
+
+\section{What the orientation costs}\label{s:orient}
+Write \(\Delta_2\) for the simplex of probability triples. For a real unit normal \(e\), let \(\mathbf w(e)\in\Delta_2\) have components \(w_i(e)=(e\cdot e_i^0)^2\) in the fixed axes. The cost \(E_L(P_e)=F(\mathbf w(e))\) is well defined. Spin unitaries preserve it, rotations of the transverse basis merely change the phase of \(\zeta\) and are absorbed by a change of spin phases, and reversing transverse orientation is handled by complex conjugation. Coordinate reflections preserve \(C\) and \(C_0\).
+
+\begin{lemma}[Exact angular dependence]\label{le:F}
+Let \(F_i=F(\mathbf e_i)\) at the three simplex vertices. Then
+\begin{equation}\label{e:pol}
+  F(\mathbf w)=\sum_i F_i w_i+\chi\sum_{i<j} C_{ij}^{\rm ang}w_iw_j .
+\end{equation}
+Let \(f_i\) denote the reference paired vector with unpaired spin up in \(p_i\) and pair coefficients \((\sqrt{1-\gamma},-\sqrt{\gamma/2},-\sqrt{\gamma/2})\) in \(s,p_j,p_k\), with the pair preceding the unpaired electron. Then
+\begin{equation}\label{e:Bident}
+   \mathcal B_i(C)
+      = E_C(P_{e_i^0})-\langle f_i,C f_i\rangle
+      = \kappa+F_i-\langle f_i,L f_i\rangle .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the actual orbitals denote \(r_X=(u_1(X),u_2(X),u_3(X))^\top\), \(a_X=e\cdot r_X\), \(z_X=\zeta^\top r_X\), \(s_X=u_s(X)\). Thus
+\[
+ |z_X|^2=(|r_X|^2-a_X^2)/2,\qquad
+ \Rea(z_X\bar z_Y)=(r_X^\top r_Y-a_Xa_Y)/2 .
+\]
+The three active columns in \eqref{e:orbit} have density
+\(\rho_X=(2-2\gamma)s_X^2+\gamma|r_X|^2+(1-\gamma)a_X^2\).
+With the spin frame of \eqref{e:orbit} the nonredundant entries of the active kernel are
+\begin{align*}
+ P_{\ua\ua}(X,Y)&=(1-x)s_Xs_Y+y z_X\bar z_Y+a_Xa_Y,\\
+ P_{\da\da}(X,Y)&=(1-y)s_Xs_Y+x\bar z_X z_Y,\\
+ P_{\ua\da}(X,Y)&=\sqrt{x(1-x)}\,s_X z_Y+\sqrt{y(1-y)}\,z_Xs_Y .
+\end{align*}
+The filled core contributes only a scalar and a one-body term, of degree at most two in the real normal \(e\). In the active two-body formula integrate
+\(\tfrac12(\rho_X\rho_Y-\sum_{\alpha,\beta}|P_{\alpha\beta}(X,Y)|^2)/|X-Y|\).
+The only fourth-degree term before the Coulomb kernel is \(a_X^2a_Y^2\) times
+\[
+ \tfrac12\big[(1-\gamma)^2-(1-y)-(x^2+y^2)/4\big]=-\chi .
+\]
+All remaining terms are at most quadratic. By reflections, they are affine in \(\mathbf w\). The integral of \(a_X^2a_Y^2/|X-Y|\) is
+\[
+ \sum_i w_i^2 J_{ii}+2\sum_{i<j}w_i w_j(J_{ij}+2K_{ij}).
+\]
+Subtract its affine interpolation at the vertices. At the hydrogenic orbitals its nonaffine part vanishes by rotation. This proves \eqref{e:pol}.
+
+At a vertex, both states contain \(p_i\ua\) and have identical real spin traces. Hence the core cancels. The active pair formed from the other two columns in \eqref{e:orbit} has expectation
+\begin{align*}
+ &(1-x)(1-y)J_{ss}
+ +(\gamma-p)\sum_{a'\in\{j,k\}}(J_{sa'}-K_{sa'})
+ -AB(K_{sj}+K_{sk})\\
+ &\hspace{40mm}+(p/4)(J_{jj}+J_{kk}+2J_{jk}).
+\end{align*}
+Here the one-\(s\) pair terms have parallel spins, and the two opposite circular modes have opposite spins. For the correlated pair in \(f_i\) the expectation is
+\[
+ (1-\gamma)J_{ss}+\tfrac\gamma2(J_{jj}+J_{kk})+\gamma K_{jk}
+       -\sqrt{2\gamma(1-\gamma)}(K_{sj}+K_{sk}).
+\]
+The direct spectator interactions cancel. The differences of the spin-up populations at \(s,j,k\) are \(\gamma-x,(y-\gamma)/2,(y-\gamma)/2\). Exchange against the spectator is diagonal in these labels by reflections and gives exactly the last line of \eqref{e:Bi}. This proves the first equality in \eqref{e:Bident}. The second uses that \(f_i\) has reference energy \(e_*\) and \(P_{e_i^0}\) has reference energy \(e_*+\kappa\).
+\end{proof}
+
+
+\begin{lemma}[Convexification with three contacts]\label{le:co}
+Let \(f(\mathbf d)\) be the minimum of \(\Ec F(\mathbf w)\) over laws on \(\Delta_2\) with mean \(\mathbf d\). Then
+\[
+ f(\mathbf d)=\sum_i d_i F_i+\chi\,\mathfrak a(\mathbf d).
+\]
+Three values of \(\mathbf w\) suffice. Both \(F\) and \(f\) are Lipschitz with constant \(O(\|L\|_{\op})\) in the sum norm throughout the closed simplex.
+\end{lemma}
+\begin{proof}
+Every such law gives a feasible \(T=\Ec\,\mathbf w\mathbf w^\top\) in \eqref{e:SDP}. Conversely any feasible \(T\) can be written as a sum of at most three \(v_jv_j^\top\) with \(v_j\ge0\). To see this delete zero rows and columns, which include all zero diagonal positions by positivity. Scale the remaining diagonal to one. In dimension three choose as pivot the index opposite a largest off-diagonal correlation. The other two indices, say \(i,j\), satisfy \(T_{ij}\ge T_{ik}T_{kj}\) in the scaled matrix since correlations lie in \([0,1]\). Subtract the outer product of the pivot column. Its Schur complement is positive semidefinite and entrywise nonnegative. In dimension two the same elimination works with either pivot. This proves the claim after undoing the scaling. Give \(\mathbf w_j=v_j/(\Id^\top v_j)\) probability \((\Id^\top v_j)^2\) for each nonzero factor. The row sums ensure mean \(\mathbf d\) and total weight one. This also gives \(T\succeq\mathbf d\mathbf d^\top\), as used in the common negative case.
+
+The bounds \(|F_i|\le\|L\|_{\op}\) and \eqref{e:pol} at the three edge midpoints bound \(\chi |C_{ij}^{\rm ang}|\) by \(8\|L\|_{\op}\). This proves the first Lipschitz assertion. To move a law of mean \(\mathbf d\) to mean \(\mathbf d'\), take from every surplus coordinate \(i\) the fraction \((d_i-d_i')/d_i\) of \(w_i\), distributing all removed mass in proportion to the deficits. With no surplus use the identity. This map preserves the simplex and has mean sum-norm displacement exactly \(\|\mathbf d-\mathbf d'\|_1\). Apply the first bound and exchange \(\mathbf d,\mathbf d'\) to obtain the second.
+\end{proof}
+
+\section{The geometry of the occupation boundary}\label{s:geometry}
+Write \(\OO_0=\{P_e\in\OO:e=\pm e_0\}\), \(b_0=b_{e_0}\), and let \(R_0\) denote reflection of the single \(p\) direction \(e_0\), acting trivially on spin and \(s\). We use the action by conjugation on projections. Both \(\OO\) and \(\OO_0\) are smooth compact group orbits. For the first, rotate all three spatial axes and the spin frame, allowing spatial reflections. For the second, restrict spatial transformations to those preserving the normal line. These are embedded manifolds by the constant rank theorem for the orbit map modulo its stabilizer and compactness. The normal line is recovered smoothly from \eqref{e:m} by the simple top eigenprojection of the \(p\) block.
+
+\begin{lemma}[Distance control]\label{le:dist}
+Uniformly in the unit direction \(e_0\), there are constants \(A_0,B_0>0\) such that
+\begin{equation}\label{e:dist}
+ \dist(P,\OO_0)^2\le A_0 g(P)-B_0 b_0(P),\qquad
+                b_0(P)\le (A_0/B_0)g(P).
+\end{equation}
+In particular \(0<\ta<\infty\) and \(H(P)=g(P)-\ta b_0(P)\ge0\) on \(\XX\).
+\end{lemma}
+\begin{proof}
+Choose \(P_e\) nearest in \(\OO\), put \(r_0=\|P-P_e\|_{\rm HS}\) and \(\theta=\sqrt{1-(e^\top e_0)^2}\). Rotate the normal line to \(e_0\), moving \(P_e\) by \(O(\theta)\). At every point of \(\OO_0\) the differential of \(b_0\) on \(\XX\) vanishes. Indeed its defining rank-two one-body projection commutes with the occupied projection and tangent matrices are off-diagonal between the occupied and empty spaces. Thus
+\[
+ b_0(P)\le -(1-\gamma)\theta^2+C'\theta r_0+C'r_0^2
+ \le -\tfrac12(1-\gamma)\theta^2+C''r_0^2 .
+\]
+Here and below we use smooth local charts with uniform bounds on compact sets. For separated points the inequalities follow by increasing constants. Now \(\dist(P,\OO_0)^2\le C'(r_0^2+\theta^2)\) and \eqref{e:g} prove \eqref{e:dist}. A determinant occupying both \(e_0\) spin modes and one \(s\) mode has \(b_0=1\), proving finiteness. The definition of \(\ta\) handles \(b_0>0\), and \(g\ge0\) handles \(b_0\le0\).
+\end{proof}
+
+At a reference projection \(P_0\) the tangent space consists of Hermitian matrices off-diagonal with respect to \(P_0\). A useful local chart is
+\[
+ \Phi_{P_0}(X)=\exp([X,P_0])P_0\exp(-[X,P_0]),\qquad D\Phi_{P_0}(0)X=X.
+\]
+It is equivariant under unitary transformations fixing \(P_0\). In particular the tangent splits into even and odd parts for \(R_0\) at \(P_0\in\OO_0\). The following estimate prevents a loss of a square root when \(m_i>1\).
+
+\begin{lemma}[An even observable]\label{le:even}
+Let \(J\) be smooth on \(\XX\), invariant under \(R_0\), and constant on \(\OO_0\), with value \(J_0\). Then
+\begin{equation}\label{e:even}
+ |J(P)-J_0|\le C'\|J\|_{C^2}\big(\sqrt{H(P)}+\dist(P,\OO_0)^2\big).
+\end{equation}
+For \(J\) constant on \(\OO_0\) we can replace reflection invariance by the condition that \(DJ(P_0)\) annihilates \(\ker D^2H(P_0)\) at every \(P_0\in\OO_0\). The \(C^2\) norm uses any fixed smooth metric.
+\end{lemma}
+\begin{proof}
+The Hessian of \(H\) at \(\OO_0\) is positive semidefinite, since \(H\ge0\) and vanishes there. It has no mixed even and odd part by reflection invariance. On the even tangent its form equals that of \(g\). Indeed the chart restricted to this tangent commutes with \(R_0\), retaining exactly one occupied mode on the \(e_0\) spin block. Its \(b_0\) is identically zero. By \eqref{e:g} the nullspace there is exactly the even tangent to \(\OO\). To verify this, the distance of a smooth curve to \(\OO\), to first order, is the norm of its normal velocity times the absolute parameter. This follows by writing the submanifold as a graph over its tangent. Conversely \(g=0\) on \(\OO\). The even tangent to \(\OO\) is precisely \(T_{P_0}\OO_0\), since changing the normal line has a nonzero off-diagonal, hence odd, derivative in \eqref{e:m}. The map from \(\OO\) to normal lines is a submersion by rotations, so the kernel of this derivative is the tangent to its fiber. Thus an even \(J\) constant on \(\OO_0\) has the stated annihilation property.
+
+In the chart centered at a nearest \(P_0\in\OO_0\), denote the Hessian matrix by \(Q\). Its nonzero eigenvalues are uniformly separated from zero by the transitive isometries of the orbit preserving \(H\), and by rotation of the whole setting if \(e_0\) varies. If the differential of \(J\) annihilates the kernel, write \(\nabla J(0)=QY\) with \(\|Y\|\le C'\|J\|_{C^2}\). Since \(H\) is smooth,
+\[
+ J(X)-J(0)=\langle Y,\nabla H(X)\rangle+O(\|J\|_{C^2}\|X\|^2).
+\]
+In this formula the functions are pulled back to the chart. Nonnegativity implies \(\|\nabla H(X)\|\le C'\sqrt{H(X)}\) locally. In fact step a sufficiently small fixed multiple of the negative gradient and use a uniform upper bound for the Hessian in Taylor's formula. Near the center the step stays in the chart since the gradient vanishes at zero. This proves the estimate near the orbit. Away from it the squared distance term suffices.
+\end{proof}
+
+\section{Correcting the prescribed density}\label{s:repair}
+We first describe the directions in which the real trace can change at linear cost in displacement and quadratic cost in \(g\).
+
+\begin{lemma}[Trace differential]\label{le:tangent}
+At \(P_e\in\OO\) the range of the differential of \(m\) is exactly
+\begin{equation}\label{e:tangent}
+ \{\Delta M=\Delta M^\top\text{ real}:\ \tr\Delta M=0,\
+                           e^\top(\Delta M)_{pp}e=0\}.
+\end{equation}
+A right inverse on that range is bounded uniformly.
+\end{lemma}
+\begin{proof}
+The annihilating real symmetric matrices \(A'\) are exactly those for which \(A'\otimes I_{\sg}\) commutes with \(P_e\), by testing all off-diagonal Hermitian tangent matrices. Taking the real spin trace of the commutator gives \([A',m(P_e)]=0\). The three distinct eigenvalues in \eqref{e:m} separate \(s,e\) and the transverse plane. Thus \(A's=\alpha s\), \(A'e=\beta e\). Acting on the first column of \eqref{e:orbit} and subtracting \(\alpha U\) leaves a pure \(p\) vector with spin down in the occupied space, hence zero since the only pure \(p\) line is \(e\ua\). Therefore \(A'\bar\zeta=\alpha\bar\zeta\). Reality makes the whole transverse block \(\alpha I\). Conversely the two resulting independent matrices commute with \(P_e\). Taking the orthogonal complement proves \eqref{e:tangent}, and rotations and spin unitaries give uniformity.
+\end{proof}
+
+Whenever a trial law has diagonal mean within \(O(\eps^2)\) of \(M\) and zero off-diagonal entries, we can realize \(M\) exactly by adding a fraction \(O(\eps^2)\) of a second law, with bounded cost per unit mass. Indeed \(M\) is uniformly interior in \(\sum m_j=3,\ 0\le m_j\le2\), and each diagonal in this polytope comes from a mixture of coordinate determinants. Its vertices have integer entries since a pair of fractional entries can be varied in opposite directions. For the trial mean \(M'\), take the second mean \(M'+(M-M')/\eta'\) with \(\eta'\) a large constant times \(\eps^2\). Use no correction when the error vanishes. Coordinate sign averaging always kills the off-diagonal entries without changing \(E_C,E_{C_0}\), the diagonal, or \(g\).
+
+\begin{proposition}[Finite determinant formula]\label{pr:det}
+Under the finite assumptions of Section~\ref{s:setting}, with the reflection-invariant real spin-free Coulomb cost described there,
+\begin{equation}\label{e:det}
+ \wc=a+s_*q_M-\mu+f(\mathbf d)+\ta\delta+O(\eps^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+It suffices to minimize the mean of \(g+E_L\), as the affine part has prescribed mean. All constants below are uniform as \(\mathbf d\) approaches any boundary of \(\Delta_2\).
+
+\head{Case \(\delta=0\), upper bound}
+Relabel the coordinates so \(d_1\ge1/3\). Put \(d_1'=(m_1-\gamma)/(1-\gamma)\in[1/4,1]\). Adjust the remaining weights within the simplex so \(\|\mathbf d'-\mathbf d\|_1=O(\eps)\). This can be done by proportional rescaling if \(d_2+d_3>0\), with any split of the small remainder otherwise. Use an optimal law from Lemma~\ref{le:co} at \(\mathbf d'\), choosing a normal \(e\) over each of its at most three contacts. After coordinate sign averaging the \(p_1\) mean is exact. The other diagonal errors have zero sum and size \(O(\eps)\). The initial mean of \(g\) is zero and that of \(E_L\) is \(f(\mathbf d)+O(\eps^2)\).
+
+At least a fixed positive fraction of the weight has \(|e\cdot e_1^0|^2\ge1/8\), by the mean \(d'_1\ge1/4\). On just these contacts prescribe the missing diagonal divided by their total weight. Call it \((h_s,0,h_2,h_3)\). In \eqref{e:tangent} add the symmetric off-diagonal entries
+\[
+ (\Delta M)_{1j}= -\frac{(e\cdot e_j^0) h_j}{2(e\cdot e_1^0)}
+ \quad (j=2,3).
+\]
+Their size is \(O(\eps)\) and they make \(e^\top(\Delta M)_{pp}e=0\). Use Lemma~\ref{le:tangent} in the chart to move by \(O(\eps)\), and average coordinate signs after these changes. The residual diagonal errors, the increase of \(g\) and the change of \(E_L\) are \(O(\eps^2)\), since \(g\) is stationary and \(\|E_L\|_{C^2}=O(\eps)\). Apply the exact correction above.
+
+\head{Case \(\delta=0\), lower bound}
+For each member choose a nearest \(P_e\in\OO\), and put \(G=\Ec g(P)\). One can take a finite law for the value. The bounds below also hold for arbitrary laws, by replacing nearest points by minimizers over successive finite nets, with vanishing additional errors. Equations \eqref{e:g} and \eqref{e:m} imply
+\[
+ \|\Ec\,\mathbf w(e)-\mathbf d\|_1\le C'(\eps+\sqrt G),\qquad
+ \Ec E_L(P)\ge f(\mathbf d)-C'\eps(\eps+\sqrt G)
+\]
+using Lemma~\ref{le:co}. Hence
+\begin{equation}\label{e:lower0}
+ \Ec(g+E_L)\ge f(\mathbf d)+\tfrac12G-C''\eps^2 .
+\end{equation}
+This proves the formula in this case with a defect retained.
+
+
+\head{Case \(\delta>0\), upper bound}
+Relabel so \(m_1=1+\delta\). Then \(1-d_1=O(\eps)\), \(\delta=O(\eps)\) and \(f(\mathbf d)=F_1+O(\eps^2)\). Use \(e_0=e_1^0\). First suppose the infimum in \eqref{e:tau} is attained by \(P^+\) with \(b_0(P^+)>0\). Fix this representative once for all parameters. Take weight \(\delta/b_0(P^+)\) there and the remaining weight at some \(P_0\in\OO_0\). The \(p_1\) mean is exact, \(H=0\) on both, and the mean of \(E_L\) is \(F_1+O(\eps^2)\). Correct the other diagonal entries through \(P_0\) as before. The first variation of \(b_0\) there is zero, so the errors are \(O(\eps^2)\) before exact correction.
+
+If the infimum is not attained, take a minimizing sequence with \(b_n=b_0(P_n)>0\). Then \(b_n\to0\) by compactness and \(g(P_n)=O(b_n)\). By \eqref{e:dist} we can write
+\[
+ P_n=\Phi_{P_{0,n}}(\sqrt{b_n}X_n),\qquad
+    P_{0,n}\in\OO_0,\qquad \|X_n\|\le C'.
+\]
+Pass to a convergent subsequence of the bases and ambient tangent matrices, with limits \(P_0,X\). Both functions \(g,b_0\) and their differentials vanish on \(\OO_0\). Taylor expansion, divided by \(b_n\), gives along the fixed curve \(P(t)=\Phi_{P_0}(tX)\)
+\[
+ b_0(P(t))=t^2+O(t^3),\qquad g(P(t))=\ta t^2+O(t^3).
+\]
+Use equal weights at \(t=\pm\sqrt\delta\). Averaging cancels odd terms through third order, giving mean \(b_0=\delta+O(\eps^2)\), mean \(H=O(\eps^2)\), and mean \(E_L=F_1+O(\eps^2)\). All diagonal errors are \(O(\eps)\) and the first \(p\) error is \(O(\eps^2)\).
+
+For clarity, remove the remaining first-order errors simultaneously at the two points. Make the desired diagonal adjustment have zero first \(p\) entry and zero trace by absorbing its \(O(\eps^2)\) first \(p\) entry in the \(s\) entry. Use Lemma~\ref{le:tangent} at \(P_0\) to find a tangent \(Y\) of size \(O(\eps)\) realizing it. Replace \(\Phi_{P_0}(\pm\sqrt\delta X)\) by \(\Phi_{P_0}(\pm\sqrt\delta X+Y)\). For any of the smooth scalar functions of interest, averaging the increments in this chart gives
+\[
+     DJ(0)Y+O\big(\|J\|_{C^3}(\delta\|Y\|+\|Y\|^2)\big).
+\]
+Indeed the linear terms in \(\pm\sqrt\delta\) cancel in the averaged derivative. Thus the errors stay \(O(\eps^2)\) for \(b_0,H,E_L\) and become \(O(\eps^2)\) for the remaining diagonal entries. In both alternatives average coordinate signs and make the exact correction. This proves the upper bound without any assumption of attainment.
+
+\head{Case \(\delta>0\), lower bound}
+Write \(G_H=\Ec H\). Then \(G=G_H+\ta\delta\), and \eqref{e:dist} gives \(\Ec\dist(P,\OO_0)^2\le C'(G_H+\delta)\). Here \(E_L\) is invariant under the reflection of \(p_1\) and equals \(F_1\) throughout \(\OO_0\). Lemma~\ref{le:even} gives
+\begin{align}
+ \Ec(g+E_L)
+ &\ge \ta\delta+G_H+F_1-C'\eps(\sqrt{G_H}+G_H+\delta)\notag\\
+ &\ge \ta\delta+f(\mathbf d)+\tfrac12 G_H-C''\eps^2 .\label{e:lower1}
+\end{align}
+In particular the possible displacements of order \(\sqrt\delta\) cause no square-root loss in the value. This completes the proof of Proposition~\ref{pr:det}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:response}, given \eqref{e:br}]
+The successive search without the determinant restriction has the expansion \cite[Section 7]{pairs}
+\[
+ \ws=e_*+\sum_i d_i\langle f_i,L f_i\rangle+\nuu\delta+O(Z^{-2}).
+\]
+Subtract this from \eqref{e:det}. Use \(\kappa=a+2\gamma s_*-\mu-e_*\), \eqref{e:Bident} and Lemma~\ref{le:co}. Multiplication by \(Z\) gives \eqref{e:answer}. In particular the two one-sided terms come from different searches.
+\end{proof}
+
+
+\section{A quantitative interval for the slope}\label{s:bounds}
+The upper endpoint in \eqref{e:br} will follow from a tangent variation in Section~\ref{s:hess}. Here we prove the lower bound using the spin estimates of \cite[Sections 5--10]{det}. This part uses \(C_0\) alone.
+
+\head{Principal columns}
+Take ordered squared \(p\) weights \(0\le X\le Y\le1\) in a principal basis for the \(s\) projection of the occupied space. Its columns are
+\[
+ \sqrt{1-X}\,s\chi_1+\sqrt X\,b_1,\qquad
+ \sqrt{1-Y}\,s\chi_2+\sqrt Y\,b_2,\qquad \eta
+\]
+with orthonormal \(\chi_i\) in spin and orthonormal \(b_1,b_2,\eta\) in the six \(p\) spin modes. Write
+\[
+ A'=\sqrt{(1-X)Y},\quad B'=\sqrt{X(1-Y)},\quad
+ l'=(A')^2+(B')^2,\quad p'=XY,\quad \Delta'=Y-X .
+\]
+Here \(b_0(P)\le Y\) since the \(p\)-space compression has eigenvalues \(1,Y,X\) and three zeros, and the tested projection has rank two. Suppose for contradiction
+\[
+       b_0(P)>0,\qquad g(P)\le T_0 b_0(P),\qquad T_0=.001 .
+\]
+The sector estimates in \cite[Sections 7--8]{det} give
+\begin{align}
+ g&\ge d_* l'+(c+2d_*)p'+\mu
+     +u(B')^2+(v/2-\sqrt{u^2+v^2/4})l',\label{e:g1}\\
+ g&\ge d_* l'+(c+2d_*)p'+\mu+w(B')^2-2uA'B'
+              \quad\text{if } B'/A'\le.82.\label{e:g2}
+\end{align}
+For \(A'B'=0\) the pair transfer vanishes and all excess spin terms are nonnegative. Thus \(g>T_0Y\). For \(r'=B'/A'\ge.82\) use \(Y\le l'+p'\), \(p'\ge(A'B')^2\) and \eqref{e:g1}. The lower bound for \((g-T_0Y)/l'\) is
+\[
+ d_*-T_0+\frac{u(.82)^2}{1+(.82)^2}+\frac v2-\sqrt{u^2+v^2/4}
+  +2\sqrt{(c+2d_*-T_0)\mu}\,\frac{.82}{1+(.82)^2}>0.
+\]
+So use \eqref{e:g2} and \(Y=(A')^2+p'\), setting \(c'=c+2d_*-T_0\). The two ways of pairing positive terms yield
+\begin{align*}
+  (d_*-T_0)+(d_*+w)(r')^2-2(u-\sqrt{c'\mu})r'&\le0,\\
+ t'=\frac{p'}{A'B'}&<
+     \frac{2u-2\sqrt{(d_*-T_0)(d_*+w)}}{c'} .
+\end{align*}
+The checked margins imply
+\begin{equation}\label{e:local}
+               .337<r'<.672,\qquad t'<.081 .
+\end{equation}
+
+\head{Retaining the spin defect}
+Diagonalize the spin density of \(\eta\) as \(\diag(1-n,n)\), \(0\le n\le1/2\). Put \(\ell_i=\|(b_i)_\da\|^2\), \(\Delta_b=1-\ell_1-\ell_2\), and
+\[
+  J_0 b=(-\bar b_\da,\bar b_\ua),\qquad
+  \sigma=|\langle J_0 b_2,b_1\rangle|,\qquad t_b=1-\sigma^2.
+\]
+The one-\(s\) and three-\(p\) excess spin and pairing terms \(F',G'\) of \cite[Sections 7--10]{det} obey
+\begin{align*}
+ F'&\ge w(B')^2+wn\Delta'
+           +v(1-2n)(\Delta'\ell_2-(B')^2\Delta_b),\\
+ G'/v&\ge3-(1-2n)\Delta_b-2t_b.
+\end{align*}
+The \(s,\eta\) term is at least \(u((B')^2+n\Delta')\). The \(p,p\) spin term is at least \(v[nl'+(1-2n)((A')^2\ell_2+(B')^2\ell_1)]\). For the second inequality the spin determinant of the three \(p\) modes is at least \(2-(1-2n)\Delta_b-t_b\), and the pair contraction contributes at least \(\sigma^2\).
+
+The reference two-square identity \cite[Section 14]{det} gives
+\[
+ d_*l'+(c+2d_*+3v)p'+\mu+w(B')^2-2uA'B'\ge0 .
+\]
+The actual cross term is at least \(-2uA'B'\sigma\). Use \(2(1-\sigma)\ge t_b\) and \(\Delta_b\le t_b+2\sqrt{t_b\ell_2}\), the latter from decomposing \(b_1\) along \(J_0b_2\). Combining gives
+\begin{align*}
+ g\ge{}& wn\Delta'+v(1-2n)A'B'\left[
+  (1/r'-r')\ell_2+
+       (u/v-r'-3t')t_b-2(r'+t')\sqrt{\ell_2t_b}\right] .
+\end{align*}
+In factoring \(1-2n\) we decreased the nonnegative term \((uA'B'-2vp')t_b\). By \eqref{e:local} the bracket dominates \(.4(\ell_2+t_b)\). Take \(r'=.672,\ t'=.081\) in its coefficients and subtract \(.4 I\) from the resulting two-by-two matrix. Both leading minors are positive.
+
+\head{Converting this into excess occupation}
+Let \(E_0\) project onto both spins of \(e_0\). Since \(e_0\) is real, \(E_0\) commutes with \(J_0\). Decomposition along \(J_0 b_2\) gives \(\|E_0 b_1\|^2\le 2\|E_0 b_2\|^2+2t_b\). Put \(a_0=|\langle e_0,\eta_\ua\rangle|^2\). For \(n\le1/4\),
+\[
+ \|E_0\eta\|^2\le a_0+n(1-a_0/(1-n)),\qquad
+ \|E_0b_2\|^2\le1-a_0+\ell_2.
+\]
+The first estimate uses orthogonality of \(\eta_\ua,\eta_\da\), with the zero component interpreted directly. The second tests \(e_0\ua\) against two orthonormal columns. Since \(X=t'r'/(1+t'r')\), \(Y=t'/(r'+t')\), one has \(2X+Y<.35\) by \eqref{e:local}. It follows that
+\begin{align*}
+ b_0(P)&=\|E_0\eta\|^2+X\|E_0 b_1\|^2+Y\|E_0 b_2\|^2-1\\
+ &\le (2X+Y)\ell_2+2Xt_b
+ \le 3.90\,A'B'(\ell_2+t_b).
+\end{align*}
+Indeed the coefficient of \(1-a_0\) is bounded above by \(-1+n/(1-n)+2X+Y<0\), and \((2X+Y)/(A'B')=2r'+1/r'+3t'<3.90\).
+
+For all \(n\) we have \(\Delta'/Y=(1-(r')^2)/(1+r't')>.51\). If \(n>1/4\), the term \(wn\Delta'\) alone exceeds \(T_0 Y\). If \(n\le1/4\), it is at least \(2nT_0 b_0(P)\), whereas the defect term strictly exceeds \((1-2n)T_0 b_0(P)\) since \(.4v/3.90>.001\). This contradicts the initial assumption and proves the lower bound in \eqref{e:br}.
+
+
+\section{Two odd Hessian blocks}\label{s:hess}
+Choose a point of \(\OO_0\) written as in \eqref{e:orbit} with \(e=e_0\). The sign of \(e\) can be changed by rephasing the last column. Use the five orthonormal unoccupied modes
+\begin{align*}
+  \widehat U&=-\sqrt x\,s\ua+\sqrt{1-x}\,\bar\zeta\da,\qquad
+  \widehat V=-\sqrt y\,s\da+\sqrt{1-y}\,\zeta\ua,\\
+  R&=\bar\zeta\ua,\qquad S=\zeta\da,\qquad G_0=e\da .
+\end{align*}
+All odd tangent directions for the reflection of the \(e\) coordinate have a graph representation
+\begin{equation}\label{e:odd}
+ U+\alpha t G_0,\qquad V+\beta t G_0,\qquad
+ W_0+t(\xi\widehat U+\rho\widehat V+\sigma R+\varphi S)
+\end{equation}
+with complex parameters and \(t\) real. They describe a subspace, so normalized exterior products are understood. For \(b_0\) the coefficient of \(t^2\) is
+\[
+ |\alpha|^2+|\beta|^2-|\xi|^2-|\rho|^2-|\sigma|^2-|\varphi|^2 .
+\]
+This follows by projecting onto the graph, or by using the initial occupied and unoccupied eigenvalues of the two-spin \(e\) projection.
+
+\head{A trial for \(\ta\)}
+Write
+\[
+ T_1=z+u+3v,\quad D_1=c+d_*+v-u,\quad
+ \mathfrak b(a')=(1-a')\mu+a'(z+u+2v).
+\]
+Here \(T_1\) is the ratio in \eqref{e:tau} at a determinant with both spins of \(e\) occupied and one \(s\) mode. With only \(\beta,\xi\) nonzero and real, the coefficient of \(t^2\) in \(g\) is
+\begin{equation}\label{e:trial}
+ A_1\beta^2+B_1\xi^2-2C_1\beta\xi,\qquad
+ A_1=T_1+xD_1,\quad B_1=\mathfrak b(y),\qquad C_1=2uB+vA.
+\end{equation}
+Use \(\beta=1\) and \(\xi=C_1/(B_1+\tau_{\rm t})\), where
+\begin{equation}\label{e:trialvalue}
+ \tau_{\rm t}=\frac{A_1-B_1+\sqrt{(A_1+B_1)^2-4C_1^2}}2 .
+\end{equation}
+Then \(0<\xi<1\) and the quotient of the quadratic coefficients is exactly \(\tau_{\rm t}\). Small nonzero \(t\) gives \(b_0>0\), hence \(\ta\le\tau_{\rm t}\). The interval checks give
+\[
+ .073888185007<\tau_{\rm t}<.073888185008
+             <.073967304247<T_1 .
+\]
+Thus the simple double occupancy does not determine the price.
+
+\head{The block visible in the spatial \(p\) matrix}
+Rotating the transverse plane by \(\pi\) and multiplying the spin-down basis vector by \(-1\) preserves \(P_e\), \(g\) and \(b_0\). In \eqref{e:odd} this changes the signs of just \(\alpha,\rho,\sigma\), so these three variables have no Hessian cross terms with the rest of the odd directions. The coefficient of \(t^2\) in \(g\) on this block is the Hermitian form on \((\alpha,\rho,\bar\sigma)\) with matrix
+\begin{equation}\label{e:H}
+ \begin{pmatrix}
+ T_1+yD_1 & uA+vB & v\sqrt{x}\\
+ uA+vB & \mathfrak b(x)&0\\
+ v\sqrt{x}&0&vx
+ \end{pmatrix}.
+\end{equation}
+The conjugation in the third variable matters. Subtracting \(T_1\diag(1,-1,-1)\) from this matrix is strictly positive definite, since
+\begin{equation}\label{e:schur}
+ yD_1-\frac{(uA+vB)^2}{\mathfrak b(x)+T_1}-\frac{v^2x}{vx+T_1}>.0024 .
+\end{equation}
+At slope zero the form is positive semidefinite by \eqref{e:g}. By convex combination the corresponding block of \(D^2H\) at \(0<\ta<T_1\) is strictly positive definite.
+
+\head{Verification of the coefficients}
+Let \(\widehat Q=C_0-a-s_*(2-N_s)+\mu\) act on the active exterior cube, with \(N_s\) the \(s\) number operator. Denote the unperturbed wedge by \(D_0\), the wedge replacing just the column indicated by \(j\) by \(D_j\), and the double replacement by \(D_{jk}\). A same-slot double replacement is zero. The Hessian coefficient uses \(\langle D_j,\widehat QD_k\rangle\) for conjugate products of parameters, and \(\langle D_0,\widehat Q D_{jk}\rangle\) for ordinary products, taking twice the real part for cross terms. There is no denominator correction since the reference expectation and its first derivatives vanish and the unnormalized norm has no linear term.
+
+For verification use the reference sectors \cite[Section 5]{det}. The diagonal terms for \(\alpha,\beta\) have an \(e\) pair and spectator \(V,U\), respectively. A pure \(s\) spectator gives \(T_1\), and a transverse \(p\) spectator gives \(c+2d_*+\mu+4v=T_1+D_1\). The replacements \(\rho,\xi\) fill both partners \(V,\widehat V\) or \(U,\widehat U\), so their costs are \(\mathfrak b(x),\mathfrak b(y)\). The replacement \(\sigma\) changes the spectator from \(e\ua\) to \(\bar\zeta\ua\). It adds \(v B^2\) in the one-\(s\) sector by spatial overlap and \(vxy\) in the three-\(p\) sector, giving \(vx\). The cross terms are
+\begin{center}
+\begin{tabular}{c|cc}
+\toprule
+ \(j,k\)&\(\langle D_j,\widehat QD_k\rangle\)&
+        \(\langle D_0,\widehat QD_{jk}\rangle\)\\
+\midrule
+ \(\beta,\xi\)&\(-uB-vA\)&\(-uB\)\\
+ \(\alpha,\rho\)&\(uA+vB\)&\(0\)\\
+ \(\alpha,\sigma\)&\(0\)&\(v\sqrt x\)\\
+ \(\rho,\sigma\)&\(0\)&\(0\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example \(D_\beta=-e\ua\wedge e\da\wedge U\), while
+\(D_\xi=-s\ua\wedge\bar\zeta\da\wedge V\). Transferring its \(s\) or \(p\) pair gives the two negative terms in the first column of values. The \(s,e\) spin swap with \(D_{\beta\xi}=-s\ua\wedge\bar\zeta\da\wedge e\da\) gives \(-uB\). For \(D_\alpha=e\ua\wedge e\da\wedge V\) and \(D_\rho=U\wedge s\da\wedge\zeta\ua\) the pair signs are positive. The \(e,\bar\zeta\) swap in \(D_{\alpha\sigma}=e\da\wedge V\wedge\bar\zeta\ua\) gives \(v\sqrt x\) by returning the spectator to its original slot. The other products vanish by spin or the orthogonality of the two circular modes. This gives \eqref{e:trial} and \eqref{e:H}. The script also checks each entry directly from spin-orbital minors.
+
+\begin{proof}[Proof of Theorem~\ref{th:ang}]
+Use the smooth matrix-valued observable
+\[
+ \JJ(P)=\ellv(P)\ellv(P)^\top-
+                 \frac{(y-x)^2}{1-\gamma}(m_{pp}(P)-\gamma I).
+\]
+It vanishes on \(\OO\), by \eqref{e:m} and \(\ellv(P_e)=(y-x)e_1\times e_2\). When \(\delta=0\), \eqref{e:lower0} and the upper bound give \(G=O(Z^{-2})\) for every mixture in the theorem. Equation \eqref{e:g} and Lipschitz continuity give \(\Ec\|\JJ(P)\|=O(Z^{-1})\).
+
+When \(\delta>0\), \eqref{e:lower1} gives \(G_H=O(Z^{-2})\), and \eqref{e:dist} gives \(\Ec\dist(P,\OO_0)^2=O(Z^{-1})\). We claim the differential of each entry of \(\JJ\) annihilates the entire kernel in Lemma~\ref{le:even}. The even part of the kernel is tangent to \(\OO_0\). For the odd part the block \((\alpha,\rho,\sigma)\) has no kernel by \eqref{e:schur}. In the remaining odd variables \(\beta,\xi,\varphi\) the first variation of the full spin-traced \(p\) matrix is zero. Indeed \(V\) has \(p\) spin up and \(G_0\) spin down. The \(p\) parts of \(\widehat U,S\) have spin down while \(W_0\) has spin up. Thus both terms of \(\JJ\) have zero differential there. Apply \eqref{e:even} entrywise and average to get \(\Ec\|\JJ(P)\|=O(Z^{-1})\) again. The exact mean \(M\) and \eqref{e:eps} finish the proof.
+\end{proof}
+
+\section{Reproduction and remaining questions}
+Run \texttt{python -I -B check\_response.py} using Python 3.10 or later. The script uses the standard library. It checks outward bounds for the reference root, the spin margins, \(\nuu\), the trial slope and the Schur complement. It tests the angular polynomial and the cancellation in \eqref{e:Bident} against independent Slater matrix elements, and verifies the Hessian entries including the two types of cross term. The finite arithmetic, with log and a coefficient table, complements the proofs. It does not test the external spectral inputs or decide whether the trial slope is optimal.
+
+The status of \(\ta\) is deliberately separate from the existence of a second-order remainder in the finite problem. Formula \eqref{e:answer} uses the infimum in \eqref{e:tau}. Only a positive excess \(\delta\) requires that constant. Whether this excess occurs for the physical densities at arbitrarily large \(Z\), and whether the correction has a limit along fixed density parameters, are left open. All statements concern five electrons as \(Z\) grows.
+
+\begin{thebibliography}{3}
+\bibitem[S]{spectrum} J. Qiu, \emph{The occupied Kohn--Sham spectrum of five-electron atoms}, 28 December 2026, Theorems 1--2 and Section 9. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/spectrum}{Source, preprint and finite checks}.
+\bibitem[P]{pairs} J. Qiu, \emph{The successive pair density of five-electron atoms}, 28 December 2026, Sections 1--4 and 7. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/pairs}{Source, preprint and finite checks}.
+\bibitem[D]{det} J. Qiu, \emph{The exact determinant penalty}, 28 December 2026, Theorems 1--2 and Sections 5--19. \href{https://github.com/sunyrain/Large-Z-Exchange/tree/4732d1a1e68be3b79e71c869ad627af6298522c3/research/2026-12-28/determinants}{Source, preprint and finite checks}.
+\end{thebibliography}
+\end{document}

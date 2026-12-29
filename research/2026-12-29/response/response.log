@@ -1,0 +1,20 @@
+Outward arithmetic at 10^-40, 66 bisections. Localized spin and boundary checks passed.
+gamma [0.02715833831870196,0.02715833831870197]
+z [0.01302980424787632,0.01302980424787633]
+x [0.01102760283062659,0.01102760283062660]
+y [0.04328907380677732,0.04328907380677733]
+s_star [0.04213461697220077,0.04213461697220078]
+kappa [0.00914267917132497,0.00914267917132498]
+chi [0.00539445773710159,0.00539445773710160]
+nu [0.12208555286274512,0.12208555286274513]
+T1 [0.07396730424787632,0.07396730424787633]
+tau_trial [0.07388818500710958,0.07388818500710959]
+xi [0.10691997791632764,0.10691997791632765]
+Schur_margin [0.00243169020791824,0.00243169020791825]
+spin_minor [0.04164586772486772,0.04164586772486773]
+The trial slope is an upper bound for the variational infimum.
+21 independent real reflection-invariant coefficient directions.
+336 angular contacts and 63 paired-versus-determinant differences passed.
+Hessian checked from normalized graph numerators: 5 diagonal and 26 mixed coefficients.
+All complex comparisons enclose zero residual with width below 10^-19.
+PASS. Finite tests do not prove the continuum statements or the external spectral inputs.
